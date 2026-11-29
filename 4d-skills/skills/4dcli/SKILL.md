@@ -1422,6 +1422,18 @@ Folder("/PACKAGE/out").create()
 $file.setText(JSON Stringify($log; *))
 ```
 
+`CALL FORM` callbacks queued by the startup method run only when the
+form's process is idle. A startup method that keeps running after
+queueing them -- for example a wait loop that polls for the capture file
+-- starves them: the queued step never executes and the loop times out
+with no error. Let the startup method return instead and schedule the
+quit from a worker, as in `references/shared-desktop.md` ("Preparing the
+window from inside 4D"): the callback then runs at the next idle cycle,
+within a few hundred milliseconds of the return. Measured on 21 R5
+(100189): a callback queued by a `DIALOG(form; *)` startup method never
+ran during a 15-second wait loop in that same method, and ran 20 ticks
+after the method returned.
+
 Assert on the JSON from the shell (window count, titles in the new
 language, rects kept). Such a log caught a start method that opened two
 windows. Keep the harness in a scratch copy, out of the shipped project.
