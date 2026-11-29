@@ -1116,6 +1116,19 @@ table) -- additionally:
 `FORM GET PROPERTIES` before the form is open, and an empty path makes
 the chain accept the dialog without writing a file.
 
+**Caveat -- verify the PDF is not blank.** On one host (macOS arm64, 4D 21.2
+LTS build 21.100691, driven from the command line), *every* PDF produced
+through the 4D print layer came out with correct page geometry but an empty
+content stream: `print_form_to_file` on a form known to render on screen,
+`PRINT SELECTION` with a table form, and `Print form` (whose returned height
+was 0) all wrote 1-page blank PDFs, in `tool4d` and in full `4D` alike.
+`SET PRINT OPTION(Destination option; 3; path)` syntax was correct per the
+documentation, and wrapping `PRINT SELECTION` in `OPEN PRINTING JOB` /
+`CLOSE PRINTING JOB` plus a wait for the non-blocking spooler did not change
+the result. Gate any print verification on rendered content (render the PDF
+to an image and check it is not single-colour), not on the file existing --
+an 800-byte PDF with a valid `MediaBox` can be completely blank.
+
 `project_form_to_image` renders the **static template**, so it never
 reflects `On Load` or any `Form.xxx` value. That is a property of
 `FORM SCREENSHOT`, not a limitation of the method -- see

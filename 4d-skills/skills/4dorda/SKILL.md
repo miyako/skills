@@ -86,6 +86,12 @@ var $status : Object:=$new.save()
 * `.extract("name")` returns flat values (`["a"; "b"]`) -- the shape a
   drop-down `values` collection needs. `.toCollection("name")` returns
   objects (`[{name: "a"}; ...]`).
+* `ds.Table` is the **DataClass**, not an entity selection: members such as
+  `.first()`, `.last()`, `.orderBy()` or `.slice()` do not exist on it.
+  Go through `.all()` first (`ds.Products.all().first()`). A wrong member
+  raises `Unknown member method` (-10729) at **runtime only** -- the static
+  `checkSyntax` pass reports no diagnostic for it (measured on 21.2 LTS
+  build 21.100691).
 
 ## Null Safety
 
