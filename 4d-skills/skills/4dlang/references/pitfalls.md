@@ -323,6 +323,13 @@ https://developer.4d.com/docs/Develop/processes
   not execute and there is no error to observe. Publish state to a document
   (or a shared object reached through the worker) and let the window pull it
   on its own timer, applying only entries newer than a cursor it owns.
+* A `CALL FORM` formula queued for the process's **own** window does not run
+  while that process is still executing code. A startup method that opens a
+  form with `DIALOG(form; *)`, queues `CALL FORM($window; ...)`, and then
+  keeps running (even sleeping in `DELAY PROCESS`) starves the callback: it
+  never executes and nothing reports why. Let the method return -- schedule
+  any quit from a worker -- and the callback runs at the next idle cycle.
+  Measured on 21 R5 (100189).
 * `DELAY PROCESS(Current process; n)` does not deliver SystemWorker callbacks
   while it runs, so a wait loop cannot keep a session alive by sleeping: pump
   the form (`CALL FORM($window; Formula(Pump))`) or read published state.
