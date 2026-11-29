@@ -277,6 +277,13 @@ check these; each was found in a real demo:
 * **Indexes and trash.** Check `catalog.4DCatalog` indexes against what the
   code assumes (`4dcatalog`, "Vector index"); an index on a trashed table
   does nothing for the live one.
+* **FileMaker source files.** An `.fmp12` file shipped with or beside a
+  ported project can be read directly with
+  [fmptools](https://github.com/evanmiller/fmptools) (`fmp2json`,
+  `fmp2sqlite`): it dumps every table's columns and records as UTF-8
+  JSON/SQLite, including sample data and foreign-key columns (`_kp_ID`,
+  `_kf_*ID`), without needing a FileMaker Pro install. Verify a port's
+  schema and seeded data against that dump rather than screenshots alone.
 * **Large tracked files.** GitHub warns at 50 MB and rejects at 100 MB;
   check generated data files before committing.
 
