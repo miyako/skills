@@ -419,6 +419,25 @@ https://developer.4d.com/docs/Develop/processes
   them by OCR of a window screenshot (`screencapture -l<WID>` + Vision), and
   stop a dialog-blocked instance with `kill -9` — SIGTERM is ignored.
 
+## Form Rendering at Load Time
+
+* `OBJECT SET COORDINATES` called from a form method's `On Load` corrupted
+  the **whole form render** on 21.2 LTS (100695): both the live window and
+  `FORM SCREENSHOT` of the live form came out mostly black, and the captured
+  form height blew up from 620 px to ~12.5k px. A single call on one object
+  was enough to trigger it; the same call later in the form's life was fine,
+  and the static `fourdform` preview of the identical JSON rendered
+  correctly, so nothing in the form file was wrong. Bisecting object by
+  object found no guilty object -- the trigger was the *call at On Load
+  time*. Fix: bake every layout variant into form **pages** (page 0 holds
+  the shared chrome and shows on every page) and switch with
+  `FORM GOTO PAGE(page)` in `On Load`, which works fine. Prefer that
+  page-per-layout pattern over moving objects at load time anyway.
+* A form whose capture is absurdly tall (thousands of px for a fixed-size
+  form) with real content only in the top band is the signature of the
+  corruption above -- suspect load-time geometry code before suspecting
+  `FORM SCREENSHOT`.
+
 ## Web areas
 
 * **Check the engine before debugging a web area that never loads.** On one

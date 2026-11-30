@@ -55,6 +55,12 @@ paths; `pgrep -f` on the unique project path finds only the copy you just
 started (use a scratch copy of the project if the user may have the same
 one open).
 
+Do not trust `$!` for the 4D PID: in `bash -c` it is the PID of the
+**subshell** that spawned 4D, not of 4D itself, so window checks against it
+report "no windows" while the real instance is running fine. Resolve the
+real PID with `pgrep -f <project path>` (or `pgrep -P $subshell_pid`) before
+any `winid`/`screencapture -l` step.
+
 ## Capturing one window, even when occluded
 
 `screencapture -x -o -l<windowID> out.png` captures one window by ID,
