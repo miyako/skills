@@ -20,6 +20,12 @@ Text objects display labels, titles, instructions, and section headings. They ha
 no events, no method, and no data source binding. They cannot receive focus, cannot
 be edited, and do not participate in the tab order.
 
+A `dataSource` key present in the JSON is **silently ignored**: the object renders
+its static `text` and never evaluates the binding (verified on 21.2 LTS -- no
+schema error, no runtime error, just the static string). For a display value that
+code updates at runtime (a status line, a computed label), use a **non-enterable
+input** bound to `Form.xxx` instead of a text object.
+
 Like input (non-enterable), text objects support `textAngle` for orientation.
 Unlike input, text objects support a special syntax for embedding table and field
 names that respect display aliases (see Dynamic References below).

@@ -58,6 +58,14 @@ tables only: pictures stored in container fields are not exported (their
 blocks can be reassembled from the file's fragments, but there is no
 supported CLI for it).
 
+Dumped text values can carry trailing **FileMaker Private Use Area
+characters** (U+E000–U+F8FF), e.g. a value that displays as `01` dumps as
+`"01\ue000"` -- FileMaker uses the PUA to mark formatting/value-list state,
+and it survives into the JSON and SQLite dumps. When porting the data,
+strip the range (keep only code points outside U+E000–U+F8FF) or seeded
+records will not string-compare equal to the literals you see on screen.
+Observed with app0138 (簡易プロジェクト管理) on 21.2-era fmptools.
+
 ## Usage
 
 ```sh
@@ -88,7 +96,11 @@ File names may contain spaces and non-ASCII characters; quote them.
   text encoding); no further transcoding is needed.
 * Empty repetitions, container fields and unstored calculations may come
   through as `null` or be absent; do not infer UI behaviour from their
-  absence.
+  absence. Unstored calculations are dropped **per record**, not per
+  schema: the column still appears in `columns`, but the key is missing
+  from every row of `values` (observed for invoice totals in the 0140
+  bike-shop sample). A port must recompute such values from the fields
+  they summarize.
 
 ## Verification workflow
 

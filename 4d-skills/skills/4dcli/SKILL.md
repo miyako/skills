@@ -220,6 +220,16 @@ the download endpoint. See "Obtaining tool4d", Step 1.
 `FORM SCREENSHOT` works in both `tool4d` and the full 4D application
 (`4D.app`), but requires **tool4d 21 R3 (build 100186) or later**.
 
+It also renders the form **offscreen**: on a host where no 4D window is
+composited on screen (app launched from a background shell, or the host
+process lacks Screen Recording permission so `screencapture` returns
+wallpaper-only images), `FORM SCREENSHOT` still produces the full form
+render. That makes it the reliable capture path on locked-down macOS hosts
+-- do not conclude from an empty `CGWindowList` or a blank `screencapture`
+that form rendering is impossible. The PNG may carry partial transparency
+(dark-appearance artifact); flatten it before use. Measured on 21.2 LTS
+(100694).
+
 Earlier builds, including 21.1 LTS, had a bug that caused
 `FORM SCREENSHOT` to crash (segfault) or silently produce blank or
 incorrect output for certain picture formats (SVG, WEBP), and failed to
@@ -638,6 +648,23 @@ workflows, use `4D` **without** `--headless`.
 ```bash
 /path/to/tool4d --dataless --startup-method=test_all --project=/path/to/{name}.4DProject
 ```
+
+### Driving form handlers without real clicks
+
+Synthetic events are not a reliable way to exercise button handlers: on a
+host where the 4D window is never composited on screen (background launch,
+no Screen Recording/Accessibility permission), `POST CLICK(x; y; process)`
+delivered into the form's own process did **not** dispatch to the button's
+object method -- tried with form-local, window-local (title-bar offset) and
+screen-global (`*`) coordinates against a verified button centre (21.2 LTS
+100694). The reliable pattern is to extract the handler body into a project
+method (`Gantt_ShiftWindow(7)`) that both the object method and the test
+call, then drive it with `CALL FORM($win; Formula(Gantt_ShiftWindow); 7)`
+and assert on the resulting form state (`Form.windowStart`, rebuilt rows).
+This tests the same code the click would run; only 4D's own hit-testing
+remains unverified. The same caveat applies to `POST EVENT`: use the
+6-argument signature `POST EVENT(what; message; when; mouseX; mouseY;
+modifiers {; process})` -- the shorter historical form raises error 59.
 
 ### Exit Behavior
 
