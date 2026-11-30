@@ -43,6 +43,20 @@ $sel:=ds.Employee.query("lastName = :name"; {parameters: {name: $name}})
 $sel:=ds.Employee.query(":att = :1"; $value; {attributes: {att: $attrName}})
 ```
 
+Each placeholder is consumed by exactly one criterion -- a repeated `:@`
+cannot be bound to several values, and a bare `:n` without an operator is
+not a criterion at all (the parser then reads the following `or`/`and` as
+an attribute name: `The "or" attribute cannot be found in ...`). For a
+contains-search over several attributes, give every criterion its own
+ordinal and put the `@` wildcards in the bound value:
+
+```4d
+// contains-search across attributes, one ordinal per criterion
+$t:="@"+$search+"@"
+$sel:=ds.Employee.query("lastName = :1 or firstName = :2"; $t; $t)
+```
+
+
 Named values are read only from `querySettings.parameters`; a flat object
 such as `{name: $name}` is not used as a placeholder source.
 
