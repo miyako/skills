@@ -486,6 +486,7 @@ Key behaviors:
 - Applies to inputs and combo boxes
 - The Copy standard action is **suppressed** while `%password` is active — the value cannot be copied to the pasteboard through any standard mechanism (built-in context menu or custom menu with `ak copy`)
 - The underlying data source value is **not** masked — it holds the real text; only the display is obfuscated
+- The IME (input method editor / FEP) is **disabled** for the field — keystrokes go straight to the input, which is what a password field wants on CJK systems (no kana conversion mid-password)
 - `fontSize` should be set explicitly (the `*` character renders differently from normal text at the default font size)
 
 ### Custom Context Menu with Standard Actions
