@@ -324,36 +324,46 @@ environment of the process that called `create()`:
   method (worker 1) works; a call made headless must be wrapped in
   `CALL WORKER` and that worker must stay alive until the callbacks fire.
 * Inside the callback, `Storage` resolves to the **component's** Storage,
-  not the host's. A shared object stored by the host is not visible there.
-* Interprocess variables (`<>xxx`) written by the callback become visible
-  to the caller **only after the calling worker exits**. A headless test
-  must therefore poll in the main task with a wait budget longer than the
-  worker's keepalive cap.
+  not the host's. A component can hand the host a live reference to that
+  very object — a component method returning `Storage` — and writes from
+  either side are then immediately visible to the other.
+* The reliable cross-context channel is a **shared-object reference**,
+  never interprocess variables: capture a shared object into the callback
+  `Formula` (`Formula(StreamCB($1; $box))`) and hold the same reference in
+  the caller. Object references are context-independent, so callback writes
+  are visible immediately. By contrast, `<>xxx` written from the component
+  context becomes visible to the caller **only after the calling worker
+  exits** — interprocess variables cross the host/component boundary
+  unreliably and there is no good reason to use them.
 * The chunk payload field is `choice.delta.content` (not `delta.text`).
 
 Headless harness that works:
 
 ```4d
 // main task
-<>streamText:=""
-<>streamDone:=False
-CALL WORKER("test-stream"; "StreamWorker"; "")
+var $box : Object
+$box:=New shared object("text"; ""; "done"; False)
+CALL WORKER("test-stream"; "StreamWorker"; $box)
 For ($i; 1; 600) // longer than the worker's own keepalive cap
-    If (<>streamDone)
+    If ($box.done)
         $i:=1000
     Else 
         DELAY PROCESS(Current process; 30)
     End if 
 End for 
+var $streamText : Text
+$streamText:=$box.text
 ```
 
 ```4d
-// StreamWorker (keepalive cap shorter than the main poll budget)
-$params.onData:=Formula(StreamCB($1))
-$params.onTerminate:=Formula(StreamDone)
+// StreamWorker (keepalive cap shorter than the main poll budget);
+// $box arrives as a parameter and is captured into the callback formulas
+#DECLARE($box : Object)
+$params.onData:=Formula(StreamCB($1; $box))
+$params.onTerminate:=Formula(StreamDone($box))
 $client.chat.completions.create($history; $params)
 For ($k; 1; 60) // 30 s: enough for a short completion, then exit
-    If (<>streamDone)
+    If ($box.done)
         $k:=1000
     Else 
         DELAY PROCESS(Current process; 30)
@@ -362,14 +372,19 @@ End for
 ```
 
 ```4d
-// StreamCB
-#DECLARE($result : Object)
+// StreamCB — $box is captured by the formula; shared-object writes under
+// Use() are immediately visible to the caller holding the same reference
+#DECLARE($result : Object; $box : Object)
 If ($result.terminated)
-    <>streamDone:=True
+    Use($box)
+        $box.done:=True
+    End use
 Else 
     If ($result.success)
         If (($result.choice#Null) && ($result.choice.delta#Null) && ($result.choice.delta.content#Null))
-            <>streamText:=<>streamText+$result.choice.delta.content
+            Use($box)
+                $box.text:=$box.text+$result.choice.delta.content
+            End use
         End if 
     End if 
 End if 
