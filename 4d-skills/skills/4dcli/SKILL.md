@@ -1116,18 +1116,40 @@ table) -- additionally:
 `FORM GET PROPERTIES` before the form is open, and an empty path makes
 the chain accept the dialog without writing a file.
 
-**Caveat -- verify the PDF is not blank.** On one host (macOS arm64, 4D 21.2
-LTS build 21.100691, driven from the command line), *every* PDF produced
-through the 4D print layer came out with correct page geometry but an empty
-content stream: `print_form_to_file` on a form known to render on screen,
+**Caveat -- verify the PDF is not blank.** An 800-byte PDF with a valid
+`MediaBox` can be completely blank. On one host (macOS arm64, 4D 21.2 LTS
+build 21.100691, driven from the command line), *every* PDF produced through
+the 4D print layer initially came out with correct page geometry but an empty
+content stream -- `print_form_to_file` on a form known to render on screen,
 `PRINT SELECTION` with a table form, and `Print form` (whose returned height
-was 0) all wrote 1-page blank PDFs, in `tool4d` and in full `4D` alike.
-`SET PRINT OPTION(Destination option; 3; path)` syntax was correct per the
-documentation, and wrapping `PRINT SELECTION` in `OPEN PRINTING JOB` /
-`CLOSE PRINTING JOB` plus a wait for the non-blocking spooler did not change
-the result. Gate any print verification on rendered content (render the PDF
-to an image and check it is not single-colour), not on the file existing --
-an 800-byte PDF with a valid `MediaBox` can be completely blank.
+was 0) all wrote 1-page blank PDFs, in `tool4d` and in full `4D` alike. The
+root cause was **not** the host or the print layer: the table form declared
+no print-area markers, so its detail area had zero height. Declaring
+`markerHeader`/`markerBody` on the form fixed every path at once (same host,
+same code: a 76 KB 13-page report). See
+`skills/4dform/references/form-concepts.md` ("Markers") for the form-side
+detail. Gate any print verification on rendered content (render the PDF to
+an image and check it is not single-colour), not on the file existing.
+
+Further measured print-layer behaviour on the same host:
+
+- `SET PRINT OPTION(Destination option; ...)` must run **before**
+  `OPEN PRINTING JOB`; changing the destination inside an open job fails with
+  error 1009.
+- `PRINT SELECTION`'s `*` (suppress the print dialog) and `>` (keep the
+  current print parameters) are mutually exclusive doc syntaxes, not
+  combinable flags. With a programmatic PDF destination, `>` raised error 81;
+  `*` is the right choice when `SET PRINT OPTION` already configured the
+  output.
+- Print jobs are non-blocking since 20 R4: the PDF file is written
+  **asynchronously after** `CLOSE PRINTING JOB`. Quitting immediately after
+  can leave the file missing or 0 bytes -- poll for the file (e.g. up to a
+  few seconds) before `QUIT 4D` or before reading it.
+- `tool4d` runs with `Application info.headless` true and cannot drive the
+  print layer -- use full `4D` for print verification.
+- The `Form` object does not exist in a `--startup-method` context (assigning
+  `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
+  command line, `FORM LOAD` the form first, which creates a `Form` context.
 
 `project_form_to_image` renders the **static template**, so it never
 reflects `On Load` or any `Form.xxx` value. That is a property of

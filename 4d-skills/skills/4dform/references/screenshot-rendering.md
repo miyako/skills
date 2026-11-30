@@ -27,7 +27,10 @@ falling back, and identify which engine produced each result.
 `project_form_to_image` uses `FORM SCREENSHOT` for the Form Editor's
 static template, without executing form methods or applying CSS.
 `print_form_to_file` supplies a CSS-aware printed PDF, not a screen
-image. For runtime data or appearance after `On Load`, use full 4D
+image -- but only if the form declares print-area markers
+(`markerHeader`/`markerBody`); a printer form without markers prints
+blank pages (see `form-concepts.md`, "Markers"). For runtime data or
+appearance after `On Load`, use full 4D
 without `--headless` and the `dialog_screenshot` chain instead.
 When the user explicitly requests one of these 4D-produced results,
 skip the quick preview and use the requested capture directly.
