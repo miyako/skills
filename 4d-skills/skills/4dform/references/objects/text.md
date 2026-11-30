@@ -106,6 +106,14 @@ The text object's properties come from five sources in the schema:
 | `fill` | color | Background color |
 | `stroke` | color | Text color (foreground) |
 
+`stroke` (and `fill`) accept the `"automatic"` value: the color then follows
+the system appearance (black on light, white on dark). A hardcoded dark
+`stroke` such as `#333333` is **unreadable in dark mode**, where the form
+background follows the system appearance; prefer `"automatic"` for ordinary
+labels and reserve explicit colors for text on a fixed-color band (e.g. white
+on a filled header rectangle). Per-theme colors beyond that need CSS
+stylesheets (`skills/4dcss/SKILL.md`).
+
 ### From `borderStyle`
 
 | JSON Key | Enum | Notes |

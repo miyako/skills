@@ -530,6 +530,10 @@ tools/4dlsp/tool4d-lsp-stdio validate --workspace Project/ Sources/Methods/myMet
   syntax error should produce exactly one diagnostic; if it produces none,
   the run analyzed nothing (misplaced `.4DProject`, wrong `--workspace`,
   wrong `--tool`) and the clean result for the real files is meaningless.
+  Put the control **inside the workspace**: a file argument outside the
+  `--workspace` directory is silently skipped and still reported as
+  `got 0 diagnostic(s)` (observed with a `/tmp/...` control and
+  `--workspace .`).
 - With `validate`, pass only the files you created or modified; use
   `check-syntax` when a project-wide pass is wanted.
 - **`validate` reporting 0 errors does not guarantee every command is
