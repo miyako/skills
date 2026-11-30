@@ -427,3 +427,14 @@ Measured on 21 R5 (100176).
   one: `Choose($e.d=Null; ""; String($e.d))` still raises inside
   `String($e.d)` when `$e.d` is null. Build nullable values with `If`/`Else`
   into declared variables instead. Measured on 21.2 LTS (100694).
+* An **unknown constant passes check-syntax with zero diagnostics** and is
+  *undefined at runtime*: `FORM Event.code=On Double Click` compiles clean
+  (LSP `validate` and project-wide `check-syntax` both report nothing) but
+  `On Double Click` is not a constant — `String(On Double Click)` returns an
+  empty string under tool4d, so the comparison never matches and the handler
+  silently never runs. The real constant is `On Double Clicked` (code 13;
+  `On Clicked` is 4). The JSON event name in the form's `events` array drops
+  the `-ed` the other way: `"onDoubleClick"` ↔ constant `On Double Clicked`.
+  Measured on 21.2 LTS (100694): both spellings validate, only the `-ed`
+  spelling resolves. When an event handler "does nothing", print the constant
+  with `String()` in a headless probe before trusting a clean syntax check.
