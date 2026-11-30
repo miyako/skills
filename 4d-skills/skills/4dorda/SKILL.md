@@ -178,6 +178,35 @@ End if
   another process holds the lock. Call `.unlock()` as many times as
   `.lock()`; a lock is also released when no reference to the entity remains
   in memory.
+* **Dropping a 1-to-N relation's children stales the parent's stamp.**
+  After `$parent.childSelection.drop()` the parent entity object in memory
+  no longer matches the table (its optimistic-lock stamp has advanced), so
+  a following `$parent.drop()` fails with
+  `Given stamp does not match current one for record# N` /
+  `Cannot delete record` — reported in the log, swallowed by the ignored
+  status. `reload()` the parent **after** the child drop, before dropping
+  it:
+
+  ```4d
+  For each ($created; $createdOrders)
+      $created.orderItems.drop()
+      $created.reload()
+      $created.drop()
+  End for each
+  ```
+
+  The reload-before-children order still fails. Found in a test harness
+  whose cleanup silently left rows behind, so the next run failed on the
+  unique index ("Duplicated key") with no visible connection to the
+  previous run. Measured on 21.2 LTS (100695).
+* **`EntitySelection.drop()` returns the entity selection, not a status.**
+  `JSON Stringify($sel.drop())` is `"[object EntityCollection]"`. Reading
+  `.success` on the result therefore raises
+  `[1500] The "success" attribute cannot be found in The "<Dataclass>" dataclass`
+  — attribute access on a selection resolves against the dataclass, which
+  makes the error name an unrelated table. Only `entity.drop()` (and
+  `save()`/`lock()`) return a status object. Measured on 21.2 LTS
+  (100695).
 
 ### Save only on confirmation
 
