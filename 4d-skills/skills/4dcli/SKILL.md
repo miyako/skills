@@ -231,6 +231,18 @@ confirmed to have the fix, use tool4d 21 R3 or later.
 "Obtaining tool4d" below -- the two trains use different `branch` values
 and are not interchangeable.
 
+### 4D Write Pro is unusable headless
+
+`WP New` — even with no arguments — segfaults `tool4d` (21.2 LTS 100695,
+macOS arm64): `EXC_BAD_ACCESS / SIGSEGV` in
+`WriteImportInternal(runtime4dLink*, bool)` before any document exists,
+verified in the DiagnosticReports `.ips`. Building a report as HTML and
+calling `WP New($html)` kills the whole process, so a headless test that
+passes everywhere else dies silently at the first Write Pro call. Generate
+PDFs with the classic printing engine instead (`SET PRINT OPTION(Destination
+option; 3; $path)` before `OPEN PRINTING JOB`, `FORM LOAD` + `PRINT FORM`,
+`CLOSE PRINTING JOB`), which works headless in `tool4d` and in GUI 4D alike.
+
 ### Workaround for Older Builds
 
 If an older build is unavoidable, use the full 4D application in headless
@@ -518,6 +530,8 @@ Do not install tool4d globally and do not modify the user's PATH.
 | `--project` | Path to the `.4DProject` file |
 | `--startup-method` | 4D method to execute at startup |
 | `--dataless` | No data file. Use whenever the project may be open elsewhere, to avoid lock conflicts |
+| `--data <path>` | Data file to open. On macOS pass an **absolute** path: a relative `--data` fails with *Read-only file system* |
+| `--create-data` | Create the data file named by `--data` when it does not exist; without it a missing data file fails with `[-10524] current data file not found` |
 | `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` |
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
 | `--skip-onstartup` | Do not run the `On Startup` database method (which typically opens windows) before `--startup-method` |
@@ -1340,6 +1354,15 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   the simplest way to get short results out of a headless run.
 * Omit `--dataless` only when a test must read or write records, and run
   it on a copy of the data file.
+* A data file already open by a running **GUI 4D** instance is locked: a
+  `tool4d` run against it pops an interception dialog
+  (`Intercepted 4D Dialog: [MESSAGE]`) and exits 1 with no test output. Copy
+  the whole project (`cp -R Project /tmp/scratch`) and run against the copy.
+* The `.4DProject` file must sit at `Project/{Name}.4DProject`. Putting it
+  inside `Sources/` makes 4D resolve `Sources/Methods` as
+  `Sources/Sources/Methods` and every `--startup-method` fails with
+  `[-10508] Project method not found` — the methods exist, the layout is
+  wrong (see `skills/4dproject/SKILL.md`).
 * Runtime error line numbers count from the start of the **method or
   function** (the `Function` line is line 1), not from the start of the
   class file.

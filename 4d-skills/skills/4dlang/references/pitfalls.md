@@ -21,6 +21,9 @@ Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
 | No implicit number-to-text conversion | `"count: "+$count` fails (*These operators cannot be used together*, or a compile error on the analyzer): wrap every number, `"count: "+String($count)`. The same applies to `Real`, `Integer` and object/collection `.length` values. |
 | `~=` is not a regex or "matches" operator | Use `Match regex("^/"; $path)`; `$path~=^/` raises *These operators cannot be used together* [50]. 4D has no bare regex comparison operator. |
 | Ternary in an inferred declaration | `var $label:=$ok ? "Ready" : String($n)+" left"` was inferred as Variant (`check-syntax` 550.11). When the branches are expressions rather than literals, declare the type: `var $label : Text:=...`. |
+| `If` conditions must be parenthesized | `If Not($x)` fails with error 37 *A ":=" was expected* plus one orphaned `End if` error per following block — every subsequent `If`/`For` block in the method reports a syntax error. Write `If (Not($x))`. Measured on 21.2 LTS (100695). |
+| No line continuation | A statement ends at the line end; a trailing `\` does not splice the next line (the next line is parsed as its own statement and usually fails). Keep long expressions on one line or build them into a variable across statements. |
+| `Text` has no `.length` property | `$text.length` is not a text member: inside a condition it yields error 55 *A Boolean argument was expected* (the comparison operand is not a Boolean). Use `Length($text)`. Collections, entity selections and objects do have `.length`. Measured on 21.2 LTS (100695). |
 
 Reference: https://developer.4d.com/docs/Concepts/operators,
 https://developer.4d.com/docs/Concepts/string
@@ -67,6 +70,11 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
 * Writes through a POSIX path are reliable on macOS; the "silent write
   failure" noted for `tool4d` applies to arbitrary locations, so prefer the
   database folder for evidence.
+* A `Folder` object's `.platformPath` ends with the separator, so
+  `Folder(...).platformPath+"/name.pdf"` creates a file literally named
+  `:name.pdf` (the `/` becomes part of the name). Build children with
+  `Folder(...).file("name.pdf").platformPath` instead. Measured on 21.2 LTS
+  (100695), macOS.
 
 ## Shared objects: `Storage`
 
@@ -334,6 +342,10 @@ https://developer.4d.com/docs/Develop/processes
 | `String(time; ISO time)` | `0000-00-00T05:44:44` -- a zero date as well |
 | `String(date; ISO date; time)` | `2026-11-26T05:44:44`: the three-argument form is the one that yields an ISO timestamp |
 | `Current date` / `Current time` | **Local** date and time. A field labelled UTC (an RFC 3339 `...Z` stamp) built from `Current date` is a day off near local midnight. `Timestamp` is always UTC (`2026-11-26T05:13:17.085Z`): use `Date(Substring(Timestamp; 1; 10))` for the UTC date. Measured on 4D 21 R5 / tool4d. |
+| `Day of Week(date)` | Does not exist. At run time the name resolves as an unknown **project method**: `[-10508] Project method not found` (or error 15 *This operation is not compatible with the two arguments* when the parser reads the call differently). Compute the weekday with a Monday-anchored modulo: `(($day-!2000-01-03!)%7)` indexes a `月火水木金土日` array. |
+| `Hour of(time)` | Does not exist (same `[-10508]` failure mode). A 4D time is seconds since midnight: hour = `time\3600`, minute = `(time\60)%60`. |
+| `Integer(number)` | Does not exist as a command — it is silently treated as a call to a project method named `Integer` and fails at run time with `[-10508] Project method not found`, from inside the calling method, with no compile diagnostic. Truncate with `Int(number)`. |
+| `DataClass.save(obj)` | `DataClass` has no `.save` member: `[-10729] Unknown member method`. Create with `ds.X.new()`, assign fields, then call `$entity.save()`. |
 
 The `ISO` format constants produce full date+time strings, so a value destined
 for an API that wants `YYYY-MM-DD` or `HH:MM:SS` needs a slice

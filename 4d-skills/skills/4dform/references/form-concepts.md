@@ -123,6 +123,8 @@ Every form must have:
 
 - **`detailScreen`**: a detail form for screen display (used for both project forms and table input forms).
 - **`listScreen`**: a list form for screen display (used for table output forms). Includes markers (`markerHeader`, `markerBody`) to define header/body row heights.
+- **`detailPrinter`** / **`listPrinter`**: print forms. A printer form must declare its own markers (`"markerHeader": 0, "markerBody": <page body height>`) even as a detail form — without them the detail area has zero height and `PRINT FORM` produces blank or truncated pages. `"print"` is not a valid `destination` value (schema error).
+- **`colorScheme`**: set `"light"` (or `"dark"`) to pin the form; the default follows the OS, so on a dark-mode desktop a form whose static objects keep fixed light colours renders with a dark list box / mixed theme that looks broken. Pinning one value on every form of a demo keeps captures and screenshots consistent.
 
 ## Pages
 
