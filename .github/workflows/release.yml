@@ -2514,6 +2514,7 @@ jobs:
             automake \
             libtool \
             crossbuild-essential-${{ matrix.cross_package }} \
+            gettext \
             unzip
 
       - name: Verify submodules
@@ -2758,12 +2759,13 @@ jobs:
         run: |
           ZIP_FILE=$(mktemp /tmp/fmptools.XXXXXX.zip)
 
+          NOTARIZE_DIR=$(mktemp -d)
+          cp vendor/fmptools/fmp2json vendor/fmptools/fmp2sqlite "$NOTARIZE_DIR/"
+
           ditto \
             -c \
             -k \
-            --keepParent \
-            vendor/fmptools/fmp2json \
-            vendor/fmptools/fmp2sqlite \
+            "$NOTARIZE_DIR" \
             "$ZIP_FILE"
 
           python3 .github/scripts/notarize.py --archive "$ZIP_FILE"
@@ -2838,7 +2840,6 @@ jobs:
             mingw-w64-x86_64-gcc
             mingw-w64-x86_64-libiconv
             mingw-w64-x86_64-sqlite3
-            mingw-w64-x86_64-yajl
 
       - name: Verify submodules
         run: |
@@ -2851,11 +2852,28 @@ jobs:
           # src/scsu.c includes <sys/errno.h>, a BSD/macOS path that MinGW
           # does not provide; plain <errno.h> resolves everywhere.
           sed -i 's|<sys/errno.h>|<errno.h>|' src/scsu.c
+
+          # yajl is not packaged for MSYS2; build it statically from the
+          # vendored sources (same approach as the Linux job).
+          DEPS="$(cd ../.. && pwd)/fmptools-deps"
+          STAGE="$DEPS/include/yajl"
+          mkdir -p "$STAGE" "$DEPS/lib"
+          cp ../yajl/src/api/yajl_common.h \
+             ../yajl/src/api/yajl_gen.h \
+             ../yajl/src/api/yajl_parse.h \
+             ../yajl/src/api/yajl_tree.h \
+             "$STAGE/"
+          printf '#define YAJL_MAJOR 2\n#define YAJL_MINOR 1\n#define YAJL_MICRO 0\n#define YAJL_VERSION ((YAJL_MAJOR << 16) + (YAJL_MINOR << 8) + YAJL_MICRO)\n' \
+            > "$STAGE/yajl_version.h"
+          (cd ../yajl && gcc -O2 -I"$DEPS/include" -Isrc -c src/*.c && ar rcs "$DEPS/lib/libyajl.a" *.o)
+
           autoreconf -fi
           ./configure \
             --host=x86_64-w64-mingw32 \
             --disable-shared \
             --enable-static \
+            CPPFLAGS="-I$DEPS/include" \
+            LDFLAGS="-L$DEPS/lib" \
             CFLAGS="-O2"
           make -j"$(nproc)"
           strip fmp2json.exe fmp2sqlite.exe
