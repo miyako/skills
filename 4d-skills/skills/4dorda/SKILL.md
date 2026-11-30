@@ -86,6 +86,13 @@ var $status : Object:=$new.save()
 * `.extract("name")` returns flat values (`["a"; "b"]`) -- the shape a
   drop-down `values` collection needs. `.toCollection("name")` returns
   objects (`[{name: "a"}; ...]`).
+* A **Time field** (catalog type 9) comes back through ORDA as a **number
+  of seconds since midnight** (`Value type` = `Is real`): `String($e.start)`
+  is `"36000"`, not `"10:00:00"`, and a time-formatted input bound to it
+  renders "10 hours 0m". Either format with `Time string(Time($e.start))`
+  or -- when the value is display data seeded from another system -- make
+  the field **Text** and store the string verbatim. Measured on 21.2 LTS
+  (100691).
 * `ds.Table` is the **DataClass**, not an entity selection: members such as
   `.first()`, `.last()`, `.orderBy()` or `.slice()` do not exist on it.
   Go through `.all()` first (`ds.Products.all().first()`). A wrong member
@@ -112,6 +119,26 @@ $label:=($e.birthDate#Null) ? ("Born "+String($e.birthDate)) : ""
 Test `#Null` before using an attribute value in an expression, or set
 `never_null` on the field when blank values are acceptable. The same
 applies to N→1 relations: `$e.employer` is Null when the link is empty.
+
+BLOB fields are Null until first written, and neither size spelling works
+on Null: `$e.attachment.size` raises `[-10716] Object or Collection
+Expected` and `Blob size($e.attachment)` raises `[54] Argument types are
+incompatible` (returning 0). A stored BLOB attribute reads back as a
+`4D.Blob` object (`Value type` = `Is object`), so `.size` works on it —
+but the scalar `var $b : Blob` type has no `.size` member at all (see
+`skills/4dlang/references/pitfalls.md`). Picture fields behave the same
+way: an never-written Picture attribute is Null and
+`Picture size($e.qrImage)` raises `[59] 4D was expecting a picture` —
+guard `#Null` first, or test `Value type($e.qrImage)=Is picture`, which
+Null fails in the same expression. Measured on 21.2 LTS (100691):
+
+```4d
+For each ($g; $guests)
+    If ($g.invitationPDF#Null)
+        $sizes.push(Blob size($g.invitationPDF))
+    End if
+End for each
+```
 
 ## Saving and Dropping
 
