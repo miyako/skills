@@ -1,19 +1,23 @@
-Second round of findings from porting the Claris FileMaker sample 「バイクショップ店舗管理」 (app 0140) to a 4D 21.2 project, following #154.
+Third round of findings from porting the Claris FileMaker sample 「食品ロス管理」 (app 0131) to a 4D 21.2 project, following #154/#156.
 
-## 4dform — pin the form's colorScheme (dark mode)
+## 4dmethods — a project-method file holds exactly one method
 
-A form with hardcoded light fills but no form-level `colorScheme` follows the system appearance. On a dark-mode desktop the native widgets and default text colours render dark-appearance (white text, dark control fills) on top of the hardcoded light fills — white text on a white background, reported by the user as "the main menu has white font on white background". 4D 21.2 LTS honours `"colorScheme": "light"`: verified by A/B runtime captures (the same form renders broken without the pin and correct with it) and by pixel histograms of the header band (99.6% accent blue, 0 dark text pixels with the pin).
+Appending helper `Function` blocks after the main body of a `.4dm` project method (the habit that works in class files) creates nothing callable: `tool4d-lsp-stdio check-syntax` reports **0 diagnostics**, but every call aborts at runtime with `[-10508] Project method not found`. Documented with the fix (helpers go in a class or separate files), found in a headless self-test method.
 
-Also documents `fontColor` as a concrete invented-property example: it validates clean against the form schema and is silently ignored — the text colour property is `stroke`.
+## 4dorda — relation attributes take entities, not PKs; null queries need the literal
 
-## 4dcatalog — 4D rewrites the catalog on every GUI open
+- `$item.food := 12` (a longint PK into a relation attribute) passes `check-syntax` — the attribute is type-agnostic to the analyzer — and aborts at runtime with `[1508] Wrong value type passed to the "food" attribute`. Seed-time lookup maps must store entity objects (`$foodIds[$uuid]:=$food`), not `.ID` values.
+- `query("attr = :1"; Null)` matches **nothing** on a nullable FK (0 rows, no error); the null literal must go into the query string: `query("attr = null")`. Verified against a table with 6 null-FK rows out of 34.
 
-Opening the project in the design environment re-serialises `catalog.4DCatalog` and `catalog_editor.json` (comments stripped, canonical formatting). Verified the element inventory is preserved by comparing the `(element, uuid)` multiset before/after. Consequence: don't keep documentation in catalog comments, and commit the canonical rewrite after the first GUI open.
+## 4dlang pitfalls
 
-## 4dlang — Check Syntax signature gaps (invisible to tool4d-lsp-stdio validate)
+- **Subscripts obey the left-to-right rule too**: `$dayNames[$d.dayOfWeek-1]` is `($dayNames[$d.dayOfWeek])-1` — error 15 at runtime, 0 diagnostics; and inside an entity-class computed attribute the failure surfaces as the *getter* returning empty, not as a crash at the reading line.
+- **Date objects have no `.dayOfWeek`** — weekday arithmetic is the `Day number` command (1–7, Sunday=1, and **2 for a null date**, so guard nulls first).
+- **`Length(Null)` raises error 59** — a nullable entity attribute needs a `Not($x=Null)` guard before `Length`.
+- **`Folder(fk desktop)`** — the constant is `fk desktop folder`; the wrong name parses as an undefined variable and aborts with `[59] 4D was expecting a text expression`.
+- **Error-handler recursion trigger**: `Last errors` properties (`$e.message`, `$e.method`) can be Null, so concatenating them inside the handler raises error 15 again and re-enters the handler until `-9996 Stack is full`. Guard each property with `Value type(...) = Is text`.
 
-All three found when Check Syntax flagged a project that `tool4d-lsp-stdio validate` reported as clean:
+## 4dform property reference
 
-- `$result:=DIALOG(...)` fails with 型が一致しません (no assignable return) — same class as the documented `CONFIRM` row; use the `OK` system variable.
-- `LOG EVENT(Into system log; ...)` — the constant parses as an undefined variable; pass the numeric channel (`6` = stderr, the only one visible in tool4d runs).
-- `FORM LOAD($forms[$i])` — a collection element passed straight to a typed parameter fails with type mismatch + missing parameter; copy into a typed local first.
+- **`style` has no `"default"` value** — schema enum is `regular`/`toolbar`/`bevel`/…/`flat`; the plain look is `"regular"` and Return-key behaviour is the separate `defaultButton: true` property.
+- **A `text` object ignores its `dataSource` entirely** — a static text object bound to `Form.dateLine` renders only its `text` property, on screen and in a printed PDF alike, with no error. Dynamic values need a non-enterable `input` (`enterable:false`, `borderStyle:"none"`, `fill:"none"`). Found when a printed PDF produced bare labels (`登録日:`) with no values.

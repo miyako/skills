@@ -73,6 +73,14 @@ var $status : Object:=$new.save()
   `$employee.employer` (N→1, an entity or Null) and `$company.employees`
   (1→N, an entity selection) rather than
   `ds.Employee.query("companyID = :1"; ...)`.
+* Assign an **entity** to a relation attribute, never a primary key:
+  `$item.food := 12` compiles clean under `check-syntax` (the attribute is
+  type-agnostic to the analyzer) and aborts at **runtime** with
+  `[1508] Wrong value type passed to the "food" attribute in the "LossItems"
+  dataclass`. Keep the entity objects themselves in seed-time lookup maps
+  (`$foodIds[$uuid]:=$food`, not `$foodIds[$uuid]:=$food.ID`) so the later
+  assignment is `$item.food:=$foodIds[$key]`. Setting a relation attribute
+  to `Null` is fine and clears the FK. Measured on 21.2 LTS (100695).
 * `$sel[$i]` is **not assignable**: it cannot be used directly with
   `.save()`, `.lock()` or attribute assignment. Copy it to a variable
   first:
@@ -119,6 +127,14 @@ $label:=($e.birthDate#Null) ? ("Born "+String($e.birthDate)) : ""
 Test `#Null` before using an attribute value in an expression, or set
 `never_null` on the field when blank values are acceptable. The same
 applies to N→1 relations: `$e.employer` is Null when the link is empty.
+
+**Querying for null rows needs the literal in the query string.** The
+parameterised form `query("lossEntryID = :1"; Null)` matches **nothing**
+(0 rows, no error) on a nullable longint FK; write the null literal into
+the string: `query("lossEntryID = null")` (or `query("lossEntryID Is
+null")`). Same result either way; the `:1`-bound Null simply never binds.
+Measured on 21.2 LTS (100695) against a table where 6 of 34 rows carry a
+null FK.
 
 BLOB fields are Null until first written, and neither size spelling works
 on Null: `$e.attachment.size` raises `[-10716] Object or Collection

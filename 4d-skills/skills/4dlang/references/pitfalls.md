@@ -13,6 +13,7 @@ Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
 |---|---|
 | No arithmetic precedence | Expressions are evaluated strictly left to right: `3+4*5` is `35`. Write `3+(4*5)`. |
 | A comparison mixed with arithmetic | `This.selected=$i-1` is `(This.selected=$i)-1`: a Boolean minus a number, which raises error 15 *This operation is not compatible with the two arguments* **at runtime only**. `validate`, `check-syntax` and `Compile project` (`success:true`) all pass. Write `This.selected=($i-1)`. The same applies inside a ternary condition: `(a=$i-1) ? x : y`. |
+| Subscripts obey the same rule | `$dayNames[$d.dayOfWeek-1]` is `($dayNames[$d.dayOfWeek])-1`: collection element minus a number, error 15 at runtime, 0 diagnostics from `check-syntax`. Parenthesise the index: `$dayNames[($d.dayOfWeek-1)]`. Found inside an entity-class computed attribute (`skills/4dorda`), where the error surfaces as the *getter* failing and the attribute reading as empty rather than as a crash at the line that reads it. Measured on 21.2 LTS (100695). |
 | Silent layout errors from the same rule | Where no type error results, the value is just wrong: `$x+$w/2` is `($x+$w)/2` and `$off+($a-$b)*$k` is `($off+($a-$b))*$k`. Geometry, centring and scale code (SVG, form coordinates) draws plausibly but in the wrong place. Parenthesise each sub-expression, and compute a repeated test once (`$sel:=(…=($i-1))`). |
 | `&&` / `\|\|` have no precedence over each other | `$a \|\| $b && $c` is `($a \|\| $b) && $c`. Parenthesise every operand of a mixed condition. |
 | Negation | Use `Not($x)`. `!` delimits date literals (`!2026-01-21!`); `not` / `!` as negation exist only inside ORDA query strings. |
@@ -202,7 +203,12 @@ and to reading properties inside a preemptive process.
   is 0 there, measured on tool4d 21R4). `#DECLARE($type : Integer)` plus
   `If ($type=2)` is never true, so the handler never reports. If the
   handler itself raises an error it is called again until 4D reports
-  `-9996 Stack is full`: start it with `ON ERR CALL(""; ek local)`. Do not
+  `-9996 Stack is full`: start it with `ON ERR CALL(""; ek local)`. A
+  concrete recursion trigger: building the log line by concatenating
+  `Last errors` properties -- `$e.message` / `$e.method` can be **Null**
+  (e.g. for a bare `[15]` with no source frame), and `Text + Null` inside
+  the handler raises error 15 again, re-entering the handler. Guard each
+  property with `Value type($e.message)=Is text` before concatenating. Do not
   write `Form` from a handler that may run outside a window: there `Form`
   is an empty object (`Value type(Form)=Is object`), not Null.
 * A process-scoped `var X : Type` declared inside a method persists between
@@ -218,6 +224,11 @@ and to reading properties inside a preemptive process.
   member call. Guard with `$file#Null`.
 * Comparing anything with Null is False, including `$x>=0` and `$x#0`.
   Null is only caught by an explicit `#Null` / `Value type($x)=Is null` test.
+* `Length(Null)` raises `[59] 4D was expecting a text expression` at
+  runtime — a nullable entity attribute (e.g. a memo that was never
+  written) passed straight to `Length` aborts the statement instead of
+  returning 0. Guard first: `If (Not($item.memo=Null))`. `check-syntax`
+  reports 0 diagnostics. Measured on 21.2 LTS (100695).
 
 ## Instance checks and inheritance boundaries
 
@@ -520,6 +531,8 @@ https://developer.4d.com/docs/Develop/processes
 | `Null` into a typed `#DECLARE` parameter | The type error is raised **at argument binding**, so a `Null` guard inside the method body never runs: `#DECLARE($d : Date)` + `$d:=Null` at the call site aborts even though the method starts with `If ($d#Null)`. Same for `Integer` parameters fed nullable entity attributes (e.g. unset FK IDs). Type the parameter `Variant` (`#DECLARE($d : Variant)`) and keep the in-body guard — or guard at every call site. Hit on real data: `DateText($work.dueDate)` with 12 of 17 work items storing no 納期. Measured on 21.2 LTS (100691). |
 | `TEXT TO DOCUMENT` / `Document to text` with a POSIX path | Fail with error **15** on absolute POSIX paths such as `/tmp/x.txt` -- the classic commands expect HFS-style paths. Use the File API instead: `File("/tmp/x.txt").setText($s)` / `.getText()`. Measured on 21.2 tool4d (100694). |
 | `Folder(fk temporary folder)` | Runtime error in tool4d headless runs. Use `Folder(Temporary folder; fk platform path)` -- and note the returned `platformPath` is an **HFS** path (`Macintosh HD:private:var:...`), so classic file commands fed with it fail too (see the POSIX row above). Measured on 21.2 tool4d (100694). |
+| `Folder(fk desktop)` | The constant is **`fk desktop folder`**, not `fk desktop`: the wrong name parses as an undefined variable and the line aborts with `[59] 4D was expecting a text expression` (an Integer is expected where the parser sees a Text). `Folder(fk desktop folder).path` returns the POSIX path `/Users/<name>/Desktop/`. Measured on 21.2 LTS (100695). |
+| Date objects have no `.dayOfWeek` | `$d.dayOfWeek` is not a member of a 4D Date (the object exposes `year`/`month`/`day`/`hour`/... but no weekday). Weekday arithmetic goes through the **`Day number`** command: returns 1–7 with **Sunday=1**, and **2 for a null date** (so a null-date guard must come first, or every null date reads as "MON"). `Day number(!2023-08-16!)+0` → 4 (WED). Measured on 21.2 LTS (100695). |
 | `READ PICTURE FILE(path; pictureVar)` | Statement form with the path first; `PICTURE FROM FILE` is the function form (`$pic:=PICTURE FROM FILE(path)`). Measured on 21.2 (100694). |
 | `Get database parameter(User param value; $text)` as a bare statement | `Compile project` rejects it with `[This function has been called as a procedure]` -- the command is a function, so its return value must be captured even when the value arrives through the out parameter. Interpretation runs the bare form without complaint, so a headless self-test can pass every run and still fail to compile. Capture it: `$status:=Get database parameter(User param value; $text)`. Measured on 21 R5 (100189). |
 | Bare `return` without a declared return | A method that ends with `return True` / `return False` but has no `#DECLARE -> $ret : Type` runs fine interpreted and passes `tool4d-lsp-stdio validate` with 0 diagnostics -- but 4D 21 R5's IDE Check Syntax reports `\u30d1\u30e9\u30e1\u30fc\u30bf\u30fc $0 \u304c\u660e\u793a\u7684\u306b\u5b9a\u7fa9\u3055\u308c\u3066\u3044\u307e\u305b\u3093` ($0 is not explicitly defined) at **every** return statement, and the untyped result leaves callers unchecked: comparing it (`If (Save=False)`) or passing it as a parameter adds more Check Syntax errors to every call site. Declare the return (`#DECLARE -> $ok : Boolean`) and drop any same-named `var` -- the declared return variable must not be redeclared (see the redefinition pitfall). Measured on 21 R5 (100189) vs 21.2 LTS (100694). |
