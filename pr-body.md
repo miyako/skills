@@ -1,19 +1,20 @@
-Second round of findings from porting the Claris FileMaker sample 「バイクショップ店舗管理」 (app 0140) to a 4D 21.2 project, following #154.
+Findings from porting the Claris FileMaker sample 「アパレル顧客管理」 (app0130, by 株式会社スプラッシュ) to a 4D 21.2 project, following the app 0140 round.
 
-## 4dform — pin the form's colorScheme (dark mode)
+Repo: https://github.com/miyako/FMP_ApparelCustomers
 
-A form with hardcoded light fills but no form-level `colorScheme` follows the system appearance. On a dark-mode desktop the native widgets and default text colours render dark-appearance (white text, dark control fills) on top of the hardcoded light fills — white text on a white background, reported by the user as "the main menu has white font on white background". 4D 21.2 LTS honours `"colorScheme": "light"`: verified by A/B runtime captures (the same form renders broken without the pin and correct with it) and by pixel histograms of the header band (99.6% accent blue, 0 dark text pixels with the pin).
+## 4dtools — fmp2json/fmp2sqlite are missing from the published release
 
-Also documents `fontColor` as a concrete invented-property example: it validates clean against the form schema and is silently ignored — the text colour property is `stroke`.
+`4dtools/SKILL.md` lists `fmp2json` / `fmp2sqlite` among the release assets and `4dfmp12` depends on them, but the latest published release (`v0.1.0`, 2026-11-08) ships **no fmptools assets** — verified against the GitHub API asset list (xmllint, boon, jq, tool4d-lsp-stdio, fourdform, 4d-language-*, 4d-catalog-diagram, xsltproc only). Provisioning for a fresh project fails and has to fall back to copying binaries from an earlier project's `tools/4dfmp12/`. This PR adds a dated caveat with the asset-presence check; the real fix is publishing the fmptools build in the next release workflow run.
 
-## 4dcatalog — 4D rewrites the catalog on every GUI open
+## 4dfmp12 — two record-dump traps (Limitations additions)
 
-Opening the project in the design environment re-serialises `catalog.4DCatalog` and `catalog_editor.json` (comments stripped, canonical formatting). Verified the element inventory is preserved by comparing the `(element, uuid)` multiset before/after. Consequence: don't keep documentation in catalog comments, and commit the canonical rewrite after the first GUI open.
+Both found on app0130 and verified programmatically across all 15 child rows:
 
-## 4dlang — Check Syntax signature gaps (invisible to tool4d-lsp-stdio validate)
+- **FK/reference columns may not store the related primary key verbatim.** 購入.顧客外部キー holds the related customer's UUID with every hex letter `[A-F]` and the dashes stripped (digits only): `CBF9579B-CB11-43BD-813A-CE65A5238713` → `95791143813655238713`. A port that joins on the raw value silently loses every relationship. The added note says to re-derive the rule from the parent rows, assert every child row resolves, and keep the original token in a provenance column (the port keeps `fmCustomerKey` next to the resolved longint FK, and its headless test re-asserts the rule on all rows).
+- **Container columns are not extracted** — the dump holds the internal reference token (`0A`, `08`), not the picture. The note says to port such columns as empty picture/blob fields and record that in the port notes.
 
-All three found when Check Syntax flagged a project that `tool4d-lsp-stdio validate` reported as clean:
+## Not submitted (already covered by the skillset)
 
-- `$result:=DIALOG(...)` fails with 型が一致しません (no assignable return) — same class as the documented `CONFIRM` row; use the `OK` system variable.
-- `LOG EVENT(Into system log; ...)` — the constant parses as an undefined variable; pass the numeric channel (`6` = stderr, the only one visible in tool4d runs).
-- `FORM LOAD($forms[$i])` — a collection element passed straight to a typed parameter fails with type mismatch + missing parameter; copy into a typed local first.
+- `Else if` is a syntax error in 4D — already in `4dlang/references/pitfalls.md`.
+- `multiline: "wordwrap"` fails the form schema (only `yes`/`no`/`automatic`) — already in `4dform/references/objects/input.md`.
+- `End for each ($v)` trailer rejection inside a project — already in `4dlang/references/pitfalls.md`.
