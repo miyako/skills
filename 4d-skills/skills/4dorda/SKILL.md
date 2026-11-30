@@ -86,6 +86,13 @@ var $status : Object:=$new.save()
 * `.extract("name")` returns flat values (`["a"; "b"]`) -- the shape a
   drop-down `values` collection needs. `.toCollection("name")` returns
   objects (`[{name: "a"}; ...]`).
+* A **Time field** (catalog type 9) comes back through ORDA as a **number
+  of seconds since midnight** (`Value type` = `Is real`): `String($e.start)`
+  is `"36000"`, not `"10:00:00"`, and a time-formatted input bound to it
+  renders "10 hours 0m". Either format with `Time string(Time($e.start))`
+  or -- when the value is display data seeded from another system -- make
+  the field **Text** and store the string verbatim. Measured on 21.2 LTS
+  (100691).
 * `ds.Table` is the **DataClass**, not an entity selection: members such as
   `.first()`, `.last()`, `.orderBy()` or `.slice()` do not exist on it.
   Go through `.all()` first (`ds.Products.all().first()`). A wrong member
