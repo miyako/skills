@@ -662,6 +662,13 @@ Reference: https://developer.4d.com/docs/commands/dialog
 - In a **subform**, `Form` is the object bound to the subform container,
   not an instance of the subform's `formClass` --
   `references/objects/subform.md`
+- **Each top-level form gets its own `Form` object.** A value assigned to
+  `Form.x` while form A is current is invisible in form B, even in the same
+  process: a label bound to `Form.x` that only form A assigns stays blank on
+  form B with no error (verified 21.2 LTS). Forward shared state explicitly —
+  `DIALOG("Child"; New object("role"; Form.role); *)` makes it readable as
+  `Form.role` inside the child — or pass the caller's `Form` itself when the
+  child should inherit and accumulate the parent's state.
 
 ### Opening the Window
 
