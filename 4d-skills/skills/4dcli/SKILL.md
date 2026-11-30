@@ -1155,6 +1155,12 @@ Further measured print-layer behaviour on the same host:
   `Print form`, while full `4D --headless` wrote **0-byte** PDF files even
   after 25 s of in-process polling. Do not assume either side works; gate
   on the rendered PDF, and try `tool4d` first because it also quits itself.
+- **Fit the form inside the printable area.** `Print form` clips at the
+  driver's imageable area (measured on 21.2 LTS, 100695: an A4 sheet printed
+  to PDF clips to x 18..577, y 95..824 -- the margins are asymmetric). A
+  form built at full paper size (595 pt wide) loses its right border, and
+  anything below the body marker never prints at all. Keep the layout
+  ~520 pt wide and stop the frame rectangle a few pt above the body marker.
 - The asynchronous PDF write can complete only **after the process exits**
   when the print runs **without an explicit job**: on the same host, an
   in-process poll loop (`DELAY PROCESS` up to 25 s) never saw the file grow
