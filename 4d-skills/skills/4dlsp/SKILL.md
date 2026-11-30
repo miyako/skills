@@ -189,6 +189,19 @@ notes").
   property in the class (`property quotas : Object`). Details:
   `skills/4dform/references/form-concepts.md` ("Property Declarations and
   Compiler Warnings").
+- **Entity-class warnings in `--dataless` mode are model-not-loaded
+  noise, not defects.** Without the data model, the validator does not
+  know the entity base class, so every inherited member read on a
+  `<Dataclass>Entity.4dm` file -- `$this.save()`, `.drop()`, `.getKey()` --
+  reports `warning: The function or property save does not exist on type
+  cs.ChildrenEntity. (550.2)`, and form-object dataSources referencing
+  entity attributes report `Undeclared property`. The class header
+  (`Class extends Entity`) and the catalog are only loaded with the real
+  model, so validate those files in a run with `--dataless` **false**
+  (or treat these two warning families as expected noise and require a
+  negative control -- rerun a known-good file to confirm the noise
+  baseline -- before believing any warning). Measured on 21.2 LTS
+  (100691).
 
 ## Check-syntax command (project-wide)
 

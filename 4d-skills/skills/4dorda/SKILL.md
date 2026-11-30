@@ -219,6 +219,17 @@ Function get fullName() : Text
 
 * `Class extends Entity` (or `EntitySelection`, `DataClass`, `DataStore`)
   must match the parent class name exactly (case-sensitive).
+* **Forgetting the `Class extends Entity` first line fails at runtime, per
+  dataclass, and the failure hides itself.** Every entity member call on
+  that dataclass (`$e.save()`, `$e.drop()`, computed getters read from a
+  form) raises `Unknown member method` (-10729), while dataclasses
+  **without** any class file keep working -- so a form that saves a
+  Classes entity fine and then fails to save a Children entity looks like
+  a data or locking problem, not a class-header problem. The 4dlsp
+  validator does flag it ("looks like a data model class but doesn't
+  extend the appropriate superclass") -- run `4dlsp` on new entity class
+  files instead of trusting the first headless run. Measured on 21.2 LTS
+  (100691).
 * A computed attribute is read like a stored one, including in forms
   (`Form.employee.fullName`). In `query()` and `orderBy()` it works but is
   evaluated sequentially unless the class also implements

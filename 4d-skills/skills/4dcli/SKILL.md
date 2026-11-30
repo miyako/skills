@@ -1104,6 +1104,21 @@ applies to it too):
   choice where it works -- it is platform independent and sandboxed.
 * A page number below 1 is clamped to 1.
 * The parent directory of the output path is created if missing.
+* **One separator per field, even when a middle segment is empty.** With
+  `dialog_screenshot_with_data`, an empty `factory` must be encoded as
+  `Form:1:lang::/out.png` (two consecutive colons), **not**
+  `Form:1:lang:::/out.png` (three): the extra separator creates an
+  additional empty segment, the rejoin shifts, and the path arrives as
+  `:/out.png` with a **leading colon**. `File()` still accepts the
+  colon-prefixed value (it looks like an HFS-style partial path), so the
+  run proceeds normally -- and then fails late and confusingly in the
+  chain's `WRITE PICTURE FILE`, which retries for tens of seconds and
+  dies with error 8 `文字列型の引数が必要です` ("a string argument was
+  required") without writing the file (or, without an error handler,
+  pops a 保存 save panel). When a capture silently produces no PNG,
+  trace the actual path value (`CaptureTrace("path=["+$path+"]")`) before
+  suspecting the screenshot commands themselves. Measured on 21.2 LTS
+  (100691).
 
 The other three entry points -- `project_form_to_image`,
 `print_form_to_file` and `run_project_form` (which needs `4D`, see the
@@ -1182,6 +1197,23 @@ Further measured print-layer behaviour on the same host:
   the data file instead. Wait for the previous capture's process to exit
   (and check with `lsof`) before starting the next one against the same
   data file. Measured on 21.2 build 21.100711.
+- The dirty state outlives the journal: a GUI `4D` killed with SIGTERM
+  (or SIGKILL) leaves its **WebViewerCEF helper processes alive**, and
+  after a few such kills the next GUI launches hang on unrelated modal
+  dialogs (data-file prompt, a 保存 save panel, even a シンタックスエラー
+  dialog for code that compiles) or crash outright with SIGSEGV --
+  `EXC_BAD_ACCESS / KERN_INVALID_ADDRESS at 0x0` on a `WebViewerCEF`
+  thread in `~/Library/Logs/DiagnosticReports/4D-*.ips`. The fix between
+  capture runs: kill the leftover `MacOS/4D` and WebViewerCEF processes
+  **matched on your project's path** (other sessions on the same desktop
+  run their own 4D projects; a bare `pkill 4D` kills theirs), then clear
+  the regenerable caches: `rm -rf ~/Library/Application\ Support/4D/CEF139_cache*`.
+  Concurrent 4D GUI instances from parallel sessions also contend over
+  the shared `~/Library/Application Support/4D` preferences and CEF
+  caches, which produces the same hang-on-random-dialog symptoms even
+  when every process is healthy -- give each capture a retry loop and
+  verify the output file exists instead of trusting the exit code.
+  Measured on 21.2 LTS (100691).
 - The `Form` object does not exist in a `--startup-method` context (assigning
   `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
   command line, `FORM LOAD` the form first, which creates a `Form` context.
