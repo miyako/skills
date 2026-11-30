@@ -312,7 +312,7 @@ Common attributes on `<field>`:
 - `autogenerate="true"`: Auto-generate value (for UUID primary keys)
 - `not_null="true"`: Reject NULL values
 - `never_null="true"`: Map NULL to blank/zero (4D language compatibility)
-- `store_as_UUID="true"`: Store Alpha field as UUID format
+- `store_as_UUID="true"`: Store Alpha field as UUID format (breaks the Analyzer's ORDA relation resolution -- see Primary Keys)
 - `outside_blob="true"`: Store data outside the record file
 - `hide_in_REST="true"`: Hide from REST/ORDA exposure
 
@@ -332,9 +332,19 @@ for disposable fixtures.
 
 **UUID PK (alternative):**
 ```xml
-<field name="ID" uuid="{UUID}" type="10" limiting_length="255" unique="true" autogenerate="true" store_as_UUID="true" not_null="true" id="1"/>
+<field name="ID" uuid="{UUID}" type="10" limiting_length="255" unique="true" autogenerate="true" not_null="true" id="1"/>
 <primary_key field_name="ID" field_uuid="{UUID}"/>
 ```
+
+Do not add `store_as_UUID="true"` to the text PK: with it present the 4D
+Analyzer reports `The property <relationName> is unexpected` for **every**
+ORDA relation access -- false positives (the relations still work at
+runtime, but every validation pass drowns in them). Bisected on 21.2 LTS
+(build 100694): the attribute alone triggers it; the same field without
+`store_as_UUID` resolves relations cleanly. Also note that
+`autogenerate="true"` on a text PK does **not** auto-fill a UUID at runtime
+-- set ids in code with `Generate UUID`, which returns 32 hex characters
+without hyphens on 21.2.
 
 The UUID PK works for storage and ORDA access, but on 4D 21.2 a
 `<relation>` whose endpoint is such a field is **silently dropped** at
