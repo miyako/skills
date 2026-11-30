@@ -102,6 +102,27 @@ The JSON to start from is the "Starting Skeleton" in
 
 - **`detailScreen`**: a detail form for screen display (used for both project forms and table input forms).
 - **`listScreen`**: a list form for screen display (used for table output forms). Includes markers (`markerHeader`, `markerBody`) to define header/body row heights.
+- **`detailPrinter`** / **`listPrinter`**: printer forms (table input/output forms used for printing).
+
+### Markers (print areas)
+
+`markerHeader`, `markerBody`, `markerFooter` and `markerBreak` are optional
+integer properties at the form root (pixel offsets from the top; the schema
+also accepts arrays of offsets for repeated markers). They define the
+header/detail/footer areas that the print engine and list display use.
+
+**A printer form without markers prints blank pages.** The detail area of a
+`detailPrinter` table form defaults to zero height when no `markerBody` is
+declared: `Print form([Table]; "Form")` then returns 0, and both
+`PRINT SELECTION` and the bundled `print_form_to_file` asset emit pages whose
+content stream is just `q Q` -- valid page geometry (`MediaBox`, page count,
+fonts referenced) with nothing drawn, and no error anywhere. Declaring
+`"markerHeader": 0, "markerBody": <page height>` so the detail area spans the
+page fixes it (measured on 21.2 LTS build 21.100691: the same form went from
+an 889-byte blank PDF to a 76 KB 13-page report). This silently-blank failure
+mode is easy to misdiagnose as a broken host print layer -- check the form's
+markers before blaming the environment, and verify printed output by
+rendering it, not by file size.
 
 ## Pages
 
