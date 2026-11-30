@@ -26,6 +26,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dlsp`](skills/4dlsp/SKILL.md) | `.4dm` validation, syntax check and code intelligence with `tool4d-lsp-stdio` |
 | [`4dlang`](skills/4dlang/SKILL.md) | Classic command and OOP class member lookup; documentation and forum search |
 | [`4dcli`](skills/4dcli/SKILL.md) | Running tool4d / 4D from the command line: tests, compile, form rendering; obtaining tool4d and digest-pinning exact builds; non-intrusive GUI capture (per-language, `formClass` and other-process windows) and helper-process cleanup on a shared desktop |
+| [`4dfmp12`](skills/4dfmp12/SKILL.md) | FileMaker source files (`.fmp12`, legacy `.fp3`/`.fp5`/`.fp7`): dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys |
 | [`4dtools`](skills/4dtools/SKILL.md) | Provisioning the helper binaries the other skills use |
 
 ### 4D development topics

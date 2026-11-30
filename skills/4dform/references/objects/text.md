@@ -41,6 +41,26 @@ names that respect display aliases (see Dynamic References below).
 
 The `text` property (string) holds the displayed content. This is a design-time value — there is no runtime data source binding.
 
+**The schema still accepts `dataSource` on a `text` object.** `formsSchema.json`
+validation passes when a text object carries `"dataSource": "Form.xxx"`, and 4D
+silently ignores it: the object renders its `text` property (usually empty), so
+a status line or audit line stays blank with no error (measured at runtime,
+21.2 LTS build 21.100691). To display a dynamic value, use a non-enterable
+`input` instead:
+
+```json
+{
+  "statusText": {
+    "type": "input",
+    "dataSource": "Form.statusText",
+    "dataSourceTypeHint": "text",
+    "enterable": false,
+    "borderStyle": "none",
+    "hideFocusRing": true
+  }
+}
+```
+
 ## Supported Properties (per JSON Schema)
 
 The text object's properties come from five sources in the schema:
