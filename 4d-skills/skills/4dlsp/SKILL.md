@@ -15,8 +15,10 @@ This skill validates 4D source code (`.4dm` files) using the 4D compiler
 via `tool4d-lsp-stdio`.
 
 Use this skill after generating or modifying `.4dm` files. The validation
-gives compiler-grade feedback from the real 4D engine -- do not rely on
-pattern matching or guesswork to verify 4D code.
+gives feedback from the real 4D engine -- do not rely on
+pattern matching or guesswork to verify 4D code. Note that the LSP does
+not run the compiled-mode type checker; see "Compiled-mode errors the
+LSP does not catch" below.
 
 ## When to use
 
@@ -277,6 +279,50 @@ only for real transport/protocol failures.
 - **`check-syntax`** -- check the whole project's syntax in one pass
   without listing every file; files are optional and only serve as an
   anchor document.
+
+### Compiled-mode errors the LSP does not catch
+
+Both `validate` and `check-syntax` are interpreter-grade. They do not
+run the compiled-mode type checker, and code that only the compiler
+rejects passes with 0 diagnostics. Verified on 4D 21 R5 (build 100189):
+a scratch method containing
+
+```4d
+$m:=$c.filter(Formula(Position("B"; This)>0))
+```
+
+reported 0 diagnostics from both commands, yet failed the real compiler
+with *"The result of the function is not compatible with the
+expression"* and *"This value cannot be passed as a parameter to this
+method or command"* -- `This` has no declared type inside an inline
+formula, so it cannot be passed to `Position`'s Text parameters. The
+documented collection-callback contract avoids the construct: the
+formula receives `$1` as an envelope object (`$1.value` is the element)
+and trailing member-function parameters as `$2`, `$3`, ...:
+
+```4d
+$m:=$c.filter(Formula($1.result:=($1.value=$2)); "B@")  // prefix match via @
+```
+
+For code that must survive a compiled build, compile in 4D Developer
+and read the compiler error file instead of trusting LSP diagnostics:
+
+1. Enable it once in `Project/Sources/settings.4DSettings`:
+
+   ```xml
+   <com.4d>
+       <compiler>
+           <options error_file="true"/>
+       </compiler>
+   </com.4d>
+   ```
+
+2. Compile; errors land in `Data/Logs/<project name>_errors.xml` with
+   one `<Method name="...">` block per failing method.
+
+A cheap smoke test without the GUI: open the project headlessly in
+compiled mode (`tool4d --opening-mode=compiled`); it only starts when
+the compiled build is loadable.
 
 ## Diagnostics scope
 
