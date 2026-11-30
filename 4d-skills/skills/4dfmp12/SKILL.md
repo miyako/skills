@@ -43,8 +43,17 @@ This skillset provisions `fmp2json` and `fmp2sqlite` (the formats agents
 consume); `fmp2excel` is not built. Provision both through `4dtools`
 (destination `tools/4dfmp12/`; Windows builds are x64-only). The upstream
 releases do not ship a binary for every platform -- if `4dtools` reports no
-artifact for this machine, build from source with `cargo build --release`
-and copy the two binaries into `tools/4dfmp12/`. Note that fmptools extracts
+artifact for this machine, build from source; fmptools is an autotools
+(C/Gettext) project, not Rust, so there is no `cargo` step:
+
+```sh
+git clone https://github.com/evanmiller/fmptools && cd fmptools
+./configure && make    # needs Gettext/intl (ABOUT-NLS); macOS: brew install gettext
+# the fmp2json / fmp2sqlite binaries land in the repository root
+cp fmp2json fmp2sqlite ../<project>/tools/4dfmp12/
+```
+
+Note that fmptools extracts
 tables only: pictures stored in container fields are not exported (their
 blocks can be reassembled from the file's fragments, but there is no
 supported CLI for it).

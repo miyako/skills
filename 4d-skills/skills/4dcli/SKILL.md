@@ -546,6 +546,12 @@ difference, because it normalises the project argument (`/tmp/x` arrives as
 `Macintosh HD:private:tmp:x`), so a forward-slash `--project` path passes
 every local test and fails only on Windows.
 
+On macOS the reverse trap is `--data`: a **relative** data-file path is not
+resolved against the working directory — tool4d fails with
+`Read-only file system` and tries to create a bogus `Project:Data:` path
+(observed on 21.2 LTS build 100695). Pass `--data` (and `--project`) as
+absolute paths.
+
 ### Do not ask 4D where its own files are
 
 `Application file` is empty under `tool4d`, so the natural
