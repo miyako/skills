@@ -84,6 +84,16 @@ command runs in a fresh shell; see "Pointing `4dlsp` at it" in
 A clean result proves nothing until the checker has reported a deliberate
 error once (negative control) on the same build.
 
+The reverse also holds: a reported error does not always prove the file is
+broken. On 21.2 LTS build 21.100691, one-shot `validate` repeatedly reported
+`Syntax error` for a method that ran successfully to completion under the
+same `tool4d`, with line numbers that drifted between runs (flagging
+different `var` declaration lines each time) while the identical declaration
+pattern in other methods of the same project validated clean. When a
+diagnostic contradicts a successful runtime run, re-check by running the
+method (or a copy of it under a different name) before rewriting correct
+code.
+
 Discovery finds a tool4d installed by the 4D Analyzer VS Code extension
 without configuration, but that copy may be older than the project (see
 above). A tool4d inside an installer folder is not matched by the

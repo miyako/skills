@@ -206,6 +206,7 @@ Thumbs.db
 /tools/4dlsp/
 /tools/4dlang/
 /tools/4dcli/
+/tools/4dfmp12/
 
 # Staged components (fetched artifact; see references/dependencies.md)
 /Components/
@@ -277,6 +278,11 @@ check these; each was found in a real demo:
 * **Indexes and trash.** Check `catalog.4DCatalog` indexes against what the
   code assumes (`4dcatalog`, "Vector index"); an index on a trashed table
   does nothing for the live one.
+* **FileMaker source files.** An `.fmp12` file shipped with or beside a
+  ported project is authoritative for schema and sample data -- extract it
+  instead of reconstructing from screenshots. The `4dfmp12` skill owns
+  this: provision `fmp2json`/`fmp2sqlite` via `4dtools` and verify the
+  port against the dump.
 * **Large tracked files.** GitHub warns at 50 MB and rejects at 100 MB;
   check generated data files before committing.
 

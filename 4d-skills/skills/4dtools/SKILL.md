@@ -26,12 +26,19 @@ Currently the release provides platform-specific builds of:
 * `4d-language-oop` (natural-language lookup service for the 4D object (OOP) language class reference)
 * `4d-catalog-diagram` (renders a 4D catalog as an interactive HTML diagram, SVG, or PNG)
 * `fourdform` (standalone `.4DForm` PNG previews; macOS 12+ and Windows 10+)
+* `fmp2json` / `fmp2sqlite` (FileMaker `.fmp12` table/record dumps; macOS
+  and Linux arm64/x64, Windows x64)
 
 `fourdform` is built from the pinned `vendor/4d-form` submodule in the
 same release workflow as the other tools. Its executable remains
 `fourdform`; `_fourdform-macos` is the workflow job ID, not a binary name.
 Windows builds use upstream `scripts/build-windows.ps1`. Use its
 dedicated verified installer below; Linux is unavailable.
+
+`fmp2json` and `fmp2sqlite` are built from the pinned `vendor/fmptools`
+submodule (upstream `evanmiller/fmptools`, static yajl/sqlite3/iconv), so
+the released binaries are self-contained. Windows builds use the MSYS2
+MinGW-w64 toolchain and are x64-only.
 
 These tools are implementation dependencies of the 4D skills. They are not
 themselves 4D skills.
@@ -63,6 +70,8 @@ is genuinely needed by more than one skill, install it directly under
 | `4d-language-oop` | `tools/4dlang/` | `4dlang` only |
 | `4d-catalog-diagram` | `tools/4dcatalog/` | `4dcatalog` only |
 | `fourdform` | `tools/4dform/` | `4dform` only; macOS 12+ or Windows 10+ |
+| `fmp2json` | `tools/4dfmp12/` | `4dfmp12` only; macOS/Linux arm64+x64, Windows x64 |
+| `fmp2sqlite` | `tools/4dfmp12/` | `4dfmp12` only; macOS/Linux arm64+x64, Windows x64 |
 
 `4d-language-classic` and `4d-language-oop` are natural-language lookup
 tools for the two 4D language subsets and are consumed together by the
@@ -297,7 +306,7 @@ For example, to provision `boon` for the `4dform` skill, set
 `4d-language-classic` or `4d-language-oop` for `4dlang`, set
 `DEST_DIR=tools/4dlang`. `4d-catalog-diagram` shares `4dcatalog`'s
 directory with `xmllint`, so it uses `DEST_DIR=tools/4dcatalog` as
-well.
+well. `fmp2json` and `fmp2sqlite` both use `DEST_DIR=tools/4dfmp12`.
 
 ### Windows (PowerShell)
 
@@ -327,8 +336,10 @@ Remove-Item $tmp
 
 As above, set `$destDir = "tools/4dform"` for `boon`,
 `$destDir = "tools/4dlsp"` for `tool4d-lsp-stdio`,
-`$destDir = "tools/4dcatalog"` for `4d-catalog-diagram`, or
-`$destDir = "tools/4dlang"` for `4d-language-classic`/`4d-language-oop`.
+`$destDir = "tools/4dcatalog"` for `4d-catalog-diagram`,
+`$destDir = "tools/4dlang"` for `4d-language-classic`/`4d-language-oop`,
+or `$destDir = "tools/4dfmp12"` for `fmp2json`/`fmp2sqlite` (run the
+recipe once per tool).
 
 ## Provisioning Multiple Tools
 
@@ -351,6 +362,10 @@ Common sets:
 - 4dlang needs: `4d-language-classic` (`tools/4dlang/4d-language-classic`,
   all platforms) and `4d-language-oop`
   (`tools/4dlang/4d-language-oop`, all platforms)
+- 4dfmp12 needs: `fmp2json` (`tools/4dfmp12/fmp2json`, all platforms) and
+  optionally `fmp2sqlite` (`tools/4dfmp12/fmp2sqlite`) when ad-hoc SQL
+  queries against the extracted records are useful. Provision these only
+  when a FileMaker source file is actually present in the project.
 
 ## Verification
 
@@ -366,6 +381,8 @@ tools/4dform/fourdform --help
 tools/4dlsp/tool4d-lsp-stdio --version
 tools/4dlang/4d-language-classic --help
 tools/4dlang/4d-language-oop --help
+tools/4dfmp12/fmp2json --help
+tools/4dfmp12/fmp2sqlite --help
 ```
 
 On Windows, append `.exe` and keep `fourdform`'s companion files installed:
@@ -379,6 +396,8 @@ On Windows, append `.exe` and keep `fourdform`'s companion files installed:
 & tools\4dlsp\tool4d-lsp-stdio.exe --version
 & tools\4dlang\4d-language-classic.exe --help
 & tools\4dlang\4d-language-oop.exe --help
+& tools\4dfmp12\fmp2json.exe --help
+& tools\4dfmp12\fmp2sqlite.exe --help
 ```
 
 A successful download is not sufficient. Treat installation as successful

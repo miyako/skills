@@ -1,0 +1,97 @@
+---
+name: 4dfmp12
+description: >
+  Read FileMaker Pro source files (.fmp12, and legacy .fp3/.fp5/.fp7) with
+  the fmptools CLI: dump every table's columns and records as JSON or SQLite
+  to recover the real schema, sample data and foreign keys of a FileMaker
+  solution. Use when porting a FileMaker project to 4D, surveying an
+  inherited project that ships a FileMaker source file, or verifying that a
+  port's schema and seeded data match the original.
+---
+
+# FileMaker Source Files (fmptools)
+
+## Scope
+
+This skill covers FileMaker Pro database files found in or beside a 4D
+project:
+
+* `*.fmp12` (FileMaker Pro 12 and later)
+* `*.fp3`, `*.fp5`, `*.fp7` (legacy formats, partial support)
+
+It does **not** cover 4D artifacts; use the owning skill for those
+(`4dcatalog`, `4dform`, ...). FileMaker layouts, scripts, value lists and
+relationships are **not** extracted -- only tables, columns and records.
+
+## Why
+
+When a FileMaker source file is available, it is authoritative. Do not
+reconstruct its schema or sample data from screenshots, string dumps or
+guesswork: extract it, then verify any port against the extraction. A
+reconstruction can silently diverge (missing rows, invented field types,
+misread free-text vs. fixed-value fields); a dump cannot.
+
+## Tool
+
+`fmptools` (https://github.com/evanmiller/fmptools, MIT) provides:
+
+* `fmp2json` -- dumps tables as JSON
+* `fmp2sqlite` -- dumps tables into a SQLite database
+* `fmp2excel` -- dumps tables into an Excel workbook
+
+This skillset provisions `fmp2json` and `fmp2sqlite` (the formats agents
+consume); `fmp2excel` is not built. Provision both through `4dtools`
+(destination `tools/4dfmp12/`; Windows builds are x64-only).
+
+## Usage
+
+```sh
+# JSON: a list of tables, each {name, columns: [{name}, ...], values: [...]}
+tools/4dfmp12/fmp2json "Source/HACCP管理.fmp12" /tmp/fmp.json
+
+# SQLite: queryable with the sqlite3 CLI
+tools/4dfmp12/fmp2sqlite "Source/HACCP管理.fmp12" /tmp/fmp.sqlite
+sqlite3 /tmp/fmp.sqlite ".tables"
+sqlite3 /tmp/fmp.sqlite "SELECT * FROM mHACCP;"
+
+# "-" writes JSON to stdout
+tools/4dfmp12/fmp2json "Source/HACCP管理.fmp12" -
+```
+
+File names may contain spaces and non-ASCII characters; quote them.
+
+## Interpreting the output
+
+* Table and column names are the FileMaker names, verbatim -- they may be
+  Japanese (`製造商品`, `モニタリング結果`) or follow FileMaker conventions.
+* `_kp_ID` columns are primary keys; `_kf_*ID` columns are foreign keys.
+  The suffix (`_kf_製品ID`) names the related table's occurrence.
+* FileMaker stores record-creation/modification timestamps and account
+  names as ordinary columns (e.g. `作成情報タイムスタンプ`); a port may
+  simplify these -- decide explicitly and record the decision.
+* Values are already decoded to UTF-8 (the tool handles FileMaker's SCSU
+  text encoding); no further transcoding is needed.
+* Empty repetitions, container fields and unstored calculations may come
+  through as `null` or be absent; do not infer UI behaviour from their
+  absence.
+
+## Verification workflow
+
+When porting a FileMaker solution to 4D:
+
+1. Extract with `fmp2json` (or `fmp2sqlite` for ad-hoc queries).
+2. Map each FileMaker table to its 4D table; record the mapping, including
+   field renames, in the port's documentation.
+3. Count records per table and compare against the port's seeded data --
+   both schema (types, free text vs. fixed value sets) and content.
+4. Rebuild the port's sample data from the dump, preserving the original
+   text verbatim (including typos) unless there is a reason not to.
+
+## Limitations
+
+* Layouts, scripts, value lists, custom functions, privileges and
+  relationships (beyond FK column naming) are not extracted. Reconstruct
+  UI behaviour from screenshots or a running FileMaker Pro install.
+* Encrypted or password-protected files cannot be read.
+* Legacy fp3/fp5/fp7 support is partial; verify the output against the
+  file's known row counts before relying on it.

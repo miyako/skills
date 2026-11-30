@@ -76,6 +76,8 @@ The `4dtools` skill currently provisions tools such as:
   PNG)
 - `fourdform` (static `.4DForm` to PNG reference previews, macOS/Windows
   arm64/x64; not real 4D runtime captures or native screenshots)
+- `fmp2json` / `fmp2sqlite` (FileMaker `.fmp12` table/record dumps for
+  ports and surveys; macOS/Linux arm64/x64, Windows x64)
 
 Individual skills specify which tools they require.
 
@@ -104,6 +106,7 @@ the group is in the name:
 | `.4DProject`, project layout, version detection, token suffixes, `.gitignore`, `menus.json`, component release tags / Dependency manager version rules, hosted CI release-pipeline failure triage | 4dproject | `skills/4dproject/SKILL.md` |
 | `.4DSettings` (settings) | 4dsettings | `skills/4dsettings/SKILL.md` |
 | `.4dm` validation / syntax check / LSP / MCP | 4dlsp | `skills/4dlsp/SKILL.md` |
+| `.fmp12` (and legacy `.fp3`/`.fp5`/`.fp7`) FileMaker source files: dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys | 4dfmp12 | `skills/4dfmp12/SKILL.md` |
 | 4D command / OOP class member lookup, doc and forum search | 4dlang | `skills/4dlang/SKILL.md` |
 | Running tool4d / 4D from the command line (tests, compile, render); obtaining tool4d and digest-pinning exact builds; background launch, PID-scoped window capture (never quit 4D by name or path), per-language / `formClass` / other-process window screenshots and helper-process cleanup on a shared desktop | 4dcli | `skills/4dcli/SKILL.md` |
 | Tool provisioning | 4dtools | `skills/4dtools/SKILL.md` |
