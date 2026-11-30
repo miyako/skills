@@ -723,6 +723,12 @@ form JSON:
 Without the `"method"` property, the `.4dm` file is orphaned and never invoked.
 Similarly, without `"events"`, the method won't receive any events even if wired.
 
+When editing a `.4DForm` with Python's `json` module, round-trip faithfully:
+`json.dump(data, fh, ensure_ascii=False, indent="\t")` and preserve the file's
+original trailing-newline state. `json.dump`'s default 2-space indent rewrites
+every line of the file -- the diff becomes unreadable and 4D re-serializes the
+whole form with tabs the next time it saves it.
+
 ## Project Compatibility Version
 
 The form is loaded by whichever 4D version opens the project, and that is
