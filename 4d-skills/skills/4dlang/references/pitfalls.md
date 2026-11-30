@@ -124,6 +124,12 @@ and to reading properties inside a preemptive process.
   When a compressed expression behaves unexpectedly, prefer explicit,
   readable code and verify it in the runtime rather than relying on
   over-optimised syntax.
+* A computed key holding a **member access** (`$map[$entity.fmUID]:=$entity.ID`)
+  runs fine in the tool4d interpreter but `tool4d-lsp-stdio validate`
+  rejects it (`Syntax error` at the assignment line, then cascading
+  `Missing trailer` / `Try without End try` errors). Copy the key into a
+  local first: `$key:=$entity.fmUID` then `$map[$key]:=$entity.ID`.
+  Measured on 21.2 LTS (100691).
 * Reading a property of an **undefined** property returns undefined;
   reading a property of a **Null** value raises an error. Guard with
   `#Null` (entity attributes: `skills/4dorda/SKILL.md`).
@@ -474,6 +480,7 @@ https://developer.4d.com/docs/Develop/processes
 | `For each ($t : Text; $nested)` | The loop variable's declared type must accept the **items**: iterating a nested collection — e.g. a collection whose items are themselves collections of `{type, value}` pairs — into a Text variable hangs the form process under a local `ON ERR CALL` handler and raises `[54] Argument types are incompatible` without one (tool4d 21.2 LTS 100694 reproduces the error headlessly). Declare the loop variable as `Collection` and iterate the inner pairs with an `Object` variable. A `.length` assertion passes while the iteration fails — assert structure, not just cardinality. |
 | Restoring an error handler | `ON ERR CALL($previous; ek local)` restores nothing if `$previous` was never assigned: an empty text removes the handler. Capture it first, `$previous:=Method called on error(ek local)`, then install yours. The analyzer reports no diagnostic for an unassigned `$previous`. Found by code review, not a measured run. |
 | `var` placement | A `var` inside an `If` or `For each` block compiles, but its scope is still the **whole method**, not the block: the "declarations must be at the top" rule forbids a redeclaration (the same name declared in two branches is a "Redefinition of variable"; `skills/4dmodernise/references/declarations.md`), not a declaration inside a block. Keep declarations at the top by convention, and do not diagnose a `var` inside a block as a syntax error. |
+| `#DECLARE(... -> $out : Object)` plus `var $out : Object` | The `->` return variable in `#DECLARE` is **already declared** by the declaration itself; a matching `var` line is a hard `Redefinition of the parameter` compile error. Same for a typed loop/entity variable re-declared in a second `Case` branch (see the `var` placement row). Measured on 21.2 LTS (100695). |
 
 ## Command Signatures Often Guessed Wrong
 
@@ -498,16 +505,18 @@ https://developer.4d.com/docs/Develop/processes
 | `DELETE INDEX(name)` on a catalog-defined index | Transient. The index disappears from `getIndexes()` for the session, but the catalog definition recreates it at the next database open (the index builder logs it "built" again). Deleting a runtime-created index is permanent. Measured on 21 R5 (100189). |
 | `Not($x)` for logical NOT | The `!` prefix is the **date literal** marker (`!2026-11-30!`), so `!$flag` is a type error, not a negation. There is no `!`/`NOT` operator on booleans in 4D code: write `Not($flag)`. Measured on 21.2 (100694). |
 | `Date("2026-11-30")` | Parses an ISO `YYYY-MM-DD` string directly -- no `Date from string` round trip needed. Measured on 21.2 (100694). |
+| `Date($x)` on a Null value | Runtime error **8** `An Alphanumeric argument was expected` — `Date()` does not accept Null, and entity attributes that are legitimately empty (e.g. an unset 完了日) hit it on real data. Guard first: `If ($x#Null)`. Measured on 21.2 LTS (100695). |
 | `TEXT TO DOCUMENT` / `Document to text` with a POSIX path | Fail with error **15** on absolute POSIX paths such as `/tmp/x.txt` -- the classic commands expect HFS-style paths. Use the File API instead: `File("/tmp/x.txt").setText($s)` / `.getText()`. Measured on 21.2 tool4d (100694). |
 | `Folder(fk temporary folder)` | Runtime error in tool4d headless runs. Use `Folder(Temporary folder; fk platform path)` -- and note the returned `platformPath` is an **HFS** path (`Macintosh HD:private:var:...`), so classic file commands fed with it fail too (see the POSIX row above). Measured on 21.2 tool4d (100694). |
 | `READ PICTURE FILE(path; pictureVar)` | Statement form with the path first; `PICTURE FROM FILE` is the function form (`$pic:=PICTURE FROM FILE(path)`). Measured on 21.2 (100694). |
 | `Get database parameter(User param value; $text)` as a bare statement | `Compile project` rejects it with `[This function has been called as a procedure]` -- the command is a function, so its return value must be captured even when the value arrives through the out parameter. Interpretation runs the bare form without complaint, so a headless self-test can pass every run and still fail to compile. Capture it: `$status:=Get database parameter(User param value; $text)`. Measured on 21 R5 (100189). |
-| `dataClass.count()` | **Does not exist.** Count with **`dataClass.getCount()`** (the ORDA `SELECT COUNT` equivalent -- verified against `.all().length`, same result, without materialising an entity selection), or `.query(...).length` when you need a filtered count. Calling `.count()` on a dataclass aborts with `[-10729] Unknown member method`; the 4dlsp validator does not flag it, and it also misses **undeclared variables** that 4D Developer's Check Syntax reports as hard errors (`The variable $L has not been explicitly declared`) -- run Check Syntax in the IDE for that class of mistake. Measured on 21.2 LTS (100695). |
+| `dataClass.count()` | **Does not exist.** Count with **`dataClass.getCount()`** (the ORDA `SELECT COUNT` equivalent -- verified against `.all().length`, same result, without materialising an entity selection), or `.query(...).length` when you need a filtered count. Calling `.count()` on a dataclass aborts with `[-10729] Unknown member method`; the 4dlsp validator does not flag it, and it also misses **undeclared variables** that 4D Developer's Check Syntax reports as hard errors (`The variable $L has not been explicitly declared`) -- run Check Syntax in the IDE for that class of mistake. Measured on 21.2 LTS (100695). (On build 100694 the LSP **does** emit warning 550.2 for `ds.X.count()` -- treat that warning as a real error, it looks like a false positive but is not.) |
 | `File.exists` / `File.size` / `File.delete` | **Properties, not methods** for the first two: `$file.exists` and `$file.size` (the call forms `$file.exists()` / `$file.size()` abort with `[-10729] Unknown member method`). Deleting a file is `$file.delete()` -- there is no `remove()` member. Measured on 21.2 LTS (100695). |
 | `var $x : Longint` | **Not a valid type keyword** in the modern `var` declaration: every such line is a parse-time `Syntax error` (4dlsp flags it, unlike undeclared variables which it misses). Use `var $x : Integer` -- in the new syntax `Integer` is the 4-byte integer; `Longint` survives only as the legacy `C_LONGINT` directive. Measured on 21.2 LTS (100695). |
 | `Localized string(name; param1; ...)` | The substitution-parameter signature does not exist on 21.2 LTS: passing more than the resource name fails to **parse** with `[58] A ")" was expected` (the interpreter rejects the extra arguments at token level, so the LSP-free runtime error appears wherever the line lives, e.g. a form method). Fill `{1}`/`{2}` placeholders yourself: `Replace string(Replace string(Localized string("Key"); "{1}"; $a); "{2}"; $b)`. Measured on 21.2 LTS (100695). |
 | `CANCEL DIALOG` | **Does not exist.** With a non-modal `DIALOG(form; data; *)`, the window closes automatically on a standard action or a call to the plain `CANCEL` / `ACCEPT` commands (4D docs, DIALOG). Caveat measured on 21.2 LTS (100695): `CANCEL` only targets the dialog when it runs in **form-related code** (an object method or the form method, e.g. an `On Clicked` or `On Close Box` branch). The same `CANCEL` executed in a worker via a later `CALL WORKER` message -- outside any form event context -- leaves the window open.
 | `Form cancelled` | **Does not exist** (FileMaker habit). Test the `OK` system variable instead: a blocking `DIALOG` sets `OK` to 1 on `ACCEPT` and 0 on `CANCEL`, so the accepted path is `If (OK = 1)` and the cancelled path `If (OK # 1)`. |
+| `Is Null date($d)` / `Is Undefined($x)` | **Not commands** -- both fail to parse (`Syntax error` in `validate`/`check-syntax`); they only look like members of the `Is null` / `Undefined` family. Test an empty date with `($d=!00/00/00!)` and undefined-ness with `Undefined($x)`. Measured on 21.2 LTS (100694). |
 
 The `ISO` format constants produce full date+time strings, so a value destined
 for an API that wants `YYYY-MM-DD` or `HH:MM:SS` needs a slice
@@ -516,6 +525,14 @@ Measured on 21 R5 (100176).
 
 ## Syntax
 
+* `End for each ($v)` with the variable trailer is **rejected inside a
+  project**: `tool4d-lsp-stdio validate` reports `Missing trailer` on the
+  `For each` line and `Syntax error` on the `End for each ($v)` line for
+  any file under `Project/Sources/`, regardless of the loop variable's
+  declared type. The identical file validates with 0 diagnostics when it
+  lives outside the project (e.g. `/tmp`), which makes the failure look
+  like a content problem when it is not. Write a bare `End for each`.
+  Measured on 21.2 LTS (100691).
 * 4D has **no line-continuation character**. A `\` at the end of a line is a
   syntax error, not a continuation: long calls such as a single
   `New object(...)` with many properties must stay on one line. Break the
