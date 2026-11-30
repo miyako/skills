@@ -2893,8 +2893,6 @@ jobs:
           retention-days: 5
 
   release:
-
-  release:
     needs:
       - jq-linux
       - jq-macos
