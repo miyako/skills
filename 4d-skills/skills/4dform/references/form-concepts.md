@@ -136,6 +136,18 @@ Size a one-record-per-page printer form to fit inside the printable area,
 not the paper, and count the output pages: more pages than records is the
 tell.
 
+**The horizontal margins clip too.** The same 18 pt margins apply on the
+left and right: with `PRINT FORM` the whole form is shifted by the margins
+and clipped to the printable window, so a form sized to the full A4 width
+(595 pt) only prints inside x ∈ [18, 577] -- the PDF page is still 595 pt
+wide, but a clip rectangle `18 … 577 … W n` in the content stream cuts
+everything beyond, with no error. A QR box at x 480-600 "printed" as a
+QR truncated on the right even though the embedded image was complete
+(verified by decoding the image out of the PDF); the visible page render
+would not scan. Keep right-edge objects inside x ≤ 577, then confirm by
+decoding/scanning the *rendered* page -- an intact embedded image says
+nothing about what the print clip leaves visible.
+
 ## Pages
 
 The `pages` array defines logical rendering layers.

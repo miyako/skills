@@ -422,7 +422,24 @@ https://developer.4d.com/docs/Develop/processes
 * JS strings handed to `WA Evaluate JavaScript` are JavaScript: argument
   separators are **commas**, not 4D semicolons. `makeQR('x'; 'M'; 4; 8)`
   fails with a syntax error and an empty result; `makeQR('x', 'M', 4, 8)`
-  works.
+  works. The failure is silent twice over: no error is raised anywhere and
+  `WA Evaluate JavaScript` just returns `""` -- and a refactoring that
+  touches the surrounding 4D code can reintroduce the semicolons, so test
+  the rendered output, not just the call.
+* **`WA Run offscreen area` works with the embedded engine when on-screen
+  areas do not.** On the same install whose form web areas never load under
+  CEF (first bullet), an offscreen area renders fine with the embedded
+  engine -- in the main process and inside a `CALL WORKER` process. It also
+  loads `file://` subresources (the raw HTML with `<script src>` works, no
+  inlining), and `WA Run offscreen area` returns the config object's
+  `result` directly, so a background render needs no window, no form and no
+  polling: set `url`, `onEvent` and `timeout`, evaluate the JS in the
+  callback on `On End URL Loading` into `This.result`, and read the return
+  value. Both configuration forms work -- the documented class instance
+  (`Function onEvent`) and a plain object with `Formula(project method)`;
+  when a class-configured area "fails", suspect the silent JS syntax error
+  above first (this project shipped the semicolon bug behind exactly that
+  wrong conclusion).
 
 ## Number Formatting, File API and Commands That Look Like Procedures
 
