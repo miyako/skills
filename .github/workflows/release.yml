@@ -2684,6 +2684,7 @@ jobs:
           file fmp2json fmp2sqlite
 
       - name: Smoke test
+        working-directory: vendor/fmptools
         run: |
           # Convert the bundled fp3 test file to JSON and SQLite.
           ./fmp2json test/data/fp3/government.FP3 /tmp/government.json
@@ -2861,6 +2862,7 @@ jobs:
           file fmp2json.exe fmp2sqlite.exe
 
       - name: Smoke test
+        working-directory: vendor/fmptools
         run: |
           ./fmp2json.exe test/data/fp3/government.FP3 government.json
           ./fmp2sqlite.exe test/data/fp3/government.FP3 government.sqlite
