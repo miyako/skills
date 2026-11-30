@@ -483,6 +483,24 @@ Reference: https://developer.4d.com/docs/FormEditor/pictures#dark-mode-pictures
 
 At runtime, 4D selects the light or dark image based on the form's current color scheme. This combines with the `@nx` convention: `icon_dark@2x.png` for high-resolution dark mode.
 
+### Pin the Form's Color Scheme
+
+The form-level `"colorScheme"` property (`"light"` or `"dark"`) decides which
+appearance 4D uses to style the form's native widgets and default text colours.
+When the property is absent, the form follows the **system** appearance. A form
+that hardcodes light fills (`#FFFFFF`, `#F5F5F7`, a coloured header band) but
+leaves `colorScheme` unset therefore breaks on a dark-mode desktop: buttons,
+dropdowns and uncoloured text render with dark-appearance defaults (white text,
+dark control fills) on top of the hardcoded light fills — white text on a white
+background, with no error anywhere.
+
+4D 21.2 LTS honours the property: with `"colorScheme": "light"` the same form
+renders dark-on-light under a dark system. Pin it on every form of a
+light-only design (verified by runtime captures and pixel histograms of the
+header band: with the pin the band region contains no dark text pixels).
+Designs that want both appearances need per-theme colours instead — see
+`skills/4dcss` (`prefers-color-scheme`, `automatic` values).
+
 ### CSS-Based Icon Switching
 
 You can also use CSS media queries to switch icons based on platform or color scheme:
