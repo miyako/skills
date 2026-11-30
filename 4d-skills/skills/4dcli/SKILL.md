@@ -1155,11 +1155,15 @@ Further measured print-layer behaviour on the same host:
   `Print form`, while full `4D --headless` wrote **0-byte** PDF files even
   after 25 s of in-process polling. Do not assume either side works; gate
   on the rendered PDF, and try `tool4d` first because it also quits itself.
-- The asynchronous PDF write can complete only **after the process exits**:
-  on the same host, an in-process poll loop (`DELAY PROCESS` up to 25 s)
-  never saw the file grow past 0 bytes, yet the 49 KB PDF was on disk a few
-  seconds after `tool4d` quit. Poll from the **shell** after the run ends,
-  not (only) inside the startup method.
+- The asynchronous PDF write can complete only **after the process exits**
+  when the print runs **without an explicit job**: on the same host, an
+  in-process poll loop (`DELAY PROCESS` up to 25 s) never saw the file grow
+  past 0 bytes, yet the 49 KB PDF was on disk a few seconds after `tool4d`
+  quit. Wrap the printing in `OPEN PRINTING JOB` ... `CLOSE PRINTING JOB`
+  and the picture changes completely: the destination file is **complete
+  the moment `CLOSE PRINTING JOB` returns** (measured on 21.2 LTS, 100695:
+  first poll already saw the full 11,661-byte file). Poll from the shell
+  only for the job-less style.
 - Killing a GUI-mode `4D` with `SIGTERM` leaves a dirty journal; the next
   **GUI** open then blocks on the integrate-journal prompt with no stdout
   and no startup method running (headless reports the error instead). Also,
