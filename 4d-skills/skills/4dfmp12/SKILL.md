@@ -113,6 +113,13 @@ When porting a FileMaker solution to 4D:
    both schema (types, free text vs. fixed value sets) and content.
 4. Rebuild the port's sample data from the dump, preserving the original
    text verbatim (including typos) unless there is a reason not to.
+5. Check the dump's dates against the port's "today-relative" screens. A
+   sample authored years earlier seeds today-based screens (a day-detail
+   view that opens on the current date, a month calendar) empty and makes
+   overdue lists either empty or all-inclusive. Shift every seeded date by
+   one offset — `Current date - SeedAnchorDate()`, the anchor being a
+   meaningful source date — so the demo is live on first launch, and assert
+   the shifted counterpart in the port's seed test.
 
 ## Limitations
 
