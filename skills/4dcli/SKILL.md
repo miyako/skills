@@ -1144,7 +1144,10 @@ Further measured print-layer behaviour on the same host:
 - Print jobs are non-blocking since 20 R4: the PDF file is written
   **asynchronously after** `CLOSE PRINTING JOB`. Quitting immediately after
   can leave the file missing or 0 bytes -- poll for the file (e.g. up to a
-  few seconds) before `QUIT 4D` or before reading it.
+  few seconds) before `QUIT 4D` or before reading it. When polling with
+  `File()`, mind the path type: `Create document`/`Document` return a
+  **platform path**, while `File()` defaults to `fk posix path` -- pass
+  `fk platform path` or the constructor raises an error right after the job.
 - `tool4d` runs with `Application info.headless` true and cannot drive the
   print layer -- use full `4D` for print verification.
 - The `Form` object does not exist in a `--startup-method` context (assigning
