@@ -49,6 +49,13 @@ tables only: pictures stored in container fields are not exported (their
 blocks can be reassembled from the file's fragments, but there is no
 supported CLI for it).
 
+The surveyed `.fmp12` usually belongs to the upstream author or the client.
+Keep it out of the published repository -- add its directory to the
+consumer's `.gitignore` and `git rm --cached` it if it was committed -- and
+attribute the original author in the port's README or About screen without
+implying endorsement. Committing the source file itself redistributes work
+you do not own.
+
 ## Usage
 
 ```sh
