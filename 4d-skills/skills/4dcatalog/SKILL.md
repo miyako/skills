@@ -529,6 +529,18 @@ Reference: https://developer.4d.com/docs/ORDA/dsmapping
 
 For agent-generated projects, use only `format="text"` (skip RTF).
 
+### 4D Rewrites the Catalog on Every GUI Open
+
+When the project is opened in the 4D design environment, 4D re-serialises
+`Project/Sources/catalog.4DCatalog` (and `catalog_editor.json`) in its own
+canonical form: XML comments are stripped, indentation and attribute order
+are normalised. The element inventory is preserved -- verify once by
+comparing the `(element, uuid)` multiset before and after -- but anything
+stored *only* in catalog comments is lost for good. Keep documentation in
+the README (or a schema diagram), not in catalog comments, and commit the
+canonical rewrite after the first GUI open so the working tree does not
+look permanently dirty. Measured on 4D 21.2 (100711).
+
 ## Modifying an existing catalog
 
 When modifying a `.4DCatalog`:
