@@ -109,59 +109,22 @@ and to reading properties inside a preemptive process.
 * Keys written in a `{}` literal must be valid identifiers (start with a
   letter, `_` or `$`; no spaces, dashes or dots). For other names use
   `New object("first name"; $v)` or `$o["first name"]:=$v`.
-* One user's runtime observation: the direct computed-key assignment
-  `Form.timings[Form.indexedSearch ? "indexed" : "scan"]:=$elapsed` threw an
-  error. In the same context, both of these alternatives worked:
+* **Computed keys: prefer a local variable.** A computed-key assignment
+  whose key is a ternary (`Form.timings[Form.indexedSearch ? "indexed" : "scan"]:=$elapsed`)
+  threw an error in one runtime, and a key that is a **member access**
+  (`$map[$entity.fmUID]:=$entity.ID`) runs in the interpreter but
+  `tool4d-lsp-stdio validate` rejects it (`Syntax error` at the assignment,
+  then cascading `Missing trailer` / `Try without End try`). Neither shows
+  computed keys are generally broken; both are avoided by computing the key
+  first:
 
   ```4d
-  OB SET(Form.timings; Form.indexedSearch ? "indexed" : "scan"; $elapsed)
-
-  var $attr : Text:=Form.indexedSearch ? "indexed" : "scan"
-  Form.timings[$attr]:=$elapsed
+  var $key : Text:=Form.indexedSearch ? "indexed" : "scan"
+  Form.timings[$key]:=$elapsed
+  // or: OB SET(Form.timings; $key; $elapsed)
   ```
 
-  This observation does not establish a general problem with computed keys.
-  When a compressed expression behaves unexpectedly, prefer explicit,
-  readable code and verify it in the runtime rather than relying on
-  over-optimised syntax.
-* A computed key holding a **member access** (`$map[$entity.fmUID]:=$entity.ID`)
-  runs fine in the tool4d interpreter but `tool4d-lsp-stdio validate`
-  rejects it (`Syntax error` at the assignment line, then cascading
-  `Missing trailer` / `Try without End try` errors). Copy the key into a
-  local first: `$key:=$entity.fmUID` then `$map[$key]:=$entity.ID`.
   Measured on 21.2 LTS (100691).
-* Reading a property of an **undefined** property returns undefined;
-  reading a property of a **Null** value raises an error. Guard with
-  `#Null` (entity attributes: `skills/4dorda/SKILL.md`).
-* Large inline literals (long text, big `{}` / `[]` blocks) can fail
-  silently: observed as the expression evaluating to Null once the source
-  exceeds roughly 32 KB in compiled mode. Keep data in a file under
-  `Resources/` and load it: `JSON Parse(File("/RESOURCES/data.json").getText())`.
-* Numeric object properties are always **Real**: `Value type($o.count)`
-  is `Is real` even for `New object("count"; 42)` or an integer parsed
-  from JSON. A guard such as `Value type($o.count)=Is longint` is never
-  true and silently skips its branch. Accept `Is real` (add `Is longint`
-  only for values that are not object properties) and check integrality
-  separately if it matters.
-* **Collections are 0-based**, while arrays are 1-based. `$c[0]` is the
-  first element, `$c.length` is the count, so the array idiom
-  `For ($i; 1; $c.length)` skips element 0 and then raises
-  `Index in collection is out of range (-10713)` on the final pass.
-  Iterate `For ($i; 0; $c.length-1)` or use `For each ($item; $c)`.
-* **Text values have no `.length` member.** `Form.log.length` (or
-  `$t.length`) compiles unnoticed and raises `[54] Argument types are
-  incompatible`-adjacent runtime errors — observed as `Object or Collection
-  Expected` in the GUI interpreter and as `[-9996] Stack is full (too much
-  recursion or nested calls)` under tool4d 21.2 LTS (100694), both pointing
-  at the same member access on a Text. Use the `Length(...)` command;
-  `.length` is valid on Collections and Objects only. In interpreted runs
-  the failure is position-dependent: `$s[$s.length-1]` is fine, but a
-  comparison such as `If ($top.length>60)` throws `[-10716] Object or
-  Collection Expected` (with an error handler swallowing it, the branch is
-  skipped and truncation silently never happens); the analyzer reports no
-  diagnostic either way (tool4d 21 R5, 100189). A headless smoke suite can
-  miss it entirely when the call lives in a form method (see the
-  GUI-vs-tool4d note below).
 * **A scalar `Blob` has no `.size` member.** `var $b : Blob` … `$b.size`
   compiles unnoticed and raises `[-10716] Object or Collection Expected` at
   runtime. Use the `Blob size($b)` command. A **`4D.Blob` object** (e.g. a
@@ -397,7 +360,7 @@ https://developer.4d.com/docs/Develop/processes
   the form (`CALL FORM($window; Formula(Pump))`) or read published state.
 * A GUI application started normally writes nothing to stdout, but **full
   `4D` launched from the CLI with redirected stdout does deliver
-  `LOG EVENT(Into system standard outputs; ...)`** -- the same grep-for-PASS
+  `LOG EVENT(6; ...)` (the numeric form of `Into system standard outputs`, see the Check Syntax row below)** -- the same grep-for-PASS
   harness that works with `tool4d` works for GUI-only paths (web areas,
   printing). Measured on 21.2 LTS (100691), `4D ... > run.log 2>&1`. For a
   packaged application the harness can only observe files the code writes
@@ -448,8 +411,8 @@ https://developer.4d.com/docs/Develop/processes
   touches the surrounding 4D code can reintroduce the semicolons, so test
   the rendered output, not just the call.
 * **`WA Run offscreen area` works with the embedded engine when on-screen
-  areas do not.** On the same install whose form web areas never load under
-  CEF (first bullet), an offscreen area renders fine with the embedded
+  areas do not.** On an install whose form web areas never load under
+  CEF (see the first bullet of this section), an offscreen area renders fine with the embedded
   engine -- in the main process and inside a `CALL WORKER` process. It also
   loads `file://` subresources (the raw HTML with `<script src>` works, no
   inlining), and `WA Run offscreen area` returns the config object's
@@ -458,9 +421,8 @@ https://developer.4d.com/docs/Develop/processes
   callback on `On End URL Loading` into `This.result`, and read the return
   value. Both configuration forms work -- the documented class instance
   (`Function onEvent`) and a plain object with `Formula(project method)`;
-  when a class-configured area "fails", suspect the silent JS syntax error
-  above first (this project shipped the semicolon bug behind exactly that
-  wrong conclusion).
+  when a class-configured area "fails", suspect the silent JS comma/semicolon
+  syntax error above first.
 
 ## Number Formatting, File API and Commands That Look Like Procedures
 
@@ -471,9 +433,8 @@ https://developer.4d.com/docs/Develop/processes
 | `String(value; format; separator)` | Not an overload: the third argument is not a decimal-separator argument, and this call fails compilation with `At least one parameter type does not match the prototype(s) of the function "String"` plus `Invalid constant type : Alphanumeric`. |
 | `String(n; "&x")` | Already returns the `0x` prefix, zero-padded to four digits: `String(81; "&x")` is `0x0051`. Prepending `"0x"` yourself prints `0x0x0051`. Measured on 21 R5 (100175). |
 | `String(n; "#,##0")` | Every `#` group of a thousands-separator picture must have **three** digits: `"###,##0"` and `"###,###,##0"` format every magnitude correctly, but `"#,##0"` returns `<<<<<` once the value reaches 10,000 (`2,300` still formats, `25,300` does not). The same pictures in a form object's `numberFormat` property fail the same way on screen. Found by extracting the text of a printed PDF with PDFKit (`doc.page(at:i)?.string`) after the on-screen version showed `<<<<<`; confirmed with a headless probe over candidate pictures. Measured on tool4d 21.2 (100691). |
-| `Print form(form; formData)` on a plain form | Without a marker pair the command prints only the area between the form's Header and Detail **marker lines** — on an ordinary form (no print markers) that area is empty and the print job produces a blank page (a 32-byte PDF). Print the whole form with the section syntax: `Print form(form; formData; 0; formHeight)` (areaStart/areaEnd in pixels). Inside `OPEN PRINTING JOB` do **not** end with `PAGE BREAK` — `CLOSE PRINTING JOB` prints the last page, and an extra break adds a blank one. The PDF destination itself works headless: `SET PRINT OPTION(Destination option; 3; $path)` + `OPEN PRINTING JOB` in tool4d writes a real PDF with no printer attached. Measured on tool4d 21.2 (100691). |
-| `Select document(...)` as a statement | It is a **function** (signature `Select document(...) : Text`): always assign the result; a bare statement call is wrong. |
-| `Select document(...)` result | Returns Text, not a number: `Value type($r)=Is real` is never true and silently skips the whole branch. The text is empty on Cancel, so use `If ((OK=1) & ($r#""))`; it is the file **name** only, so build the `File` from `DOCUMENT` as described in the path section above. With multiple selection test `Size of array($paths)>0`. With `options=0` the dialog is a plain **open** dialog (existing files only); a Save-as dialog with an editable file name field needs the `File name entry` (32) option, the `directory` parameter then carries the **suggested file name** only (e.g. `"Report.pdf"`, no path) and the dialog keeps its own default folder. Even in save mode the result stays the name only — the full access path is in the `Document` system variable. |
+| `Print form(form; formData)` on a plain form | Without markers the command prints only the area between the form's Header and Detail **marker lines** — on an ordinary form (no print markers) that area is empty and the print job produces a blank page (a 32-byte PDF). Either declare `markerHeader`/`markerBody` on the form (see `4dform` form-concepts, "Markers") or print the whole form with the section syntax: `Print form(form; formData; 0; formHeight)` (areaStart/areaEnd in pixels). Inside `OPEN PRINTING JOB` do **not** end with `PAGE BREAK` — `CLOSE PRINTING JOB` prints the last page, and an extra break adds a blank one. The PDF destination itself works headless: `SET PRINT OPTION(Destination option; 3; $path)` + `OPEN PRINTING JOB` in tool4d writes a real PDF with no printer attached. Measured on tool4d 21.2 (100691). |
+| `Select document(...)` | A **function** returning Text (`Select document(...) : Text`): always assign the result; a bare statement call is wrong. The text is empty on Cancel, so test `If ((OK=1) & ($r#""))`, not `Value type($r)=Is real` (never true, silently skips the branch). It is the file **name** only; build the `File` from `DOCUMENT` as described in the path section above. With multiple selection test `Size of array($paths)>0`. With `options=0` the dialog is a plain **open** dialog (existing files only); a Save-as dialog with an editable name field needs the `File name entry` (32) option, and `directory` then carries only the **suggested file name** (e.g. `"Report.pdf"`, no path). Even in save mode the full access path is in the `Document` system variable. |
 | `OPEN URL($fullPath)` | Accepts a full file path (not only http URLs) and opens the document in the OS default viewer — on macOS a generated PDF opens in Preview. Better success feedback after generating a file than an `ALERT` quoting the path. Pass the POSIX path as returned by the print/`Document` workflow. |
 | `Min(a; b)` / `Max(a; b)` | Array commands. With two scalars, compilation fails as `Impossible to cast Real to Array<Variant>.` / `Invalid constant type : Real` — the diagnostics never mention `Min`. Compare with `math` operators or a user helper. In an **interpreted** headless run the picture is worse: the analyzer reports 0 diagnostics, `Min(2; 4)` throws a recoverable `[59] 4D was expecting a field or a variable or a parameter` (fatal without an error handler, swallowed to a silent `0` with one), and `Min($x; $y)` returns `0` with no error at all. Compute a scalar bound with `If`/`Else` instead. Measured on tool4d 21 R5 (100189). |
 | `collection.slice(from; to)` | `to` is the **exclusive end index**, not a count (same as JavaScript): `slice(0; 128)` returns 128 items but `slice(128; 128)` returns an empty collection. Batch with `slice($start; $start+$size)` or plain index arithmetic, never `slice($start; $size)`. |
@@ -525,7 +486,7 @@ https://developer.4d.com/docs/Develop/processes
 | Bare `return` without a declared return | A method that ends with `return True` / `return False` but has no `#DECLARE -> $ret : Type` runs fine interpreted and passes `tool4d-lsp-stdio validate` with 0 diagnostics -- but 4D 21 R5's IDE Check Syntax reports `\u30d1\u30e9\u30e1\u30fc\u30bf\u30fc $0 \u304c\u660e\u793a\u7684\u306b\u5b9a\u7fa9\u3055\u308c\u3066\u3044\u307e\u305b\u3093` ($0 is not explicitly defined) at **every** return statement, and the untyped result leaves callers unchecked: comparing it (`If (Save=False)`) or passing it as a parameter adds more Check Syntax errors to every call site. Declare the return (`#DECLARE -> $ok : Boolean`) and drop any same-named `var` -- the declared return variable must not be redeclared (see the redefinition pitfall). Measured on 21 R5 (100189) vs 21.2 LTS (100694). |
 | Ternary with command-call branches | `var $b : Boolean` + `$b:=(cond ? Confirm("a") : Confirm("b"))` passes the 21.2 LTS LSP but 4D 21 R5's IDE Check Syntax aborts the line with `\u5185\u90e8\u30a8\u30e9\u30fc\uff1a# 36` + `\u30b7\u30f3\u30bf\u30c3\u30af\u30b9\u30a8\u30e9\u30fc` (internal error #36, syntax error). Plain `If (cond) ... Else ... End if` checks clean on both. Measured on 21 R5 (100189) vs 21.2 LTS (100694). |
 | `PICTURE TO BLOB(picture; blob; type)` | The picture format is the **third** parameter, after the destination blob; writing the format string second (`PICTURE TO BLOB($pic; "image/png"; $blob)`) fails at runtime with `[59] 4D was expecting a field or a variable or a parameter` and the command silently produces nothing. `tool4d-lsp-stdio check-syntax` on 21.2 LTS (100694) passes the wrong order with 0 diagnostics; 21 R5 (100189) reports `Impossible to cast Text to Blob`. The codec accepts a MIME type (`"image/png"`) or an extension (`".gif"`); list the available ones with `PICTURE CODEC LIST`. Verified against developer.4d.com/docs/commands/picture-to-blob. |
-| `dataClass.count()` | **Does not exist.** Count with **`dataClass.getCount()`** (the ORDA `SELECT COUNT` equivalent -- verified against `.all().length`, same result, without materialising an entity selection), or `.query(...).length` when you need a filtered count. Calling `.count()` on a dataclass aborts with `[-10729] Unknown member method`; the 4dlsp validator does not flag it, and it also misses **undeclared variables** that 4D Developer's Check Syntax reports as hard errors (`The variable $L has not been explicitly declared`) -- run Check Syntax in the IDE for that class of mistake. Measured on 21.2 LTS (100695). (On build 100694 the LSP **does** emit warning 550.2 for `ds.X.count()` -- treat that warning as a real error, it looks like a false positive but is not.) |
+| `dataClass.count()` | **Does not exist.** Count with **`dataClass.getCount()`** (the ORDA `SELECT COUNT` equivalent -- verified against `.all().length`, same result, without materialising an entity selection), or `.query(...).length` when you need a filtered count. Calling `.count()` on a dataclass aborts with `[-10729] Unknown member method`; whether the LSP flags it depends on the build: 100695 reports nothing, 100694 emits warning 550.2 for `ds.X.count()` -- treat that warning as a real error. The LSP also misses **undeclared variables** that 4D Developer's Check Syntax reports as hard errors (`The variable $L has not been explicitly declared`), so run Check Syntax in the IDE for that class of mistake. Measured on 21.2 LTS (100694, 100695). |
 | `File.exists` / `File.size` / `File.delete` | **Properties, not methods** for the first two: `$file.exists` and `$file.size` (the call forms `$file.exists()` / `$file.size()` abort with `[-10729] Unknown member method`). Deleting a file is `$file.delete()` -- there is no `remove()` member. Measured on 21.2 LTS (100695). |
 | `var $x : Longint` | **Not a valid type keyword** in the modern `var` declaration: every such line is a parse-time `Syntax error` (4dlsp flags it, unlike undeclared variables which it misses). Use `var $x : Integer` -- in the new syntax `Integer` is the 4-byte integer; `Longint` survives only as the legacy `C_LONGINT` directive. Measured on 21.2 LTS (100695). |
 | `Localized string(name; param1; ...)` | The substitution-parameter signature does not exist on 21.2 LTS: passing more than the resource name fails to **parse** with `[58] A ")" was expected` (the interpreter rejects the extra arguments at token level, so the LSP-free runtime error appears wherever the line lives, e.g. a form method). Fill `{1}`/`{2}` placeholders yourself: `Replace string(Replace string(Localized string("Key"); "{1}"; $a); "{2}"; $b)`. Measured on 21.2 LTS (100695). |

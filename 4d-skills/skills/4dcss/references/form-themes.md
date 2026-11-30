@@ -300,10 +300,9 @@ If (FORM theme="LiquidGlass")
 End if
 ```
 
-> **Compare case-insensitively.** The value observed at runtime is
-> `"LiquidGlass"` with both words capitalised; older notes and examples
-> used `"liquidGlass"`. Verify the exact value on your build before
-> relying on `=`.
+> **Casing.** The value observed at runtime is `"LiquidGlass"` (both words
+> capitalised); older notes used `"liquidGlass"`. 4D's `=` on text is
+> case-insensitive, so either spelling matches, but write `"LiquidGlass"`.
 
 > **Prefer CSS over runtime detection** whenever possible. CSS media queries are declarative, automatic, and require no method code.
 

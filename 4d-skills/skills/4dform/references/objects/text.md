@@ -20,38 +20,11 @@ Text objects display labels, titles, instructions, and section headings. They ha
 no events, no method, and no data source binding. They cannot receive focus, cannot
 be edited, and do not participate in the tab order.
 
-A `dataSource` key present in the JSON is **silently ignored**: the object renders
-its static `text` and never evaluates the binding (verified on 21.2 LTS -- no
-schema error, no runtime error, just the static string). For a display value that
-code updates at runtime (a status line, a computed label), use a **non-enterable
-input** bound to `Form.xxx` instead of a text object.
-
-Like input (non-enterable), text objects support `textAngle` for orientation.
-Unlike input, text objects support a special syntax for embedding table and field
-names that respect display aliases (see Dynamic References below).
-
-## Basic Definition
-
-```json
-{
-  "myLabel": {
-    "type": "text",
-    "text": "Hello World!",
-    "left": 60,
-    "top": 160,
-    "width": 100,
-    "height": 20
-  }
-}
-```
-
-The `text` property (string) holds the displayed content. This is a design-time value — there is no runtime data source binding.
-
 **The schema still accepts `dataSource` on a `text` object.** `formsSchema.json`
 validation passes when a text object carries `"dataSource": "Form.xxx"`, and 4D
-silently ignores it: the object renders its `text` property (usually empty), so
-a status line or audit line stays blank with no error (measured at runtime,
-21.2 LTS build 21.100691). To display a dynamic value, use a non-enterable
+silently ignores it: the object renders its static `text` property (usually
+empty) and never evaluates the binding, so a status line or audit line stays
+blank with no schema or runtime error (measured on 21.2 LTS, 21.100691). To display a dynamic value, use a non-enterable
 `input` instead:
 
 ```json

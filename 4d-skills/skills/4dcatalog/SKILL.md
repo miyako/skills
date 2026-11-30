@@ -312,7 +312,7 @@ Common attributes on `<field>`:
 - `autogenerate="true"`: Auto-generate value (for UUID primary keys)
 - `not_null="true"`: Reject NULL values
 - `never_null="true"`: Map NULL to blank/zero (4D language compatibility)
-- `store_as_UUID="true"`: Store Alpha field as UUID format (breaks the Analyzer's ORDA relation resolution -- see Primary Keys)
+- `store_as_UUID="true"`: Store Alpha field as UUID format (avoid on a primary key -- see Primary Keys)
 - `outside_blob="true"`: Store data outside the record file
 - `hide_in_REST="true"`: Hide from REST/ORDA exposure
 
@@ -346,13 +346,11 @@ runtime, but every validation pass drowns in them). Bisected on 21.2 LTS
 -- set ids in code with `Generate UUID`, which returns 32 hex characters
 without hyphens on 21.2.
 
-The UUID PK works for storage and ORDA access, but on 4D 21.2 a
-`<relation>` whose endpoint is such a field is **silently dropped** at
-import (see [When 4D refuses the catalog](#when-4d-refuses-the-catalog)):
-only longint endpoints carry declared relations. If the schema needs
-relations and external UUID strings at the same time, prefer the longint
-PK plus a plain Text column for the original UUID, and resolve foreign
-keys in the import code.
+The UUID PK works for storage and ORDA access, but a `<relation>` with such
+an endpoint is silently dropped on 4D 21.2, so it suits only tables with no
+declared relations. For both relations and external UUID strings, use the
+longint PK plus a plain Text column, as described in
+[When 4D refuses the catalog](#when-4d-refuses-the-catalog).
 
 ## Journaling and Disposable Probes
 
@@ -511,11 +509,8 @@ Reference: https://developer.4d.com/docs/ORDA/dsmapping
 
 **Important:**
 - The foreign key field must be the **same type** as the primary key it
-  references -- and on 4D 21.2 both must be **longint**: an Alpha endpoint
-  with `store_as_UUID="true"` or `autogenerate="true"` makes the importer
-  silently drop the relation (no dialog, no log), and Text (type 14) or
-  plain Alpha fields cannot be primary keys at all (data-file creation
-  fails with "Wrong field type")
+  references -- and on 4D 21.2 both must be **longint** (see
+  [When 4D refuses the catalog](#when-4d-refuses-the-catalog))
 - Always create an **index on the foreign key field** (Cluster B-tree
   `type="3"` is ideal)
 - `kind="source"` = Many side (foreign key), `kind="destination"` = One

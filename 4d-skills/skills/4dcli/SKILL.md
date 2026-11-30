@@ -1168,7 +1168,7 @@ same code: a 76 KB 13-page report). See
 detail. Gate any print verification on rendered content (render the PDF to
 an image and check it is not single-colour), not on the file existing.
 
-Further measured print-layer behaviour on the same host:
+Further measured print-layer behaviour (macOS arm64, 21.2 LTS):
 
 - `SET PRINT OPTION(Destination option; ...)` must run **before**
   `OPEN PRINTING JOB`; changing the destination inside an open job fails with
@@ -1178,35 +1178,36 @@ Further measured print-layer behaviour on the same host:
   combinable flags. With a programmatic PDF destination, `>` raised error 81;
   `*` is the right choice when `SET PRINT OPTION` already configured the
   output.
-- Print jobs are non-blocking since 20 R4: the PDF file is written
-  **asynchronously after** `CLOSE PRINTING JOB`. Quitting immediately after
-  can leave the file missing or 0 bytes -- poll for the file (e.g. up to a
-  few seconds) before `QUIT 4D` or before reading it. When polling with
-  `File()`, mind the path type: `Create document`/`Document` return a
-  **platform path**, while `File()` defaults to `fk posix path` -- pass
-  `fk platform path` or the constructor raises an error right after the job.
-- `tool4d` runs with `Application info.headless` true and cannot drive the
-  print layer -- use full `4D` for print verification.
-  **Counter-measured on 21.2 LTS (100695), macOS arm64:** the roles were
-  inverted there -- `tool4d` printed a valid, data-bearing PDF through
-  `Print form`, while full `4D --headless` wrote **0-byte** PDF files even
-  after 25 s of in-process polling. Do not assume either side works; gate
-  on the rendered PDF, and try `tool4d` first because it also quits itself.
-- **Fit the form inside the printable area.** `Print form` clips at the
-  driver's imageable area (measured on 21.2 LTS, 100695: an A4 sheet printed
-  to PDF clips to x 18..577, y 95..824 -- the margins are asymmetric). A
-  form built at full paper size (595 pt wide) loses its right border, and
-  anything below the body marker never prints at all. Keep the layout
-  ~520 pt wide and stop the frame rectangle a few pt above the body marker.
-- The asynchronous PDF write can complete only **after the process exits**
-  when the print runs **without an explicit job**: on the same host, an
-  in-process poll loop (`DELAY PROCESS` up to 25 s) never saw the file grow
-  past 0 bytes, yet the 49 KB PDF was on disk a few seconds after `tool4d`
-  quit. Wrap the printing in `OPEN PRINTING JOB` ... `CLOSE PRINTING JOB`
-  and the picture changes completely: the destination file is **complete
-  the moment `CLOSE PRINTING JOB` returns** (measured on 21.2 LTS, 100695:
-  first poll already saw the full 11,661-byte file). Poll from the shell
-  only for the job-less style.
+- **When the PDF is complete.** Print jobs are non-blocking since 20 R4.
+  Inside `OPEN PRINTING JOB` ... `CLOSE PRINTING JOB` the destination file is
+  **complete the moment `CLOSE PRINTING JOB` returns** (100695: the first poll
+  saw the full 11,661-byte file). Without an explicit job the write is
+  asynchronous and can finish only **after the process exits** (an in-process
+  `DELAY PROCESS` loop of 25 s never saw the file grow past 0 bytes, yet the
+  49 KB PDF was on disk shortly after `tool4d` quit): wrap printing in a job,
+  or poll from the shell. When polling with `File()`, mind the path type:
+  `Create document`/`Document` return a **platform path**, while `File()`
+  defaults to `fk posix path` -- pass `fk platform path`.
+- **`tool4d` versus full `4D` for printing is build-dependent.** `tool4d`
+  runs with `Application info.headless` true, and on one build it could not
+  drive the print layer. On 21.2 LTS (100694 and 100695) `tool4d` printed a
+  valid, data-bearing PDF through `Print form` (236 KB, photo and text),
+  while full `4D --headless` wrote **0-byte** files even after 25 s of
+  polling. Try `tool4d` first (it also quits itself), and gate on the
+  rendered PDF, not on file size.
+- **Margins, paper and printable area.** By default 4D applies the default
+  printer's dead margins and paper, which offset the form and clip whatever
+  reaches the edge (measured on 100695: A4 to PDF clips to x 18..577,
+  y 95..824, asymmetric). For the PDF destination call
+  `SET PRINTABLE MARGIN(0; 0; 0; 0)` and force the paper with
+  `SET PRINT OPTION(Paper option; 595; 842)` (points). Even then keep the
+  layout inside the printable area -- about 520 pt wide for A4, with the
+  frame rectangle a few pt above the body marker; anything below the body
+  marker never prints (see the markers section of
+  `skills/4dform/references/form-concepts.md`). Measured on 100694: a full-A4
+  form with default margins put its bottom object exactly on the page edge;
+  with zeroed margins and a 760 pt form the ink sat 51 pt from the right and
+  140 pt from the bottom edge.
 - Killing a GUI-mode `4D` with `SIGTERM` leaves a dirty journal; the next
   **GUI** open then blocks on the integrate-journal prompt with no stdout
   and no startup method running (headless reports the error instead). Also,
@@ -1215,26 +1216,10 @@ Further measured print-layer behaviour on the same host:
   the data file instead. Wait for the previous capture's process to exit
   (and check with `lsof`) before starting the next one against the same
   data file. Measured on 21.2 build 21.100711.
-- The `Form` object does not exist in a `--startup-method` context (assigning
-  `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
-  command line, `FORM LOAD` the form first, which creates a `Form` context.
-- **Margins and paper are the default printer's, not the form's.** By default
-  4D applies the printer's dead margins, which offset the form from the paper
-  origin and clip whatever reaches the paper edge (right/bottom borders cut
-  off in the PDF). For the PDF destination call
-  `SET PRINTABLE MARGIN(0; 0; 0; 0)` (0 = paper margins on every side) and
-  force the paper with `SET PRINT OPTION(Paper option; 595; 842)` -- the
-  width/height are in points and otherwise follow the default printer. Keep
-  the form inside the printable area anyway (see the markers section of
-  `skills/4dform/references/form-concepts.md`). Measured on 21.2 LTS
-  (100694): a full-A4 form printed with default margins put its bottom object
-  exactly on the page edge; with paper margins zeroed and the form at 760 pt,
-  the rendered ink sat 51 pt from the right and 140 pt from the bottom edge.
-- **`tool4d` printed fine on 21.2 LTS (100694)** -- `Print form` to a
-  `Destination option; 3` PDF produced a 236 KB one-page report with photo
-  and text. The "cannot drive the print layer" note above was measured on an
-  earlier build; re-test before trusting either way, and gate on rendered
-  content, not file size.
+- Outside a form context (e.g. a `--startup-method`) `Form` is readable but
+  read-only: assigning `Form.xxx` fails with error -10701 (see `skills/4dform`).
+  To exercise form-coupled logic from the command line, `FORM LOAD` the form
+  first, which creates a writable `Form` context.
 
 `project_form_to_image` renders the **static template**, so it never
 reflects `On Load` or any `Form.xxx` value. That is a property of
