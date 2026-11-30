@@ -678,7 +678,11 @@ method built a status-file path that nothing under test ever executed.
 * After a change to startup, also launch the real application once without
   `--startup-method` (and without `--skip-onstartup`) and check for the
   artifact it should create. A modal error dialog is invisible to a headless
-  gate: the process stays alive and the exit code is `0`.
+  gate: the process stays alive and the exit code is `0`. Concrete instance:
+  a suite that always passes `--skip-onstartup` never executes `On Startup`,
+  so a `Storage.x:=New object()` there (a shared-object write that needs
+  `Use...End use`, error `-10719`) passes every test and breaks the first
+  real launch. Measured on 21.2 (100694).
 
 ### Waiting on another process
 
@@ -1181,6 +1185,23 @@ Further measured print-layer behaviour on the same host:
 - The `Form` object does not exist in a `--startup-method` context (assigning
   `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
   command line, `FORM LOAD` the form first, which creates a `Form` context.
+- **Margins and paper are the default printer's, not the form's.** By default
+  4D applies the printer's dead margins, which offset the form from the paper
+  origin and clip whatever reaches the paper edge (right/bottom borders cut
+  off in the PDF). For the PDF destination call
+  `SET PRINTABLE MARGIN(0; 0; 0; 0)` (0 = paper margins on every side) and
+  force the paper with `SET PRINT OPTION(Paper option; 595; 842)` -- the
+  width/height are in points and otherwise follow the default printer. Keep
+  the form inside the printable area anyway (see the markers section of
+  `skills/4dform/references/form-concepts.md`). Measured on 21.2 LTS
+  (100694): a full-A4 form printed with default margins put its bottom object
+  exactly on the page edge; with paper margins zeroed and the form at 760 pt,
+  the rendered ink sat 51 pt from the right and 140 pt from the bottom edge.
+- **`tool4d` printed fine on 21.2 LTS (100694)** -- `Print form` to a
+  `Destination option; 3` PDF produced a 236 KB one-page report with photo
+  and text. The "cannot drive the print layer" note above was measured on an
+  earlier build; re-test before trusting either way, and gate on rendered
+  content, not file size.
 
 `project_form_to_image` renders the **static template**, so it never
 reflects `On Load` or any `Form.xxx` value. That is a property of
@@ -1627,7 +1648,12 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
 * Output format: JSON is easiest to parse; use `JSON Stringify($obj; *)`
   for pretty-printing.
 * `LOG EVENT(Into system standard outputs; $message)` prints to stdout,
-  the simplest way to get short results out of a headless run.
+  the simplest way to get short results out of a headless run. Output is
+  **buffered per process** and flushed when that process exits normally: a
+  worker's lines can appear after the main task's, and a run killed with
+  SIGKILL (or `QUIT 4D` while a worker is still writing) loses them. When a
+  run must prove a worker's progress, have the worker write to a file with
+  `File(...).setText(...)` instead of relying on stdout ordering.
 * Omit `--dataless` (see "Flags") only when a test must read or write records, and run
   it on a copy of the data file.
 * A run that opens the data file can rewrite it even when the method only

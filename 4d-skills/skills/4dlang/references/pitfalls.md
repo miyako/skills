@@ -496,6 +496,11 @@ https://developer.4d.com/docs/Develop/processes
 | `EXECUTE FORMULA(code)` | One statement per call. Multi-statement formula text (separated with `Char(Carriage return)` or line feeds) fails with `[48] Syntax error` although each statement succeeds alone; build state in the caller and share it through process or interprocess variables. Measured on 21 R5 (100189). |
 | `CREATE INDEX` on an already-indexed field | **Silent no-op.** Creating an index whose field/type combination the field already carries (for example a second B-tree on `Companies.companyName` next to a named `Companies_companyName`) raises no error, creates no index and changes `getIndexes()` not at all -- a `done` status after the call proves nothing. Verify the round trip by re-reading `getIndexes()` and looking for the new name. Measured on 21 R5 (100189). |
 | `DELETE INDEX(name)` on a catalog-defined index | Transient. The index disappears from `getIndexes()` for the session, but the catalog definition recreates it at the next database open (the index builder logs it "built" again). Deleting a runtime-created index is permanent. Measured on 21 R5 (100189). |
+| `Not($x)` for logical NOT | The `!` prefix is the **date literal** marker (`!2026-11-30!`), so `!$flag` is a type error, not a negation. There is no `!`/`NOT` operator on booleans in 4D code: write `Not($flag)`. Measured on 21.2 (100694). |
+| `Date("2026-11-30")` | Parses an ISO `YYYY-MM-DD` string directly -- no `Date from string` round trip needed. Measured on 21.2 (100694). |
+| `TEXT TO DOCUMENT` / `Document to text` with a POSIX path | Fail with error **15** on absolute POSIX paths such as `/tmp/x.txt` -- the classic commands expect HFS-style paths. Use the File API instead: `File("/tmp/x.txt").setText($s)` / `.getText()`. Measured on 21.2 tool4d (100694). |
+| `Folder(fk temporary folder)` | Runtime error in tool4d headless runs. Use `Folder(Temporary folder; fk platform path)` -- and note the returned `platformPath` is an **HFS** path (`Macintosh HD:private:var:...`), so classic file commands fed with it fail too (see the POSIX row above). Measured on 21.2 tool4d (100694). |
+| `READ PICTURE FILE(path; pictureVar)` | Statement form with the path first; `PICTURE FROM FILE` is the function form (`$pic:=PICTURE FROM FILE(path)`). Measured on 21.2 (100694). |
 | `Get database parameter(User param value; $text)` as a bare statement | `Compile project` rejects it with `[This function has been called as a procedure]` -- the command is a function, so its return value must be captured even when the value arrives through the out parameter. Interpretation runs the bare form without complaint, so a headless self-test can pass every run and still fail to compile. Capture it: `$status:=Get database parameter(User param value; $text)`. Measured on 21 R5 (100189). |
 | `dataClass.count()` | **Does not exist.** Count with **`dataClass.getCount()`** (the ORDA `SELECT COUNT` equivalent -- verified against `.all().length`, same result, without materialising an entity selection), or `.query(...).length` when you need a filtered count. Calling `.count()` on a dataclass aborts with `[-10729] Unknown member method`; the 4dlsp validator does not flag it, and it also misses **undeclared variables** that 4D Developer's Check Syntax reports as hard errors (`The variable $L has not been explicitly declared`) -- run Check Syntax in the IDE for that class of mistake. Measured on 21.2 LTS (100695). |
 | `File.exists` / `File.size` / `File.delete` | **Properties, not methods** for the first two: `$file.exists` and `$file.size` (the call forms `$file.exists()` / `$file.size()` abort with `[-10729] Unknown member method`). Deleting a file is `$file.delete()` -- there is no `remove()` member. Measured on 21.2 LTS (100695). |
@@ -538,3 +543,25 @@ Measured on 21 R5 (100176).
   raw `4DRT` alerts instead of reaching the test's `dump_on_err`. A method
   that installs its own handler should capture and restore the previous one
   with `Method called on error`. Measured on 21 R5 (100189).
+* An ORDA entity attribute that is **null** cannot be assigned to a typed
+  variable: `$name:=$entity.title` raises error -10718 *The 'null' value
+  cannot be assigned to destination variable* when the attribute is null
+  (an empty-string check never gets a chance to run). Guard with
+  `If ($entity.title#Null)` first. The same null surfacing as a plain value
+  breaks concatenations with error 15 and `Length()`/`String()` arguments
+  with error 59.
+* `Choose(cond; a; b)` **evaluates every argument**, not just the selected
+  one: `Choose($e.d=Null; ""; String($e.d))` still raises inside
+  `String($e.d)` when `$e.d` is null. Build nullable values with `If`/`Else`
+  into declared variables instead. Measured on 21.2 LTS (100694).
+* An **unknown constant passes check-syntax with zero diagnostics** and is
+  *undefined at runtime*: `FORM Event.code=On Double Click` compiles clean
+  (LSP `validate` and project-wide `check-syntax` both report nothing) but
+  `On Double Click` is not a constant — `String(On Double Click)` returns an
+  empty string under tool4d, so the comparison never matches and the handler
+  silently never runs. The real constant is `On Double Clicked` (code 13;
+  `On Clicked` is 4). The JSON event name in the form's `events` array drops
+  the `-ed` the other way: `"onDoubleClick"` ↔ constant `On Double Clicked`.
+  Measured on 21.2 LTS (100694): both spellings validate, only the `-ed`
+  spelling resolves. When an event handler "does nothing", print the constant
+  with `String()` in a headless probe before trusting a clean syntax check.

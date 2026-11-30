@@ -78,19 +78,19 @@ Function onEventStreamChat($chatCompletionsResult : cs.AIKit.OpenAIChatCompletio
         Else
             // Partial result — streaming chunk
             If ($chatCompletionsResult.choice#Null)
-                If ($chatCompletionsResult.choice.delta.text#"")
+                If ($chatCompletionsResult.choice.delta.content#"")
                     If (This._chatResult="")
                         If (Form#Null)
                             // First chunk: create new message bubble
-                            WA EXECUTE JAVASCRIPT FUNCTION(*; "chatMessages"; "addAssistantMessage"; *; $chatCompletionsResult.choice.delta.text)
+                            WA EXECUTE JAVASCRIPT FUNCTION(*; "chatMessages"; "addAssistantMessage"; *; $chatCompletionsResult.choice.delta.content)
                         End if
                     Else
                         If (Form#Null)
                             // Subsequent chunks: append to existing bubble
-                            WA EXECUTE JAVASCRIPT FUNCTION(*; "chatMessages"; "appendAssistantMessage"; *; $chatCompletionsResult.choice.delta.text)
+                            WA EXECUTE JAVASCRIPT FUNCTION(*; "chatMessages"; "appendAssistantMessage"; *; $chatCompletionsResult.choice.delta.content)
                         End if
                     End if
-                    This._chatResult:=This._chatResult+$chatCompletionsResult.choice.delta.text
+                    This._chatResult:=This._chatResult+$chatCompletionsResult.choice.delta.content
                 End if
             End if
         End if
@@ -284,7 +284,7 @@ For plain text form objects (not web areas), update the variable with accumulate
 
 ```4d
 // In the vision streaming callback (non-terminated events):
-This._visionResult:=This._visionResult+$chatCompletionsResult.choice.delta.text
+This._visionResult:=This._visionResult+$chatCompletionsResult.choice.delta.content
 If (Form#Null)
     Form.extractedDataArea:=This._visionResult
     var $start; $end : Integer
@@ -313,4 +313,79 @@ End if
                     │  - saves to DB on done    │
                     │  - updates Form state     │
                     └───────────────────────────┘
+```
+
+## Callback Execution Context (verified empirically, 4D 21.2 / AI Kit 21R4.2)
+
+The `onData`/`onTerminate` formulas do not run in the ordinary variable
+environment of the process that called `create()`:
+
+* They fire **only in worker processes** — a call made from a form object
+  method (worker 1) works; a call made headless must be wrapped in
+  `CALL WORKER` and that worker must stay alive until the callbacks fire.
+* Inside the callback, `Storage` resolves to the **component's** Storage,
+  not the host's. A component can hand the host a live reference to that
+  very object — a component method returning `Storage` — and writes from
+  either side are then immediately visible to the other.
+* The reliable cross-context channel is a **shared-object reference**,
+  never interprocess variables: capture a shared object into the callback
+  `Formula` (`Formula(StreamCB($1; $box))`) and hold the same reference in
+  the caller. Object references are context-independent, so callback writes
+  are visible immediately. By contrast, `<>xxx` written from the component
+  context becomes visible to the caller **only after the calling worker
+  exits** — interprocess variables cross the host/component boundary
+  unreliably and there is no good reason to use them.
+* The chunk payload field is `choice.delta.content` (not `delta.text`).
+
+Headless harness that works:
+
+```4d
+// main task
+var $box : Object
+$box:=New shared object("text"; ""; "done"; False)
+CALL WORKER("test-stream"; "StreamWorker"; $box)
+For ($i; 1; 600) // longer than the worker's own keepalive cap
+    If ($box.done)
+        $i:=1000
+    Else 
+        DELAY PROCESS(Current process; 30)
+    End if 
+End for 
+var $streamText : Text
+$streamText:=$box.text
+```
+
+```4d
+// StreamWorker (keepalive cap shorter than the main poll budget);
+// $box arrives as a parameter and is captured into the callback formulas
+#DECLARE($box : Object)
+$params.onData:=Formula(StreamCB($1; $box))
+$params.onTerminate:=Formula(StreamDone($box))
+$client.chat.completions.create($history; $params)
+For ($k; 1; 60) // 30 s: enough for a short completion, then exit
+    If ($box.done)
+        $k:=1000
+    Else 
+        DELAY PROCESS(Current process; 30)
+    End if 
+End for 
+```
+
+```4d
+// StreamCB — $box is captured by the formula; shared-object writes under
+// Use() are immediately visible to the caller holding the same reference
+#DECLARE($result : Object; $box : Object)
+If ($result.terminated)
+    Use($box)
+        $box.done:=True
+    End use
+Else 
+    If ($result.success)
+        If (($result.choice#Null) && ($result.choice.delta#Null) && ($result.choice.delta.content#Null))
+            Use($box)
+                $box.text:=$box.text+$result.choice.delta.content
+            End use
+        End if 
+    End if 
+End if 
 ```
