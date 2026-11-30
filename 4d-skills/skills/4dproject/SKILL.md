@@ -116,6 +116,7 @@ Feature gates used by other skills:
 | Fluent UI form theme | >= 21 R2 |
 | Liquid Glass form theme | >= 21 R3 |
 | `verticalAlign` and `padding*` on input and text objects; `OBJECT SET RGB COLORS` 4th parameter; coloured custom buttons | >= 21 R5 (`2150`) |
+| `borderStyle: "systemRounded"` on inputs; `Border System Rounded` constant | >= 21 R5 (`2150`) |
 | Any project in `.4DProject` form | >= v17 (version checks against older releases are dead code) |
 
 A newer 4D or `tool4d` can run a project with an older
