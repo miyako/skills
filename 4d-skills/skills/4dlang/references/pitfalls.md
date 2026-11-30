@@ -74,6 +74,11 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
   command) build a real URL:
   `"file://"+Convert path system to POSIX(File("/RESOURCES/...").platformPath)`
   (`platformPath` alone is HFS). Measured on 21.2 LTS (100691).
+* Feeding a bare path to `WA OPEN URL` fails **silently** on macOS — the
+  web area stays black with no error and no `onUrlLoadingError` event; the
+  URL must carry the protocol (`"file://"+$posixPath`, three slashes — the
+  POSIX path already starts with `/`). Details and the `$4d` bridge:
+  `skills/4dform/references/objects/webArea.md`.
 * Writes through a POSIX path are reliable on macOS; the "silent write
   failure" noted for `tool4d` applies to arbitrary locations, so prefer the
   database folder for evidence.
