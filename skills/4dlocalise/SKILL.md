@@ -135,6 +135,14 @@ the source in the English file):
 </xliff>
 ```
 
+4D resolves the displayed string from the **`<target>` of the current
+language's file** — verified by putting a Japanese `<target>` in the
+English file: every language then displayed Japanese, and
+`SET DATABASE LOCALIZATION("en")` reported `OK` 1 while still showing
+the Japanese text. Keeping `<target>` identical to `<source>` in the
+English file is not a convention only; a translated `<target>` there
+silently overrides the English strings.
+
 ## Referencing Strings
 
 | Where | Syntax |
@@ -213,6 +221,10 @@ data source becomes such an object. The same works for parallel lists
   rebuilt after the switch; keep the selected `index` and restore it.
 * Language codes use a dash (`"fr-ca"`), `.lproj` folders an underscore
   (`fr_ca.lproj`).
+* **Do not gate on `OK`.** Verified on 4D 21 R5 (build 100189): a switch
+  that demonstrably changed subsequent `Localized string` resolution
+  still set `OK` to 0 (`"ja"` on an en-current database), while a no-op
+  switch to the current language set `OK` to 1.
 * **Scope.** Without `*` the call applies to the host project **and every
   component**, in all processes; with `*` only to the project that called
   it. An in-app switch passes no `*` so components follow the UI.

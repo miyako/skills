@@ -254,7 +254,7 @@ All properties from the schema's `input` definition, with exact JSON keys and va
 
 Plus inherited from `objectCommon`: `top` (required), `left` (required), `width`, `height`, `bottom`, `right`, `sizingX` (`"move"`, `"grow"`, `"fixed"`), `sizingY` (`"move"`, `"grow"`, `"fixed"`), `class`, `visibility` (`"visible"`, `"hidden"`, `"selectedRows"`, `"unselectedRows"`).
 
-Plus inherited from `borderStyle`: `borderStyle` (`"system"`, `"none"`, `"solid"`, `"dotted"`, `"raised"`, `"sunken"`, `"double"`, `"custom"` (21 R5)).
+Plus inherited from `borderStyle`: `borderStyle` (`"system"`, `"systemRounded"` (21 R5), `"none"`, `"solid"`, `"dotted"`, `"raised"`, `"sunken"`, `"double"`, `"custom"` (21 R5)).
 
 Plus inherited from `drawingSpec`: `stroke` (color), `fill` (color).
 
@@ -925,11 +925,24 @@ The seven classic values render correctly in both the Form Editor and `FORM SCRE
 |-------|--------------|
 | `"none"` | No visible border — blends into the form background |
 | `"system"` | Platform-native field border (macOS: light inset bezel) |
+| `"systemRounded"` | macOS 26+ native rounded field border — new in 21 R5, see below |
 | `"solid"` | Thin single-line black border |
 | `"dotted"` | Thin dotted border |
 | `"raised"` | 3D raised/embossed effect (lighter top-left, darker bottom-right) |
 | `"sunken"` | 3D sunken/inset effect (opposite of raised) |
 | `"double"` | Double-line border |
+
+### System Rounded (`borderStyle: "systemRounded"`, 21 R5)
+
+`"systemRounded"` selects the rounded native field border that macOS 26
+(Tahoe) applications use. Facts verified at runtime on macOS 26 (arm64)
+with 4D 21 R5:
+
+- **It is a runtime style, not a picture.** `OBJECT SET BORDER STYLE(*; "myInput"; Border System Rounded)` applies it live; `OBJECT Get border style` reports it back as **8**. The numeric map is `None` 0, `Plain` 1, `Dotted` 2, `Raised` 3, `Sunken` 4, `Double` 5, `System` 6, `System Rounded` 8, `Custom` 9 — **7 is unused**.
+- **Fallback to System.** A multiline input with scroll bars enabled keeps the System (square) look even when `systemRounded` is selected — visible in the Form Editor and at runtime. Hide the scroll bars (`scrollbarVertical: "hidden"`) if the rounded look matters more than the scrollbar.
+- **Platform gating.** On Windows and on pre-Tahoe macOS the style renders like `"system"`; no error is raised. Keep the same JSON on every platform and gate the visual expectation, not the code.
+- **The built-in inset is not reported.** `OBJECT Get padding` returns only the declared `padding*` properties (all 0 when none are set), not the inset the rounded field draws by itself. Declare `paddingLeft` explicitly when placing an icon inside the field (a Finder-style search field uses `paddingLeft: 24` for a 16px magnifying glass at `left+8`).
+- **CSS.** `borderStyle: systemRounded;` is valid in stylesheets. Pair it with `form-theme` media queries so the same class stays classic on older macOS — see `skills/4dcss/references/form-themes.md`, "Input border style".
 
 ### Corner Radius (`borderRadius`)
 
