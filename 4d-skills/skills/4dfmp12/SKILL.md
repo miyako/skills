@@ -43,11 +43,28 @@ This skillset provisions `fmp2json` and `fmp2sqlite` (the formats agents
 consume); `fmp2excel` is not built. Provision both through `4dtools`
 (destination `tools/4dfmp12/`; Windows builds are x64-only). The upstream
 releases do not ship a binary for every platform -- if `4dtools` reports no
-artifact for this machine, build from source with `cargo build --release`
-and copy the two binaries into `tools/4dfmp12/`. Note that fmptools extracts
+artifact for this machine, build from source; fmptools is an autotools
+(C/Gettext) project, not Rust, so there is no `cargo` step:
+
+```sh
+git clone https://github.com/evanmiller/fmptools && cd fmptools
+./configure && make    # needs Gettext/intl (ABOUT-NLS); macOS: brew install gettext
+# the fmp2json / fmp2sqlite binaries land in the repository root
+cp fmp2json fmp2sqlite ../<project>/tools/4dfmp12/
+```
+
+Note that fmptools extracts
 tables only: pictures stored in container fields are not exported (their
 blocks can be reassembled from the file's fragments, but there is no
 supported CLI for it).
+
+Dumped text values can carry trailing **FileMaker Private Use Area
+characters** (U+E000–U+F8FF), e.g. a value that displays as `01` dumps as
+`"01\ue000"` -- FileMaker uses the PUA to mark formatting/value-list state,
+and it survives into the JSON and SQLite dumps. When porting the data,
+strip the range (keep only code points outside U+E000–U+F8FF) or seeded
+records will not string-compare equal to the literals you see on screen.
+Observed with app0138 (簡易プロジェクト管理) on 21.2-era fmptools.
 
 ## Usage
 
