@@ -117,12 +117,24 @@ declared: `Print form([Table]; "Form")` then returns 0, and both
 `PRINT SELECTION` and the bundled `print_form_to_file` asset emit pages whose
 content stream is just `q Q` -- valid page geometry (`MediaBox`, page count,
 fonts referenced) with nothing drawn, and no error anywhere. Declaring
-`"markerHeader": 0, "markerBody": <page height>` so the detail area spans the
-page fixes it (measured on 21.2 LTS build 21.100691: the same form went from
-an 889-byte blank PDF to a 76 KB 13-page report). This silently-blank failure
-mode is easy to misdiagnose as a broken host print layer -- check the form's
-markers before blaming the environment, and verify printed output by
-rendering it, not by file size.
+`"markerHeader": 0, "markerBody": <detail height>` fixes it (measured on
+21.2 LTS build 21.100691: the same form went from an 889-byte blank PDF to a
+76 KB report). This silently-blank failure mode is easy to misdiagnose as a
+broken host print layer -- check the form's markers before blaming the
+environment, and verify printed output by rendering it, not by file size.
+
+**But keep the form shorter than the paper.** The print engine does not print
+into the full `MediaBox`: it offsets the form from the page top (measured
+~18 pt on the same build, macOS PDF destination) and breaks pages at the
+printable boundary near the bottom. A form sized to the full A4 height
+(842 pt) with `markerBody: 842` therefore pushed its bottom-most object onto
+a spill page and appended a blank trailing page to *every* record -- 6
+records printed as 13 pages, 6 of them blank, with no error. Resizing the
+form to 760 pt (`markerBody: 760`, bottom object ~80 pt above the page
+bottom) printed the same data as 7 pages with the footer rule on page 1.
+Size a one-record-per-page printer form to fit inside the printable area,
+not the paper, and count the output pages: more pages than records is the
+tell.
 
 ## Pages
 
