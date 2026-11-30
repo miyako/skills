@@ -83,7 +83,7 @@ An input's `dataSource` can be any valid 4D expression (field, variable, object 
 
 `multiline` (Text-type expressions only): `"yes"`, `"no"`, or `"automatic"` (default). `"automatic"` wraps text with automatic line returns only when the object is tall enough to be treated as a multiline area; `"no"` forces a single line and strips everything after the first carriage return as soon as the value is edited. `wordwrap` only takes effect once `multiline` is `"yes"`: `"normal"` wraps long lines to fit the object's width; `"none"` truncates instead.
 
-With `multiline: "no"`, the object continues on a single visual line and breaks only on explicit carriage returns already present in the value (any further line breaks the user types are stripped). With `multiline: "yes"`/`"automatic"` and `wordwrap: "normal"`, the object also wraps automatically at the object's width, in addition to breaking on explicit carriage returns.
+With `multiline: "no"`, the object continues on a single visual line and breaks only on explicit carriage returns already present in the value (any further line breaks the user types are stripped). Practical trap: the `"automatic"` default makes a short single-line field (a search box, a code field) accept a line break on Return and wrap — set `"multiline": "no"` explicitly on every single-line input. With `multiline: "yes"`/`"automatic"` and `wordwrap: "normal"`, the object also wraps automatically at the object's width, in addition to breaking on explicit carriage returns.
 
 **Confirmed at runtime**: with `wordwrap: "normal"`, a long line wraps automatically at word boundaries -- consistent with ICU-style word-break rules for space-delimited languages (English, etc.), never mid-word. **Not yet tested**: how wrapping behaves for languages without space delimiters (e.g. Japanese), where a naive space-based line breaker would fail to find any break point at all -- ICU's dictionary-based segmentation handles this for space-delimited scripts, but whether 4D applies the same dictionary-based approach for CJK text specifically (as opposed to falling back to arbitrary/character-boundary wrapping) has not been verified here.
 
@@ -486,6 +486,7 @@ Key behaviors:
 - Applies to inputs and combo boxes
 - The Copy standard action is **suppressed** while `%password` is active — the value cannot be copied to the pasteboard through any standard mechanism (built-in context menu or custom menu with `ak copy`)
 - The underlying data source value is **not** masked — it holds the real text; only the display is obfuscated
+- The IME (input method editor / FEP) is **disabled** for the field — keystrokes go straight to the input, which is what a password field wants on CJK systems (no kana conversion mid-password)
 - `fontSize` should be set explicitly (the `*` character renders differently from normal text at the default font size)
 
 ### Custom Context Menu with Standard Actions

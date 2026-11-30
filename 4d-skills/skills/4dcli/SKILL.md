@@ -1150,6 +1150,34 @@ Further measured print-layer behaviour on the same host:
   `fk platform path` or the constructor raises an error right after the job.
 - `tool4d` runs with `Application info.headless` true and cannot drive the
   print layer -- use full `4D` for print verification.
+  **Counter-measured on 21.2 LTS (100695), macOS arm64:** the roles were
+  inverted there -- `tool4d` printed a valid, data-bearing PDF through
+  `Print form`, while full `4D --headless` wrote **0-byte** PDF files even
+  after 25 s of in-process polling. Do not assume either side works; gate
+  on the rendered PDF, and try `tool4d` first because it also quits itself.
+- **Fit the form inside the printable area.** `Print form` clips at the
+  driver's imageable area (measured on 21.2 LTS, 100695: an A4 sheet printed
+  to PDF clips to x 18..577, y 95..824 -- the margins are asymmetric). A
+  form built at full paper size (595 pt wide) loses its right border, and
+  anything below the body marker never prints at all. Keep the layout
+  ~520 pt wide and stop the frame rectangle a few pt above the body marker.
+- The asynchronous PDF write can complete only **after the process exits**
+  when the print runs **without an explicit job**: on the same host, an
+  in-process poll loop (`DELAY PROCESS` up to 25 s) never saw the file grow
+  past 0 bytes, yet the 49 KB PDF was on disk a few seconds after `tool4d`
+  quit. Wrap the printing in `OPEN PRINTING JOB` ... `CLOSE PRINTING JOB`
+  and the picture changes completely: the destination file is **complete
+  the moment `CLOSE PRINTING JOB` returns** (measured on 21.2 LTS, 100695:
+  first poll already saw the full 11,661-byte file). Poll from the shell
+  only for the job-less style.
+- Killing a GUI-mode `4D` with `SIGTERM` leaves a dirty journal; the next
+  **GUI** open then blocks on the integrate-journal prompt with no stdout
+  and no startup method running (headless reports the error instead). Also,
+  deleting `Data/data.journal` of a journaling-enabled data file bricks it
+  ("The correct log file for this data file could not be found") -- recreate
+  the data file instead. Wait for the previous capture's process to exit
+  (and check with `lsof`) before starting the next one against the same
+  data file. Measured on 21.2 build 21.100711.
 - The `Form` object does not exist in a `--startup-method` context (assigning
   `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
   command line, `FORM LOAD` the form first, which creates a `Form` context.
