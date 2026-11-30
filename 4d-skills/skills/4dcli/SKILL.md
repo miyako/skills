@@ -1215,6 +1215,19 @@ Further measured print-layer behaviour on the same host:
   the data file instead. Wait for the previous capture's process to exit
   (and check with `lsof`) before starting the next one against the same
   data file. Measured on 21.2 build 21.100711.
+- GUI-mode `4D` **ignores `SIGTERM` outright** — `timeout 90 4D ...` expires
+  without effect and the process keeps running (observed elapsed 12:55 on a
+  hung capture). Wrap captures as `timeout -k 5 90 4D ...` so the follow-up
+  `SIGKILL` lands; the journal cost of the hard kill is the dirty-journal
+  case above, acceptable when the data file is reproducible from a seed.
+  Measured on 21.2 LTS (100695).
+- A **runtime error during a GUI capture is a modal dialog, not a log line**:
+  e.g. passing a NULL entity attribute into a typed `Date` parameter in the
+  form's On Load chain raises `[54] Argument types are incompatible`, 4D
+  pops the error dialog, and the `DIALOG` capture hangs forever with an
+  empty stdout. Reproduce the form-coupled logic headless first (see the
+  `Form` bullet below), and treat "capture hangs with 0 bytes of output" as
+  "an error dialog is waiting on screen". Measured on 21.2 LTS (100695).
 - The `Form` object does not exist in a `--startup-method` context (assigning
   `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
   command line, `FORM LOAD` the form first, which creates a `Form` context.
