@@ -297,3 +297,8 @@ When working with a `.4DProject` file:
 * Do not remove unknown properties or fields.
 * Do not assume that valid JSON implies a valid 4DProject.
 * Do not invent schema rules or project-specific properties.
+* Keep it at `Project/<ProjectName>.4DProject`, beside `Project/Sources/` —
+  not inside `Sources/`. A misplaced project file still parses as JSON and
+  looks fine, but tooling that resolves the project from it (notably the
+  `4dlsp` validator) silently analyzes nothing and reports 0 diagnostics
+  (see `skills/4dlsp/SKILL.md`).

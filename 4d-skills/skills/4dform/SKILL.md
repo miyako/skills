@@ -333,7 +333,11 @@ This is the one failure class the done-gate misses, and inventing a
 plausible-looking property name is exactly the mistake to expect. Treat
 `references/property-reference.md` as the authority on whether a property
 name is real. If you cannot find a property there or in the object's
-reference file, you are inventing it -- do not write it.
+reference file, you are inventing it -- do not write it. A real-world
+example: `"fontColor"` on a text object sounds right, validates clean
+against the schema, and is silently ignored -- the text colour property
+is `stroke` (Font/Line Color), which is also what the Form Editor
+writes.
 
 Do not add `additionalProperties: false` to the schema to close this gap.
 `AGENTS.md` forbids modifying a schema to change what passes, and the

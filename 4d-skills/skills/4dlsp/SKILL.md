@@ -137,6 +137,16 @@ tools/4dlsp/tool4d-lsp-stdio validate \
   Sources/Methods/myMethod.4dm
 ```
 
+**The `.4DProject` file must sit at `Project/<Name>.4DProject`, beside
+`Project/Sources/`.** If it is left inside `Project/Sources/` (or otherwise
+unresolvable), `validate` and `check-syntax` still exit `0` and report
+**0 diagnostics — including for deliberately broken files** (observed on
+21.2 LTS build 100695: a garbage-syntax file validated clean until the
+project file was moved to `Project/`, then reported `Syntax error` at the
+expected line). Run a negative control through the same batch before
+trusting a clean result; if the control also comes back clean, fix the
+project path, not the code.
+
 ### Multiple files
 
 Pass multiple file paths to validate them all in one session:
@@ -516,6 +526,14 @@ tools/4dlsp/tool4d-lsp-stdio validate --workspace Project/ Sources/Methods/myMet
 - Gate on the parsed output (`--json`: every `diagnostics` array empty),
   never on the exit code: `validate` and `check-syntax` exit `0` with
   errors present.
+- **Include a negative control in every batch.** A file with a deliberate
+  syntax error should produce exactly one diagnostic; if it produces none,
+  the run analyzed nothing (misplaced `.4DProject`, wrong `--workspace`,
+  wrong `--tool`) and the clean result for the real files is meaningless.
+  Put the control **inside the workspace**: a file argument outside the
+  `--workspace` directory is silently skipped and still reported as
+  `got 0 diagnostic(s)` (observed with a `/tmp/...` control and
+  `--workspace .`).
 - With `validate`, pass only the files you created or modified; use
   `check-syntax` when a project-wide pass is wanted.
 - **`validate` reporting 0 errors does not guarantee every command is

@@ -43,8 +43,17 @@ This skillset provisions `fmp2json` and `fmp2sqlite` (the formats agents
 consume); `fmp2excel` is not built. Provision both through `4dtools`
 (destination `tools/4dfmp12/`; Windows builds are x64-only). The upstream
 releases do not ship a binary for every platform -- if `4dtools` reports no
-artifact for this machine, build from source with `cargo build --release`
-and copy the two binaries into `tools/4dfmp12/`. Note that fmptools extracts
+artifact for this machine, build from source; fmptools is an autotools
+(C/Gettext) project, not Rust, so there is no `cargo` step:
+
+```sh
+git clone https://github.com/evanmiller/fmptools && cd fmptools
+./configure && make    # needs Gettext/intl (ABOUT-NLS); macOS: brew install gettext
+# the fmp2json / fmp2sqlite binaries land in the repository root
+cp fmp2json fmp2sqlite ../<project>/tools/4dfmp12/
+```
+
+Note that fmptools extracts
 tables only: pictures stored in container fields are not exported (their
 blocks can be reassembled from the file's fragments, but there is no
 supported CLI for it).
@@ -55,6 +64,14 @@ consumer's `.gitignore` and `git rm --cached` it if it was committed -- and
 attribute the original author in the port's README or About screen without
 implying endorsement. Committing the source file itself redistributes work
 you do not own.
+
+Dumped text values can carry trailing **FileMaker Private Use Area
+characters** (U+E000–U+F8FF), e.g. a value that displays as `01` dumps as
+`"01\ue000"` -- FileMaker uses the PUA to mark formatting/value-list state,
+and it survives into the JSON and SQLite dumps. When porting the data,
+strip the range (keep only code points outside U+E000–U+F8FF) or seeded
+records will not string-compare equal to the literals you see on screen.
+Observed with app0138 (簡易プロジェクト管理) on 21.2-era fmptools.
 
 ## Usage
 
@@ -86,7 +103,11 @@ File names may contain spaces and non-ASCII characters; quote them.
   text encoding); no further transcoding is needed.
 * Empty repetitions, container fields and unstored calculations may come
   through as `null` or be absent; do not infer UI behaviour from their
-  absence.
+  absence. Unstored calculations are dropped **per record**, not per
+  schema: the column still appears in `columns`, but the key is missing
+  from every row of `values` (observed for invoice totals in the 0140
+  bike-shop sample). A port must recompute such values from the fields
+  they summarize.
 
 ## Verification workflow
 
@@ -99,6 +120,13 @@ When porting a FileMaker solution to 4D:
    both schema (types, free text vs. fixed value sets) and content.
 4. Rebuild the port's sample data from the dump, preserving the original
    text verbatim (including typos) unless there is a reason not to.
+5. Check the dump's dates against the port's "today-relative" screens. A
+   sample authored years earlier seeds today-based screens (a day-detail
+   view that opens on the current date, a month calendar) empty and makes
+   overdue lists either empty or all-inclusive. Shift every seeded date by
+   one offset — `Current date - SeedAnchorDate()`, the anchor being a
+   meaningful source date — so the demo is live on first launch, and assert
+   the shifted counterpart in the port's seed test.
 
 ## Limitations
 
