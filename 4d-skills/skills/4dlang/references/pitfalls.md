@@ -390,6 +390,8 @@ https://developer.4d.com/docs/Develop/processes
 | `CREATE INDEX` on an already-indexed field | **Silent no-op.** Creating an index whose field/type combination the field already carries (for example a second B-tree on `Companies.companyName` next to a named `Companies_companyName`) raises no error, creates no index and changes `getIndexes()` not at all -- a `done` status after the call proves nothing. Verify the round trip by re-reading `getIndexes()` and looking for the new name. Measured on 21 R5 (100189). |
 | `DELETE INDEX(name)` on a catalog-defined index | Transient. The index disappears from `getIndexes()` for the session, but the catalog definition recreates it at the next database open (the index builder logs it "built" again). Deleting a runtime-created index is permanent. Measured on 21 R5 (100189). |
 | `Get database parameter(User param value; $text)` as a bare statement | `Compile project` rejects it with `[This function has been called as a procedure]` -- the command is a function, so its return value must be captured even when the value arrives through the out parameter. Interpretation runs the bare form without complaint, so a headless self-test can pass every run and still fail to compile. Capture it: `$status:=Get database parameter(User param value; $text)`. Measured on 21 R5 (100189). |
+| `dataClass.count()` | **Does not exist.** Count records with `ds.Table.all().length` (or `.query(...).length`). Calling `.count()` on a dataclass aborts with `[-10729] Unknown member method`; the 4dlsp validator does not flag it (it reports unrelated `cs.*`/`File` false positives instead), so the first sign is a headless run dying with no marker past the call. Measured on 21.2 LTS (100695). |
+| `File.exists` / `File.size` | **Properties, not methods**: `$file.exists` and `$file.size`. The call forms `$file.exists()` / `$file.size()` abort with `[-10729] Unknown member method`. Measured on 21.2 LTS (100695). |
 
 The `ISO` format constants produce full date+time strings, so a value destined
 for an API that wants `YYYY-MM-DD` or `HH:MM:SS` needs a slice
@@ -405,6 +407,20 @@ Measured on 21 R5 (100176).
 * There is **no `Else If`**: `Else If ($x)` on one line after an `If` block is
   a plain syntax error (`[37]`-family at parse time). Nest a second `If`
   inside the `Else` branch instead.
+* The inequality operator is `#`. `!=` is not parsed by the 21.2
+  interpreter/LSP: the line containing it fails with `Missing expression`
+  (the diagnostic points at the line *after* the condition). Rewrite
+  `$a != ""` as `$a # ""` and `$e != Null` as `$e # Null`. Measured on
+  21.2 LTS (100695).
+* **Shared singletons**: `cs.MyClass` is the *class object*, not the
+  instance -- `cs.MyClass.member()` aborts with `[-10729] Unknown member
+  method`. Obtain the instance with `cs.MyClass.new()`; for a class
+  declared `shared singleton Class constructor()` every `.new()` returns
+  the same shared instance, so call sites can use
+  `cs.MyClass.new().member(...)` directly. Mutating `This.*` inside a
+  shared singleton requires a `Use (This) ... End use` block -- outside
+  one, the write aborts with `[-10719] Shared Object needs a "Use" before
+  altering a property`. Measured on 21.2 LTS (100695).
 * `ON ERR CALL("")` is **not stacked**: a subroutine that clears the handler
   (the usual last line of an error-trapping helper) disarms the *caller's*
   handler for the rest of the process, so errors after the call surface as

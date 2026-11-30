@@ -1150,6 +1150,24 @@ Further measured print-layer behaviour on the same host:
   `fk platform path` or the constructor raises an error right after the job.
 - `tool4d` runs with `Application info.headless` true and cannot drive the
   print layer -- use full `4D` for print verification.
+  **Counter-measured on 21.2 LTS (100695), macOS arm64:** the roles were
+  inverted there -- `tool4d` printed a valid, data-bearing PDF through
+  `Print form`, while full `4D --headless` wrote **0-byte** PDF files even
+  after 25 s of in-process polling. Do not assume either side works; gate
+  on the rendered PDF, and try `tool4d` first because it also quits itself.
+- The asynchronous PDF write can complete only **after the process exits**:
+  on the same host, an in-process poll loop (`DELAY PROCESS` up to 25 s)
+  never saw the file grow past 0 bytes, yet the 49 KB PDF was on disk a few
+  seconds after `tool4d` quit. Poll from the **shell** after the run ends,
+  not (only) inside the startup method.
+- Killing a GUI-mode `4D` with `SIGTERM` leaves a dirty journal; the next
+  **GUI** open then blocks on the integrate-journal prompt with no stdout
+  and no startup method running (headless reports the error instead). Also,
+  deleting `Data/data.journal` of a journaling-enabled data file bricks it
+  ("The correct log file for this data file could not be found") -- recreate
+  the data file instead. Wait for the previous capture's process to exit
+  (and check with `lsof`) before starting the next one against the same
+  data file. Measured on 21.2 build 21.100711.
 - The `Form` object does not exist in a `--startup-method` context (assigning
   `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
   command line, `FORM LOAD` the form first, which creates a `Form` context.
