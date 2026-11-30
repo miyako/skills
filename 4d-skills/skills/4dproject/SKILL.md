@@ -206,6 +206,7 @@ Thumbs.db
 /tools/4dlsp/
 /tools/4dlang/
 /tools/4dcli/
+/tools/4dfmp12/
 
 # Staged components (fetched artifact; see references/dependencies.md)
 /Components/
@@ -278,12 +279,10 @@ check these; each was found in a real demo:
   code assumes (`4dcatalog`, "Vector index"); an index on a trashed table
   does nothing for the live one.
 * **FileMaker source files.** An `.fmp12` file shipped with or beside a
-  ported project can be read directly with
-  [fmptools](https://github.com/evanmiller/fmptools) (`fmp2json`,
-  `fmp2sqlite`): it dumps every table's columns and records as UTF-8
-  JSON/SQLite, including sample data and foreign-key columns (`_kp_ID`,
-  `_kf_*ID`), without needing a FileMaker Pro install. Verify a port's
-  schema and seeded data against that dump rather than screenshots alone.
+  ported project is authoritative for schema and sample data -- extract it
+  instead of reconstructing from screenshots. The `4dfmp12` skill owns
+  this: provision `fmp2json`/`fmp2sqlite` via `4dtools` and verify the
+  port against the dump.
 * **Large tracked files.** GitHub warns at 50 MB and rejects at 100 MB;
   check generated data files before committing.
 
