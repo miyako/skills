@@ -126,7 +126,11 @@ Expected` and `Blob size($e.attachment)` raises `[54] Argument types are
 incompatible` (returning 0). A stored BLOB attribute reads back as a
 `4D.Blob` object (`Value type` = `Is object`), so `.size` works on it —
 but the scalar `var $b : Blob` type has no `.size` member at all (see
-`skills/4dlang/references/pitfalls.md`). Measured on 21.2 LTS (100691):
+`skills/4dlang/references/pitfalls.md`). Picture fields behave the same
+way: an never-written Picture attribute is Null and
+`Picture size($e.qrImage)` raises `[59] 4D was expecting a picture` —
+guard `#Null` first, or test `Value type($e.qrImage)=Is picture`, which
+Null fails in the same expression. Measured on 21.2 LTS (100691):
 
 ```4d
 For each ($g; $guests)
