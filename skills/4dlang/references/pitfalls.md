@@ -497,6 +497,12 @@ https://developer.4d.com/docs/Develop/processes
 | `CREATE INDEX` on an already-indexed field | **Silent no-op.** Creating an index whose field/type combination the field already carries (for example a second B-tree on `Companies.companyName` next to a named `Companies_companyName`) raises no error, creates no index and changes `getIndexes()` not at all -- a `done` status after the call proves nothing. Verify the round trip by re-reading `getIndexes()` and looking for the new name. Measured on 21 R5 (100189). |
 | `DELETE INDEX(name)` on a catalog-defined index | Transient. The index disappears from `getIndexes()` for the session, but the catalog definition recreates it at the next database open (the index builder logs it "built" again). Deleting a runtime-created index is permanent. Measured on 21 R5 (100189). |
 | `Get database parameter(User param value; $text)` as a bare statement | `Compile project` rejects it with `[This function has been called as a procedure]` -- the command is a function, so its return value must be captured even when the value arrives through the out parameter. Interpretation runs the bare form without complaint, so a headless self-test can pass every run and still fail to compile. Capture it: `$status:=Get database parameter(User param value; $text)`. Measured on 21 R5 (100189). |
+| `dataClass.count()` | **Does not exist.** Count records with `ds.Table.all().length` (or `.query(...).length`). Calling `.count()` on a dataclass aborts with `[-10729] Unknown member method`; the 4dlsp validator does not flag it, and it also misses **undeclared variables** that 4D Developer's Check Syntax reports as hard errors (`The variable $L has not been explicitly declared`) -- run Check Syntax in the IDE for that class of mistake. Measured on 21.2 LTS (100695). |
+| `File.exists` / `File.size` / `File.delete` | **Properties, not methods** for the first two: `$file.exists` and `$file.size` (the call forms `$file.exists()` / `$file.size()` abort with `[-10729] Unknown member method`). Deleting a file is `$file.delete()` -- there is no `remove()` member. Measured on 21.2 LTS (100695). |
+| `var $x : Longint` | **Not a valid type keyword** in the modern `var` declaration: every such line is a parse-time `Syntax error` (4dlsp flags it, unlike undeclared variables which it misses). Use `var $x : Integer` -- in the new syntax `Integer` is the 4-byte integer; `Longint` survives only as the legacy `C_LONGINT` directive. Measured on 21.2 LTS (100695). |
+| `Localized string(name; param1; ...)` | The substitution-parameter signature does not exist on 21.2 LTS: passing more than the resource name fails to **parse** with `[58] A ")" was expected` (the interpreter rejects the extra arguments at token level, so the LSP-free runtime error appears wherever the line lives, e.g. a form method). Fill `{1}`/`{2}` placeholders yourself: `Replace string(Replace string(Localized string("Key"); "{1}"; $a); "{2}"; $b)`. Measured on 21.2 LTS (100695). |
+| `CANCEL DIALOG` | **Does not exist.** With a non-modal `DIALOG(form; data; *)`, the window closes automatically on a standard action or a call to the plain `CANCEL` / `ACCEPT` commands (4D docs, DIALOG). Caveat measured on 21.2 LTS (100695): `CANCEL` only targets the dialog when it runs in **form-related code** (an object method or the form method, e.g. an `On Clicked` or `On Close Box` branch). The same `CANCEL` executed in a worker via a later `CALL WORKER` message -- outside any form event context -- leaves the window open.
+| `Form cancelled` | **Does not exist** (FileMaker habit). Test the `OK` system variable instead: a blocking `DIALOG` sets `OK` to 1 on `ACCEPT` and 0 on `CANCEL`, so the accepted path is `If (OK = 1)` and the cancelled path `If (OK # 1)`. |
 
 The `ISO` format constants produce full date+time strings, so a value destined
 for an API that wants `YYYY-MM-DD` or `HH:MM:SS` needs a slice
@@ -512,6 +518,20 @@ Measured on 21 R5 (100176).
 * There is **no `Else If`**: `Else If ($x)` on one line after an `If` block is
   a plain syntax error (`[37]`-family at parse time). Nest a second `If`
   inside the `Else` branch instead.
+* The inequality operator is `#`. `!=` is not parsed by the 21.2
+  interpreter/LSP: the line containing it fails with `Missing expression`
+  (the diagnostic points at the line *after* the condition). Rewrite
+  `$a != ""` as `$a # ""` and `$e != Null` as `$e # Null`. Measured on
+  21.2 LTS (100695).
+* **Shared singletons**: `cs.MyClass` is the *class object*, not the
+  instance -- `cs.MyClass.member()` aborts with `[-10729] Unknown member
+  method`. Obtain the instance with `cs.MyClass.new()`; for a class
+  declared `shared singleton Class constructor()` every `.new()` returns
+  the same shared instance, so call sites can use
+  `cs.MyClass.new().member(...)` directly. Mutating `This.*` inside a
+  shared singleton requires a `Use (This) ... End use` block -- outside
+  one, the write aborts with `[-10719] Shared Object needs a "Use" before
+  altering a property`. Measured on 21.2 LTS (100695).
 * `ON ERR CALL("")` is **not stacked**: a subroutine that clears the handler
   (the usual last line of an error-trapping helper) disarms the *caller's*
   handler for the rest of the process, so errors after the call surface as
