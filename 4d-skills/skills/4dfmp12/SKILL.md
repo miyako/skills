@@ -127,6 +127,16 @@ When porting a FileMaker solution to 4D:
    one offset — `Current date - SeedAnchorDate()`, the anchor being a
    meaningful source date — so the demo is live on first launch, and assert
    the shifted counterpart in the port's seed test.
+6. When the source stores **Web Viewer content in a field**, the field
+   value is usually the *whole* `data:` URL, prefix included
+   (`data:text/html,…<!DOCTYPE html>…`), not the page source. Keep the
+   value verbatim in the port's data, but strip everything up to the first
+   comma before re-encoding the page as the 4D web area's data URL --
+   re-encoding the prefix verbatim leaks it into the page as visible text
+   (browsers render text preceding `<!DOCTYPE html>`). Detect it with
+   `Position("data:"; $html)=1` and cut with
+   `Substring($html; Position(","; $html)+1)` -- note `*` is not a 4D
+   wildcard, so a shell-style `"data:*"` comparison never matches.
 
 ## Limitations
 
