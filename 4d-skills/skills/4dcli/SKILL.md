@@ -1599,7 +1599,12 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
 * Output format: JSON is easiest to parse; use `JSON Stringify($obj; *)`
   for pretty-printing.
 * `LOG EVENT(Into system standard outputs; $message)` prints to stdout,
-  the simplest way to get short results out of a headless run.
+  the simplest way to get short results out of a headless run. Output is
+  **buffered per process** and flushed when that process exits normally: a
+  worker's lines can appear after the main task's, and a run killed with
+  SIGKILL (or `QUIT 4D` while a worker is still writing) loses them. When a
+  run must prove a worker's progress, have the worker write to a file with
+  `File(...).setText(...)` instead of relying on stdout ordering.
 * Omit `--dataless` (see "Flags") only when a test must read or write records, and run
   it on a copy of the data file.
 * A run that opens the data file can rewrite it even when the method only

@@ -78,19 +78,19 @@ Function onEventStreamChat($chatCompletionsResult : cs.AIKit.OpenAIChatCompletio
         Else
             // Partial result — streaming chunk
             If ($chatCompletionsResult.choice#Null)
-                If ($chatCompletionsResult.choice.delta.text#"")
+                If ($chatCompletionsResult.choice.delta.content#"")
                     If (This._chatResult="")
                         If (Form#Null)
                             // First chunk: create new message bubble
-                            WA EXECUTE JAVASCRIPT FUNCTION(*; "chatMessages"; "addAssistantMessage"; *; $chatCompletionsResult.choice.delta.text)
+                            WA EXECUTE JAVASCRIPT FUNCTION(*; "chatMessages"; "addAssistantMessage"; *; $chatCompletionsResult.choice.delta.content)
                         End if
                     Else
                         If (Form#Null)
                             // Subsequent chunks: append to existing bubble
-                            WA EXECUTE JAVASCRIPT FUNCTION(*; "chatMessages"; "appendAssistantMessage"; *; $chatCompletionsResult.choice.delta.text)
+                            WA EXECUTE JAVASCRIPT FUNCTION(*; "chatMessages"; "appendAssistantMessage"; *; $chatCompletionsResult.choice.delta.content)
                         End if
                     End if
-                    This._chatResult:=This._chatResult+$chatCompletionsResult.choice.delta.text
+                    This._chatResult:=This._chatResult+$chatCompletionsResult.choice.delta.content
                 End if
             End if
         End if
@@ -284,7 +284,7 @@ For plain text form objects (not web areas), update the variable with accumulate
 
 ```4d
 // In the vision streaming callback (non-terminated events):
-This._visionResult:=This._visionResult+$chatCompletionsResult.choice.delta.text
+This._visionResult:=This._visionResult+$chatCompletionsResult.choice.delta.content
 If (Form#Null)
     Form.extractedDataArea:=This._visionResult
     var $start; $end : Integer
@@ -313,4 +313,64 @@ End if
                     │  - saves to DB on done    │
                     │  - updates Form state     │
                     └───────────────────────────┘
+```
+
+## Callback Execution Context (verified empirically, 4D 21.2 / AI Kit 21R4.2)
+
+The `onData`/`onTerminate` formulas do not run in the ordinary variable
+environment of the process that called `create()`:
+
+* They fire **only in worker processes** — a call made from a form object
+  method (worker 1) works; a call made headless must be wrapped in
+  `CALL WORKER` and that worker must stay alive until the callbacks fire.
+* Inside the callback, `Storage` resolves to the **component's** Storage,
+  not the host's. A shared object stored by the host is not visible there.
+* Interprocess variables (`<>xxx`) written by the callback become visible
+  to the caller **only after the calling worker exits**. A headless test
+  must therefore poll in the main task with a wait budget longer than the
+  worker's keepalive cap.
+* The chunk payload field is `choice.delta.content` (not `delta.text`).
+
+Headless harness that works:
+
+```4d
+// main task
+<>streamText:=""
+<>streamDone:=False
+CALL WORKER("test-stream"; "StreamWorker"; "")
+For ($i; 1; 600) // longer than the worker's own keepalive cap
+    If (<>streamDone)
+        $i:=1000
+    Else 
+        DELAY PROCESS(Current process; 30)
+    End if 
+End for 
+```
+
+```4d
+// StreamWorker (keepalive cap shorter than the main poll budget)
+$params.onData:=Formula(StreamCB($1))
+$params.onTerminate:=Formula(StreamDone)
+$client.chat.completions.create($history; $params)
+For ($k; 1; 60) // 30 s: enough for a short completion, then exit
+    If (<>streamDone)
+        $k:=1000
+    Else 
+        DELAY PROCESS(Current process; 30)
+    End if 
+End for 
+```
+
+```4d
+// StreamCB
+#DECLARE($result : Object)
+If ($result.terminated)
+    <>streamDone:=True
+Else 
+    If ($result.success)
+        If (($result.choice#Null) && ($result.choice.delta#Null) && ($result.choice.delta.content#Null))
+            <>streamText:=<>streamText+$result.choice.delta.content
+        End if 
+    End if 
+End if 
 ```
