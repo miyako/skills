@@ -2842,6 +2842,7 @@ jobs:
             mingw-w64-x86_64-sqlite3
 
       - name: Verify submodules
+        shell: bash
         run: |
           git submodule status --recursive
           test -f vendor/fmptools/configure.ac
