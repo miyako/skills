@@ -678,7 +678,11 @@ method built a status-file path that nothing under test ever executed.
 * After a change to startup, also launch the real application once without
   `--startup-method` (and without `--skip-onstartup`) and check for the
   artifact it should create. A modal error dialog is invisible to a headless
-  gate: the process stays alive and the exit code is `0`.
+  gate: the process stays alive and the exit code is `0`. Concrete instance:
+  a suite that always passes `--skip-onstartup` never executes `On Startup`,
+  so a `Storage.x:=New object()` there (a shared-object write that needs
+  `Use...End use`, error `-10719`) passes every test and breaks the first
+  real launch. Measured on 21.2 (100694).
 
 ### Waiting on another process
 
