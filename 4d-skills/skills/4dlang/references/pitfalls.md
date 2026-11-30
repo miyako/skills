@@ -67,6 +67,13 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
 * `4D.SystemWorker.new` takes a POSIX `commandLine` on macOS, so build it from
   `File(...; fk posix path).platformPath`, never by concatenating an HFS
   folder path with a name.
+* `File.path` / `Folder.path` return **path tokens unresolved**: a file
+  built as `File("/RESOURCES/qr/qr.html")` reports `/RESOURCES/qr/qr.html`
+  even though no such directory exists on disk. The tokens are only valid as
+  4D path arguments; for anything outside 4D (a web-area `baseURL`, a shell
+  command) build a real URL:
+  `"file://"+Convert path system to POSIX(File("/RESOURCES/...").platformPath)`
+  (`platformPath` alone is HFS). Measured on 21.2 LTS (100691).
 * Writes through a POSIX path are reliable on macOS; the "silent write
   failure" noted for `tool4d` applies to arbitrary locations, so prefer the
   database folder for evidence.
@@ -102,6 +109,21 @@ and to reading properties inside a preemptive process.
 * Keys written in a `{}` literal must be valid identifiers (start with a
   letter, `_` or `$`; no spaces, dashes or dots). For other names use
   `New object("first name"; $v)` or `$o["first name"]:=$v`.
+* One user's runtime observation: the direct computed-key assignment
+  `Form.timings[Form.indexedSearch ? "indexed" : "scan"]:=$elapsed` threw an
+  error. In the same context, both of these alternatives worked:
+
+  ```4d
+  OB SET(Form.timings; Form.indexedSearch ? "indexed" : "scan"; $elapsed)
+
+  var $attr : Text:=Form.indexedSearch ? "indexed" : "scan"
+  Form.timings[$attr]:=$elapsed
+  ```
+
+  This observation does not establish a general problem with computed keys.
+  When a compressed expression behaves unexpectedly, prefer explicit,
+  readable code and verify it in the runtime rather than relying on
+  over-optimised syntax.
 * Reading a property of an **undefined** property returns undefined;
   reading a property of a **Null** value raises an error. Guard with
   `#Null` (entity attributes: `skills/4dorda/SKILL.md`).
@@ -134,6 +156,13 @@ and to reading properties inside a preemptive process.
   diagnostic either way (tool4d 21 R5, 100189). A headless smoke suite can
   miss it entirely when the call lives in a form method (see the
   GUI-vs-tool4d note below).
+* **A scalar `Blob` has no `.size` member.** `var $b : Blob` … `$b.size`
+  compiles unnoticed and raises `[-10716] Object or Collection Expected` at
+  runtime. Use the `Blob size($b)` command. A **`4D.Blob` object** (e.g. a
+  BLOB entity attribute read through ORDA, `Value type` = `Is object`) does
+  have `.size` — but on an attribute that is **Null** the same `.size`
+  raises the same -10716, so guard `#Null` first either way. Measured on
+  21.2 LTS (100691).
 * Not every member returns `This`: `$e.fromObject($o)` returns nothing,
   so `$e.fromObject($o).save()` fails. Check the return type with
   `4dlang` before chaining.
@@ -308,6 +337,33 @@ Reference: https://developer.4d.com/docs/API/SystemWorkerClass
 * A cooperative worker only advances when other cooperative processes
   yield; the debugger, a modal dialog or a long loop without
   `DELAY PROCESS` holds it while the caller's timeout keeps running.
+* **Objects passed through `CALL WORKER` are copied** unless they are
+  shared. The classic mistake is wrapping the signal in a plain job object:
+  `CALL WORKER("w"; "m"; $job)` with `$job.signal:=New signal` delivers a
+  *copy* of `$job` to the worker; the worker's writes to `$job.result` never
+  reach the caller and `$job.signal.trigger()` releases the copy, so the
+  caller's `wait()` times out -- with no error anywhere. Pass the signal
+  **directly** as the parameter (a `Signal` is a shared object, so it passes
+  by reference) and return the result through it:
+
+  ```4d
+  // caller
+  $signal:=New signal
+  CALL WORKER("qrWorker"; "QRWorkerMain"; $signal; $code)
+  If ($signal.wait(15))  // read results off the signal
+  // worker
+  #DECLARE($signal : 4D.Signal; $code : Text)
+  Use($signal)
+      $signal.qrB64:=$result
+  End use
+  $signal.trigger()
+  ```
+
+  Measured on 21.2 LTS (100691): a wrapped signal timed out every time;
+  the direct parameter form worked first try.
+* Signals are created with the **`New signal` command**;
+  `4D.Signal.new()` raises `[-10749] This class can't be instantiated with
+  new()`.
 
 References: https://developer.4d.com/docs/API/SignalClass,
 https://developer.4d.com/docs/Develop/processes
@@ -333,10 +389,13 @@ https://developer.4d.com/docs/Develop/processes
 * `DELAY PROCESS(Current process; n)` does not deliver SystemWorker callbacks
   while it runs, so a wait loop cannot keep a session alive by sleeping: pump
   the form (`CALL FORM($window; Formula(Pump))`) or read published state.
-* A GUI application writes nothing to stdout. `LOG EVENT(Into system standard
-  outputs; ...)` is a tool4d-only diagnostic; in an application the harness
-  can only observe files the code writes itself, so design the run to publish
-  a machine-readable report.
+* A GUI application started normally writes nothing to stdout, but **full
+  `4D` launched from the CLI with redirected stdout does deliver
+  `LOG EVENT(Into system standard outputs; ...)`** -- the same grep-for-PASS
+  harness that works with `tool4d` works for GUI-only paths (web areas,
+  printing). Measured on 21.2 LTS (100691), `4D ... > run.log 2>&1`. For a
+  packaged application the harness can only observe files the code writes
+  itself, so still design the run to publish a machine-readable report.
 * **tool4d never parses form-path methods** (the `method.4dm` inside a
   `.4DForm` folder), so a headless smoke suite can pass completely while the
   forms crash on first open in the IDE. Measured with tool4d 21.2 LTS
@@ -348,6 +407,54 @@ https://developer.4d.com/docs/Develop/processes
   boundary. GUI runtime-error dialogs expose nothing to Accessibility; read
   them by OCR of a window screenshot (`screencapture -l<WID>` + Vision), and
   stop a dialog-blocked instance with `kill -9` — SIGTERM is ignored.
+
+## Web areas
+
+* **Check the engine before debugging a web area that never loads.** On one
+  install (4D 21.2 LTS build 100691, macOS arm64) a web area with
+  `webEngine: "embedded"` (CEF) never loaded any page: the CEF framework and
+  its helper processes existed, but nothing rendered and
+  `WA Evaluate JavaScript` **blocked forever** returning `""` -- a run that
+  hangs until killed, with no error. Switching the form JSON to
+  `"webEngine": "system"` (WKWebView) made the same code work. A hung
+  `WA Evaluate JavaScript` is a symptom of a dead engine, not of bad JS.
+* **WKWebView refuses `file://` subresources** for pages pushed with
+  `WA SET PAGE CONTENT`: `<script src="qrcode.js">` in the HTML never loads
+  even though `typeof makeQR` answers `"undefined"` and the base URL points
+  at the right folder. Inline the libraries into the HTML
+  (`Replace string` the `script src` tags with `<script>content</script>`)
+  and the page works immediately.
+* **WA commands only reach the area from inside the form context** (a form
+  method). From the process that opened the dialog -- after
+  `DIALOG(form; data; *)` returned -- `OBJECT Get pointer(Object named; ...)`
+  returns Null for every object and `WA SET PAGE CONTENT` /
+  `WA Evaluate JavaScript` no-op **silently**. Put all web-area code in the
+  form's method and have the form publish results on the form-data object.
+* **`DIALOG(form; data; *)` is closed by the form itself with `ACCEPT`**;
+  4D manages the window cleanup and a `CLOSE WINDOW($window)` after the call
+  does not work. The caller polls a form-data flag with `DELAY PROCESS`
+  yields -- which is also what lets the form events run.
+* JS strings handed to `WA Evaluate JavaScript` are JavaScript: argument
+  separators are **commas**, not 4D semicolons. `makeQR('x'; 'M'; 4; 8)`
+  fails with a syntax error and an empty result; `makeQR('x', 'M', 4, 8)`
+  works. The failure is silent twice over: no error is raised anywhere and
+  `WA Evaluate JavaScript` just returns `""` -- and a refactoring that
+  touches the surrounding 4D code can reintroduce the semicolons, so test
+  the rendered output, not just the call.
+* **`WA Run offscreen area` works with the embedded engine when on-screen
+  areas do not.** On the same install whose form web areas never load under
+  CEF (first bullet), an offscreen area renders fine with the embedded
+  engine -- in the main process and inside a `CALL WORKER` process. It also
+  loads `file://` subresources (the raw HTML with `<script src>` works, no
+  inlining), and `WA Run offscreen area` returns the config object's
+  `result` directly, so a background render needs no window, no form and no
+  polling: set `url`, `onEvent` and `timeout`, evaluate the JS in the
+  callback on `On End URL Loading` into `This.result`, and read the return
+  value. Both configuration forms work -- the documented class instance
+  (`Function onEvent`) and a plain object with `Formula(project method)`;
+  when a class-configured area "fails", suspect the silent JS syntax error
+  above first (this project shipped the semicolon bug behind exactly that
+  wrong conclusion).
 
 ## Number Formatting, File API and Commands That Look Like Procedures
 

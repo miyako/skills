@@ -2534,7 +2534,7 @@ jobs:
           printf '#define YAJL_MAJOR 2\n#define YAJL_MINOR 1\n#define YAJL_MICRO 0\n#define YAJL_VERSION ((YAJL_MAJOR << 16) + (YAJL_MINOR << 8) + YAJL_MICRO)\n' \
             > "$STAGE/yajl_version.h"
           cd vendor/yajl
-          $CC -O2 -I"$DEPS/include" -Isrc -c src/*.c src/api/*.c
+          $CC -O2 -I"$DEPS/include" -Isrc -c src/*.c
           $AR rcs "$DEPS/lib/libyajl.a" *.o
 
       - name: Build sqlite3 (static, cross-compiled)
@@ -2651,7 +2651,7 @@ jobs:
           printf '#define YAJL_MAJOR 2\n#define YAJL_MINOR 1\n#define YAJL_MICRO 0\n#define YAJL_VERSION ((YAJL_MAJOR << 16) + (YAJL_MINOR << 8) + YAJL_MICRO)\n' \
             > "$STAGE/yajl_version.h"
           cd vendor/yajl
-          clang -O2 -I"$DEPS/include" -Isrc -c src/*.c src/api/*.c
+          clang -O2 -I"$DEPS/include" -Isrc -c src/*.c
           ar rcs "$DEPS/lib/libyajl.a" *.o
 
       - name: Build sqlite3 (static)
