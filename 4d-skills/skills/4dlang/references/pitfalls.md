@@ -102,6 +102,21 @@ and to reading properties inside a preemptive process.
 * Keys written in a `{}` literal must be valid identifiers (start with a
   letter, `_` or `$`; no spaces, dashes or dots). For other names use
   `New object("first name"; $v)` or `$o["first name"]:=$v`.
+* One user's runtime observation: the direct computed-key assignment
+  `Form.timings[Form.indexedSearch ? "indexed" : "scan"]:=$elapsed` threw an
+  error. In the same context, both of these alternatives worked:
+
+  ```4d
+  OB SET(Form.timings; Form.indexedSearch ? "indexed" : "scan"; $elapsed)
+
+  var $attr : Text:=Form.indexedSearch ? "indexed" : "scan"
+  Form.timings[$attr]:=$elapsed
+  ```
+
+  This observation does not establish a general problem with computed keys.
+  When a compressed expression behaves unexpectedly, prefer explicit,
+  readable code and verify it in the runtime rather than relying on
+  over-optimised syntax.
 * Reading a property of an **undefined** property returns undefined;
   reading a property of a **Null** value raises an error. Guard with
   `#Null` (entity attributes: `skills/4dorda/SKILL.md`).

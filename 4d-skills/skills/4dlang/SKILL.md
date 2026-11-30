@@ -7,9 +7,10 @@ description: >
   so query both and compare rather than picking one language up front.
   Also covers language pitfalls that compile but misbehave: left-to-right
   operator evaluation, case-insensitive text comparison and the @ wildcard,
-  object literal keys, Value type / Is number guards and Null, HFS versus
-  POSIX path conventions, number formatting (`String` with a format pattern or
-  a locale decimal separator), `4D.File` / `4D.Folder` behaviour, `var`
+  object literal keys and computed-key assignments, Value type / Is number
+  guards and Null, HFS versus POSIX path conventions, number formatting
+  (`String` with a format pattern or a locale decimal separator), `4D.File` /
+  `4D.Folder` behaviour, `var`
   inside blocks, Formula and This capture, .call() arguments, 4D.HTTPRequest body
   types and callbacks, stretched timers in background windows, commonly
   mis-guessed signatures.
@@ -80,7 +81,7 @@ against the intended runtime, not merely the corpus's R5 compiler.
 | Task involves | Open |
 |---|---|
 | Looking up a command or class member | this file |
-| Operator precedence, text comparison, literals, Object guards for instance checks, inheritance boundaries, `Value type` / `Is number` guards, Null and process-scoped `var`, path conventions (HFS vs POSIX), `Formula` / `This`, `.call()`, `4D.HTTPRequest`, `4D.SystemWorker`, workers and `Signal.wait()` timeouts, stretched timers, mis-guessed command signatures, number formatting (`String` with a format or locale), Text member access (`Length` vs `.length`), `For each` loop-variable typing, `4D.File` / `4D.Folder` behaviour, `var` placement, tool4d's form-method blind spot | `references/pitfalls.md` |
+| Operator precedence, text comparison, literals and computed object-key assignments, Object guards for instance checks, inheritance boundaries, `Value type` / `Is number` guards, Null and process-scoped `var`, path conventions (HFS vs POSIX), `Formula` / `This`, `.call()`, `4D.HTTPRequest`, `4D.SystemWorker`, workers and `Signal.wait()` timeouts, stretched timers, mis-guessed command signatures, number formatting (`String` with a format or locale), Text member access (`Length` vs `.length`), `For each` loop-variable typing, `4D.File` / `4D.Folder` behaviour, `var` placement, tool4d's form-method blind spot | `references/pitfalls.md` |
 
 ## Why one skill, not two
 
