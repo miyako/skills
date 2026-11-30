@@ -244,26 +244,66 @@ App SDK (1.7.3) at runtime; without it the form falls back to the classic
 theme with no error. Treat that as unverified until captured on Windows.
 
 
+## Input Border Style: System vs System Rounded
+
+4D 21 R5 adds a second native input border style, `systemRounded` (the
+rounded macOS 26 field border). The JSON value, the runtime constant and
+the stylesheet value are three faces of the same style:
+
+```json
+"borderStyle": "systemRounded"
+```
+
+```4d
+OBJECT SET BORDER STYLE(*; "myInput"; Border System Rounded)  // 8
+```
+
+```css
+.demo-input {
+    borderStyle: system;
+}
+
+@media (form-theme: liquid-glass) {
+    .demo-input {
+        borderStyle: systemRounded;
+    }
+}
+```
+
+The media query is what makes the stylesheet form safe on every host:
+on pre-Tahoe macOS and on Windows the rounded style renders like
+`system` anyway, but expressing the intent per theme keeps the classic
+look explicit and reviewable. Behaviour details (the multiline
+scroll-bar fallback, the numeric constant map, the padding interplay)
+are owned by `4dform`:
+`../4dform/references/objects/input.md`, "System Rounded".
+
+
 ## Runtime Theme Detection
 
 The `FORM theme` command returns the current rendering mode as a string at runtime. Possible return values include:
 
 | Value | Meaning |
 |-------|---------|
-| `"liquidGlass"` | Liquid Glass is active |
+| `"LiquidGlass"` | Liquid Glass is active (verified casing, 4D 21 R5 build 100189 on macOS 26) |
 | `"classic"` | Classic rendering |
 
-Use this when you need to adjust behaviour programmatically beyond what CSS can handle — for example, dynamically setting meta-source colours in listboxes, or keeping buttons resized in code at 27px or more: `$height:=(FORM theme="liquidGlass") ? 27 : $classicHeight`.
+Use this when you need to adjust behaviour programmatically beyond what CSS can handle — for example, dynamically setting meta-source colours in listboxes, or keeping buttons resized in code at 27px or more: `$height:=(FORM theme="LiquidGlass") ? 27 : $classicHeight`.
 
 `FORM theme` returns `""` outside a form context (e.g. in a startup method before the form is open). Call it from the form or a `CALL FORM` callback.
 
 Code that resizes controls must re-apply the same minimums after a theme switch. `OBJECT GET BEST SIZE` on an input under the System theme returned ~18px, shorter than the text line; clamp it (`$height:=($best<28) ? 28 : $best`).
 
 ```4d
-If (FORM theme="liquidGlass")
+If (FORM theme="LiquidGlass")
     // adjust programmatic styling for Liquid Glass
 End if
 ```
+
+> **Compare case-insensitively.** The value observed at runtime is
+> `"LiquidGlass"` with both words capitalised; older notes and examples
+> used `"liquidGlass"`. Verify the exact value on your build before
+> relying on `=`.
 
 > **Prefer CSS over runtime detection** whenever possible. CSS media queries are declarative, automatic, and require no method code.
 
