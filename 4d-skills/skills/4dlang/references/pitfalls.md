@@ -141,10 +141,12 @@ and to reading properties inside a preemptive process.
   diagnostic either way (tool4d 21 R5, 100189). A headless smoke suite can
   miss it entirely when the call lives in a form method (see the
   GUI-vs-tool4d note below).
-* **`Blob` has no `.size` member either.** `$blob.size` compiles unnoticed
-  and raises `[-10716] Object or Collection Expected` at runtime (with an
-  error handler, the statement is skipped and the code after it keeps
-  running on stale state). Use the `Blob size($blob)` command. Measured on
+* **A scalar `Blob` has no `.size` member.** `var $b : Blob` … `$b.size`
+  compiles unnoticed and raises `[-10716] Object or Collection Expected` at
+  runtime. Use the `Blob size($b)` command. A **`4D.Blob` object** (e.g. a
+  BLOB entity attribute read through ORDA, `Value type` = `Is object`) does
+  have `.size` — but on an attribute that is **Null** the same `.size`
+  raises the same -10716, so guard `#Null` first either way. Measured on
   21.2 LTS (100691).
 * Not every member returns `This`: `$e.fromObject($o)` returns nothing,
   so `$e.fromObject($o).save()` fails. Check the return type with

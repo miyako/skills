@@ -120,6 +120,22 @@ Test `#Null` before using an attribute value in an expression, or set
 `never_null` on the field when blank values are acceptable. The same
 applies to N→1 relations: `$e.employer` is Null when the link is empty.
 
+BLOB fields are Null until first written, and neither size spelling works
+on Null: `$e.attachment.size` raises `[-10716] Object or Collection
+Expected` and `Blob size($e.attachment)` raises `[54] Argument types are
+incompatible` (returning 0). A stored BLOB attribute reads back as a
+`4D.Blob` object (`Value type` = `Is object`), so `.size` works on it —
+but the scalar `var $b : Blob` type has no `.size` member at all (see
+`skills/4dlang/references/pitfalls.md`). Measured on 21.2 LTS (100691):
+
+```4d
+For each ($g; $guests)
+    If ($g.invitationPDF#Null)
+        $sizes.push(Blob size($g.invitationPDF))
+    End if
+End for each
+```
+
 ## Saving and Dropping
 
 `.save()`, `.drop()` and `.lock()` return a status object; locking and stamp
