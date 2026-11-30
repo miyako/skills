@@ -87,6 +87,34 @@ grep -oE '<(base|table|field|index|relation) [^>]*uuid="[^"]*"' Project/Sources/
 (no output = no duplicates; only defining elements are matched, not
 `field_ref` / `table_ref` / `field_uuid` references).
 
+Some catalog defects are **silent** -- 4D imports the rest and never tells
+you what it dropped (all observed on 4D 21.2 LTS build 100691 with clean
+data files):
+
+* `<schema name="DEFAULT_SCHEMA"/>` missing as the first child of `<base>`:
+  the DTD marks it optional and xmllint passes, but the importer rejects
+  the whole catalog ("Impossible to import all structure elements. The xml
+  definition contains invalid elements that were ignored.") and **tables
+  do not import either**.
+* a `<relation>` whose source or destination field is an Alpha field with
+  `store_as_UUID="true"` or `autogenerate="true"`: tables, fields and
+  indexes import, but the relation is **silently dropped** -- ORDA
+  traversal (`$entity.customer`) returns Null with no dialog and no log.
+  Diagnose with `ds.Table.getInfo()` (no `relations` key appears) and by
+  re-testing the identical catalog with longint endpoints.
+* a Text (type 14) or plain Alpha (type 10, no UUID flavour) field used as
+  a primary key: data-file creation fails with `tool4d.dbmg [1126] Wrong
+  field type` / `[1007] Cannot create data file of database` at startup,
+  long after the catalog passed DTD validation.
+* a Text (type 14) field with `unique="true"` (primary key or not): same
+  `Wrong field type` failure at data-file creation. Enforce uniqueness
+  with an index, or keep the unique Text column in a non-key role.
+
+When a port must preserve external UUID strings (e.g. FileMaker 主キー),
+use a longint autosequence primary key plus a plain Text column holding
+the original UUID verbatim (without the `unique` attribute), and resolve
+foreign keys against that column while importing the data.
+
 ## Schema
 
 The 4D Catalog DTD is:
@@ -308,6 +336,14 @@ for disposable fixtures.
 <primary_key field_name="ID" field_uuid="{UUID}"/>
 ```
 
+The UUID PK works for storage and ORDA access, but on 4D 21.2 a
+`<relation>` whose endpoint is such a field is **silently dropped** at
+import (see [When 4D refuses the catalog](#when-4d-refuses-the-catalog)):
+only longint endpoints carry declared relations. If the schema needs
+relations and external UUID strings at the same time, prefer the longint
+PK plus a plain Text column for the original UUID, and resolve foreign
+keys in the import code.
+
 ## Journaling and Disposable Probes
 
 When authoring disposable fixtures, either define a valid single-field
@@ -465,7 +501,11 @@ Reference: https://developer.4d.com/docs/ORDA/dsmapping
 
 **Important:**
 - The foreign key field must be the **same type** as the primary key it
-  references
+  references -- and on 4D 21.2 both must be **longint**: an Alpha endpoint
+  with `store_as_UUID="true"` or `autogenerate="true"` makes the importer
+  silently drop the relation (no dialog, no log), and Text (type 14) or
+  plain Alpha fields cannot be primary keys at all (data-file creation
+  fails with "Wrong field type")
 - Always create an **index on the foreign key field** (Cluster B-tree
   `type="3"` is ideal)
 - `kind="source"` = Many side (foreign key), `kind="destination"` = One

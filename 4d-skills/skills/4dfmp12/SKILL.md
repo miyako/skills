@@ -96,7 +96,11 @@ File names may contain spaces and non-ASCII characters; quote them.
   text encoding); no further transcoding is needed.
 * Empty repetitions, container fields and unstored calculations may come
   through as `null` or be absent; do not infer UI behaviour from their
-  absence.
+  absence. Unstored calculations are dropped **per record**, not per
+  schema: the column still appears in `columns`, but the key is missing
+  from every row of `values` (observed for invoice totals in the 0140
+  bike-shop sample). A port must recompute such values from the fields
+  they summarize.
 
 ## Verification workflow
 

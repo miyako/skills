@@ -124,6 +124,12 @@ and to reading properties inside a preemptive process.
   When a compressed expression behaves unexpectedly, prefer explicit,
   readable code and verify it in the runtime rather than relying on
   over-optimised syntax.
+* A computed key holding a **member access** (`$map[$entity.fmUID]:=$entity.ID`)
+  runs fine in the tool4d interpreter but `tool4d-lsp-stdio validate`
+  rejects it (`Syntax error` at the assignment line, then cascading
+  `Missing trailer` / `Try without End try` errors). Copy the key into a
+  local first: `$key:=$entity.fmUID` then `$map[$key]:=$entity.ID`.
+  Measured on 21.2 LTS (100691).
 * Reading a property of an **undefined** property returns undefined;
   reading a property of a **Null** value raises an error. Guard with
   `#Null` (entity attributes: `skills/4dorda/SKILL.md`).
@@ -519,6 +525,14 @@ Measured on 21 R5 (100176).
 
 ## Syntax
 
+* `End for each ($v)` with the variable trailer is **rejected inside a
+  project**: `tool4d-lsp-stdio validate` reports `Missing trailer` on the
+  `For each` line and `Syntax error` on the `End for each ($v)` line for
+  any file under `Project/Sources/`, regardless of the loop variable's
+  declared type. The identical file validates with 0 diagnostics when it
+  lives outside the project (e.g. `/tmp`), which makes the failure look
+  like a content problem when it is not. Write a bare `End for each`.
+  Measured on 21.2 LTS (100691).
 * 4D has **no line-continuation character**. A `\` at the end of a line is a
   syntax error, not a continuation: long calls such as a single
   `New object(...)` with many properties must stay on one line. Break the
