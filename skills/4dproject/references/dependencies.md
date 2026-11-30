@@ -114,6 +114,18 @@ proof that the load failed -- call something from the component, for example
 `cs.Ns.Class.new().version()`, for real evidence). With the component not
 staged, the dependency is simply absent: `cs.DateTime` is `Null` at
 runtime and calls fail with an “Object or Collection Expected” error.
+
+One exception: a dependency that is already in the shared download cache
+(`~/Library/Caches/4D/Dependencies/.github/<owner>/<repo>`, populated by GUI
+sessions) loads under `tool4d` without staging -- a cache hit needs no
+fetch, so `cs.<Component>...` works while the warning pair still prints.
+Measured on 21.2 LTS (100694): a host project whose only copy of a
+component was the cache ran its full headless component test suite green
+under `tool4d` while logging `PackageManager Dependency 'tcp' cannot be
+found ()` on every run. The cache log (`cache.log` in the same folder)
+records what each GUI session resolved, including the component's own
+transitive declarations.
+
 Installing and staging the component yourself is required:
 
 1. Download the release asset (`<repository>.zip`) from the GitHub

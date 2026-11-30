@@ -41,7 +41,13 @@ misread free-text vs. fixed-value fields); a dump cannot.
 
 This skillset provisions `fmp2json` and `fmp2sqlite` (the formats agents
 consume); `fmp2excel` is not built. Provision both through `4dtools`
-(destination `tools/4dfmp12/`; Windows builds are x64-only).
+(destination `tools/4dfmp12/`; Windows builds are x64-only). The upstream
+releases do not ship a binary for every platform -- if `4dtools` reports no
+artifact for this machine, build from source with `cargo build --release`
+and copy the two binaries into `tools/4dfmp12/`. Note that fmptools extracts
+tables only: pictures stored in container fields are not exported (their
+blocks can be reassembled from the file's fragments, but there is no
+supported CLI for it).
 
 ## Usage
 
