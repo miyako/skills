@@ -416,3 +416,14 @@ Measured on 21 R5 (100176).
   raw `4DRT` alerts instead of reaching the test's `dump_on_err`. A method
   that installs its own handler should capture and restore the previous one
   with `Method called on error`. Measured on 21 R5 (100189).
+* An ORDA entity attribute that is **null** cannot be assigned to a typed
+  variable: `$name:=$entity.title` raises error -10718 *The 'null' value
+  cannot be assigned to destination variable* when the attribute is null
+  (an empty-string check never gets a chance to run). Guard with
+  `If ($entity.title#Null)` first. The same null surfacing as a plain value
+  breaks concatenations with error 15 and `Length()`/`String()` arguments
+  with error 59.
+* `Choose(cond; a; b)` **evaluates every argument**, not just the selected
+  one: `Choose($e.d=Null; ""; String($e.d))` still raises inside
+  `String($e.d)` when `$e.d` is null. Build nullable values with `If`/`Else`
+  into declared variables instead. Measured on 21.2 LTS (100694).
