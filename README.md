@@ -138,6 +138,8 @@ The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and
 [SQLite](https://sqlite.org/copyright.html) (public domain). See each
 submodule's `LICENSE`, `COPYING` or `Copyright` file for the full terms.
+Each release archive of these tools ships the same files under
+`licenses/<tool>/`, next to the executable.
 
 ## Helper tool releases
 

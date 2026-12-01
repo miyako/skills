@@ -88,7 +88,8 @@ jobs:
         run: |
           mkdir -p staging
           cp vendor/jq/jq staging/jq
-          tar -cJf "${{ env.ARTIFACT }}.tar.xz" -C staging jq
+          bash .github/scripts/stage_licenses.sh jq staging
+          tar -cJf "${{ env.ARTIFACT }}.tar.xz" -C staging jq licenses
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -239,7 +240,8 @@ jobs:
         run: |
           mkdir -p staging
           cp vendor/jq/jq staging/jq
-          tar -cJf "${{ env.ARTIFACT }}.tar.xz" -C staging jq
+          bash .github/scripts/stage_licenses.sh jq staging
+          tar -cJf "${{ env.ARTIFACT }}.tar.xz" -C staging jq licenses
 
       - name: Cleanup keychain
         if: always()
@@ -341,7 +343,8 @@ jobs:
         run: |
           mkdir -p staging
           cp vendor/jq/jq.exe staging/jq.exe
-          tar -cJf "${{ env.ARTIFACT }}.tar.xz" -C staging jq.exe
+          bash .github/scripts/stage_licenses.sh jq staging
+          tar -cJf "${{ env.ARTIFACT }}.tar.xz" -C staging jq.exe licenses
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -441,14 +444,16 @@ jobs:
         run: |
           mkdir -p staging
           cp build/libxml2/xmllint staging/xmllint
-          tar -cJf "xmllint-linux-${{ matrix.arch }}.tar.xz" -C staging xmllint
+          bash .github/scripts/stage_licenses.sh xmllint staging
+          tar -cJf "xmllint-linux-${{ matrix.arch }}.tar.xz" -C staging xmllint licenses
 
       - name: Archive xsltproc
         run: |
           rm -rf staging
           mkdir -p staging
           cp build/libxslt/xsltproc staging/xsltproc
-          tar -cJf "xsltproc-linux-${{ matrix.arch }}.tar.xz" -C staging xsltproc
+          bash .github/scripts/stage_licenses.sh xsltproc staging
+          tar -cJf "xsltproc-linux-${{ matrix.arch }}.tar.xz" -C staging xsltproc licenses
 
       - name: Upload xmllint
         uses: actions/upload-artifact@v4
@@ -639,14 +644,16 @@ jobs:
         run: |
           mkdir -p staging
           cp build/libxml2/xmllint staging/xmllint
-          tar -cJf "xmllint-macos-${{ matrix.arch }}.tar.xz" -C staging xmllint
+          bash .github/scripts/stage_licenses.sh xmllint staging
+          tar -cJf "xmllint-macos-${{ matrix.arch }}.tar.xz" -C staging xmllint licenses
 
       - name: Archive xsltproc
         run: |
           rm -rf staging
           mkdir -p staging
           cp build/libxslt/xsltproc staging/xsltproc
-          tar -cJf "xsltproc-macos-${{ matrix.arch }}.tar.xz" -C staging xsltproc
+          bash .github/scripts/stage_licenses.sh xsltproc staging
+          tar -cJf "xsltproc-macos-${{ matrix.arch }}.tar.xz" -C staging xsltproc licenses
 
       - name: Cleanup keychain
         if: always()
@@ -740,16 +747,20 @@ jobs:
           mkdir -p staging-xmllint staging-xsltproc
           cp build/libxml2/Release/xmllint.exe staging-xmllint/xmllint.exe
           cp build/libxslt/Release/xsltproc.exe staging-xsltproc/xsltproc.exe
+          bash .github/scripts/stage_licenses.sh xmllint staging-xmllint
+          bash .github/scripts/stage_licenses.sh xsltproc staging-xsltproc
 
           tar -cJf \
             "xmllint-windows-${{ matrix.arch }}.tar.xz" \
             -C staging-xmllint \
-            xmllint.exe
+            xmllint.exe \
+            licenses
 
           tar -cJf \
             "xsltproc-windows-${{ matrix.arch }}.tar.xz" \
             -C staging-xsltproc \
-            xsltproc.exe
+            xsltproc.exe \
+            licenses
 
       - name: Upload xmllint
         uses: actions/upload-artifact@v4
@@ -827,10 +838,13 @@ jobs:
             "${{ env.TARGET_DIR }}/${{ matrix.target }}/release/boon" \
             staging/boon
 
+          bash .github/scripts/stage_licenses.sh boon staging
+
           tar \
             -cJf "${{ env.ARTIFACT }}.tar.xz" \
             -C staging \
-            boon
+            boon \
+            licenses
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -968,10 +982,13 @@ jobs:
             "${{ env.TARGET_DIR }}/${{ matrix.target }}/release/boon" \
             staging/boon
 
+          bash .github/scripts/stage_licenses.sh boon staging
+
           tar \
             -cJf "${{ env.ARTIFACT }}.tar.xz" \
             -C staging \
-            boon
+            boon \
+            licenses
 
       - name: Cleanup keychain
         if: always()
@@ -1063,10 +1080,13 @@ jobs:
             "${{ env.TARGET_DIR }}/${{ matrix.target }}/release/boon.exe" \
             staging/boon.exe
 
+          bash .github/scripts/stage_licenses.sh boon staging
+
           tar \
             -cJf "${{ env.ARTIFACT }}.tar.xz" \
             -C staging \
-            boon.exe
+            boon.exe \
+            licenses
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -2581,8 +2601,10 @@ jobs:
           mkdir -p staging-json staging-sqlite
           cp vendor/fmptools/fmp2json staging-json/fmp2json
           cp vendor/fmptools/fmp2sqlite staging-sqlite/fmp2sqlite
-          tar -cJf "fmp2json-linux-${{ matrix.arch }}.tar.xz" -C staging-json fmp2json
-          tar -cJf "fmp2sqlite-linux-${{ matrix.arch }}.tar.xz" -C staging-sqlite fmp2sqlite
+          bash .github/scripts/stage_licenses.sh fmp2json staging-json
+          bash .github/scripts/stage_licenses.sh fmp2sqlite staging-sqlite
+          tar -cJf "fmp2json-linux-${{ matrix.arch }}.tar.xz" -C staging-json fmp2json licenses
+          tar -cJf "fmp2sqlite-linux-${{ matrix.arch }}.tar.xz" -C staging-sqlite fmp2sqlite licenses
 
       - name: Upload fmp2json
         uses: actions/upload-artifact@v4
@@ -2775,8 +2797,10 @@ jobs:
           mkdir -p staging-json staging-sqlite
           cp vendor/fmptools/fmp2json staging-json/fmp2json
           cp vendor/fmptools/fmp2sqlite staging-sqlite/fmp2sqlite
-          tar -cJf "fmp2json-macos-${{ matrix.arch }}.tar.xz" -C staging-json fmp2json
-          tar -cJf "fmp2sqlite-macos-${{ matrix.arch }}.tar.xz" -C staging-sqlite fmp2sqlite
+          bash .github/scripts/stage_licenses.sh fmp2json staging-json
+          bash .github/scripts/stage_licenses.sh fmp2sqlite staging-sqlite
+          tar -cJf "fmp2json-macos-${{ matrix.arch }}.tar.xz" -C staging-json fmp2json licenses
+          tar -cJf "fmp2sqlite-macos-${{ matrix.arch }}.tar.xz" -C staging-sqlite fmp2sqlite licenses
 
       - name: Cleanup keychain
         if: always()
@@ -2894,8 +2918,10 @@ jobs:
           mkdir -p staging-json staging-sqlite
           cp vendor/fmptools/fmp2json.exe staging-json/fmp2json.exe
           cp vendor/fmptools/fmp2sqlite.exe staging-sqlite/fmp2sqlite.exe
-          tar -cJf fmp2json-windows-x64.tar.xz -C staging-json fmp2json.exe
-          tar -cJf fmp2sqlite-windows-x64.tar.xz -C staging-sqlite fmp2sqlite.exe
+          bash .github/scripts/stage_licenses.sh fmp2json staging-json
+          bash .github/scripts/stage_licenses.sh fmp2sqlite staging-sqlite
+          tar -cJf fmp2json-windows-x64.tar.xz -C staging-json fmp2json.exe licenses
+          tar -cJf fmp2sqlite-windows-x64.tar.xz -C staging-sqlite fmp2sqlite.exe licenses
 
       - name: Upload fmp2json
         uses: actions/upload-artifact@v4
