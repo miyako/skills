@@ -120,6 +120,25 @@ Once mounted:
   [`4dproject`](4d-skills/skills/4dproject/SKILL.md) for the canonical
   `.gitignore`.
 
+## Third-party tools
+
+The skillset itself is [MIT licensed](LICENSE). The external command-line
+tools it uses are separate projects, pinned as submodules under `vendor/`
+and distributed under their own licenses:
+
+| Tool | Project | License |
+|---|---|---|
+| `boon` | [santhosh-tekuri/boon](https://github.com/santhosh-tekuri/boon) | MIT OR Apache-2.0 |
+| `jq` | [jqlang/jq](https://github.com/jqlang/jq) | MIT (bundled Oniguruma: BSD-2-Clause; docs: CC BY 3.0) |
+| `xmllint` | [GNOME/libxml2](https://gitlab.gnome.org/GNOME/libxml2) | MIT |
+| `xsltproc` | [GNOME/libxslt](https://gitlab.gnome.org/GNOME/libxslt) | MIT |
+| `fmp2json`, `fmp2sqlite` | [evanmiller/fmptools](https://github.com/evanmiller/fmptools) | MIT |
+
+The released `fmp2json` and `fmp2sqlite` binaries also statically include
+[yajl](https://github.com/lloyd/yajl) (ISC) and
+[SQLite](https://sqlite.org/copyright.html) (public domain). See each
+submodule's `LICENSE`, `COPYING` or `Copyright` file for the full terms.
+
 ## Helper tool releases
 
 Helper binaries are built from pinned sources by the **Build and Release**
