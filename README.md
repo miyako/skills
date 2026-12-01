@@ -1,5 +1,7 @@
 # skills
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 [Agent Skills](https://agentskills.io/home) for 4D development.
 
 The skillset lives in [`4d-skills/`](4d-skills): a root
