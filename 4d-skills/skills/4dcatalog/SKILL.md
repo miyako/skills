@@ -67,9 +67,6 @@ first by reading `skills/4dtools/SKILL.md`.
   This is normal and harmless. The `--dtdvalid` flag provides the real DTD.
   Check the exit code: 0 means validation passed.
 
-If `xmllint` is not available, provision it first by reading
-`skills/4dtools/SKILL.md`.
-
 ### When 4D refuses the catalog
 
 4D reports an unreadable catalog with generic messages (observed: "XML
@@ -90,15 +87,45 @@ grep -oE '<(base|table|field|index|relation) [^>]*uuid="[^"]*"' Project/Sources/
 (no output = no duplicates; only defining elements are matched, not
 `field_ref` / `table_ref` / `field_uuid` references).
 
+Some catalog defects are **silent** -- 4D imports the rest and never tells
+you what it dropped (all observed on 4D 21.2 LTS build 100691 with clean
+data files):
+
+* `<schema name="DEFAULT_SCHEMA"/>` missing as the first child of `<base>`:
+  the DTD marks it optional and xmllint passes, but the importer rejects
+  the whole catalog ("Impossible to import all structure elements. The xml
+  definition contains invalid elements that were ignored.") and **tables
+  do not import either**.
+* a `<relation>` whose source or destination field is an Alpha field with
+  `store_as_UUID="true"` or `autogenerate="true"`: tables, fields and
+  indexes import, but the relation is **silently dropped** -- ORDA
+  traversal (`$entity.customer`) returns Null with no dialog and no log.
+  Diagnose with `ds.Table.getInfo()` (no `relations` key appears) and by
+  re-testing the identical catalog with longint endpoints.
+* a Text (type 14) or plain Alpha (type 10, no UUID flavour) field used as
+  a primary key: data-file creation fails with `tool4d.dbmg [1126] Wrong
+  field type` / `[1007] Cannot create data file of database` at startup,
+  long after the catalog passed DTD validation.
+* a Text (type 14) field with `unique="true"` (primary key or not): same
+  `Wrong field type` failure at data-file creation. Enforce uniqueness
+  with an index, or keep the unique Text column in a non-key role.
+
+When a port must preserve external UUID strings (e.g. FileMaker 主キー),
+use a longint autosequence primary key plus a plain Text column holding
+the original UUID verbatim (without the `unique` attribute), and resolve
+foreign keys against that column while importing the data.
+
 ## Schema
 
 The 4D Catalog DTD is:
 
 ```
-schemas/4dcatalog/base_core.dtd
+schemas/4dcatalog/base.dtd
 ```
 
-Use this DTD when validating a `.4DCatalog` file.
+Use this DTD when validating a `.4DCatalog` file. It pulls in
+`base_core.dtd` and `common.dtd` from the same folder; always pass
+`base.dtd` to `--dtdvalid`.
 
 Do not modify the DTD to make an invalid Catalog pass validation.
 
@@ -285,7 +312,7 @@ Common attributes on `<field>`:
 - `autogenerate="true"`: Auto-generate value (for UUID primary keys)
 - `not_null="true"`: Reject NULL values
 - `never_null="true"`: Map NULL to blank/zero (4D language compatibility)
-- `store_as_UUID="true"`: Store Alpha field as UUID format
+- `store_as_UUID="true"`: Store Alpha field as UUID format (breaks the Analyzer's ORDA relation resolution -- see Primary Keys)
 - `outside_blob="true"`: Store data outside the record file
 - `hide_in_REST="true"`: Hide from REST/ORDA exposure
 
@@ -305,9 +332,27 @@ for disposable fixtures.
 
 **UUID PK (alternative):**
 ```xml
-<field name="ID" uuid="{UUID}" type="10" limiting_length="255" unique="true" autogenerate="true" store_as_UUID="true" not_null="true" id="1"/>
+<field name="ID" uuid="{UUID}" type="10" limiting_length="255" unique="true" autogenerate="true" not_null="true" id="1"/>
 <primary_key field_name="ID" field_uuid="{UUID}"/>
 ```
+
+Do not add `store_as_UUID="true"` to the text PK: with it present the 4D
+Analyzer reports `The property <relationName> is unexpected` for **every**
+ORDA relation access -- false positives (the relations still work at
+runtime, but every validation pass drowns in them). Bisected on 21.2 LTS
+(build 100694): the attribute alone triggers it; the same field without
+`store_as_UUID` resolves relations cleanly. Also note that
+`autogenerate="true"` on a text PK does **not** auto-fill a UUID at runtime
+-- set ids in code with `Generate UUID`, which returns 32 hex characters
+without hyphens on 21.2.
+
+The UUID PK works for storage and ORDA access, but on 4D 21.2 a
+`<relation>` whose endpoint is such a field is **silently dropped** at
+import (see [When 4D refuses the catalog](#when-4d-refuses-the-catalog)):
+only longint endpoints carry declared relations. If the schema needs
+relations and external UUID strings at the same time, prefer the longint
+PK plus a plain Text column for the original UUID, and resolve foreign
+keys in the import code.
 
 ## Journaling and Disposable Probes
 
@@ -466,7 +511,11 @@ Reference: https://developer.4d.com/docs/ORDA/dsmapping
 
 **Important:**
 - The foreign key field must be the **same type** as the primary key it
-  references
+  references -- and on 4D 21.2 both must be **longint**: an Alpha endpoint
+  with `store_as_UUID="true"` or `autogenerate="true"` makes the importer
+  silently drop the relation (no dialog, no log), and Text (type 14) or
+  plain Alpha fields cannot be primary keys at all (data-file creation
+  fails with "Wrong field type")
 - Always create an **index on the foreign key field** (Cluster B-tree
   `type="3"` is ideal)
 - `kind="source"` = Many side (foreign key), `kind="destination"` = One
@@ -489,6 +538,18 @@ Reference: https://developer.4d.com/docs/ORDA/dsmapping
 ```
 
 For agent-generated projects, use only `format="text"` (skip RTF).
+
+### 4D Rewrites the Catalog on Every GUI Open
+
+When the project is opened in the 4D design environment, 4D re-serialises
+`Project/Sources/catalog.4DCatalog` (and `catalog_editor.json`) in its own
+canonical form: XML comments are stripped, indentation and attribute order
+are normalised. The element inventory is preserved -- verify once by
+comparing the `(element, uuid)` multiset before and after -- but anything
+stored *only* in catalog comments is lost for good. Keep documentation in
+the README (or a schema diagram), not in catalog comments, and commit the
+canonical rewrite after the first GUI open so the working tree does not
+look permanently dirty. Measured on 4D 21.2 (100711).
 
 ## Modifying an existing catalog
 

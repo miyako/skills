@@ -94,10 +94,10 @@ and restore the intended widths there with `LISTBOX SET COLUMN WIDTH`.
 
 ### Exception: fitted list box in a fixed-size window
 
-The demo results list in a fixed-size window must never show a
-horizontal scroll bar. It showed one whenever the column widths summed to
-more than the list box width, which happened after localisation or a
-scroll-bar width change. The deliberate, documented exception:
+When a list box in a fixed-size window must never show a horizontal scroll
+bar (one appears whenever the column widths sum to more than the list box
+width, e.g. after localisation or a scroll-bar width change), use this
+deliberate, documented exception:
 
 | Property | Value |
 |---|---|
@@ -106,7 +106,9 @@ scroll-bar width change. The deliberate, documented exception:
 | `scrollbarHorizontal` | `"hidden"` |
 | long-text column `truncateMode` | `"withEllipsis"` (the full text is shown elsewhere, e.g. a detail pane) |
 
-Record the reason in the PR. Keep the defaults for every other list box.
+The window is fixed, so the `rightToLeft` width drift on resize (above)
+does not arise. Record the reason (e.g. in the PR). Keep the defaults for every
+other list box.
 
 Variant measured in a keyboard/touch-first POS port (21.2 LTS 100695): set
 the column `width` sum **equal** to the list box width and hide the vertical
@@ -120,10 +122,13 @@ the only tab stop and the arrow keys drove row selection.
 
 | Property | Rule |
 |---|---|
-| `rowHeight` | A **string** with a unit: `"32px"` or `"2em"` (schema pattern `^(\d+)(px\|em)?$`). A bare number fails schema validation. |
+| `rowHeight` | A **string**, normally with a unit: `"32px"` or `"2em"` (schema pattern `^(\d+)(px\|em)?$`). A bare JSON number (`32`) fails schema validation. |
+| `listboxType` | Set `"collection"` on every list box whose `dataSource` is a collection or an entity selection (the schema has no `"entitySelection"` value). It is not inferred: without it the list box is array-based, `Form.rows` is never read as a collection, and the list stays **empty with no error**, even though the data is there. Schema validation passes either way. |
 | `currentItemSource` | Collection / entity-selection list boxes: expression receiving the clicked element, e.g. `"Form.selected"`. `currentItemPositionSource` receives its position, `selectedItemsSource` all selected elements. |
+| Replacing the collection | Assigning a new collection to the `dataSource` (`Form.rows:=...`) resets the position bound to `currentItemPositionSource` to 0 and drops the highlight, even though your own code just selected a row and a detail pane still shows it. A button that reads `Form.selectedPos` then reports "no selection". Keep the selected element in a property of its own and fall back to it, and re-select with `LISTBOX SELECT ROW(*; "lb"; $pos; lk replace selection)` from code that runs in the form's process (a `CALL FORM` handler); it needs a form window, so guard the call when the same code also runs before the dialog opens. Seen on 21.2 LTS (100695) by clicking the live form; a headless `tool4d` run cannot show it. |
 | `verticalAlign` | Default `automatic` aligns text to the **bottom** of the row; set `"middle"` explicitly (`skills/4dcss/SKILL.md`, "Limits"). |
 | `events` | React to a selection with `onSelectionChange` (`On Selection Change`), not `onClick`. A click on a row also fires `onSelectionChange`, and so do the arrow keys, Page Up/Down and Home/End; `onClick` alone leaves keyboard users with a stale detail pane. Dispatch it in its own `FORM Event.code=On Selection Change` branch, not inside `On Clicked`, so a click does not run the handler twice. |
+| `enterable` (columns) | Columns are **enterable by default** (official docs, properties_Entry) -- including collection and entity-selection list boxes. In a display grid whose cells show computed properties of detached row objects (`This.label`, per-cell `rowFillSource` slots), an edit writes into the in-memory row only: never saved, silently discarded by the next rebuild, and a double-click starts cell editing instead of firing the `On Double Clicked` flow. Set `"enterable": false` on every display-only column; `On Double Clicked` still fires on non-enterable columns (properties_Entry). Measured on 21.2 LTS (100694). |
 
 ```json
 "lbEmployees": {

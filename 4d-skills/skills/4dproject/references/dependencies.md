@@ -45,8 +45,10 @@ so it is also a way to confirm which key a given build reads.
 A wrong key is not diagnosed. The file parses, the dependency stays
 declared, and nothing resolves -- which looks like a network or permission
 problem. When hand-writing the declaration, compare it against one the IDE
-itself wrote. Not observed here: whether the manager also accepts `"tag"` as
-an alias; the runs behind this note never resolved through the manager.
+itself wrote. Observed since this note was written (4D 21.2 LTS build
+100694, macOS, a host project):
+a `"tag"` key is silently ignored -- the manager never resolves it, and the
+fix is to rename the key to `"version"`. Treat `"tag"` as unsupported.
 
 | Entry form | Meaning |
 |---|---|
@@ -112,6 +114,18 @@ proof that the load failed -- call something from the component, for example
 `cs.Ns.Class.new().version()`, for real evidence). With the component not
 staged, the dependency is simply absent: `cs.DateTime` is `Null` at
 runtime and calls fail with an “Object or Collection Expected” error.
+
+One exception: a dependency that is already in the shared download cache
+(`~/Library/Caches/4D/Dependencies/.github/<owner>/<repo>`, populated by GUI
+sessions) loads under `tool4d` without staging -- a cache hit needs no
+fetch, so `cs.<Component>...` works while the warning pair still prints.
+Measured on 21.2 LTS (100694): a host project whose only copy of a
+component was the cache ran its full headless component test suite green
+under `tool4d` while logging `PackageManager Dependency 'tcp' cannot be
+found ()` on every run. The cache log (`cache.log` in the same folder)
+records what each GUI session resolved, including the component's own
+transitive declarations.
+
 Installing and staging the component yourself is required:
 
 1. Download the release asset (`<repository>.zip`) from the GitHub

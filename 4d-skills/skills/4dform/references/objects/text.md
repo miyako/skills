@@ -20,6 +20,12 @@ Text objects display labels, titles, instructions, and section headings. They ha
 no events, no method, and no data source binding. They cannot receive focus, cannot
 be edited, and do not participate in the tab order.
 
+A `dataSource` key present in the JSON is **silently ignored**: the object renders
+its static `text` and never evaluates the binding (verified on 21.2 LTS -- no
+schema error, no runtime error, just the static string). For a display value that
+code updates at runtime (a status line, a computed label), use a **non-enterable
+input** bound to `Form.xxx` instead of a text object.
+
 Like input (non-enterable), text objects support `textAngle` for orientation.
 Unlike input, text objects support a special syntax for embedding table and field
 names that respect display aliases (see Dynamic References below).
@@ -41,6 +47,26 @@ names that respect display aliases (see Dynamic References below).
 
 The `text` property (string) holds the displayed content. This is a design-time value — there is no runtime data source binding.
 
+**The schema still accepts `dataSource` on a `text` object.** `formsSchema.json`
+validation passes when a text object carries `"dataSource": "Form.xxx"`, and 4D
+silently ignores it: the object renders its `text` property (usually empty), so
+a status line or audit line stays blank with no error (measured at runtime,
+21.2 LTS build 21.100691). To display a dynamic value, use a non-enterable
+`input` instead:
+
+```json
+{
+  "statusText": {
+    "type": "input",
+    "dataSource": "Form.statusText",
+    "dataSourceTypeHint": "text",
+    "enterable": false,
+    "borderStyle": "none",
+    "hideFocusRing": true
+  }
+}
+```
+
 ## Supported Properties (per JSON Schema)
 
 The text object's properties come from five sources in the schema:
@@ -54,7 +80,9 @@ The text object's properties come from five sources in the schema:
 | `fontTheme` | `"normal"`, `"main"`, `"additional"` | Platform-adaptive font theme (see below) |
 | `textAlign` | `"automatic"`, `"right"`, `"center"`, `"justify"`, `"left"` | Horizontal text alignment |
 | `textAngle` | `0`, `90`, `180`, `270` | Rotation angle in degrees (see Rotation below) |
-| `borderRadius` | integer (≥ 0) | Corner radius for rounded borders |
+| `borderRadius` | integer (≥ 0) | Corner radius for rounded borders. With a `fill`, paints `r` px outside the left and right edges (`references/layout.md`) |
+| `verticalAlign` | `"automatic"`, `"top"`, `"middle"`, `"bottom"` | 21 R5 for this object type. `automatic` = bottom for text |
+| `paddingLeft`, `paddingRight`, `paddingTop`, `paddingBottom` | integer (≥ 0) | 21 R5. Space between the edge and the text; replaces a rectangle drawn behind a borderless object |
 
 ### From `objectCommon`
 
@@ -77,6 +105,14 @@ The text object's properties come from five sources in the schema:
 |----------|------|-------|
 | `fill` | color | Background color |
 | `stroke` | color | Text color (foreground) |
+
+`stroke` (and `fill`) accept the `"automatic"` value: the color then follows
+the system appearance (black on light, white on dark). A hardcoded dark
+`stroke` such as `#333333` is **unreadable in dark mode**, where the form
+background follows the system appearance; prefer `"automatic"` for ordinary
+labels and reserve explicit colors for text on a fixed-color band (e.g. white
+on a filled header rectangle). Per-theme colors beyond that need CSS
+stylesheets (`skills/4dcss/SKILL.md`).
 
 ### From `borderStyle`
 
@@ -112,7 +148,7 @@ Reference: https://developer.4d.com/docs/FormObjects/propertiesText#font-theme
 | `"main"` | San Francisco Regular 10pt | Segoe UI Semibold 10pt |
 | `"additional"` | San Francisco Regular 9pt | Segoe UI Regular 9pt |
 
-When `fontTheme` is set, `fontFamily`, `fontSize`, `fontWeight`, and `fontStyle` are ignored — the theme overrides them. To use custom font properties, leave `fontTheme` unset or set it to the value that matches the desired base, then override individual properties.
+`fontTheme` supplies the base font; an explicit `fontFamily` takes priority over it, and `fontSize: 0` means the theme's automatic size (schema comments). To customise, set the theme that matches the desired base, then override individual properties.
 
 ## Rotation (`textAngle`)
 

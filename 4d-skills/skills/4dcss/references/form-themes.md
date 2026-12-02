@@ -111,7 +111,7 @@ Use CSS media queries in `styleSheets_mac.css` to set appropriate button heights
 }
 ```
 
-**Why both selectors?** In practice, 4D's CSS engine may not always match a compound `button.default` selector at runtime, even when the form object is clearly a button. Using the class-only `.default` selector as a fallback ensures the height rule is applied reliably. The compound `button.default` selector is kept for specificity when other object types also use the `default` class but should not receive button sizing.
+**Why both selectors?** See "Matching quirk" in `../SKILL.md`: the class-only `.default` makes the rule apply reliably; the compound `button.default` is kept for when other object types also use the `default` class.
 
 **This was discovered in practice**: a button with `"class": "default"` and no `height` in the form JSON rendered as a flat, square button because only `button.default` was defined in the CSS. Adding `.default` alongside it fixed it immediately.
 
@@ -142,11 +142,17 @@ button.
 **Rule:** "no other button uses this class yet" is not a stopping point --
 it is a prompt to find every other button that should use it.
 
+**Exclude from the height audit** buttons with `"style": "custom"` (no
+native chrome, so the 27px threshold does not apply: coloured tiles,
+toolbar icons) and `"display": false` hit areas laid over another object.
+Listing them produces false positives. A custom button that paints
+nothing or a grey pill under Liquid Glass is missing
+`"borderStyle": "custom"` (`skills/4dform/references/objects/button.md`,
+"Coloured buttons").
+
 ### Critical: CSS Specificity vs Form JSON
 
-Properties defined directly in the `.4DForm` JSON have **the highest specificity** and override CSS rules — unless the CSS uses `!important` (which is discouraged).
-
-Therefore, for CSS-driven sizing to work:
+A property in the `.4DForm` JSON beats CSS ("Specificity" in `../SKILL.md`). For CSS-driven sizing to work:
 
 1. **Remove** the `height` property from the button definition in `form.4DForm`
 2. **Remove** the `bottom` property if present (it implicitly constrains height)
@@ -222,6 +228,56 @@ Windows rule behind `@media (form-theme: fluent-ui)`, keep the height
 equal to the existing Windows forms, and record "Fluent UI unverified"
 in the PR description instead of asserting it works.
 
+One en/ja demo (21 R5) used `fluent-ui` 32 px / `win-classic` 23 px
+next to `liquid-glass` 27 px / `mac-classic` 23 px. The Windows values
+are still unverified on Windows.
+
+### Fluent UI (Windows): Enabling It
+
+Fluent UI is opt-in. It is a project setting (Settings > Interface) or a
+per-form JSON property, `"fluentUI": true` (absent = inherited from the
+project; ignored on macOS). The project setting lives in `Settings/`,
+which many repositories ignore: set the **form** property when the
+project is shared (an attendee demo), so the choice travels with the
+repository. The 4D blog (October 2025) says Fluent UI needs the Windows
+App SDK (1.7.3) at runtime; without it the form falls back to the classic
+theme with no error. Treat that as unverified until captured on Windows.
+
+
+## Input Border Style: System vs System Rounded
+
+4D 21 R5 adds a second native input border style, `systemRounded` (the
+rounded macOS 26 field border). The JSON value, the runtime constant and
+the stylesheet value are three faces of the same style:
+
+```json
+"borderStyle": "systemRounded"
+```
+
+```4d
+OBJECT SET BORDER STYLE(*; "myInput"; Border System Rounded)  // 8
+```
+
+```css
+.demo-input {
+    borderStyle: system;
+}
+
+@media (form-theme: liquid-glass) {
+    .demo-input {
+        borderStyle: systemRounded;
+    }
+}
+```
+
+The media query is what makes the stylesheet form safe on every host:
+on pre-Tahoe macOS and on Windows the rounded style renders like
+`system` anyway, but expressing the intent per theme keeps the classic
+look explicit and reviewable. Behaviour details (the multiline
+scroll-bar fallback, the numeric constant map, the padding interplay)
+are owned by `4dform`:
+`../4dform/references/objects/input.md`, "System Rounded".
+
 
 ## Runtime Theme Detection
 
@@ -229,20 +285,25 @@ The `FORM theme` command returns the current rendering mode as a string at runti
 
 | Value | Meaning |
 |-------|---------|
-| `"liquidGlass"` | Liquid Glass is active |
+| `"LiquidGlass"` | Liquid Glass is active (verified casing, 4D 21 R5 build 100189 on macOS 26) |
 | `"classic"` | Classic rendering |
 
-Use this when you need to adjust behaviour programmatically beyond what CSS can handle — for example, dynamically setting meta-source colours in listboxes, or keeping buttons resized in code at 27px: `($t=Null) ? ((FORM theme="liquidGlass") ? 27 : 24) : 32`.
+Use this when you need to adjust behaviour programmatically beyond what CSS can handle — for example, dynamically setting meta-source colours in listboxes, or keeping buttons resized in code at 27px or more: `$height:=(FORM theme="LiquidGlass") ? 27 : $classicHeight`.
 
 `FORM theme` returns `""` outside a form context (e.g. in a startup method before the form is open). Call it from the form or a `CALL FORM` callback.
 
 Code that resizes controls must re-apply the same minimums after a theme switch. `OBJECT GET BEST SIZE` on an input under the System theme returned ~18px, shorter than the text line; clamp it (`$height:=($best<28) ? 28 : $best`).
 
 ```4d
-If (FORM theme="liquidGlass")
+If (FORM theme="LiquidGlass")
     // adjust programmatic styling for Liquid Glass
 End if
 ```
+
+> **Compare case-insensitively.** The value observed at runtime is
+> `"LiquidGlass"` with both words capitalised; older notes and examples
+> used `"liquidGlass"`. Verify the exact value on your build before
+> relying on `=`.
 
 > **Prefer CSS over runtime detection** whenever possible. CSS media queries are declarative, automatic, and require no method code.
 
@@ -320,7 +381,7 @@ Creating a CSS rule for `button.default` but not adding `"class": "default"` to 
 }
 ```
 
-**Why:** 4D's CSS engine may not reliably match the compound `button.default` selector for all button objects at runtime, even when the form object type is `"button"`. Always define height on **both** `.default` and `button.default` to ensure the rule applies.
+**Why:** the compound selector may not match at runtime ("Matching quirk" in `../SKILL.md`). Define height on **both** `.default` and `button.default`.
 
 ### ❌ Migrating only the first form/button you find
 
@@ -350,6 +411,7 @@ When adapting a 4D project for Liquid Glass:
 - [ ] `styleSheets_mac.css` exists in `Project/Sources/`
 - [ ] `@media (form-theme: liquid-glass)` rule sets `height: 27px` for **both** `.default` and `button.default`
 - [ ] `@media (form-theme: mac-classic)` rule sets `height: 23px` for **both** `.default` and `button.default`
+- [ ] `style: custom` buttons and `display: false` hit areas left out of the height audit; coloured custom buttons carry `borderStyle: custom`
 - [ ] All target buttons in `form.4DForm` have `"class"` assigned (e.g., `"default"`)
 - [ ] `height` property removed from target buttons in `form.4DForm`
 - [ ] `bottom` property removed from target buttons in `form.4DForm` (if present)

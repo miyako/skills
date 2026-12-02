@@ -10,10 +10,10 @@ summary: "Cross-reference of form object properties from three angles: JSON key,
 Every form object property can be viewed from three angles:
 
 1. **JSON schema** — the key name in the form's `.4DForm` file
-2. **CSS stylesheet** — some properties have CSS equivalents usable in `.css` stylesheets applied via the `class` property
+2. **CSS stylesheet** — in 4D CSS the property name is the JSON key itself (`skills/4dcss/SKILL.md`, "Syntax"); a few also accept a web-style alias
 3. **Runtime commands** — `OBJECT SET …` / `OBJECT Get …` commands that read or modify properties at runtime
 
-The tables below cross-reference all three. Not every property has a CSS name or a runtime command.
+The tables below cross-reference all three. The **CSS Name** column lists the web-style alias only: `—` means there is no alias, not that the property cannot be set from CSS (those exceptions are listed at the end). Not every property has a runtime command.
 
 ## Abbreviation Key
 
@@ -64,7 +64,7 @@ The tables below cross-reference all three. Not every property has a CSS name or
 | JSON Key | Doc Name | CSS Name | Applicable Types | Getter | Setter |
 |---|---|---|---|---|---|
 | `borderStyle` | Border Style | `border-style` | txt, inp, btn, web, vp, wp, sub, plug, spl, bg, prog, rul, spin, step, lst, pbtn, ppop, lb | `OBJECT Get border style` | `OBJECT SET BORDER STYLE` |
-| `borderRadius` | Corner Radius | — | txt, inp | — | `OBJECT SET CORNER RADIUS` |
+| `borderRadius` | Corner Radius | — | txt, rect, inp, btn (21 R5 custom style) | — | `OBJECT SET CORNER RADIUS` |
 | `fill` | Background Color | `background-color` | txt, rect, ovl, inp, lst, lb, lbc, lbf | — | `OBJECT SET RGB COLORS` |
 | `stroke` | Font/Line Color | `color` | txt, ln, rect, ovl, grp, inp, btn, chk, rad, dd, cmb, spl, prog, rul, lst, lb, lbc, lbh, lbf | — | `OBJECT SET COLOR` / `OBJECT SET RGB COLORS` |
 | `visibility` | Visibility | — | all | `OBJECT Get visible` | `OBJECT SET VISIBLE` |
@@ -88,7 +88,7 @@ The tables below cross-reference all three. Not every property has a CSS name or
 |---|---|---|---|---|---|
 | `text` | Title | — | txt, grp, btn, chk, rad, lbh | `OBJECT Get title` | `OBJECT SET TITLE` |
 | `textAlign` | Horizontal Alignment | `text-align` | txt, grp, inp, btn, chk, rad, dd, cmb, lb, lbc, lbh, lbf | `OBJECT Get horizontal alignment` | `OBJECT SET HORIZONTAL ALIGNMENT` |
-| `verticalAlign` | Vertical Alignment | `vertical-align` | lb, lbc, lbh, lbf | `OBJECT Get vertical alignment` | `OBJECT SET VERTICAL ALIGNMENT` |
+| `verticalAlign` | Vertical Alignment | `vertical-align` | lb, lbc, lbh, lbf; txt, inp (21 R5+) | `OBJECT Get vertical alignment` | `OBJECT SET VERTICAL ALIGNMENT` |
 | `textAngle` | Text Orientation | — | txt, inp | `OBJECT Get text orientation` | `OBJECT SET TEXT ORIENTATION` |
 | `placeholder` | Placeholder | — | inp, cmb | `OBJECT Get placeholder` | `OBJECT SET PLACEHOLDER` |
 | `fontTheme` | Font Theme | — | txt, inp | — | — |
@@ -101,6 +101,18 @@ The tables below cross-reference all three. Not every property has a CSS name or
 | `dataSourceTypeHint` | Data Source Type | — | tab, inp, chk, rad, dd, cmb, sub, plug, spl, bg, prog, rul, spin, step, lst, lbc, lbf | — | — |
 | `memorizeValue` | Save Value | — | tab, inp, chk, rad, dd, cmb, spl, lb | — | — |
 | `defaultValue` | Default Value | — | inp | — | — |
+
+**A `text` object is not in the `dataSource` list — and that is not an
+accident: a text object ignores its `dataSource` entirely.** A static text
+object with `"dataSource": "Form.dateLine"` renders only its `text`
+property, on screen and in a printed PDF alike, with no error anywhere.
+Dynamic values need an **`input` object with `enterable: false`** (plus
+`borderStyle: "none"` and `fill: "none"` to look like a label) — that is
+the shape the Form Editor produces for a non-enterable variable field, and
+it is the only text-shaped object that displays a bound value. Found by
+printing a form whose date/total lines came out as bare labels
+(`登録日:` with no value) while the same bindings worked in screen forms.
+Measured on 21.2 LTS (100695).
 
 ## Entry
 
@@ -123,6 +135,17 @@ The tables below cross-reference all three. Not every property has a CSS name or
 | `timeFormat` | Time Format | — | inp, dd, cmb, lbc, lbf | `OBJECT Get format` | `OBJECT SET FORMAT` |
 | `booleanFormat` | Boolean Format | — | inp, lbc | `OBJECT Get format` | `OBJECT SET FORMAT` |
 | `pictureFormat` | Picture Format | — | inp, pic, lbc, lbf | `OBJECT Get format` | `OBJECT SET FORMAT` |
+
+For `dateFormat` (and `timeFormat`), the JSON accepts **only the named enum**
+`systemShort | systemMedium | systemLong | iso8601 | rfc822 | short |
+shortCentury | abbreviated | long`, optionally suffixed with ` blankIfNull` --
+the schema rejects custom display patterns such as `yyyy/MM/dd` even though the
+**runtime** accepts and renders them (boon fails validation, 4D displays them
+fine). Prefer the enum; when a custom pattern is required, keep the object
+format neutral and build the string in code (`String($d; "yyyy/MM/dd")`).
+Note `iso8601` renders a zero time as well (`2026-11-30T00:00:00`), so it is
+rarely what a date-only field wants -- `systemShort` is the usual choice.
+Measured on 21.2 LTS (100694).
 
 ## Lists
 
@@ -183,8 +206,15 @@ The tables below cross-reference all three. Not every property has a CSS name or
 
 | JSON Key | Doc Name | CSS Name | Applicable Types | Getter | Setter |
 |---|---|---|---|---|---|
-| `style` | Button Style | — | btn, chk, rad | — | — |
+| `style` | Button Style | — | btn, chk, rad (enums differ: chk/rad add `disclosure`, `roundedDisclosure` and lack `help`, `circular`) | — | — |
 | `defaultButton` | Default Button | — | btn | — | — |
+
+**`style` has no `"default"` value.** The schema enum for buttons is
+`regular`, `toolbar`, `bevel`, `roundedBevel`, `gradientBevel`,
+`texturedBevel`, `office`, `help`, `circular`, `custom`, `flat` — a
+FileMaker-style `"style": "default"` is rejected by the schema validator
+(`value should be one of ...`). The plain look is `"style": "regular"`; the
+Return-key behaviour is a separate property, `defaultButton: true`.
 | `display` | Display | — | btn, dd | — | — |
 | `textPlacement` | Title/Picture Position | — | btn, chk, rad | — | — |
 | `icon` | Icon | — | btn, chk, rad, lbh | — | — |
@@ -229,6 +259,19 @@ The tables below cross-reference all three. Not every property has a CSS name or
 | JSON Key | Doc Name | CSS Name | Applicable Types | Getter | Setter |
 |---|---|---|---|---|---|
 | `listboxType` | List Box Type | — | lb | — | — |
+
+**A collection or entity-selection list box must declare
+`"listboxType": "collection"` explicitly.** When the property is absent the
+list box defaults to the **array** type: bound to `Form.guests` (an entity
+selection) with `This.xxx` columns it still renders its headers -- and zero
+rows, with no error anywhere, in the IDE and in screenshots alike. The
+property is easy to miss because the form editor shows a data-source type
+for the object either way. Values: `array`, `currentSelection`,
+`namedSelection`, `collection` (the last one covers entity selections too).
+Note it is `listboxType` on the list box itself -- the similarly named
+`dataSourceTypeHint` belongs to columns, inputs and tabs, not to `lb`.
+Measured on 21.2 LTS (100691): adding the property made an 11-entity
+selection render all rows (`skills/4dform` schema, "listbox").
 | `columns` | Columns | — | lb | — | — |
 | `showHeaders` | Show Headers | — | lb, wp | — | — |
 | `showFooters` | Show Footers | — | lb, wp | — | — |
@@ -253,6 +296,7 @@ The tables below cross-reference all three. Not every property has a CSS name or
 | `resizingMode` | Column Auto-Resizing | — | lb | — | — |
 | `horizontalPadding` | Horizontal Padding | — | lb, lbc, lbh, lbf | — | — |
 | `verticalPadding` | Vertical Padding | — | lb, lbc, lbh, lbf | — | — |
+| `paddingLeft`, `paddingRight`, `paddingTop`, `paddingBottom` | Left / Right / Top / Bottom Padding | — | txt, inp (21 R5+) | `OBJECT Get padding` | `OBJECT SET PADDING` |
 | `selectionName` | Selection Name | — | lb | — | — |
 | `currentItemSource` | Current Item | — | lb | — | — |
 | `currentItemPositionSource` | Current Item Position | — | lb | — | — |
@@ -372,10 +416,7 @@ The tables below cross-reference all three. Not every property has a CSS name or
 
 ## Properties NOT Settable via CSS
 
-The following properties have **no CSS equivalent** and must be set in the JSON form definition or via runtime commands:
-
-- **`method`** — object method (project method name)
-- **`type`** — object type discriminator
-- **`class`** — applies a CSS stylesheet but is not itself a CSS property
-- **`events`** — event array
-- **List-type properties** — `choiceList`, `requiredList`, `excludedList`, `labels`, `list`
+`method`, `type`, `class`, `events` and the list attributes cannot be set
+from CSS; the list, and which properties should stay in JSON even though
+CSS could set them, are owned by `skills/4dcss/SKILL.md` ("Limits", "What
+stays in JSON").

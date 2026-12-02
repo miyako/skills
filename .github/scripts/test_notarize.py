@@ -226,10 +226,15 @@ class NotarizeTests(unittest.TestCase):
     def test_all_release_notarization_steps_use_helper(self):
         workflow = SCRIPT.parents[1] / "workflows/release.yml"
         text = workflow.read_text()
-        self.assertEqual(text.count("- name: Notarize "), 9)
-        self.assertEqual(
-            text.count('python3 .github/scripts/notarize.py --archive "$ZIP_FILE"'), 9
+        # The number of macOS build jobs changes as tools are added; the
+        # invariant under test is that every Notarize step goes through the
+        # helper script and no raw notarytool call leaks into the workflow.
+        notarize_steps = text.count("- name: Notarize ")
+        helper_calls = text.count(
+            'python3 .github/scripts/notarize.py --archive "$ZIP_FILE"'
         )
+        self.assertGreater(notarize_steps, 0)
+        self.assertEqual(notarize_steps, helper_calls)
         self.assertNotIn("xcrun notarytool", text)
         self.assertNotIn("notarization.json", text)
 

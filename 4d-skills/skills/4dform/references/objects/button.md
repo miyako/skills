@@ -72,6 +72,15 @@ Set via the `style` property. Each style has a distinct visual appearance.
 All font properties can be combined (bold + italic + underline + custom size + custom font).
 Font properties also combine naturally with icons — large `fontSize` scales text but not the icon.
 
+**A button sharing a form with a web area can drop its caption.** On 21.2
+LTS (100695, macOS) a plain `regular` button rendered its frame but not
+its `text` whenever a `webArea` was also on the form -- in `FORM SCREENSHOT`
+output and in live `screencapture` alike -- while the same button on a
+web-free form rendered normally. Setting an explicit text colour
+(`"stroke": "#000000"`) restored the caption. If a button label is
+mysteriously absent, do not resize or move the button; give it an explicit
+`stroke` first. Measured against `embedded` and `system` web engines.
+
 ### Appearance
 
 | Property | Values | Description |
@@ -278,15 +287,28 @@ Schema validation does not catch the missing pair. Check it:
 jq -r '.pages[]?.objects // {} | to_entries[] | select(.value.type == "button" and (.value.borderFillColor // .value.borderColor) and (.value.style != "custom" or .value.borderStyle != "custom")) | .key' form.4DForm
 ```
 
+Symptoms of the missing `borderStyle`, measured with `FORM SCREENSHOT` on
+4D 21 R5 / macOS 27 (Liquid Glass), white `stroke`:
+
+| Button JSON | Painted |
+|---|---|
+| `style: custom` + colours only | nothing: no fill or border, the white title is invisible |
+| same + `defaultButton: true` | a grey system pill, white title unreadable |
+| `style` **and** `borderStyle` `custom` (± `defaultButton`) | the colours, as authored |
+
+`fill` does not colour a custom button either. A grey pill or an invisible
+button under Liquid Glass is this missing pair, not a theme limitation:
+check the pair before redesigning the button.
+
 At runtime: `OBJECT SET BORDER STYLE(*; "btn@"; Border Custom)`,
 `OBJECT SET RGB COLORS(*; "btn@"; $font; $fill; ""; $border)` (the fourth
 parameter is new in 21 R5) and `OBJECT SET CORNER RADIUS`.
 
+### Visibility vs Display (Active State)
+
 A `custom` button with `"display": false` creates an **invisible but active clickable area**. This is useful for defining clickable regions over a graphic element or background image.
 
 Reference: https://developer.4d.com/docs/FormObjects/propertiesDisplay#not-rendered
-
-### Visibility vs Display (Active State)
 
 | State | Visible | Active (responds to clicks) |
 |-------|---------|----------------------------|
@@ -296,6 +318,28 @@ Reference: https://developer.4d.com/docs/FormObjects/propertiesDisplay#not-rende
 
 - Use `OBJECT SET VISIBLE` to hide/show at runtime (also makes inactive).
 - Reference: https://developer.4d.com/docs/commands/object-set-visible
+
+### Fake buttons to real buttons
+
+Older forms draw a "button" as three objects: a rectangle (the face), a
+text label, and a `display: false` button on top that takes the clicks.
+These do not follow the theme (Liquid Glass, Fluent UI, dark mode), have
+no focus or keyboard behaviour, and the label is a separate object to
+localise. Replace each trio with one real button:
+
+* the button keeps its name, method, events and action; it takes the
+  label's `text` (keep the `:xliff:` reference) and loses `display`,
+  `borderStyle`, `fontSize`, `fontWeight` and the fixed height;
+* the rectangle and the label are removed;
+* a class (`default`, or `--class`) gives the theme height
+  (`skills/4dcss/references/form-themes.md`), and `top` is moved so the
+  button stays centred on the old face.
+
+`skills/4dform/scripts/fake_buttons.py form.4DForm --dry-run` lists the trios it found
+(button bounds within `--tolerance` px of a rectangle, label top-left
+inside the button) and writes nothing; without `--dry-run` it rewrites
+the file, keeping a BOM if present. Check the result in the Form Editor
+and a capture: a label that was not inside its button is left alone.
 
 ## Positioning and Sizing
 
@@ -312,9 +356,8 @@ Reference: https://developer.4d.com/docs/FormObjects/propertiesDisplay#not-rende
 
 ### Sizing Behavior on Non-Visible Pages
 
-- **Regular objects** (buttons, inputs, etc.) on page 2+ still receive window resize events and grow/move accordingly, even when the page is not visible. When the user switches to that page, objects are already in the correct position.
-- **Subform containers (widgets)** on page 2+ are **not instantiated** until the page is shown, so they do **not** receive resize events while hidden. This can cause widgets to appear out of sync with regular objects after a window resize.
-- In **nested subforms**: regular objects on page 2+ of a subform still receive resize events when the parent container is resized.
+Objects on hidden pages and subform containers: `references/form-concepts.md`, "Sizing on Non-Visible Pages".
+In **nested subforms**: regular objects on page 2+ of a subform still receive resize events when the parent container is resized.
 
 ## Keyboard Shortcut
 
@@ -348,15 +391,11 @@ The most important event for a button is **`onClick`** (On Clicked).
 
 - `onClick` fires on **mouse up** (while the cursor is still hovering over the button).
 - If the user presses and drags away before releasing, the event does **not** fire.
-- The `onClick` event does **not** require the form to also subscribe to `onClick` — it works independently at the object level (unlike `onLoad`/`onUnload`).
+- The object's own method receives `onClick` without the form subscribing to it; the **form method** receives it only if the form's `events` also list `onClick` (`references/form-concepts.md`, "Special Events").
 
 ### Event Execution Order
 
-When a button is clicked:
-
-1. **Object method** runs first
-2. **Form method** runs second
-3. **Standard action** runs last
+Object method, then form method, then standard action: `references/form-concepts.md`, "Event Execution Order".
 
 ### Click Events in Detail
 
@@ -499,7 +538,7 @@ This makes a button on **page 0** (always visible, see `tab.md`'s page-0 navigat
 
 The same parameterized action string can be triggered from code instead of a click, via `INVOKE ACTION` (https://developer.4d.com/docs/commands/invoke-action): `INVOKE ACTION("gotoPage?value=3")` runs the identical standard action programmatically in the current form (pass `ak main form` as the second parameter to target the frontmost document/dialog form instead). This is the recommended way to drive standard-action-based navigation from a form method while keeping any bound multi-value object's displayed selection in sync (see the one-directional-binding caveat in `dropdown.md`), rather than calling `FORM GOTO PAGE` directly.
 
-
+## CSS Styling
 
 Button properties can be set via CSS stylesheets.
 
@@ -531,36 +570,19 @@ button {
 }
 ```
 
-CSS property names match the JSON property names. Specificity follows the standard cascade: type < class < name/ID < JSON < `!important`.
-
-CSS values can use `:xliff:` references for localization:
-
-```css
-button {
-  text: ":xliff:ButtonClick";
-}
-```
-
-Reference: https://developer.4d.com/docs/FormEditor/stylesheets
+Property names, syntax and specificity (a value in the form JSON beats CSS):
+`skills/4dcss/SKILL.md`.
 
 ## Localization
 
-Button labels can be localized using XLIFF. Set the `text` property (in JSON or CSS) to a `:xliff:` reference:
+Set `text` (in JSON or CSS) to a `:xliff:` reference:
 
 ```json
 { "text": ":xliff:ButtonClick" }
 ```
 
-Then create XLIFF files in `Resources/{lang}.lproj/`:
-
-```xml
-<trans-unit id="ButtonClick" resname="ButtonClick">
-  <source>Click</source>
-  <target>クリック</target>
-</trans-unit>
-```
-
-4D resolves the reference at runtime based on the application language.
+XLIFF files, `.lproj` folders and how the display language is chosen:
+`skills/4dlocalise/SKILL.md`.
 
 ## Runtime Commands
 
@@ -589,7 +611,7 @@ References:
 | Command | Reason |
 |---------|--------|
 | `OBJECT SET ENTERABLE` | Buttons are not enterable |
-| `OBJECT SET CORNER RADIUS` | Not supported for buttons |
+| `OBJECT SET CORNER RADIUS` | Not supported for buttons, except a 21 R5 coloured `custom` button (see "Coloured buttons (21 R5)") |
 | `OBJECT SET FILTER` | Buttons have no input filter |
 
 References:

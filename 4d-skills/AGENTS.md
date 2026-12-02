@@ -72,8 +72,12 @@ The `4dtools` skill currently provisions tools such as:
   classic-language commands)
 - `4d-language-oop` (natural-language lookup service for the 4D object
   (OOP) language class reference)
+- `4d-catalog-diagram` (renders a `.4DCatalog` as an HTML diagram, SVG or
+  PNG)
 - `fourdform` (static `.4DForm` to PNG reference previews, macOS/Windows
   arm64/x64; not real 4D runtime captures or native screenshots)
+- `fmp2json` / `fmp2sqlite` (FileMaker `.fmp12` table/record dumps for
+  ports and surveys; macOS/Linux arm64/x64, Windows x64)
 
 Individual skills specify which tools they require.
 
@@ -102,7 +106,9 @@ the group is in the name:
 | `.4DProject`, project layout, version detection, token suffixes, `.gitignore`, `menus.json`, component release tags / Dependency manager version rules, hosted CI release-pipeline failure triage | 4dproject | `skills/4dproject/SKILL.md` |
 | `.4DSettings` (settings) | 4dsettings | `skills/4dsettings/SKILL.md` |
 | `.4dm` validation / syntax check / LSP / MCP | 4dlsp | `skills/4dlsp/SKILL.md` |
-| 4D command / OOP class member lookup, doc and forum search | 4dlang | `skills/4dlang/SKILL.md` |
+| `.fmp12` (and legacy `.fp3`/`.fp5`/`.fp7`) FileMaker source files: dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys | 4dfmp12 | `skills/4dfmp12/SKILL.md` |
+| 4D command / OOP class member lookup, doc and forum search; `QUERY BY SQL`, the SQL server and 4D's SQL dialect | 4dlang | `skills/4dlang/SKILL.md` |
+| Reporting a bug to 4D: report template (environment, steps, expected/actual), standalone reproduction project, `run_repro.py` across installed 4D builds, isolating the trigger with controls | 4dbugreport | `skills/4dbugreport/SKILL.md` |
 | Running tool4d / 4D from the command line (tests, compile, render); obtaining tool4d and digest-pinning exact builds; background launch, PID-scoped window capture (never quit 4D by name or path), per-language / `formClass` / other-process window screenshots and helper-process cleanup on a shared desktop | 4dcli | `skills/4dcli/SKILL.md` |
 | Tool provisioning | 4dtools | `skills/4dtools/SKILL.md` |
 
@@ -134,11 +140,15 @@ For demo, webinar and seminar projects shared with attendees.
 
 | Task | Skill | File path |
 |----------|-------|-----------|
-| Make a demo cloneable and runnable by attendees; README conventions; `.agents` submodule workflows | demo-shareable-repo | `skills/demo-shareable-repo/SKILL.md` |
+| Make a demo cloneable and runnable by attendees; README conventions; companion WebFolder pages and live browser verification; optional `.agents` submodule workflows; earlier template baseline | demo-shareable-repo | `skills/demo-shareable-repo/SKILL.md` |
 | Size, package, verify and publish demo data (Git vs LFS vs release asset) | demo-data-distribution | `skills/demo-data-distribution/SKILL.md` |
 | Generate per-language demo sample data that looks plausible to the audience; regenerate button | demo-sample-data | `skills/demo-sample-data/SKILL.md` |
 | Vector-search demo: scale, real vector index, threshold calibration, indexed vs scan timing | demo-vector-search | `skills/demo-vector-search/SKILL.md` |
 | Live presentation UX, Japanese audience, UI vs data language | demo-presentation | `skills/demo-presentation/SKILL.md` |
+| Localise a demo end to end: decisions to ask, strings and data text to XLIFF, language switch, served pages, Japanese review | demo-localise | `skills/demo-localise/SKILL.md` |
+| HDI ("How do I") repositories: splash form, version/license check, splash XLIFF keys, HDI README intro and branch table | demo-hdi | `skills/demo-hdi/SKILL.md` |
+| Launcher form: one button per demo form, side-by-side windows, in-app language switch with reopen, single launcher | demo-launcher | `skills/demo-launcher/SKILL.md` |
+| Old vs new technique (R-x vs R-y forms): one class two forms, version gates, before/after runtime captures | demo-feature-comparison | `skills/demo-feature-comparison/SKILL.md` |
 
 ### Technote-localisation repositories only
 

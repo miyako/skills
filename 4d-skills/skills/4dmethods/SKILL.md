@@ -33,6 +33,7 @@ visibility at the same time, and vice versa.
 | `menus.json` method vs standard action | `4dproject` (`references/menus.md`) |
 | Checking `.4dm` syntax | `4dlsp` |
 | Class functions (`Function`, `shared`/`singleton` keywords) | `4dlang` |
+| Language pitfalls (e.g. operator precedence) | `4dlang` (`references/pitfalls.md`) |
 
 References:
 - Project method properties: https://developer.4d.com/docs/Project/project-method-properties
@@ -95,6 +96,19 @@ A method should remain visible (the default) if:
 
 ## How Method Attributes Work in Project Mode
 
+### One method per `.4dm` file
+
+A project-method file holds **exactly one** method. Appending helper
+`Function` blocks after the main body (the habit that works in class files)
+does not create callable functions: `check-syntax` reports **0 diagnostics**
+for the file, but every call aborts at runtime with
+`[-10508] Project method not found` -- the appended `Function Check(...)` is
+neither a project method nor a class function, it is simply unreachable
+syntax inside `SelfTest.4dm`. Put helpers in a class
+(`cs.MyHelpers.new().check(...)`) or in separate `.4dm` files. Measured on
+21.2 LTS (100695): a self-test method with three appended `Function` blocks
+passed `tool4d-lsp-stdio check-syntax` and failed on its first helper call.
+
 ### Source-Level Attributes (`.4dm` files)
 
 In project mode, method attributes are stored as a JSON comment on the **first line** of the `.4dm` source file:
@@ -153,8 +167,7 @@ Attributes can also be read and set at runtime:
 var $attr : Object
 METHOD GET ATTRIBUTES("MyMethod"; $attr)
 
-// Setting attributes
-var $attr : Object
+// Setting attributes (same $attr; a second var line would be a redefinition)
 $attr:=New object("invisible"; True)
 METHOD SET ATTRIBUTES("MyMethod"; $attr)
 ```
@@ -190,7 +203,7 @@ For each visible method, scan the body for indicators that it requires a calling
 |-------------------|---------|
 | `Form` used as a command | Requires form context |
 | `Form.` (property access on Form object) | Requires form context |
-| `FORM Event` or `FORM Event` | Requires form event cycle |
+| `FORM Event` or `Form event code` | Requires form event cycle |
 | `OBJECT SET ` / `OBJECT GET ` with `*` | Requires displayed form |
 | `#DECLARE(` with required parameters | Subroutine (needs caller) |
 | `Current form window` | Requires form context |

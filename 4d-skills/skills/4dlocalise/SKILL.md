@@ -7,8 +7,10 @@ description: >
   <group> rules, 4D's built-in Common* IDs, placeholders for counts and word
   order, line breaks, entity attributes that follow the UI language
   (computed get/orderBy), stored enumerations (key in data, label in UI),
-  an in-app language switch, and scripts that generate paired XLIFF files
-  and convert form literals. Use when adding a language or replacing
+  an in-app language switch, styled text in XLIFF, moving UI text out of
+  the data file, pages served by the 4D web server, Japanese UI text
+  conventions, and scripts that generate paired XLIFF files, convert form
+  literals and cross-check IDs. Use when adding a language or replacing
   hardcoded user-visible strings.
 ---
 
@@ -24,8 +26,13 @@ description: >
   `name`) -- `references/language-attributes.md`
 * enumerations stored as keys and shown as labels (status, category) --
   `references/stored-enumerations.md`
-* generating paired XLIFF files and converting form literals with scripts
-  (`scripts/`)
+* UI text stored in the data file (styled-text rows, help pages) moved to
+  XLIFF -- `references/data-text-migration.md`
+* HTML pages served by the project's web server -- `references/web-pages.md`
+* Japanese UI text: spacing, punctuation, what stays Latin --
+  `references/japanese.md`
+* generating paired XLIFF files, converting form literals and
+  cross-checking IDs with scripts (`scripts/`)
 
 ### Not in this skill
 
@@ -44,6 +51,9 @@ description: >
 | Finding the strings to replace in `menus.json`, forms, `.4dm` | `references/what-to-localise.md` |
 | Names/labels stored per language in the data | `references/language-attributes.md` |
 | Status/category values stored as text and shown in lists, drop-downs, searches | `references/stored-enumerations.md` |
+| UI text (descriptions, help, styled text) read from a table instead of the project | `references/data-text-migration.md` |
+| An HTML page served by the project (`WEB FOLDER`, `/RESOURCES/`) that the demo opens in a browser | `references/web-pages.md` |
+| Writing or reviewing Japanese strings | `references/japanese.md` |
 | XLIFF files, IDs, groups, Common IDs, line breaks, runtime language switch, generating XLIFF | this file |
 
 References:
@@ -61,9 +71,10 @@ messages too), the languages (source + targets, keep existing ones?), any
 new per-language attributes, and whether displayed names should follow the
 UI language.
 
-**UI language and data language are separate decisions.** A demo whose
-data is Japanese may keep Japanese sample inputs (questions, search terms)
-in both UI languages; ask early instead of translating them by default.
+**UI language and data language are separate decisions.** Sample data
+and inputs may stay in their own language under every UI language; ask
+early instead of translating them by default (demos:
+`demo-presentation`, "Language Decisions").
 
 ### Following the OS language
 
@@ -77,11 +88,18 @@ SET DATABASE LOCALIZATION(($language="ja@") ? "ja" : "en")
 ## Files
 
 ```
-Resources/
-  en.lproj/  menuEN.xlf  messagesEN.xlf  {FormName}EN.xlf
-  ja.lproj/  menuJA.xlf  messagesJA.xlf  {FormName}JA.xlf
+<database folder>/
+  Project/
+  Resources/
+    en.lproj/  menuEN.xlf  messagesEN.xlf  {FormName}EN.xlf
+    ja.lproj/  menuJA.xlf  messagesJA.xlf  {FormName}JA.xlf
 ```
 
+* `Resources/` is the **database-folder-level** folder, a sibling of
+  `Project/` -- not `Project/Resources/`. XLIFF placed under
+  `Project/Resources/` is silently ignored: `Localized string` returns
+  `""`, `:xliff:` references render as raw tokens, and
+  `SET DATABASE LOCALIZATION` fails silently.
 * One `Resources/{lang}.lproj/` folder per language, **including the source
   language**. A language without its `.lproj` folder cannot be selected
   with `SET DATABASE LOCALIZATION` -- the call fails silently.
@@ -116,6 +134,14 @@ the source in the English file):
   </file>
 </xliff>
 ```
+
+4D resolves the displayed string from the **`<target>` of the current
+language's file** — verified by putting a Japanese `<target>` in the
+English file: every language then displayed Japanese, and
+`SET DATABASE LOCALIZATION("en")` reported `OK` 1 while still showing
+the Japanese text. Keeping `<target>` identical to `<source>` in the
+English file is not a convention only; a translated `<target>` there
+silently overrides the English strings.
 
 ## Referencing Strings
 
@@ -171,6 +197,19 @@ accepts `":xliff:ID"` only as its whole value, never mixed with static
 text. `Localized string` returns `""` and sets `OK` to 0 when the ID is
 missing; fall back to a default rather than displaying an empty label.
 
+**Lists built in code.** Keep a short list in **one** trans-unit, `|`
+separated, so the translator sees the whole list and its order in
+context, and split it in `On Load`:
+
+```4d
+Form.tripType:={values: Split string(Localized string("NewTrip_TripTypes"); "|"); index: 0}
+```
+
+Remove `choiceList` / `saveAs` from the object in the form JSON when the
+data source becomes such an object. The same works for parallel lists
+(a decimals list `2|2|0` next to a currency list). Values that are
+**stored** need a key, not the label (`references/stored-enumerations.md`).
+
 ## Switching Language at Runtime
 
 * `SET DATABASE LOCALIZATION("ja")` affects only what is displayed **after**
@@ -182,6 +221,13 @@ missing; fall back to a default rather than displaying an empty label.
   rebuilt after the switch; keep the selected `index` and restore it.
 * Language codes use a dash (`"fr-ca"`), `.lproj` folders an underscore
   (`fr_ca.lproj`).
+* **Do not gate on `OK`.** Verified on 4D 21 R5 (build 100189): a switch
+  that demonstrably changed subsequent `Localized string` resolution
+  still set `OK` to 0 (`"ja"` on an en-current database), while a no-op
+  switch to the current language set `OK` to 1.
+* **Scope.** Without `*` the call applies to the host project **and every
+  component**, in all processes; with `*` only to the project that called
+  it. An in-app switch passes no `*` so components follow the UI.
 * Built-in `Common*` IDs do **not** follow the switch (see "XLIFF Rules").
   4D's own design-mode windows do (the Explorer title turned Japanese);
   only `Common*` lookups from project code stay in the app language.
@@ -230,11 +276,20 @@ Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
   `:xliff:CommonCancel` stayed "Cancel" after switching to `ja` (OS en-GB,
   4D app UI Japanese). Use them only when the UI language always equals
   the app's language. When the language is chosen at runtime, define
-  project IDs instead (`Button_Cancel`: Cancel / キャンセル).
+  project IDs instead (`Button_Cancel`: Cancel / キャンセル), and copy the
+  wording from 4D's own files
+  (`4D.app/Contents/Resources/<lang>.lproj/Common<LANG>.xlf`) so it matches
+  the system. A project ID that happens to share a `Common*` name looks
+  translated in English and fails silently in Japanese: check the `ja`
+  capture.
 * **Line breaks.** 4D strings use CR (`\r`, `Char(13)`) as the line break.
   Inspect the original bytes (e.g. `xxd`) of a multi-line string before
   moving it to XLIFF. A literal CR inside XML is normalised to LF by the
-  parser, so write `&#13;` where a CR is required.
+  parser, so write `&#13;` where a CR is required. Keep a multi-line string
+  out of **window titles**: `SET WINDOW TITLE` renders the break as nothing
+  ("First lineSecond line"), so a title needs its own single-line ID
+  (or join the lines before `SET WINDOW TITLE`) while the form body keeps
+  the two-line original.
 * **Escaping.** Escape `&`, `<` and `>` in XML text.
 * **Source text changes.** If the meaning of the data or UI changed, update
   the English `<source>` too and tell the user.
@@ -276,10 +331,25 @@ as `&#13;`. It overwrites the generated files: keep the table as the only
 source, outside `Project/` (commit it under a `tools/` subfolder the
 repository owns, or not at all).
 
+**Styled text.** A multistyle string is stored as `<span style=...>`
+markup, which must be XML-escaped **once** inside `<source>`/`<target>`.
+Write the markup raw in `strings.json`; `xliff_pair.py` escapes it on
+write. When many paragraphs share fragments (bold terms, coloured API
+names), generate the table with small helpers (`b(t)`, `api(t)` returning
+`<span style="font-weight:bold">t</span>`, ...) instead of typing spans:
+hand-escaped `&lt;span ...&gt;` in XLIFF was the error-prone step in one
+demo. Do not put `color:#000000` in spans: it stays black in dark mode
+(`4dcss`, `references/dark-mode.md`). Show it in an input with
+`"styledText": true`.
+
+**Byte order mark.** 4D writes some JSON files (`menus.json`, `tips.json`,
+some forms) with a UTF-8 BOM (`4dproject`, `references/menus.md`). Read
+with `utf-8-sig`, or strip and restore it: `localise_form_json.py` keeps
+it and `xliff_check.py` reads through it.
+
 **Converting form literals.** 4D-written `.4DForm` files round-trip
-byte-exactly through `json.dumps(obj, indent="\t", ensure_ascii=False)`
-with **no trailing newline** (all 15 forms of one demo). Prove it per file
-before a scripted edit:
+byte-exactly through Python (`4dform`, "Modification"; all 15 forms of one
+demo had no trailing newline). Prove it per file before a scripted edit:
 
 ```sh
 python3 skills/4dlocalise/scripts/localise_form_json.py mapping.json Project/Sources/Forms/*/form.4DForm --dry-run
@@ -291,29 +361,77 @@ does not round-trip, replaces whole-value `text`, `windowTitle`,
 the literals it did not map. Table forms (`Project/Sources/TableForms/`)
 take the same path. Validate the result with `4dform`.
 
+**Converting `tips.json` tooltips.** Older projects localise tooltips through
+`Project/Sources/tips.json`: a form object carries
+`"tooltip": {"$ref": "/SOURCES/tips.json#/<key>"}` and 4D resolves the key at
+runtime. Convert these to plain `":xliff:<ID>"` strings in the form JSON and
+delete `tips.json`. Before converting, audit the file: `$ref` keys that name
+nothing in `tips.json` (or keys in `tips.json` no form references) are silent
+dead weight; map only the refs that resolve, and translate their text into the
+string table. Prefer a JSON-aware edit: a regex that replaces the `$ref`
+object with a string can consume the preceding `"tooltip":` key and produce
+invalid JSON. Run `jq empty` on every touched form, then validate with
+`4dform`.
+
 ## Verification
 
 * Every ID referenced by `:xliff:` or `Localized string` exists in every
-  language's files (grep the IDs on both sides).
+  language's files, and every defined ID is used:
+
+  ```sh
+  python3 skills/4dlocalise/scripts/xliff_check.py .
+  ```
+
+  It reports `MISSING` and `PARTIAL` IDs (exit 1) and `UNUSED` ones.
+  `Localized string("Step_Tab"+String($i))` is detected as a dynamic
+  prefix; pass `--dynamic PREFIX` for IDs built in other ways.
 * Each `.xlf` is well-formed XML (e.g. `python3 -c "import
   xml.dom.minidom,sys; xml.dom.minidom.parse(sys.argv[1])" file.xlf`).
 * Changed `.4dm` files pass `4dlsp`.
 * When 4D or tool4d is available (`4dcli`), run a test method that calls
   `SET DATABASE LOCALIZATION("ja")` then `Localized string` for several IDs,
-  and again for the source language. Built-in `Common*` IDs were observed
+  and again for the source language. On a temporary copy of the project, a
+  throw-away startup method can loop over the languages, call the real
+  init code and write the results with
+  `File($path; fk posix path).setText(JSON Stringify($results; *))`; the
+  JSON proves the XLIFF resolves without a GUI. Built-in `Common*` IDs were observed
   to stay English in tool4d (`CommonMenuItemQuit` → "Quit" under `ja`)
   and in the 4D GUI after a runtime switch (above). On a Japanese OS they
   have not been checked.
-* Cross-check IDs both ways: every referenced ID is defined, and every
-  defined ID is referenced (remove unused ones).
+* `xliff_check.py` cannot see the `Common*` problem above: treat every
+  `:xliff:Common*` as a warning when the project has more than one
+  `.lproj`.
+* **JA property taxonomy must match 4D's own localisation, not memory.**
+  Property names that surface in demo UI (section titles, ruler labels,
+  README prose) must use the terms 4D itself shows in the Japanese
+  property list. The authoritative source is the installed application's
+  resource bundle -- the JA docs site paths 404, so do not rely on it:
+
+  ```sh
+  grep -B1 -A1 'resname="PL_alignment"\|resname="PL_verticalAlignment"' \
+    "/Applications/4D 21 R5 (100189)/4D.app/Contents/Resources/ja.lproj/PropertiesListJA.xlf"
+  # PL_alignment = Horizontal Alignment -> 横揃え; PL_verticalAlignment -> 縦揃え
+  ```
+
+  Verified on 21 R5: Vertical Alignment = `縦揃え` (not `垂直揃え`),
+  Horizontal Alignment = `横揃え` (not `水平揃え`), Justify =
+  `両端揃え`, and the padding sides are `上/下/左/右パディング`. One
+  demo said `垂直揃え`/`水平揃え` everywhere -- strings, XLIFF, README
+  and committed screenshots -- and shipped the wrong term end to end;
+  grepping the app's own XLIFF caught it in one step. `blog.4d.com` JA
+  posts are a usable second opinion for feature nouns (`テキストエリア`,
+  `入力オブジェクト`, `パディング`).
 * `fourdform <form> --language ja` (`4dform`) resolves `:xliff:` from
   `Resources/ja.lproj`: a quick way to spot a literal left in a form.
-* **Width in every language, at runtime.** Japanese is wider at the same
-  font size; two truncations in one demo (a tile subtitle, list box names)
-  showed only in `ja` runtime captures. Capture each form in each language
-  (`4dcli`: `dialog_screenshot_with_data`, or the real-window capture in
-  `references/shared-desktop.md` for review images); static previews do not show
-  strings built in code. Without 4D, ask the user to check label fit.
+* **Per-language runtime captures** are the recommended visual check and
+  need no one at the screen: full 4D (tool4d cannot show forms) with
+  `4dcli`'s `dialog_screenshot_with_data`, which sets the UI language
+  before opening the form, or the real-window capture in its
+  `references/shared-desktop.md` for review images. Capture each form in
+  each language: Japanese is wider at the same font size, and two
+  truncations in one demo (a tile subtitle, list box names) showed only in
+  `ja` runtime captures. Static previews do not show strings built in
+  code. Without 4D, ask the user to check label fit.
 
 ## Checklist
 
@@ -325,6 +443,9 @@ take the same path. Validate the result with `4dform`.
 - [ ] No `Common*` ID redefined; none used where the language is switched at runtime
 - [ ] Multi-line strings keep CR line breaks (`&#13;`)
 - [ ] IDs match `^[A-Za-z][A-Za-z0-9_]*$`
+- [ ] `xliff_check.py` reports no `MISSING` / `PARTIAL`; `UNUSED` reviewed
+- [ ] No user-visible text left in the data file or in served HTML (`references/data-text-migration.md`, `references/web-pages.md`)
 - [ ] Stored enumerations displayed through labels, never the stored key
 - [ ] Every form captured at runtime in every language; no truncation
+- [ ] Property-name terms match the installed 4D app's `Resources/<lang>.lproj/PropertiesList*.xlf` (JA: `縦揃え`/`横揃え`, not `垂直揃え`/`水平揃え`)
 - [ ] `<source>` is English; `<target>` translated (identical in the English file)

@@ -1,5 +1,7 @@
 # skills
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 [Agent Skills](https://agentskills.io/home) for 4D development.
 
 The skillset lives in [`4d-skills/`](4d-skills): a root
@@ -26,6 +28,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dlsp`](4d-skills/skills/4dlsp/SKILL.md) | `.4dm` validation, syntax check and code intelligence with `tool4d-lsp-stdio` |
 | [`4dlang`](4d-skills/skills/4dlang/SKILL.md) | Classic command and OOP class member lookup; documentation and forum search |
 | [`4dcli`](4d-skills/skills/4dcli/SKILL.md) | Running tool4d / 4D from the command line: tests, compile, form rendering; obtaining tool4d and digest-pinning exact builds; non-intrusive GUI capture (per-language, `formClass` and other-process windows) and helper-process cleanup on a shared desktop |
+| [`4dfmp12`](4d-skills/skills/4dfmp12/SKILL.md) | FileMaker source files (`.fmp12`, legacy `.fp3`/`.fp5`/`.fp7`): dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys |
 | [`4dtools`](4d-skills/skills/4dtools/SKILL.md) | Provisioning the helper binaries the other skills use |
 
 ### 4D development topics
@@ -35,6 +38,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dplugin`](4d-skills/skills/4dplugin/SKILL.md) | Native C/C++ plugin string ownership, text-array lifetimes, callbacks and non-release validation |
 | [`4dmethods`](4d-skills/skills/4dmethods/SKILL.md) | Method attributes and which methods to hide from the Run Method dialog |
 | [`4dmodernise`](4d-skills/skills/4dmodernise/SKILL.md) | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands and their replacements |
+| [`4dbugreport`](4d-skills/skills/4dbugreport/SKILL.md) | Reporting a bug to 4D: title, summary, environment (OS version and build, architecture, 4D version and build number), steps, expected/actual results, notes; a standalone reproduction project run headless on every installed build with `run_repro.py`, and isolating the real trigger with controls |
 | [`4dlocalise`](4d-skills/skills/4dlocalise/SKILL.md) | XLIFF localisation and generation scripts, `Localized string`, stored enumerations (key stored, label shown), attributes that follow the UI language, following the OS language or an in-app language switch |
 | [`4dstartup`](4d-skills/skills/4dstartup/SKILL.md) | The non-blocking startup window pattern and chaining forms |
 | [`4daikit`](4d-skills/skills/4daikit/SKILL.md) | 4D AI Kit: chat, vision, async callbacks and streaming |
@@ -54,11 +58,15 @@ For demo, webinar and seminar projects shared with attendees.
 
 | Skill | Scope |
 |---|---|
-| [`demo-shareable-repo`](4d-skills/skills/demo-shareable-repo/SKILL.md) | Making a demo cloneable and runnable by attendees; README conventions; `.agents` submodule workflows |
+| [`demo-shareable-repo`](4d-skills/skills/demo-shareable-repo/SKILL.md) | Making a demo cloneable and runnable by attendees; README conventions; companion WebFolder pages and live browser verification; optional `.agents` submodule workflows; earlier template baseline |
 | [`demo-data-distribution`](4d-skills/skills/demo-data-distribution/SKILL.md) | Sizing, packaging, verifying and publishing demo data (Git vs LFS vs release asset) |
 | [`demo-sample-data`](4d-skills/skills/demo-sample-data/SKILL.md) | Per-language generated sample data that looks plausible to the audience, with a regenerate button |
 | [`demo-vector-search`](4d-skills/skills/demo-vector-search/SKILL.md) | Vector-search demos: scale, real vector index, threshold calibration, indexed vs scan timing |
 | [`demo-presentation`](4d-skills/skills/demo-presentation/SKILL.md) | Live-demo UX, Japanese audience, UI vs data language |
+| [`demo-localise`](4d-skills/skills/demo-localise/SKILL.md) | Localising a demo end to end: decisions to ask, then routing to `4dlocalise`, `4dstartup` and `demo-presentation`; companion browser pages |
+| [`demo-hdi`](4d-skills/skills/demo-hdi/SKILL.md) | HDI ("How do I") repositories: splash form, version and license check, README intro and branch table (replaces the HDI_Template instructions) |
+| [`demo-launcher`](4d-skills/skills/demo-launcher/SKILL.md) | Launcher form: one button per demo form, side-by-side windows, in-app language switch, single launcher, smoke test |
+| [`demo-feature-comparison`](4d-skills/skills/demo-feature-comparison/SKILL.md) | Old vs new technique demos: one class two forms, version gates, before/after runtime captures |
 
 ### Technote-localisation repositories only
 
@@ -112,6 +120,25 @@ Once mounted:
   only those directories, not the whole `tools/` folder -- see
   [`4dproject`](4d-skills/skills/4dproject/SKILL.md) for the canonical
   `.gitignore`.
+
+## Third-party tools
+
+The skillset itself is [MIT licensed](LICENSE). The external command-line
+tools it uses are separate projects, pinned as submodules under `vendor/`
+and distributed under their own licenses:
+
+| Tool | Project | License |
+|---|---|---|
+| `boon` | [santhosh-tekuri/boon](https://github.com/santhosh-tekuri/boon) | MIT OR Apache-2.0 |
+| `jq` | [jqlang/jq](https://github.com/jqlang/jq) | MIT (bundled Oniguruma: BSD-2-Clause; docs: CC BY 3.0) |
+| `xmllint` | [GNOME/libxml2](https://gitlab.gnome.org/GNOME/libxml2) | MIT |
+| `xsltproc` | [GNOME/libxslt](https://gitlab.gnome.org/GNOME/libxslt) | MIT |
+| `fmp2json`, `fmp2sqlite` | [evanmiller/fmptools](https://github.com/evanmiller/fmptools) | MIT |
+
+The released `fmp2json` and `fmp2sqlite` binaries also statically include
+[yajl](https://github.com/lloyd/yajl) (ISC) and
+[SQLite](https://sqlite.org/copyright.html) (public domain). See each
+submodule's `LICENSE`, `COPYING` or `Copyright` file for the full terms.
 
 ## Helper tool releases
 
@@ -233,9 +260,22 @@ its new home (`instructions.<file>.status`: `skill`, `instruction` or
 | `css`, `tahoe.css` | `4dcss` |
 | `localisation` | `4dlocalise` |
 | `aikit.async` | `4daikit` |
-| `startup` | `4dstartup` (generic pattern); HDI splash specifics stay as `.github/instructions/hdi.startup.instructions.md` |
+| `startup` | `4dstartup` (generic pattern); HDI splash specifics → `demo-hdi` |
 | `4d-docs`, `4d-form-layout` skills | `4dform` (doc index, layout, `form_layout_calc.py`); search fallback in `4dlang` |
 | `apply-glossary`, `review-figures`, `localise-demo-data`, `release-technote`, `localise-4d-project` skills | `technote-*` skills (generic 4D parts of `localise-4d-project` → `4dlocalise` and the other 4D skills) |
-| `readme.structure`, `readme.branches`, `technote-translation` | Stay in their repositories under `.github/instructions/`; generic demo-README conventions are in `demo-shareable-repo` |
+| `readme.structure`, `readme.branches` | `demo-hdi` (HDI parts); generic demo-README conventions are in `demo-shareable-repo` |
+| `technote-translation` | Stays in its repositories under `.github/instructions/` |
 | `copilot-instructions.md` | The repository's root `AGENTS.md` |
 | `readme.usage.guidance`, `readme.hdi` | Deleted |
+| `4d-project-instructions`, `tool4d-cli`, `plugin-dev` | Not migrated yet; left in their repositories |
+
+## Checks
+
+Every pull request and push that touches the skillset runs the **Skills
+integrity** workflow: `.github/scripts/validate_skills.py` (front matter,
+links, paths, `MIGRATION.json`) and `.github/scripts/check_skill_integrity.py`
+(section references and anchors, duplicate headings, the skill tables here
+and in `AGENTS.md`, the canonical `.gitignore`, form-example keys against
+`formsSchema.json`, and no project-specific names in skills). Run both
+locally before pushing. When a review generalises a note taken from one
+project, add that project's name to `DENYLIST` in the integrity script.

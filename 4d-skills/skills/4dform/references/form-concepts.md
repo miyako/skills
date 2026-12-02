@@ -81,29 +81,8 @@ Every form must have:
 - A `destination` value
 - A `pages` array with at least 2 entries (page 0 and page 1)
 
-```json
-{
-  "$4d": {
-    "version": "1",
-    "kind": "form"
-  },
-  "windowSizingX": "variable",
-  "windowSizingY": "variable",
-  "windowMinWidth": 0,
-  "windowMinHeight": 0,
-  "windowMaxWidth": 32767,
-  "windowMaxHeight": 32767,
-  "rightMargin": 20,
-  "bottomMargin": 20,
-  "events": ["onLoad", "onUnload"],
-  "windowTitle": "window title",
-  "destination": "detailScreen",
-  "pages": [
-    { "objects": {} },
-    { "objects": {} }
-  ]
-}
-```
+The JSON to start from is the "Starting Skeleton" in
+`skills/4dform/SKILL.md`.
 
 ### Key Properties
 
@@ -113,8 +92,8 @@ Every form must have:
 | `windowSizingX/Y` | `"fixed"` or `"variable"` |
 | `windowMinWidth/Height` | Minimum window dimensions |
 | `windowMaxWidth/Height` | Maximum window dimensions (32767 = effectively unlimited) |
-| `rightMargin` / `bottomMargin` | Define form size relative to rightmost/bottommost object. The margin is part of the window: a full-bleed background rectangle does not cover it, so a fixed 1180x860 page with margins of 20 leaves an unpainted strip (observed at the bottom of a capture). Use `0` when a background rectangle spans the form. The same applies to a full-bleed header band: with `rightMargin` 20, a band whose width matches the content stops 20 px short of the window edge. Set `rightMargin: 0` and make the band's right edge = right-most content edge + the margin you wanted. |
-| `width` / `height` | Explicit form size (alternative to margins) |
+| `rightMargin` / `bottomMargin` | Define form size relative to rightmost/bottommost object. The margin is part of the window: a full-bleed background rectangle does not cover it, so a fixed-size page with margins of 20 leaves an unpainted strip along those edges (observed at the bottom of a capture). Use `0` when a background rectangle spans the form. The same applies to a full-bleed header band: with `rightMargin` 20, a band whose width matches the content stops 20 px short of the window edge. Set `rightMargin: 0` and make the band's right edge = right-most content edge + the margin you wanted. The overflow direction is the same trap in reverse: the page grows to fit ANY object, so a header title with a hardcoded width that reaches past the band (e.g. left 20 + width 400 on a 400-wide form) silently widens the page to 420 -- the band then stops 20 px short of the window edge and shows an unpainted strip, with no schema or runtime error. Keep every object inside the declared window; assert `max(left+width) <= windowMinWidth` and `max(top+height) <= windowMinHeight` when generating forms. The converse bite: with margins 0 and **no** full-bleed background the canvas shrinks to the rightmost/bottommost object, so a form declaring a 1000x660 window but whose rightmost object ends at 980 and bottommost at 636 renders as a 980x636 canvas -- the window shows unpainted (black in dark mode) strips right/bottom and the edge objects appear to touch the window frame. Every form needs a full-bleed background rectangle on page 0 (visible on all pages, multi-tab forms included), and a generator-side `>=20px` inset assertion for every other object catches the tight cases (header rows at top 12-16, footer buttons at height-8). Hit on real data: the 0126 port's five list forms shipped exactly this way; the user reported "buttons touch the right/bottom of the window". Measured on 21.2 LTS (100695). |
+| `width` / `height` | Explicit form size (alternative to margins) — but measured on 21.2 LTS (100695) an explicit top-level `width`/`height` did **not** size the window: a fixed-size form still opened at the object extent (710x596 content) with `width: 720; height: 620` present. `rightMargin`/`bottomMargin` are what actually enlarges the canvas. If you set them anyway, keep them equal to the margin-derived size. |
 | `destination` | `"detailScreen"`, `"listScreen"`, `"detailPrinter"`, `"listPrinter"` |
 | `geometryStamp` | Incremented by the form editor on each save |
 | `method` | Path to the form method (e.g., `"method.4dm"`). **Required** to actually bind it -- creating a `method.4dm` file at the conventional path and declaring the top-level `events` array (`onLoad`/`onUnload`) is not enough; without this explicit property the file is never invoked, `On Load`/`On Unload` never fire, and any initialization code inside it is silently dead |
@@ -123,8 +102,52 @@ Every form must have:
 
 - **`detailScreen`**: a detail form for screen display (used for both project forms and table input forms).
 - **`listScreen`**: a list form for screen display (used for table output forms). Includes markers (`markerHeader`, `markerBody`) to define header/body row heights.
-- **`detailPrinter`** / **`listPrinter`**: print forms. A printer form must declare its own markers (`"markerHeader": 0, "markerBody": <page body height>`) even as a detail form — without them the detail area has zero height and `PRINT FORM` produces blank or truncated pages. `"print"` is not a valid `destination` value (schema error).
+- **`detailPrinter`** / **`listPrinter`**: printer forms (table input/output forms used for printing). `"print"` is not a valid `destination` value (schema error).
 - **`colorScheme`**: set `"light"` (or `"dark"`) to pin the form; the default follows the OS, so on a dark-mode desktop a form whose static objects keep fixed light colours renders with a dark list box / mixed theme that looks broken. Pinning one value on every form of a demo keeps captures and screenshots consistent.
+
+### Markers (print areas)
+
+`markerHeader`, `markerBody`, `markerFooter` and `markerBreak` are optional
+integer properties at the form root (pixel offsets from the top; the schema
+also accepts arrays of offsets for repeated markers). They define the
+header/detail/footer areas that the print engine and list display use.
+
+**A printer form without markers prints blank pages.** The detail area of a
+`detailPrinter` table form defaults to zero height when no `markerBody` is
+declared: `Print form([Table]; "Form")` then returns 0, and both
+`PRINT SELECTION` and the bundled `print_form_to_file` asset emit pages whose
+content stream is just `q Q` -- valid page geometry (`MediaBox`, page count,
+fonts referenced) with nothing drawn, and no error anywhere. Declaring
+`"markerHeader": 0, "markerBody": <detail height>` fixes it (measured on
+21.2 LTS build 21.100691: the same form went from an 889-byte blank PDF to a
+76 KB report). This silently-blank failure mode is easy to misdiagnose as a
+broken host print layer -- check the form's markers before blaming the
+environment, and verify printed output by rendering it, not by file size.
+
+**But keep the form shorter than the paper.** The print engine does not print
+into the full `MediaBox`: it offsets the form from the page top (measured
+~18 pt on the same build, macOS PDF destination) and breaks pages at the
+printable boundary near the bottom. A form sized to the full A4 height
+(842 pt) with `markerBody: 842` therefore pushed its bottom-most object onto
+a spill page and appended a blank trailing page to *every* record -- 6
+records printed as 13 pages, 6 of them blank, with no error. Resizing the
+form to 760 pt (`markerBody: 760`, bottom object ~80 pt above the page
+bottom) printed the same data as 7 pages with the footer rule on page 1.
+Size a one-record-per-page printer form to fit inside the printable area,
+not the paper, and count the output pages: more pages than records is the
+tell.
+
+**The horizontal margins clip too.** The same 18 pt margins apply on the
+left and right: with `PRINT FORM` the whole form is shifted by the margins
+and clipped to the printable window, so a form sized to the full A4 width
+(595 pt) only prints inside x ∈ [18, 577] -- the PDF page is still 595 pt
+wide, but a clip rectangle `18 … 577 … W n` in the content stream cuts
+everything beyond, with no error. A QR box at x 480-600 "printed" as a
+QR truncated on the right even though the embedded image was complete
+(verified by decoding the image out of the PDF); the visible page render
+would not scan. Keep right-edge objects inside x ≤ 577, then confirm by
+decoding/scanning the *rendered* page -- an intact embedded image says
+nothing about what the print clip leaves visible.
 
 ## Pages
 
@@ -236,6 +259,8 @@ These are fully independent. An object can be at the front visually (last in `"o
 - Entry order within a subform is defined in the subform itself (call the command from the subform context)
 - Invalid objects (non-existent, non-focusable, wrong page) are silently ignored
 
+## Form Events
+
 Forms subscribe to events via the `events` array. Only subscribed events will trigger a form event cycle.
 
 Reference: https://developer.4d.com/docs/Events/overview
@@ -249,7 +274,7 @@ These two events are special **gate events**:
 
 **Critical rule**: Individual form objects can subscribe to `onLoad` or `onUnload`, but these events are **only processed for objects if the form itself also subscribes to them**. If an object needs `onLoad`, the form must have `onLoad` in its `events` array.
 
-All other events (e.g., `onClick`) can be enabled independently at the object level — they do not require the form to also subscribe.
+All other events (e.g., `onClick`) can be enabled independently at the object level — they do not require the form to also subscribe, **for the object's own method**. The **form method** is different: it receives an object's `onClick` only if the form's own `events` array also lists `onClick`. A form whose method dispatches on `FORM Event.objectName` (instead of using object methods) must list every event its objects raise; otherwise buttons do nothing and no error is reported.
 
 ### The `FORM Event` Command
 
@@ -339,7 +364,7 @@ When no `fontFamily`, `fontSize`, or `fontTheme` is explicitly set, the default 
 | Theme | Internal Name | Description |
 |-------|---------------|-------------|
 | `normal` | `__automatic__` | System default font. Adapts size to object height. |
-| `main` | `__system__` | System main font (typically larger). |
+| `main` | `__system__` | System main font (sizes per platform: `objects/text.md` "Font Theme"). |
 | `additional` | `__systemMini__` | Smaller system font. |
 
 The `"normal"` theme has a special behavior: **the system automatically reduces the font size** when the object height is too small for the normal font size. This is decided by the OS and applies to native controls like buttons, checkboxes, and radio buttons.
@@ -365,7 +390,7 @@ Buttons, checkboxes, and radio buttons can display icons. The `custom` style (re
 
 ### Picture Locations
 
-Images can be stored in two locations:
+Images can be referenced in three ways:
 
 1. **Resources folder**: `"/RESOURCES/Images/myIcon.png"` -- shared across all forms in the project
 2. **Adjacent to the form**: `"myIcon.png"` -- resolved relative to the form folder (e.g., `Forms/MyForm/myIcon.png`). Useful when the image should travel with the form.
@@ -418,6 +443,17 @@ Reference: https://developer.4d.com/docs/FormObjects/propertiesTextAndPicture#nu
 
 Icons can have multiple states stacked vertically in a single image. It is the **designer's responsibility** to ensure the source image contains exactly the correct number of frames to match the object's `iconFrames` value. Mismatched frames will cause images to display incorrectly.
 
+| Frames | States (buttons) | States (checkbox/radio) |
+|--------|-------------------|-------------------------|
+| 1 | Single image for all states | Single image for all states |
+| 2 | Normal, Clicked | Unchecked, Checked |
+| 3 | Normal, Clicked, Rollover | Unchecked, Checked, Rollover |
+| 4 | Normal, Clicked, Rollover, Disabled | Unchecked, Checked, Rollover, Disabled |
+| 5 | -- | Unchecked, Checked, True Rollover, False Rollover, Disabled |
+| 6 | -- | Unchecked, Checked, True Rollover, False Rollover, True Disabled, False Disabled |
+
+5 and 6-state icons are only available for checkboxes and radio buttons (since v20).
+
 **Supported image formats**: PNG, JPEG, SVG (preferred). TIFF, BMP, GIF are also supported.
 
 Reference: https://developer.4d.com/docs/Concepts/picture
@@ -448,6 +484,24 @@ Reference: https://developer.4d.com/docs/FormEditor/pictures#dark-mode-pictures
 
 At runtime, 4D selects the light or dark image based on the form's current color scheme. This combines with the `@nx` convention: `icon_dark@2x.png` for high-resolution dark mode.
 
+### Pin the Form's Color Scheme
+
+The form-level `"colorScheme"` property (`"light"` or `"dark"`) decides which
+appearance 4D uses to style the form's native widgets and default text colours.
+When the property is absent, the form follows the **system** appearance. A form
+that hardcodes light fills (`#FFFFFF`, `#F5F5F7`, a coloured header band) but
+leaves `colorScheme` unset therefore breaks on a dark-mode desktop: buttons,
+dropdowns and uncoloured text render with dark-appearance defaults (white text,
+dark control fills) on top of the hardcoded light fills — white text on a white
+background, with no error anywhere.
+
+4D 21.2 LTS honours the property: with `"colorScheme": "light"` the same form
+renders dark-on-light under a dark system. Pin it on every form of a
+light-only design (verified by runtime captures and pixel histograms of the
+header band: with the pin the band region contains no dark text pixels).
+Designs that want both appearances need per-theme colours instead — see
+`skills/4dcss` (`prefers-color-scheme`, `automatic` values).
+
 ### CSS-Based Icon Switching
 
 You can also use CSS media queries to switch icons based on platform or color scheme:
@@ -467,17 +521,6 @@ You can also use CSS media queries to switch icons based on platform or color sc
 ```
 
 This gives explicit control over which icon is used per platform/theme, as an alternative to the automatic `_dark` naming convention.
-
-| Frames | States (buttons) | States (checkbox/radio) |
-|--------|-------------------|-------------------------|
-| 1 | Single image for all states | Single image for all states |
-| 2 | Normal, Clicked | Unchecked, Checked |
-| 3 | Normal, Clicked, Rollover | Unchecked, Checked, Rollover |
-| 4 | Normal, Clicked, Rollover, Disabled | Unchecked, Checked, Rollover, Disabled |
-| 5 | -- | Unchecked, Checked, True Rollover, False Rollover, Disabled |
-| 6 | -- | Unchecked, Checked, True Rollover, False Rollover, True Disabled, False Disabled |
-
-5 and 6-state icons are only available for checkboxes and radio buttons (since v20).
 
 ## CSS Stylesheets
 
@@ -620,6 +663,13 @@ Reference: https://developer.4d.com/docs/commands/dialog
 - In a **subform**, `Form` is the object bound to the subform container,
   not an instance of the subform's `formClass` --
   `references/objects/subform.md`
+- **Each top-level form gets its own `Form` object.** A value assigned to
+  `Form.x` while form A is current is invisible in form B, even in the same
+  process: a label bound to `Form.x` that only form A assigns stays blank on
+  form B with no error (verified 21.2 LTS). Forward shared state explicitly —
+  `DIALOG("Child"; New object("role"; Form.role); *)` makes it readable as
+  `Form.role` inside the child — or pass the caller's `Form` itself when the
+  child should inherit and accumulate the parent's state.
 
 ### Opening the Window
 
@@ -681,6 +731,12 @@ form JSON:
 Without the `"method"` property, the `.4dm` file is orphaned and never invoked.
 Similarly, without `"events"`, the method won't receive any events even if wired.
 
+When editing a `.4DForm` with Python's `json` module, round-trip faithfully:
+`json.dump(data, fh, ensure_ascii=False, indent="\t")` and preserve the file's
+original trailing-newline state. `json.dump`'s default 2-space indent rewrites
+every line of the file -- the diff becomes unreadable and 4D re-serializes the
+whole form with tabs the next time it saves it.
+
 ## Project Compatibility Version
 
 The form is loaded by whichever 4D version opens the project, and that is
@@ -692,7 +748,7 @@ see `skills/4dproject/SKILL.md`.
 
 To render a form to PNG or PDF from the command line, and to know what the
 static template actually shows per object type, see
-`screenshot-rendering.md`. For the tool4d binary itself -- version
+`references/screenshot-rendering.md`. For the tool4d binary itself -- version
 requirements, flags, startup methods, and the `DIALOG` + `CALL FORM` render
 cycle -- see the `4dcli` skill (`skills/4dcli/SKILL.md`).
 
@@ -723,3 +779,28 @@ The settings file can define application-wide keyboard shortcuts for form intera
 - **`add_subform`** (default: none) -- adds a subrecord in a subform
 
 These interact with form objects: when a focusable object (checkbox, input, etc.) has focus, pressing Return either advances to the next object in entry order, or triggers the **default button** if one exists. The default button is typically associated with the accept action.
+
+**Selection-driven UI and list box events** (measured on 21.2 LTS (100695)):
+`LISTBOX SELECT ROW` performs the selection "like a user click" but fires
+**no event** — a probe list box subscribed to `onSelectionChange` and
+`onClick` logged nothing when rows were selected programmatically. Two
+consequences for buttons whose enabled state follows the list selection
+(e.g. a PDF export button that needs a selected row):
+
+1. Subscribe **both** `onSelectionChange` and `onClick` and run the same
+   toggle in both branches (`(FORM Event.code=On Selection Change) | (FORM
+   Event.code=On Clicked)`). On Clicked is the safer trigger: the
+   `currentItemSource` binding is applied as part of processing the click,
+   before the object method runs.
+2. **Programmatic list reloads are event-silent too.** After
+   `LoadXxx(...)` replaces the collection behind the list box, the selection
+   resets without any event, so the buttons would stay enabled with a Null
+   current item. Disable them at the end of the loader method (it runs in
+   the form context, so `OBJECT SET ENABLED(*; "btn"; False)` reaches the
+   form's objects).
+
+Keep the `Null` guard inside the button method as a safety net either way.
+Synthetic verification of the click path is awkward: System Events
+`click at` did not deliver clicks to the 4D window in testing, so the
+event-fires-on-user-click side rests on documented 4D behaviour plus the
+On Clicked fallback.

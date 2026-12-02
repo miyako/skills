@@ -49,6 +49,17 @@ Colour schemes are not supported with the `win-classic` form theme.
 
 - Do not force a fixed light page (a full-form `#FFFFFF` rectangle) under native controls. Buttons and list box headers follow the system appearance, so in dark mode a forced white page left them light-on-light and unreadable (observed in a `FORM SCREENSHOT` capture on 21.2 LTS, build 100695). Give the page, text and list box classes light and dark values in `@media (prefers-color-scheme: ...)` instead, and capture the form in the appearance you claim to support.
 
+- **A JSON colour beats a dark CSS rule for that object.** Symptom: in
+  dark mode, panels stay white and their text (now light) is invisible.
+  Cause: `"fill": "#FFFFFF"` (or a fixed `stroke`) left in the
+  `.4DForm`, while the class gives a dark value. Remove the JSON value and
+  give the class a `prefers-color-scheme` pair (`../SKILL.md`,
+  "Specificity").
+- **Styled-text inputs** carrying `<span style="color:#000000">` stay
+  black on a dark page. Strip the colour from the spans (the text, not the
+  object) and set `"stroke": "automatic"` on the input. Do not write
+  `color:automatic` into the spans (next section).
+
 ### ⚠️ Scope: `"automatic"` is a form-object CSS property value, not an HTML/rich-text colour
 
 `"automatic"` and `"automaticAlternate"` are only meaningful as the value of a `fill`/`stroke`/`alternateFill` **property on a form object or CSS class** (in `form.4DForm`, `styleSheets*.css`). They are **not** valid inside inline HTML/rich-text markup such as `<span style="color:#000000">` embedded in JSON sample data, area/4D Write Pro content, or any other string that is rendered by an HTML/rich-text parser rather than 4D's own form-CSS engine.
@@ -167,8 +178,7 @@ When a listbox uses `"metaSource"` to dynamically style rows/cells with fill col
 ### alternateFill
 
 - Use `"automaticAlternate"` at the **listbox level** for automatic dark/light adaptation.
-- Do **not** repeat the same `alternateFill` at the column level unless it is a deliberate column-specific override.
-- Remove column-level `alternateFill` if it matches the listbox-level value (it adds no value and creates maintenance burden).
+- Remove a column-level `alternateFill` that repeats the listbox value (column-level properties are for overrides; see "Rules" above).
 
 ### Odd-row (`fill`) colour with light/dark variants
 
@@ -180,8 +190,8 @@ If you want a custom odd-row background (instead of fully automatic), do it via 
 4. Define light/dark odd-row colours in `styleSheets.css`:
 
    Define the rule on **both** the bare class and the compound
-   `listbox.my-list` selector (the bare class alone does not always match a
-   listbox at runtime -- see "Matching quirk" in `../SKILL.md`):
+   `listbox.my-list` selector (one of the two does not always match at
+   runtime -- see "Matching quirk" in `../SKILL.md`):
 
 ```css
 @media (prefers-color-scheme: light) {
@@ -200,7 +210,7 @@ If you want a custom odd-row background (instead of fully automatic), do it via 
 - Never hardcode light-mode-only colours in meta source methods.
 - Use the hidden-rectangle reference technique described above.
 - White text (`#FFFFFF`) on a coloured background (e.g., red `#FF4040`) is acceptable in both modes because the cell fill provides contrast.
-- Do not stop at checking one assignment site. If a listbox's meta-source array is populated both on form load and on a selection-change/refresh event, both sites must resolve colours the same way (both via the hidden-rectangle technique, sharing the same resolved variables) — fixing only the load-time initializer and leaving a refresh handler with hardcoded hex reintroduces the bug the moment the user interacts with the listbox.
+- Fix every assignment site of a meta-source array (load and refresh handlers), not only the first one -- see the audit steps under "Use Case: Listbox Meta Expression".
 
 
 ## Colour Palette Recommendations

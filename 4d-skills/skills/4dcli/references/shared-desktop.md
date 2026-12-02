@@ -7,6 +7,12 @@ capturing its window, and leaving no process behind.
 
 ## Never send keystrokes or clicks
 
+The default for an unattended run. When the user explicitly asks for a live,
+watched click-through, use the synthetic `CGEvent` procedure in
+[`../SKILL.md`](../SKILL.md#driving-a-gui-form-with-synthetic-clicks) and keep
+the rules below for everything else: target the window you started by PID,
+never by owner name, and never `pkill` or `killall` a 4D app.
+
 4D form objects are not exposed to Accessibility: System Events sees the
 window but no text fields or buttons. `activate` followed by `keystroke`
 raced with the user's browser in a real session: the screenshot showed the
@@ -48,6 +54,12 @@ pgrep -n -f "$PWD/Project/MyDemo.4DProject"    # the PID of this instance
 paths; `pgrep -f` on the unique project path finds only the copy you just
 started (use a scratch copy of the project if the user may have the same
 one open).
+
+Do not trust `$!` for the 4D PID: in `bash -c` it is the PID of the
+**subshell** that spawned 4D, not of 4D itself, so window checks against it
+report "no windows" while the real instance is running fine. Resolve the
+real PID with `pgrep -f <project path>` (or `pgrep -P $subshell_pid`) before
+any `winid`/`screencapture -l` step.
 
 ## Capturing one window, even when occluded
 
@@ -106,7 +118,12 @@ the object, coordinates come back 0 and a window resized from them shrank
 to 20 px.
 
 After the capture, wait for the PID to exit (`kill -0 <pid>` in a loop);
-if it is still there, `kill <literal PID>`.
+if it is still there, `kill <literal PID>`. SIGTERM may leave the instance
+running with the data file still locked: a `kill`ed 4D kept `Data.4DD` open
+(visible with `lsof`) and the next launch failed with "You cannot open this
+database because the data file (or one of its segments) is locked." Check
+`lsof <data file>`, then `kill -9 <literal PID>` and wait for the lock to
+release before relaunching.
 
 ## Background servers started by the project
 
@@ -138,4 +155,7 @@ Some agent hosts reject shell forms they cannot attribute:
   could not be completed") -- use absolute paths, or write a script file and
   run it;
 * `kill $(...)` / `kill $pid` -- list the PIDs first, then
-  `kill <literal PIDs>`.
+  `kill <literal PIDs>`;
+* any heredoc whose body contains the 4D command `KILL WORKER` (parsed as a
+  `kill`): write `.4dm` files with the agent's file-editing tool, never
+  with `cat <<EOF`.

@@ -26,12 +26,19 @@ Currently the release provides platform-specific builds of:
 * `4d-language-oop` (natural-language lookup service for the 4D object (OOP) language class reference)
 * `4d-catalog-diagram` (renders a 4D catalog as an interactive HTML diagram, SVG, or PNG)
 * `fourdform` (standalone `.4DForm` PNG previews; macOS 12+ and Windows 10+)
+* `fmp2json` / `fmp2sqlite` (FileMaker `.fmp12` table/record dumps; macOS
+  and Linux arm64/x64, Windows x64)
 
 `fourdform` is built from the pinned `vendor/4d-form` submodule in the
 same release workflow as the other tools. Its executable remains
 `fourdform`; `_fourdform-macos` is the workflow job ID, not a binary name.
 Windows builds use upstream `scripts/build-windows.ps1`. Use its
 dedicated verified installer below; Linux is unavailable.
+
+`fmp2json` and `fmp2sqlite` are built from the pinned `vendor/fmptools`
+submodule (upstream `evanmiller/fmptools`, static yajl/sqlite3/iconv), so
+the released binaries are self-contained. Windows builds use the MSYS2
+MinGW-w64 toolchain and are x64-only.
 
 These tools are implementation dependencies of the 4D skills. They are not
 themselves 4D skills.
@@ -63,21 +70,14 @@ is genuinely needed by more than one skill, install it directly under
 | `4d-language-oop` | `tools/4dlang/` | `4dlang` only |
 | `4d-catalog-diagram` | `tools/4dcatalog/` | `4dcatalog` only |
 | `fourdform` | `tools/4dform/` | `4dform` only; macOS 12+ or Windows 10+ |
+| `fmp2json` | `tools/4dfmp12/` | `4dfmp12` only; macOS/Linux arm64+x64, Windows x64 |
+| `fmp2sqlite` | `tools/4dfmp12/` | `4dfmp12` only; macOS/Linux arm64+x64, Windows x64 |
 
 `4d-language-classic` and `4d-language-oop` are natural-language lookup
 tools for the two 4D language subsets and are consumed together by the
 single `4dlang` skill (see `skills/4dlang/SKILL.md`), so they share one
-destination directory rather than each getting its own -- they are not
-each `4dlsp`-only the way `tool4d-lsp-stdio` is. (An earlier revision of
-this skillset provisioned `4d-language-classic` into `tools/4dlsp/`,
-alongside `tool4d-lsp-stdio`, back when `4dlsp` was the only skill doing
-language lookup. That mapping no longer matches the "named after the
-skill that depends on it" rule below now that `4dlang` owns lookup for
-both languages, hence the move.) More precisely: `tools/4dlsp/` named a
-*skill*, not a capability, so it became wrong the moment a second
-consumer appeared. Two skills both reaching into a directory named after
-one of them is how such a path rots, and the rename fixes the naming
-defect rather than merely relocating a file.
+destination directory. An earlier revision installed `4d-language-classic`
+into `tools/4dlsp/`; reprovision it into `tools/4dlang/`.
 
 ```
 <working-repo>/
@@ -99,18 +99,14 @@ defect rather than merely relocating a file.
     ...
 ```
 
-When a new tool is added to this skillset in the future, default to
-giving it its own `tools/<skill>/` subdirectory unless it is genuinely
-shared by more than one consumer, in which case it stays directly under
-`tools/`.
-
 Do not install them globally and do not modify the user's PATH.
 
 Before downloading, confirm the working repo's `.gitignore` ignores the
 destination directory of each tool you provision (`/tools/4dcatalog/`,
-`/tools/4dform/`, `/tools/4dlsp/`, `/tools/4dlang/`, and `/tools/4dcli/`
-for tool4d), and append any missing entry without disturbing existing
-ones. The canonical list is in the ".gitignore" section of
+`/tools/4dform/`, `/tools/4dlsp/`, `/tools/4dlang/`), and append any
+missing entry without disturbing existing ones. (`/tools/4dcli/` holds
+tool4d, which this skill does not provision; `4dcli` installs it there --
+see "Obtaining tool4d" in `skills/4dcli/SKILL.md`.) The canonical list is in the ".gitignore" section of
 `skills/4dproject/SKILL.md`. Do **not** ignore the whole `tools/` folder:
 some repositories commit their own scripts there. A provisioned binary
 that slips under GitHub's 100 MB per-file limit is accepted and
@@ -310,7 +306,7 @@ For example, to provision `boon` for the `4dform` skill, set
 `4d-language-classic` or `4d-language-oop` for `4dlang`, set
 `DEST_DIR=tools/4dlang`. `4d-catalog-diagram` shares `4dcatalog`'s
 directory with `xmllint`, so it uses `DEST_DIR=tools/4dcatalog` as
-well.
+well. `fmp2json` and `fmp2sqlite` both use `DEST_DIR=tools/4dfmp12`.
 
 ### Windows (PowerShell)
 
@@ -339,8 +335,11 @@ Remove-Item $tmp
 ```
 
 As above, set `$destDir = "tools/4dform"` for `boon`,
-`$destDir = "tools/4dlsp"` for `tool4d-lsp-stdio`, or
-`$destDir = "tools/4dlang"` for `4d-language-classic`/`4d-language-oop`.
+`$destDir = "tools/4dlsp"` for `tool4d-lsp-stdio`,
+`$destDir = "tools/4dcatalog"` for `4d-catalog-diagram`,
+`$destDir = "tools/4dlang"` for `4d-language-classic`/`4d-language-oop`,
+or `$destDir = "tools/4dfmp12"` for `fmp2json`/`fmp2sqlite` (run the
+recipe once per tool).
 
 ## Provisioning Multiple Tools
 
@@ -358,10 +357,15 @@ Common sets:
   `tools/4dform/fourdform.exe` on Windows 10+, arm64 or x64) for standalone
   PNG previews; Windows also needs the Evergreen WebView2 Runtime
 - 4dlsp needs: `tool4d-lsp-stdio` (`tools/4dlsp/tool4d-lsp-stdio`,
-  macOS and Windows only -- no Linux build)
+  all platforms), plus a tool4d it can drive (obtained via `4dcli`, not
+  this skill)
 - 4dlang needs: `4d-language-classic` (`tools/4dlang/4d-language-classic`,
   all platforms) and `4d-language-oop`
   (`tools/4dlang/4d-language-oop`, all platforms)
+- 4dfmp12 needs: `fmp2json` (`tools/4dfmp12/fmp2json`, all platforms) and
+  optionally `fmp2sqlite` (`tools/4dfmp12/fmp2sqlite`) when ad-hoc SQL
+  queries against the extracted records are useful. Provision these only
+  when a FileMaker source file is actually present in the project.
 
 ## Verification
 
@@ -371,12 +375,14 @@ After installation, verify each tool can run:
 tools/4dcatalog/xmllint --version
 tools/4dcatalog/4d-catalog-diagram --version
 tools/4dform/boon --help
-# macOS only
+# fourdform: macOS here; Windows below
 tools/4dform/fourdform --version
 tools/4dform/fourdform --help
 tools/4dlsp/tool4d-lsp-stdio --version
 tools/4dlang/4d-language-classic --help
 tools/4dlang/4d-language-oop --help
+tools/4dfmp12/fmp2json --help
+tools/4dfmp12/fmp2sqlite --help
 ```
 
 On Windows, append `.exe` and keep `fourdform`'s companion files installed:
@@ -390,6 +396,8 @@ On Windows, append `.exe` and keep `fourdform`'s companion files installed:
 & tools\4dlsp\tool4d-lsp-stdio.exe --version
 & tools\4dlang\4d-language-classic.exe --help
 & tools\4dlang\4d-language-oop.exe --help
+& tools\4dfmp12\fmp2json.exe --help
+& tools\4dfmp12\fmp2sqlite.exe --help
 ```
 
 A successful download is not sufficient. Treat installation as successful
@@ -451,6 +459,7 @@ The dependency relationships are:
 
 ```
 4dcatalog --> xmllint             --> 4dtools provisions tools/4dcatalog/xmllint
+4dcatalog --> 4d-catalog-diagram  --> 4dtools provisions tools/4dcatalog/4d-catalog-diagram
 4dform    --> boon                --> 4dtools provisions tools/4dform/boon
 4dform    --> fourdform           --> 4dtools provisions tools/4dform/fourdform (macOS) or fourdform.exe + companions (Windows)
 4dlsp     --> tool4d-lsp-stdio    --> 4dtools provisions tools/4dlsp/tool4d-lsp-stdio

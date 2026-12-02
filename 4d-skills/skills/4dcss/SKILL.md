@@ -144,6 +144,16 @@ Visual properties are safe in CSS: `fill`, `stroke`, `alternateFill`,
   (`class: "tile tileBlue"`) holding `borderFillColor`, `stroke`,
   `fontSize: 15px` and `borderRadius: 12`. Verified on macOS 21 R5.
 
+## Fonts
+
+* Leave `fontFamily` unset (or remove it) for UI text: the system font
+  follows the OS, the theme and the UI language.
+* Do not use Lucida Grande or other Latin-only fonts for text that may be
+  localised: it has no CJK glyphs, so Japanese falls back to a mismatched
+  font. Several older demos set it on every object.
+* Size and weight go in classes (`fontSize`, `fontWeight`), not per
+  object.
+
 ## Limits
 
 | Limit | Rule |
@@ -151,9 +161,10 @@ Visual properties are safe in CSS: `fill`, `stroke`, `alternateFill`,
 | Not settable from CSS | `method`, `type`, `class`, `events`, and the list attributes `choiceList`, `excludedList`, `labels`, `list`, `requiredList` |
 | Web alias + 4D value | 4D-specific values (e.g. `sunken`) work only with the 4D name: `borderStyle: sunken;`, not `border-style: sunken;` |
 | `borderRadius` | Documented for Input, Rectangle and Text Area (inputs / text areas only with `none`, `solid` or `dotted` borders). On buttons it was observed to round only the fill while a `solid` border stays square: use `fill` + `borderStyle: none` for rounded flat buttons. |
-| Button colours (21 R5) | `borderFillColor` / `borderColor` need `style: custom` **and** `borderStyle: custom` on the button; without both they are ignored. See `skills/4dform/references/objects/button.md`. |
-| Vertical text alignment | `verticalAlign` applies to list boxes, columns, headers and footers only; inputs have none. To centre text visually in an input, make its `height` close to the line height (observed). |
+| Button colours (21 R5) | `borderFillColor` / `borderColor` need `style: custom` **and** `borderStyle: custom` on the button; without both they are ignored (under Liquid Glass the button paints nothing, or a grey pill with `defaultButton`; `fill` does not help). See `skills/4dform/references/objects/button.md`. |
+| Vertical text alignment | Before 21 R5, `verticalAlign` applies to list boxes, columns, headers and footers only: centre text in an input by making its `height` close to the line height (observed). From **21 R5** it also applies to inputs and text objects, together with `paddingLeft` / `paddingRight` / `paddingTop` / `paddingBottom` (`skills/4dform/references/property-reference.md`). Gate on the project's `compatibilityVersion` (`4dproject`). |
 | List box `verticalAlign` | `automatic` (default) means **bottom** for text (top for pictures). Set `verticalAlign: middle` explicitly on list box classes. |
+| No web border box model | Only `borderStyle` (4D enum: `system`, `plain`, `none`, `custom`, ...) and `borderRadius` exist. Web properties `borderWidth`, `borderBottomWidth`, `borderColor`, `border-style: solid` are **not** 4D properties: a stylesheet containing them fails to parse and the **first form open aborts with `555 (xmlc) CSS parsing error`** naming the line -- in an interactive run this surfaces as an error dialog at the window-opening call, far from the stylesheet. Underline a section header with a `line` object in the form instead. Measured on 21.2 LTS (100695). |
 
 Reference: https://developer.4d.com/docs/FormObjects/propertiesText#vertical-alignment,
 https://developer.4d.com/docs/FormObjects/propertiesCoordinatesAndSizing#corner-radius

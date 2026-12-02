@@ -108,6 +108,9 @@ four-character code `MMRL`:
 | `2101` | 21.1 (LTS) |
 | `2120` | 21 R2 |
 | `2130` | 21 R3 |
+| `2140` | 21 R4 |
+| `2150` | 21 R5 |
+| `2160` | 21 R6 |
 
 **Comparing versions.** Decode to the tuple `(major, R, L)` and compare
 tuples; do not compare the raw value as a number (`20A0` is not numeric) or
@@ -122,6 +125,8 @@ Feature gates used by other skills:
 | `C_*` declarations deprecated; simplified command names such as `Localized string` | >= 20 R7 (`2070`) |
 | Fluent UI form theme | >= 21 R2 |
 | Liquid Glass form theme | >= 21 R3 |
+| `verticalAlign` and `padding*` on input and text objects; `OBJECT SET RGB COLORS` 4th parameter; coloured custom buttons | >= 21 R5 (`2150`) |
+| `borderStyle: "systemRounded"` on inputs; `Border System Rounded` constant | >= 21 R5 (`2150`) |
 | Any project in `.4DProject` form | >= v17 (version checks against older releases are dead code) |
 
 A newer 4D or `tool4d` can run a project with an older
@@ -143,7 +148,29 @@ other skills link here rather than restating them.
   A confidently remembered token is exactly as dangerous as a random one
   (a real incident: `Size of array:C267` was written from memory; `C267` is
   another command; one later session invented three more: `Not:C34`,
-  `Movable form dialog box:K39:8`, `On Data Change:K2:15`).
+  `Movable form dialog box:K39:8`, `On Data Change:K2:15`; another session
+  invented `File:C477` -- resolved as "Get text resource" -- and
+  `Folder:C482` -- resolved as "SET DOCUMENT POSITION" -- and wrote event
+  constants in a nonexistent `K4` namespace, `On Clicked:K4:1`; a third
+  session invented `New collection:C1781`, which resolved to a Text-returning
+  command, left the typed variable Null and surfaced much later as
+  `Undefined collection` on the first `.push()` -- in a form's `On Load`,
+  so the demo window never finished loading; a fourth invented
+  `New collection:C1487`, also caught only when the interpreted runtime
+  aborted the form's On Load with a syntax error).
+* **The LSP does not catch a wrong token number.** Both `New collection`
+  inventions passed `4dlsp` / `tool4d-lsp-stdio validate` with 0
+  diagnostics; only running the code exposed them, so `validate` passing is
+  not evidence that every token is real. A project-wide audit is cheap and
+  catches every invention at once:
+  `git grep -hoE ":C[0-9]+|:K[0-9]+:[0-9]+" <bad-ref> -- Project/Sources`
+  vs the same on the good ref, then `comm -13`. Any token that appears only
+  on the bad side was invented -- remove it or verify it.
+* **A bare (paren-less) tokenized call can also fail to parse.** Under
+  `tokenizedText: false`, `New collection:C1781` raised
+  `[59] 4D was expecting an expression` in isolation, while constant tokens
+  (`True:C214`) and `Form:C1466` in expression position parsed fine -- so a
+  clean run of other tokenized lines proves nothing about the suspect one.
 * **Mandatory grep-first check, every time:** before writing any `:CNNN` or
   `:KNN:NN`, grep the project's own source for that exact
   `Name:CNNN` / `Name:KNN:NN` string.
@@ -190,6 +217,10 @@ Thumbs.db
 /tools/4dlsp/
 /tools/4dlang/
 /tools/4dcli/
+/tools/4dfmp12/
+
+# Staged components (fetched artifact; see references/dependencies.md)
+/Components/
 ```
 
 When the project sits in a subfolder of the repository (e.g. `demo/<Name>/`),
@@ -258,6 +289,11 @@ check these; each was found in a real demo:
 * **Indexes and trash.** Check `catalog.4DCatalog` indexes against what the
   code assumes (`4dcatalog`, "Vector index"); an index on a trashed table
   does nothing for the live one.
+* **FileMaker source files.** An `.fmp12` file shipped with or beside a
+  ported project is authoritative for schema and sample data -- extract it
+  instead of reconstructing from screenshots. The `4dfmp12` skill owns
+  this: provision `fmp2json`/`fmp2sqlite` via `4dtools` and verify the
+  port against the dump.
 * **Large tracked files.** GitHub warns at 50 MB and rejects at 100 MB;
   check generated data files before committing.
 
@@ -271,3 +307,8 @@ When working with a `.4DProject` file:
 * Do not remove unknown properties or fields.
 * Do not assume that valid JSON implies a valid 4DProject.
 * Do not invent schema rules or project-specific properties.
+* Keep it at `Project/<ProjectName>.4DProject`, beside `Project/Sources/` —
+  not inside `Sources/`. A misplaced project file still parses as JSON and
+  looks fine, but tooling that resolves the project from it (notably the
+  `4dlsp` validator) silently analyzes nothing and reports 0 diagnostics
+  (see `skills/4dlsp/SKILL.md`).

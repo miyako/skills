@@ -46,6 +46,13 @@ A rectangle is a static (non-interactive) decorative object. It has no events, n
 ## Notes
 
 - No events are supported -- rectangles are purely decorative
-- The `borderRadius` property is unique to rectangles among shapes
+- Among shapes (rectangle, line, oval), only rectangles take `borderRadius`; text and input objects also take it
 - Use `fill: "transparent"` with a visible `stroke` for an outline-only rectangle
 - Rectangles are commonly used as visual grouping containers or background panels
+- A pure-white `fill: "#FFFFFF"` can render **transparent at runtime** (the
+  window background shows through) while the same JSON renders correctly in
+  the static `fourdform` preview -- measured on 21.2 LTS (100695) with a
+  dark-mode window: `#FFFFFF` painted nothing, `#FEFEFE` and `#FF0000` on
+  the same form painted normally. Prefer an off-white such as `#FEFEFE` for
+  card/board backgrounds, and verify with a runtime capture, not the static
+  preview

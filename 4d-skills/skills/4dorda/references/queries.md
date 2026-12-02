@@ -43,6 +43,20 @@ $sel:=ds.Employee.query("lastName = :name"; {parameters: {name: $name}})
 $sel:=ds.Employee.query(":att = :1"; $value; {attributes: {att: $attrName}})
 ```
 
+Each placeholder is consumed by exactly one criterion -- a repeated `:@`
+cannot be bound to several values, and a bare `:n` without an operator is
+not a criterion at all (the parser then reads the following `or`/`and` as
+an attribute name: `The "or" attribute cannot be found in ...`). For a
+contains-search over several attributes, give every criterion its own
+ordinal and put the `@` wildcards in the bound value:
+
+```4d
+// contains-search across attributes, one ordinal per criterion
+$t:="@"+$search+"@"
+$sel:=ds.Employee.query("lastName = :1 or firstName = :2"; $t; $t)
+```
+
+
 Named values are read only from `querySettings.parameters`; a flat object
 such as `{name: $name}` is not used as a placeholder source.
 
@@ -123,10 +137,33 @@ $sel:=ds.Document.query("embedding > :1 order by embedding desc"; $cmp)
 * Vectors usually come from an embeddings model, e.g. through 4D AI Kit
   (`skills/4daikit/SKILL.md`); for a local model and checking its quality
   see `skills/4dembeddings/SKILL.md`.
-* **Thresholds are model-specific.** Some models compress cosine scores
-  (ruri-v3: unrelated texts ≈ 0.8), so 0.01 changes hit counts tenfold.
-  Calibrate on the real corpus (`skills/demo-vector-search/SKILL.md`).
+* **Thresholds are model-specific**: some models compress cosine scores
+  into a narrow band (ruri-v3: unrelated texts ≈ 0.8), so 0.01 changes hit
+  counts tenfold. Calibrate on the real corpus
+  (`skills/demo-vector-search/SKILL.md`, "Calibrate the Threshold").
+* **Low thresholds also slow the indexed query.** The vector index earns its
+  keep only above the noise floor: on 300k x 768-dim vectors, threshold 0.85
+  answered in ≈ 320 ms while 0.55-0.75 (returning nearly every record) took
+  6-10 s — close to the ≈ 11 s full scan. Keep the threshold above the
+  model's unrelated-text floor. Measured on 21 R5 with ruri-v3-310m.
 * **Sanity check:** ordering `ds.T.all().toCollection(...)` by
   `$v.cosineSimilarity($q)` should match `order by <attr> desc` exactly; a
   mismatch points at the index, a match with poor results at the
   embeddings.
+
+### Creating the vector index in code
+
+```4d
+ARRAY POINTER($fields; 1)
+$fields{1}:=->[Data]IndexedVector
+CREATE INDEX([Data]; $fields; Vector cosine index; "IndexedVector_cosine")
+```
+
+* The second parameter is an **array of pointers**, not a field reference:
+  `CREATE INDEX([Data]; [Data]IndexedVector; ...)` fails at runtime with
+  `[59] 4D was expecting a table/variable` (and the analyzer only complains
+  about a type cast). Pass the table reference first, then the pointer array.
+* The index type constant is `Vector cosine index` (also `Vector dot index`,
+  `Vector euclidean index`); the last argument is the index name.
+* Headless builds can create the index after the import in the same
+  `tool4d` run; on 300k x 768-dim vectors it takes on the order of a minute.

@@ -2471,6 +2471,448 @@ jobs:
           retention-days: 5
 
   # ---------------------------------------------------------------------------
+  # ---------------------------------------------------------------------------
+  # fmptools (FileMaker .fmp12 reader) - Linux
+  #
+  # Builds fmp2json and fmp2sqlite from the pinned vendor/fmptools submodule.
+  # yajl and sqlite are compiled from source into static archives so the
+  # released binaries are self-contained; iconv comes from glibc.
+  # ---------------------------------------------------------------------------
+  fmptools-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            cc_prefix: x86_64-linux-gnu
+            runner: ubuntu-24.04
+            cross_package: amd64
+          - arch: arm64
+            cc_prefix: aarch64-linux-gnu
+            runner: ubuntu-24.04
+            cross_package: arm64
+
+    runs-on: ${{ matrix.runner }}
+
+    env:
+      CC: ${{ matrix.cc_prefix }}-gcc
+      AR: ${{ matrix.cc_prefix }}-ar
+      DEPS: ${{ github.workspace }}/fmptools-deps
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            autoconf \
+            automake \
+            libtool \
+            crossbuild-essential-${{ matrix.cross_package }} \
+            gettext \
+            unzip
+
+      - name: Verify submodules
+        run: |
+          git submodule status --recursive
+          test -f vendor/fmptools/configure.ac
+          test -f vendor/yajl/src/yajl.c
+
+      - name: Build yajl (static, cross-compiled)
+        run: |
+          STAGE="$DEPS/include/yajl"
+          mkdir -p "$STAGE" "$DEPS/lib"
+          cp vendor/yajl/src/api/yajl_common.h \
+             vendor/yajl/src/api/yajl_gen.h \
+             vendor/yajl/src/api/yajl_parse.h \
+             vendor/yajl/src/api/yajl_tree.h \
+             "$STAGE/"
+          printf '#define YAJL_MAJOR 2\n#define YAJL_MINOR 1\n#define YAJL_MICRO 0\n#define YAJL_VERSION ((YAJL_MAJOR << 16) + (YAJL_MINOR << 8) + YAJL_MICRO)\n' \
+            > "$STAGE/yajl_version.h"
+          cd vendor/yajl
+          $CC -O2 -I"$DEPS/include" -Isrc -c src/*.c
+          $AR rcs "$DEPS/lib/libyajl.a" *.o
+
+      - name: Build sqlite3 (static, cross-compiled)
+        run: |
+          curl -fsSL \
+            https://sqlite.org/2024/sqlite-amalgamation-3450100.zip \
+            -o sqlite.zip
+          echo "5592243caf28b2cdef41e6ab58d25d653dfc53deded8450eb66072c929f030c4  sqlite.zip" | sha256sum --check
+          unzip -q sqlite.zip
+          cd sqlite-amalgamation-3450100
+          $CC -O2 -c sqlite3.c
+          $AR rcs "$DEPS/lib/libsqlite3.a" sqlite3.o
+          cp sqlite3.h "$DEPS/include/"
+
+      - name: Build fmptools
+        working-directory: vendor/fmptools
+        run: |
+          # src/scsu.c includes <sys/errno.h>, a BSD/macOS path that
+          # MinGW and some glibc setups do not provide; plain <errno.h>
+          # resolves everywhere.
+          sed -i 's|<sys/errno.h>|<errno.h>|' src/scsu.c
+          autoreconf -fi
+          ./configure \
+            --host=${{ matrix.cc_prefix }} \
+            --disable-shared \
+            --enable-static \
+            CPPFLAGS="-I$DEPS/include" \
+            LDFLAGS="-L$DEPS/lib" \
+            CFLAGS="-O2"
+          make -j"$(nproc)"
+          ${{ matrix.cc_prefix }}-strip fmp2json fmp2sqlite
+          file fmp2json fmp2sqlite
+
+      - name: Smoke test
+        run: |
+          # The cross-compiled binaries cannot run on the build host;
+          # verify the CLI entry points exist instead.
+          test -x vendor/fmptools/fmp2json
+          test -x vendor/fmptools/fmp2sqlite
+
+      - name: Archive
+        run: |
+          mkdir -p staging-json staging-sqlite
+          cp vendor/fmptools/fmp2json staging-json/fmp2json
+          cp vendor/fmptools/fmp2sqlite staging-sqlite/fmp2sqlite
+          tar -cJf "fmp2json-linux-${{ matrix.arch }}.tar.xz" -C staging-json fmp2json
+          tar -cJf "fmp2sqlite-linux-${{ matrix.arch }}.tar.xz" -C staging-sqlite fmp2sqlite
+
+      - name: Upload fmp2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: fmp2json-linux-${{ matrix.arch }}
+          path: fmp2json-linux-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+      - name: Upload fmp2sqlite
+        uses: actions/upload-artifact@v4
+        with:
+          name: fmp2sqlite-linux-${{ matrix.arch }}
+          path: fmp2sqlite-linux-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # fmptools (FileMaker .fmp12 reader) - macOS (signed + notarized)
+  #
+  # Same source-built yajl/sqlite approach as the Linux jobs; iconv comes
+  # from libSystem. Binaries are signed and notarized like the other tools.
+  # ---------------------------------------------------------------------------
+  fmptools-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: macos-15-intel
+          - arch: arm64
+            runner: macos-15
+
+    runs-on: ${{ matrix.runner }}
+
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+      DEPS: ${{ github.workspace }}/fmptools-deps
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install packages
+        run: |
+          brew update || brew update-reset
+          brew install autoconf automake libtool
+
+      - name: Verify submodules
+        run: |
+          git submodule status --recursive
+          test -f vendor/fmptools/configure.ac
+          test -f vendor/yajl/src/yajl.c
+
+      - name: Build yajl (static)
+        run: |
+          STAGE="$DEPS/include/yajl"
+          mkdir -p "$STAGE" "$DEPS/lib"
+          cp vendor/yajl/src/api/yajl_common.h \
+             vendor/yajl/src/api/yajl_gen.h \
+             vendor/yajl/src/api/yajl_parse.h \
+             vendor/yajl/src/api/yajl_tree.h \
+             "$STAGE/"
+          printf '#define YAJL_MAJOR 2\n#define YAJL_MINOR 1\n#define YAJL_MICRO 0\n#define YAJL_VERSION ((YAJL_MAJOR << 16) + (YAJL_MINOR << 8) + YAJL_MICRO)\n' \
+            > "$STAGE/yajl_version.h"
+          cd vendor/yajl
+          clang -O2 -I"$DEPS/include" -Isrc -c src/*.c
+          ar rcs "$DEPS/lib/libyajl.a" *.o
+
+      - name: Build sqlite3 (static)
+        run: |
+          curl -fsSL \
+            https://sqlite.org/2024/sqlite-amalgamation-3450100.zip \
+            -o sqlite.zip
+          echo "5592243caf28b2cdef41e6ab58d25d653dfc53deded8450eb66072c929f030c4  sqlite.zip" | shasum -a 256 --check
+          unzip -q sqlite.zip
+          cd sqlite-amalgamation-3450100
+          clang -O2 -c sqlite3.c
+          ar rcs "$DEPS/lib/libsqlite3.a" sqlite3.o
+          cp sqlite3.h "$DEPS/include/"
+
+      - name: Build fmptools
+        working-directory: vendor/fmptools
+        run: |
+          # src/scsu.c includes <sys/errno.h>, a BSD/macOS path that MinGW
+          # does not provide; plain <errno.h> resolves everywhere.
+          sed -i '' 's|<sys/errno.h>|<errno.h>|' src/scsu.c
+          autoreconf -fi
+          ./configure \
+            --disable-shared \
+            --enable-static \
+            CPPFLAGS="-I$DEPS/include" \
+            LDFLAGS="-L$DEPS/lib" \
+            CFLAGS="-O2"
+          make -j"$(sysctl -n hw.logicalcpu)"
+          strip fmp2json fmp2sqlite
+          file fmp2json fmp2sqlite
+
+      - name: Smoke test
+        working-directory: vendor/fmptools
+        run: |
+          # Convert the bundled fp3 test file to JSON and SQLite.
+          ./fmp2json test/data/fp3/government.FP3 /tmp/government.json
+          ./fmp2sqlite test/data/fp3/government.FP3 /tmp/government.sqlite
+          test -s /tmp/government.json
+          test -s /tmp/government.sqlite
+
+      - name: Import signing certificate
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          TMP_DIR=$(mktemp -d)
+          CERT_FILE="$TMP_DIR/cert.p12"
+          KEYCHAIN_FILE="$TMP_DIR/build.keychain-db"
+
+          echo "$CERTIFICATE_BASE64" | base64 --decode > "$CERT_FILE"
+
+          security create-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security set-keychain-settings \
+            -lut 21600 \
+            "$KEYCHAIN_FILE"
+
+          security unlock-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security import "$CERT_FILE" \
+            -P "$CERTIFICATE_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k "$KEYCHAIN_FILE"
+
+          security set-key-partition-list \
+            -S apple-tool:,apple: \
+            -k "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security list-keychains \
+            -d user \
+            -s "$KEYCHAIN_FILE" login.keychain-db
+
+          echo "KEYCHAIN_FILE=$KEYCHAIN_FILE" >> "$GITHUB_ENV"
+          echo "TMP_DIR=$TMP_DIR" >> "$GITHUB_ENV"
+
+      - name: Sign binaries
+        run: |
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN_FILE" |
+            head -1 |
+            sed 's/.*"\(.*\)".*/\1/')
+
+          for BINARY in fmp2json fmp2sqlite; do
+            codesign \
+              --force \
+              --options runtime \
+              --timestamp \
+              --sign "$IDENTITY" \
+              "vendor/fmptools/$BINARY"
+          done
+
+      - name: Notarize binaries
+        env:
+          APPLE_ID: ${{ secrets.NOTARYTOOL_APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.NOTARYTOOL_PASSWORD }}
+          TEAM_ID: ${{ secrets.NOTARYTOOL_TEAM_ID }}
+        run: |
+          ZIP_FILE=$(mktemp /tmp/fmptools.XXXXXX.zip)
+
+          NOTARIZE_DIR=$(mktemp -d)
+          cp vendor/fmptools/fmp2json vendor/fmptools/fmp2sqlite "$NOTARIZE_DIR/"
+
+          ditto \
+            -c \
+            -k \
+            "$NOTARIZE_DIR" \
+            "$ZIP_FILE"
+
+          python3 .github/scripts/notarize.py --archive "$ZIP_FILE"
+
+      - name: Archive
+        run: |
+          mkdir -p staging-json staging-sqlite
+          cp vendor/fmptools/fmp2json staging-json/fmp2json
+          cp vendor/fmptools/fmp2sqlite staging-sqlite/fmp2sqlite
+          tar -cJf "fmp2json-macos-${{ matrix.arch }}.tar.xz" -C staging-json fmp2json
+          tar -cJf "fmp2sqlite-macos-${{ matrix.arch }}.tar.xz" -C staging-sqlite fmp2sqlite
+
+      - name: Cleanup keychain
+        if: always()
+        run: |
+          if [ -n "${KEYCHAIN_FILE:-}" ]; then
+            security delete-keychain "$KEYCHAIN_FILE" 2>/dev/null || true
+          fi
+
+          if [ -n "${TMP_DIR:-}" ]; then
+            rm -rf "$TMP_DIR"
+          fi
+
+      - name: Upload fmp2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: fmp2json-macos-${{ matrix.arch }}
+          path: fmp2json-macos-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+      - name: Upload fmp2sqlite
+        uses: actions/upload-artifact@v4
+        with:
+          name: fmp2sqlite-macos-${{ matrix.arch }}
+          path: fmp2sqlite-macos-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # fmptools (FileMaker .fmp12 reader) - Windows x64
+  #
+  # fmptools is autotools-based C with POSIX assumptions, so it is built
+  # with the MSYS2 MinGW-w64 toolchain instead of MSVC. yajl, sqlite3 and
+  # libiconv come from MSYS2 packages and are linked statically. ARM64
+  # Windows is not built: the MSYS2 CLANGARM64 environment is untested
+  # with this codebase.
+  # ---------------------------------------------------------------------------
+  fmptools-windows:
+    runs-on: windows-2022
+
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            autoconf
+            automake
+            libtool
+            make
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-libiconv
+            mingw-w64-x86_64-sqlite3
+
+      - name: Verify submodules
+        shell: bash
+        run: |
+          git submodule status --recursive
+          test -f vendor/fmptools/configure.ac
+
+      - name: Build fmptools
+        working-directory: vendor/fmptools
+        run: |
+          # src/scsu.c includes <sys/errno.h>, a BSD/macOS path that MinGW
+          # does not provide; plain <errno.h> resolves everywhere.
+          sed -i 's|<sys/errno.h>|<errno.h>|' src/scsu.c
+
+          # yajl is not packaged for MSYS2; build it statically from the
+          # vendored sources (same approach as the Linux job).
+          DEPS="$(cd ../.. && pwd)/fmptools-deps"
+          STAGE="$DEPS/include/yajl"
+          mkdir -p "$STAGE" "$DEPS/lib"
+          cp ../yajl/src/api/yajl_common.h \
+             ../yajl/src/api/yajl_gen.h \
+             ../yajl/src/api/yajl_parse.h \
+             ../yajl/src/api/yajl_tree.h \
+             "$STAGE/"
+          printf '#define YAJL_MAJOR 2\n#define YAJL_MINOR 1\n#define YAJL_MICRO 0\n#define YAJL_VERSION ((YAJL_MAJOR << 16) + (YAJL_MINOR << 8) + YAJL_MICRO)\n' \
+            > "$STAGE/yajl_version.h"
+          (cd ../yajl && gcc -O2 -I"$DEPS/include" -Isrc -c src/*.c && ar rcs "$DEPS/lib/libyajl.a" *.o)
+
+          autoreconf -fi
+          ./configure \
+            --host=x86_64-w64-mingw32 \
+            --disable-shared \
+            --enable-static \
+            CPPFLAGS="-I$DEPS/include" \
+            LDFLAGS="-L$DEPS/lib" \
+            CFLAGS="-O2"
+          make -j"$(nproc)"
+          strip fmp2json.exe fmp2sqlite.exe
+          file fmp2json.exe fmp2sqlite.exe
+
+      - name: Smoke test
+        working-directory: vendor/fmptools
+        run: |
+          ./fmp2json.exe test/data/fp3/government.FP3 government.json
+          ./fmp2sqlite.exe test/data/fp3/government.FP3 government.sqlite
+          test -s government.json
+          test -s government.sqlite
+
+      - name: Archive
+        shell: bash
+        run: |
+          mkdir -p staging-json staging-sqlite
+          cp vendor/fmptools/fmp2json.exe staging-json/fmp2json.exe
+          cp vendor/fmptools/fmp2sqlite.exe staging-sqlite/fmp2sqlite.exe
+          tar -cJf fmp2json-windows-x64.tar.xz -C staging-json fmp2json.exe
+          tar -cJf fmp2sqlite-windows-x64.tar.xz -C staging-sqlite fmp2sqlite.exe
+
+      - name: Upload fmp2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: fmp2json-windows-x64
+          path: fmp2json-windows-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+      - name: Upload fmp2sqlite
+        uses: actions/upload-artifact@v4
+        with:
+          name: fmp2sqlite-windows-x64
+          path: fmp2sqlite-windows-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
   release:
     needs:
       - jq-linux
@@ -2496,6 +2938,9 @@ jobs:
       - catalog-diagram-windows
       - _fourdform-macos
       - _fourdform-windows
+      - fmptools-linux
+      - fmptools-macos
+      - fmptools-windows
 
     runs-on: ubuntu-latest
 

@@ -26,3 +26,9 @@
 [submodule "vendor/4d-form"]
 	path = vendor/4d-form
 	url = https://github.com/miyako/4d-form.git
+[submodule "vendor/fmptools"]
+	path = vendor/fmptools
+	url = https://github.com/evanmiller/fmptools.git
+[submodule "vendor/yajl"]
+	path = vendor/yajl
+	url = https://github.com/lloyd/yajl.git
