@@ -1,35 +1,68 @@
-Findings from porting the Claris FileMaker sample 「アパレル顧客管理」 (app0130, by 株式会社スプラッシュ) to a 4D 21.2 project, following the app 0140 round.
+Third round of findings from porting the Claris FileMaker sample 「食品ロス管理」 (app 0131) to a 4D 21.2 project, following #154/#156.
 
-Repo: https://github.com/miyako/FMP_ApparelCustomers
+## 4dmethods — a project-method file holds exactly one method
 
-## 4dtools — fmp2json/fmp2sqlite are missing from the published release
+Appending helper `Function` blocks after the main body of a `.4dm` project method (the habit that works in class files) creates nothing callable: `tool4d-lsp-stdio check-syntax` reports **0 diagnostics**, but every call aborts at runtime with `[-10508] Project method not found`. Documented with the fix (helpers go in a class or separate files), found in a headless self-test method.
 
-`4dtools/SKILL.md` lists `fmp2json` / `fmp2sqlite` among the release assets and `4dfmp12` depends on them, but the latest published release (`v0.1.0`, 2026-11-08) ships **no fmptools assets** — verified against the GitHub API asset list (xmllint, boon, jq, tool4d-lsp-stdio, fourdform, 4d-language-*, 4d-catalog-diagram, xsltproc only). Provisioning for a fresh project fails and has to fall back to copying binaries from an earlier project's `tools/4dfmp12/`. This PR adds a dated caveat with the asset-presence check; the real fix is publishing the fmptools build in the next release workflow run.
+## 4dorda — relation attributes take entities, not PKs; null queries need the literal
 
-## 4dfmp12 — two record-dump traps (Limitations additions)
+- `$item.food := 12` (a longint PK into a relation attribute) passes `check-syntax` — the attribute is type-agnostic to the analyzer — and aborts at runtime with `[1508] Wrong value type passed to the "food" attribute`. Seed-time lookup maps must store entity objects (`$foodIds[$uuid]:=$food`), not `.ID` values.
+- `query("attr = :1"; Null)` matches **nothing** on a nullable FK (0 rows, no error); the null literal must go into the query string: `query("attr = null")`. Verified against a table with 6 null-FK rows out of 34.
 
-Both found on app0130 and verified programmatically across all 15 child rows:
+## 4dlang pitfalls
 
-- **FK/reference columns may not store the related primary key verbatim.** 購入.顧客外部キー holds the related customer's UUID with every hex letter `[A-F]` and the dashes stripped (digits only): `CBF9579B-CB11-43BD-813A-CE65A5238713` → `95791143813655238713`. A port that joins on the raw value silently loses every relationship. The added note says to re-derive the rule from the parent rows, assert every child row resolves, and keep the original token in a provenance column (the port keeps `fmCustomerKey` next to the resolved longint FK, and its headless test re-asserts the rule on all rows).
-- **Container columns are not extracted** — the dump holds the internal reference token (`0A`, `08`), not the picture. The note says to port such columns as empty picture/blob fields and record that in the port notes. Follow-up on app0130: the payloads are recoverable in principle — the .fmp12 embeds the three 478×640 JPEGs in a chunked blob store (4096-byte blocks, up to four 1000-byte sub-chunks per block, each prefixed `07 <idx> 03 e8`, with the MAIN image stream, an XOR-obfuscated FNAM filename stream and metadata atoms interleaved). The per-chunk stream identity is not decoded yet, so the limitation note stands; partial reverse-engineering notes are in the port repo's `docs/PORT_NOTES.md`.
+- **Subscripts obey the left-to-right rule too**: `$dayNames[$d.dayOfWeek-1]` is `($dayNames[$d.dayOfWeek])-1` — error 15 at runtime, 0 diagnostics; and inside an entity-class computed attribute the failure surfaces as the *getter* returning empty, not as a crash at the reading line.
+- **Date objects have no `.dayOfWeek`** — weekday arithmetic is the `Day number` command (1–7, Sunday=1, and **2 for a null date**, so guard nulls first).
+- **`Length(Null)` raises error 59** — a nullable entity attribute needs a `Not($x=Null)` guard before `Length`.
+- **`Folder(fk desktop)`** — the constant is `fk desktop folder`; the wrong name parses as an undefined variable and aborts with `[59] 4D was expecting a text expression`.
+- **Error-handler recursion trigger**: `Last errors` properties (`$e.message`, `$e.method`) can be Null, so concatenating them inside the handler raises error 15 again and re-enters the handler until `-9996 Stack is full`. Guard each property with `Value type(...) = Is text`.
 
-## 4dlang — `throw("message")` is a compiled-mode type error (pitfalls row)
+## 4dform property reference
 
-`throw` has no single-Text form: the signature is `throw ( errorCode {; description } )` or `throw ( errorObj )`. `throw("SeedData: … failed")` passes `tool4d-lsp-stdio check-syntax` with 0 diagnostics, while the IDE's 構文チェック flags every call site with タイプが一致しません (4D 21.2 LTS 100695). The trap bites precisely where tests don't look — the failure branches of seed/test methods are where a runtime `throw` fires, and an interpreted run never reaches them. Added to `4dlang/references/pitfalls.md` with the offline signature lookup (`4D.app/Contents/Resources/ja.lproj/syntaxJA.json`, key `_command_/throw`).
+- **`style` has no `"default"` value** — schema enum is `regular`/`toolbar`/`bevel`/…/`flat`; the plain look is `"regular"` and Return-key behaviour is the separate `defaultButton: true` property.
+- **A `text` object ignores its `dataSource` entirely** — a static text object bound to `Form.dateLine` renders only its `text` property, on screen and in a printed PDF alike, with no error. Dynamic values need a non-enterable `input` (`enterable:false`, `borderStyle:"none"`, `fill:"none"`). Found when a printed PDF produced bare labels (`登録日:`) with no values.
 
-## 4dlsp — headless compiled-mode gate with `Compile project` (SKILL.md addition)
+## Round 4 — the オーダー管理 UI pass (same project, follow-up turns)
 
-The skill already documents that `validate`/`check-syntax` are interpreter-grade, but its advice for compiled-mode checking was "compile in 4D Developer and read the compiler error file". app0130 produced a measured headless recipe, now in `4dlsp/SKILL.md` ("Compiling headless with `Compile project`"):
+- **4dform property reference / focus**: `focusable: false` is the primary
+  tool for click-does-not-steal-focus (list box keeps arrow keys, `EDIT
+  ITEM` cell protected); `Focus object` is a getter, `GOTO OBJECT(*; name)`
+  the only setter; `OBJECT Get pointer` takes selector constants (`Object
+  named; …`), not the `*`-name form.
+- **4dform screenshot rendering**: a selection made in the same cycle as a
+  list box dataSource reassignment is wiped by the end-of-cycle re-render —
+  defer the re-select one cycle via `CALL FORM`; `LISTBOX GET CELL
+  POSITION` is not proof of a visible highlight; `POST KEY` does not reach
+  a cell editor from a `CALL FORM` helper; assert the visible highlight by
+  row-background pixel diff (dark mode `(30,30,30)` vs `(69,69,69)`).
+- **4dstartup**: `--startup-method` runs in process 1 (the `On Startup`
+  start task queued via `CALL WORKER(1; …)` is starved behind it — call
+  the start method directly); `CALL WORKER(1; …)` from process 1 is a
+  self-queue that never runs before `QUIT 4D`; a `CALL FORM` task is
+  delivered only when the target process goes idle (a `DELAY PROCESS`
+  wait loop starves it — return instead).
+- **4dcli tips**: 4D ignores SIGTERM (`timeout`/`kill -TERM` leave it
+  running — `pkill -9 -f` on the run's unique token); code after `ACCEPT`
+  in an object method never runs; `Form.xxx:=` outside a form context
+  raises 未定義のオブジェクトです.
+- **4dlang pitfalls**: `WRITE PICTURE FILE` silently writes nothing with a
+  raw POSIX path — use `File($path).platformPath`.
+- **4dorda**: `indexOf` is an entity method (`$entity.indexOf($selection)`);
+  `EntitySelection.length` vs the attribute-argument `.count()` overload
+  (LSP flags neither); `reload()` before `save()` on long-held entities;
+  `integrity="reject"` relations refuse `drop()` of a referenced parent at
+  the datastore level even when child rows hold only snapshot columns.
 
-- `Compile project()` in a startup method runs the full type checker with no GUI and no error-file setting; verdict in `$status.success`, per-error objects in `$status.errors` (property set varies — no `.file` for project methods — so dump each with `JSON Stringify`).
-- Drive it with the **full 4D binary**, not tool4d: tool4d intercepts the compiler's progress `MESSAGE` and aborts the method even under `MESSAGES OFF` — this corrects the existing "needs `tool4d` or 4D" sentence.
-- Write the verdict to a file (the full binary does not reliably wire `LOG EVENT` to stdout) and kill the 4D process afterwards: `QUIT 4D` hangs in a `--startup-method` context and the instance keeps the data file locked, which then blocks every other headless run against that data file.
-- A full pass takes a few minutes; the gate catches what the LSP passes (`throw("text")`, `CONFIRM(...)#1`, …). Validate the gate with a negative control before trusting clean results — done on app0130 (reintroduced broken `throw` → `success: false` with the same message the IDE reported).
+## Round 5 — the hand-off redone (same project)
 
-## Not submitted (already covered by the skillset)
-
-- `Else if` is a syntax error in 4D — already in `4dlang/references/pitfalls.md`.
-- `multiline: "wordwrap"` fails the form schema (only `yes`/`no`/`automatic`) — already in `4dform/references/objects/input.md`.
-- `End for each ($v)` trailer rejection inside a project — already in `4dlang/references/pitfalls.md`.
-- `CONFIRM` has no return value (the `CONFIRM(...)#1` variant of it) — already at `4dlang/references/pitfalls.md` rows `CONFIRM has no return value` / `Form cancelled`.
-- Auto-sized forms take their size from the rightmost/bottommost object edge plus `rightMargin`/`bottomMargin`, and `Open form window` sizes the outer rect to that form size (verified with a `GET WINDOW RECT` probe) — already in `4dform/references/form-concepts.md`; the port only had to apply it (margins 0 → 20 on the two list forms).
+- **4dorda**: entity selections are shareable by default — `.add()` on a
+  `query()`/`all()` result raises 1637; build list-backing selections with
+  `.copy()` and grow them in place (`.or()` reassigns the dataSource and
+  re-triggers the wipe).
+- **4dform screenshot-rendering**: appended rows need TWO deferred cycles —
+  binding+sync at N+1 (paints nothing; `LISTBOX SELECT ROW` here writes
+  Null back through currentItemSource), row select at N+2; the selected-row
+  background is `(70,70,70)` with `(69,69,69)` anti-aliasing.
+- **4dform property-reference / formData**: the form class instance passed
+  to DIALOG carries results back on itself (`$form.createdOrder`) — no host
+  object needed.

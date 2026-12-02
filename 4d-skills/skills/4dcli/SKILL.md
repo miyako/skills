@@ -1800,7 +1800,12 @@ timeout, and if it never appears fall back to the real-window capture in
 
 Find `$window` by title (`WINDOW LIST` + `Get window title`) or by process
 name, not with `Frontmost window`: with `--skip-onstartup`, or once
-`On Startup` has opened nothing, the Design Explorer is frontmost. To probe
+`On Startup` has opened nothing, the Design Explorer is frontmost. List the
+window from **inside its own process** (hop in with
+`CALL WORKER(1; ...)`, then plain `WINDOW LIST($wins)`): the
+all-processes form `WINDOW LIST($wins; *)` returned an **empty array** on
+21.2 LTS (100695) even with the target window open in another process, so
+a cross-process search can loop forever without finding anything. To probe
 a running app (menus, table forms, a language switch), use a test startup
 method that calls the app's real entry points and then captures each
 window this way. Keep such harness methods out of the committed project.
@@ -1864,6 +1869,15 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
 ## Tips
 
 * `QUIT 4D`: always include, or 4D stays open indefinitely in GUI mode.
+* A GUI run that produces **no output and no artifact** may be stuck behind
+  a modal system dialog, not a code defect: macOS shows
+  `"4D" would like to access files in "…"` (TCC) when the project or data
+  file lives in a protected folder (`~/Downloads`, `~/Documents`,
+  `~/Desktop`) and the prompt blocks the whole startup sequence —
+  `On Startup` and `--startup-method` never run. Diagnose with
+  `screencapture -x` + OCR (or look at the screen): the fix is a human
+  click on **Allow**, after which the same command line works. Measured on
+  21.2 LTS (100695), macOS 26.
 * `Application info.headless`: branch behavior on it, for example logging
   to stdout when headless and showing UI otherwise.
 * Output format: JSON is easiest to parse; use `JSON Stringify($obj; *)`
@@ -1889,6 +1903,23 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   never appears. Measured on 21.2 LTS (100695), macOS 26: a project under
   `~/Downloads` hung windowless on every launch; the same project under
   `/tmp` opened and captured immediately.
+* **4D ignores SIGTERM.** `timeout 90 4D ...` and `kill -TERM` leave the
+  application running (the run then outlives its timeout and, worse, a
+  modal dialog can pile up unseen). Kill by pattern with `pkill -9 -f`
+  matched on the run's unique `--user-param` token — never on a bare
+  `4D`/project name, which can hit a concurrent session's instance.
+  Measured on 21.2 LTS (100695), macOS.
+* **Code after `ACCEPT` never runs** in an object method: `ACCEPT` returns
+  control to the `DIALOG` caller, so the statements following it in the
+  button method are dead. Put cleanup (dropping rows created for the
+  capture, restoring state) in the dialog *caller*, or run it headlessly
+  after the GUI process exits.
+* **`Form.xxx:=` outside a form context raises**
+  `未定義のオブジェクトです` (undefined object). A plain project method —
+  even one running in the form's process — has no `Form`; only code
+  reached through the form (object methods, `CALL FORM`-posted formulas)
+  does. Helpers that need to hand a value into a form should pass it as a
+  `CALL FORM` parameter and let the form-side formula assign it.
 * Omit `--dataless` (see "Flags") only when a test must read or write records, and run
   it on a copy of the data file.
 * A data file already open by a running **GUI 4D** instance is locked: a
