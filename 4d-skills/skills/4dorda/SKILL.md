@@ -112,6 +112,15 @@ var $status : Object:=$new.save()
   `$ds.問診票.count()` raises -10729 at runtime while the LSP shows only a
   550.2 warning that is easy to dismiss. Measured on 21.2 LTS (100695).
 
+* `indexOf` is an **entity** method, not a selection method: the receiver
+  is the entity and the argument the selection —
+  `$menu.indexOf(Form.menus)` is the 0-based position of the entity in the
+  selection (add 1 for `LISTBOX SELECT ROW` / `EDIT ITEM` row positions).
+  And on sizes: `EntitySelection.length` is the number of entities, while
+  `.count()` is the non-null-value counting overload and **requires an
+  attribute argument** — the LSP does not flag the arity mistake.
+  Measured on 21.2 LTS (100695).
+
 ## Null Safety
 
 An attribute that was never set is **Null** unless the field has
@@ -190,6 +199,20 @@ cannot be found in the "X" dataclass`. Wipe-all tables in a seed/test method
 with plain `ds.X.all().drop()` calls and assert emptiness afterwards
 (`ds.X.all().length=0`). Measured on 21.2 LTS (100695).
 
+* **`reload()` before `save()` on a long-held entity.** An entity loaded
+  at startup and saved much later (or after other code saved the same
+  record) fails with `dk status stamp has changed` even though nothing
+  "concurrent" is running — earlier saves in the same session advanced the
+  stamp. `$e.reload()` immediately before `$e.save()` makes the held
+  entity saveable; it also refreshes attributes another process changed.
+  Measured on 21.2 LTS (100695).
+* **A relation with `integrity="reject"` refuses `drop()` of a referenced
+  parent at the datastore level** — no status object you can branch on
+  gracefully in the UI: the drop fails and the error surfaces as a dialog
+  in GUI mode. This holds even when child rows keep only snapshot columns
+  (a copied name/price), because the *relation* is what is checked, not
+  the values. Check `$parent.childSelection.length>0` and refuse in the UI
+  before calling `drop()`. Measured on 21.2 LTS (100695).
 * **Optimistic locking** (default): `save()` fails with
   `dk status stamp has changed` when another process saved the entity after
   it was loaded.

@@ -21,3 +21,34 @@ Appending helper `Function` blocks after the main body of a `.4dm` project metho
 
 - **`style` has no `"default"` value** — schema enum is `regular`/`toolbar`/`bevel`/…/`flat`; the plain look is `"regular"` and Return-key behaviour is the separate `defaultButton: true` property.
 - **A `text` object ignores its `dataSource` entirely** — a static text object bound to `Form.dateLine` renders only its `text` property, on screen and in a printed PDF alike, with no error. Dynamic values need a non-enterable `input` (`enterable:false`, `borderStyle:"none"`, `fill:"none"`). Found when a printed PDF produced bare labels (`登録日:`) with no values.
+
+## Round 4 — the オーダー管理 UI pass (same project, follow-up turns)
+
+- **4dform property reference / focus**: `focusable: false` is the primary
+  tool for click-does-not-steal-focus (list box keeps arrow keys, `EDIT
+  ITEM` cell protected); `Focus object` is a getter, `GOTO OBJECT(*; name)`
+  the only setter; `OBJECT Get pointer` takes selector constants (`Object
+  named; …`), not the `*`-name form.
+- **4dform screenshot rendering**: a selection made in the same cycle as a
+  list box dataSource reassignment is wiped by the end-of-cycle re-render —
+  defer the re-select one cycle via `CALL FORM`; `LISTBOX GET CELL
+  POSITION` is not proof of a visible highlight; `POST KEY` does not reach
+  a cell editor from a `CALL FORM` helper; assert the visible highlight by
+  row-background pixel diff (dark mode `(30,30,30)` vs `(69,69,69)`).
+- **4dstartup**: `--startup-method` runs in process 1 (the `On Startup`
+  start task queued via `CALL WORKER(1; …)` is starved behind it — call
+  the start method directly); `CALL WORKER(1; …)` from process 1 is a
+  self-queue that never runs before `QUIT 4D`; a `CALL FORM` task is
+  delivered only when the target process goes idle (a `DELAY PROCESS`
+  wait loop starves it — return instead).
+- **4dcli tips**: 4D ignores SIGTERM (`timeout`/`kill -TERM` leave it
+  running — `pkill -9 -f` on the run's unique token); code after `ACCEPT`
+  in an object method never runs; `Form.xxx:=` outside a form context
+  raises 未定義のオブジェクトです.
+- **4dlang pitfalls**: `WRITE PICTURE FILE` silently writes nothing with a
+  raw POSIX path — use `File($path).platformPath`.
+- **4dorda**: `indexOf` is an entity method (`$entity.indexOf($selection)`);
+  `EntitySelection.length` vs the attribute-argument `.count()` overload
+  (LSP flags neither); `reload()` before `save()` on long-held entities;
+  `integrity="reject"` relations refuse `drop()` of a referenced parent at
+  the datastore level even when child rows hold only snapshot columns.

@@ -191,3 +191,48 @@ running the form interactively (see Pattern 4 in `skills/4dcli/SKILL.md`):
 - Combo box `automaticInsertion`, `excludedList` alerts
 - Animated GIF playback in static picture objects
 - Any behavior driven by `On Load` or user interaction
+
+## Programmatic Selection and the Render Cycle
+
+A selection change made in the **same cycle** as a list box dataSource
+reassignment is overwritten by the end-of-cycle re-render — all three of
+`Form.selectedX:=$entity` (the `currentItemSource` binding), an immediate
+`LISTBOX SELECT ROW`, and the highlight the user just had. The row shows
+as unselected although the entity is selected. The fix is the same
+one-cycle-per-render-step rule the screenshot hops already follow: defer
+the visible re-select through `CALL FORM`:
+
+```4d
+// in the object method, right after re-assigning the dataSource
+Form.menus:=ds.Menus.all().orderBy("menuName")
+Form.selectedMenu:=$menu
+CALL FORM(Current form window; Formula(SelectDeferred); $menu)
+```
+
+```4d
+// SelectDeferred — runs one cycle later, after the re-render
+#DECLARE($menu : cs.MenusEntity)
+var $row : Integer
+$row:=$menu.indexOf(Form.menus)  // recomputed here: the re-sort may have moved the row
+If ($row>=0)
+	LISTBOX SELECT ROW(*; "lbMenus"; $row+1)  // rowPosition is 1-based
+End if
+```
+
+Verification traps measured on 21.2 LTS (100695):
+
+* `LISTBOX GET CELL POSITION(*; object; $col; $row)` reports the cell of
+  the **last mouse click / keyboard selection** — it keeps returning the
+  edited cell while a cell editor is open, so it is *not* proof that the
+  row is visibly highlighted.
+* `POST KEY` into an open list box cell editor does not arrive from a
+  `CALL FORM` helper: the committed value stays unchanged, so On Data
+  Change never fires and the commit path is never exercised. To test the
+  commit path, replicate its statements (reassign the dataSource, re-point
+  the selection entity, defer the re-select) directly in a helper hop.
+* To assert the **visible** highlight, read the row backgrounds out of the
+  PNG: in dark mode unselected rows render `(30,30,30)` and the selected
+  row `(69,69,69)` (row pitch readable from the separator lines). OCR
+  cannot see a highlight.
+* An open cell editor suppresses the row highlight while it is open; the
+  deferred re-select after the commit restores it.

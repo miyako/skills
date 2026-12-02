@@ -273,6 +273,12 @@ https://developer.4d.com/docs/Concepts/classes#class-extends-classname
   into locals before concluding the function does not exist.
 * `File.extension` includes the leading dot (`.tif`), so `"."+$ext` yields
   `name-2..tif`.
+* `WRITE PICTURE FILE` with a raw POSIX path (`/tmp/x.png`) **silently
+  writes nothing** — no error, no file, no dialog. It wants a system (HFS)
+  path: `WRITE PICTURE FILE(File($path).platformPath; $pic)`. The same
+  per-consumer path split as `--project` vs `File()`
+  (`skills/4dcli/SKILL.md`, "Path Arguments"). Measured on 21.2 LTS
+  (100695), macOS.
 * A typed `Picture` property that was never assigned is not an empty picture:
   `Picture size($object.picture)` raises `[59] 4D was expecting a picture.`
   Assign a real picture when the object is constructed (a 4x4 transparent
@@ -543,6 +549,8 @@ https://developer.4d.com/docs/Develop/processes
 | `LOG EVENT(Into system log; ...)` | The `Into system log` constant is not known to Check Syntax: it reports `変数 INTO SYSTEM LOG が明示的に定義されていません` (the constant parsed as an undefined variable). Pass the numeric channel instead -- `LOG EVENT(6; ...)` writes to stderr, which is the only channel visible in a `tool4d` run. Measured on 4D 21.2 (100711). |
 | `FORM LOAD($collection[$i])` | A collection element passed straight to a typed command parameter fails Check Syntax twice (`タイプが一致しません` and `パラメーターが失われています`) because the element's type is unknown at compile time. Copy it into a typed local first: `var $name : Text` / `$name:=$forms[$i]` / `FORM LOAD($name)`. Interpreted runs accept the original form, so the failure only surfaces in a compile check. |
 | `OBJECT SET VALUE(name; value)` | Object name only -- no `*` parameter |
+| `Focus object` as a setter | `Focus object` is a **getter** only: a pointer to the focused object (nil if none; for a list box, the list box or column pointer). The only programmatic setter is `GOTO OBJECT(*; "objectName")` — it makes the named object the active entry area (an empty name removes focus). For click-does-not-steal-focus buttons prefer the form property `focusable: false` instead (`skills/4dform/references/property-reference.md`). Measured on 21.2 LTS (100695). |
+| `OBJECT Get pointer(*; "name")` | Wrong form — `OBJECT Get pointer` takes **selector constants**, not the `*`-name pair: `OBJECT Get pointer(Object named; "lbOpen")`, `Object with focus`, `Object current`, `Object subform container`. The `*`-name form belongs to the `OBJECT SET ENABLED` / `OBJECT SET TITLE` family. Measured on 21.2 LTS (100695). |
 | `OBJECT SET TITLE(*; name; title)` | Static text and button labels (not `OBJECT SET VALUE`) |
 | `OBJECT SET COORDINATES(*; name; left; top {; right; bottom})` | Absolute coordinates, not width / height (`skills/4dform/references/layout.md`) |
 | `OBJECT SET CSS CLASS` | Does not exist: use `OBJECT SET RGB COLORS`, `OBJECT SET FONT STYLE`, ... (`skills/4dcss/SKILL.md`) |

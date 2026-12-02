@@ -1903,6 +1903,23 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   never appears. Measured on 21.2 LTS (100695), macOS 26: a project under
   `~/Downloads` hung windowless on every launch; the same project under
   `/tmp` opened and captured immediately.
+* **4D ignores SIGTERM.** `timeout 90 4D ...` and `kill -TERM` leave the
+  application running (the run then outlives its timeout and, worse, a
+  modal dialog can pile up unseen). Kill by pattern with `pkill -9 -f`
+  matched on the run's unique `--user-param` token — never on a bare
+  `4D`/project name, which can hit a concurrent session's instance.
+  Measured on 21.2 LTS (100695), macOS.
+* **Code after `ACCEPT` never runs** in an object method: `ACCEPT` returns
+  control to the `DIALOG` caller, so the statements following it in the
+  button method are dead. Put cleanup (dropping rows created for the
+  capture, restoring state) in the dialog *caller*, or run it headlessly
+  after the GUI process exits.
+* **`Form.xxx:=` outside a form context raises**
+  `未定義のオブジェクトです` (undefined object). A plain project method —
+  even one running in the form's process — has no `Form`; only code
+  reached through the form (object methods, `CALL FORM`-posted formulas)
+  does. Helpers that need to hand a value into a form should pass it as a
+  `CALL FORM` parameter and let the form-side formula assign it.
 * Omit `--dataless` (see "Flags") only when a test must read or write records, and run
   it on a copy of the data file.
 * A data file already open by a running **GUI 4D** instance is locked: a
