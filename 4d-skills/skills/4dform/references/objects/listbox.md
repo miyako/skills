@@ -108,6 +108,14 @@ scroll-bar width change. The deliberate, documented exception:
 
 Record the reason in the PR. Keep the defaults for every other list box.
 
+Variant measured in a keyboard/touch-first POS port (21.2 LTS 100695): set
+the column `width` sum **equal** to the list box width and hide the vertical
+scroll bar too (`"scrollbarVertical": "hidden"`) — no reserve, no margins.
+Scrolling still works through the arrow keys and the mouse wheel; a fixed
+row count that fits the height makes the hidden bar a non-issue. In the
+same project every button carried `"focusable": false` so the list box was
+the only tab stop and the arrow keys drove row selection.
+
 ## Other Properties Often Written Wrong
 
 | Property | Rule |
