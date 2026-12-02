@@ -780,7 +780,14 @@ tool4d.4DRT [-10518] Assert failed: deliberate failure (task=-1, taskName=Main t
 ```
 
 and the process still exits **`0`**. An interpreted runtime error inside the
-startup method does the same (`[58] A ")" was expected.` → exit `0`). A
+startup method does the same (`[58] A ")" was expected.` → exit `0`): the
+mechanism is that tool4d reports the error on **stderr**
+(`tool4d.4DRT [-10716] Object or Collection Expected. (task=-1, taskName=Main
+task)`) and aborts the method at that line — statements after it never run.
+The diagnostic log records nothing by default (the `Logs/` folder next to the
+data file stays empty; diagnostic logging is opt-in), so in-process capture
+means `ON ERR CALL` + `GET LAST ERRORS`, and the harness signals are the
+stderr lines plus missing markers. A
 non-zero status does occur when 4D itself refuses to open the project (for
 example `[-10524] ... current data file not found`), which is a different
 failure and easy to mistake for "the tests failed".
@@ -810,11 +817,29 @@ method built a status-file path that nothing under test ever executed.
 * After a change to startup, also launch the real application once without
   `--startup-method` (and without `--skip-onstartup`) and check for the
   artifact it should create. A modal error dialog is invisible to a headless
-  gate: the process stays alive and the exit code is `0`. Concrete instance:
+  gate: launched with the **full 4D binary** the dialog really displays, the
+  process stays alive and the exit code is `0` — under **tool4d** there is no
+  dialog at all: the error is stderr-reported and the method aborts (see
+  Exit Behavior). Concrete instance:
   a suite that always passes `--skip-onstartup` never executes `On Startup`,
   so a `Storage.x:=New object()` there (a shared-object write that needs
   `Use...End use`, error `-10719`) passes every test and breaks the first
   real launch. Measured on 21.2 (100694).
+
+### Dialog commands under tool4d are forbidden, not skipped
+
+`CONFIRM`, `ALERT` and the other UI commands do not display and do not block
+under tool4d: the HDLS layer rejects the call with
+`tool4d.HDLS ([Call of Forbidden Method] CONFIRM: …)` plus a JSON frame
+(`projectMethod`, `line`, `formula`) on stderr, and **execution continues**
+past it — the `OK` system variable reads `0`, so a correct
+`CONFIRM(...)` / `If (OK#1)` guard headlessly takes the *cancel* path
+(measured 21.2 LTS 100695: a startup method with `CONFIRM` then `ALERT`
+logged before/after markers around both and exited normally). Consequences:
+a headless test of a method containing a dialog neither hangs nor fails — it
+silently exercises the cancel branch, which is why confirmations belong in
+object methods (UI path) and not in shared project methods; and only the
+full 4D binary blocks on a real modal (see the launch-check bullet above).
 
 ### Waiting on another process
 
