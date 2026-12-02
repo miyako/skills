@@ -121,3 +121,53 @@ content — the area comes out black even though the on-screen window
 shows the page (and the offscreen render drives no load events either).
 Capture the real window with macOS `screencapture` instead — see
 `skills/4dcli/SKILL.md`, "Web areas are invisible to FORM SCREENSHOT".
+
+## Post-save feedback: chain a second `$4d` call and close the dialog from it
+
+A web-area "save" that only calls one `$4d` method and discards the
+callback result is **silent**: the record commits, the window stays open,
+and the user concludes the button does nothing. The embedded engine does
+not display JavaScript `alert()` either, so a swallowed failure looks
+exactly like a silent success. The working pattern:
+
+```js
+// shim injected at page-build time (before </head>)
+window.FileMaker = { PerformScript: function (name, param) {
+    $4d.wv_save(param, 'P001', 'Staff', function (r) { $4d.wv_saved(r) });
+} };
+```
+
+A **second** `$4d` call from inside the first call's JS callback works —
+the callback runs after the first method returned, in the form's process.
+`wv_saved` then does the post-save work where the form lives:
+
+```4d
+// wv_saved($ok : Object) -- runs in the form's process
+#DECLARE($ok : Object)
+If ($ok.success)
+	RefreshOpenLists  // CALL FORM($listWindow; Formula(LoadResults("")))
+	ACCEPT            // closes the DIALOG(...; *) form like an accept button
+Else
+	ALERT(Localized string("Alert_SaveFailed")+String($ok.error))
+End if
+```
+
+`ACCEPT` executed from a `$4d`-invoked method closes the non-blocking
+`DIALOG(form; data; *)` form exactly like an accept button would, and
+same-process `CALL FORM($window; Formula(...))` refreshes another open
+form of that process (the formula runs in the target window's form
+context).
+
+## Driving a web area programmatically: call from a form event, not the opener
+
+`WA Evaluate JavaScript(*; area; ...)` executed from **plain method code**
+after `DIALOG(form; data; *)` opened the form can hang (empty result,
+process idle) — even with the form's window activated first. The same
+call from the form's own **event context** (an `On Timer` form event set
+up with `SET TIMER` in `On Load`) returns immediately. Two prerequisites:
+
+- declare `"onTimer"` in the form's `events` array — forgetting it makes
+  the timer silently never fire;
+- the process hosting the dialog must actually idle in its event loop
+  (the worker's method must END; `DELAY PROCESS` in it suspends event
+  delivery, so timers and queued `$4d` callbacks never run).
