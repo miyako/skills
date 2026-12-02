@@ -29,6 +29,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dlang`](4d-skills/skills/4dlang/SKILL.md) | Classic command and OOP class member lookup; documentation and forum search |
 | [`4dcli`](4d-skills/skills/4dcli/SKILL.md) | Running tool4d / 4D from the command line: tests, compile, form rendering; obtaining tool4d and digest-pinning exact builds; non-intrusive GUI capture (per-language, `formClass` and other-process windows) and helper-process cleanup on a shared desktop |
 | [`4dfmp12`](4d-skills/skills/4dfmp12/SKILL.md) | FileMaker source files (`.fmp12`, legacy `.fp3`/`.fp5`/`.fp7`): dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys |
+| [`4djetdb`](4d-skills/skills/4djetdb/SKILL.md) | Microsoft Access database files (`.mdb`/`.accdb`, Access 97–2019): schema/DDL, CSV data export, saved queries, VBA, forms/reports, macros and object properties with `jetdb` for ports and surveys |
 | [`4dtools`](4d-skills/skills/4dtools/SKILL.md) | Provisioning the helper binaries the other skills use |
 
 ### 4D development topics
@@ -134,6 +135,7 @@ and distributed under their own licenses:
 | `xmllint` | [GNOME/libxml2](https://gitlab.gnome.org/GNOME/libxml2) | MIT |
 | `xsltproc` | [GNOME/libxslt](https://gitlab.gnome.org/GNOME/libxslt) | MIT |
 | `fmp2json`, `fmp2sqlite` | [evanmiller/fmptools](https://github.com/evanmiller/fmptools) | MIT |
+| `jetdb` | [dominion525/jetdb](https://github.com/dominion525/jetdb) | MIT OR Apache-2.0 |
 
 The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and
