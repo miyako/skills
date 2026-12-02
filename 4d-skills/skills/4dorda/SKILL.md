@@ -163,6 +163,13 @@ If (Not($status.success))
 End if
 ```
 
+This is the **entity** method. The entity-selection variant
+`ds.X.all().drop()` returns the (now-deleted) entity selection, not a status
+object — reading `.success` on it raises `[1500] The "success" attribute
+cannot be found in the "X" dataclass`. Wipe-all tables in a seed/test method
+with plain `ds.X.all().drop()` calls and assert emptiness afterwards
+(`ds.X.all().length=0`). Measured on 21.2 LTS (100695).
+
 * **Optimistic locking** (default): `save()` fails with
   `dk status stamp has changed` when another process saved the entity after
   it was loaded.
