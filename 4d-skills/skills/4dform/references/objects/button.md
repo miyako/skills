@@ -72,6 +72,15 @@ Set via the `style` property. Each style has a distinct visual appearance.
 All font properties can be combined (bold + italic + underline + custom size + custom font).
 Font properties also combine naturally with icons — large `fontSize` scales text but not the icon.
 
+**A button sharing a form with a web area can drop its caption.** On 21.2
+LTS (100695, macOS) a plain `regular` button rendered its frame but not
+its `text` whenever a `webArea` was also on the form -- in `FORM SCREENSHOT`
+output and in live `screencapture` alike -- while the same button on a
+web-free form rendered normally. Setting an explicit text colour
+(`"stroke": "#000000"`) restored the caption. If a button label is
+mysteriously absent, do not resize or move the button; give it an explicit
+`stroke` first. Measured against `embedded` and `system` web engines.
+
 ### Appearance
 
 | Property | Values | Description |
@@ -356,7 +365,7 @@ A button can have a keyboard shortcut that triggers its click event.
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `shortcutKey` | string | The key character (e.g., `"c"`, `"f"`) |
+| `shortcutKey` | string | The key character (e.g., `"c"`, `"f"`), or a bracketed special key for non-character keys: `[F1]`…`[F15]`, `[Return]`, `[Enter]`, `[Backspace]`, `[Tab]`, `[Esc]`, `[Del]`, `[Home]`, `[End]`, `[Help]`, `[Page up]`, `[Page down]`, arrows — the same enum the form schema lists |
 | `shortcutAccel` | boolean | ⌘ Command on Mac / Ctrl on Windows (the platform accelerator) |
 | `shortcutShift` | boolean | Shift modifier |
 | `shortcutAlt` | boolean | ⌥ Option on Mac / Alt on Windows |
