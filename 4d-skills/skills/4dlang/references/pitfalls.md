@@ -75,6 +75,11 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
   command) build a real URL:
   `"file://"+Convert path system to POSIX(File("/RESOURCES/...").platformPath)`
   (`platformPath` alone is HFS). Measured on 21.2 LTS (100691).
+* Feeding a bare path to `WA OPEN URL` fails **silently** on macOS — the
+  web area stays black with no error and no `onUrlLoadingError` event; the
+  URL must carry the protocol (`"file://"+$posixPath`, three slashes — the
+  POSIX path already starts with `/`). Details and the `$4d` bridge:
+  `skills/4dform/references/objects/webArea.md`.
 * Writes through a POSIX path are reliable on macOS; the "silent write
   failure" noted for `tool4d` applies to arbitrary locations, so prefer the
   database folder for evidence.
@@ -487,8 +492,10 @@ https://developer.4d.com/docs/Develop/processes
 | `Select document(...)` result | Returns Text, not a number: `Value type($r)=Is real` is never true and silently skips the whole branch. The text is empty on Cancel, so use `If ((OK=1) & ($r#""))`; it is the file **name** only, so build the `File` from `DOCUMENT` as described in the path section above. With multiple selection test `Size of array($paths)>0`. With `options=0` the dialog is a plain **open** dialog (existing files only); a Save-as dialog with an editable file name field needs the `File name entry` (32) option, the `directory` parameter then carries the **suggested file name** only (e.g. `"Report.pdf"`, no path) and the dialog keeps its own default folder. Even in save mode the result stays the name only — the full access path is in the `Document` system variable. |
 | `OPEN URL($fullPath)` | Accepts a full file path (not only http URLs) and opens the document in the OS default viewer — on macOS a generated PDF opens in Preview. Better success feedback after generating a file than an `ALERT` quoting the path. Pass the POSIX path as returned by the print/`Document` workflow. **Silently does nothing when the path contains non-ASCII characters** (e.g. a Japanese file name): the file is written, no viewer opens, no error anywhere — `lsof` shows no process holding the file. `SHOW ON DISK(<POSIX path>)` fails the same way (classic command: pass `.platformPath`; it then only engages QuickLook). The reliable opener is a SystemWorker handing the file to the OS: `4D.SystemWorker.new("/usr/bin/open \""+$path+"\"")` on macOS, `4D.SystemWorker.new("cmd /c start \"\" \""+$path+"\"")` on Windows. Measured on 21.2 LTS (100695): `ロス登録_20230816.pdf` opened in Preview via the SystemWorker after `OPEN URL` and `SHOW ON DISK` both failed on the same file. |
 | `Min(a; b)` / `Max(a; b)` | Array commands. With two scalars, compilation fails as `Impossible to cast Real to Array<Variant>.` / `Invalid constant type : Real` — the diagnostics never mention `Min`. Compare with `math` operators or a user helper. In an **interpreted** headless run the picture is worse: the analyzer reports 0 diagnostics, `Min(2; 4)` throws a recoverable `[59] 4D was expecting a field or a variable or a parameter` (fatal without an error handler, swallowed to a silent `0` with one), and `Min($x; $y)` returns `0` with no error at all. Compute a scalar bound with `If`/`Else` instead. Measured on tool4d 21 R5 (100189). |
+| `Floor(x)` | **Not a 4D command** — the parser resolves `Floor($x)` as a call to a project method named Floor, so `tool4d-lsp-stdio validate` reports a bare `Syntax error` on the line (hover finds nothing) and a GUI run stops on a modal error dialog. Round down to a step with `Int($x/step)*step` — `Int` truncates toward zero, which equals floor for the positive amounts (yen totals) this pattern serves. Measured on 21.2 LTS (100695). |
+| `Integer(x)` | **Not a 4D command** — there is no integer cast by that name (same parser trap as `Floor` and `DateTime`: validate reports a bare `Syntax error` on the line). Use `Int($x)` to truncate a Real toward zero, or `Round($x; 0)` to round half away from zero. Measured on 21.2 LTS (100695). |
 | `collection.slice(from; to)` | `to` is the **exclusive end index**, not a count (same as JavaScript): `slice(0; 128)` returns 128 items but `slice(128; 128)` returns an empty collection. Batch with `slice($start; $start+$size)` or plain index arithmetic, never `slice($start; $size)`. |
-| `4D.Folder.delete()` | Refuses a non-empty folder: `[651] Folder  not empty`. Use `DELETE FOLDER($folder.path; Delete with contents)` for scratch directories. The failure is catchable by `Try`, but `Last errors` is empty in that `Catch`. |
+| `Floor(x)` / `Integer(x)` | **Neither is a 4D command.** Both parse as calls to a project method of that name, so `tool4d-lsp-stdio validate` reports a bare `Syntax error` on the line (hover finds nothing), and a GUI run stops on a modal error dialog. Truncation toward zero is `Int($x)` — for positive amounts (yen totals, fee rounding) this equals floor; round half away from zero with `Round($x; 0)`. Hit on real data: fee rounding `Int((rent*feeRate)/100)*100` and `Int(lines.sum("amountEx"))` in the 0126 port. Measured on 21.2 LTS (100695). |
 | `Open document(path)` as a statement | It is a function: `This function has been called as a procedure.` Assign or discard the result (`$opened:=String(Open document($path))`). |
 | `CONFIRM(message {; okTitle {; cancelTitle}})` as a function | It is a procedure: it returns nothing and reports the choice in the `OK` system variable (`1` = OK button). Write `CONFIRM(...)` then `If (OK#1)`. The title order is OK first, then Cancel, so `CONFIRM($msg; "Cancel"; "Title")` labels the OK button "Cancel". `tool4d-lsp-stdio validate` returned 0 diagnostics for `If (Not(CONFIRM(...)))`, so the analyzer does not catch it; the dialog needs a person, so check the path by reading it, not by a headless run. |
 | `For each ($v; $array)` | `For each` accepts a collection or an object only; an array from `ARRAY TEXT` / `OB GET PROPERTY NAMES` fails at runtime with `"For each" statement expects a collection or an object`. Use `OB Keys($object)` for property names. |
@@ -552,8 +559,91 @@ for an API that wants `YYYY-MM-DD` or `HH:MM:SS` needs a slice
 (`Substring(String($d; ISO date); 1; 10)`) or the three-argument combined form.
 Measured on 21 R5 (100176).
 
+## SQL: `QUERY BY SQL`, the SQL server and 4D's SQL dialect
+
+Measured on 4D 21.2 while building a Tabularis driver that talks to 4D's SQL
+server and an ORDA bridge (miyako/tabularis-4d).
+
+* **tool4d has no SQL engine.** `SQL EXECUTE`, `START SQL SERVER`,
+  `QUERY BY SQL` and `Get database parameter(SQL Server Port ID)` all raise
+  error 33 (*Unimplemented command or function*). Use `4D --headless` with a
+  data file for anything SQL (see `4dcli`, "Choosing the Right Engine").
+* **`QUERY BY SQL` is not thread safe** (`Thread safe | no`). Call it only from
+  a cooperative process or worker. `Create entity selection` is thread safe.
+* **`Create entity selection([T])` is live-linked** to the current selection
+  of `[T]`, not a copy: later `QUERY`/`ALL RECORDS` in the same process change
+  it. Take `.copy()`, then `REDUCE SELECTION([T]; 0)`.
+* **`QUERY BY SQL` errors are catchable and precise.** Inside `Try/Catch`,
+  a malformed condition raises 1301 (`SQLS`) with the character interval, for
+  example *Parsing failed in or around the following substring interval -
+  ( 36, 38 ) - ...ID <== 5...*. A second statement after `;` raises 1422 and
+  is not executed. The SQL server, by contrast, only answers with a generic
+  *Failed to execute statement* (1102).
+* **`QUERY BY SQL` accepts more than a WHERE clause:** `ORDER BY` inside the
+  formula is honoured, and the order survives `Create entity selection`.
+  Subqueries can read other tables.
+* **The formula can read 4D variables** through `:var` and `<<var>>`
+  references. When the condition comes from outside (a client, an HTTP
+  request), refuse `:`, `<<`, `{` (ODBC escapes such as `{fn …}`), `;` and
+  comments outside `'strings'` and `[identifiers]` before running it.
+* **`IN (subquery)` over a Cluster B-tree column returns the first record** in
+  21.2. When the column the subquery selects has a Cluster B-tree index
+  (catalog `index type="3"`, `Cluster BTree index`),
+  `x IN (SELECT col FROM T WHERE …)` returns only the outer table's first
+  record for any non-empty subquery, and `NOT IN` returns all records but the
+  first, silently. It's the same through `QUERY BY SQL`, `SQL EXECUTE` and the SQL
+  server. With no index, a standard B-tree (type 1) or type 7 the result is
+  correct, and so are `= ANY (subquery)` and a correlated `EXISTS`; use those.
+  Relations and the "foreign key" option play no part: a relation field without
+  an index is fine, and an indexed field outside any relation fails. A
+  non-unique index created through the structure editor or catalog may well be
+  a cluster index; check `type` in `catalog.4DCatalog`.
+* **4D SQL dialect:** identifiers only as `[name]` (`"name"` and `` `name` ``
+  fail to parse, and there is no escape for `]`); dates and times as strings
+  (`'2024-01-02'`, `'08:30:00'`); booleans `TRUE`/`FALSE` in `SET`/`VALUES`;
+  BLOBs as `X'…'`; `LIMIT n OFFSET m` works; derived tables
+  (`FROM (SELECT …)`) do not parse. Unquoted column aliases come back upper
+  case.
+* **`_USER_COLUMNS.DATA_LENGTH` is in UTF-16 bytes:** an Alpha 80 field
+  reports 160. Divide by 2 for a character limit.
+* **Inside 4D, `SQL EXECUTE` cannot describe an arbitrary query:** results bind
+  to arrays whose count and types must be known in advance, and binding Object
+  or BLOB arrays, or `SQL LOAD RECORD` into an offscreen list box, hung headless
+  4D. A generic SQL client has to speak the SQL server's network protocol
+  instead (TCP 19812).
+* **The SQL server's TLS** (Settings → SQL → *Enable TLS*, stored as
+  `<sql><publication enable_ssl="true">`) is TLS from the first byte on the
+  same port, with no upgrade step. A plain client is reset on its first
+  request; a plain server does not reject a TLS ClientHello but waits, so a
+  client probing for TLS needs its own short timeout. Without certificate files
+  4D serves a self-signed certificate (subject `www.4d.com`, no subject
+  alternative names) **regenerated at every start**, so it cannot be pinned or
+  verified. `key.pem`/`cert.pem` next to the project folder, in `Project/`,
+  `Resources/`, `Certificates/` or the data folder were not picked up for the
+  SQL server; the right location for 21.2 is still unknown.
+* **4D's own ports:** 19812 (SQL), 19813 (client/server application server)
+  and 19814. A component that listens on a port should default to a port
+  outside that range.
+
 ## Syntax
 
+* **Project method names are matched case-insensitively against command
+  names, and a collision is reported as if you had written the command.** A
+  logging helper named `trace` shadows the built-in `TRACE` command: every
+  call site `trace("step 1")` parses as `TRACE("step 1")` and fails with
+  error 58 `A ")" was expected` at runtime, while the LSP reports
+  `The function TRACE received too many parameters` at *each* call site --
+  the diagnostic names a command you never wrote, which sends you hunting
+  for a syntax problem instead of a naming one. Rename the method
+  (`CaptureTrace`, `LogTrace`, …) and update the call sites. Measured on
+  21.2 LTS (100691).
+* `BASE64 ENCODE` has **no function form**. `Base64 encode($html)` parses,
+  returns **Null** and overwrites `$html` in place, so
+  `$url:="data:…,"+Base64 encode($html)` silently builds `"data:…,"+""` --
+  the assignment succeeds and the bug only surfaces when the consumer
+  rejects the truncated URL. Use the out-parameter signature
+  `Base64 encode($html; $b64)` (or the in-place form) and concatenate
+  afterwards. Measured on 21.2 LTS (100695).
 * `End for each ($v)` with the variable trailer is **rejected inside a
   project**: `tool4d-lsp-stdio validate` reports `Missing trailer` on the
   `For each` line and `Syntax error` on the `End for each ($v)` line for
@@ -611,3 +701,5 @@ Measured on 21 R5 (100176).
   Measured on 21.2 LTS (100694): both spellings validate, only the `-ed`
   spelling resolves. When an event handler "does nothing", print the constant
   with `String()` in a headless probe before trusting a clean syntax check.
+| `Not(OK)` after `CONFIRM`/`DIALOG` | `OK` is a **Longint** system variable, not Boolean: `Not(OK)` fails the IDE Check Syntax with 「変数"OK"のタイプは 倍長整数 から ブール に変更できません」 + 「OK はパラメーターとしてそのメソッドに渡せません」. Call the command on its own line, then compare `If (OK=0)` / `If (OK=1)`. (`CONFIRM` and `DIALOG` themselves return nothing -- `If (Not(CONFIRM(...)))` and `If (DIALOG("Form")=1)` are parameter/comparison type errors.) Measured on 21.2 LTS (100695). |
+| `4D.File.exists` / `File.open("append")` on 21.2 LTS | 21.2 LTS `4D.File` has **no** `.exists` member (the LSP of that binary reports "function or property exists does not exist on type 4D.File" -- the Document/File hierarchy split is newer), and `File.open("append")` raises error 5 "Access denied" when the file does not exist yet; `File.create()` does not exist either ("A function was expected"). `Test path name` accepts a `/PACKAGE` token path but returned `-43` even after the file was created. Robust pattern: one output file per event (`Folder(...).create()` then `File(dir/Generate UUID+".json").setText(...)`) -- no existence check needed. Measured on 21.2 tool4d (100695). |

@@ -1,5 +1,7 @@
 # skills
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 [Agent Skills](https://agentskills.io/home) for 4D development.
 
 The skillset lives in [`4d-skills/`](4d-skills): a root
@@ -36,6 +38,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dplugin`](4d-skills/skills/4dplugin/SKILL.md) | Native C/C++ plugin string ownership, text-array lifetimes, callbacks and non-release validation |
 | [`4dmethods`](4d-skills/skills/4dmethods/SKILL.md) | Method attributes and which methods to hide from the Run Method dialog |
 | [`4dmodernise`](4d-skills/skills/4dmodernise/SKILL.md) | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands and their replacements |
+| [`4dbugreport`](4d-skills/skills/4dbugreport/SKILL.md) | Reporting a bug to 4D: title, summary, environment (OS version and build, architecture, 4D version and build number), steps, expected/actual results, notes; a standalone reproduction project run headless on every installed build with `run_repro.py`, and isolating the real trigger with controls |
 | [`4dlocalise`](4d-skills/skills/4dlocalise/SKILL.md) | XLIFF localisation and generation scripts, `Localized string`, stored enumerations (key stored, label shown), attributes that follow the UI language, following the OS language or an in-app language switch |
 | [`4dstartup`](4d-skills/skills/4dstartup/SKILL.md) | The non-blocking startup window pattern and chaining forms |
 | [`4daikit`](4d-skills/skills/4daikit/SKILL.md) | 4D AI Kit: chat, vision, async callbacks and streaming |
@@ -117,6 +120,25 @@ Once mounted:
   only those directories, not the whole `tools/` folder -- see
   [`4dproject`](4d-skills/skills/4dproject/SKILL.md) for the canonical
   `.gitignore`.
+
+## Third-party tools
+
+The skillset itself is [MIT licensed](LICENSE). The external command-line
+tools it uses are separate projects, pinned as submodules under `vendor/`
+and distributed under their own licenses:
+
+| Tool | Project | License |
+|---|---|---|
+| `boon` | [santhosh-tekuri/boon](https://github.com/santhosh-tekuri/boon) | MIT OR Apache-2.0 |
+| `jq` | [jqlang/jq](https://github.com/jqlang/jq) | MIT (bundled Oniguruma: BSD-2-Clause; docs: CC BY 3.0) |
+| `xmllint` | [GNOME/libxml2](https://gitlab.gnome.org/GNOME/libxml2) | MIT |
+| `xsltproc` | [GNOME/libxslt](https://gitlab.gnome.org/GNOME/libxslt) | MIT |
+| `fmp2json`, `fmp2sqlite` | [evanmiller/fmptools](https://github.com/evanmiller/fmptools) | MIT |
+
+The released `fmp2json` and `fmp2sqlite` binaries also statically include
+[yajl](https://github.com/lloyd/yajl) (ISC) and
+[SQLite](https://sqlite.org/copyright.html) (public domain). See each
+submodule's `LICENSE`, `COPYING` or `Copyright` file for the full terms.
 
 ## Helper tool releases
 

@@ -401,6 +401,26 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
 * `xliff_check.py` cannot see the `Common*` problem above: treat every
   `:xliff:Common*` as a warning when the project has more than one
   `.lproj`.
+* **JA property taxonomy must match 4D's own localisation, not memory.**
+  Property names that surface in demo UI (section titles, ruler labels,
+  README prose) must use the terms 4D itself shows in the Japanese
+  property list. The authoritative source is the installed application's
+  resource bundle -- the JA docs site paths 404, so do not rely on it:
+
+  ```sh
+  grep -B1 -A1 'resname="PL_alignment"\|resname="PL_verticalAlignment"' \
+    "/Applications/4D 21 R5 (100189)/4D.app/Contents/Resources/ja.lproj/PropertiesListJA.xlf"
+  # PL_alignment = Horizontal Alignment -> 横揃え; PL_verticalAlignment -> 縦揃え
+  ```
+
+  Verified on 21 R5: Vertical Alignment = `縦揃え` (not `垂直揃え`),
+  Horizontal Alignment = `横揃え` (not `水平揃え`), Justify =
+  `両端揃え`, and the padding sides are `上/下/左/右パディング`. One
+  demo said `垂直揃え`/`水平揃え` everywhere -- strings, XLIFF, README
+  and committed screenshots -- and shipped the wrong term end to end;
+  grepping the app's own XLIFF caught it in one step. `blog.4d.com` JA
+  posts are a usable second opinion for feature nouns (`テキストエリア`,
+  `入力オブジェクト`, `パディング`).
 * `fourdform <form> --language ja` (`4dform`) resolves `:xliff:` from
   `Resources/ja.lproj`: a quick way to spot a literal left in a form.
 * **Per-language runtime captures** are the recommended visual check and
@@ -427,4 +447,5 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
 - [ ] No user-visible text left in the data file or in served HTML (`references/data-text-migration.md`, `references/web-pages.md`)
 - [ ] Stored enumerations displayed through labels, never the stored key
 - [ ] Every form captured at runtime in every language; no truncation
+- [ ] Property-name terms match the installed 4D app's `Resources/<lang>.lproj/PropertiesList*.xlf` (JA: `縦揃え`/`横揃え`, not `垂直揃え`/`水平揃え`)
 - [ ] `<source>` is English; `<target>` translated (identical in the English file)
