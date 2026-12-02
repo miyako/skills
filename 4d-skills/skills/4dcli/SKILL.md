@@ -220,6 +220,16 @@ the download endpoint. See "Obtaining tool4d", Step 1.
 `FORM SCREENSHOT` works in both `tool4d` and the full 4D application
 (`4D.app`), but requires **tool4d 21 R3 (build 100186) or later**.
 
+It also renders the form **offscreen**: on a host where no 4D window is
+composited on screen (app launched from a background shell, or the host
+process lacks Screen Recording permission so `screencapture` returns
+wallpaper-only images), `FORM SCREENSHOT` still produces the full form
+render. That makes it the reliable capture path on locked-down macOS hosts
+-- do not conclude from an empty `CGWindowList` or a blank `screencapture`
+that form rendering is impossible. The PNG may carry partial transparency
+(dark-appearance artifact); flatten it before use. Measured on 21.2 LTS
+(100694).
+
 Earlier builds, including 21.1 LTS, had a bug that caused
 `FORM SCREENSHOT` to crash (segfault) or silently produce blank or
 incorrect output for certain picture formats (SVG, WEBP), and failed to
@@ -529,6 +539,15 @@ recreates it): point `--data` at the wanted path and add `--create-data`, and
 tool4d creates the data file before running the startup method. Measured on
 21 R5 (100189).
 
+The CLI parser rejects macOS app-style flags: passing
+`-AppleInterfaceStyle Light` to the `4D` binary fails with
+`error: unknown option 'A'` (verified 21 R5 build 100189), and there is no
+flag to force a light or dark appearance. Which theme a capture shows is
+decided by the OS appearance at launch -- check
+`defaults read -g AppleInterfaceStyle` (`Dark` or unset = light) before
+claiming a capture is light mode; dark captures of a light-styled form are
+the expected result on a dark-mode Mac, not a rendering bug.
+
 ## Path Arguments
 
 One invocation carries three different path spellings, and 4D converts none
@@ -545,6 +564,12 @@ So convert per consumer, not once for the command line: `cygpath -w` for
 difference, because it normalises the project argument (`/tmp/x` arrives as
 `Macintosh HD:private:tmp:x`), so a forward-slash `--project` path passes
 every local test and fails only on Windows.
+
+On macOS the reverse trap is `--data`: a **relative** data-file path is not
+resolved against the working directory — tool4d fails with
+`Read-only file system` and tries to create a bogus `Project:Data:` path
+(observed on 21.2 LTS build 100695). Pass `--data` (and `--project`) as
+absolute paths.
 
 ### Do not ask 4D where its own files are
 
@@ -618,7 +643,12 @@ afterwards and trivial to gitignore (`/output/`).
 | `4D --headless` | Headless, licensed | Server-like batch tasks that do not need `DIALOG` |
 
 Use full `4D`, not `tool4d`, for features absent from tool4d, including
-**Label Editor**; use GUI mode when the task needs the editor's windows.
+**Label Editor** and **anything SQL**: `SQL EXECUTE`, `START SQL SERVER` and
+`QUERY BY SQL` raise error 33 (*Unimplemented command or function*) in
+tool4d. A test fixture that needs the SQL server runs under
+`4D --headless --project=… --data=… --create-data --startup-method=…`; give it
+a data file, and wait for the port rather than a fixed delay. Use GUI mode
+when the task needs the editor's windows.
 
 **Key limitation**: in headless mode (`tool4d` or `4D --headless`) every
 call to a dialog box is intercepted and answered automatically. `DIALOG`
@@ -632,6 +662,23 @@ workflows, use `4D` **without** `--headless`.
 ```bash
 /path/to/tool4d --dataless --startup-method=test_all --project=/path/to/{name}.4DProject
 ```
+
+### Driving form handlers without real clicks
+
+Synthetic events are not a reliable way to exercise button handlers: on a
+host where the 4D window is never composited on screen (background launch,
+no Screen Recording/Accessibility permission), `POST CLICK(x; y; process)`
+delivered into the form's own process did **not** dispatch to the button's
+object method -- tried with form-local, window-local (title-bar offset) and
+screen-global (`*`) coordinates against a verified button centre (21.2 LTS
+100694). The reliable pattern is to extract the handler body into a project
+method (`Gantt_ShiftWindow(7)`) that both the object method and the test
+call, then drive it with `CALL FORM($win; Formula(Gantt_ShiftWindow); 7)`
+and assert on the resulting form state (`Form.windowStart`, rebuilt rows).
+This tests the same code the click would run; only 4D's own hit-testing
+remains unverified. The same caveat applies to `POST EVENT`: use the
+6-argument signature `POST EVENT(what; message; when; mouseX; mouseY;
+modifiers {; process})` -- the shorter historical form raises error 59.
 
 ### Exit Behavior
 
@@ -884,6 +931,23 @@ method in a scratch copy of the project when it should not be committed.
 This catches what `4dlsp` misses (undeclared variables, form-method
 parameters; see "The compiler also finds defects interpretation forgives").
 
+Two defect shapes from one interpreted-only HDI demo (21 R5, 110 errors
+-> 0), both invisible in interpreted runs and only partly visible to
+`4dlsp`:
+
+* **Form variables referenced by object `dataSource` need a `Compiler*`
+  method.** `var vtPaddingTop : Integer` inside the form method does not
+  satisfy the compiler ("variable not clearly defined in method
+  (Compiler...)"): in compiled mode a `var` in a method is local to that
+  method, while object methods and `dataSource` bindings read the process
+  variable of the same name. Declare every such variable once in
+  `Compiler_Methods.4dm` (invisible attribute); interpreted behaviour is
+  unchanged because `Compiler_Methods` never executes.
+* **Variable names collide case-insensitively with table names.** A local
+  `var Infos : Collection` next to an `INFO` table compiled as five
+  "variable INFOS not defined" errors -- the compiler resolves `Infos`
+  to the table. Rename the variable (`$infos`) rather than the table.
+
 ## Compiling with a Component Dependency
 
 A host project that calls `cs.<ComponentName>.<Class>` needs the component
@@ -1119,6 +1183,15 @@ applies to it too):
   trace the actual path value (`CaptureTrace("path=["+$path+"]")`) before
   suspecting the screenshot commands themselves. Measured on 21.2 LTS
   (100691).
+* **A factory of `""` captures less than the real app shows.** Forms in
+  the splash/version-gate pattern hide their labels when the matching
+  `Form` properties are Null (`If (Form.info=Null) OBJECT SET VISIBLE(...;
+  False)`), so `dialog_screenshot_with_data` with the default `{}` data
+  captures a near-empty window that looks like a rendering bug. Write a
+  throw-away factory method that returns the same object the real caller
+  passes (title, info, blog, minimumVersion for the HDI splash pattern)
+  and pass its name as the fourth segment. Install it only in the scratch
+  copy unless the project should keep it.
 
 The other three entry points -- `project_form_to_image`,
 `print_form_to_file` and `run_project_form` (which needs `4D`, see the
@@ -1227,6 +1300,19 @@ Further measured print-layer behaviour on the same host:
   launcher's, not the binary's: `winid <bash-pid>` shows zero windows
   because the real `MacOS/4D` process is a child of it. Measured on
   21.2 LTS (100691).
+- GUI-mode `4D` **ignores `SIGTERM` outright** — `timeout 90 4D ...` expires
+  without effect and the process keeps running (observed elapsed 12:55 on a
+  hung capture). Wrap captures as `timeout -k 5 90 4D ...` so the follow-up
+  `SIGKILL` lands; the journal cost of the hard kill is the dirty-journal
+  case above, acceptable when the data file is reproducible from a seed.
+  Measured on 21.2 LTS (100695).
+- A **runtime error during a GUI capture is a modal dialog, not a log line**:
+  e.g. passing a NULL entity attribute into a typed `Date` parameter in the
+  form's On Load chain raises `[54] Argument types are incompatible`, 4D
+  pops the error dialog, and the `DIALOG` capture hangs forever with an
+  empty stdout. Reproduce the form-coupled logic headless first (see the
+  `Form` bullet below), and treat "capture hangs with 0 bytes of output" as
+  "an error dialog is waiting on screen". Measured on 21.2 LTS (100695).
 - The `Form` object does not exist in a `--startup-method` context (assigning
   `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
   command line, `FORM LOAD` the form first, which creates a `Form` context.
@@ -1827,6 +1913,17 @@ button, that tab captions and status lines resolved from XLIFF, and that
 no `Syntax Error` dialog is stacked in front of the form (a dialog appears
 as its own window in `winid`'s list before you even capture). Compile both
 helpers once per host; they have no dependencies beyond the OS.
+
+For label-level truncation checks, OCR each label's own rectangle instead
+of the full page: crop the object's bounding box from the form JSON
+coordinates (small text benefits from a 3x Lanczos upscale before the
+request), then compare the recognised text with the expected `:xliff:`
+string. Full-page OCR of an 11 px label can still return the complete
+text while hiding a one-glyph loss; per-rect OCR makes the comparison
+mechanical (character-count and tail match), and a truncated label shows
+up as a short read (e.g. `テキストエリ` for `テキストエリア`). Skip
+multi-line paragraph objects (they wrap legitimately) and judge those by
+full-page OCR instead.
 
 ## Tool Dependencies
 

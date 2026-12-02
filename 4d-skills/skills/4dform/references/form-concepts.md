@@ -92,7 +92,7 @@ The JSON to start from is the "Starting Skeleton" in
 | `windowSizingX/Y` | `"fixed"` or `"variable"` |
 | `windowMinWidth/Height` | Minimum window dimensions |
 | `windowMaxWidth/Height` | Maximum window dimensions (32767 = effectively unlimited) |
-| `rightMargin` / `bottomMargin` | Define form size relative to rightmost/bottommost object. The margin is part of the window: a full-bleed background rectangle does not cover it, so a fixed-size page with margins of 20 leaves an unpainted strip along those edges (observed at the bottom of a capture). Use `0` when a background rectangle spans the form. The same applies to a full-bleed header band: with `rightMargin` 20, a band whose width matches the content stops 20 px short of the window edge. Set `rightMargin: 0` and make the band's right edge = right-most content edge + the margin you wanted. |
+| `rightMargin` / `bottomMargin` | Define form size relative to rightmost/bottommost object. The margin is part of the window: a full-bleed background rectangle does not cover it, so a fixed-size page with margins of 20 leaves an unpainted strip along those edges (observed at the bottom of a capture). Use `0` when a background rectangle spans the form. The same applies to a full-bleed header band: with `rightMargin` 20, a band whose width matches the content stops 20 px short of the window edge. Set `rightMargin: 0` and make the band's right edge = right-most content edge + the margin you wanted. The overflow direction is the same trap in reverse: the page grows to fit ANY object, so a header title with a hardcoded width that reaches past the band (e.g. left 20 + width 400 on a 400-wide form) silently widens the page to 420 -- the band then stops 20 px short of the window edge and shows an unpainted strip, with no schema or runtime error. Keep every object inside the declared window; assert `max(left+width) <= windowMinWidth` and `max(top+height) <= windowMinHeight` when generating forms. The converse bite: with margins 0 and **no** full-bleed background the canvas shrinks to the rightmost/bottommost object, so a form declaring a 1000x660 window but whose rightmost object ends at 980 and bottommost at 636 renders as a 980x636 canvas -- the window shows unpainted (black in dark mode) strips right/bottom and the edge objects appear to touch the window frame. Every form needs a full-bleed background rectangle on page 0 (visible on all pages, multi-tab forms included), and a generator-side `>=20px` inset assertion for every other object catches the tight cases (header rows at top 12-16, footer buttons at height-8). Hit on real data: the 0126 port's five list forms shipped exactly this way; the user reported "buttons touch the right/bottom of the window". Measured on 21.2 LTS (100695). |
 | `width` / `height` | Explicit form size (alternative to margins) |
 | `destination` | `"detailScreen"`, `"listScreen"`, `"detailPrinter"`, `"listPrinter"` |
 | `geometryStamp` | Incremented by the form editor on each save |
@@ -483,6 +483,24 @@ Reference: https://developer.4d.com/docs/FormEditor/pictures#dark-mode-pictures
 
 At runtime, 4D selects the light or dark image based on the form's current color scheme. This combines with the `@nx` convention: `icon_dark@2x.png` for high-resolution dark mode.
 
+### Pin the Form's Color Scheme
+
+The form-level `"colorScheme"` property (`"light"` or `"dark"`) decides which
+appearance 4D uses to style the form's native widgets and default text colours.
+When the property is absent, the form follows the **system** appearance. A form
+that hardcodes light fills (`#FFFFFF`, `#F5F5F7`, a coloured header band) but
+leaves `colorScheme` unset therefore breaks on a dark-mode desktop: buttons,
+dropdowns and uncoloured text render with dark-appearance defaults (white text,
+dark control fills) on top of the hardcoded light fills — white text on a white
+background, with no error anywhere.
+
+4D 21.2 LTS honours the property: with `"colorScheme": "light"` the same form
+renders dark-on-light under a dark system. Pin it on every form of a
+light-only design (verified by runtime captures and pixel histograms of the
+header band: with the pin the band region contains no dark text pixels).
+Designs that want both appearances need per-theme colours instead — see
+`skills/4dcss` (`prefers-color-scheme`, `automatic` values).
+
 ### CSS-Based Icon Switching
 
 You can also use CSS media queries to switch icons based on platform or color scheme:
@@ -644,6 +662,13 @@ Reference: https://developer.4d.com/docs/commands/dialog
 - In a **subform**, `Form` is the object bound to the subform container,
   not an instance of the subform's `formClass` --
   `references/objects/subform.md`
+- **Each top-level form gets its own `Form` object.** A value assigned to
+  `Form.x` while form A is current is invisible in form B, even in the same
+  process: a label bound to `Form.x` that only form A assigns stays blank on
+  form B with no error (verified 21.2 LTS). Forward shared state explicitly —
+  `DIALOG("Child"; New object("role"; Form.role); *)` makes it readable as
+  `Form.role` inside the child — or pass the caller's `Form` itself when the
+  child should inherit and accumulate the parent's state.
 
 ### Opening the Window
 
@@ -704,6 +729,12 @@ form JSON:
 
 Without the `"method"` property, the `.4dm` file is orphaned and never invoked.
 Similarly, without `"events"`, the method won't receive any events even if wired.
+
+When editing a `.4DForm` with Python's `json` module, round-trip faithfully:
+`json.dump(data, fh, ensure_ascii=False, indent="\t")` and preserve the file's
+original trailing-newline state. `json.dump`'s default 2-space indent rewrites
+every line of the file -- the diff becomes unreadable and 4D re-serializes the
+whole form with tabs the next time it saves it.
 
 ## Project Compatibility Version
 

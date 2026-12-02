@@ -137,6 +137,16 @@ tools/4dlsp/tool4d-lsp-stdio validate \
   Sources/Methods/myMethod.4dm
 ```
 
+**The `.4DProject` file must sit at `Project/<Name>.4DProject`, beside
+`Project/Sources/`.** If it is left inside `Project/Sources/` (or otherwise
+unresolvable), `validate` and `check-syntax` still exit `0` and report
+**0 diagnostics — including for deliberately broken files** (observed on
+21.2 LTS build 100695: a garbage-syntax file validated clean until the
+project file was moved to `Project/`, then reported `Syntax error` at the
+expected line). Run a negative control through the same batch before
+trusting a clean result; if the control also comes back clean, fix the
+project path, not the code.
+
 ### Multiple files
 
 Pass multiple file paths to validate them all in one session:
@@ -529,6 +539,14 @@ tools/4dlsp/tool4d-lsp-stdio validate --workspace Project/ Sources/Methods/myMet
 - Gate on the parsed output (`--json`: every `diagnostics` array empty),
   never on the exit code: `validate` and `check-syntax` exit `0` with
   errors present.
+- **Include a negative control in every batch.** A file with a deliberate
+  syntax error should produce exactly one diagnostic; if it produces none,
+  the run analyzed nothing (misplaced `.4DProject`, wrong `--workspace`,
+  wrong `--tool`) and the clean result for the real files is meaningless.
+  Put the control **inside the workspace**: a file argument outside the
+  `--workspace` directory is silently skipped and still reported as
+  `got 0 diagnostic(s)` (observed with a `/tmp/...` control and
+  `--workspace .`).
 - With `validate`, pass only the files you created or modified; use
   `check-syntax` when a project-wide pass is wanted.
 - **`validate` reporting 0 errors does not guarantee every command is
@@ -595,6 +613,18 @@ test method, rendering a form, or a full `Compile project` pass (which also
 reports typing errors across the whole project) needs `tool4d` or 4D. Some
 repositories ship their own wrapper script for that; use it for running
 tests there, and still use this skill for syntax checks.
+
+**Match the LSP's 4D version to the project's.** The language server is
+backed by whichever `tool4d` this skill resolves (check "Prerequisites"),
+and it only knows the commands of that tool4d's release. A project whose
+`compatibilityVersion` is newer reports every use of a newer command as
+`Syntax error` -- observed with `OBJECT SET PADDING` (introduced 21 R5)
+under a tool4d 21 R4-backed LSP, on files whose identical copies passed
+when validated outside the project. Before treating such an error as a
+project defect, confirm the command exists in the project's version
+(`4dlang`), then settle it with `4dcli`'s Compile Check on the real 4D
+build, which is authoritative for both this and for declarations the LSP
+cannot see across methods.
 
 ## MCP server
 

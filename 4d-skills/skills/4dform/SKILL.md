@@ -208,6 +208,18 @@ This differs from the start method, which is a real project method that
 `CALL WORKER`/`New process` calls with a parameter -- see the `4dstartup`
 skill.
 
+Two related facts, both measured on 21.2 LTS (build 100694):
+
+* `Form` is **read-only outside a form context**. In a startup method with
+  no form loaded, reading `Form` works (it is an object, `Value type` 38),
+  but any property assignment (`Form.x:=...`) raises
+  `[-10701] Undefined Object`. Headless test code that drives forms must
+  keep form-bound state in local variables.
+* An entity rejects arbitrary property assignment with
+  `[-10729] Unknown member method`, so handoff data that carries an entity
+  plus scalars must be a wrapper: `New object("machine"; $entity)` -- the
+  detail form then reads `Form.machine.name`.
+
 ## Route Table
 
 Open only the file for the object(s) the task touches.
@@ -321,7 +333,11 @@ This is the one failure class the done-gate misses, and inventing a
 plausible-looking property name is exactly the mistake to expect. Treat
 `references/property-reference.md` as the authority on whether a property
 name is real. If you cannot find a property there or in the object's
-reference file, you are inventing it -- do not write it.
+reference file, you are inventing it -- do not write it. A real-world
+example: `"fontColor"` on a text object sounds right, validates clean
+against the schema, and is silently ignored -- the text colour property
+is `stroke` (Font/Line Color), which is also what the Form Editor
+writes.
 
 Do not add `additionalProperties: false` to the schema to close this gap.
 `AGENTS.md` forbids modifying a schema to change what passes, and the

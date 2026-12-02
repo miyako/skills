@@ -124,6 +124,17 @@ The tables below cross-reference all three. The **CSS Name** column lists the we
 | `booleanFormat` | Boolean Format | — | inp, lbc | `OBJECT Get format` | `OBJECT SET FORMAT` |
 | `pictureFormat` | Picture Format | — | inp, pic, lbc, lbf | `OBJECT Get format` | `OBJECT SET FORMAT` |
 
+For `dateFormat` (and `timeFormat`), the JSON accepts **only the named enum**
+`systemShort | systemMedium | systemLong | iso8601 | rfc822 | short |
+shortCentury | abbreviated | long`, optionally suffixed with ` blankIfNull` --
+the schema rejects custom display patterns such as `yyyy/MM/dd` even though the
+**runtime** accepts and renders them (boon fails validation, 4D displays them
+fine). Prefer the enum; when a custom pattern is required, keep the object
+format neutral and build the string in code (`String($d; "yyyy/MM/dd")`).
+Note `iso8601` renders a zero time as well (`2026-11-30T00:00:00`), so it is
+rarely what a date-only field wants -- `systemShort` is the usual choice.
+Measured on 21.2 LTS (100694).
+
 ## Lists
 
 | JSON Key | Doc Name | CSS Name | Applicable Types | Getter | Setter |
