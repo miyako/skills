@@ -327,6 +327,29 @@ and trailing member-function parameters as `$2`, `$3`, ...:
 $m:=$c.filter(Formula($1.result:=($1.value=$2)); "B@")  // prefix match via @
 ```
 
+The same under-reporting shows against the **IDE Check Syntax** (the one
+that writes `Data/Logs/<project>_errors.xml`): measured on 21.2 LTS
+(build 100695), `check-syntax` and `validate` both reported 0 diagnostics
+for code the IDE check flagged --
+
+* `If (Not(CONFIRM(...)))` and `If (DIALOG("Form")=1)` -- `CONFIRM` and
+  `DIALOG` **return nothing** (they set the `OK` system variable), so
+  using their "result" is a parameter-passing / comparison type error:
+  call the command on its own line, then test `OK`.
+* an interprocess variable used without an explicit declaration
+  (`<>TestErrLog:=New collection()`) -- declare it once (`var <>TestErrLog :
+  Collection` passes both checkers); declaring it in **two** methods is a
+  redefinition (warning 520.19). Declaring it in each method that touches
+  it is not the fix -- avoid the shared variable, or keep declarations in a
+  single compiler declarations method.
+* `Not(OK)` after `CONFIRM`/`DIALOG` -- `OK` is a **Longint** system
+  variable, so it cannot be passed to `Not` ("the type of OK cannot be
+  changed from Longint to Boolean"); compare `If (OK=0)` instead.
+
+After an IDE Check Syntax (or before delivering), read
+`Data/Logs/<project>_errors.xml` as well: the LSP diagnostics alone can
+under-report.
+
 For code that must survive a compiled build, compile in 4D Developer
 and read the compiler error file instead of trusting LSP diagnostics:
 

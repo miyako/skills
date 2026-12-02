@@ -237,6 +237,29 @@ apply conditional form behavior such as dark-mode picture substitution.
 This was a bug, not a design limitation of `tool4d`. Until 21.1 LTS is
 confirmed to have the fix, use tool4d 21 R3 or later.
 
+### Web areas are invisible to FORM SCREENSHOT
+
+`FORM SCREENSHOT` renders the form **offscreen**, and a web area's live
+page content cannot take part in that offscreen render: the area comes
+out black even though the on-screen window shows the page, and the
+offscreen render drives no web-area load events either (which can make a
+working page look broken). Measured on 21.2 LTS (100711, macOS).
+
+To capture a form that hosts a web area, capture the real window with
+macOS `screencapture` while the form is open:
+
+1. Open the form (blocking `DIALOG`, or `DIALOG(...; *)` plus a delay in
+   the startup method; the form keeps running either way).
+2. Find the window id from `CGWindowListCopyWindowInfo` (owner `4D`,
+   window title = the form title; a small Swift or PyObjC snippet prints
+   `kCGWindowNumber` + `kCGWindowName`).
+3. `screencapture -x -l <windowID> out.png` -- this captures the live
+   composited window, web area included.
+4. Let the startup method finish on its own (delay + `QUIT 4D`) instead
+   of killing the process, so the data file is released cleanly.
+
+`FORM SCREENSHOT` remains the right tool for web-area-free forms.
+
 `21 R3` is an **R-release**, not LTS. If you need to download it, see
 "Obtaining tool4d" below -- the two trains use different `branch` values
 and are not interchangeable.

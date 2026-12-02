@@ -74,6 +74,11 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
   command) build a real URL:
   `"file://"+Convert path system to POSIX(File("/RESOURCES/...").platformPath)`
   (`platformPath` alone is HFS). Measured on 21.2 LTS (100691).
+* Feeding a bare path to `WA OPEN URL` fails **silently** on macOS — the
+  web area stays black with no error and no `onUrlLoadingError` event; the
+  URL must carry the protocol (`"file://"+$posixPath`, three slashes — the
+  POSIX path already starts with `/`). Details and the `$4d` bridge:
+  `skills/4dform/references/objects/webArea.md`.
 * Writes through a POSIX path are reliable on macOS; the "silent write
   failure" noted for `tool4d` applies to arbitrary locations, so prefer the
   database folder for evidence.
@@ -683,3 +688,5 @@ server and an ORDA bridge (miyako/tabularis-4d).
   Measured on 21.2 LTS (100694): both spellings validate, only the `-ed`
   spelling resolves. When an event handler "does nothing", print the constant
   with `String()` in a headless probe before trusting a clean syntax check.
+| `Not(OK)` after `CONFIRM`/`DIALOG` | `OK` is a **Longint** system variable, not Boolean: `Not(OK)` fails the IDE Check Syntax with 「変数"OK"のタイプは 倍長整数 から ブール に変更できません」 + 「OK はパラメーターとしてそのメソッドに渡せません」. Call the command on its own line, then compare `If (OK=0)` / `If (OK=1)`. (`CONFIRM` and `DIALOG` themselves return nothing -- `If (Not(CONFIRM(...)))` and `If (DIALOG("Form")=1)` are parameter/comparison type errors.) Measured on 21.2 LTS (100695). |
+| `4D.File.exists` / `File.open("append")` on 21.2 LTS | 21.2 LTS `4D.File` has **no** `.exists` member (the LSP of that binary reports "function or property exists does not exist on type 4D.File" -- the Document/File hierarchy split is newer), and `File.open("append")` raises error 5 "Access denied" when the file does not exist yet; `File.create()` does not exist either ("A function was expected"). `Test path name` accepts a `/PACKAGE` token path but returned `-43` even after the file was created. Robust pattern: one output file per event (`Folder(...).create()` then `File(dir/Generate UUID+".json").setText(...)`) -- no existence check needed. Measured on 21.2 tool4d (100695). |

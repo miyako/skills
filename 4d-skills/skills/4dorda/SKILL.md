@@ -194,6 +194,16 @@ the OK/Save handler only. Derive anything that needs the primary key (an
 order number such as `"SO-"+String(20000+$e.ID)`) right after that first
 save, then save again.
 
+### An empty string round-trips as NULL
+
+Saving `""` to a text attribute stores an empty string, and the in-memory
+entity keeps reading `""` right after the save — but a **reloaded** entity
+reads `Null` (measured on 21.2 LTS). Any comparison against the reloaded
+value must be null-safe (`($v=Null) || ($v="")`), and a seed-vs-source
+record match that compares `""` with the reloaded value fails without the
+guard. This matches FileMaker's behaviour (an empty field dumps as NULL),
+so ports inherit it rather than fight it.
+
 ## Bulk Import -- `fromCollection()`
 
 `ds.<Dataclass>.fromCollection($objects)` creates or updates one entity per

@@ -96,6 +96,7 @@ DIALOG("Main"; $params; *)
 | `Plain form window` | A normal movable window. Never `Pop up form window` for a window with controls: pop-ups close when the user clicks outside and are not movable. It is also the default when the type is omitted. |
 | `SET WINDOW TITLE` | The title is what the reuse loop matches on. |
 | `DIALOG(form; data; *)` | `*` makes the dialog non-blocking in the worker; the window lives as long as the form. No `CLOSE WINDOW`. It needs the window opened just before by `Open form window` (without one: error -9909). The data object becomes `Form` inside the form. The form method is never called with a parameter, so do not copy the start method's `#DECLARE($params : Object)` into it (`$params` stays `Null`, silently) -- see `skills/4dform/SKILL.md` "The form method". |
+| (closing it) | The window lives as long as the form, and the form closes when `ACCEPT`/`CANCEL` runs **in the form's context** -- an accept-action button, or a `$4d`-invoked method called from the form's web area (see `skills/4dform/references/objects/webArea.md`, "Post-save feedback"). The worker's method must have ENDED for this to work: while it runs (`DELAY PROCESS`, a long loop), form events, timers and queued `$4d` callbacks do not execute. |
 
 Rules:
 
