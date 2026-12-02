@@ -72,6 +72,16 @@ A `.4DProject` file is a JSON document:
 }
 ```
 
+### Location of the `.4DProject` file
+
+The `.4DProject` file must sit at `Project/{Name}.4DProject`, one level above
+`Sources/` — it is the anchor from which 4D resolves `Sources/Methods`,
+`Sources/Forms`, `Project/Data`, and so on. A `.4DProject` placed inside
+`Sources/` makes 4D resolve `Sources/Methods` as `Sources/Sources/Methods`:
+every method "exists" in the file tree but `--startup-method` fails with
+`[-10508] Project method not found` and form object methods never load.
+Measured on 21.2 LTS (100695).
+
 ### `tokenizedText`
 
 Set to `false` when the project is created or maintained by an agent (not

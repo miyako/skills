@@ -365,7 +365,7 @@ A button can have a keyboard shortcut that triggers its click event.
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `shortcutKey` | string | The key character (e.g., `"c"`, `"f"`) |
+| `shortcutKey` | string | The key character (e.g., `"c"`, `"f"`), or a bracketed special key for non-character keys: `[F1]`…`[F15]`, `[Return]`, `[Enter]`, `[Backspace]`, `[Tab]`, `[Esc]`, `[Del]`, `[Home]`, `[End]`, `[Help]`, `[Page up]`, `[Page down]`, arrows — the same enum the form schema lists |
 | `shortcutAccel` | boolean | ⌘ Command on Mac / Ctrl on Windows (the platform accelerator) |
 | `shortcutShift` | boolean | Shift modifier |
 | `shortcutAlt` | boolean | ⌥ Option on Mac / Alt on Windows |
