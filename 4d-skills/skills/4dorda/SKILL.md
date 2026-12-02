@@ -107,18 +107,15 @@ var $status : Object:=$new.save()
   raises `Unknown member method` (-10729) at **runtime only** -- the static
   `checkSyntax` pass reports no diagnostic for it (measured on 21.2 LTS
   build 21.100691).
-* The same trap catches `.count()`: a DataClass has **`getCount()`**, not
-  `.count()` (that member belongs to entity selections and collections).
-  `$ds.問診票.count()` raises -10729 at runtime while the LSP shows only a
-  550.2 warning that is easy to dismiss. Measured on 21.2 LTS (100695).
-
+* Counting: a DataClass has **`getCount()`**, not `.count()` (-10729 at
+  runtime; `skills/4dlang/references/pitfalls.md`, `dataClass.count()` row).
+  On an entity selection, `.length` is the number of entities, while
+  `.count(attributePath)` counts non-null values and **requires** the
+  attribute argument; the LSP does not flag the missing argument.
 * `indexOf` is an **entity** method, not a selection method: the receiver
   is the entity and the argument the selection —
   `$menu.indexOf(Form.menus)` is the 0-based position of the entity in the
   selection (add 1 for `LISTBOX SELECT ROW` / `EDIT ITEM` row positions).
-  And on sizes: `EntitySelection.length` is the number of entities, while
-  `.count()` is the non-null-value counting overload and **requires an
-  attribute argument** — the LSP does not flag the arity mistake.
   Measured on 21.2 LTS (100695).
 
 ## Null Safety
@@ -169,12 +166,13 @@ For each ($g; $guests)
 End for each
 ```
 
-The empty text is not a special case you can skip: assigning `""` to a text
-attribute and saving stores **NULL**, and the value comes back Null after a
-reload (`$e.title=""` in memory, `Null` once it round-trips through the data
-file — matches FileMaker dumps, where empty fields are simply absent keys).
-Every display path needs the Null guard (`NzText`-style helper). Beware the
-entity cache when verifying this: `ds.X.all().first()` right after a save can
+**An empty string round-trips as NULL.** Saving `""` to a text attribute
+leaves the in-memory entity reading `""`, but a **reloaded** entity reads
+`Null`. Every display path needs the Null guard (`NzText`-style helper), and
+any comparison against a reloaded value must be null-safe
+(`($v=Null) || ($v="")`) -- a seed-vs-source record match fails without it.
+FileMaker behaves the same (empty fields dump as NULL / absent keys), so
+ports inherit it rather than fight it. Beware the entity cache when verifying this: `ds.X.all().first()` right after a save can
 return the *same* entity object with the in-memory value, so a read-back that
 looks non-Null proves nothing about the disk — `ds.X.get($id)` on a fresh
 process (or after `CLEAR ENTITY SELECTION`) does. Measured on 21.2 LTS
@@ -192,11 +190,13 @@ If (Not($status.success))
 End if
 ```
 
-This is the **entity** method. The entity-selection variant
-`ds.X.all().drop()` returns the (now-deleted) entity selection, not a status
-object — reading `.success` on it raises `[1500] The "success" attribute
-cannot be found in the "X" dataclass`. Wipe-all tables in a seed/test method
-with plain `ds.X.all().drop()` calls and assert emptiness afterwards
+Only the **entity** methods return a status. `EntitySelection.drop()`
+returns the entity selection (`JSON Stringify($sel.drop())` is
+`"[object EntityCollection]"`), and reading `.success` on it raises
+`[1500] The "success" attribute cannot be found in the "X" dataclass` --
+attribute access on a selection resolves against the dataclass, so the
+error names a table, not the mistake. Wipe tables in a seed/test method with
+plain `ds.X.all().drop()` calls and assert emptiness afterwards
 (`ds.X.all().length=0`). Measured on 21.2 LTS (100695).
 
 * **Entity selections are shareable (non-alterable) by default**: the
@@ -254,14 +254,6 @@ with plain `ds.X.all().drop()` calls and assert emptiness afterwards
   whose cleanup silently left rows behind, so the next run failed on the
   unique index ("Duplicated key") with no visible connection to the
   previous run. Measured on 21.2 LTS (100695).
-* **`EntitySelection.drop()` returns the entity selection, not a status.**
-  `JSON Stringify($sel.drop())` is `"[object EntityCollection]"`. Reading
-  `.success` on the result therefore raises
-  `[1500] The "success" attribute cannot be found in The "<Dataclass>" dataclass`
-  — attribute access on a selection resolves against the dataclass, which
-  makes the error name an unrelated table. Only `entity.drop()` (and
-  `save()`/`lock()`) return a status object. Measured on 21.2 LTS
-  (100695).
 
 ### Save only on confirmation
 
@@ -271,16 +263,6 @@ cancelled. Create it with `.new()`, pass it to the dialog, and `.save()` in
 the OK/Save handler only. Derive anything that needs the primary key (an
 order number such as `"SO-"+String(20000+$e.ID)`) right after that first
 save, then save again.
-
-### An empty string round-trips as NULL
-
-Saving `""` to a text attribute stores an empty string, and the in-memory
-entity keeps reading `""` right after the save — but a **reloaded** entity
-reads `Null` (measured on 21.2 LTS). Any comparison against the reloaded
-value must be null-safe (`($v=Null) || ($v="")`), and a seed-vs-source
-record match that compares `""` with the reloaded value fails without the
-guard. This matches FileMaker's behaviour (an empty field dumps as NULL),
-so ports inherit it rather than fight it.
 
 ## Bulk Import -- `fromCollection()`
 

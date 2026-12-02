@@ -71,12 +71,7 @@ def strip_zlib_tail(blob, known_good):
 Write the reassembled bytes out and verify each file opens as an image
 (`PIL.Image.open(...).verify()`) before trusting the extraction.
 
-## Also worth knowing
-
-- `fmp2json` takes **two** arguments (input file and output directory);
-  a single argument fails silently.
-- Dumped text values can carry FileMaker Private Use Area characters
-  (U+E000-U+F8FF) marking formatting/value-list state; strip the range
-  before comparing seeded records with on-screen literals.
-- Keep the surveyed `.fmp12` out of the published port repository and
-  attribute the original author.
+For the table dump itself (both `fmp2json` arguments are required: input
+file, then output file or `-`; a single argument fails silently), the
+Private Use Area characters in dumped text, and keeping the `.fmp12` out of
+the published repository, see [the skill](../SKILL.md).
