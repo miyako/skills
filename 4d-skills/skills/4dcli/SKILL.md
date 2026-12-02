@@ -547,7 +547,7 @@ Do not install tool4d globally and do not modify the user's PATH.
 | `--project` | Path to the `.4DProject` file |
 | `--startup-method` | 4D method to execute at startup |
 | `--dataless` | No data file. Use whenever the project may be open elsewhere, to avoid lock conflicts |
-| `--data <path>` | Data file to open. On macOS pass an **absolute** path: a relative `--data` fails with *Read-only file system* |
+| `--data <path>` | Data file to open. On macOS pass an **absolute** path: a relative `--data` fails with *Read-only file system*. In project mode the data file is a **`.4DD`** — `--data …/Data/test.4DB --create-data` is silently ignored and the run falls back to the project's default name, failing with `[-10524] current data file not found at last known location: '…:Data:data.4DD'` (note it names `data.4DD`, not the path you passed). Measured on 21.2 LTS (100695) |
 | `--create-data` | With `--data`: create the data file when it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found` |
 | `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`). It is **not** a positional parameter of the startup method -- `#DECLARE($spec : Text)` leaves `$1` empty (Pattern 3) |
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
@@ -1008,6 +1008,10 @@ QUIT 4D
   --startup-method=compileTest --dataless --skip-onstartup
 ```
 
+`/PACKAGE` in the startup method resolves to the **project folder root**
+— the directory that *contains* `Project/` — so `compile.json` lands
+next to `Project/`, not inside it. Measured on 21.2 LTS (100695).
+
 Read `compile.json`: `success` true and an empty `errors`. If tool4d
 aborts the method at the compiler's progress dialog instead (seen on
 21.2 LTS 100695 even with `MESSAGES OFF`), run the same method with the
@@ -1015,6 +1019,11 @@ full `4D --headless` binary; the details are in
 `skills/4dlsp/SKILL.md`, "Compiling headless with `Compile project`".
 Install the
 method in a scratch copy of the project when it should not be committed.
+When refreshing a scratch copy with `rsync --delete`, remember it also
+**deletes the scratch-only files** (capture-chain methods, mock variants,
+`compileTest` itself) — re-create them after every sync, or exclude them;
+the symptom of a wiped method is `[-10508] Project method not found` at
+startup, which reads like a project defect.
 This catches what `4dlsp` misses (undeclared variables, form-method
 parameters; see "The compiler also finds defects interpretation forgives").
 

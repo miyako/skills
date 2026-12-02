@@ -146,6 +146,17 @@ and to reading properties inside a preemptive process.
 * Reading a property of an **undefined** property returns undefined;
   reading a property of a **Null** value raises an error. Guard with
   `#Null` (entity attributes: `skills/4dorda/SKILL.md`).
+* `JSON Parse` **converts ISO date strings to dates**: `JSON Parse('{"d":
+  "2023-10-01"}')` yields a `C_DATE` (`Value type` = Is date), not text.
+  A text-only reader built to tolerate missing keys
+  (`Value type($o.k)=Is text` → `""`) therefore silently drops every
+  date-typed field — no error, just empty values, which can also flip
+  decisions derived from them. The same key can arrive as text or date
+  depending on the value, so read date-bearing JSON through a
+  Variant-typed helper that handles `Is date` and `Is text` (return the
+  date as-is, `Date($v)` for a 10-character ISO string, a sentinel
+  otherwise). Measured on 21.2 LTS (100695); `String()` of the converted
+  date renders localized (`2023/10/01`), not ISO.
 * Large inline literals (long text, big `{}` / `[]` blocks) can fail
   silently: observed as the expression evaluating to Null once the source
   exceeds roughly 32 KB in compiled mode. Keep data in a file under
@@ -325,6 +336,15 @@ Reference: https://developer.4d.com/docs/API/FunctionClass
   is at `$request.response.status`, not `$request.status`. A health check
   written as `$request.wait().status=200` is always false even against a
   healthy server, and reads like it should work. Measured on 21 R5.
+* With `dataType: "text"`, a response whose `Content-Type` is not text-like
+  makes `.wait()` return **errors, not a response**:
+  `[{"errCode":9,"componentSignature":"HTCL","message":"Unsupported type for \"body\" attribute."}]`
+  — which a status-driven caller then reports as "could not connect" even
+  though the connection succeeded. `text/plain`, `text/html` and
+  `application/json` bodies decode fine; `application/octet-stream` (e.g.
+  bare `python3 -m http.server` serving extensionless canned files) does
+  not, so a local mock server must send an explicit text `Content-Type`.
+  Measured on 21.2 LTS (100695).
 
 Reference: https://developer.4d.com/docs/API/HTTPRequestClass
 
