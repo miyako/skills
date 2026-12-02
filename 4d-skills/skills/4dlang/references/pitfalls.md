@@ -609,6 +609,16 @@ server and an ORDA bridge (miyako/tabularis-4d).
 
 ## Syntax
 
+* **Project method names are matched case-insensitively against command
+  names, and a collision is reported as if you had written the command.** A
+  logging helper named `trace` shadows the built-in `TRACE` command: every
+  call site `trace("step 1")` parses as `TRACE("step 1")` and fails with
+  error 58 `A ")" was expected` at runtime, while the LSP reports
+  `The function TRACE received too many parameters` at *each* call site --
+  the diagnostic names a command you never wrote, which sends you hunting
+  for a syntax problem instead of a naming one. Rename the method
+  (`CaptureTrace`, `LogTrace`, …) and update the call sites. Measured on
+  21.2 LTS (100691).
 * `BASE64 ENCODE` has **no function form**. `Base64 encode($html)` parses,
   returns **Null** and overwrites `$html` in place, so
   `$url:="data:…,"+Base64 encode($html)` silently builds `"data:…,"+""` --

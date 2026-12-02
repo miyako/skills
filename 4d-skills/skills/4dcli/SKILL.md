@@ -529,7 +529,7 @@ Do not install tool4d globally and do not modify the user's PATH.
 | `--dataless` | No data file. Use whenever the project may be open elsewhere, to avoid lock conflicts |
 | `--data` | Path to the data file (`.4DD`) to open |
 | `--create-data` | With `--data`: create the data file if it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found` |
-| `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`) |
+| `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`). It is **not** a positional parameter of the startup method -- `#DECLARE($spec : Text)` leaves `$1` empty (Pattern 3) |
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
 | `--skip-onstartup` | Do not run the `On Startup` database method (which typically opens windows) before `--startup-method`. Without it, tool4d **and** full 4D run both: a start method called from `On Startup` and from the test method runs twice (`skills/4dstartup/SKILL.md`, "Why the check runs in the worker") |
 
@@ -1209,6 +1209,21 @@ applies to it too):
   choice where it works -- it is platform independent and sandboxed.
 * A page number below 1 is clamped to 1.
 * The parent directory of the output path is created if missing.
+* **One separator per field, even when a middle segment is empty.** With
+  `dialog_screenshot_with_data`, an empty `factory` must be encoded as
+  `Form:1:lang::/out.png` (two consecutive colons), **not**
+  `Form:1:lang:::/out.png` (three): the extra separator creates an
+  additional empty segment, the rejoin shifts, and the path arrives as
+  `:/out.png` with a **leading colon**. `File()` still accepts the
+  colon-prefixed value (it looks like an HFS-style partial path), so the
+  run proceeds normally -- and then fails late and confusingly in the
+  chain's `WRITE PICTURE FILE`, which retries for tens of seconds and
+  dies with error 8 `文字列型の引数が必要です` ("a string argument was
+  required") without writing the file (or, without an error handler,
+  pops a 保存 save panel). When a capture silently produces no PNG,
+  trace the actual path value (`CaptureTrace("path=["+$path+"]")`) before
+  suspecting the screenshot commands themselves. Measured on 21.2 LTS
+  (100691).
 * **A factory of `""` captures less than the real app shows.** Forms in
   the splash/version-gate pattern hide their labels when the matching
   `Form` properties are Null (`If (Form.info=Null) OBJECT SET VISIBLE(...;
@@ -1296,6 +1311,36 @@ Further measured print-layer behaviour on the same host:
   the data file instead. Wait for the previous capture's process to exit
   (and check with `lsof`) before starting the next one against the same
   data file. Measured on 21.2 build 21.100711.
+- The dirty state outlives the journal: a GUI `4D` killed with SIGTERM
+  (or SIGKILL) leaves its **WebViewerCEF helper processes alive**, and
+  after a few such kills the next GUI launches hang on unrelated modal
+  dialogs (data-file prompt, a 保存 save panel, even a シンタックスエラー
+  dialog for code that compiles) or crash outright with SIGSEGV --
+  `EXC_BAD_ACCESS / KERN_INVALID_ADDRESS at 0x0` on a `WebViewerCEF`
+  thread in `~/Library/Logs/DiagnosticReports/4D-*.ips`. The fix between
+  capture runs: kill the leftover `MacOS/4D` and WebViewerCEF processes
+  **matched on your project's path** (other sessions on the same desktop
+  run their own 4D projects; a bare `pkill 4D` kills theirs), then clear
+  the regenerable caches: `rm -rf ~/Library/Application\ Support/4D/CEF139_cache*`.
+  Concurrent 4D GUI instances from parallel sessions also contend over
+  the shared `~/Library/Application Support/4D` preferences and CEF
+  caches, which produces the same hang-on-random-dialog symptoms even
+  when every process is healthy -- give each capture a retry loop and
+  verify the output file exists instead of trusting the exit code. Delete
+  the target first (`rm -f out.png`): an existence check is true for a
+  stale file a previous attempt already wrote, and a retry loop then
+  reports success without a fresh capture.
+  Measured on 21.2 LTS (100691).
+- A second 4D instance pointed at the **same project and data file** while
+  one is still running does not fail loudly: the new process exits
+  **instantly with exit code 0, no output and no window**. This reads as a
+  healthy no-op and silently skips the whole run. Before concluding
+  anything about the method, check for a leftover process holding the
+  project (`ps aux | grep "MacOS/4D"`, matched on your project path), kill
+  it, and retry. Note also that the PID you hold in the shell is the
+  launcher's, not the binary's: `winid <bash-pid>` shows zero windows
+  because the real `MacOS/4D` process is a child of it. Measured on
+  21.2 LTS (100691).
 - GUI-mode `4D` **ignores `SIGTERM` outright** — `timeout 90 4D ...` expires
   without effect and the process keeps running (observed elapsed 12:55 on a
   hung capture). Wrap captures as `timeout -k 5 90 4D ...` so the follow-up
@@ -1575,6 +1620,11 @@ bundled `run_project_form` is this pattern parameterised with
 ```
 
 ### Pattern 3: Parameterized with `--user-param`
+
+The value is **not** delivered as a positional parameter: a startup method
+declared `#DECLARE($spec : Text)` finds `$1` empty at runtime, and a guard
+that quits on empty input then exits silently with no diagnostic. Read the
+value back with `Get database parameter` as shown.
 
 ```4d
 var $userParamValue : Text
