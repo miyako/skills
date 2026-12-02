@@ -102,6 +102,18 @@ The tables below cross-reference all three. The **CSS Name** column lists the we
 | `memorizeValue` | Save Value | — | tab, inp, chk, rad, dd, cmb, spl, lb | — | — |
 | `defaultValue` | Default Value | — | inp | — | — |
 
+**A `text` object is not in the `dataSource` list — and that is not an
+accident: a text object ignores its `dataSource` entirely.** A static text
+object with `"dataSource": "Form.dateLine"` renders only its `text`
+property, on screen and in a printed PDF alike, with no error anywhere.
+Dynamic values need an **`input` object with `enterable: false`** (plus
+`borderStyle: "none"` and `fill: "none"` to look like a label) — that is
+the shape the Form Editor produces for a non-enterable variable field, and
+it is the only text-shaped object that displays a bound value. Found by
+printing a form whose date/total lines came out as bare labels
+(`登録日:` with no value) while the same bindings worked in screen forms.
+Measured on 21.2 LTS (100695).
+
 ## Entry
 
 | JSON Key | Doc Name | CSS Name | Applicable Types | Getter | Setter |
@@ -196,6 +208,13 @@ Measured on 21.2 LTS (100694).
 |---|---|---|---|---|---|
 | `style` | Button Style | — | btn, chk, rad (enums differ: chk/rad add `disclosure`, `roundedDisclosure` and lack `help`, `circular`) | — | — |
 | `defaultButton` | Default Button | — | btn | — | — |
+
+**`style` has no `"default"` value.** The schema enum for buttons is
+`regular`, `toolbar`, `bevel`, `roundedBevel`, `gradientBevel`,
+`texturedBevel`, `office`, `help`, `circular`, `custom`, `flat` — a
+FileMaker-style `"style": "default"` is rejected by the schema validator
+(`value should be one of ...`). The plain look is `"style": "regular"`; the
+Return-key behaviour is a separate property, `defaultButton: true`.
 | `display` | Display | — | btn, dd | — | — |
 | `textPlacement` | Title/Picture Position | — | btn, chk, rad | — | — |
 | `icon` | Icon | — | btn, chk, rad, lbh | — | — |

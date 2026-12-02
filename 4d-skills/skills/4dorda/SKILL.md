@@ -73,6 +73,14 @@ var $status : Object:=$new.save()
   `$employee.employer` (N→1, an entity or Null) and `$company.employees`
   (1→N, an entity selection) rather than
   `ds.Employee.query("companyID = :1"; ...)`.
+* Assign an **entity** to a relation attribute, never a primary key:
+  `$item.food := 12` compiles clean under `check-syntax` (the attribute is
+  type-agnostic to the analyzer) and aborts at **runtime** with
+  `[1508] Wrong value type passed to the "food" attribute in the "LossItems"
+  dataclass`. Keep the entity objects themselves in seed-time lookup maps
+  (`$foodIds[$uuid]:=$food`, not `$foodIds[$uuid]:=$food.ID`) so the later
+  assignment is `$item.food:=$foodIds[$key]`. Setting a relation attribute
+  to `Null` is fine and clears the FK. Measured on 21.2 LTS (100695).
 * `$sel[$i]` is **not assignable**: it cannot be used directly with
   `.save()`, `.lock()` or attribute assignment. Copy it to a variable
   first:
@@ -99,6 +107,10 @@ var $status : Object:=$new.save()
   raises `Unknown member method` (-10729) at **runtime only** -- the static
   `checkSyntax` pass reports no diagnostic for it (measured on 21.2 LTS
   build 21.100691).
+* The same trap catches `.count()`: a DataClass has **`getCount()`**, not
+  `.count()` (that member belongs to entity selections and collections).
+  `$ds.問診票.count()` raises -10729 at runtime while the LSP shows only a
+  550.2 warning that is easy to dismiss. Measured on 21.2 LTS (100695).
 
 ## Null Safety
 
@@ -120,6 +132,14 @@ Test `#Null` before using an attribute value in an expression, or set
 `never_null` on the field when blank values are acceptable. The same
 applies to N→1 relations: `$e.employer` is Null when the link is empty.
 
+**Querying for null rows needs the literal in the query string.** The
+parameterised form `query("lossEntryID = :1"; Null)` matches **nothing**
+(0 rows, no error) on a nullable longint FK; write the null literal into
+the string: `query("lossEntryID = null")` (or `query("lossEntryID Is
+null")`). Same result either way; the `:1`-bound Null simply never binds.
+Measured on 21.2 LTS (100695) against a table where 6 of 34 rows carry a
+null FK.
+
 BLOB fields are Null until first written, and neither size spelling works
 on Null: `$e.attachment.size` raises `[-10716] Object or Collection
 Expected` and `Blob size($e.attachment)` raises `[54] Argument types are
@@ -140,6 +160,17 @@ For each ($g; $guests)
 End for each
 ```
 
+The empty text is not a special case you can skip: assigning `""` to a text
+attribute and saving stores **NULL**, and the value comes back Null after a
+reload (`$e.title=""` in memory, `Null` once it round-trips through the data
+file — matches FileMaker dumps, where empty fields are simply absent keys).
+Every display path needs the Null guard (`NzText`-style helper). Beware the
+entity cache when verifying this: `ds.X.all().first()` right after a save can
+return the *same* entity object with the in-memory value, so a read-back that
+looks non-Null proves nothing about the disk — `ds.X.get($id)` on a fresh
+process (or after `CLEAR ENTITY SELECTION`) does. Measured on 21.2 LTS
+(100695).
+
 ## Saving and Dropping
 
 `.save()`, `.drop()` and `.lock()` return a status object; locking and stamp
@@ -151,6 +182,13 @@ If (Not($status.success))
 	// $status.status is a dk status ... constant, $status.statusText a label
 End if
 ```
+
+This is the **entity** method. The entity-selection variant
+`ds.X.all().drop()` returns the (now-deleted) entity selection, not a status
+object — reading `.success` on it raises `[1500] The "success" attribute
+cannot be found in the "X" dataclass`. Wipe-all tables in a seed/test method
+with plain `ds.X.all().drop()` calls and assert emptiness afterwards
+(`ds.X.all().length=0`). Measured on 21.2 LTS (100695).
 
 * **Optimistic locking** (default): `save()` fails with
   `dk status stamp has changed` when another process saved the entity after
@@ -171,6 +209,16 @@ cancelled. Create it with `.new()`, pass it to the dialog, and `.save()` in
 the OK/Save handler only. Derive anything that needs the primary key (an
 order number such as `"SO-"+String(20000+$e.ID)`) right after that first
 save, then save again.
+
+### An empty string round-trips as NULL
+
+Saving `""` to a text attribute stores an empty string, and the in-memory
+entity keeps reading `""` right after the save — but a **reloaded** entity
+reads `Null` (measured on 21.2 LTS). Any comparison against the reloaded
+value must be null-safe (`($v=Null) || ($v="")`), and a seed-vs-source
+record match that compares `""` with the reloaded value fails without the
+guard. This matches FileMaker's behaviour (an empty field dumps as NULL),
+so ports inherit it rather than fight it.
 
 ## Bulk Import -- `fromCollection()`
 
@@ -219,6 +267,17 @@ Function get fullName() : Text
 
 * `Class extends Entity` (or `EntitySelection`, `DataClass`, `DataStore`)
   must match the parent class name exactly (case-sensitive).
+* **Forgetting the `Class extends Entity` first line fails at runtime, per
+  dataclass, and the failure hides itself.** Every entity member call on
+  that dataclass (`$e.save()`, `$e.drop()`, computed getters read from a
+  form) raises `Unknown member method` (-10729), while dataclasses
+  **without** any class file keep working -- so a form that saves a
+  Classes entity fine and then fails to save a Children entity looks like
+  a data or locking problem, not a class-header problem. The 4dlsp
+  validator does flag it ("looks like a data model class but doesn't
+  extend the appropriate superclass") -- run `4dlsp` on new entity class
+  files instead of trusting the first headless run. Measured on 21.2 LTS
+  (100691).
 * A computed attribute is read like a stored one, including in forms
   (`Form.employee.fullName`). In `query()` and `orderBy()` it works but is
   evaluated sequentially unless the class also implements

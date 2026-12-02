@@ -230,6 +230,15 @@ that form rendering is impossible. The PNG may carry partial transparency
 (dark-appearance artifact); flatten it before use. Measured on 21.2 LTS
 (100694).
 
+A capture of a **live** form that comes back absurdly tall (thousands of px
+for a fixed-size form, real content only in the top band) is usually not a
+`FORM SCREENSHOT` bug: it is the signature of load-time geometry code
+corrupting the form render -- see
+`skills/4dlang/references/pitfalls.md`, "Form Rendering at Load Time"
+(`OBJECT SET COORDINATES` in `On Load`, measured on 21.2 LTS 100695). The
+window-id capture (`screencapture -l<WID>`) shows the same corruption, so
+the tooling is innocent.
+
 Earlier builds, including 21.1 LTS, had a bug that caused
 `FORM SCREENSHOT` to crash (segfault) or silently produce blank or
 incorrect output for certain picture formats (SVG, WEBP), and failed to
@@ -237,9 +246,44 @@ apply conditional form behavior such as dark-mode picture substitution.
 This was a bug, not a design limitation of `tool4d`. Until 21.1 LTS is
 confirmed to have the fix, use tool4d 21 R3 or later.
 
+### Web areas are invisible to FORM SCREENSHOT
+
+`FORM SCREENSHOT` renders the form **offscreen**, and a web area's live
+page content cannot take part in that offscreen render: the area comes
+out black even though the on-screen window shows the page, and the
+offscreen render drives no web-area load events either (which can make a
+working page look broken). Measured on 21.2 LTS (100711, macOS).
+
+To capture a form that hosts a web area, capture the real window with
+macOS `screencapture` while the form is open:
+
+1. Open the form (blocking `DIALOG`, or `DIALOG(...; *)` plus a delay in
+   the startup method; the form keeps running either way).
+2. Find the window id from `CGWindowListCopyWindowInfo` (owner `4D`,
+   window title = the form title; a small Swift or PyObjC snippet prints
+   `kCGWindowNumber` + `kCGWindowName`).
+3. `screencapture -x -l <windowID> out.png` -- this captures the live
+   composited window, web area included.
+4. Let the startup method finish on its own (delay + `QUIT 4D`) instead
+   of killing the process, so the data file is released cleanly.
+
+`FORM SCREENSHOT` remains the right tool for web-area-free forms.
+
 `21 R3` is an **R-release**, not LTS. If you need to download it, see
 "Obtaining tool4d" below -- the two trains use different `branch` values
 and are not interchangeable.
+
+### 4D Write Pro is unusable headless
+
+`WP New` — even with no arguments — segfaults `tool4d` (21.2 LTS 100695,
+macOS arm64): `EXC_BAD_ACCESS / SIGSEGV` in
+`WriteImportInternal(runtime4dLink*, bool)` before any document exists,
+verified in the DiagnosticReports `.ips`. Building a report as HTML and
+calling `WP New($html)` kills the whole process, so a headless test that
+passes everywhere else dies silently at the first Write Pro call. Generate
+PDFs with the classic printing engine instead (`SET PRINT OPTION(Destination
+option; 3; $path)` before `OPEN PRINTING JOB`, `FORM LOAD` + `PRINT FORM`,
+`CLOSE PRINTING JOB`), which works headless in `tool4d` and in GUI 4D alike.
 
 ### Workaround for Older Builds
 
@@ -527,9 +571,9 @@ Do not install tool4d globally and do not modify the user's PATH.
 | `--project` | Path to the `.4DProject` file |
 | `--startup-method` | 4D method to execute at startup |
 | `--dataless` | No data file. Use whenever the project may be open elsewhere, to avoid lock conflicts |
-| `--data` | Path to the data file (`.4DD`) to open |
-| `--create-data` | With `--data`: create the data file if it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found` |
-| `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`) |
+| `--data <path>` | Data file to open. On macOS pass an **absolute** path: a relative `--data` fails with *Read-only file system* |
+| `--create-data` | With `--data`: create the data file when it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found` |
+| `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`). It is **not** a positional parameter of the startup method -- `#DECLARE($spec : Text)` leaves `$1` empty (Pattern 3) |
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
 | `--skip-onstartup` | Do not run the `On Startup` database method (which typically opens windows) before `--startup-method`. Without it, tool4d **and** full 4D run both: a start method called from `On Startup` and from the test method runs twice (`skills/4dstartup/SKILL.md`, "Why the check runs in the worker") |
 
@@ -538,6 +582,15 @@ empty checkout (the repository ships no `Data/`, or the build drops and
 recreates it): point `--data` at the wanted path and add `--create-data`, and
 tool4d creates the data file before running the startup method. Measured on
 21 R5 (100189).
+
+The CLI parser rejects macOS app-style flags: passing
+`-AppleInterfaceStyle Light` to the `4D` binary fails with
+`error: unknown option 'A'` (verified 21 R5 build 100189), and there is no
+flag to force a light or dark appearance. Which theme a capture shows is
+decided by the OS appearance at launch -- check
+`defaults read -g AppleInterfaceStyle` (`Dark` or unset = light) before
+claiming a capture is light mode; dark captures of a light-styled form are
+the expected result on a dark-mode Mac, not a rendering bug.
 
 ## Path Arguments
 
@@ -634,7 +687,12 @@ afterwards and trivial to gitignore (`/output/`).
 | `4D --headless` | Headless, licensed | Server-like batch tasks that do not need `DIALOG` |
 
 Use full `4D`, not `tool4d`, for features absent from tool4d, including
-**Label Editor**; use GUI mode when the task needs the editor's windows.
+**Label Editor** and **anything SQL**: `SQL EXECUTE`, `START SQL SERVER` and
+`QUERY BY SQL` raise error 33 (*Unimplemented command or function*) in
+tool4d. A test fixture that needs the SQL server runs under
+`4D --headless --project=… --data=… --create-data --startup-method=…`; give it
+a data file, and wait for the port rather than a fixed delay. Use GUI mode
+when the task needs the editor's windows.
 
 **Key limitation**: in headless mode (`tool4d` or `4D --headless`) every
 call to a dialog box is intercepted and answered automatically. `DIALOG`
@@ -665,6 +723,47 @@ This tests the same code the click would run; only 4D's own hit-testing
 remains unverified. The same caveat applies to `POST EVENT`: use the
 6-argument signature `POST EVENT(what; message; when; mouseX; mouseY;
 modifiers {; process})` -- the shorter historical form raises error 59.
+
+### Web areas: loading a page and capturing it
+
+Three chokepoints hit while porting a FileMaker Web Viewer to a form web
+area (21.2 LTS, both `embedded` CEF and `system` engines):
+
+* **`WA OPEN URL` during `On Load` has no effect.** The area is not yet
+  displayed when `On Load` runs; the call returns without error and the
+  area stays white for the life of the form. Assigning the area's
+  `urlSource` variable in `On Load` did not work either. Load the page
+  *after* the first display cycle: with the non-modal `DIALOG(form; data; *)`
+  pattern, the opener queues the load into the form process --
+
+  ```4d
+  DIALOG("Answer"; $params; *)
+  CALL FORM($window; Formula(DELAY PROCESS(Current process; 60)); *)
+  CALL FORM($window; Formula(AnswerLoadPage); *)
+  ```
+
+  where `AnswerLoadPage` runs `WA OPEN URL(*; "webArea"; $url)`. Verified
+  by screen capture: the same form that stays blank with the `On Load`
+  load renders fully with the queued load.
+
+* **`FORM SCREENSHOT` never composites web area content** -- with either
+  engine the captured buffer shows the 4D-drawn objects (background,
+  buttons) but the area itself is blank, even minutes after the page has
+  painted. To capture a form with a web area, screenshot the live window:
+  find the window ID with a `CGWindowListCopyWindowInfo` helper matched by
+  exact title (several 4D processes may be running), then
+  `screencapture -x -l <windowID> out.png`. The capture is Retina 2x and
+  includes the window shadow; crop to the window rect before comparing
+  with `FORM SCREENSHOT` output of web-free forms.
+
+* **Concurrent 4D GUI sessions contend for the CEF cache.** Every running
+  4D process spawns `4D Helper` children against
+  `~/Library/Application Support/4D/CEF139_cache*`. While another
+  project's capture was driving its own web area, this project's areas
+  rendered blank and every `WA GET URL` / `WA GET PAGE CONTENT LOADED` /
+  `WA EXECUTE JAVASCRIPT FUNCTION` call hung the process (SIGKILL
+  required). Before testing web areas, check `ps ax` for other 4D GUI
+  sessions and wait them out; never kill another session's processes.
 
 ### Exit Behavior
 
@@ -917,6 +1016,23 @@ method in a scratch copy of the project when it should not be committed.
 This catches what `4dlsp` misses (undeclared variables, form-method
 parameters; see "The compiler also finds defects interpretation forgives").
 
+Two defect shapes from one interpreted-only HDI demo (21 R5, 110 errors
+-> 0), both invisible in interpreted runs and only partly visible to
+`4dlsp`:
+
+* **Form variables referenced by object `dataSource` need a `Compiler*`
+  method.** `var vtPaddingTop : Integer` inside the form method does not
+  satisfy the compiler ("variable not clearly defined in method
+  (Compiler...)"): in compiled mode a `var` in a method is local to that
+  method, while object methods and `dataSource` bindings read the process
+  variable of the same name. Declare every such variable once in
+  `Compiler_Methods.4dm` (invisible attribute); interpreted behaviour is
+  unchanged because `Compiler_Methods` never executes.
+* **Variable names collide case-insensitively with table names.** A local
+  `var Infos : Collection` next to an `INFO` table compiled as five
+  "variable INFOS not defined" errors -- the compiler resolves `Infos`
+  to the table. Rename the variable (`$infos`) rather than the table.
+
 ## Compiling with a Component Dependency
 
 A host project that calls `cs.<ComponentName>.<Class>` needs the component
@@ -1137,6 +1253,30 @@ applies to it too):
   choice where it works -- it is platform independent and sandboxed.
 * A page number below 1 is clamped to 1.
 * The parent directory of the output path is created if missing.
+* **One separator per field, even when a middle segment is empty.** With
+  `dialog_screenshot_with_data`, an empty `factory` must be encoded as
+  `Form:1:lang::/out.png` (two consecutive colons), **not**
+  `Form:1:lang:::/out.png` (three): the extra separator creates an
+  additional empty segment, the rejoin shifts, and the path arrives as
+  `:/out.png` with a **leading colon**. `File()` still accepts the
+  colon-prefixed value (it looks like an HFS-style partial path), so the
+  run proceeds normally -- and then fails late and confusingly in the
+  chain's `WRITE PICTURE FILE`, which retries for tens of seconds and
+  dies with error 8 `文字列型の引数が必要です` ("a string argument was
+  required") without writing the file (or, without an error handler,
+  pops a 保存 save panel). When a capture silently produces no PNG,
+  trace the actual path value (`CaptureTrace("path=["+$path+"]")`) before
+  suspecting the screenshot commands themselves. Measured on 21.2 LTS
+  (100691).
+* **A factory of `""` captures less than the real app shows.** Forms in
+  the splash/version-gate pattern hide their labels when the matching
+  `Form` properties are Null (`If (Form.info=Null) OBJECT SET VISIBLE(...;
+  False)`), so `dialog_screenshot_with_data` with the default `{}` data
+  captures a near-empty window that looks like a rendering bug. Write a
+  throw-away factory method that returns the same object the real caller
+  passes (title, info, blog, minimumVersion for the HDI splash pattern)
+  and pass its name as the fourth segment. Install it only in the scratch
+  copy unless the project should keep it.
 
 The other three entry points -- `project_form_to_image`,
 `print_form_to_file` and `run_project_form` (which needs `4D`, see the
@@ -1215,6 +1355,49 @@ Further measured print-layer behaviour on the same host:
   the data file instead. Wait for the previous capture's process to exit
   (and check with `lsof`) before starting the next one against the same
   data file. Measured on 21.2 build 21.100711.
+- The dirty state outlives the journal: a GUI `4D` killed with SIGTERM
+  (or SIGKILL) leaves its **WebViewerCEF helper processes alive**, and
+  after a few such kills the next GUI launches hang on unrelated modal
+  dialogs (data-file prompt, a 保存 save panel, even a シンタックスエラー
+  dialog for code that compiles) or crash outright with SIGSEGV --
+  `EXC_BAD_ACCESS / KERN_INVALID_ADDRESS at 0x0` on a `WebViewerCEF`
+  thread in `~/Library/Logs/DiagnosticReports/4D-*.ips`. The fix between
+  capture runs: kill the leftover `MacOS/4D` and WebViewerCEF processes
+  **matched on your project's path** (other sessions on the same desktop
+  run their own 4D projects; a bare `pkill 4D` kills theirs), then clear
+  the regenerable caches: `rm -rf ~/Library/Application\ Support/4D/CEF139_cache*`.
+  Concurrent 4D GUI instances from parallel sessions also contend over
+  the shared `~/Library/Application Support/4D` preferences and CEF
+  caches, which produces the same hang-on-random-dialog symptoms even
+  when every process is healthy -- give each capture a retry loop and
+  verify the output file exists instead of trusting the exit code. Delete
+  the target first (`rm -f out.png`): an existence check is true for a
+  stale file a previous attempt already wrote, and a retry loop then
+  reports success without a fresh capture.
+  Measured on 21.2 LTS (100691).
+- A second 4D instance pointed at the **same project and data file** while
+  one is still running does not fail loudly: the new process exits
+  **instantly with exit code 0, no output and no window**. This reads as a
+  healthy no-op and silently skips the whole run. Before concluding
+  anything about the method, check for a leftover process holding the
+  project (`ps aux | grep "MacOS/4D"`, matched on your project path), kill
+  it, and retry. Note also that the PID you hold in the shell is the
+  launcher's, not the binary's: `winid <bash-pid>` shows zero windows
+  because the real `MacOS/4D` process is a child of it. Measured on
+  21.2 LTS (100691).
+- GUI-mode `4D` **ignores `SIGTERM` outright** — `timeout 90 4D ...` expires
+  without effect and the process keeps running (observed elapsed 12:55 on a
+  hung capture). Wrap captures as `timeout -k 5 90 4D ...` so the follow-up
+  `SIGKILL` lands; the journal cost of the hard kill is the dirty-journal
+  case above, acceptable when the data file is reproducible from a seed.
+  Measured on 21.2 LTS (100695).
+- A **runtime error during a GUI capture is a modal dialog, not a log line**:
+  e.g. passing a NULL entity attribute into a typed `Date` parameter in the
+  form's On Load chain raises `[54] Argument types are incompatible`, 4D
+  pops the error dialog, and the `DIALOG` capture hangs forever with an
+  empty stdout. Reproduce the form-coupled logic headless first (see the
+  `Form` bullet below), and treat "capture hangs with 0 bytes of output" as
+  "an error dialog is waiting on screen". Measured on 21.2 LTS (100695).
 - The `Form` object does not exist in a `--startup-method` context (assigning
   `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
   command line, `FORM LOAD` the form first, which creates a `Form` context.
@@ -1482,6 +1665,11 @@ bundled `run_project_form` is this pattern parameterised with
 
 ### Pattern 3: Parameterized with `--user-param`
 
+The value is **not** delivered as a positional parameter: a startup method
+declared `#DECLARE($spec : Text)` finds `$1` empty at runtime, and a guard
+that quits on empty input then exits silently with no diagnostic. Read the
+value back with `Get database parameter` as shown.
+
 ```4d
 var $userParamValue : Text
 var $paramStatus : Integer
@@ -1687,8 +1875,31 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   SIGKILL (or `QUIT 4D` while a worker is still writing) loses them. When a
   run must prove a worker's progress, have the worker write to a file with
   `File(...).setText(...)` instead of relying on stdout ordering.
+* A GUI run that produces **no output and no artifact** may be stuck behind
+  a modal system dialog, not a code defect: macOS shows
+  `"4D" would like to access files in "..."` (TCC) when the project or data
+  file lives in a protected folder (`~/Downloads`, `~/Documents`,
+  `~/Desktop`) and the prompt blocks the whole startup sequence --
+  `On Startup` and `--startup-method` never run. Diagnose with
+  `screencapture -x` + OCR (or look at the screen): the fix is a human click
+  on **Allow**, after which the same command line works. If no human is
+  available, copy the whole project (`Project/`, `Resources/`, `Data/`) to a
+  scratch directory outside the protected folders -- `/tmp` is not
+  TCC-guarded -- and run the identical command line from there; the prompt
+  never appears. Measured on 21.2 LTS (100695), macOS 26: a project under
+  `~/Downloads` hung windowless on every launch; the same project under
+  `/tmp` opened and captured immediately.
 * Omit `--dataless` (see "Flags") only when a test must read or write records, and run
   it on a copy of the data file.
+* A data file already open by a running **GUI 4D** instance is locked: a
+  `tool4d` run against it pops an interception dialog
+  (`Intercepted 4D Dialog: [MESSAGE]`) and exits 1 with no test output. Copy
+  the whole project (`cp -R Project /tmp/scratch`) and run against the copy.
+* The `.4DProject` file must sit at `Project/{Name}.4DProject`. Putting it
+  inside `Sources/` makes 4D resolve `Sources/Methods` as
+  `Sources/Sources/Methods` and every `--startup-method` fails with
+  `[-10508] Project method not found` — the methods exist, the layout is
+  wrong (see `skills/4dproject/SKILL.md`).
 * A run that opens the data file can rewrite it even when the method only
   reads: the engine builds indexes on first use (`IndexManager ... built
   ...` in the log) and the bytes of a committed `Data.4DD` change. In a
@@ -1810,6 +2021,17 @@ button, that tab captions and status lines resolved from XLIFF, and that
 no `Syntax Error` dialog is stacked in front of the form (a dialog appears
 as its own window in `winid`'s list before you even capture). Compile both
 helpers once per host; they have no dependencies beyond the OS.
+
+For label-level truncation checks, OCR each label's own rectangle instead
+of the full page: crop the object's bounding box from the form JSON
+coordinates (small text benefits from a 3x Lanczos upscale before the
+request), then compare the recognised text with the expected `:xliff:`
+string. Full-page OCR of an 11 px label can still return the complete
+text while hiding a one-glyph loss; per-rect OCR makes the comparison
+mechanical (character-count and tail match), and a truncated label shows
+up as a short read (e.g. `テキストエリ` for `テキストエリア`). Skip
+multi-line paragraph objects (they wrap legitimately) and judge those by
+full-page OCR instead.
 
 ## Tool Dependencies
 

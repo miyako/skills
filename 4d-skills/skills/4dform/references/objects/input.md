@@ -955,6 +955,12 @@ Rounds the corners of the input's border **and** background fill. Applies with `
 
 Both accept any CSS color value: named colors (`"red"`), hex (`"#2980B9"`), or `"transparent"`.
 
+An `input` with no `fill` renders on a **white background** — unlike a `text`
+object, which is transparent by default. A display-only input with
+`borderStyle: "none"` and a light `stroke` on a dark band is therefore
+white-on-white and invisible (seen live on 21.2 LTS 100695: two banner
+inputs). Set `"fill": "transparent"` explicitly on such inputs.
+
 - `fill` — the object's background color (CSS equivalent: `background-color`)
 - `stroke` — the text/foreground color (CSS equivalent: `color`)
 
