@@ -96,6 +96,19 @@ A method should remain visible (the default) if:
 
 ## How Method Attributes Work in Project Mode
 
+### One method per `.4dm` file
+
+A project-method file holds **exactly one** method. Appending helper
+`Function` blocks after the main body (the habit that works in class files)
+does not create callable functions: `check-syntax` reports **0 diagnostics**
+for the file, but every call aborts at runtime with
+`[-10508] Project method not found` -- the appended `Function Check(...)` is
+neither a project method nor a class function, it is simply unreachable
+syntax inside `SelfTest.4dm`. Put helpers in a class
+(`cs.MyHelpers.new().check(...)`) or in separate `.4dm` files. Measured on
+21.2 LTS (100695): a self-test method with three appended `Function` blocks
+passed `tool4d-lsp-stdio check-syntax` and failed on its first helper call.
+
 ### Source-Level Attributes (`.4dm` files)
 
 In project mode, method attributes are stored as a JSON comment on the **first line** of the `.4dm` source file:

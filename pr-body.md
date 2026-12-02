@@ -1,28 +1,23 @@
-Third round of findings from porting the Claris FileMaker sample 「不動産管理」 (app 0126) to a 4D 21.2 project, following #155.
+Third round of findings from porting the Claris FileMaker sample 「食品ロス管理」 (app 0131) to a 4D 21.2 project, following #154/#156.
 
-## 4dorda — empty text round-trips as NULL through the datastore
+## 4dmethods — a project-method file holds exactly one method
 
-Assigning `""` to a text attribute and `.save()`ing stores NULL: the in-memory entity shows `""` (`Value type`=2, not Null), but a fresh read from the data file returns Null. This mirrors the FileMaker dump semantics, where empty fields are absent keys — so the port's `NzText` guard on every display path is not paranoia, it is required. Verified empirically: new entity with `title:=""` → in-memory `isNull=False`, reloaded via `ds.Invoices.get($id)` → `isNull=True`.
+Appending helper `Function` blocks after the main body of a `.4dm` project method (the habit that works in class files) creates nothing callable: `tool4d-lsp-stdio check-syntax` reports **0 diagnostics**, but every call aborts at runtime with `[-10508] Project method not found`. Documented with the fix (helpers go in a class or separate files), found in a headless self-test method.
 
-Beware the ORDA entity cache when verifying this: `ds.X.all().first()` immediately after a save can return the *same* entity object with the in-memory value, so a read-back that looks non-Null proves nothing about disk. Use `ds.X.get($id)` on a fresh read (or `CLEAR ENTITY SELECTION`) before asserting storage semantics. Measured on 21.2 LTS (100695).
+## 4dorda — relation attributes take entities, not PKs; null queries need the literal
 
-## 4dlang — `Floor()` and `Integer()` do not exist
+- `$item.food := 12` (a longint PK into a relation attribute) passes `check-syntax` — the attribute is type-agnostic to the analyzer — and aborts at runtime with `[1508] Wrong value type passed to the "food" attribute`. Seed-time lookup maps must store entity objects (`$foodIds[$uuid]:=$food`), not `.ID` values.
+- `query("attr = :1"; Null)` matches **nothing** on a nullable FK (0 rows, no error); the null literal must go into the query string: `query("attr = null")`. Verified against a table with 6 null-FK rows out of 34.
 
-Both parse as calls to a project method of that name: `tool4d-lsp-stdio validate` reports a bare `Syntax error` on the line, hover finds nothing, and a GUI run stops on a modal error dialog. Truncation toward zero is `Int($x)` — for positive amounts (fee rounding `Int((rent*feeRate)/100)*100`, summing invoice lines) this equals floor; round half away from zero with `Round($x; 0)`. Hit on real data in the 0126 port (fee rounding and invoice-totals summing). Measured on 21.2 LTS (100695).
+## 4dlang pitfalls
 
-## 4dcli — GUI captures hang silently on runtime errors; SIGTERM doesn't kill 4D
+- **Subscripts obey the left-to-right rule too**: `$dayNames[$d.dayOfWeek-1]` is `($dayNames[$d.dayOfWeek])-1` — error 15 at runtime, 0 diagnostics; and inside an entity-class computed attribute the failure surfaces as the *getter* returning empty, not as a crash at the reading line.
+- **Date objects have no `.dayOfWeek`** — weekday arithmetic is the `Day number` command (1–7, Sunday=1, and **2 for a null date**, so guard nulls first).
+- **`Length(Null)` raises error 59** — a nullable entity attribute needs a `Not($x=Null)` guard before `Length`.
+- **`Folder(fk desktop)`** — the constant is `fk desktop folder`; the wrong name parses as an undefined variable and aborts with `[59] 4D was expecting a text expression`.
+- **Error-handler recursion trigger**: `Last errors` properties (`$e.message`, `$e.method`) can be Null, so concatenating them inside the handler raises error 15 again and re-enters the handler until `-9996 Stack is full`. Guard each property with `Value type(...) = Is text`.
 
-- A runtime error inside a form's On Load chain (here: NULL `sentDate` passed to `FormatDateJP($day : Date)` → `[54] Argument types are incompatible`) surfaces in GUI 4D as a modal error dialog. The `dialog_screenshot` capture then hangs indefinitely with **zero bytes on stdout** — indistinguishable from a slow startup. Diagnosis recipe: instrument the suspect form method with `LOG EVENT(Into system standard outputs; ...)` markers, re-run the capture with `timeout -k 5 90`, and read which marker never prints; then run the suspect method headless (it was a pure function here) to get the exact error code.
-- Corollary: GUI-mode `4D` **ignores `SIGTERM`** — `timeout 90` alone expired without killing the process; only `timeout -k 5 90` (follow-up SIGKILL) terminated it. Cost: dirty journal / possible data-file corruption — acceptable only when data is reproducible from seed (re-seed and re-run Test_All afterwards; done here, PASS).
+## 4dform property reference
 
-Also: `tool4d` auto-dismisses `DIALOG` so On Load never fires in headless mode — a probe form opened via `dialog_screenshot` under tool4d executes nothing and prints nothing. On Load logic can only be exercised in full GUI 4D (or via the `FORM LOAD` pattern).
-
-## 4dfmp12 — fmp2json rows are keyed objects; Shift-JIS zip extraction
-
-- `fmp2json` rows are keyed objects `{column: value}`, not positional arrays aligned with `columns`. Iterating keys avoids column/record misalignment entirely.
-- `.fmp12` files are zip containers whose member names may be Shift-JIS-encoded: `unzip` fails with `Illegal byte sequence` on macOS. Extract with Python `zipfile` + `name.encode('cp437').decode('shift-jis')`.
-- Claris jpapps sample apps live at `https://content.claris.com/jpapps/<NNNN>`; the download delivers the source as `app<NNNN>.bin` (the `.fmp12` under a generic name).
-
-## 4dform — with margins 0 and no full-bleed background, the canvas shrinks to the content
-
-The `rightMargin`/`bottomMargin` row already documented the unpainted-strip direction; the 0126 port hit the converse: five list forms declared 1000×660 windows but, with margins 0 and no background rectangle, the canvas shrank to the rightmost/bottommost object extent (980×636) — the window showed unpainted black strips right/bottom and edge buttons appeared to touch the window frame (user-reported). Fix: a full-bleed background rectangle on **page 0** (visible on all pages, multi-tab forms included) plus a generator-side `>=20px` inset assertion for every other object. Also pins `"colorScheme": "light"` on every form of the light-only design (same white-on-white failure mode as the 0140 round, re-confirmed by user report on a dark-mode desktop).
+- **`style` has no `"default"` value** — schema enum is `regular`/`toolbar`/`bevel`/…/`flat`; the plain look is `"regular"` and Return-key behaviour is the separate `defaultButton: true` property.
+- **A `text` object ignores its `dataSource` entirely** — a static text object bound to `Form.dateLine` renders only its `text` property, on screen and in a printed PDF alike, with no error. Dynamic values need a non-enterable `input` (`enterable:false`, `borderStyle:"none"`, `fill:"none"`). Found when a printed PDF produced bare labels (`登録日:`) with no values.
