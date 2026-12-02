@@ -601,6 +601,18 @@ reports typing errors across the whole project) needs `tool4d` or 4D. Some
 repositories ship their own wrapper script for that; use it for running
 tests there, and still use this skill for syntax checks.
 
+**Match the LSP's 4D version to the project's.** The language server is
+backed by whichever `tool4d` this skill resolves (check "Prerequisites"),
+and it only knows the commands of that tool4d's release. A project whose
+`compatibilityVersion` is newer reports every use of a newer command as
+`Syntax error` -- observed with `OBJECT SET PADDING` (introduced 21 R5)
+under a tool4d 21 R4-backed LSP, on files whose identical copies passed
+when validated outside the project. Before treating such an error as a
+project defect, confirm the command exists in the project's version
+(`4dlang`), then settle it with `4dcli`'s Compile Check on the real 4D
+build, which is authoritative for both this and for declarations the LSP
+cannot see across methods.
+
 ## MCP server
 
 The `mcp` subcommand starts a persistent server that keeps a tool4d LSP
