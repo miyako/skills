@@ -253,6 +253,18 @@ and to reading properties inside a preemptive process.
   written) passed straight to `Length` aborts the statement instead of
   returning 0. Guard first: `If (Not($item.memo=Null))`. `check-syntax`
   reports 0 diagnostics. Measured on 21.2 LTS (100695).
+* `Num(Null)` raises the same `[59]` — a nullable numeric attribute
+  (shipping fee, discount, tax) passed straight to `Num` aborts the
+  statement. Guard with `If ($x#Null)` or wrap in a helper
+  (`NWNum`: `If ($v=Null) return 0` / `return Num($v)`). Measured on
+  21.2 LTS (100695): a form bound to a computed attribute that calls
+  `Num(Null)` does not crash -- it raises a modal error dialog that
+  blocks the GUI session indefinitely under `ui_shot`-style automation.
+* `Date("YYYY-MM-DD")` is not a valid constructor: the text must use
+  `/` separators (`Date("2024/01/31")` parses) or be built from numeric
+  components `Date(2024; 1; 31)`. `Date+Time` does not combine a date
+  and a time into a datetime -- there is no DateTime type; keep them in
+  separate attributes. Measured on 21.2 LTS (100695).
 
 ## Instance checks and inheritance boundaries
 
@@ -560,6 +572,7 @@ https://developer.4d.com/docs/Develop/processes
 | `DIALOG(form; formData)` as a function | Same class as `CONFIRM`: the R5 Check Syntax reports `変数のタイプが異なるため代入できません` on `$result:=DIALOG(...)` -- the command has no assignable return. Run it as a statement and test the `OK` system variable afterwards (`OK=1` after the accept standard action). Found by Check Syntax on a project opened in 4D 21.2 (100711); `tool4d-lsp-stdio validate` reported 0 diagnostics for the same files. |
 | `LOG EVENT(Into system log; ...)` | The `Into system log` constant is not known to Check Syntax: it reports `変数 INTO SYSTEM LOG が明示的に定義されていません` (the constant parsed as an undefined variable). Pass the numeric channel instead -- `LOG EVENT(6; ...)` writes to stderr, which is the only channel visible in a `tool4d` run. Measured on 4D 21.2 (100711). |
 | `FORM LOAD($collection[$i])` | A collection element passed straight to a typed command parameter fails Check Syntax twice (`タイプが一致しません` and `パラメーターが失われています`) because the element's type is unknown at compile time. Copy it into a typed local first: `var $name : Text` / `$name:=$forms[$i]` / `FORM LOAD($name)`. Interpreted runs accept the original form, so the failure only surfaces in a compile check. |
+| `Open form window($p.name; ...)`, `DIALOG($p.name; ...)`, `SET WINDOW TITLE($p.title; ...)` | Same variant-member problem: an `Object` parameter's member (`$p.name`) has no compile-time type, so `Compile project` reports "incompatible type / missing parameters" even though the interpreted run works. Copy each member into a typed local first: `var $name : Text` / `$name:=$p.name` / `Open form window($name; ...)`. Measured on 21.2 LTS (100695). |
 | `FORM LOAD` and the `OK` system variable | Under tool4d a successful `FORM LOAD` leaves `OK` at **0** with no error (21.2 LTS 100694), so `If (OK=1)` after `FORM LOAD` takes the failure branch for a form that loaded fine. Judge success by the absence of an error instead: install `ON ERR CALL` before the call and treat "handler silent" as loaded (optionally confirm with a non-empty `FORM GET OBJECTS` list). |
 | `OBJECT SET VALUE(name; value)` | Object name only -- no `*` parameter |
 | `Focus object` as a setter | `Focus object` is a **getter** only: a pointer to the focused object (nil if none; for a list box, the list box or column pointer). The only programmatic setter is `GOTO OBJECT(*; "objectName")` — it makes the named object the active entry area (an empty name removes focus). For click-does-not-steal-focus buttons prefer the form property `focusable: false` instead (`skills/4dform/references/property-reference.md`). Measured on 21.2 LTS (100695). |
@@ -718,9 +731,11 @@ server and an ORDA bridge (miyako/tabularis-4d).
   inside the `Else` branch instead.
 * The inequality operator is `#`. `!=` is not parsed by the 21.2
   interpreter/LSP: the line containing it fails with `Missing expression`
-  (the diagnostic points at the line *after* the condition). Rewrite
-  `$a != ""` as `$a # ""` and `$e != Null` as `$e # Null`. Measured on
-  21.2 LTS (100695).
+  (the diagnostic points at the line *after* the condition). `<>` fails
+  the same way -- it is the SQL/VB spelling agents reach for first, and a
+  file full of `<>` produces a wall of parse errors. Rewrite
+  `$a != ""` / `$a <> ""` as `$a # ""` and `$e != Null` as `$e # Null`.
+  Measured on 21.2 LTS (100695).
 * **Shared singletons**: `cs.MyClass` is the *class object*, not the
   instance -- `cs.MyClass.member()` aborts with `[-10729] Unknown member
   method`. Obtain the instance with `cs.MyClass.new()`; for a class
@@ -758,3 +773,17 @@ server and an ORDA bridge (miyako/tabularis-4d).
   Measured on 21.2 LTS (100694): both spellings validate, only the `-ed`
   spelling resolves. When an event handler "does nothing", print the constant
   with `String()` in a headless probe before trusting a clean syntax check.
+* `#DECLARE` is only recognised as the **first line** of the method --
+  a comment or blank line above it leaves the parameters undeclared and
+  every use reports `$0 has not been explicitly declared`. To return a
+  value the declaration needs an arrow: `#DECLARE($a : Text) -> $r : Text`.
+  `Longint` is **not** a valid declared type (syntax error in the
+  parameter declaration); use `Integer`. `Variant` is accepted and is the
+  right choice for a nullable return. Untyped parameters
+  (`#DECLARE($s)`) accept object members and variants at run time.
+  Measured on 21.2 LTS (100695).
+* A single-line `If cond ... End if` written on one line raises error 15
+  (`This operation is not compatible with the two arguments`) at run
+  time inside entity-class computed getters, and was observed doing the
+  same inside a project method under tool4d. Always write the three-line
+  form. Measured on 21.2 LTS (100695).
