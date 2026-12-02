@@ -634,7 +634,12 @@ afterwards and trivial to gitignore (`/output/`).
 | `4D --headless` | Headless, licensed | Server-like batch tasks that do not need `DIALOG` |
 
 Use full `4D`, not `tool4d`, for features absent from tool4d, including
-**Label Editor**; use GUI mode when the task needs the editor's windows.
+**Label Editor** and **anything SQL**: `SQL EXECUTE`, `START SQL SERVER` and
+`QUERY BY SQL` raise error 33 (*Unimplemented command or function*) in
+tool4d. A test fixture that needs the SQL server runs under
+`4D --headless --project=… --data=… --create-data --startup-method=…`; give it
+a data file, and wait for the port rather than a fixed delay. Use GUI mode
+when the task needs the editor's windows.
 
 **Key limitation**: in headless mode (`tool4d` or `4D --headless`) every
 call to a dialog box is intercepted and answered automatically. `DIALOG`
