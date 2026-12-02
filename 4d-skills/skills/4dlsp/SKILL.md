@@ -324,8 +324,14 @@ for code the IDE check flagged --
   using their "result" is a parameter-passing / comparison type error:
   call the command on its own line, then test `OK`.
 * an interprocess variable used without an explicit declaration
-  (`<>TestErrLog:=New collection()`) -- declare it (`var <>TestErrLog :
-  Collection` passes both checkers) in every method that touches it.
+  (`<>TestErrLog:=New collection()`) -- declare it once (`var <>TestErrLog :
+  Collection` passes both checkers); declaring it in **two** methods is a
+  redefinition (warning 520.19). Declaring it in each method that touches
+  it is not the fix -- avoid the shared variable, or keep declarations in a
+  single compiler declarations method.
+* `Not(OK)` after `CONFIRM`/`DIALOG` -- `OK` is a **Longint** system
+  variable, so it cannot be passed to `Not` ("the type of OK cannot be
+  changed from Longint to Boolean"); compare `If (OK=0)` instead.
 
 After an IDE Check Syntax (or before delivering), read
 `Data/Logs/<project>_errors.xml` as well: the LSP diagnostics alone can
