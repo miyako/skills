@@ -75,18 +75,24 @@ strip the range (keep only code points outside U+E000–U+F8FF) or seeded
 records will not string-compare equal to the literals you see on screen.
 Observed with app0138 (簡易プロジェクト管理) on 21.2-era fmptools.
 
-When a download is a **zip archive** (check with `file`), its member names
-may be **Shift-JIS encoded**; `unzip` then fails with `Illegal byte
-sequence` on macOS. Extract with Python's `zipfile` and re-decode the stored
-names:
+When a download is a **zip archive** (check with `file`), member-name
+encoding varies by sample: some zips are **UTF-8 flagged** (app0125 製品管理
+was), others store **Shift-JIS names**. macOS BSD `unzip` fails on both
+kinds of non-ASCII names (`Illegal byte sequence`). Extract with Python's
+`zipfile` — it decodes UTF-8-flagged names automatically — and only apply
+the cp437→shift-jis re-decode below when the names come out wrong:
 
 ```python
 import zipfile
 with zipfile.ZipFile("download.zip") as z:
     for info in z.infolist():
-        name = info.filename.encode("cp437").decode("shift-jis")
+        name = info.filename  # already correct for UTF-8-flagged zips
         z.extract(info, "extracted")  # write under your own ASCII-safe name
 ```
+
+Do **not** re-decode every name unconditionally with
+`errors='replace'`: on a UTF-8-flagged zip that corrupts the Japanese
+names instead of fixing them (measured with app0125).
 
 The Claris sample applications this skillset ports live under
 `https://content.claris.com/jpapps/<NNNN>` (e.g. app0126 at
@@ -161,6 +167,14 @@ When porting a FileMaker solution to 4D:
    `Position("data:"; $html)=1` and cut with
    `Substring($html; Position(","; $html)+1)` -- note `*` is not a 4D
    wildcard, so a shell-style `"data:*"` comparison never matches.
+7. **Verify join-row foreign keys programmatically before seeding.**
+   Distributed samples accumulate *orphaned join rows* — rows whose
+   `_kf_*ID` no longer matches any `_kp_ID` (app0125 製品管理: 2 of 6
+   製品»»部品 rows and 2 of 4 部品»»仕入先 rows pointed at deleted parents).
+   Resolve every join row against the parent maps built from the dump,
+   port only the rows that resolve on both sides, and document the dropped
+   ones in the port's notes; the 4D side should re-assert resolution at
+   seed time instead of trusting the seed file.
 
 ## Limitations
 

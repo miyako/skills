@@ -40,12 +40,10 @@ submodule (upstream `evanmiller/fmptools`, static yajl/sqlite3/iconv), so
 the released binaries are self-contained. Windows builds use the MSYS2
 MinGW-w64 toolchain and are x64-only.
 
-> **Release gap (verified 2026-12-01):** the latest published release
-> (`v0.1.0`) does **not** include the `fmp2json` / `fmp2sqlite` assets, even
-> though this list and the `4dfmp12` skill reference them. Until a release
-> ships them, source the binaries from a checkout that vendored them earlier
-> (e.g. a previous port's `tools/4dfmp12/`) or build them from the pinned
-> `vendor/fmptools` submodule. Confirm asset presence before provisioning:
+> **Release status (verified 2026-12-02):** release `v0.1.1` ships the
+> `fmp2json` / `fmp2sqlite` binaries (`fmp2json-macos-arm64.tar.xz` and
+> siblings). Earlier notes described a gap in `v0.1.0`; that gap is closed.
+> Still confirm asset presence before provisioning:
 >
 > ```sh
 > curl -s https://api.github.com/repos/miyako/skills/releases/latest \

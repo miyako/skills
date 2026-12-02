@@ -145,7 +145,11 @@ and to reading properties inside a preemptive process.
   Measured on 21.2 LTS (100691).
 * Reading a property of an **undefined** property returns undefined;
   reading a property of a **Null** value raises an error. Guard with
-  `#Null` (entity attributes: `skills/4dorda/SKILL.md`).
+  `#Null` (entity attributes: `skills/4dorda/SKILL.md`). The same applies
+  to a **null entity attribute read into a `Variant`**: `$d:=$e.nullableDate`
+  raises (observed as error 58 under an error handler, which then silently
+  skips the rest of the branch) — only the comparison form
+  `$e.nullableDate=Null` is safe. Measured on 21.2 LTS (100695).
 * Large inline literals (long text, big `{}` / `[]` blocks) can fail
   silently: observed as the expression evaluating to Null once the source
   exceeds roughly 32 KB in compiled mode. Keep data in a file under
@@ -558,6 +562,8 @@ https://developer.4d.com/docs/Develop/processes
 | `OBJECT SET COORDINATES(*; name; left; top {; right; bottom})` | Absolute coordinates, not width / height (`skills/4dform/references/layout.md`) |
 | `OBJECT SET CSS CLASS` | Does not exist: use `OBJECT SET RGB COLORS`, `OBJECT SET FONT STYLE`, ... (`skills/4dcss/SKILL.md`) |
 | `OBJECT SET DISABLED` | Does not exist: a syntax error. Disable with `OBJECT SET ENABLED(*; "objectName"; False)` and re-enable with `True`. Measured on 21.2 LTS (100694). |
+| `OBJECT SET HIDDEN(*; name; hidden)` | Does not exist (the visibility property's command is `OBJECT SET VISIBLE(*; name; visible)`). The diagnostics are **context-dependent**: in a plain project method the line parses as a call to an unknown method and `tool4d-lsp-stdio validate` reports nothing, while the same line inside a form method is reported as `Syntax error` — so a validator run that only covers plain methods stays green. Measured on 21.2 LTS (100695). |
+| `ds.<Dataclass>.first()` | Not a dataclass function (`entitySelection.first()` is). Both `tool4d-lsp-stdio validate` and `Compile project` report warning 550.2 *The function or property first does not exist on type cs.<Name>* — note the compile still ends `success: true`, so the warning is easy to dismiss. Get the first entity with `$sel:=ds.X.all()` / `If ($sel.length>0)` / `$sel[0]`. Measured on 21.2 LTS (100695). |
 | `BLOB TO PICTURE(blob; picture {; codec})` | Codec is optional |
 | `Time string(time; format)` | One argument only. A format argument is not rejected until run time: `Time string($t; ISO time)` aborts with `[58] A ")" was expected.` |
 | `String(date; ISO date)` | `2026-11-26T00:00:00`, **not** `2026-11-26` -- the string carries a zero time as well |

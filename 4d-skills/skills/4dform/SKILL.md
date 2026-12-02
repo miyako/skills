@@ -592,6 +592,24 @@ Two traps, observed on 21.2 LTS (21.100694):
 `$names` also contains the page and canvas objects, so compare a required-name
 list against it rather than expecting an object count to match the form file.
 
+### Post-capture sanity check (catches "renders empty with no error")
+
+A capture alone does not prove the data is on screen. Some binding mistakes
+render a *plausible-looking but empty* form with **no error anywhere** —
+the canonical case is a list box without `"listboxType": "collection"`:
+schema validation passes, `FORM GET OBJECTS` finds the object, `On Load`
+assigns the entity selection, and the list still draws only headers and
+grid lines. Measure **ink density** (share of dark pixels) inside the
+object's area on the flattened screenshot and compare against an empty
+control region; a populated list has clearly more ink than the margin.
+This catches the class of defects that every other gate — schema
+validation, object-name checks, headless data tests — passes, and it works
+even when the agent cannot view images (stdlib Python over the PNG is
+enough). Flatten first: `FORM SCREENSHOT` PNGs carry alpha, and the raw
+RGB channels under semi-transparent areas are not the rendered colors.
+Also pin `"colorScheme": "light"` on the form when the host may run in
+macOS Dark mode, or every capture silently renders dark (21.2 LTS 100695).
+
 ## Output
 
 When reporting validation results, identify:
