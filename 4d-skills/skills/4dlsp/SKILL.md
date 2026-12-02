@@ -332,19 +332,17 @@ that writes `Data/Logs/<project>_errors.xml`): measured on 21.2 LTS
 (build 100695), `check-syntax` and `validate` both reported 0 diagnostics
 for code the IDE check flagged --
 
-* `If (Not(CONFIRM(...)))` and `If (DIALOG("Form")=1)` -- `CONFIRM` and
-  `DIALOG` **return nothing** (they set the `OK` system variable), so
-  using their "result" is a parameter-passing / comparison type error:
-  call the command on its own line, then test `OK`.
+* `If (Not(CONFIRM(...)))`, `If (DIALOG("Form")=1)` and `Not(OK)` --
+  `CONFIRM` and `DIALOG` return nothing and `OK` is a Longint
+  (`skills/4dlang/references/pitfalls.md`, the `CONFIRM(...)` row).
+* `throw("text")` -- the first parameter is an Integer (pitfalls,
+  `throw` row).
 * an interprocess variable used without an explicit declaration
   (`<>TestErrLog:=New collection()`) -- declare it once (`var <>TestErrLog :
   Collection` passes both checkers); declaring it in **two** methods is a
   redefinition (warning 520.19). Declaring it in each method that touches
   it is not the fix -- avoid the shared variable, or keep declarations in a
   single compiler declarations method.
-* `Not(OK)` after `CONFIRM`/`DIALOG` -- `OK` is a **Longint** system
-  variable, so it cannot be passed to `Not` ("the type of OK cannot be
-  changed from Longint to Boolean"); compare `If (OK=0)` instead.
 
 After an IDE Check Syntax (or before delivering), read
 `Data/Logs/<project>_errors.xml` as well: the LSP diagnostics alone can
@@ -373,24 +371,20 @@ the compiled build is loadable.
 ### Compiling headless with `Compile project` (measured, 21.2 LTS 100695)
 
 The `Compile project` command runs the full compiled-mode type checker
-from a startup method — no GUI, no error-file setting:
+from a startup method — no GUI, no error-file setting. The recipe is
+`skills/4dcli/SKILL.md`, "Compile Check" (tool4d, `--dataless`). On failure
+`$status.errors` is a collection of objects whose property set varies (no
+`.file` for project methods): dump each with `JSON Stringify($err)` instead
+of field access.
 
-```4d
-MESSAGES OFF  // the compiler's progress dialog aborts a tool4d run
-var $status : Object
-$status:=Compile project()
-// $status.success; on failure $status.errors is a collection of objects
-// whose property set varies (no .file for project methods) — dump each
-// with JSON Stringify($err) instead of field access
-```
-
-Drive it with the **full 4D binary**, not tool4d: tool4d intercepts the
-compiler's progress `MESSAGE` and aborts the method even under
-`MESSAGES OFF`. Write the verdict to a file (`File(...).setText(JSON
-Stringify($status; *))`) — the full binary does not reliably wire
-`LOG EVENT` to stdout — and kill the 4D process afterwards: `QUIT 4D`
-hangs in a `--startup-method` context and the instance keeps the data
-file locked, which then blocks every other headless run against that
+On one 21.2 LTS (100695) project tool4d intercepted the compiler's progress
+`MESSAGE` and aborted the method even under `MESSAGES OFF`; there, drive it
+with the **full 4D binary** (`4D --headless`) instead. With the full
+binary, write the verdict to a file (`File(...).setText(JSON
+Stringify($status; *))`) — it does not reliably wire `LOG EVENT` to
+stdout — and kill the process by its project path afterwards: in that run
+`QUIT 4D` hung (unlike under tool4d) and the instance kept the data file
+locked, which then blocks every other headless run against that
 data file. A full pass takes a few minutes. The gate catches what
 `validate`/`check-syntax` pass: `throw("text")`, `CONFIRM(...)#1` and
 similar compiled-mode type errors all report 0 diagnostics from the LSP
@@ -662,9 +656,9 @@ startup method or launch a 4D session just to check syntax.
 Running code is a different job, owned by the `4dcli` skill: executing a
 test method, rendering a form, or a full `Compile project` pass (which also
 reports typing errors across the whole project) needs `tool4d` or 4D — for
-`Compile project` specifically, only the full 4D binary works (tool4d
-aborts on the compiler's intercepted progress dialog; see "Compiling
-headless with `Compile project`" above). Some
+`Compile project`, fall back to the full 4D binary when tool4d aborts on the
+compiler's intercepted progress dialog (see "Compiling headless with
+`Compile project`" above). Some
 repositories ship their own wrapper script for that; use it for running
 tests there, and still use this skill for syntax checks.
 

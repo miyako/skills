@@ -120,7 +120,7 @@ text back.
 content — the area comes out black even though the on-screen window
 shows the page (and the offscreen render drives no load events either).
 Capture the real window with macOS `screencapture` instead — see
-`skills/4dcli/SKILL.md`, "Web areas are invisible to FORM SCREENSHOT".
+`skills/4dcli/SKILL.md`, "Web areas: capturing them".
 
 ## Post-save feedback: chain a second `$4d` call and close the dialog from it
 
@@ -158,16 +158,44 @@ same-process `CALL FORM($window; Formula(...))` refreshes another open
 form of that process (the formula runs in the target window's form
 context).
 
-## Driving a web area programmatically: call from a form event, not the opener
+## When WA commands work: after the first display, from the form's context
 
-`WA Evaluate JavaScript(*; area; ...)` executed from **plain method code**
-after `DIALOG(form; data; *)` opened the form can hang (empty result,
-process idle) — even with the form's window activated first. The same
-call from the form's own **event context** (an `On Timer` form event set
-up with `SET TIMER` in `On Load`) returns immediately. Two prerequisites:
+* **`WA OPEN URL` during `On Load` has no effect.** The area is not yet
+  displayed; the call returns without error and the area stays white for
+  the life of the form (assigning the `urlSource` variable in `On Load`
+  does not work either). Measured on 21.2 LTS with both engines.
+* **WA commands run from plain method code after `DIALOG(form; data; *)`
+  no-op or hang** (`WA Evaluate JavaScript` returns empty, the process
+  idles), even with the window activated first. See also
+  `skills/4dlang/references/pitfalls.md`, "Web areas".
 
-- declare `"onTimer"` in the form's `events` array — forgetting it makes
-  the timer silently never fire;
-- the process hosting the dialog must actually idle in its event loop
-  (the worker's method must END; `DELAY PROCESS` in it suspends event
-  delivery, so timers and queued `$4d` callbacks never run).
+Both have the same fix: issue the call from the form's own event context,
+after the first display cycle. Either set a timer in `On Load` and load or
+evaluate in `On Timer`:
+
+```4d
+// form method
+Case of
+	: (FORM Event.code=On Load)
+		SET TIMER(1)
+	: (FORM Event.code=On Timer)
+		SET TIMER(0)
+		WA OPEN URL(*; "chartArea"; Form.url)
+End case
+```
+
+(declare `"onTimer"` in the form's `events` array, or the timer silently
+never fires), or queue the call from the opener with `CALL FORM`, which
+also runs it in the form's context:
+
+```4d
+DIALOG("Answer"; $params; *)
+CALL FORM($window; Formula(AnswerLoadPage); *)  // AnswerLoadPage: WA OPEN URL(*; "webArea"; $url)
+```
+
+Either way the process hosting the dialog must idle in its event loop: the
+method that opened the dialog must **end**. While it runs (`DELAY PROCESS`,
+a polling loop), timers, `CALL FORM` tasks and queued `$4d` callbacks do
+not execute (`skills/4dstartup/SKILL.md`). Verified by window capture: the
+same form that stays blank with the `On Load` load renders fully with a
+deferred one.
