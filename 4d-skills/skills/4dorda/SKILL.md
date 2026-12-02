@@ -140,6 +140,17 @@ For each ($g; $guests)
 End for each
 ```
 
+The empty text is not a special case you can skip: assigning `""` to a text
+attribute and saving stores **NULL**, and the value comes back Null after a
+reload (`$e.title=""` in memory, `Null` once it round-trips through the data
+file — matches FileMaker dumps, where empty fields are simply absent keys).
+Every display path needs the Null guard (`NzText`-style helper). Beware the
+entity cache when verifying this: `ds.X.all().first()` right after a save can
+return the *same* entity object with the in-memory value, so a read-back that
+looks non-Null proves nothing about the disk — `ds.X.get($id)` on a fresh
+process (or after `CLEAR ENTITY SELECTION`) does. Measured on 21.2 LTS
+(100695).
+
 ## Saving and Dropping
 
 `.save()`, `.drop()` and `.lock()` return a status object; locking and stamp
@@ -151,6 +162,13 @@ If (Not($status.success))
 	// $status.status is a dk status ... constant, $status.statusText a label
 End if
 ```
+
+This is the **entity** method. The entity-selection variant
+`ds.X.all().drop()` returns the (now-deleted) entity selection, not a status
+object — reading `.success` on it raises `[1500] The "success" attribute
+cannot be found in the "X" dataclass`. Wipe-all tables in a seed/test method
+with plain `ds.X.all().drop()` calls and assert emptiness afterwards
+(`ds.X.all().length=0`). Measured on 21.2 LTS (100695).
 
 * **Optimistic locking** (default): `save()` fails with
   `dk status stamp has changed` when another process saved the entity after

@@ -73,10 +73,30 @@ strip the range (keep only code points outside U+E000–U+F8FF) or seeded
 records will not string-compare equal to the literals you see on screen.
 Observed with app0138 (簡易プロジェクト管理) on 21.2-era fmptools.
 
+A `.fmp12` is a zip container whose member names may be **Shift-JIS
+encoded**; `unzip` then fails with `Illegal byte sequence` on macOS. Extract
+with Python's `zipfile` and re-decode the stored names:
+
+```python
+import zipfile
+with zipfile.ZipFile("不動産管理.fmp12") as z:
+    for info in z.infolist():
+        name = info.filename.encode("cp437").decode("shift-jis")
+        z.extract(info, "extracted")  # write under your own ASCII-safe name
+```
+
+The Claris sample applications this skillset ports live under
+`https://content.claris.com/jpapps/<NNNN>` (e.g. app0126 at
+`https://content.claris.com/jpapps/0126`); the download delivers the source
+as `app<NNNN>.bin`, which is the `.fmp12` under a generic name -- copy it to
+a `.fmp12` name before dumping.
+
 ## Usage
 
 ```sh
 # JSON: a list of tables, each {name, columns: [{name}, ...], values: [...]}
+# where each row of `values` is a keyed object {column: value} -- iterate
+# the object's keys, never assume positional arrays aligned with `columns`.
 tools/4dfmp12/fmp2json "Source/HACCP管理.fmp12" /tmp/fmp.json
 
 # SQLite: queryable with the sqlite3 CLI
