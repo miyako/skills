@@ -334,6 +334,34 @@ A cheap smoke test without the GUI: open the project headlessly in
 compiled mode (`tool4d --opening-mode=compiled`); it only starts when
 the compiled build is loadable.
 
+### Compiling headless with `Compile project` (measured, 21.2 LTS 100695)
+
+The `Compile project` command runs the full compiled-mode type checker
+from a startup method — no GUI, no error-file setting:
+
+```4d
+MESSAGES OFF  // the compiler's progress dialog aborts a tool4d run
+var $status : Object
+$status:=Compile project()
+// $status.success; on failure $status.errors is a collection of objects
+// whose property set varies (no .file for project methods) — dump each
+// with JSON Stringify($err) instead of field access
+```
+
+Drive it with the **full 4D binary**, not tool4d: tool4d intercepts the
+compiler's progress `MESSAGE` and aborts the method even under
+`MESSAGES OFF`. Write the verdict to a file (`File(...).setText(JSON
+Stringify($status; *))`) — the full binary does not reliably wire
+`LOG EVENT` to stdout — and kill the 4D process afterwards: `QUIT 4D`
+hangs in a `--startup-method` context and the instance keeps the data
+file locked, which then blocks every other headless run against that
+data file. A full pass takes a few minutes. The gate catches what
+`validate`/`check-syntax` pass: `throw("text")`, `CONFIRM(...)#1` and
+similar compiled-mode type errors all report 0 diagnostics from the LSP
+but fail `Compile project` with タイプが一致しません. Validate the gate
+itself with a negative control (reintroduce a known-bad line, expect
+`success: false`) before trusting clean results.
+
 ## Diagnostics scope
 
 `--diagnostics-scope <document|workspace>` controls how much of the
@@ -597,7 +625,10 @@ startup method or launch a 4D session just to check syntax.
 
 Running code is a different job, owned by the `4dcli` skill: executing a
 test method, rendering a form, or a full `Compile project` pass (which also
-reports typing errors across the whole project) needs `tool4d` or 4D. Some
+reports typing errors across the whole project) needs `tool4d` or 4D — for
+`Compile project` specifically, only the full 4D binary works (tool4d
+aborts on the compiler's intercepted progress dialog; see "Compiling
+headless with `Compile project`" above). Some
 repositories ship their own wrapper script for that; use it for running
 tests there, and still use this skill for syntax checks.
 
