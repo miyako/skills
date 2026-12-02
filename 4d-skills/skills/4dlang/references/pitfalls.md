@@ -193,6 +193,10 @@ and to reading properties inside a preemptive process.
 
 ## Value Types, Null and Guards
 
+* `Null` takes no parameters: `Null($x)` raises `[58] A ")" was expected` at
+  run time and the analyzer does not flag it. Test with `Value type($x)=Is null`
+  or the `$x#Null` guard below; prefer capability checks (`$file.exists`) over
+  null probes. Measured on 21.2 LTS (100694).
 * `String($o.key)` on a property that holds **Null** (for example a JSON
   `null` from a CLI envelope: `{"stage": null}`) returns the text `"null"`,
   not `""`. A guard such as `If (String($e.stage)#"")` is always true and
@@ -532,6 +536,7 @@ https://developer.4d.com/docs/Develop/processes
 | `Floor(x)` / `Integer(x)` | **Neither is a 4D command.** Both parse as calls to a project method of that name, so `tool4d-lsp-stdio validate` reports a bare `Syntax error` on the line (hover finds nothing), and a GUI run stops on a modal error dialog. Truncation toward zero is `Int($x)` — for positive amounts (yen totals, fee rounding) this equals floor; round half away from zero with `Round($x; 0)`. Round down to a step with `Int($x/step)*step`. Measured on 21.2 LTS (100695). |
 | `Open document(path)` as a statement | It is a function: `This function has been called as a procedure.` Assign or discard the result (`$opened:=String(Open document($path))`). |
 | `CONFIRM(...)` / `DIALOG(...)` as a function, `Not(OK)` | Both are procedures: they return nothing and report the choice in the `OK` system variable (`1` = OK / accepted). Call the command on its own line, then test `If (OK=1)` / `If (OK#1)`. `OK` is a **Longint**, so `Not(OK)` fails IDE Check Syntax (「変数"OK"のタイプは 倍長整数 から ブール に変更できません」). `If (Not(CONFIRM(...)))`, `$b:=Confirm(…)` and `If (DIALOG("Form")=1)` all pass `tool4d-lsp-stdio validate`/`check-syntax` with 0 diagnostics (21.2 LTS 100694/100695, 21 R5 100189) and fail only the IDE Check Syntax or `Compile project`; at runtime the guard evaluates nothing, so Cancel still takes the OK path (it shipped that way in two ports, caught in review). The title order is OK first, then Cancel: `CONFIRM($msg; "Cancel"; "Title")` labels the OK button "Cancel". Under tool4d the call does not display: it is HDLS-forbidden, execution continues and `OK` reads `0`, so a headless run exercises the cancel branch (`skills/4dcli/SKILL.md`, "Dialog commands under tool4d are forbidden, not skipped"). developer.4d.com/docs/commands/confirm. |
+| Destructive `CONFIRM` button order | The optional parameters customize button **text** only; the OK button always carries the default-button property, but its **position is platform dependent** (opposite on Windows), so never rely on position. For a destructive action put the safe action on the OK/default button and the destructive action on the cancel button, then branch on the cancel choice — Enter/Return then always lands on the safe action on every platform: `CONFIRM("点検を破棄しますか？"; "キャンセル"; "破棄")` then `If (OK=0)` → the 破棄 (destructive) branch. Measured on 21.2 LTS (100694). |
 | `For each ($v; $array)` | `For each` accepts a collection or an object only; an array from `ARRAY TEXT` / `OB GET PROPERTY NAMES` fails at runtime with `"For each" statement expects a collection or an object`. Use `OB Keys($object)` for property names. |
 | `For each ($t : Text; $nested)` | The loop variable's declared type must accept the **items**: iterating a nested collection — e.g. a collection whose items are themselves collections of `{type, value}` pairs — into a Text variable hangs the form process under a local `ON ERR CALL` handler and raises `[54] Argument types are incompatible` without one (tool4d 21.2 LTS 100694 reproduces the error headlessly). Declare the loop variable as `Collection` and iterate the inner pairs with an `Object` variable. A `.length` assertion passes while the iteration fails — assert structure, not just cardinality. |
 | Restoring an error handler | `ON ERR CALL($previous; ek local)` restores nothing if `$previous` was never assigned: an empty text removes the handler. Capture it first, `$previous:=Method called on error(ek local)`, then install yours. The analyzer reports no diagnostic for an unassigned `$previous`. Found by code review, not a measured run. |
@@ -553,6 +558,7 @@ https://developer.4d.com/docs/Develop/processes
 | `OBJECT SET TITLE(*; name; title)` | Static text and button labels (not `OBJECT SET VALUE`) |
 | `OBJECT SET COORDINATES(*; name; left; top {; right; bottom})` | Absolute coordinates, not width / height (`skills/4dform/references/layout.md`) |
 | `OBJECT SET CSS CLASS` | Does not exist: use `OBJECT SET RGB COLORS`, `OBJECT SET FONT STYLE`, ... (`skills/4dcss/SKILL.md`) |
+| `OBJECT SET DISABLED` | Does not exist: a syntax error. Disable with `OBJECT SET ENABLED(*; "objectName"; False)` and re-enable with `True`. Measured on 21.2 LTS (100694). |
 | `BLOB TO PICTURE(blob; picture {; codec})` | Codec is optional |
 | `Time string(time; format)` | One argument only. A format argument is not rejected until run time: `Time string($t; ISO time)` aborts with `[58] A ")" was expected.` |
 | `String(date; ISO date)` | `2026-11-26T00:00:00`, **not** `2026-11-26` -- the string carries a zero time as well |
