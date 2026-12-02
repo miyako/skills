@@ -566,10 +566,18 @@ server and an ORDA bridge (miyako/tabularis-4d).
   references. When the condition comes from outside (a client, an HTTP
   request), refuse `:`, `<<`, `{` (ODBC escapes such as `{fn …}`), `;` and
   comments outside `'strings'` and `[identifiers]` before running it.
-* **`IN (subquery)` returns wrong rows** in 21.2, through the SQL server and
-  `QUERY BY SQL` alike: `ID IN (SELECT customerID FROM Orders WHERE ID = 25)`
-  returned record 1, not 25. A scalar subquery
-  (`ID = (SELECT MAX(customerID) FROM Orders)`) is correct.
+* **`IN (subquery)` over a Cluster B-tree column returns the first record** in
+  21.2. When the column the subquery selects has a Cluster B-tree index
+  (catalog `index type="3"`, `Cluster BTree index`),
+  `x IN (SELECT col FROM T WHERE …)` returns only the outer table's first
+  record for any non-empty subquery, and `NOT IN` returns all records but the
+  first, silently. It's the same through `QUERY BY SQL`, `SQL EXECUTE` and the SQL
+  server. With no index, a standard B-tree (type 1) or type 7 the result is
+  correct, and so are `= ANY (subquery)` and a correlated `EXISTS`; use those.
+  Relations and the "foreign key" option play no part: a relation field without
+  an index is fine, and an indexed field outside any relation fails. A
+  non-unique index created through the structure editor or catalog may well be
+  a cluster index; check `type` in `catalog.4DCatalog`.
 * **4D SQL dialect:** identifiers only as `[name]` (`"name"` and `` `name` ``
   fail to parse, and there is no escape for `]`); dates and times as strings
   (`'2024-01-02'`, `'08:30:00'`); booleans `TRUE`/`FALSE` in `SET`/`VALUES`;
