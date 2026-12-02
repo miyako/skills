@@ -734,8 +734,7 @@ project's capture drove its own web area, this project's areas rendered
 blank and every `WA GET URL` / `WA GET PAGE CONTENT LOADED` /
 `WA EXECUTE JAVASCRIPT FUNCTION` call hung the process. Before testing web
 areas, check `ps ax` for other 4D GUI sessions and wait them out; never kill
-another session's processes. Cleanup after killed runs: "Further measured
-print-layer behaviour" below (CEF helpers and caches).
+another session's processes. Cleanup after killed runs: "Contracts" below (CEF helpers and caches).
 
 ### Exit Behavior
 
@@ -1922,7 +1921,7 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   `tool4d` run against it pops an interception dialog
   (`Intercepted 4D Dialog: [MESSAGE]`) and exits 1 with no test output (a
   second **GUI** 4D on the same project instead exits 0 silently; see
-  "Further measured print-layer behaviour"). Copy
+  "Contracts"). Copy
   the whole project (`cp -R Project /tmp/scratch`) and run against the copy.
 * `[-10508] Project method not found` for a method that exists: check that
   the `.4DProject` file sits at `Project/{Name}.4DProject`, not inside
