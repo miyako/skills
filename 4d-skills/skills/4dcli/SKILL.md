@@ -519,7 +519,7 @@ Do not install tool4d globally and do not modify the user's PATH.
 | `--dataless` | No data file. Use whenever the project may be open elsewhere, to avoid lock conflicts |
 | `--data` | Path to the data file (`.4DD`) to open |
 | `--create-data` | With `--data`: create the data file if it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found` |
-| `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`) |
+| `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`). It is **not** a positional parameter of the startup method -- `#DECLARE($spec : Text)` leaves `$1` empty (Pattern 3) |
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
 | `--skip-onstartup` | Do not run the `On Startup` database method (which typically opens windows) before `--startup-method`. Without it, tool4d **and** full 4D run both: a start method called from `On Startup` and from the test method runs twice (`skills/4dstartup/SKILL.md`, "Why the check runs in the worker") |
 
@@ -1212,8 +1212,21 @@ Further measured print-layer behaviour on the same host:
   the shared `~/Library/Application Support/4D` preferences and CEF
   caches, which produces the same hang-on-random-dialog symptoms even
   when every process is healthy -- give each capture a retry loop and
-  verify the output file exists instead of trusting the exit code.
+  verify the output file exists instead of trusting the exit code. Delete
+  the target first (`rm -f out.png`): an existence check is true for a
+  stale file a previous attempt already wrote, and a retry loop then
+  reports success without a fresh capture.
   Measured on 21.2 LTS (100691).
+- A second 4D instance pointed at the **same project and data file** while
+  one is still running does not fail loudly: the new process exits
+  **instantly with exit code 0, no output and no window**. This reads as a
+  healthy no-op and silently skips the whole run. Before concluding
+  anything about the method, check for a leftover process holding the
+  project (`ps aux | grep "MacOS/4D"`, matched on your project path), kill
+  it, and retry. Note also that the PID you hold in the shell is the
+  launcher's, not the binary's: `winid <bash-pid>` shows zero windows
+  because the real `MacOS/4D` process is a child of it. Measured on
+  21.2 LTS (100691).
 - The `Form` object does not exist in a `--startup-method` context (assigning
   `Form.xxx` fails with error -10701). To exercise form-coupled logic from the
   command line, `FORM LOAD` the form first, which creates a `Form` context.
@@ -1480,6 +1493,11 @@ bundled `run_project_form` is this pattern parameterised with
 ```
 
 ### Pattern 3: Parameterized with `--user-param`
+
+The value is **not** delivered as a positional parameter: a startup method
+declared `#DECLARE($spec : Text)` finds `$1` empty at runtime, and a guard
+that quits on empty input then exits silently with no diagnostic. Read the
+value back with `Get database parameter` as shown.
 
 ```4d
 var $userParamValue : Text
