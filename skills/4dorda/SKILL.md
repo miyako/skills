@@ -99,6 +99,10 @@ var $status : Object:=$new.save()
   raises `Unknown member method` (-10729) at **runtime only** -- the static
   `checkSyntax` pass reports no diagnostic for it (measured on 21.2 LTS
   build 21.100691).
+* The same trap catches `.count()`: a DataClass has **`getCount()`**, not
+  `.count()` (that member belongs to entity selections and collections).
+  `$ds.問診票.count()` raises -10729 at runtime while the LSP shows only a
+  550.2 warning that is easy to dismiss. Measured on 21.2 LTS (100695).
 
 ## Null Safety
 
