@@ -102,7 +102,8 @@ The JSON to start from is the "Starting Skeleton" in
 
 - **`detailScreen`**: a detail form for screen display (used for both project forms and table input forms).
 - **`listScreen`**: a list form for screen display (used for table output forms). Includes markers (`markerHeader`, `markerBody`) to define header/body row heights.
-- **`detailPrinter`** / **`listPrinter`**: printer forms (table input/output forms used for printing).
+- **`detailPrinter`** / **`listPrinter`**: printer forms (table input/output forms used for printing). `"print"` is not a valid `destination` value (schema error).
+- **`colorScheme`**: set `"light"` (or `"dark"`) to pin the form; the default follows the OS, so on a dark-mode desktop a form whose static objects keep fixed light colours renders with a dark list box / mixed theme that looks broken. Pinning one value on every form of a demo keeps captures and screenshots consistent.
 
 ### Markers (print areas)
 
