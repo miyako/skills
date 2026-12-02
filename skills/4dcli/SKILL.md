@@ -539,6 +539,15 @@ recreates it): point `--data` at the wanted path and add `--create-data`, and
 tool4d creates the data file before running the startup method. Measured on
 21 R5 (100189).
 
+The CLI parser rejects macOS app-style flags: passing
+`-AppleInterfaceStyle Light` to the `4D` binary fails with
+`error: unknown option 'A'` (verified 21 R5 build 100189), and there is no
+flag to force a light or dark appearance. Which theme a capture shows is
+decided by the OS appearance at launch -- check
+`defaults read -g AppleInterfaceStyle` (`Dark` or unset = light) before
+claiming a capture is light mode; dark captures of a light-styled form are
+the expected result on a dark-mode Mac, not a rendering bug.
+
 ## Path Arguments
 
 One invocation carries three different path spellings, and 4D converts none
@@ -922,6 +931,23 @@ method in a scratch copy of the project when it should not be committed.
 This catches what `4dlsp` misses (undeclared variables, form-method
 parameters; see "The compiler also finds defects interpretation forgives").
 
+Two defect shapes from one interpreted-only HDI demo (21 R5, 110 errors
+-> 0), both invisible in interpreted runs and only partly visible to
+`4dlsp`:
+
+* **Form variables referenced by object `dataSource` need a `Compiler*`
+  method.** `var vtPaddingTop : Integer` inside the form method does not
+  satisfy the compiler ("variable not clearly defined in method
+  (Compiler...)"): in compiled mode a `var` in a method is local to that
+  method, while object methods and `dataSource` bindings read the process
+  variable of the same name. Declare every such variable once in
+  `Compiler_Methods.4dm` (invisible attribute); interpreted behaviour is
+  unchanged because `Compiler_Methods` never executes.
+* **Variable names collide case-insensitively with table names.** A local
+  `var Infos : Collection` next to an `INFO` table compiled as five
+  "variable INFOS not defined" errors -- the compiler resolves `Infos`
+  to the table. Rename the variable (`$infos`) rather than the table.
+
 ## Compiling with a Component Dependency
 
 A host project that calls `cs.<ComponentName>.<Class>` needs the component
@@ -1142,6 +1168,15 @@ applies to it too):
   choice where it works -- it is platform independent and sandboxed.
 * A page number below 1 is clamped to 1.
 * The parent directory of the output path is created if missing.
+* **A factory of `""` captures less than the real app shows.** Forms in
+  the splash/version-gate pattern hide their labels when the matching
+  `Form` properties are Null (`If (Form.info=Null) OBJECT SET VISIBLE(...;
+  False)`), so `dialog_screenshot_with_data` with the default `{}` data
+  captures a near-empty window that looks like a rendering bug. Write a
+  throw-away factory method that returns the same object the real caller
+  passes (title, info, blog, minimumVersion for the HDI splash pattern)
+  and pass its name as the fourth segment. Install it only in the scratch
+  copy unless the project should keep it.
 
 The other three entry points -- `project_form_to_image`,
 `print_form_to_file` and `run_project_form` (which needs `4D`, see the
@@ -1815,6 +1850,17 @@ button, that tab captions and status lines resolved from XLIFF, and that
 no `Syntax Error` dialog is stacked in front of the form (a dialog appears
 as its own window in `winid`'s list before you even capture). Compile both
 helpers once per host; they have no dependencies beyond the OS.
+
+For label-level truncation checks, OCR each label's own rectangle instead
+of the full page: crop the object's bounding box from the form JSON
+coordinates (small text benefits from a 3x Lanczos upscale before the
+request), then compare the recognised text with the expected `:xliff:`
+string. Full-page OCR of an 11 px label can still return the complete
+text while hiding a one-glyph loss; per-rect OCR makes the comparison
+mechanical (character-count and tail match), and a truncated label shows
+up as a short read (e.g. `テキストエリ` for `テキストエリア`). Skip
+multi-line paragraph objects (they wrap legitimately) and judge those by
+full-page OCR instead.
 
 ## Tool Dependencies
 
