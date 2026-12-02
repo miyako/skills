@@ -230,6 +230,15 @@ that form rendering is impossible. The PNG may carry partial transparency
 (dark-appearance artifact); flatten it before use. Measured on 21.2 LTS
 (100694).
 
+A capture of a **live** form that comes back absurdly tall (thousands of px
+for a fixed-size form, real content only in the top band) is usually not a
+`FORM SCREENSHOT` bug: it is the signature of load-time geometry code
+corrupting the form render -- see
+`skills/4dlang/references/pitfalls.md`, "Form Rendering at Load Time"
+(`OBJECT SET COORDINATES` in `On Load`, measured on 21.2 LTS 100695). The
+window-id capture (`screencapture -l<WID>`) shows the same corruption, so
+the tooling is innocent.
+
 Earlier builds, including 21.1 LTS, had a bug that caused
 `FORM SCREENSHOT` to crash (segfault) or silently produce blank or
 incorrect output for certain picture formats (SVG, WEBP), and failed to
@@ -1854,6 +1863,20 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   SIGKILL (or `QUIT 4D` while a worker is still writing) loses them. When a
   run must prove a worker's progress, have the worker write to a file with
   `File(...).setText(...)` instead of relying on stdout ordering.
+* A GUI run that produces **no output and no artifact** may be stuck behind
+  a modal system dialog, not a code defect: macOS shows
+  `"4D" would like to access files in "..."` (TCC) when the project or data
+  file lives in a protected folder (`~/Downloads`, `~/Documents`,
+  `~/Desktop`) and the prompt blocks the whole startup sequence --
+  `On Startup` and `--startup-method` never run. Diagnose with
+  `screencapture -x` + OCR (or look at the screen): the fix is a human click
+  on **Allow**, after which the same command line works. If no human is
+  available, copy the whole project (`Project/`, `Resources/`, `Data/`) to a
+  scratch directory outside the protected folders -- `/tmp` is not
+  TCC-guarded -- and run the identical command line from there; the prompt
+  never appears. Measured on 21.2 LTS (100695), macOS 26: a project under
+  `~/Downloads` hung windowless on every launch; the same project under
+  `/tmp` opened and captured immediately.
 * Omit `--dataless` (see "Flags") only when a test must read or write records, and run
   it on a copy of the data file.
 * A run that opens the data file can rewrite it even when the method only

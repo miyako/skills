@@ -56,7 +56,9 @@ cp fmp2json fmp2sqlite ../<project>/tools/4dfmp12/
 Note that fmptools extracts
 tables only: pictures stored in container fields are not exported (their
 blocks can be reassembled from the file's fragments, but there is no
-supported CLI for it).
+supported CLI for it -- see
+[references/container-pictures.md](references/container-pictures.md) for a
+worked reassembly recipe).
 
 The surveyed `.fmp12` usually belongs to the upstream author or the client.
 Keep it out of the published repository -- add its directory to the
