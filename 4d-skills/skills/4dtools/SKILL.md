@@ -40,16 +40,29 @@ submodule (upstream `evanmiller/fmptools`, static yajl/sqlite3/iconv), so
 the released binaries are self-contained. Windows builds use the MSYS2
 MinGW-w64 toolchain and are x64-only.
 
-> **Release gap (verified 2026-12-01):** the latest published release
-> (`v0.1.0`) does **not** include the `fmp2json` / `fmp2sqlite` assets, even
-> though this list and the `4dfmp12` skill reference them. Until a release
-> ships them, source the binaries from a checkout that vendored them earlier
-> (e.g. a previous port's `tools/4dfmp12/`) or build them from the pinned
-> `vendor/fmptools` submodule. Confirm asset presence before provisioning:
+> **Release gap (verified 2026-12-02):** resolved as of `v0.1.1`. The
+> latest published release now ships the full asset list -- `fmp2json`,
+> `fmp2sqlite`, `fourdform`, `xmllint`, `xsltproc`, `boon`, `jq`, the
+> `4d-language-*` / `4d-catalog-diagram` / `tool4d-lsp-stdio` builds --
+> plus a `SHA256SUMS` manifest. (The gap was real on `v0.1.0`, verified
+> 2026-12-01; keep the check below in your routine, it is cheap.)
+> Confirm asset presence before provisioning:
 >
 > ```sh
 > curl -s https://api.github.com/repos/miyako/skills/releases/latest \
 >   | grep -o '"name": "[^"]*fmp2[^"]*"'
+> ```
+>
+> Unauthenticated `curl` to `api.github.com` rate-limits quickly (HTTP
+> 403) and `provision_fourdform.py` fails with `HTTP Error 403: rate
+> limit exceeded` before it downloads anything. When that happens,
+> download the asset with an authenticated client instead and extract it
+> manually (the archive contains the bare executable):
+>
+> ```sh
+> gh release download v0.1.1 -R miyako/skills \
+>   -p "fourdform-macos-arm64.tar.xz" -O /tmp/fourdform.tar.xz
+> tar xf /tmp/fourdform.tar.xz -C tools/4dform/
 > ```
 
 These tools are implementation dependencies of the 4D skills. They are not
