@@ -189,6 +189,33 @@ OpenSecondWindow({filter: "failures"})
 Reserve `CALL WORKER` for what it was designed for: one owner process per
 window, chosen **before** any dialog is displayed.
 
+## `--startup-method` runs in process 1
+
+When a project is launched with `--startup-method=<method>` (GUI 4D, no
+`--skip-onstartup`), the startup method executes **in process 1 itself** —
+the same process `On Startup` ran in (`Current process` logs `1`;
+measured on 21.2 LTS 100695). Two consequences:
+
+* The start task that `On Startup` queued with
+  `CALL WORKER(1; Current method name; {})` is **starved** behind the
+  startup method: process 1 never goes idle while the method runs, so the
+  main window never opens and a window search loops forever. A
+  smoke-test/screenshot endpoint that needs the real startup window should
+  call the start method directly — `Start(New object())` — which opens the
+  window in process 1, which is also the window's own process a `WINDOW
+  LIST` search needs. `Start`'s already-open check makes the starved task
+  harmless when it eventually runs.
+* `CALL WORKER(1; ...)` **from process 1** is a self-queue: the task is
+  appended behind the running code and never executes before `QUIT 4D`.
+  The instrumented symptom is a log line after the call but never the
+  callee's first line.
+
+Related delivery rule: a `CALL FORM` task is executed only when the target
+process goes idle. A `DELAY PROCESS` wait loop *after* `CALL FORM` starves
+the posted task forever — return from the method instead and let the
+posted formula (which writes the artifact and calls `QUIT 4D`) finish the
+run.
+
 ## Hub Start Screen
 
 When the first window is a hub (tiles that open several demos) rather than

@@ -125,6 +125,18 @@ Measured on 21.2 LTS (100695).
 | `contextMenu` | Context Menu | — | inp, web, wp, lst (via lbc) | `OBJECT Get context menu` | `OBJECT SET CONTEXT MENU` |
 | `showSelection` | Show Selection | — | inp, wp | — | — |
 
+**`focusable: false` is the primary tool for "a click must not steal
+focus".** The button still receives On Clicked, but the keyboard focus
+stays where it was — a list box keeps arrow-key row navigation after the
+click, and an `EDIT ITEM` cell opened from the button's method is not at
+risk. There is no programmatic focus setter to fall back on except
+`GOTO OBJECT(*; "objectName")` (`Focus object` is a getter — see
+`skills/4dlang/references/pitfalls.md`, "Command Signatures Often Guessed
+Wrong"), so declare the behaviour in the form rather than repairing it in
+code. The deliberate exception is a repeat-click control (stepper, +/−
+button): there focus staying on the control is what makes rapid clicking
+work, so leave it focusable. Measured on 21.2 LTS (100695).
+
 ## Format
 
 | JSON Key | Doc Name | CSS Name | Applicable Types | Getter | Setter |

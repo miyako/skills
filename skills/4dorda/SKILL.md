@@ -112,6 +112,15 @@ var $status : Object:=$new.save()
   `$ds.問診票.count()` raises -10729 at runtime while the LSP shows only a
   550.2 warning that is easy to dismiss. Measured on 21.2 LTS (100695).
 
+* `indexOf` is an **entity** method, not a selection method: the receiver
+  is the entity and the argument the selection —
+  `$menu.indexOf(Form.menus)` is the 0-based position of the entity in the
+  selection (add 1 for `LISTBOX SELECT ROW` / `EDIT ITEM` row positions).
+  And on sizes: `EntitySelection.length` is the number of entities, while
+  `.count()` is the non-null-value counting overload and **requires an
+  attribute argument** — the LSP does not flag the arity mistake.
+  Measured on 21.2 LTS (100695).
+
 ## Null Safety
 
 An attribute that was never set is **Null** unless the field has
@@ -190,6 +199,30 @@ cannot be found in the "X" dataclass`. Wipe-all tables in a seed/test method
 with plain `ds.X.all().drop()` calls and assert emptiness afterwards
 (`ds.X.all().length=0`). Measured on 21.2 LTS (100695).
 
+* **Entity selections are shareable (non-alterable) by default**: the
+  selections `query()` / `all()` / a relation return refuse in-place edits —
+  `.add()` raises `1637 このエンティティセレクションは変更できません` (This
+  entity selection cannot be altered). To grow a selection that backs a
+  list box, make it alterable once where it is built
+  (`ds.Orders.query(...).orderBy(...).copy()`) and keep it inside the
+  process that owns the form; `.or(entity)` also works but returns a NEW
+  selection, and assigning it back to the dataSource property re-renders
+  the list and wipes the current-row highlight — prefer `.add()` on an
+  alterable selection. Measured on 21.2 LTS (100695).
+* **`reload()` before `save()` on a long-held entity.** An entity loaded
+  at startup and saved much later (or after other code saved the same
+  record) fails with `dk status stamp has changed` even though nothing
+  "concurrent" is running — earlier saves in the same session advanced the
+  stamp. `$e.reload()` immediately before `$e.save()` makes the held
+  entity saveable; it also refreshes attributes another process changed.
+  Measured on 21.2 LTS (100695).
+* **A relation with `integrity="reject"` refuses `drop()` of a referenced
+  parent at the datastore level** — no status object you can branch on
+  gracefully in the UI: the drop fails and the error surfaces as a dialog
+  in GUI mode. This holds even when child rows keep only snapshot columns
+  (a copied name/price), because the *relation* is what is checked, not
+  the values. Check `$parent.childSelection.length>0` and refuse in the UI
+  before calling `drop()`. Measured on 21.2 LTS (100695).
 * **Optimistic locking** (default): `save()` fails with
   `dk status stamp has changed` when another process saved the entity after
   it was loaded.
@@ -200,6 +233,35 @@ with plain `ds.X.all().drop()` calls and assert emptiness afterwards
   another process holds the lock. Call `.unlock()` as many times as
   `.lock()`; a lock is also released when no reference to the entity remains
   in memory.
+* **Dropping a 1-to-N relation's children stales the parent's stamp.**
+  After `$parent.childSelection.drop()` the parent entity object in memory
+  no longer matches the table (its optimistic-lock stamp has advanced), so
+  a following `$parent.drop()` fails with
+  `Given stamp does not match current one for record# N` /
+  `Cannot delete record` — reported in the log, swallowed by the ignored
+  status. `reload()` the parent **after** the child drop, before dropping
+  it:
+
+  ```4d
+  For each ($created; $createdOrders)
+      $created.orderItems.drop()
+      $created.reload()
+      $created.drop()
+  End for each
+  ```
+
+  The reload-before-children order still fails. Found in a test harness
+  whose cleanup silently left rows behind, so the next run failed on the
+  unique index ("Duplicated key") with no visible connection to the
+  previous run. Measured on 21.2 LTS (100695).
+* **`EntitySelection.drop()` returns the entity selection, not a status.**
+  `JSON Stringify($sel.drop())` is `"[object EntityCollection]"`. Reading
+  `.success` on the result therefore raises
+  `[1500] The "success" attribute cannot be found in The "<Dataclass>" dataclass`
+  — attribute access on a selection resolves against the dataclass, which
+  makes the error name an unrelated table. Only `entity.drop()` (and
+  `save()`/`lock()`) return a status object. Measured on 21.2 LTS
+  (100695).
 
 ### Save only on confirmation
 
