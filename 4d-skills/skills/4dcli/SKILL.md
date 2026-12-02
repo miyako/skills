@@ -680,6 +680,47 @@ remains unverified. The same caveat applies to `POST EVENT`: use the
 6-argument signature `POST EVENT(what; message; when; mouseX; mouseY;
 modifiers {; process})` -- the shorter historical form raises error 59.
 
+### Web areas: loading a page and capturing it
+
+Three chokepoints hit while porting a FileMaker Web Viewer to a form web
+area (21.2 LTS, both `embedded` CEF and `system` engines):
+
+* **`WA OPEN URL` during `On Load` has no effect.** The area is not yet
+  displayed when `On Load` runs; the call returns without error and the
+  area stays white for the life of the form. Assigning the area's
+  `urlSource` variable in `On Load` did not work either. Load the page
+  *after* the first display cycle: with the non-modal `DIALOG(form; data; *)`
+  pattern, the opener queues the load into the form process --
+
+  ```4d
+  DIALOG("Answer"; $params; *)
+  CALL FORM($window; Formula(DELAY PROCESS(Current process; 60)); *)
+  CALL FORM($window; Formula(AnswerLoadPage); *)
+  ```
+
+  where `AnswerLoadPage` runs `WA OPEN URL(*; "webArea"; $url)`. Verified
+  by screen capture: the same form that stays blank with the `On Load`
+  load renders fully with the queued load.
+
+* **`FORM SCREENSHOT` never composites web area content** -- with either
+  engine the captured buffer shows the 4D-drawn objects (background,
+  buttons) but the area itself is blank, even minutes after the page has
+  painted. To capture a form with a web area, screenshot the live window:
+  find the window ID with a `CGWindowListCopyWindowInfo` helper matched by
+  exact title (several 4D processes may be running), then
+  `screencapture -x -l <windowID> out.png`. The capture is Retina 2x and
+  includes the window shadow; crop to the window rect before comparing
+  with `FORM SCREENSHOT` output of web-free forms.
+
+* **Concurrent 4D GUI sessions contend for the CEF cache.** Every running
+  4D process spawns `4D Helper` children against
+  `~/Library/Application Support/4D/CEF139_cache*`. While another
+  project's capture was driving its own web area, this project's areas
+  rendered blank and every `WA GET URL` / `WA GET PAGE CONTENT LOADED` /
+  `WA EXECUTE JAVASCRIPT FUNCTION` call hung the process (SIGKILL
+  required). Before testing web areas, check `ps ax` for other 4D GUI
+  sessions and wait them out; never kill another session's processes.
+
 ### Exit Behavior
 
 * **PASS**: stdout contains `PASS`, exit code 0.

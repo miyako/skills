@@ -619,6 +619,13 @@ server and an ORDA bridge (miyako/tabularis-4d).
   for a syntax problem instead of a naming one. Rename the method
   (`CaptureTrace`, `LogTrace`, …) and update the call sites. Measured on
   21.2 LTS (100691).
+* `BASE64 ENCODE` has **no function form**. `Base64 encode($html)` parses,
+  returns **Null** and overwrites `$html` in place, so
+  `$url:="data:…,"+Base64 encode($html)` silently builds `"data:…,"+""` --
+  the assignment succeeds and the bug only surfaces when the consumer
+  rejects the truncated URL. Use the out-parameter signature
+  `Base64 encode($html; $b64)` (or the in-place form) and concatenate
+  afterwards. Measured on 21.2 LTS (100695).
 * `End for each ($v)` with the variable trailer is **rejected inside a
   project**: `tool4d-lsp-stdio validate` reports `Missing trailer` on the
   `For each` line and `Syntax error` on the `End for each ($v)` line for
