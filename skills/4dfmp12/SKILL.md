@@ -168,3 +168,14 @@ When porting a FileMaker solution to 4D:
 * Encrypted or password-protected files cannot be read.
 * Legacy fp3/fp5/fp7 support is partial; verify the output against the
   file's known row counts before relying on it.
+* Container data (pictures, files) is not extracted: the dump holds the
+  column's internal reference token (e.g. `0A`, `08`), not the content.
+  Port such columns as empty picture/blob fields and record that in the
+  port notes. Observed on app0130 (購入.写真).
+* FK/reference columns may not store the related primary key verbatim. In
+  the app0130 sample, 購入.顧客外部キー holds the related customer's UUID
+  with every hex letter `[A-F]` and the dashes stripped (digits only):
+  `CBF9579B-CB11-43BD-813A-CE65A5238713` → `95791143813655238713`. Verify
+  the mapping programmatically across all rows before porting (re-derive
+  the rule from the parent rows and assert every child row resolves), and
+  keep the original token in a provenance column.
