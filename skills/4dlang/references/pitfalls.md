@@ -539,6 +539,64 @@ for an API that wants `YYYY-MM-DD` or `HH:MM:SS` needs a slice
 (`Substring(String($d; ISO date); 1; 10)`) or the three-argument combined form.
 Measured on 21 R5 (100176).
 
+## SQL: `QUERY BY SQL`, the SQL server and 4D's SQL dialect
+
+Measured on 4D 21.2 while building a Tabularis driver that talks to 4D's SQL
+server and an ORDA bridge (miyako/tabularis-4d).
+
+* **tool4d has no SQL engine.** `SQL EXECUTE`, `START SQL SERVER`,
+  `QUERY BY SQL` and `Get database parameter(SQL Server Port ID)` all raise
+  error 33 (*Unimplemented command or function*). Use `4D --headless` with a
+  data file for anything SQL (see `4dcli`, "Choosing the Right Engine").
+* **`QUERY BY SQL` is not thread safe** (`Thread safe | no`). Call it only from
+  a cooperative process or worker. `Create entity selection` is thread safe.
+* **`Create entity selection([T])` is live-linked** to the current selection
+  of `[T]`, not a copy: later `QUERY`/`ALL RECORDS` in the same process change
+  it. Take `.copy()`, then `REDUCE SELECTION([T]; 0)`.
+* **`QUERY BY SQL` errors are catchable and precise.** Inside `Try/Catch`,
+  a malformed condition raises 1301 (`SQLS`) with the character interval, for
+  example *Parsing failed in or around the following substring interval -
+  ( 36, 38 ) - ...ID <== 5...*. A second statement after `;` raises 1422 and
+  is not executed. The SQL server, by contrast, only answers with a generic
+  *Failed to execute statement* (1102).
+* **`QUERY BY SQL` accepts more than a WHERE clause:** `ORDER BY` inside the
+  formula is honoured, and the order survives `Create entity selection`.
+  Subqueries can read other tables.
+* **The formula can read 4D variables** through `:var` and `<<var>>`
+  references. When the condition comes from outside (a client, an HTTP
+  request), refuse `:`, `<<`, `{` (ODBC escapes such as `{fn …}`), `;` and
+  comments outside `'strings'` and `[identifiers]` before running it.
+* **`IN (subquery)` returns wrong rows** in 21.2, through the SQL server and
+  `QUERY BY SQL` alike: `ID IN (SELECT customerID FROM Orders WHERE ID = 25)`
+  returned record 1, not 25. A scalar subquery
+  (`ID = (SELECT MAX(customerID) FROM Orders)`) is correct.
+* **4D SQL dialect:** identifiers only as `[name]` (`"name"` and `` `name` ``
+  fail to parse, and there is no escape for `]`); dates and times as strings
+  (`'2024-01-02'`, `'08:30:00'`); booleans `TRUE`/`FALSE` in `SET`/`VALUES`;
+  BLOBs as `X'…'`; `LIMIT n OFFSET m` works; derived tables
+  (`FROM (SELECT …)`) do not parse. Unquoted column aliases come back upper
+  case.
+* **`_USER_COLUMNS.DATA_LENGTH` is in UTF-16 bytes:** an Alpha 80 field
+  reports 160. Divide by 2 for a character limit.
+* **Inside 4D, `SQL EXECUTE` cannot describe an arbitrary query:** results bind
+  to arrays whose count and types must be known in advance, and binding Object
+  or BLOB arrays, or `SQL LOAD RECORD` into an offscreen list box, hung headless
+  4D. A generic SQL client has to speak the SQL server's network protocol
+  instead (TCP 19812).
+* **The SQL server's TLS** (Settings → SQL → *Enable TLS*, stored as
+  `<sql><publication enable_ssl="true">`) is TLS from the first byte on the
+  same port, with no upgrade step. A plain client is reset on its first
+  request; a plain server does not reject a TLS ClientHello but waits, so a
+  client probing for TLS needs its own short timeout. Without certificate files
+  4D serves a self-signed certificate (subject `www.4d.com`, no subject
+  alternative names) **regenerated at every start**, so it cannot be pinned or
+  verified. `key.pem`/`cert.pem` next to the project folder, in `Project/`,
+  `Resources/`, `Certificates/` or the data folder were not picked up for the
+  SQL server; the right location for 21.2 is still unknown.
+* **4D's own ports:** 19812 (SQL), 19813 (client/server application server)
+  and 19814. A component that listens on a port should default to a port
+  outside that range.
+
 ## Syntax
 
 * `End for each ($v)` with the variable trailer is **rejected inside a
