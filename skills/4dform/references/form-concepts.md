@@ -93,7 +93,7 @@ The JSON to start from is the "Starting Skeleton" in
 | `windowMinWidth/Height` | Minimum window dimensions |
 | `windowMaxWidth/Height` | Maximum window dimensions (32767 = effectively unlimited) |
 | `rightMargin` / `bottomMargin` | Define form size relative to rightmost/bottommost object. The margin is part of the window: a full-bleed background rectangle does not cover it, so a fixed-size page with margins of 20 leaves an unpainted strip along those edges (observed at the bottom of a capture). Use `0` when a background rectangle spans the form. The same applies to a full-bleed header band: with `rightMargin` 20, a band whose width matches the content stops 20 px short of the window edge. Set `rightMargin: 0` and make the band's right edge = right-most content edge + the margin you wanted. The overflow direction is the same trap in reverse: the page grows to fit ANY object, so a header title with a hardcoded width that reaches past the band (e.g. left 20 + width 400 on a 400-wide form) silently widens the page to 420 -- the band then stops 20 px short of the window edge and shows an unpainted strip, with no schema or runtime error. Keep every object inside the declared window; assert `max(left+width) <= windowMinWidth` and `max(top+height) <= windowMinHeight` when generating forms. The converse bite: with margins 0 and **no** full-bleed background the canvas shrinks to the rightmost/bottommost object, so a form declaring a 1000x660 window but whose rightmost object ends at 980 and bottommost at 636 renders as a 980x636 canvas -- the window shows unpainted (black in dark mode) strips right/bottom and the edge objects appear to touch the window frame. Every form needs a full-bleed background rectangle on page 0 (visible on all pages, multi-tab forms included), and a generator-side `>=20px` inset assertion for every other object catches the tight cases (header rows at top 12-16, footer buttons at height-8). Hit on real data: the 0126 port's five list forms shipped exactly this way; the user reported "buttons touch the right/bottom of the window". Measured on 21.2 LTS (100695). |
-| `width` / `height` | Explicit form size (alternative to margins) |
+| `width` / `height` | Explicit form size (alternative to margins) — but measured on 21.2 LTS (100695) an explicit top-level `width`/`height` did **not** size the window: a fixed-size form still opened at the object extent (710x596 content) with `width: 720; height: 620` present. `rightMargin`/`bottomMargin` are what actually enlarges the canvas. If you set them anyway, keep them equal to the margin-derived size. |
 | `destination` | `"detailScreen"`, `"listScreen"`, `"detailPrinter"`, `"listPrinter"` |
 | `geometryStamp` | Incremented by the form editor on each save |
 | `method` | Path to the form method (e.g., `"method.4dm"`). **Required** to actually bind it -- creating a `method.4dm` file at the conventional path and declaring the top-level `events` array (`onLoad`/`onUnload`) is not enough; without this explicit property the file is never invoked, `On Load`/`On Unload` never fire, and any initialization code inside it is silently dead |
@@ -778,3 +778,28 @@ The settings file can define application-wide keyboard shortcuts for form intera
 - **`add_subform`** (default: none) -- adds a subrecord in a subform
 
 These interact with form objects: when a focusable object (checkbox, input, etc.) has focus, pressing Return either advances to the next object in entry order, or triggers the **default button** if one exists. The default button is typically associated with the accept action.
+
+**Selection-driven UI and list box events** (measured on 21.2 LTS (100695)):
+`LISTBOX SELECT ROW` performs the selection "like a user click" but fires
+**no event** — a probe list box subscribed to `onSelectionChange` and
+`onClick` logged nothing when rows were selected programmatically. Two
+consequences for buttons whose enabled state follows the list selection
+(e.g. a PDF export button that needs a selected row):
+
+1. Subscribe **both** `onSelectionChange` and `onClick` and run the same
+   toggle in both branches (`(FORM Event.code=On Selection Change) | (FORM
+   Event.code=On Clicked)`). On Clicked is the safer trigger: the
+   `currentItemSource` binding is applied as part of processing the click,
+   before the object method runs.
+2. **Programmatic list reloads are event-silent too.** After
+   `LoadXxx(...)` replaces the collection behind the list box, the selection
+   resets without any event, so the buttons would stay enabled with a Null
+   current item. Disable them at the end of the loader method (it runs in
+   the form context, so `OBJECT SET ENABLED(*; "btn"; False)` reaches the
+   form's objects).
+
+Keep the `Null` guard inside the button method as a safety net either way.
+Synthetic verification of the click path is awkward: System Events
+`click at` did not deliver clicks to the 4D window in testing, so the
+event-fires-on-user-click side rests on documented 4D behaviour plus the
+On Clicked fallback.
