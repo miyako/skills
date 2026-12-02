@@ -32,3 +32,6 @@
 [submodule "vendor/yajl"]
 	path = vendor/yajl
 	url = https://github.com/lloyd/yajl.git
+[submodule "vendor/jetdb"]
+	path = vendor/jetdb
+	url = https://github.com/dominion525/jetdb.git
