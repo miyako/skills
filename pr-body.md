@@ -22,3 +22,7 @@ Also: `tool4d` auto-dismisses `DIALOG` so On Load never fires in headless mode �
 - `fmp2json` rows are keyed objects `{column: value}`, not positional arrays aligned with `columns`. Iterating keys avoids column/record misalignment entirely.
 - `.fmp12` files are zip containers whose member names may be Shift-JIS-encoded: `unzip` fails with `Illegal byte sequence` on macOS. Extract with Python `zipfile` + `name.encode('cp437').decode('shift-jis')`.
 - Claris jpapps sample apps live at `https://content.claris.com/jpapps/<NNNN>`; the download delivers the source as `app<NNNN>.bin` (the `.fmp12` under a generic name).
+
+## 4dform — with margins 0 and no full-bleed background, the canvas shrinks to the content
+
+The `rightMargin`/`bottomMargin` row already documented the unpainted-strip direction; the 0126 port hit the converse: five list forms declared 1000×660 windows but, with margins 0 and no background rectangle, the canvas shrank to the rightmost/bottommost object extent (980×636) — the window showed unpainted black strips right/bottom and edge buttons appeared to touch the window frame (user-reported). Fix: a full-bleed background rectangle on **page 0** (visible on all pages, multi-tab forms included) plus a generator-side `>=20px` inset assertion for every other object. Also pins `"colorScheme": "light"` on every form of the light-only design (same white-on-white failure mode as the 0140 round, re-confirmed by user report on a dark-mode desktop).
