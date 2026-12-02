@@ -52,3 +52,17 @@ Appending helper `Function` blocks after the main body of a `.4dm` project metho
   (LSP flags neither); `reload()` before `save()` on long-held entities;
   `integrity="reject"` relations refuse `drop()` of a referenced parent at
   the datastore level even when child rows hold only snapshot columns.
+
+## Round 5 — the hand-off redone (same project)
+
+- **4dorda**: entity selections are shareable by default — `.add()` on a
+  `query()`/`all()` result raises 1637; build list-backing selections with
+  `.copy()` and grow them in place (`.or()` reassigns the dataSource and
+  re-triggers the wipe).
+- **4dform screenshot-rendering**: appended rows need TWO deferred cycles —
+  binding+sync at N+1 (paints nothing; `LISTBOX SELECT ROW` here writes
+  Null back through currentItemSource), row select at N+2; the selected-row
+  background is `(70,70,70)` with `(69,69,69)` anti-aliasing.
+- **4dform property-reference / formData**: the form class instance passed
+  to DIALOG carries results back on itself (`$form.createdOrder`) — no host
+  object needed.

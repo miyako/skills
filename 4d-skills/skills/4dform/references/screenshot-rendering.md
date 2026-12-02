@@ -219,6 +219,20 @@ If ($row>=0)
 End if
 ```
 
+For a row **appended** to the selection (`.add()` on an alterable
+selection) the timing is stricter — two deferred cycles:
+
+* cycle N+1: the current-item binding (`Form.selectedX:=$entity`) plus the
+  detail sync. This updates the detail pane but paints **no** row
+  highlight, and `LISTBOX SELECT ROW` must NOT run in the same stage: the
+  appended row is not indexed by the list box yet, and the command writes
+  **Null back** through the `currentItemSource` binding — the next read of
+  `Form.selectedX.someAttr` dies with
+  `オブジェクトあるいはコレクションが想定されています` (an object or
+  collection was expected).
+* cycle N+2: `LISTBOX SELECT ROW(*; object; $entity.indexOf($selection)+1)`
+  — this is what actually paints the highlight.
+
 Verification traps measured on 21.2 LTS (100695):
 
 * `LISTBOX GET CELL POSITION(*; object; $col; $row)` reports the cell of
@@ -232,7 +246,8 @@ Verification traps measured on 21.2 LTS (100695):
   the selection entity, defer the re-select) directly in a helper hop.
 * To assert the **visible** highlight, read the row backgrounds out of the
   PNG: in dark mode unselected rows render `(30,30,30)` and the selected
-  row `(69,69,69)` (row pitch readable from the separator lines). OCR
-  cannot see a highlight.
+  row `(70,70,70)` (its anti-aliased edge pixels read `(69,69,69)` — match
+  the dominant row colour, not an exact value; row pitch readable from the
+  separator lines). OCR cannot see a highlight.
 * An open cell editor suppresses the row highlight while it is open; the
   deferred re-select after the commit restores it.

@@ -199,6 +199,16 @@ cannot be found in the "X" dataclass`. Wipe-all tables in a seed/test method
 with plain `ds.X.all().drop()` calls and assert emptiness afterwards
 (`ds.X.all().length=0`). Measured on 21.2 LTS (100695).
 
+* **Entity selections are shareable (non-alterable) by default**: the
+  selections `query()` / `all()` / a relation return refuse in-place edits —
+  `.add()` raises `1637 このエンティティセレクションは変更できません` (This
+  entity selection cannot be altered). To grow a selection that backs a
+  list box, make it alterable once where it is built
+  (`ds.Orders.query(...).orderBy(...).copy()`) and keep it inside the
+  process that owns the form; `.or(entity)` also works but returns a NEW
+  selection, and assigning it back to the dataSource property re-renders
+  the list and wipes the current-row highlight — prefer `.add()` on an
+  alterable selection. Measured on 21.2 LTS (100695).
 * **`reload()` before `save()` on a long-held entity.** An entity loaded
   at startup and saved much later (or after other code saved the same
   record) fails with `dk status stamp has changed` even though nothing
