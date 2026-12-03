@@ -632,6 +632,26 @@ LIST` updates proved the event loop was alive (measured on 21.2 LTS
    without a pre-opened window, `skills/4dstartup/SKILL.md`) that a
    project-method-level test cannot see.
 
+A static geometry audit over the `.4DForm` JSON catches three further
+defect classes that schema validation passes and that a full-window ink
+check is too coarse to see (measured on 21.2 LTS 100695):
+
+* a `text` label whose box overlaps an input on the same rows — harmless
+  while the label is short, but a 7-glyph label such as メールアドレス
+  (≈91px at 13px) paints straight into an input that starts 80px after
+  the label origin; keep the label column narrower than the gap *and*
+  wide enough for the longest label (glyph runs measured from the
+  capture must end before the input's left edge);
+* a list box whose columns sum wider than the box — the last column and
+  its header are cut off with no error anywhere (headers render
+  centered per column, so measure the header band against the column
+  rect, not the box);
+* `rightMargin` / `bottomMargin` are not padding inside a fixed canvas:
+  the canvas is sized as rightmost-object + margin, so the margin value
+  is exactly the gap between the extreme object and the window edge —
+  20px reads as "touching the edge" for corner buttons; 32px reads as
+  comfortable.
+
 ## Output
 
 When reporting validation results, identify:
