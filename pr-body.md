@@ -112,3 +112,20 @@ Appending helper `Function` blocks after the main body of a `.4dm` project metho
 - **4dtools**: the release-gap note is stale — `v0.1.1` ships the
   `fmp2json` / `fmp2sqlite` assets for all platforms; the note now says
   so and keeps the asset-presence check.
+
+## Round 6 follow-up — the live UI review (same project)
+
+- **4dform / buttons**: `flat` + `borderStyle:"none"` paints a **white
+  pill** in the light scheme — the header buttons' white `stroke` labels
+  vanished (OCR read every label on the form except the buttons'; the
+  button crops were ~90 % white where the blue band should show). Fix:
+  `style:"toolbar"` for borderless buttons on a coloured band; explicit
+  contrast (`flat` + dark `stroke`, `regular` + `defaultButton:true`) for
+  the rest. Documented in `button.md`'s borderStyle table.
+- **4dform / inputs**: the `multiline:"automatic"` default lets a short
+  single-line field accept Return and wrap — set `"multiline":"no"` on
+  every single-line input (the input.md rule, now applied to a whole
+  port).
+- **4dform / layout**: inputs stacked at exactly their own height (24 px
+  pitch, 24 px inputs) read as one merged area and focus rings overlap
+  the neighbours — keep a visible gap (26 px pitch / 22 px inputs here).
