@@ -610,6 +610,28 @@ RGB channels under semi-transparent areas are not the rendered colors.
 Also pin `"colorScheme": "light"` on the form when the host may run in
 macOS Dark mode, or every capture silently renders dark (21.2 LTS 100695).
 
+### Verifying button wiring without a real click
+
+`POST CLICK` / `POST EVENT` look like the way to test that a button's
+object method fires, but on a host where 4D is not the frontmost
+application they are a blind spot: clicks posted at the button's
+window-relative *and* screen-relative coordinates (geometry confirmed via
+`GET WINDOW RECT` / `Frontmost window`) produced **no form event at all**
+— the form method logged only `On Load` — while the same run's `WINDOW
+LIST` updates proved the event loop was alive (measured on 21.2 LTS
+100695, macOS). Verify the click path in two layers instead:
+
+1. *Wiring*: a static JSON check that every button's `"method"` file
+   exists and `"events"` contains `"onClick"`.
+2. *Behaviour*: execute the object method's **exact statement** from the
+   form context — open the form like the start method does, then `CALL
+   FORM($win; Formula(ProbeStep))` where `ProbeStep` runs the same
+   `OpenForm(...)`/`DIALOG` call the button would — and assert the
+   expected window title appears in `WINDOW LIST`. This reproduces the
+   form-context failure modes (e.g. error -9909 from an async `DIALOG`
+   without a pre-opened window, `skills/4dstartup/SKILL.md`) that a
+   project-method-level test cannot see.
+
 ## Output
 
 When reporting validation results, identify:
