@@ -31,6 +31,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dfmp12`](skills/4dfmp12/SKILL.md) | FileMaker source files (`.fmp12`, legacy `.fp3`/`.fp5`/`.fp7`): dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys |
 | [`4djetdb`](skills/4djetdb/SKILL.md) | Microsoft Access database files (`.mdb`/`.accdb`, Access 97–2019): schema/DDL, CSV data export, saved queries, VBA, forms/reports, macros and object properties with `jetdb` for ports and surveys |
 | [`4ddbf`](skills/4ddbf/SKILL.md) | dBase / Clipper / FoxPro / Visual FoxPro tables (`.dbf` with `.dbt`/`.fpt` memos), `.dbc` database containers and index definitions: schema, JSON/CSV/SQL data export, long field names, relations and stored procedures with `dbf2json` for ports and surveys |
+| [`4dparadox`](skills/4dparadox/SKILL.md) | Borland Paradox tables (`.DB` with `.MB` memo/BLOB files; Paradox 3–7, Delphi / C++Builder BDE applications): schema, primary keys, JSON/CSV/SQL data export, images and BLOBs, encrypted tables and integrity checks with `px2json` for ports and surveys |
 | [`4dtools`](skills/4dtools/SKILL.md) | Provisioning the helper binaries the other skills use |
 
 ### 4D development topics
@@ -127,8 +128,9 @@ Once mounted:
 
 The skillset itself is [MIT licensed](LICENSE). The external command-line
 tools it uses are separate projects, pinned as submodules under `vendor/`
-and distributed under their own licenses (`dbf2json` is the exception: it
-is maintained in this repository, under this repository's license):
+and distributed under their own licenses (`dbf2json` and `px2json` are the
+exceptions: they are maintained in this repository, under this
+repository's license):
 
 | Tool | Project | License |
 |---|---|---|
@@ -139,6 +141,7 @@ is maintained in this repository, under this repository's license):
 | `fmp2json`, `fmp2sqlite` | [evanmiller/fmptools](https://github.com/evanmiller/fmptools) | MIT |
 | `jetdb` | [dominion525/jetdb](https://github.com/dominion525/jetdb) | MIT OR Apache-2.0 |
 | `dbf2json` | in-tree ([`vendor/dbf2json`](https://github.com/miyako/skills/tree/main/vendor/dbf2json)), built on [tmontaigu/dbase-rs](https://github.com/tmontaigu/dbase-rs) | MIT |
+| `px2json` | in-tree ([`vendor/px2json`](https://github.com/miyako/skills/tree/main/vendor/px2json)) | MIT |
 
 The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and
@@ -149,7 +152,12 @@ pinned in `vendor/dbf2json/Cargo.lock`, among them
 [dbase](https://crates.io/crates/dbase) (MIT),
 [yore](https://crates.io/crates/yore) (MIT) and
 [encoding_rs](https://crates.io/crates/encoding_rs) (MIT OR Apache-2.0,
-data under BSD-3-Clause).
+data under BSD-3-Clause). The released `px2json` binaries likewise
+include the crates pinned in `vendor/px2json/Cargo.lock` (among them
+`yore`, `encoding_rs`, `clap` and `serde_json`, all MIT or MIT OR
+Apache-2.0). px2json's decryption tables are the Paradox constants
+documented by [pxlib](https://pxlib.sourceforge.net/) (GPL-2.0); no pxlib
+code is used.
 
 ## Helper tool releases
 
