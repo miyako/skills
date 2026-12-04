@@ -34,6 +34,8 @@ Currently the release provides platform-specific builds of:
   Linux arm64/x64, Windows x64)
 * `px2json` (Borland Paradox `.DB`/`.MB` reader; macOS and Linux
   arm64/x64, Windows x64)
+* `tps2json` (Clarion TopSpeed `.tps` reader; macOS and Linux arm64/x64,
+  Windows x64)
 
 `jetdb` is built from the pinned `vendor/jetdb` submodule (upstream
 `dominion525/jetdb`, pure Rust, no C dependencies) with `cargo build
@@ -51,6 +53,10 @@ ARM64 Windows is not built.
 `px2json` is maintained the same way, under `vendor/px2json` (a Rust crate
 with no C dependencies), and built with `cargo build --release --locked`
 against its committed `Cargo.lock`; the same platforms are built.
+
+`tps2json` is built the same way from `vendor/tps2json` (a Rust crate
+with an in-tree TopSpeed parser; no submodule, no C dependencies,
+`cargo build --release --locked`, Windows x64 only).
 
 `fourdform` is built from the pinned `vendor/4d-form` submodule in the
 same release workflow as the other tools. Its executable remains
@@ -108,6 +114,7 @@ is genuinely needed by more than one skill, install it directly under
 | `jetdb` | `tools/4djetdb/` | `4djetdb` only; macOS/Linux arm64+x64, Windows x64 |
 | `dbf2json` | `tools/4ddbf/` | `4ddbf` only; macOS/Linux arm64+x64, Windows x64 |
 | `px2json` | `tools/4dparadox/` | `4dparadox` only; macOS/Linux arm64+x64, Windows x64 |
+| `tps2json` | `tools/4dtps/` | `4dtps` only; macOS/Linux arm64+x64, Windows x64 |
 
 `4d-language-classic` and `4d-language-oop` are natural-language lookup
 tools for the two 4D language subsets and are consumed together by the
@@ -140,6 +147,8 @@ into `tools/4dlsp/`; reprovision it into `tools/4dlang/`.
       dbf2json                 (or dbf2json.exe on Windows)
     4dparadox/
       px2json                  (or px2json.exe on Windows)
+    4dtps/
+      tps2json                 (or tps2json.exe on Windows)
   Project/
     ...
 ```
@@ -354,6 +363,7 @@ directory with `xmllint`, so it uses `DEST_DIR=tools/4dcatalog` as
 well. `fmp2json` and `fmp2sqlite` both use `DEST_DIR=tools/4dfmp12`.
 `jetdb` uses `DEST_DIR=tools/4djetdb`. `dbf2json` uses
 `DEST_DIR=tools/4ddbf`. `px2json` uses `DEST_DIR=tools/4dparadox`.
+`tps2json` uses `DEST_DIR=tools/4dtps`.
 
 ### Windows (PowerShell)
 
@@ -387,8 +397,9 @@ As above, set `$destDir = "tools/4dform"` for `boon`,
 `$destDir = "tools/4dlang"` for `4d-language-classic`/`4d-language-oop`,
 or `$destDir = "tools/4dfmp12"` for `fmp2json`/`fmp2sqlite`,
 `$destDir = "tools/4djetdb"` for `jetdb`,
-`$destDir = "tools/4ddbf"` for `dbf2json`, or
-`$destDir = "tools/4dparadox"` for `px2json` (run the
+`$destDir = "tools/4ddbf"` for `dbf2json`,
+`$destDir = "tools/4dparadox"` for `px2json`, or
+`$destDir = "tools/4dtps"` for `tps2json` (run the
 recipe once per tool).
 
 ## Provisioning Multiple Tools
@@ -428,6 +439,10 @@ Common sets:
   One binary covers every subcommand (info, schema, export, dump,
   verify). Provision it only when Paradox `.DB` files are actually
   present in the project.
+- 4dtps needs: `tps2json` (`tools/4dtps/tps2json`, all platforms). One
+  binary covers every subcommand (info, tables, schema, export, dump,
+  verify, inspect). Provision it only when Clarion TopSpeed `.tps` files
+  are actually present in the project.
 
 ## Verification
 
@@ -448,6 +463,7 @@ tools/4dfmp12/fmp2sqlite --help
 tools/4djetdb/jetdb --version
 tools/4ddbf/dbf2json --version
 tools/4dparadox/px2json --version
+tools/4dtps/tps2json --version
 ```
 
 On Windows, append `.exe` and keep `fourdform`'s companion files installed:
@@ -466,6 +482,7 @@ On Windows, append `.exe` and keep `fourdform`'s companion files installed:
 & tools\4djetdb\jetdb.exe --version
 & tools\4ddbf\dbf2json.exe --version
 & tools\4dparadox\px2json.exe --version
+& tools\4dtps\tps2json.exe --version
 ```
 
 A successful download is not sufficient. Treat installation as successful
@@ -537,6 +554,7 @@ The dependency relationships are:
 4djetdb   --> jetdb               --> 4dtools provisions tools/4djetdb/jetdb
 4ddbf     --> dbf2json            --> 4dtools provisions tools/4ddbf/dbf2json
 4dparadox --> px2json             --> 4dtools provisions tools/4dparadox/px2json
+4dtps     --> tps2json            --> 4dtools provisions tools/4dtps/tps2json
 ```
 
 The individual 4D skills should concentrate on 4D-specific behavior,
