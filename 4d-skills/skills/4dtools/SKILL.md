@@ -56,7 +56,8 @@ against its committed `Cargo.lock`; the same platforms are built.
 
 `tps2json` is built the same way from `vendor/tps2json` (a Rust crate
 with an in-tree TopSpeed parser; no submodule, no C dependencies,
-`cargo build --release --locked`, Windows x64 only).
+`cargo build --release --locked`; the same platforms are built as for
+`px2json`).
 
 `fourdform` is built from the pinned `vendor/4d-form` submodule in the
 same release workflow as the other tools. Its executable remains
