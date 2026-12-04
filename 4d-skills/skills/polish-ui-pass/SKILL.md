@@ -77,7 +77,12 @@ form JSON and code, and move only the surrounding chrome to CSS.
 3. For each UI language (en, ja): no truncated labels, no clipped
    buttons, no horizontal list-box scroll bar.
 4. Light and dark appearance (only the pinned one when forms pin `colorScheme`).
-5. Write down what you could not verify (Windows / Fluent UI; light mode
+5. Exercise at least one interactive path per changed form -- a launcher
+   button that opens a browser form, a save, a dropdown pick. A clean
+   capture proves layout, not wiring: a button missing `"events"` in its
+   form JSON renders identically and only fails on click (see `4dform`,
+   "Object Method Wiring").
+6. Write down what you could not verify (Windows / Fluent UI; light mode
    if the machine is dark; `Common*` strings on a Japanese OS) in the PR.
    Do not claim it.
 
@@ -88,4 +93,5 @@ form JSON and code, and move only the surrounding chrome to CSS.
 - [ ] Every custom colour has a dark-mode value, unless the forms pin `colorScheme`
 - [ ] No fake buttons, no Latin-only fonts on localised text
 - [ ] Every form captured in each UI language, light and dark (or the pinned scheme only)
+- [ ] At least one interactive path exercised per changed form (capture alone does not prove wiring)
 - [ ] Unverified platforms listed in the PR

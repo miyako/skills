@@ -48,7 +48,10 @@ artifact for this machine, build from source; fmptools is an autotools
 
 ```sh
 git clone https://github.com/evanmiller/fmptools && cd fmptools
-./configure && make    # needs Gettext/intl (ABOUT-NLS); macOS: brew install gettext
+# a fresh clone has no ./configure; generate it first (gettext from brew:
+# export PATH="$(brew --prefix gettext)/bin:$PATH")
+autoreconf -i -f
+./configure && make
 # the fmp2json / fmp2sqlite binaries land in the repository root
 cp fmp2json fmp2sqlite ../<project>/tools/4dfmp12/
 ```
@@ -75,18 +78,24 @@ strip the range (keep only code points outside U+E000–U+F8FF) or seeded
 records will not string-compare equal to the literals you see on screen.
 Observed with app0138 (簡易プロジェクト管理) on 21.2-era fmptools.
 
-When a download is a **zip archive** (check with `file`), its member names
-may be **Shift-JIS encoded**; `unzip` then fails with `Illegal byte
-sequence` on macOS. Extract with Python's `zipfile` and re-decode the stored
-names:
+When a download is a **zip archive** (check with `file`), member-name
+encoding varies by sample: some zips are **UTF-8 flagged** (app0125 製品管理
+was), others store **Shift-JIS names**. macOS BSD `unzip` fails on both
+kinds of non-ASCII names (`Illegal byte sequence`). Extract with Python's
+`zipfile` — it decodes UTF-8-flagged names automatically — and only apply
+the cp437→shift-jis re-decode below when the names come out wrong:
 
 ```python
 import zipfile
 with zipfile.ZipFile("download.zip") as z:
     for info in z.infolist():
-        name = info.filename.encode("cp437").decode("shift-jis")
+        name = info.filename  # already correct for UTF-8-flagged zips
         z.extract(info, "extracted")  # write under your own ASCII-safe name
 ```
+
+Do **not** re-decode every name unconditionally with
+`errors='replace'`: on a UTF-8-flagged zip that corrupts the Japanese
+names instead of fixing them (measured with app0125).
 
 The Claris sample applications this skillset ports live under
 `https://content.claris.com/jpapps/<NNNN>` (e.g. app0126 at
@@ -94,6 +103,38 @@ The Claris sample applications this skillset ports live under
 as `app<NNNN>.bin`; when `file` does not report it as a zip archive, it is
 the `.fmp12` itself under a generic name -- copy it to a `.fmp12` name
 before dumping.
+
+## Files saved by FileMaker Pro 21.0.1 (chunk code 0x25)
+
+Both tools can abort on a `.fmp12` saved by FileMaker Pro 21.0.1 with
+
+```
+**** UNRECOGNIZED CODE 0x25 @ [783] *****
+ERROR processing block, reporting partial results...
+Error code: 11
+```
+
+exit status 1 and **no output at all** (observed on the app0123 sample
+現場写真管理 App, fmptools v0.2.3 / fd32a6c). The 0x25 code is new in
+21.0.1 saves; in every observed occurrence (7 blocks) it sits at payload
+offset [783], exactly where the POP (0x40) that ends a truncated
+column-metadata block would be expected, so it behaves as a
+block-continuation/end marker.
+
+Diagnosis: build `fmpdump` from the same source and read the 16 bytes
+around the failing offset (patch `src/block.c`'s unknown-code branch to
+`fprintf` the context to stderr) -- this confirms the position pattern
+before changing anything.
+
+Workaround: patch the unknown-code branch in `src/block.c` to skip the
+single byte and continue (`p++; continue;`) instead of erroring out, then
+rebuild (`touch src/block.c` first -- an unchanged timestamp makes
+`make` report "Nothing to be done" and the old binary stays in place).
+The dump that results is complete and valid: verify by checking FK
+integrity, per-table row counts and timestamps against the app's
+published screenshots, and by confirming no PUA characters survive (see
+above). fmptools' pops on an empty path are guarded no-ops, so treating
+0x25 as a POP is equally safe.
 
 ## Usage
 
@@ -161,6 +202,48 @@ When porting a FileMaker solution to 4D:
    `Position("data:"; $html)=1` and cut with
    `Substring($html; Position(","; $html)+1)` -- note `*` is not a 4D
    wildcard, so a shell-style `"data:*"` comparison never matches.
+7. **Verify join-row foreign keys programmatically before seeding.**
+   Distributed samples accumulate *orphaned join rows* — rows whose
+   `_kf_*ID` no longer matches any `_kp_ID` (app0125 製品管理: 2 of 6
+   製品»»部品 rows and 2 of 4 部品»»仕入先 rows pointed at deleted parents).
+   Resolve every join row against the parent maps built from the dump,
+   port only the rows that resolve on both sides, and document the dropped
+   ones in the port's notes; the 4D side should re-assert resolution at
+   seed time instead of trusting the seed file.
+ 8. **Turn every defect found in review into an automated gate, in the
+    same commit as the fix.** A documented pitfall without a gate recurs —
+    on app0125 the dead-button bug (async `DIALOG` without a window,
+    `skills/4dstartup/SKILL.md`) was documented and then followed by a
+    second dialog defect of the same family, because nothing failed the
+    build. Gates are cheap and mechanical: a grep over `Project/Sources`
+    (e.g. `DIALOG(` may appear only in the window-helper methods), a
+    Python pass over the `.4DForm` JSON (label/input overlap, clipped
+    labels, list-box columns wider than the box), an LSP/compile pass, a
+    headless acceptance suite — all wired into one `dev/run-tests.sh`
+    that ends in a greppable `RESULT: PASS`. When the port's forms come
+    from a generator, patch the generator and regenerate — never hand-edit
+    generated `.4DForm`/object-method files (a generator template kept an
+    old broken statement and resurrected it on the next regeneration) —
+    and let `git diff` after regenerating be part of the gate.
+ 9. **Verify at the layer the user experiences, with the mechanism that
+    can actually observe that layer.** Each verification tool has a blind
+    spot the layer above it hides: exit codes prove nothing (grep log
+    markers), LSP/compile pass code that fails at run time, `FORM
+    SCREENSHOT` captures the form canvas and cannot show a hosting window
+    clipping it (`skills/4dform/SKILL.md`), synthetic clicks never reach
+    forms in a background application. Before declaring a port defect
+    fixed, reproduce the user's original path end to end — real window
+    opens measured with `GET WINDOW RECT` logged from the form method,
+    the button's exact statement executed in the form context — and
+    confirm the *symptom* (not just a proxy) is gone.
+10. **Re-check repo hygiene before committing: 4D runs rewrite structure
+    files behind your back.** A GUI or tool4d run against the project
+    silently rewrote `Project/Sources/catalog.4DCatalog`: the header
+    comment block was stripped and `collation_locale` `ja-jp` was
+    normalised to `ja` (app0125, 21.2 LTS 100695; the rewritten file was
+    caught in `git diff` and restored). `git diff --stat` before every
+    commit and restore rewritten structure files from git unless the
+    change is intended.
 
 ## Limitations
 
@@ -173,7 +256,10 @@ When porting a FileMaker solution to 4D:
 * Container data (pictures, files) is not extracted: the dump holds the
   column's internal reference token (e.g. `0A`, `08`), not the content.
   Port such columns as empty picture/blob fields and record that in the
-  port notes. Observed on app0130 (購入.写真).
+  port notes -- or recover the bytes from the raw file first
+  ([references/container-pictures.md](references/container-pictures.md);
+  the recovered streams can then be seeded into the port's picture
+  fields). Observed on app0130 (購入.写真) and app0123 (撮影写真.写真).
 * FK/reference columns may not store the related primary key verbatim. In
   the app0130 sample, 購入.顧客外部キー holds the related customer's UUID
   with every hex letter `[A-F]` and the dashes stripped (digits only):

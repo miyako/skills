@@ -220,6 +220,10 @@ Thumbs.db
 /tools/4dlang/
 /tools/4dcli/
 /tools/4dfmp12/
+/tools/4djetdb/
+/tools/4ddbf/
+/tools/4dparadox/
+/tools/4dtps/
 
 # Staged components (fetched artifact; see references/dependencies.md)
 /Components/

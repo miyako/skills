@@ -2913,6 +2913,971 @@ jobs:
           if-no-files-found: error
           retention-days: 5
 
+  # ---------------------------------------------------------------------------
+  # jetdb (Microsoft Access .mdb/.accdb reader) - Linux
+  #
+  # Builds the jetdb CLI from the pinned vendor/jetdb submodule. jetdb is
+  # pure Rust with no C dependencies, so the released binaries are
+  # self-contained. arm64 uses the native ARM runner rather than a
+  # cross-compile.
+  # ---------------------------------------------------------------------------
+  jetdb-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify submodule
+        run: |
+          git submodule status --recursive
+          test -f vendor/jetdb/Cargo.toml
+
+      - name: Build jetdb
+        working-directory: vendor/jetdb
+        run: |
+          cargo build --release -p jetdb-cli
+          strip target/release/jetdb
+          file target/release/jetdb
+
+      - name: Smoke test
+        working-directory: vendor/jetdb
+        run: |
+          ./target/release/jetdb tables testdata/V2003/testV2003.mdb
+          ./target/release/jetdb schema testdata/jetdb-sample.accdb | head -20
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/jetdb/target/release/jetdb staging/jetdb
+          tar -cJf "jetdb-linux-${{ matrix.arch }}.tar.xz" -C staging jetdb
+
+      - name: Upload jetdb
+        uses: actions/upload-artifact@v4
+        with:
+          name: jetdb-linux-${{ matrix.arch }}
+          path: jetdb-linux-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # jetdb (Microsoft Access .mdb/.accdb reader) - macOS (signed + notarized)
+  #
+  # Same source-built approach as the Linux job; the single jetdb binary is
+  # signed and notarized like the other tools.
+  # ---------------------------------------------------------------------------
+  jetdb-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: macos-15-intel
+          - arch: arm64
+            runner: macos-15
+
+    runs-on: ${{ matrix.runner }}
+
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify submodule
+        run: |
+          git submodule status --recursive
+          test -f vendor/jetdb/Cargo.toml
+
+      - name: Build jetdb
+        working-directory: vendor/jetdb
+        run: |
+          cargo build --release -p jetdb-cli
+          strip target/release/jetdb
+          file target/release/jetdb
+
+      - name: Smoke test
+        working-directory: vendor/jetdb
+        run: |
+          ./target/release/jetdb tables testdata/V2003/testV2003.mdb
+          ./target/release/jetdb schema testdata/jetdb-sample.accdb | head -20
+
+      - name: Import signing certificate
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          TMP_DIR=$(mktemp -d)
+          CERT_FILE="$TMP_DIR/cert.p12"
+          KEYCHAIN_FILE="$TMP_DIR/build.keychain-db"
+
+          echo "$CERTIFICATE_BASE64" | base64 --decode > "$CERT_FILE"
+
+          security create-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security set-keychain-settings \
+            -lut 21600 \
+            "$KEYCHAIN_FILE"
+
+          security unlock-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security import "$CERT_FILE" \
+            -P "$CERTIFICATE_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k "$KEYCHAIN_FILE"
+
+          security set-key-partition-list \
+            -S apple-tool:,apple: \
+            -k "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security list-keychains \
+            -d user \
+            -s "$KEYCHAIN_FILE" login.keychain-db
+
+          echo "KEYCHAIN_FILE=$KEYCHAIN_FILE" >> "$GITHUB_ENV"
+          echo "TMP_DIR=$TMP_DIR" >> "$GITHUB_ENV"
+
+      - name: Sign binary
+        run: |
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN_FILE" |
+            head -1 |
+            sed 's/.*"\(.*\)".*/\1/')
+
+          codesign \
+            --force \
+            --options runtime \
+            --timestamp \
+            --sign "$IDENTITY" \
+            vendor/jetdb/target/release/jetdb
+
+      - name: Notarize binary
+        env:
+          APPLE_ID: ${{ secrets.NOTARYTOOL_APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.NOTARYTOOL_PASSWORD }}
+          TEAM_ID: ${{ secrets.NOTARYTOOL_TEAM_ID }}
+        run: |
+          ZIP_FILE=$(mktemp /tmp/jetdb.XXXXXX.zip)
+
+          NOTARIZE_DIR=$(mktemp -d)
+          cp vendor/jetdb/target/release/jetdb "$NOTARIZE_DIR/"
+
+          ditto \
+            -c \
+            -k \
+            "$NOTARIZE_DIR" \
+            "$ZIP_FILE"
+
+          python3 .github/scripts/notarize.py --archive "$ZIP_FILE"
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/jetdb/target/release/jetdb staging/jetdb
+          tar -cJf "jetdb-macos-${{ matrix.arch }}.tar.xz" -C staging jetdb
+
+      - name: Cleanup keychain
+        if: always()
+        run: |
+          if [ -n "${KEYCHAIN_FILE:-}" ]; then
+            security delete-keychain "$KEYCHAIN_FILE" 2>/dev/null || true
+          fi
+
+          if [ -n "${TMP_DIR:-}" ]; then
+            rm -rf "$TMP_DIR"
+          fi
+
+      - name: Upload jetdb
+        uses: actions/upload-artifact@v4
+        with:
+          name: jetdb-macos-${{ matrix.arch }}
+          path: jetdb-macos-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # jetdb (Microsoft Access .mdb/.accdb reader) - Windows x64
+  #
+  # jetdb is pure Rust; the MSVC target is used because it is what upstream
+  # ships. ARM64 Windows is not built, matching the fmptools coverage.
+  # ---------------------------------------------------------------------------
+  jetdb-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Verify submodule
+        shell: bash
+        run: |
+          git submodule status --recursive
+          test -f vendor/jetdb/Cargo.toml
+
+      - name: Build jetdb
+        working-directory: vendor/jetdb
+        run: |
+          cargo build --release -p jetdb-cli --target x86_64-pc-windows-msvc
+
+      - name: Smoke test
+        working-directory: vendor/jetdb
+        shell: bash
+        run: |
+          ./target/x86_64-pc-windows-msvc/release/jetdb.exe tables testdata/V2003/testV2003.mdb
+          ./target/x86_64-pc-windows-msvc/release/jetdb.exe schema testdata/jetdb-sample.accdb | head -20
+
+      - name: Archive
+        shell: bash
+        run: |
+          mkdir -p staging
+          cp vendor/jetdb/target/x86_64-pc-windows-msvc/release/jetdb.exe staging/jetdb.exe
+          tar -cJf jetdb-windows-x64.tar.xz -C staging jetdb.exe
+
+      - name: Upload jetdb
+        uses: actions/upload-artifact@v4
+        with:
+          name: jetdb-windows-x64
+          path: jetdb-windows-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # dbf2json (dBase / FoxPro / Visual FoxPro .dbf reader) - Linux
+  #
+  # dbf2json lives in this repository (vendor/dbf2json, a Rust crate built
+  # on the `dbase` crate from crates.io). It is pure Rust with no C
+  # dependencies, so the released binaries are self-contained. --locked
+  # pins every dependency to the committed Cargo.lock.
+  # ---------------------------------------------------------------------------
+  dbf2json-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test dbf2json
+        working-directory: vendor/dbf2json
+        run: cargo test --release --locked
+
+      - name: Build dbf2json
+        working-directory: vendor/dbf2json
+        run: |
+          cargo build --release --locked
+          file target/release/dbf2json
+          ./target/release/dbf2json --version
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/dbf2json/target/release/dbf2json staging/dbf2json
+          tar -cJf "dbf2json-linux-${{ matrix.arch }}.tar.xz" -C staging dbf2json
+
+      - name: Upload dbf2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbf2json-linux-${{ matrix.arch }}
+          path: dbf2json-linux-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # dbf2json - macOS (signed + notarized)
+  # ---------------------------------------------------------------------------
+  dbf2json-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: macos-15-intel
+          - arch: arm64
+            runner: macos-15
+
+    runs-on: ${{ matrix.runner }}
+
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test dbf2json
+        working-directory: vendor/dbf2json
+        run: cargo test --release --locked
+
+      - name: Build dbf2json
+        working-directory: vendor/dbf2json
+        run: |
+          cargo build --release --locked
+          file target/release/dbf2json
+          ./target/release/dbf2json --version
+
+      - name: Import signing certificate
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          TMP_DIR=$(mktemp -d)
+          CERT_FILE="$TMP_DIR/cert.p12"
+          KEYCHAIN_FILE="$TMP_DIR/build.keychain-db"
+
+          echo "$CERTIFICATE_BASE64" | base64 --decode > "$CERT_FILE"
+
+          security create-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security set-keychain-settings \
+            -lut 21600 \
+            "$KEYCHAIN_FILE"
+
+          security unlock-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security import "$CERT_FILE" \
+            -P "$CERTIFICATE_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k "$KEYCHAIN_FILE"
+
+          security set-key-partition-list \
+            -S apple-tool:,apple: \
+            -k "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security list-keychains \
+            -d user \
+            -s "$KEYCHAIN_FILE" login.keychain-db
+
+          echo "KEYCHAIN_FILE=$KEYCHAIN_FILE" >> "$GITHUB_ENV"
+          echo "TMP_DIR=$TMP_DIR" >> "$GITHUB_ENV"
+
+      - name: Sign binary
+        run: |
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN_FILE" |
+            head -1 |
+            sed 's/.*"\(.*\)".*/\1/')
+
+          codesign \
+            --force \
+            --options runtime \
+            --timestamp \
+            --sign "$IDENTITY" \
+            vendor/dbf2json/target/release/dbf2json
+
+      - name: Notarize binary
+        env:
+          APPLE_ID: ${{ secrets.NOTARYTOOL_APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.NOTARYTOOL_PASSWORD }}
+          TEAM_ID: ${{ secrets.NOTARYTOOL_TEAM_ID }}
+        run: |
+          ZIP_FILE=$(mktemp /tmp/dbf2json.XXXXXX.zip)
+
+          NOTARIZE_DIR=$(mktemp -d)
+          cp vendor/dbf2json/target/release/dbf2json "$NOTARIZE_DIR/"
+
+          ditto \
+            -c \
+            -k \
+            "$NOTARIZE_DIR" \
+            "$ZIP_FILE"
+
+          python3 .github/scripts/notarize.py --archive "$ZIP_FILE"
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/dbf2json/target/release/dbf2json staging/dbf2json
+          tar -cJf "dbf2json-macos-${{ matrix.arch }}.tar.xz" -C staging dbf2json
+
+      - name: Cleanup keychain
+        if: always()
+        run: |
+          if [ -n "${KEYCHAIN_FILE:-}" ]; then
+            security delete-keychain "$KEYCHAIN_FILE" 2>/dev/null || true
+          fi
+
+          if [ -n "${TMP_DIR:-}" ]; then
+            rm -rf "$TMP_DIR"
+          fi
+
+      - name: Upload dbf2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbf2json-macos-${{ matrix.arch }}
+          path: dbf2json-macos-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # dbf2json - Windows x64 (MSVC target, like jetdb; ARM64 Windows not built)
+  # ---------------------------------------------------------------------------
+  dbf2json-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Test dbf2json
+        working-directory: vendor/dbf2json
+        run: cargo test --release --locked --target x86_64-pc-windows-msvc
+
+      - name: Build dbf2json
+        working-directory: vendor/dbf2json
+        run: |
+          cargo build --release --locked --target x86_64-pc-windows-msvc
+
+      - name: Smoke test
+        working-directory: vendor/dbf2json
+        shell: bash
+        run: ./target/x86_64-pc-windows-msvc/release/dbf2json.exe --version
+
+      - name: Archive
+        shell: bash
+        run: |
+          mkdir -p staging
+          cp vendor/dbf2json/target/x86_64-pc-windows-msvc/release/dbf2json.exe staging/dbf2json.exe
+          tar -cJf dbf2json-windows-x64.tar.xz -C staging dbf2json.exe
+
+      - name: Upload dbf2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbf2json-windows-x64
+          path: dbf2json-windows-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # px2json (Borland Paradox .DB/.MB reader) - Linux
+  #
+  # px2json lives in this repository (vendor/px2json, a Rust crate with no
+  # C dependencies), so the released binaries are self-contained. --locked
+  # pins every dependency to the committed Cargo.lock.
+  # ---------------------------------------------------------------------------
+  px2json-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test px2json
+        working-directory: vendor/px2json
+        run: cargo test --release --locked
+
+      - name: Build px2json
+        working-directory: vendor/px2json
+        run: |
+          cargo build --release --locked
+          file target/release/px2json
+          ./target/release/px2json --version
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/px2json/target/release/px2json staging/px2json
+          tar -cJf "px2json-linux-${{ matrix.arch }}.tar.xz" -C staging px2json
+
+      - name: Upload px2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: px2json-linux-${{ matrix.arch }}
+          path: px2json-linux-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # px2json - macOS (signed + notarized)
+  # ---------------------------------------------------------------------------
+  px2json-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: macos-15-intel
+          - arch: arm64
+            runner: macos-15
+
+    runs-on: ${{ matrix.runner }}
+
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test px2json
+        working-directory: vendor/px2json
+        run: cargo test --release --locked
+
+      - name: Build px2json
+        working-directory: vendor/px2json
+        run: |
+          cargo build --release --locked
+          file target/release/px2json
+          ./target/release/px2json --version
+
+      - name: Import signing certificate
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          TMP_DIR=$(mktemp -d)
+          CERT_FILE="$TMP_DIR/cert.p12"
+          KEYCHAIN_FILE="$TMP_DIR/build.keychain-db"
+
+          echo "$CERTIFICATE_BASE64" | base64 --decode > "$CERT_FILE"
+
+          security create-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security set-keychain-settings \
+            -lut 21600 \
+            "$KEYCHAIN_FILE"
+
+          security unlock-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security import "$CERT_FILE" \
+            -P "$CERTIFICATE_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k "$KEYCHAIN_FILE"
+
+          security set-key-partition-list \
+            -S apple-tool:,apple: \
+            -k "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security list-keychains \
+            -d user \
+            -s "$KEYCHAIN_FILE" login.keychain-db
+
+          echo "KEYCHAIN_FILE=$KEYCHAIN_FILE" >> "$GITHUB_ENV"
+          echo "TMP_DIR=$TMP_DIR" >> "$GITHUB_ENV"
+
+      - name: Sign binary
+        run: |
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN_FILE" |
+            head -1 |
+            sed 's/.*"\(.*\)".*/\1/')
+
+          codesign \
+            --force \
+            --options runtime \
+            --timestamp \
+            --sign "$IDENTITY" \
+            vendor/px2json/target/release/px2json
+
+      - name: Notarize binary
+        env:
+          APPLE_ID: ${{ secrets.NOTARYTOOL_APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.NOTARYTOOL_PASSWORD }}
+          TEAM_ID: ${{ secrets.NOTARYTOOL_TEAM_ID }}
+        run: |
+          ZIP_FILE=$(mktemp /tmp/px2json.XXXXXX.zip)
+
+          NOTARIZE_DIR=$(mktemp -d)
+          cp vendor/px2json/target/release/px2json "$NOTARIZE_DIR/"
+
+          ditto \
+            -c \
+            -k \
+            "$NOTARIZE_DIR" \
+            "$ZIP_FILE"
+
+          python3 .github/scripts/notarize.py --archive "$ZIP_FILE"
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/px2json/target/release/px2json staging/px2json
+          tar -cJf "px2json-macos-${{ matrix.arch }}.tar.xz" -C staging px2json
+
+      - name: Cleanup keychain
+        if: always()
+        run: |
+          if [ -n "${KEYCHAIN_FILE:-}" ]; then
+            security delete-keychain "$KEYCHAIN_FILE" 2>/dev/null || true
+          fi
+
+          if [ -n "${TMP_DIR:-}" ]; then
+            rm -rf "$TMP_DIR"
+          fi
+
+      - name: Upload px2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: px2json-macos-${{ matrix.arch }}
+          path: px2json-macos-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # px2json - Windows x64 (MSVC target, like jetdb; ARM64 Windows not built)
+  # ---------------------------------------------------------------------------
+  px2json-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Test px2json
+        working-directory: vendor/px2json
+        run: cargo test --release --locked --target x86_64-pc-windows-msvc
+
+      - name: Build px2json
+        working-directory: vendor/px2json
+        run: |
+          cargo build --release --locked --target x86_64-pc-windows-msvc
+
+      - name: Smoke test
+        working-directory: vendor/px2json
+        shell: bash
+        run: ./target/x86_64-pc-windows-msvc/release/px2json.exe --version
+
+      - name: Archive
+        shell: bash
+        run: |
+          mkdir -p staging
+          cp vendor/px2json/target/x86_64-pc-windows-msvc/release/px2json.exe staging/px2json.exe
+          tar -cJf px2json-windows-x64.tar.xz -C staging px2json.exe
+
+      - name: Upload px2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: px2json-windows-x64
+          path: px2json-windows-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # tps2json (Clarion TopSpeed .tps reader) - Linux
+  #
+  # tps2json lives in this repository (vendor/tps2json, a Rust crate with
+  # an in-tree TopSpeed parser). It is pure Rust with no C dependencies, so
+  # the released binaries are self-contained. --locked pins every
+  # dependency to the committed Cargo.lock.
+  # ---------------------------------------------------------------------------
+  tps2json-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test tps2json
+        working-directory: vendor/tps2json
+        run: cargo test --release --locked
+
+      - name: Build tps2json
+        working-directory: vendor/tps2json
+        run: |
+          cargo build --release --locked
+          file target/release/tps2json
+          ./target/release/tps2json --version
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/tps2json/target/release/tps2json staging/tps2json
+          tar -cJf "tps2json-linux-${{ matrix.arch }}.tar.xz" -C staging tps2json
+
+      - name: Upload tps2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: tps2json-linux-${{ matrix.arch }}
+          path: tps2json-linux-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # tps2json - macOS (signed + notarized)
+  # ---------------------------------------------------------------------------
+  tps2json-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: macos-15-intel
+          - arch: arm64
+            runner: macos-15
+
+    runs-on: ${{ matrix.runner }}
+
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test tps2json
+        working-directory: vendor/tps2json
+        run: cargo test --release --locked
+
+      - name: Build tps2json
+        working-directory: vendor/tps2json
+        run: |
+          cargo build --release --locked
+          file target/release/tps2json
+          ./target/release/tps2json --version
+
+      - name: Import signing certificate
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          TMP_DIR=$(mktemp -d)
+          CERT_FILE="$TMP_DIR/cert.p12"
+          KEYCHAIN_FILE="$TMP_DIR/build.keychain-db"
+
+          echo "$CERTIFICATE_BASE64" | base64 --decode > "$CERT_FILE"
+
+          security create-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security set-keychain-settings \
+            -lut 21600 \
+            "$KEYCHAIN_FILE"
+
+          security unlock-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security import "$CERT_FILE" \
+            -P "$CERTIFICATE_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k "$KEYCHAIN_FILE"
+
+          security set-key-partition-list \
+            -S apple-tool:,apple: \
+            -k "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security list-keychains \
+            -d user \
+            -s "$KEYCHAIN_FILE" login.keychain-db
+
+          echo "KEYCHAIN_FILE=$KEYCHAIN_FILE" >> "$GITHUB_ENV"
+          echo "TMP_DIR=$TMP_DIR" >> "$GITHUB_ENV"
+
+      - name: Sign binary
+        run: |
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN_FILE" |
+            head -1 |
+            sed 's/.*"\(.*\)".*/\1/')
+
+          codesign \
+            --force \
+            --options runtime \
+            --timestamp \
+            --sign "$IDENTITY" \
+            vendor/tps2json/target/release/tps2json
+
+      - name: Notarize binary
+        env:
+          APPLE_ID: ${{ secrets.NOTARYTOOL_APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.NOTARYTOOL_PASSWORD }}
+          TEAM_ID: ${{ secrets.NOTARYTOOL_TEAM_ID }}
+        run: |
+          ZIP_FILE=$(mktemp /tmp/tps2json.XXXXXX.zip)
+
+          NOTARIZE_DIR=$(mktemp -d)
+          cp vendor/tps2json/target/release/tps2json "$NOTARIZE_DIR/"
+
+          ditto \
+            -c \
+            -k \
+            "$NOTARIZE_DIR" \
+            "$ZIP_FILE"
+
+          python3 .github/scripts/notarize.py --archive "$ZIP_FILE"
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/tps2json/target/release/tps2json staging/tps2json
+          tar -cJf "tps2json-macos-${{ matrix.arch }}.tar.xz" -C staging tps2json
+
+      - name: Cleanup keychain
+        if: always()
+        run: |
+          if [ -n "${KEYCHAIN_FILE:-}" ]; then
+            security delete-keychain "$KEYCHAIN_FILE" 2>/dev/null || true
+          fi
+
+          if [ -n "${TMP_DIR:-}" ]; then
+            rm -rf "$TMP_DIR"
+          fi
+
+      - name: Upload tps2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: tps2json-macos-${{ matrix.arch }}
+          path: tps2json-macos-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # tps2json - Windows x64 (MSVC target, like jetdb; ARM64 Windows not built)
+  # ---------------------------------------------------------------------------
+  tps2json-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Test tps2json
+        working-directory: vendor/tps2json
+        run: cargo test --release --locked --target x86_64-pc-windows-msvc
+
+      - name: Build tps2json
+        working-directory: vendor/tps2json
+        run: |
+          cargo build --release --locked --target x86_64-pc-windows-msvc
+
+      - name: Smoke test
+        working-directory: vendor/tps2json
+        shell: bash
+        run: ./target/x86_64-pc-windows-msvc/release/tps2json.exe --version
+
+      - name: Archive
+        shell: bash
+        run: |
+          mkdir -p staging
+          cp vendor/tps2json/target/x86_64-pc-windows-msvc/release/tps2json.exe staging/tps2json.exe
+          tar -cJf tps2json-windows-x64.tar.xz -C staging tps2json.exe
+
+      - name: Upload tps2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: tps2json-windows-x64
+          path: tps2json-windows-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
   release:
     needs:
       - jq-linux
@@ -2941,6 +3906,18 @@ jobs:
       - fmptools-linux
       - fmptools-macos
       - fmptools-windows
+      - jetdb-linux
+      - jetdb-macos
+      - jetdb-windows
+      - dbf2json-linux
+      - dbf2json-macos
+      - dbf2json-windows
+      - px2json-linux
+      - px2json-macos
+      - px2json-windows
+      - tps2json-linux
+      - tps2json-macos
+      - tps2json-windows
 
     runs-on: ubuntu-latest
 
