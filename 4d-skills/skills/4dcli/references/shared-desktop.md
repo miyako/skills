@@ -61,6 +61,14 @@ report "no windows" while the real instance is running fine. Resolve the
 real PID with `pgrep -f <project path>` (or `pgrep -P $subshell_pid`) before
 any `winid`/`screencapture -l` step.
 
+`pgrep -f <path>` also matches **the shell that runs the `pgrep`** whenever
+the path appears in that shell's own command line (an agent's one-shot
+`bash -c "… pgrep -f /tmp/run.X …"`): it returns an extra PID that `ps`
+then reports as invalid, and a "none left" check never succeeds. Run the
+check from a script whose command line does not contain the path, or
+filter with `ps -o pid=,command= -p <pids>` and keep only the `MacOS/4D`
+entries before killing anything.
+
 ## Capturing one window, even when occluded
 
 `screencapture -x -o -l<windowID> out.png` captures one window by ID,

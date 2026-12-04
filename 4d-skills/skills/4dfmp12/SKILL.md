@@ -185,6 +185,16 @@ When porting a FileMaker solution to 4D:
    both schema (types, free text vs. fixed value sets) and content.
 4. Rebuild the port's sample data from the dump, preserving the original
    text verbatim (including typos) unless there is a reason not to.
+   When the seed file is JSON, remember that `JSON Parse` returns a
+   **Date** for a plain `"yyyy-MM-dd"` string (`""` and full ISO
+   timestamps stay Text): a seed helper typed `($iso : Text)` fails at
+   run time with `[54] Argument types are incompatible`, which tool4d
+   reports as a bare `[48] Syntax error` on the calling line and which
+   aborts the method despite `ON ERR CALL`; the LSP sees nothing. Type the
+   parameter `Variant` and branch on `Value type` (21.2 LTS 100695,
+   [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)). Generated
+   catalogs also need `never_null` on their fields, or blank seeded text
+   reads back as Null (`skills/4dcatalog/SKILL.md`).
 5. Check the dump's dates against the port's "today-relative" screens. A
    sample authored years earlier seeds today-based screens (a day-detail
    view that opens on the current date, a month calendar) empty and makes
