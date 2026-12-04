@@ -145,15 +145,34 @@ pub trait Backend {
 pub struct TempDir(pub PathBuf);
 
 impl TempDir {
+    /// Creates a new, empty, private directory. The name combines the
+    /// process id, a per-process counter and the clock, and the directory
+    /// is created exclusively (never an existing one reused), so threads and
+    /// processes cannot share one even where the clock is coarse.
     pub fn new(tag: &str) -> Result<TempDir, String> {
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0);
-        let p =
-            std::env::temp_dir().join(format!("sqlite2json-{tag}-{}-{nanos}", std::process::id()));
-        std::fs::create_dir_all(&p).map_err(|e| format!("{}: {e}", p.display()))?;
-        Ok(TempDir(p))
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static COUNTER: AtomicU64 = AtomicU64::new(0);
+        let base = std::env::temp_dir();
+        let mut last = String::new();
+        for _ in 0..100 {
+            let nanos = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_nanos())
+                .unwrap_or(0);
+            let n = COUNTER.fetch_add(1, Ordering::Relaxed);
+            let p = base.join(format!(
+                "sqlite2json-{tag}-{}-{n}-{nanos}",
+                std::process::id()
+            ));
+            match std::fs::create_dir(&p) {
+                Ok(()) => return Ok(TempDir(p)),
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+                    last = format!("{}: {e}", p.display());
+                }
+                Err(e) => return Err(format!("{}: {e}", p.display())),
+            }
+        }
+        Err(format!("could not create a temporary directory ({last})"))
     }
 }
 
@@ -224,4 +243,32 @@ pub fn open(path: &Path, o: &Options) -> Result<Opened, String> {
         notes,
         _stdin: stdin_tmp,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::TempDir;
+
+    #[test]
+    fn temp_dirs_are_distinct() {
+        let dirs: Vec<TempDir> = std::thread::scope(|s| {
+            let h: Vec<_> = (0..8)
+                .map(|_| {
+                    s.spawn(|| {
+                        (0..16)
+                            .map(|_| TempDir::new("t").unwrap())
+                            .collect::<Vec<_>>()
+                    })
+                })
+                .collect();
+            h.into_iter().flat_map(|h| h.join().unwrap()).collect()
+        });
+        let mut names: Vec<_> = dirs.iter().map(|d| d.0.clone()).collect();
+        names.sort();
+        names.dedup();
+        assert_eq!(names.len(), 128);
+        let p = dirs[0].0.clone();
+        drop(dirs);
+        assert!(!p.exists());
+    }
 }
