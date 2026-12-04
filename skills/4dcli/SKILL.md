@@ -1020,6 +1020,10 @@ QUIT 4D
   --startup-method=compileTest --dataless --skip-onstartup
 ```
 
+`/PACKAGE` in the startup method resolves to the **project folder root**
+— the directory that *contains* `Project/` — so `compile.json` lands
+next to `Project/`, not inside it. Measured on 21.2 LTS (100695).
+
 Read `compile.json`: `success` true and an empty `errors`. If tool4d
 aborts the method at the compiler's progress dialog instead (seen on
 21.2 LTS 100695 even with `MESSAGES OFF`), run the same method with the
@@ -1027,6 +1031,11 @@ full `4D --headless` binary; the details are in
 `skills/4dlsp/SKILL.md`, "Compiling headless with `Compile project`".
 Install the
 method in a scratch copy of the project when it should not be committed.
+When refreshing a scratch copy with `rsync --delete`, remember it also
+**deletes the scratch-only files** (capture-chain methods, mock variants,
+`compileTest` itself) — re-create them after every sync, or exclude them;
+the symptom of a wiped method is `[-10508] Project method not found` at
+startup, which reads like a project defect.
 This catches what `4dlsp` misses (undeclared variables, form-method
 parameters; see "The compiler also finds defects interpretation forgives").
 

@@ -165,8 +165,8 @@ An input can carry the same `choiceList` property used by drop-down list/combo b
 | Expression type (`dataSourceTypeHint`) | Format property (JSON key) | Notes |
 |---|---|---|
 | `text` | `textFormat` (Alpha Format) | `#` placeholder characters plus literal punctuation, e.g. `"(###) ### ####"`. **The official Alpha Format property page's own "Objects Supported" list omits Input** (it lists only Drop-down List, Combo Box, List Box Column/Footer), despite Input's own overview page listing Alpha Format as a supported property -- the same kind of doc inconsistency seen previously with Group Box's Title property (see `group-box.md`) |
-| `date` | `dateFormat` | Built-in (`systemShort`, `systemLong`, `iso8601`, etc.) or custom pattern; append `" blankIfNull"` to display an empty area instead of a zero date |
-| `time` | `timeFormat` | Similar built-in/custom pattern support |
+| `date` | `dateFormat` | Built-in named formats (`systemShort`, `systemLong`, `iso8601`, etc.) only — the form schema rejects custom patterns such as `yyyy/MM/dd` (the runtime would render them, but the JSON does not validate; see `property-reference.md`); append `" blankIfNull"` to display an empty area instead of a zero date |
+| `time` | `timeFormat` | Similar named-format-only support (same schema rule) |
 | `number` | `numberFormat` | Built-in or custom numeric pattern |
 | `boolean` | `booleanFormat` | `"<textWhenTrue>;<textWhenFalse>"`, e.g. `"Assigned;Unassigned"` -- displays a boolean expression as text instead of a check box |
 | `picture` | `pictureFormat` | `"scaled"`, `"truncatedCenter"`, `"truncatedTopLeft"`, `"proportionalTopLeft"`, `"proportionalCenter"`, `"tiled"` -- identical vocabulary to List Box Column/Footer picture display |
