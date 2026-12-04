@@ -1,4 +1,4 @@
-Third round of findings from porting the Claris FileMaker sample 「食品ロス管理」 (app 0131) to a 4D 21.2 project, following #154/#156.
+Findings from porting the Claris FileMaker sample 適格請求書発行事業者登録番号確認 (app 0122) to a 4D 21.2 project, following #154/#156/#176.
 
 ## 4dmethods — a project-method file holds exactly one method
 
@@ -120,8 +120,9 @@ Appending helper `Function` blocks after the main body of a `.4dm` project metho
   vanished (OCR read every label on the form except the buttons'; the
   button crops were ~90 % white where the blue band should show). Fix:
   `style:"toolbar"` for borderless buttons on a coloured band; explicit
-  contrast (`flat` + dark `stroke`, `regular` + `defaultButton:true`) for
-  the rest. Documented in `button.md`'s borderStyle table.
+  contrast (`flat` + dark `stroke`) for the rest. Documented in
+  `button.md`'s borderStyle table. (The `defaultButton` suggestion that
+  first shipped here is retracted below.)
 - **4dform / inputs**: the `multiline:"automatic"` default lets a short
   single-line field accept Return and wrap — set `"multiline":"no"` on
   every single-line input (the input.md rule, now applied to a whole
@@ -147,3 +148,23 @@ Appending helper `Function` blocks after the main body of a `.4dm` project metho
   borderStyle note in `button.md`: explicit contrast = `flat` + dark
   `stroke`; `defaultButton` only for forms with a real accept/confirm
   flow.
+
+## Why these shipped at all — audits have to run, not be recalled
+
+Every trap above was already documented in the skills when the port was
+written: `listboxType` is in listbox.md ("Other Properties Often Written
+Wrong"), `multiline:"no"` is in input.md, the dateFormat enums are in the
+schema, the coloured-button pair is in button.md. The port shipped them
+anyway — the rules were read while authoring and not re-checked at
+done-time. Prose does not survive a hundred-object form; a check that
+runs does.
+
+So the 4dform Definition of Done gains step 4:
+`skills/4dform/scripts/check_documented_rules.py` re-checks the
+documented per-object rules mechanically over every form (input without
+`multiline`, list box without `listboxType`, `flat` + `borderStyle:"none"`,
+border colours without the custom pair, `defaultButton` as a review flag,
+non-enum date/time formats, missing form `menuBar`). New measured traps
+go into the object reference AND into this script.
+
+Validation: `python3 .github/scripts/validate_skills.py` → `OK: 35 skills, 97 Markdown files checked`; the script itself was tested against a form seeded with all six violations (all caught) and against the corrected port (clean).
