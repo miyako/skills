@@ -48,7 +48,10 @@ artifact for this machine, build from source; fmptools is an autotools
 
 ```sh
 git clone https://github.com/evanmiller/fmptools && cd fmptools
-./configure && make    # needs Gettext/intl (ABOUT-NLS); macOS: brew install gettext
+# a fresh clone has no ./configure; generate it first (gettext from brew:
+# export PATH="$(brew --prefix gettext)/bin:$PATH")
+autoreconf -i -f
+./configure && make
 # the fmp2json / fmp2sqlite binaries land in the repository root
 cp fmp2json fmp2sqlite ../<project>/tools/4dfmp12/
 ```
@@ -100,6 +103,38 @@ The Claris sample applications this skillset ports live under
 as `app<NNNN>.bin`; when `file` does not report it as a zip archive, it is
 the `.fmp12` itself under a generic name -- copy it to a `.fmp12` name
 before dumping.
+
+## Files saved by FileMaker Pro 21.0.1 (chunk code 0x25)
+
+Both tools can abort on a `.fmp12` saved by FileMaker Pro 21.0.1 with
+
+```
+**** UNRECOGNIZED CODE 0x25 @ [783] *****
+ERROR processing block, reporting partial results...
+Error code: 11
+```
+
+exit status 1 and **no output at all** (observed on the app0123 sample
+現場写真管理 App, fmptools v0.2.3 / fd32a6c). The 0x25 code is new in
+21.0.1 saves; in every observed occurrence (7 blocks) it sits at payload
+offset [783], exactly where the POP (0x40) that ends a truncated
+column-metadata block would be expected, so it behaves as a
+block-continuation/end marker.
+
+Diagnosis: build `fmpdump` from the same source and read the 16 bytes
+around the failing offset (patch `src/block.c`'s unknown-code branch to
+`fprintf` the context to stderr) -- this confirms the position pattern
+before changing anything.
+
+Workaround: patch the unknown-code branch in `src/block.c` to skip the
+single byte and continue (`p++; continue;`) instead of erroring out, then
+rebuild (`touch src/block.c` first -- an unchanged timestamp makes
+`make` report "Nothing to be done" and the old binary stays in place).
+The dump that results is complete and valid: verify by checking FK
+integrity, per-table row counts and timestamps against the app's
+published screenshots, and by confirming no PUA characters survive (see
+above). fmptools' pops on an empty path are guarded no-ops, so treating
+0x25 as a POP is equally safe.
 
 ## Usage
 
@@ -221,7 +256,10 @@ When porting a FileMaker solution to 4D:
 * Container data (pictures, files) is not extracted: the dump holds the
   column's internal reference token (e.g. `0A`, `08`), not the content.
   Port such columns as empty picture/blob fields and record that in the
-  port notes. Observed on app0130 (購入.写真).
+  port notes -- or recover the bytes from the raw file first
+  ([references/container-pictures.md](references/container-pictures.md);
+  the recovered streams can then be seeded into the port's picture
+  fields). Observed on app0130 (購入.写真) and app0123 (撮影写真.写真).
 * FK/reference columns may not store the related primary key verbatim. In
   the app0130 sample, 購入.顧客外部キー holds the related customer's UUID
   with every hex letter `[A-F]` and the dashes stripped (digits only):

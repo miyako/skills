@@ -802,6 +802,8 @@ server and an ORDA bridge (miyako/tabularis-4d).
   Measured on 21.2 LTS (100694): both spellings validate, only the `-ed`
   spelling resolves. When an event handler "does nothing", print the constant
   with `String()` in a headless probe before trusting a clean syntax check.
+| `entity.delete()` | **Does not exist** — ORDA entity removal is **`entity.drop()`** (`dataClass.drop()` is the collection form). `$entity.delete()` aborts with `[317] A function was expected` at runtime, and the 21 R4-era 4dlsp validator warns `The function or property delete does not exist on type cs.SitesEntity (550.2)` — **the warning is right**; do not dismiss it as an analyzer gap (contrast the `File.exists` noise row above: check which member family the warning names against the docs before treating 550.2 as noise). Measured on 21.2 LTS (100694). |
+| ORDA query string `field :1` without the operator | Every criterion needs its comparison operator: `"photoTitle = :1 | site.name = :1"`. The bare form `"photoTitle :1 | site.name :1"` fails with a misleading pair of errors — `[-10718] The 'null' value cannot be assigned to destination variable` plus `[1500] The "|" attribute cannot be found in the "Photos" dataclass` — pointing at the `|` instead of the missing `=`. Measured on 21.2 LTS (100694). |
 * `#DECLARE` is only recognised as the **first line** of the method --
   a comment or blank line above it leaves the parameters undeclared and
   every use reports `$0 has not been explicitly declared`. To return a
