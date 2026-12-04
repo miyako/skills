@@ -304,6 +304,32 @@ headless self-test that calls the form's class directly can see it (observed:
 a form whose buttons all did nothing while every headless check passed).
 Only a GUI click or this check does.
 
+**A fourth gate catches the recurring silent layout/property mistakes** --
+the ones whose rules are already documented but that keep being re-authored
+anyway because nothing fails at write time. `form_audit.py` reads the form
+JSON only (stdlib, exit `1` on a finding) and reports:
+
+* single-line inputs without an explicit `"multiline": "no"` (the
+  `"automatic"` default accepts Return and wraps -- `objects/input.md`);
+* inputs with no `"fill"` sitting on a filled rectangle (an input with no
+  fill paints white: white-on-white on a dark banner --
+  `property-reference.md`, "Background Color");
+* list box column `width`/`minWidth` sums that leave no room for the
+  vertical scroll bar (permanent horizontal scroll bar -- `objects/listbox.md`);
+* picture-typed list box columns without `"pictureFormat"` (the default
+  display truncates -- `objects/listbox.md`);
+* forms without an associated `"menuBar"` while the project's `menus.json`
+  defines bars (`4dproject/references/menus.md`).
+
+```sh
+python3 skills/4dform/scripts/form_audit.py Project/Sources/Forms/*/form.4DForm \
+  --project .
+```
+
+Object overlap is *not* duplicated here: run `form_layout_calc.py`
+(`references/layout.md`) for that -- it exits non-zero on visual overlaps,
+which is how a button row cutting across a list box is caught without a GUI.
+
 **A fourth check is cheap and worth adding when 4D is available:** have a
 `tool4d` startup method call `FORM LOAD(<form name>; *)` inside `Try`. It
 loads the definition with no window, and an unknown name raises

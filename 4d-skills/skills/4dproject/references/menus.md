@@ -75,6 +75,36 @@ the method cannot run.
 Menu titles should use `:xliff:` references; reuse 4D's built-in `Common*`
 IDs for standard items (see the `4dlocalise` skill).
 
+## Attaching the bar: form association, not just `SET MENU BAR`
+
+A bar that only exists because the start method called `SET MENU BAR(n)`
+lives and dies with that one process state. Two failure modes observed on
+21.2 LTS (100711) while porting the app0123 sample:
+
+* While a form is displayed, the bar shows but every item is dead when the
+  item's method hops through `CALL WORKER(1; …)` -- the queued message
+  never runs behind the displayed dialog (see `4dstartup`, "A second
+  window"). Menu item methods must open their windows **directly in the
+  current process**; from a displayed form that is a nested `DIALOG(...; *)`,
+  from idle process 1 a fresh window.
+* With every window closed, the bar has no window to attach to and the
+  items cannot reopen anything.
+
+The robust wiring is both halves:
+
+1. **Associate the bar with the forms**: form-level property
+   `"menuBar": "<bar name>"` in each `form.4DForm` (the **name** from
+   `menus.json` `bars[].name`, e.g. `"Menu Bar #1"` -- not the numeric id).
+   4D installs the bar automatically whenever that form's window is
+   frontmost, in whatever process opened it.
+2. **Keep `SET MENU BAR(1)` in the start method** (4dstartup pattern) so
+   the bar also exists when the last window has been closed and process 1
+   sits idle -- a menu choice then runs the item's method in process 1,
+   which can open the first window again.
+
+`skills/4dform/scripts/form_audit.py` flags forms without `"menuBar"` when
+the project's `menus.json` defines bars.
+
 ## Audit procedure
 
 1. Scan `menus.json` for items with a `"method"` property.

@@ -264,6 +264,7 @@ Label the corresponding button "Close" (localised), not "Quit 4D".
 | `C_TEXT($cr)`, `If (Shift down)` debug scaffolding | remove dead code |
 | `var $window` in both branches | declare once above the `If` |
 | `WINDOW LIST` check before `CALL WORKER` | check in the worker branch (two quick calls both pass the check otherwise) |
+| Menu item method that calls `CALL WORKER(1; …)` before opening its window | open the window **directly in the current process** (nested `DIALOG(...; *)` from a displayed form, fresh window in idle process 1 otherwise) -- the hop queues behind the displayed dialog and never runs, so the whole menu appears dead (see "A second window"); also associate the bar with the forms (`"menuBar"` in `form.4DForm`, see `4dproject/references/menus.md`) |
 | Missing `SET MENU BAR(1)` | install the menu bar before opening the window |
 
 ## Checklist
@@ -272,6 +273,7 @@ Label the corresponding button "Close" (localised), not "Quit 4D".
 - [ ] "Already open?" check runs **after** the `CALL WORKER` hop (in worker 1), never in the caller; existing window brought to front with `SET WINDOW RECT`
 - [ ] `CALL WORKER(1; Current method name; {})`, no `New process`
 - [ ] `SET MENU BAR(1)` before opening the window
+- [ ] Menu item methods open their windows directly in the current process -- no `CALL WORKER` hop; forms carry the associated `"menuBar"`
 - [ ] `Plain form window` and `DIALOG(...; *)`; no `CLOSE WINDOW`
 - [ ] Next-form buttons: Accept action + `On Clicked` opening the next form with `DIALOG(...; *)` and the same title
 - [ ] Object methods referenced by `"method"` in `form.4DForm`
