@@ -489,6 +489,271 @@ fn dbc_long_names() {
     assert_eq!(rows[0]["ID"], 1);
 }
 
+/// DBC PROPERTY memo: `[u32 LE length][u16][u8 id][value]` entries.
+fn dbc_props(entries: &[(u8, &[u8])]) -> Vec<u8> {
+    let mut out = Vec::new();
+    for (id, v) in entries {
+        out.extend_from_slice(&((7 + v.len()) as u32).to_le_bytes());
+        out.extend_from_slice(&[1, 0, *id]);
+        out.extend_from_slice(v);
+    }
+    out
+}
+
+/// A FoxPro compact index page holding one leaf of `keys` (sorted, padded
+/// to `key_len`), as written for a CDX tag directory. Layout per Harbour's
+/// hbrddcdx.h: record/dup/trail bit masks at 14..20, entries from 24, key
+/// bytes packed from the end of the page.
+fn cdx_leaf(keys: &[(&[u8], u32)], key_len: usize) -> Vec<u8> {
+    const PAGE: usize = 512;
+    let mut n = vec![0u8; PAGE];
+    n[0] = 3; // root + leaf
+    n[2..4].copy_from_slice(&(keys.len() as u16).to_le_bytes());
+    n[4..8].copy_from_slice(&u32::MAX.to_le_bytes());
+    n[8..12].copy_from_slice(&u32::MAX.to_le_bytes());
+    n[14..18].copy_from_slice(&0xFFFFu32.to_le_bytes());
+    n[18] = 0x0F;
+    n[19] = 0x0F;
+    n[20] = 16;
+    n[21] = 4;
+    n[22] = 4;
+    n[23] = 3;
+    let mut src = PAGE;
+    let mut prev: &[u8] = &[];
+    for (i, (k, at)) in keys.iter().enumerate() {
+        let trimmed = k.iter().rposition(|&c| c != b' ').map_or(0, |p| p + 1);
+        let dup = if i == 0 {
+            0
+        } else {
+            k.iter()
+                .zip(prev)
+                .take_while(|(a, b)| a == b)
+                .count()
+                .min(trimmed)
+        };
+        let new = &k[dup..trimmed];
+        src -= new.len();
+        n[src..src + new.len()].copy_from_slice(new);
+        let info: u32 = *at | (dup as u32) << 16 | ((key_len - trimmed) as u32) << 20;
+        n[24 + i * 3..27 + i * 3].copy_from_slice(&info.to_le_bytes()[..3]);
+        prev = k;
+    }
+    n
+}
+
+/// A 1024-byte compact index tag header with key and FOR expressions.
+fn cdx_tag(key: &str, cond: Option<&str>, key_len: u16, opt: u8, descending: bool) -> Vec<u8> {
+    let mut h = vec![0u8; 1024];
+    h[12..14].copy_from_slice(&key_len.to_le_bytes());
+    h[14] = opt | if cond.is_some() { 0x08 } else { 0 };
+    h[502..504].copy_from_slice(&(descending as u16).to_le_bytes());
+    let mut pool = format!("{key}\0").into_bytes();
+    let key_size = pool.len() as u16;
+    if let Some(c) = cond {
+        pool.extend_from_slice(format!("{c}\0").as_bytes());
+        h[504..506].copy_from_slice(&key_size.to_le_bytes());
+        h[506..508].copy_from_slice(&((c.len() + 1) as u16).to_le_bytes());
+    }
+    h[510..512].copy_from_slice(&key_size.to_le_bytes());
+    h[512..512 + pool.len()].copy_from_slice(&pool);
+    h
+}
+
+/// A compound (.cdx) index: header, tag directory leaf, then the given
+/// (tag name, tag header) pairs.
+fn cdx(tags: &[(&str, Vec<u8>)]) -> Vec<u8> {
+    let mut d = vec![0u8; 1024];
+    d[0..4].copy_from_slice(&1024u32.to_le_bytes());
+    d[12..14].copy_from_slice(&10u16.to_le_bytes());
+    let names: Vec<Vec<u8>> = tags.iter().map(|t| pad(t.0.as_bytes(), 10)).collect();
+    let mut dir: Vec<(&[u8], u32)> = names
+        .iter()
+        .enumerate()
+        .map(|(i, n)| (n.as_slice(), (1536 + 1024 * i) as u32))
+        .collect();
+    dir.sort_by(|a, b| a.0.cmp(b.0));
+    d.extend(cdx_leaf(&dir, 10));
+    for (_, header) in tags {
+        d.extend_from_slice(header);
+    }
+    d
+}
+
+#[test]
+fn dbc_keys_relations_and_indexes() {
+    let dir = tmp("dbc-rel");
+    let fields = [
+        f("OBJECTID", b'I', 4, 0, 0),
+        f("PARENTID", b'I', 4, 0, 0),
+        f("OBJECTTYPE", b'C', 10, 0, 0),
+        f("OBJECTNAME", b'C', 128, 0, 0),
+        f("PROPERTY", b'M', 4, 0, 0x04),
+        f("CODE", b'M', 4, 0, 0x04),
+        f("RIINFO", b'C', 6, 0, 0),
+    ];
+    // Property ids as found in real containers: Table 1 = path,
+    // 20 = primary key tag; Field 56 = caption; Index 17 = primary flag;
+    // Relation 13 = child tag, 18 = parent table, 19 = parent tag; plus an
+    // unnamed id (a field rule) that must come through with its raw value.
+    let customers = dbc_props(&[(1, b"customers.dbf\0"), (20, b"custid\0")]);
+    let orders = dbc_props(&[(1, b"data\\orders.dbf\0"), (20, b"orderid\0")]);
+    let cust_name = dbc_props(&[(56, b"Customer name\0"), (9, b"!EMPTY(name)\0")]);
+    let primary = dbc_props(&[(17, &[1])]);
+    let relation = dbc_props(&[(13, b"custid\0"), (18, b"customers\0"), (19, b"custid\0")]);
+    let (memo, b) = fpt(&[
+        (1, &customers),
+        (1, &orders),
+        (1, &cust_name),
+        (1, &primary),
+        (1, &relation),
+    ]);
+    let obj = |id: i32, parent: i32, ty: &str, name: &str, prop: u32, ri: &str| {
+        rec(&[
+            b" ",
+            &id.to_le_bytes(),
+            &parent.to_le_bytes(),
+            &pad(ty.as_bytes(), 10),
+            &pad(name.as_bytes(), 128),
+            &prop.to_le_bytes(),
+            &0u32.to_le_bytes(),
+            &pad(ri.as_bytes(), 6),
+        ])
+    };
+    let records = [
+        obj(1, 1, "Database", "Database", 0, ""),
+        obj(2, 1, "Table", "customers", b[0], ""),
+        obj(3, 2, "Field", "custid", 0, ""),
+        obj(4, 2, "Field", "name", b[2], ""),
+        obj(5, 2, "Index", "custid", b[3], ""),
+        obj(6, 2, "Index", "name", 0, ""),
+        obj(7, 1, "Table", "orders", b[1], ""),
+        obj(8, 7, "Field", "orderid", 0, ""),
+        obj(9, 7, "Field", "custid", 0, ""),
+        obj(10, 7, "Index", "orderid", b[3], ""),
+        obj(11, 7, "Index", "custid", 0, ""),
+        // A relation's parent object is the child table.
+        obj(12, 7, "Relation", "Relation 1", b[4], "CRI"),
+    ];
+    std::fs::write(
+        dir.join("sales.dbc"),
+        table(0x30, 0x03, &fields, &records, None),
+    )
+    .unwrap();
+    std::fs::write(dir.join("sales.dct"), memo).unwrap();
+
+    let d = json(&["dbc", p(&dir.join("sales.dbc"))]);
+    let t = &d["tables"];
+    assert_eq!(t.as_array().unwrap().len(), 2);
+    assert_eq!(t[0]["name"], "customers");
+    assert_eq!(t[0]["primaryKey"], "custid");
+    assert_eq!(t[0]["indexes"], serde_json::json!(["custid", "name"]));
+    assert_eq!(t[0]["fields"][1]["name"], "name");
+    assert_eq!(t[0]["fields"][1]["caption"], "Customer name");
+    assert!(t[0]["fields"][0]["caption"].is_null());
+    assert_eq!(t[1]["path"], "data\\orders.dbf");
+    assert_eq!(t[1]["primaryKey"], "orderid");
+
+    let r = &d["relations"];
+    assert_eq!(r.as_array().unwrap().len(), 1);
+    assert_eq!(r[0]["childTable"], "orders");
+    assert_eq!(r[0]["childTag"], "custid");
+    assert_eq!(r[0]["parentTable"], "customers");
+    assert_eq!(r[0]["parentTag"], "custid");
+    assert_eq!(r[0]["riinfo"], "CRI");
+
+    // Raw objects: named and unnamed ids, binary values as hex.
+    let objects = d["objects"].as_array().unwrap();
+    let by_id = |id: i64| objects.iter().find(|o| o["id"] == id).unwrap();
+    let name_props = &by_id(4)["properties"];
+    assert_eq!(name_props[0]["id"], 56);
+    assert_eq!(name_props[0]["name"], "caption");
+    assert_eq!(name_props[1]["id"], 9);
+    assert!(name_props[1].get("name").is_none());
+    assert_eq!(name_props[1]["value"], "!EMPTY(name)");
+    assert_eq!(by_id(5)["properties"][0]["name"], "isPrimary");
+    assert_eq!(by_id(5)["properties"][0]["value"]["hex"], "01");
+    assert_eq!(by_id(12)["riinfo"], "CRI");
+
+    // The structural index of a table: `index` on the file, and
+    // `info.indexes` picking it up beside the table (any case).
+    std::fs::write(
+        dir.join("CUSTOMERS.CDX"),
+        cdx(&[
+            ("CUSTID", cdx_tag("CUSTID", None, 4, 0x01, false)),
+            (
+                "NAME",
+                cdx_tag("UPPER(NAME)", Some(".NOT.DELETED()"), 30, 0, true),
+            ),
+        ]),
+    )
+    .unwrap();
+    let ix = json(&["index", p(&dir.join("CUSTOMERS.CDX"))]);
+    assert_eq!(ix["format"], "cdx");
+    let tags = ix["tags"].as_array().unwrap();
+    assert_eq!(tags.len(), 2);
+    assert_eq!(tags[0]["tag"], "CUSTID");
+    assert_eq!(tags[0]["key"], "CUSTID");
+    assert_eq!(tags[0]["unique"], true);
+    assert!(tags[0]["for"].is_null());
+    assert_eq!(tags[0]["keyLength"], 4);
+    assert_eq!(tags[1]["tag"], "NAME");
+    assert_eq!(tags[1]["key"], "UPPER(NAME)");
+    assert_eq!(tags[1]["for"], ".NOT.DELETED()");
+    assert_eq!(tags[1]["unique"], false);
+    assert_eq!(tags[1]["descending"], true);
+
+    let cust = [f("CUSTID", b'I', 4, 0, 0), f("NAME", b'C', 30, 0, 0)];
+    std::fs::write(
+        dir.join("customers.dbf"),
+        table(
+            0x30,
+            0x03,
+            &cust,
+            &[rec(&[b" ", &1i32.to_le_bytes(), &pad(b"Ada", 30)])],
+            Some("sales.dbc"),
+        ),
+    )
+    .unwrap();
+    let info = json(&["info", p(&dir.join("customers.dbf"))]);
+    assert_eq!(info["database"]["table"], "customers");
+    assert_eq!(info["indexes"][0]["format"], "cdx");
+    assert_eq!(info["indexes"][0]["tags"][1]["key"], "UPPER(NAME)");
+
+    // Single-tag index files.
+    std::fs::write(
+        dir.join("ordcust.idx"),
+        cdx_tag("CUSTID", Some("CUSTID > 0"), 4, 0, false),
+    )
+    .unwrap();
+    let ix = json(&["index", p(&dir.join("ordcust.idx"))]);
+    assert_eq!(ix["format"], "idx");
+    assert_eq!(ix["tags"][0]["key"], "CUSTID");
+    assert_eq!(ix["tags"][0]["for"], "CUSTID > 0");
+
+    // dBase III .ndx: key length at 12, unique at 23, expression at 24.
+    let mut ndx = vec![0u8; 512];
+    ndx[12..14].copy_from_slice(&8u16.to_le_bytes());
+    ndx[23] = 1;
+    ndx[24..24 + 15].copy_from_slice(b"CUSTNO+DTOS(D)\0");
+    std::fs::write(dir.join("orders.ndx"), ndx).unwrap();
+    let ix = json(&["index", p(&dir.join("orders.ndx"))]);
+    assert_eq!(ix["format"], "ndx");
+    assert_eq!(ix["tags"][0]["key"], "CUSTNO+DTOS(D)");
+    assert_eq!(ix["tags"][0]["unique"], true);
+    assert_eq!(ix["tags"][0]["keyLength"], 8);
+
+    // Clipper .ntx: key length at 14, expression at 22, unique at 278.
+    let mut ntx = vec![0u8; 1024];
+    ntx[14..16].copy_from_slice(&20u16.to_le_bytes());
+    ntx[22..22 + 12].copy_from_slice(b"UPPER(NAME)\0");
+    std::fs::write(dir.join("custname.ntx"), ntx).unwrap();
+    let ix = json(&["index", p(&dir.join("custname.ntx"))]);
+    assert_eq!(ix["format"], "ntx");
+    assert_eq!(ix["tags"][0]["key"], "UPPER(NAME)");
+    assert_eq!(ix["tags"][0]["unique"], false);
+    assert_eq!(ix["tags"][0]["keyLength"], 20);
+}
+
 #[test]
 fn dump_directory() {
     let dir = tmp("dump");
