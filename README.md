@@ -34,6 +34,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dparadox`](skills/4dparadox/SKILL.md) | Borland Paradox tables (`.DB` with `.MB` memo/BLOB files; Paradox 3–7, Delphi / C++Builder BDE applications): schema, primary keys, JSON/CSV/SQL data export, images and BLOBs, encrypted tables and integrity checks with `px2json` for ports and surveys |
 | [`4dtps`](skills/4dtps/SKILL.md) | Clarion TopSpeed database files (`.tps`): every table in a file, field/MEMO/BLOB/key definitions, JSON/CSV/SQL data export, MEMO text and BLOB files, OWNER-password files, verification and recovery with `tps2json` for ports and surveys |
 | [`4dixf`](skills/4dixf/SKILL.md) | IBM PC/IXF files (`.ixf` from Db2 `EXPORT ... OF IXF` / `db2move`, with their `.lob`/`.xml` files): column definitions, primary keys, Db2 indexes, JSON/CSV/SQL data export, LOB and XML content and consistency checks with `ixf2json` for ports and surveys |
+| [`4dsqlite`](skills/4dsqlite/SKILL.md) | SQLite 3 database files (any extension, with `-wal`/`-journal` sidecars): schema, keys, indexes, foreign keys, views and triggers, JSON/CSV/SQL data export, BLOBs, column storage profiles, integrity checks and damaged-file reading with `sqlite2json` for ports and surveys |
 | [`4dtools`](skills/4dtools/SKILL.md) | Provisioning the helper binaries the other skills use |
 
 ### 4D development topics
@@ -131,8 +132,8 @@ Once mounted:
 The skillset itself is [MIT licensed](LICENSE). The external command-line
 tools it uses are separate projects, pinned as submodules under `vendor/`
 and distributed under their own licenses (`dbf2json`, `px2json`,
-`tps2json` and `ixf2json` are the exceptions: they are maintained in this
-repository, under this repository's license):
+`tps2json`, `ixf2json` and `sqlite2json` are the exceptions: they are
+maintained in this repository, under this repository's license):
 
 | Tool | Project | License |
 |---|---|---|
@@ -146,6 +147,7 @@ repository, under this repository's license):
 | `px2json` | in-tree ([`vendor/px2json`](https://github.com/miyako/skills/tree/main/vendor/px2json)) | MIT |
 | `tps2json` | in-tree ([`vendor/tps2json`](https://github.com/miyako/skills/tree/main/vendor/tps2json)) | MIT |
 | `ixf2json` | in-tree ([`vendor/ixf2json`](https://github.com/miyako/skills/tree/main/vendor/ixf2json)) | MIT |
+| `sqlite2json` | in-tree ([`vendor/sqlite2json`](https://github.com/miyako/skills/tree/main/vendor/sqlite2json)) | MIT |
 
 The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and
@@ -168,7 +170,14 @@ implements the algorithm reverse-engineered in
 [ctrl-alt-dev/tps-parse](https://github.com/ctrl-alt-dev/tps-parse)
 (Apache-2.0). The released `ixf2json` binaries likewise include the
 crates pinned in `vendor/ixf2json/Cargo.lock` (`clap`, `serde_json`,
-`yore`, `encoding_rs`); no third-party IXF code is used.
+`yore`, `encoding_rs`); no third-party IXF code is used. The released
+`sqlite2json` binaries statically include
+[SQLite](https://sqlite.org/copyright.html) (public domain), compiled from
+the amalgamation bundled by
+[rusqlite](https://crates.io/crates/rusqlite) /
+`libsqlite3-sys` (MIT), and the other crates pinned in
+`vendor/sqlite2json/Cargo.lock` (among them `clap`, `serde_json` and
+`encoding_rs`, all MIT or MIT OR Apache-2.0).
 
 ## Helper tool releases
 

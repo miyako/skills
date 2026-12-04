@@ -28,7 +28,7 @@ This skill covers Paradox data files found in or beside a 4D project:
 
 `.DB` is a generic extension: px2json decides from the binary header, so
 SQLite or other `.db` files are reported as "not a Paradox table" and
-skipped in directory runs. It does **not** cover 4D artifacts; use the
+skipped in directory runs (read SQLite databases with `4dsqlite`). It does **not** cover 4D artifacts; use the
 owning skill for those (`4dcatalog`, `4dform`, ...). Files are only read:
 px2json never writes, repairs, re-indexes or unlocks them.
 
