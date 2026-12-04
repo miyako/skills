@@ -70,14 +70,29 @@ submodule (upstream `evanmiller/fmptools`, static yajl/sqlite3/iconv), so
 the released binaries are self-contained. Windows builds use the MSYS2
 MinGW-w64 toolchain and are x64-only.
 
-> **Release status (verified 2026-12-02):** release `v0.1.1` ships the
-> `fmp2json` / `fmp2sqlite` binaries (`fmp2json-macos-arm64.tar.xz` and
-> siblings). Earlier notes described a gap in `v0.1.0`; that gap is closed.
-> Still confirm asset presence before provisioning:
+> **Release status (verified 2026-12-02):** the `v0.1.0` gap is closed as of `v0.1.1`. The
+> latest published release now ships the full asset list -- `fmp2json`,
+> `fmp2sqlite`, `fourdform`, `xmllint`, `xsltproc`, `boon`, `jq`, the
+> `4d-language-*` / `4d-catalog-diagram` / `tool4d-lsp-stdio` builds --
+> plus a `SHA256SUMS` manifest. (The gap was real on `v0.1.0`, verified
+> 2026-12-01; keep the check below in your routine, it is cheap.)
+> Confirm asset presence before provisioning:
 >
 > ```sh
 > curl -s https://api.github.com/repos/miyako/skills/releases/latest \
 >   | grep -o '"name": "[^"]*fmp2[^"]*"'
+> ```
+>
+> Unauthenticated `curl` to `api.github.com` rate-limits quickly (HTTP
+> 403) and `provision_fourdform.py` fails with `HTTP Error 403: rate
+> limit exceeded` before it downloads anything. When that happens,
+> download the asset with an authenticated client instead and extract it
+> manually (the archive contains the bare executable):
+>
+> ```sh
+> gh release download v0.1.1 -R miyako/skills \
+>   -p "fourdform-macos-arm64.tar.xz" -O /tmp/fourdform.tar.xz
+> tar xf /tmp/fourdform.tar.xz -C tools/4dform/
 > ```
 
 These tools are implementation dependencies of the 4D skills. They are not
