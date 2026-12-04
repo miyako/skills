@@ -82,7 +82,11 @@ keeps content visible.
 **Check the `minWidth` sum, not only `width`.** Column `minWidth`s plus the
 vertical scroll bar (≈ 15 px) must fit the list box width; otherwise a
 permanent horizontal scroll bar appears and the last column is cut
-(observed: `minWidth`s summing to 510 px in a 520 px list box). After
+(observed: `minWidth`s summing to 510 px in a 520 px list box, and column
+`width`s summing to 710 px in a 720 px list box).
+`scripts/form_layout_calc.py --form <form> --page 1` reports both sums and
+exits non-zero on a violation (skipped when `scrollbarHorizontal` is
+`"hidden"`). After
 localisation, size name-like columns for the **widest language**
 (Japanese, German) and widen the form (`windowMinWidth`) rather than
 truncating. On a resizable form, a toolbar background rectangle above the
