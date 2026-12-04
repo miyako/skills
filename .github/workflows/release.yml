@@ -3645,6 +3645,241 @@ jobs:
           retention-days: 5
 
   # ---------------------------------------------------------------------------
+  # sqlite2json (SQLite 3 database reader) - Linux
+  #
+  # sqlite2json lives in this repository (vendor/sqlite2json, a Rust crate).
+  # The SQLite engine is compiled into it from the amalgamation bundled by
+  # rusqlite (no system libsqlite3), so the released binaries are
+  # self-contained. --locked pins every dependency to the committed
+  # Cargo.lock.
+  # ---------------------------------------------------------------------------
+  sqlite2json-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test sqlite2json
+        working-directory: vendor/sqlite2json
+        run: cargo test --release --locked
+
+      - name: Build sqlite2json
+        working-directory: vendor/sqlite2json
+        run: |
+          cargo build --release --locked
+          file target/release/sqlite2json
+          ./target/release/sqlite2json --version
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/sqlite2json/target/release/sqlite2json staging/sqlite2json
+          tar -cJf "sqlite2json-linux-${{ matrix.arch }}.tar.xz" -C staging sqlite2json
+
+      - name: Upload sqlite2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlite2json-linux-${{ matrix.arch }}
+          path: sqlite2json-linux-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # sqlite2json - macOS (signed + notarized)
+  # ---------------------------------------------------------------------------
+  sqlite2json-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+        include:
+          - arch: x64
+            runner: macos-15-intel
+          - arch: arm64
+            runner: macos-15
+
+    runs-on: ${{ matrix.runner }}
+
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test sqlite2json
+        working-directory: vendor/sqlite2json
+        run: cargo test --release --locked
+
+      - name: Build sqlite2json
+        working-directory: vendor/sqlite2json
+        run: |
+          cargo build --release --locked
+          file target/release/sqlite2json
+          ./target/release/sqlite2json --version
+
+      - name: Import signing certificate
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          TMP_DIR=$(mktemp -d)
+          CERT_FILE="$TMP_DIR/cert.p12"
+          KEYCHAIN_FILE="$TMP_DIR/build.keychain-db"
+
+          echo "$CERTIFICATE_BASE64" | base64 --decode > "$CERT_FILE"
+
+          security create-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security set-keychain-settings \
+            -lut 21600 \
+            "$KEYCHAIN_FILE"
+
+          security unlock-keychain \
+            -p "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security import "$CERT_FILE" \
+            -P "$CERTIFICATE_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k "$KEYCHAIN_FILE"
+
+          security set-key-partition-list \
+            -S apple-tool:,apple: \
+            -k "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_FILE"
+
+          security list-keychains \
+            -d user \
+            -s "$KEYCHAIN_FILE" login.keychain-db
+
+          echo "KEYCHAIN_FILE=$KEYCHAIN_FILE" >> "$GITHUB_ENV"
+          echo "TMP_DIR=$TMP_DIR" >> "$GITHUB_ENV"
+
+      - name: Sign binary
+        run: |
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN_FILE" |
+            head -1 |
+            sed 's/.*"\(.*\)".*/\1/')
+
+          codesign \
+            --force \
+            --options runtime \
+            --timestamp \
+            --sign "$IDENTITY" \
+            vendor/sqlite2json/target/release/sqlite2json
+
+      - name: Notarize binary
+        env:
+          APPLE_ID: ${{ secrets.NOTARYTOOL_APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.NOTARYTOOL_PASSWORD }}
+          TEAM_ID: ${{ secrets.NOTARYTOOL_TEAM_ID }}
+        run: |
+          ZIP_FILE=$(mktemp /tmp/sqlite2json.XXXXXX.zip)
+
+          NOTARIZE_DIR=$(mktemp -d)
+          cp vendor/sqlite2json/target/release/sqlite2json "$NOTARIZE_DIR/"
+
+          ditto \
+            -c \
+            -k \
+            "$NOTARIZE_DIR" \
+            "$ZIP_FILE"
+
+          python3 .github/scripts/notarize.py --archive "$ZIP_FILE"
+
+      - name: Archive
+        run: |
+          mkdir -p staging
+          cp vendor/sqlite2json/target/release/sqlite2json staging/sqlite2json
+          tar -cJf "sqlite2json-macos-${{ matrix.arch }}.tar.xz" -C staging sqlite2json
+
+      - name: Cleanup keychain
+        if: always()
+        run: |
+          if [ -n "${KEYCHAIN_FILE:-}" ]; then
+            security delete-keychain "$KEYCHAIN_FILE" 2>/dev/null || true
+          fi
+
+          if [ -n "${TMP_DIR:-}" ]; then
+            rm -rf "$TMP_DIR"
+          fi
+
+      - name: Upload sqlite2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlite2json-macos-${{ matrix.arch }}
+          path: sqlite2json-macos-${{ matrix.arch }}.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
+  # sqlite2json - Windows x64 (MSVC target, like jetdb; ARM64 Windows not built)
+  # ---------------------------------------------------------------------------
+  sqlite2json-windows:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Test sqlite2json
+        working-directory: vendor/sqlite2json
+        run: cargo test --release --locked --target x86_64-pc-windows-msvc
+
+      - name: Build sqlite2json
+        working-directory: vendor/sqlite2json
+        run: |
+          cargo build --release --locked --target x86_64-pc-windows-msvc
+
+      - name: Smoke test
+        working-directory: vendor/sqlite2json
+        shell: bash
+        run: ./target/x86_64-pc-windows-msvc/release/sqlite2json.exe --version
+
+      - name: Archive
+        shell: bash
+        run: |
+          mkdir -p staging
+          cp vendor/sqlite2json/target/x86_64-pc-windows-msvc/release/sqlite2json.exe staging/sqlite2json.exe
+          tar -cJf sqlite2json-windows-x64.tar.xz -C staging sqlite2json.exe
+
+      - name: Upload sqlite2json
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlite2json-windows-x64
+          path: sqlite2json-windows-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 5
+
+  # ---------------------------------------------------------------------------
   # tps2json (Clarion TopSpeed .tps reader) - Linux
   #
   # tps2json lives in this repository (vendor/tps2json, a Rust crate with
@@ -4148,6 +4383,9 @@ jobs:
       - px2json-linux
       - px2json-macos
       - px2json-windows
+      - sqlite2json-linux
+      - sqlite2json-macos
+      - sqlite2json-windows
       - tps2json-linux
       - tps2json-macos
       - tps2json-windows

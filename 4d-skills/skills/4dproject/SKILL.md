@@ -225,6 +225,7 @@ Thumbs.db
 /tools/4dparadox/
 /tools/4dtps/
 /tools/4dixf/
+/tools/4dsqlite/
 
 # Staged components (fetched artifact; see references/dependencies.md)
 /Components/
