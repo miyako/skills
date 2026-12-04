@@ -84,6 +84,9 @@ The `4dtools` skill currently provisions tools such as:
 - `dbf2json` (dBase / Clipper / FoxPro / Visual FoxPro `.dbf` reader:
   schema, JSON/CSV/SQL export, `.dbc` containers, index expressions;
   macOS/Linux arm64/x64, Windows x64)
+- `px2json` (Borland Paradox `.DB`/`.MB` reader: schema, primary keys,
+  JSON/CSV/SQL export, memos and BLOBs, encrypted tables, integrity
+  checks; macOS/Linux arm64/x64, Windows x64)
 - `tps2json` (Clarion TopSpeed `.tps` reader: every table in a file,
   schema with keys, JSON/CSV/SQL export, MEMO/BLOB extraction, OWNER
   passwords; macOS/Linux arm64/x64, Windows x64)
@@ -118,6 +121,7 @@ the group is in the name:
 | `.fmp12` (and legacy `.fp3`/`.fp5`/`.fp7`) FileMaker source files: dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys | 4dfmp12 | `skills/4dfmp12/SKILL.md` |
 | `.mdb` / `.accdb` (Access 97–2019) database files: schema/DDL, CSV data export, saved queries, VBA, forms/reports, macros and object properties with `jetdb` for ports and surveys | 4djetdb | `skills/4djetdb/SKILL.md` |
 | `.dbf` (dBase III/IV, Clipper, FoxBASE, FoxPro 2.x, Visual FoxPro) tables with `.dbt`/`.fpt` memos, Visual FoxPro `.dbc` database containers and `.cdx`/`.idx`/`.ndx`/`.ntx` index definitions: schema, JSON/CSV/SQL data export, long field names, relations, stored procedures with `dbf2json` for ports and surveys | 4ddbf | `skills/4ddbf/SKILL.md` |
+| `.DB` Paradox tables (Paradox 3–7, Database Desktop, Delphi / C++Builder BDE applications) with `.MB` memo/BLOB files and `.PX`/`.Xnn`/`.VAL` siblings: schema, primary keys, JSON/CSV/SQL data export, images and BLOBs, encrypted tables, integrity checks with `px2json` for ports and surveys | 4dparadox | `skills/4dparadox/SKILL.md` |
 | `.tps` (Clarion TopSpeed) database files: every table in a file, field/MEMO/BLOB/key definitions, JSON/CSV/SQL data export, MEMO text and BLOB files, OWNER-password files, structural verification and recovery with `tps2json` for ports and surveys | 4dtps | `skills/4dtps/SKILL.md` |
 | 4D command / OOP class member lookup, doc and forum search; `QUERY BY SQL`, the SQL server and 4D's SQL dialect | 4dlang | `skills/4dlang/SKILL.md` |
 | Reporting a bug to 4D: report template (environment, steps, expected/actual), standalone reproduction project, `run_repro.py` across installed 4D builds, isolating the trigger with controls | 4dbugreport | `skills/4dbugreport/SKILL.md` |

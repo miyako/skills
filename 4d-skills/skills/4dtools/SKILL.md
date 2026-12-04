@@ -32,6 +32,8 @@ Currently the release provides platform-specific builds of:
   arm64/x64, Windows x64)
 * `dbf2json` (dBase / FoxPro / Visual FoxPro `.dbf` reader; macOS and
   Linux arm64/x64, Windows x64)
+* `px2json` (Borland Paradox `.DB`/`.MB` reader; macOS and Linux
+  arm64/x64, Windows x64)
 * `tps2json` (Clarion TopSpeed `.tps` reader; macOS and Linux arm64/x64,
   Windows x64)
 
@@ -48,6 +50,10 @@ committed `Cargo.lock`. Like `jetdb` it is pure Rust with no C
 dependencies, Windows builds use the `x86_64-pc-windows-msvc` target, and
 ARM64 Windows is not built.
 
+`px2json` is maintained the same way, under `vendor/px2json` (a Rust crate
+with no C dependencies), and built with `cargo build --release --locked`
+against its committed `Cargo.lock`; the same platforms are built.
+
 `tps2json` is built the same way from `vendor/tps2json` (a Rust crate
 with an in-tree TopSpeed parser; no submodule, no C dependencies,
 `cargo build --release --locked`, Windows x64 only).
@@ -63,12 +69,10 @@ submodule (upstream `evanmiller/fmptools`, static yajl/sqlite3/iconv), so
 the released binaries are self-contained. Windows builds use the MSYS2
 MinGW-w64 toolchain and are x64-only.
 
-> **Release gap (verified 2026-12-01):** the latest published release
-> (`v0.1.0`) does **not** include the `fmp2json` / `fmp2sqlite` assets, even
-> though this list and the `4dfmp12` skill reference them. Until a release
-> ships them, source the binaries from a checkout that vendored them earlier
-> (e.g. a previous port's `tools/4dfmp12/`) or build them from the pinned
-> `vendor/fmptools` submodule. Confirm asset presence before provisioning:
+> **Release status (verified 2026-12-02):** release `v0.1.1` ships the
+> `fmp2json` / `fmp2sqlite` binaries (`fmp2json-macos-arm64.tar.xz` and
+> siblings). Earlier notes described a gap in `v0.1.0`; that gap is closed.
+> Still confirm asset presence before provisioning:
 >
 > ```sh
 > curl -s https://api.github.com/repos/miyako/skills/releases/latest \
@@ -109,6 +113,7 @@ is genuinely needed by more than one skill, install it directly under
 | `fmp2sqlite` | `tools/4dfmp12/` | `4dfmp12` only; macOS/Linux arm64+x64, Windows x64 |
 | `jetdb` | `tools/4djetdb/` | `4djetdb` only; macOS/Linux arm64+x64, Windows x64 |
 | `dbf2json` | `tools/4ddbf/` | `4ddbf` only; macOS/Linux arm64+x64, Windows x64 |
+| `px2json` | `tools/4dparadox/` | `4dparadox` only; macOS/Linux arm64+x64, Windows x64 |
 | `tps2json` | `tools/4dtps/` | `4dtps` only; macOS/Linux arm64+x64, Windows x64 |
 
 `4d-language-classic` and `4d-language-oop` are natural-language lookup
@@ -140,6 +145,8 @@ into `tools/4dlsp/`; reprovision it into `tools/4dlang/`.
       jetdb                    (or jetdb.exe on Windows)
     4ddbf/
       dbf2json                 (or dbf2json.exe on Windows)
+    4dparadox/
+      px2json                  (or px2json.exe on Windows)
     4dtps/
       tps2json                 (or tps2json.exe on Windows)
   Project/
@@ -355,7 +362,8 @@ For example, to provision `boon` for the `4dform` skill, set
 directory with `xmllint`, so it uses `DEST_DIR=tools/4dcatalog` as
 well. `fmp2json` and `fmp2sqlite` both use `DEST_DIR=tools/4dfmp12`.
 `jetdb` uses `DEST_DIR=tools/4djetdb`. `dbf2json` uses
-`DEST_DIR=tools/4ddbf`. `tps2json` uses `DEST_DIR=tools/4dtps`.
+`DEST_DIR=tools/4ddbf`. `px2json` uses `DEST_DIR=tools/4dparadox`.
+`tps2json` uses `DEST_DIR=tools/4dtps`.
 
 ### Windows (PowerShell)
 
@@ -389,7 +397,8 @@ As above, set `$destDir = "tools/4dform"` for `boon`,
 `$destDir = "tools/4dlang"` for `4d-language-classic`/`4d-language-oop`,
 or `$destDir = "tools/4dfmp12"` for `fmp2json`/`fmp2sqlite`,
 `$destDir = "tools/4djetdb"` for `jetdb`,
-`$destDir = "tools/4ddbf"` for `dbf2json`, or
+`$destDir = "tools/4ddbf"` for `dbf2json`,
+`$destDir = "tools/4dparadox"` for `px2json`, or
 `$destDir = "tools/4dtps"` for `tps2json` (run the
 recipe once per tool).
 
@@ -426,6 +435,10 @@ Common sets:
   binary covers every subcommand (info, schema, export, dump, dbc,
   index). Provision it only when `.dbf` (dBase, Clipper, FoxPro, Visual
   FoxPro) files are actually present in the project.
+- 4dparadox needs: `px2json` (`tools/4dparadox/px2json`, all platforms).
+  One binary covers every subcommand (info, schema, export, dump,
+  verify). Provision it only when Paradox `.DB` files are actually
+  present in the project.
 - 4dtps needs: `tps2json` (`tools/4dtps/tps2json`, all platforms). One
   binary covers every subcommand (info, tables, schema, export, dump,
   verify, inspect). Provision it only when Clarion TopSpeed `.tps` files
@@ -449,6 +462,7 @@ tools/4dfmp12/fmp2json --help
 tools/4dfmp12/fmp2sqlite --help
 tools/4djetdb/jetdb --version
 tools/4ddbf/dbf2json --version
+tools/4dparadox/px2json --version
 tools/4dtps/tps2json --version
 ```
 
@@ -467,6 +481,7 @@ On Windows, append `.exe` and keep `fourdform`'s companion files installed:
 & tools\4dfmp12\fmp2sqlite.exe --help
 & tools\4djetdb\jetdb.exe --version
 & tools\4ddbf\dbf2json.exe --version
+& tools\4dparadox\px2json.exe --version
 & tools\4dtps\tps2json.exe --version
 ```
 
@@ -538,6 +553,7 @@ The dependency relationships are:
 4dfmp12   --> fmp2json/fmp2sqlite --> 4dtools provisions tools/4dfmp12/
 4djetdb   --> jetdb               --> 4dtools provisions tools/4djetdb/jetdb
 4ddbf     --> dbf2json            --> 4dtools provisions tools/4ddbf/dbf2json
+4dparadox --> px2json             --> 4dtools provisions tools/4dparadox/px2json
 4dtps     --> tps2json            --> 4dtools provisions tools/4dtps/tps2json
 ```
 

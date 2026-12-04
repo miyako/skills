@@ -145,7 +145,22 @@ and to reading properties inside a preemptive process.
   Measured on 21.2 LTS (100691).
 * Reading a property of an **undefined** property returns undefined;
   reading a property of a **Null** value raises an error. Guard with
-  `#Null` (entity attributes: `skills/4dorda/SKILL.md`).
+  `#Null` (entity attributes: `skills/4dorda/SKILL.md`). The same applies
+  to a **null entity attribute read into a `Variant`**: `$d:=$e.nullableDate`
+  raises (observed as error 58 under an error handler, which then silently
+  skips the rest of the branch) — only the comparison form
+  `$e.nullableDate=Null` is safe. Measured on 21.2 LTS (100695).
+* `JSON Parse` **converts ISO date strings to dates**: `JSON Parse('{"d":
+  "2023-10-01"}')` yields a `C_DATE` (`Value type` = Is date), not text.
+  A text-only reader built to tolerate missing keys
+  (`Value type($o.k)=Is text` → `""`) therefore silently drops every
+  date-typed field — no error, just empty values, which can also flip
+  decisions derived from them. The same key can arrive as text or date
+  depending on the value, so read date-bearing JSON through a
+  Variant-typed helper that handles `Is date` and `Is text` (return the
+  date as-is, `Date($v)` for a 10-character ISO string, a sentinel
+  otherwise). Measured on 21.2 LTS (100695); `String()` of the converted
+  date renders localized (`2023/10/01`), not ISO.
 * Large inline literals (long text, big `{}` / `[]` blocks) can fail
   silently: observed as the expression evaluating to Null once the source
   exceeds roughly 32 KB in compiled mode. Keep data in a file under
@@ -346,6 +361,15 @@ Reference: https://developer.4d.com/docs/API/FunctionClass
   is at `$request.response.status`, not `$request.status`. A health check
   written as `$request.wait().status=200` is always false even against a
   healthy server, and reads like it should work. Measured on 21 R5.
+* With `dataType: "text"`, a response whose `Content-Type` is not text-like
+  makes `.wait()` return **errors, not a response**:
+  `[{"errCode":9,"componentSignature":"HTCL","message":"Unsupported type for \"body\" attribute."}]`
+  — which a status-driven caller then reports as "could not connect" even
+  though the connection succeeded. `text/plain`, `text/html` and
+  `application/json` bodies decode fine; `application/octet-stream` (e.g.
+  bare `python3 -m http.server` serving extensionless canned files) does
+  not, so a local mock server must send an explicit text `Content-Type`.
+  Measured on 21.2 LTS (100695).
 
 Reference: https://developer.4d.com/docs/API/HTTPRequestClass
 
@@ -582,6 +606,8 @@ https://developer.4d.com/docs/Develop/processes
 | `OBJECT SET COORDINATES(*; name; left; top {; right; bottom})` | Absolute coordinates, not width / height (`skills/4dform/references/layout.md`) |
 | `OBJECT SET CSS CLASS` | Does not exist: use `OBJECT SET RGB COLORS`, `OBJECT SET FONT STYLE`, ... (`skills/4dcss/SKILL.md`) |
 | `OBJECT SET DISABLED` | Does not exist: a syntax error. Disable with `OBJECT SET ENABLED(*; "objectName"; False)` and re-enable with `True`. Measured on 21.2 LTS (100694). |
+| `OBJECT SET HIDDEN(*; name; hidden)` | Does not exist (the visibility property's command is `OBJECT SET VISIBLE(*; name; visible)`). The diagnostics are **context-dependent**: in a plain project method the line parses as a call to an unknown method and `tool4d-lsp-stdio validate` reports nothing, while the same line inside a form method is reported as `Syntax error` — so a validator run that only covers plain methods stays green. Measured on 21.2 LTS (100695). |
+| `ds.<Dataclass>.first()` | Not a dataclass function (`entitySelection.first()` is). Both `tool4d-lsp-stdio validate` and `Compile project` report warning 550.2 *The function or property first does not exist on type cs.<Name>* — note the compile still ends `success: true`, so the warning is easy to dismiss. Get the first entity with `$sel:=ds.X.all()` / `If ($sel.length>0)` / `$sel[0]`. Measured on 21.2 LTS (100695). |
 | `BLOB TO PICTURE(blob; picture {; codec})` | Codec is optional |
 | `TEXT TO BLOB(t; blob; UTF8 CLOB)` | `UTF8 CLOB` is **not** a `TEXT TO BLOB` constant: the call errors at run time and the blob keeps whatever it held, so every later indexed read sees stale bytes. The UTF-8 constants are `UTF8 C string`, `UTF8 text with length` and `UTF8 text without length`; the last one writes the raw bytes (`BLOB size("a b")=3`, no BOM, no length prefix). Measured on tool4d 21.2 (100694). |
 | `Time string(time; format)` | One argument only. A format argument is not rejected until run time: `Time string($t; ISO time)` aborts with `[58] A ")" was expected.` |
@@ -617,6 +643,7 @@ https://developer.4d.com/docs/Develop/processes
 | `entitySelection.limit(start; length)` | **Does not exist on 21.2 LTS (100695)** — `ds.X.all().limit(0;0)` compiles with only warning 550.2 (`The function or property limit does not exist on type cs.XSelection`) but raises `[-10729] Unknown member method` at run time (verified live under tool4d). For a guaranteed-empty selection use **`ds.X.newSelection()`** — a blank non-shareable entity selection ([DataClass.newSelection](https://developer.4d.com/docs/API/DataClassClass)). Measured on 21.2 LTS (100695). |
 | `File.exists` / `File.size` / `File.delete` | **Properties, not methods** for the first two: `$file.exists` and `$file.size` (the call forms `$file.exists()` / `$file.size()` abort with `[-10729] Unknown member method`). Deleting a file is `$file.delete()` -- there is no `remove()` member. Measured on 21.2 LTS (100695). |
 | `File.open("append")` on a missing file | Raises error 5 *Access denied* when the file does not exist yet, and `Test path name` on a `/PACKAGE` token path returned `-43` even after the file was created. For an append-style log, write one file per event instead (`Folder(...).create()`, then `File($dir+Generate UUID+".json").setText(...)`): no existence check needed. The 21.2 LTS LSP may also warn that `exists` is not a member of `4D.File` (the member is declared on `Document`); that warning is noise, the property works at runtime (row above). Measured on 21.2 tool4d (100695). |
+| `File(...).append(...)` | **No `.append()` member on `File`**: the call aborts with `[-10729] Unknown member method` — use `setText`/`getText` round-trips or one file per event (row above). Compounding trap: if the *error handler* installed with `ON ERR CALL` itself calls the same missing member, the error raised inside the handler is unhandled and **4D aborts the run into the design environment** (the Explorer window appears, the startup method stalls mid-run) — keep the handler to `LOG EVENT`/variable capture only. Measured on 21.2 LTS (100695). |
 | `var $x : Longint` | **Not a valid type keyword** in the modern `var` declaration: every such line is a parse-time `Syntax error` (4dlsp flags it, unlike undeclared variables which it misses). Use `var $x : Integer` -- in the new syntax `Integer` is the 4-byte integer; `Longint` survives only as the legacy `C_LONGINT` directive. Measured on 21.2 LTS (100695). |
 | `Localized string(name; param1; ...)` | The substitution-parameter signature does not exist on 21.2 LTS: passing more than the resource name fails to **parse** with `[58] A ")" was expected` (the interpreter rejects the extra arguments at token level, so the LSP-free runtime error appears wherever the line lives, e.g. a form method). Fill `{1}`/`{2}` placeholders yourself: `Replace string(Replace string(Localized string("Key"); "{1}"; $a); "{2}"; $b)`. Measured on 21.2 LTS (100695). |
 | `CANCEL DIALOG` | **Does not exist.** With a non-modal `DIALOG(form; data; *)`, the window closes automatically on a standard action or a call to the plain `CANCEL` / `ACCEPT` commands (4D docs, DIALOG). Caveat measured on 21.2 LTS (100695): `CANCEL` only targets the dialog when it runs in **form-related code** (an object method or the form method, e.g. an `On Clicked` or `On Close Box` branch). The same `CANCEL` executed in a worker via a later `CALL WORKER` message -- outside any form event context -- leaves the window open.
@@ -775,6 +802,8 @@ server and an ORDA bridge (miyako/tabularis-4d).
   Measured on 21.2 LTS (100694): both spellings validate, only the `-ed`
   spelling resolves. When an event handler "does nothing", print the constant
   with `String()` in a headless probe before trusting a clean syntax check.
+| `entity.delete()` | **Does not exist** — ORDA entity removal is **`entity.drop()`** (`dataClass.drop()` is the collection form). `$entity.delete()` aborts with `[317] A function was expected` at runtime, and the 21 R4-era 4dlsp validator warns `The function or property delete does not exist on type cs.SitesEntity (550.2)` — **the warning is right**; do not dismiss it as an analyzer gap (contrast the `File.exists` noise row above: check which member family the warning names against the docs before treating 550.2 as noise). Measured on 21.2 LTS (100694). |
+| ORDA query string `field :1` without the operator | Every criterion needs its comparison operator: `"photoTitle = :1 | site.name = :1"`. The bare form `"photoTitle :1 | site.name :1"` fails with a misleading pair of errors — `[-10718] The 'null' value cannot be assigned to destination variable` plus `[1500] The "|" attribute cannot be found in the "Photos" dataclass` — pointing at the `|` instead of the missing `=`. Measured on 21.2 LTS (100694). |
 * `#DECLARE` is only recognised as the **first line** of the method --
   a comment or blank line above it leaves the parameters undeclared and
   every use reports `$0 has not been explicitly declared`. To return a
