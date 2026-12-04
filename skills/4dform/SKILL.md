@@ -271,7 +271,7 @@ substitute for reading the body of the file you selected.
 
 ## Definition of Done
 
-A form task is complete when all three hold. Report each explicitly.
+A form task is complete when all four hold. Report each explicitly.
 
 1. **Schema validation passes** for every `.4DForm` written or modified:
 
@@ -288,6 +288,20 @@ A form task is complete when all three hold. Report each explicitly.
 
 3. **Every `ObjectMethods/*.4dm` is referenced by a `"method"` property**
    in the form JSON, and the object also declares the `"events"` it needs.
+
+4. **The layout check passes** for every form whose object geometry the
+   task changed (exit code `0`; overlaps and list box column-fit
+   violations are both failures):
+
+   ```sh
+   python3 skills/4dform/scripts/form_layout_calc.py --form <form.4DForm> --page 1
+   ```
+
+   Geometry edits made through a script are the typical source of
+   violations — a batch move whose selection predicate silently drops one
+   member of a row, or column widths that ignore the vertical scroll bar
+   reserve. The check is cheap; a user review catching the overlap is
+   not. See "Scripted geometry edits" in `references/layout.md`.
 
 Run step 3 with the bundled script (stdlib only, exit code `1` on a problem):
 

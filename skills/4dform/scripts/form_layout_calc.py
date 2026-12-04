@@ -289,6 +289,7 @@ def run_form_check(form_path, page=1, live=False, css_border=False, css_radius=0
         form = json.load(f)
     pages = form.get("pages") or []
     rows = []
+    objects_by_name = {}
     for index in sorted({0, page}):
         if index >= len(pages) or not isinstance(pages[index], dict):
             continue
@@ -301,6 +302,7 @@ def run_form_check(form_path, page=1, live=False, css_border=False, css_radius=0
             props = props_from_json(obj, css_border, css_radius)
             rows.append((name, obj.get("type", "?"), box, props,
                          visual_bbox(*box, props, live=live)))
+            objects_by_name[name] = obj
 
     mode = "live" if live else "Form Editor"
     _section(f"{form_path}  page {page} (+ page 0)  [{mode}]")
@@ -326,7 +328,37 @@ def run_form_check(form_path, page=1, live=False, css_border=False, css_radius=0
         print("  none")
     for n1, n2, dx, dy in overlaps:
         print(f"  {n1} x {n2}: {dx}px horizontally, {dy}px vertically")
-    return overlaps
+
+    # List box column fit: the vertical scroll bar (~15px) must fit the list
+    # box width, or a permanent horizontal scroll bar appears and the last
+    # column is cut (skills/4dform/references/objects/listbox.md).
+    colfit = []
+    for name, otype, (l, t, w, h), props, bb in rows:
+        if otype != "listbox":
+            continue
+        obj = objects_by_name.get(name) or {}
+        cols = obj.get("columns") or []
+        if not cols:
+            continue
+        if obj.get("scrollbarHorizontal") == "hidden":
+            continue  # deliberate exception: no horizontal bar is ever shown
+        v_hidden = (obj.get("scrollbarVertical") == "hidden")
+        reserve = 0 if v_hidden else 15
+        wsum = sum(c.get("width", 0) for c in cols)
+        msum = sum(c.get("minWidth", c.get("width", 0)) for c in cols)
+        if wsum > w - reserve:
+            colfit.append((name, f"column widths sum {wsum} > {w - reserve} "
+                                 f"= width - vertical scroll bar"
+                                 f"{' (hidden)' if v_hidden else ''}: permanent horizontal scroll bar, last column cut"))
+        if msum > w - reserve:
+            colfit.append((name, f"column minWidths sum {msum} > {w - reserve}: "
+                                 f"shrinking columns re-introduces the horizontal scroll bar"))
+    _section("LIST BOX COLUMN FIT  (column width/minWidth sums vs width - ~15px vertical scroll bar)")
+    if not colfit:
+        print("  ok")
+    for name, msg in colfit:
+        print(f"  {name}: {msg}")
+    return overlaps + colfit
 
 
 def run_align_demo():
