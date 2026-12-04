@@ -78,6 +78,12 @@ The `4dtools` skill currently provisions tools such as:
   arm64/x64; not real 4D runtime captures or native screenshots)
 - `fmp2json` / `fmp2sqlite` (FileMaker `.fmp12` table/record dumps for
   ports and surveys; macOS/Linux arm64/x64, Windows x64)
+- `jetdb` (Microsoft Access `.mdb`/`.accdb` reader: tables, schema, CSV
+  export, queries, VBA, forms/reports, macros; macOS/Linux arm64/x64,
+  Windows x64)
+- `dbf2json` (dBase / Clipper / FoxPro / Visual FoxPro `.dbf` reader:
+  schema, JSON/CSV/SQL export, `.dbc` containers, index expressions;
+  macOS/Linux arm64/x64, Windows x64)
 
 Individual skills specify which tools they require.
 
@@ -107,6 +113,8 @@ the group is in the name:
 | `.4DSettings` (settings) | 4dsettings | `skills/4dsettings/SKILL.md` |
 | `.4dm` validation / syntax check / LSP / MCP | 4dlsp | `skills/4dlsp/SKILL.md` |
 | `.fmp12` (and legacy `.fp3`/`.fp5`/`.fp7`) FileMaker source files: dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys | 4dfmp12 | `skills/4dfmp12/SKILL.md` |
+| `.mdb` / `.accdb` (Access 97–2019) database files: schema/DDL, CSV data export, saved queries, VBA, forms/reports, macros and object properties with `jetdb` for ports and surveys | 4djetdb | `skills/4djetdb/SKILL.md` |
+| `.dbf` (dBase III/IV, Clipper, FoxBASE, FoxPro 2.x, Visual FoxPro) tables with `.dbt`/`.fpt` memos, Visual FoxPro `.dbc` database containers and `.cdx`/`.idx`/`.ndx`/`.ntx` index definitions: schema, JSON/CSV/SQL data export, long field names, relations, stored procedures with `dbf2json` for ports and surveys | 4ddbf | `skills/4ddbf/SKILL.md` |
 | 4D command / OOP class member lookup, doc and forum search; `QUERY BY SQL`, the SQL server and 4D's SQL dialect | 4dlang | `skills/4dlang/SKILL.md` |
 | Reporting a bug to 4D: report template (environment, steps, expected/actual), standalone reproduction project, `run_repro.py` across installed 4D builds, isolating the trigger with controls | 4dbugreport | `skills/4dbugreport/SKILL.md` |
 | Running tool4d / 4D from the command line (tests, compile, render); obtaining tool4d and digest-pinning exact builds; background launch, PID-scoped window capture (never quit 4D by name or path), per-language / `formClass` / other-process window screenshots and helper-process cleanup on a shared desktop | 4dcli | `skills/4dcli/SKILL.md` |

@@ -26,8 +26,16 @@ Given a project named `{ProjectName}`, the standard structure is:
 │       └── TableForms/{tableNum}/{FormName}/
 ├── Resources/                         # images, XLIFF ({lang}.lproj/) -- 4dlocalise skill
 ├── Documentation/                     # developer-written .md docs for methods/classes/forms
+├── Data/                              # data file(s) + Logs/ + Settings/ (see "## .gitignore")
 └── Settings/                          # user settings (see "## .gitignore" in ../SKILL.md)
 ```
+
+`{ProjectName}/` is the **package folder**: `Project/`, `Resources/`,
+`Documentation/`, `Data/` and `Settings/` are all its children. The official
+architecture page says `Documentation/` lives "at the first level of the
+package folder" -- that means **sibling of `Project/`**, not inside it;
+`Project/Documentation/` is not part of the layout. Same for `Data/`: the
+`.4DD` goes at `{ProjectName}/Data/`, beside `Project/`.
 
 Each `.4dm` file maps to one method or class; the file name is the method
 or class name. Methods and classes are auto-discovered by 4D -- no

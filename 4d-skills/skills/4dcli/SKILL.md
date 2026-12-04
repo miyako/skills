@@ -547,7 +547,7 @@ Do not install tool4d globally and do not modify the user's PATH.
 | `--project` | Path to the `.4DProject` file |
 | `--startup-method` | 4D method to execute at startup |
 | `--dataless` | No data file. Use whenever the project may be open elsewhere, to avoid lock conflicts |
-| `--data <path>` | Data file to open. On macOS pass an **absolute** path: a relative `--data` fails with *Read-only file system*. The path must be the **`.4DD` data file itself** (conventionally inside a `Data/` folder that already exists): any other name is silently ignored and the run falls back to the project's default location, failing with `[-10524] current data file not found` while the log names `Data/data.4DD`, not the path you passed (measured on 21.2 LTS 100695). |
+| `--data <path>` | Data file to open. On macOS pass an **absolute** path: a relative `--data` fails with *Read-only file system*. The flag is silently ignored unless the path points at the **`.4DD` data file itself** (conventionally inside a `Data/` folder that already exists): another extension (e.g. `.4DBase`) is not rejected, and neither is a plausible-looking name elsewhere -- the run falls back to the project's remembered default location and dies with `[-10524] The current data file was not found at its last known location '…Data/data.4DD'`, quoting the remembered path, not the one you passed (measured on 21.2 LTS 100695) |
 | `--create-data` | With `--data`: create the data file when it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found` |
 | `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`). It is **not** a positional parameter of the startup method -- `#DECLARE($spec : Text)` leaves `$1` empty (Pattern 3) |
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
@@ -655,6 +655,18 @@ $made:=$out.create()   // create() returns a Boolean, not the folder
 `Folder(fk database folder)` resolves to `/PACKAGE/` and is writable in
 `tool4d` and in the IDE alike, which also makes the output easy to find
 afterwards and trivial to gitignore (`/output/`).
+
+### The resource folder is Null even with a data file
+
+The Null is not limited to `--dataless`: `Folder(Resource folder)` returns
+**Null** on 21.2 LTS (100694) in a normal `tool4d --data …` run too, while
+the same folder resolves in the IDE. Project resources remain reachable
+through the virtual path form, which is the portable spelling for headless
+code:
+
+```4d
+$dir:=Folder("/RESOURCES/seed")   // works under tool4d and in the IDE
+```
 
 ## Choosing the Right Engine
 

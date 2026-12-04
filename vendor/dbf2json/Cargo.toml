@@ -1,0 +1,24 @@
+[package]
+name = "dbf2json"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Read dBase / FoxPro / Visual FoxPro .dbf tables (and DBC/SCX/VCX/FRX containers) and export schema and rows as JSON, NDJSON, CSV or SQLite DDL"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "dbf2json"
+path = "src/main.rs"
+
+[dependencies]
+dbase = { version = "=0.8.0", default-features = false, features = ["yore", "encoding_rs"] }
+encoding_rs = "0.8.35"
+yore = "1.4"
+clap = { version = "4.5", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
