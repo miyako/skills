@@ -90,6 +90,9 @@ The `4dtools` skill currently provisions tools such as:
 - `tps2json` (Clarion TopSpeed `.tps` reader: every table in a file,
   schema with keys, JSON/CSV/SQL export, MEMO/BLOB extraction, OWNER
   passwords; macOS/Linux arm64/x64, Windows x64)
+- `ixf2json` (IBM PC/IXF `.ixf` reader for Db2 exports: columns, primary
+  key, Db2 indexes, JSON/CSV/SQL export, LOB and XML files, consistency
+  checks; macOS/Linux arm64/x64, Windows x64)
 - `sqlite2json` (SQLite 3 database reader: schema, keys, indexes, foreign
   keys, views and triggers, JSON/CSV/SQL export, column storage profiles,
   WAL and journal handling, integrity checks with an independent raw
@@ -127,6 +130,7 @@ the group is in the name:
 | `.dbf` (dBase III/IV, Clipper, FoxBASE, FoxPro 2.x, Visual FoxPro) tables with `.dbt`/`.fpt` memos, Visual FoxPro `.dbc` database containers and `.cdx`/`.idx`/`.ndx`/`.ntx` index definitions: schema, JSON/CSV/SQL data export, long field names, relations, stored procedures with `dbf2json` for ports and surveys | 4ddbf | `skills/4ddbf/SKILL.md` |
 | `.DB` Paradox tables (Paradox 3–7, Database Desktop, Delphi / C++Builder BDE applications) with `.MB` memo/BLOB files and `.PX`/`.Xnn`/`.VAL` siblings: schema, primary keys, JSON/CSV/SQL data export, images and BLOBs, encrypted tables, integrity checks with `px2json` for ports and surveys | 4dparadox | `skills/4dparadox/SKILL.md` |
 | `.tps` (Clarion TopSpeed) database files: every table in a file, field/MEMO/BLOB/key definitions, JSON/CSV/SQL data export, MEMO text and BLOB files, OWNER-password files, structural verification and recovery with `tps2json` for ports and surveys | 4dtps | `skills/4dtps/SKILL.md` |
+| `.ixf` (IBM PC/IXF, Db2 `EXPORT ... OF IXF` / `db2move`) files with their `.lob`/`.xml` files: column definitions, primary key, Db2 index records, JSON/CSV/SQL data export, LOB and XML content, code pages, consistency checks with `ixf2json` for ports and surveys | 4dixf | `skills/4dixf/SKILL.md` |
 | SQLite 3 database files (`.db`, `.sqlite`, `.sqlite3`, `.db3` or any extension, with `-wal`/`-journal` sidecars): schema, keys, indexes, foreign keys, views and triggers, JSON/CSV/SQL data export, BLOBs, per-column storage profiles for 4D field types, integrity checks and damaged-file reading with `sqlite2json` for ports and surveys | 4dsqlite | `skills/4dsqlite/SKILL.md` |
 | 4D command / OOP class member lookup, doc and forum search; `QUERY BY SQL`, the SQL server and 4D's SQL dialect | 4dlang | `skills/4dlang/SKILL.md` |
 | Reporting a bug to 4D: report template (environment, steps, expected/actual), standalone reproduction project, `run_repro.py` across installed 4D builds, isolating the trigger with controls | 4dbugreport | `skills/4dbugreport/SKILL.md` |
