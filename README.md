@@ -29,6 +29,8 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dlang`](4d-skills/skills/4dlang/SKILL.md) | Classic command and OOP class member lookup; documentation and forum search |
 | [`4dcli`](4d-skills/skills/4dcli/SKILL.md) | Running tool4d / 4D from the command line: tests, compile, form rendering; obtaining tool4d and digest-pinning exact builds; non-intrusive GUI capture (per-language, `formClass` and other-process windows) and helper-process cleanup on a shared desktop |
 | [`4dfmp12`](4d-skills/skills/4dfmp12/SKILL.md) | FileMaker source files (`.fmp12`, legacy `.fp3`/`.fp5`/`.fp7`): dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys |
+| [`4djetdb`](4d-skills/skills/4djetdb/SKILL.md) | Microsoft Access database files (`.mdb`/`.accdb`, Access 97–2019): schema/DDL, CSV data export, saved queries, VBA, forms/reports, macros and object properties with `jetdb` for ports and surveys |
+| [`4ddbf`](4d-skills/skills/4ddbf/SKILL.md) | dBase / Clipper / FoxPro / Visual FoxPro tables (`.dbf` with `.dbt`/`.fpt` memos), `.dbc` database containers and index definitions: schema, JSON/CSV/SQL data export, long field names, relations and stored procedures with `dbf2json` for ports and surveys |
 | [`4dtools`](4d-skills/skills/4dtools/SKILL.md) | Provisioning the helper binaries the other skills use |
 
 ### 4D development topics
@@ -125,7 +127,8 @@ Once mounted:
 
 The skillset itself is [MIT licensed](LICENSE). The external command-line
 tools it uses are separate projects, pinned as submodules under `vendor/`
-and distributed under their own licenses:
+and distributed under their own licenses (`dbf2json` is the exception: it
+is maintained in this repository, under this repository's license):
 
 | Tool | Project | License |
 |---|---|---|
@@ -134,11 +137,19 @@ and distributed under their own licenses:
 | `xmllint` | [GNOME/libxml2](https://gitlab.gnome.org/GNOME/libxml2) | MIT |
 | `xsltproc` | [GNOME/libxslt](https://gitlab.gnome.org/GNOME/libxslt) | MIT |
 | `fmp2json`, `fmp2sqlite` | [evanmiller/fmptools](https://github.com/evanmiller/fmptools) | MIT |
+| `jetdb` | [dominion525/jetdb](https://github.com/dominion525/jetdb) | MIT OR Apache-2.0 |
+| `dbf2json` | in-tree ([`vendor/dbf2json`](https://github.com/miyako/skills/tree/main/vendor/dbf2json)), built on [tmontaigu/dbase-rs](https://github.com/tmontaigu/dbase-rs) | MIT |
 
 The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and
 [SQLite](https://sqlite.org/copyright.html) (public domain). See each
 submodule's `LICENSE`, `COPYING` or `Copyright` file for the full terms.
+The released `dbf2json` binaries statically include the Rust crates
+pinned in `vendor/dbf2json/Cargo.lock`, among them
+[dbase](https://crates.io/crates/dbase) (MIT),
+[yore](https://crates.io/crates/yore) (MIT) and
+[encoding_rs](https://crates.io/crates/encoding_rs) (MIT OR Apache-2.0,
+data under BSD-3-Clause).
 
 ## Helper tool releases
 

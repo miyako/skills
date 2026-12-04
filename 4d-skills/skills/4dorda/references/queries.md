@@ -82,6 +82,33 @@ $sel:=ds.Employee.query("salary > :1 order by lastName asc, firstName asc"; $min
 
 Several keys are separated by commas; the default direction is ascending.
 
+## Relation Attributes in Queries
+
+Attribute paths may traverse ORDA relation attributes without joins:
+
+* **N→1** (`relatedEntity`): `customer.country = :1`; multi-level paths
+  work too (`order.orderDate`).
+* **1→N** (`relatedEntities`): a bare path such as
+  `orderOrderDetails.quantity > :1` matches entities having **at least
+  one** related element that satisfies the criterion.
+* **`[]` and `[a]` collection notation applies to object-attribute
+  collections only.** On a `relatedEntities` path both fail at runtime
+  with `The "..." attribute cannot be found in The "..." dataclass`
+  (error 1500). Measured on 21.2 LTS (100695).
+* **Many-to-many / different-elements criteria** use the *class index*
+  `{x}` (x ≠ 0) on additional occurrences of the same relation attribute:
+  `orderOrderDetails.product.productCode = :1 and
+  orderOrderDetails{2}.product.productCode = :2` returns orders having one
+  line with product A and (possibly a different) line with product B.
+
+Two more comparators worth knowing: `IN :1` takes a Collection value
+(`query("statusId IN :1"; New collection(0;1))`), and `%` is *contains
+keyword* for string/picture attributes (`productName % :1`).
+
+Entity selections returned by a query can be further traversed:
+`.customer` / `.order` on a selection projects to the related dataclass
+(deduplicated), and selections can be chained (`$parts.productOrderDetails.order`).
+
 ## Formulas
 
 A formula criterion is evaluated for each entity (`This` is the entity) and

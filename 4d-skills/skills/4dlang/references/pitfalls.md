@@ -145,7 +145,11 @@ and to reading properties inside a preemptive process.
   Measured on 21.2 LTS (100691).
 * Reading a property of an **undefined** property returns undefined;
   reading a property of a **Null** value raises an error. Guard with
-  `#Null` (entity attributes: `skills/4dorda/SKILL.md`).
+  `#Null` (entity attributes: `skills/4dorda/SKILL.md`). The same applies
+  to a **null entity attribute read into a `Variant`**: `$d:=$e.nullableDate`
+  raises (observed as error 58 under an error handler, which then silently
+  skips the rest of the branch) — only the comparison form
+  `$e.nullableDate=Null` is safe. Measured on 21.2 LTS (100695).
 * `JSON Parse` **converts ISO date strings to dates**: `JSON Parse('{"d":
   "2023-10-01"}')` yields a `C_DATE` (`Value type` = Is date), not text.
   A text-only reader built to tolerate missing keys
@@ -193,6 +197,15 @@ and to reading properties inside a preemptive process.
   have `.size` — but on an attribute that is **Null** the same `.size`
   raises the same -10716, so guard `#Null` first either way. Measured on
   21.2 LTS (100691).
+* **Classic BLOB byte indexing (`$b{$i}`) fails at runtime under tool4d.**
+  `var $b : Blob` + `TEXT TO BLOB($t; $b; UTF8 text without length)` +
+  `$ch:=$b{$i}` passes `tool4d-lsp-stdio validate` with 0 diagnostics but
+  raises `[53] Indice out of range` on **every** indexed access on 21.2 LTS
+  (100694); with an error handler installed the failure surfaces as one
+  trailing `[53]` per loop pass after the run's own summary, which reads
+  like an unrelated crash. Read bytes without indexing — e.g. compute the
+  UTF-8 bytes arithmetically from `Character code` when percent-encoding.
+  Measured on tool4d 21.2 (100694); not re-tested in the IDE.
 * Not every member returns `This`: `$e.fromObject($o)` returns nothing,
   so `$e.fromObject($o).save()` fails. Check the return type with
   `4dlang` before chaining.
@@ -255,6 +268,18 @@ and to reading properties inside a preemptive process.
   written) passed straight to `Length` aborts the statement instead of
   returning 0. Guard first: `If (Not($item.memo=Null))`. `check-syntax`
   reports 0 diagnostics. Measured on 21.2 LTS (100695).
+* `Num(Null)` raises the same `[59]` — a nullable numeric attribute
+  (shipping fee, discount, tax) passed straight to `Num` aborts the
+  statement. Guard with `If ($x#Null)` or wrap in a helper
+  (`NWNum`: `If ($v=Null) return 0` / `return Num($v)`). Measured on
+  21.2 LTS (100695): a form bound to a computed attribute that calls
+  `Num(Null)` does not crash -- it raises a modal error dialog that
+  blocks the GUI session indefinitely under `ui_shot`-style automation.
+* `Date("YYYY-MM-DD")` is not a valid constructor: the text must use
+  `/` separators (`Date("2024/01/31")` parses) or be built from numeric
+  components `Date(2024; 1; 31)`. `Date+Time` does not combine a date
+  and a time into a datetime -- there is no DateTime type; keep them in
+  separate attributes. Measured on 21.2 LTS (100695).
 
 ## Instance checks and inheritance boundaries
 
@@ -544,7 +569,7 @@ https://developer.4d.com/docs/Develop/processes
 | `String(value; format; separator)` | Not an overload: the third argument is not a decimal-separator argument, and this call fails compilation with `At least one parameter type does not match the prototype(s) of the function "String"` plus `Invalid constant type : Alphanumeric`. |
 | `String(n; "&x")` | Already returns the `0x` prefix, zero-padded to four digits: `String(81; "&x")` is `0x0051`. Prepending `"0x"` yourself prints `0x0x0051`. Measured on 21 R5 (100175). |
 | `String(n; "#,##0")` | Every `#` group of a thousands-separator picture must have **three** digits: `"###,##0"` and `"###,###,##0"` format every magnitude correctly, but `"#,##0"` returns `<<<<<` once the value reaches 10,000 (`2,300` still formats, `25,300` does not). The same pictures in a form object's `numberFormat` property fail the same way on screen. Found by extracting the text of a printed PDF with PDFKit (`doc.page(at:i)?.string`) after the on-screen version showed `<<<<<`; confirmed with a headless probe over candidate pictures. Measured on tool4d 21.2 (100691). |
-| `Print form(form; formData)` on a plain form | Without a marker pair the command prints only the area between the form's Header and Detail **marker lines** — on an ordinary form (no print markers) that area is empty and the print job produces a blank page (a 32-byte PDF). Print the whole form with the section syntax: `Print form(form; formData; 0; formHeight)` (areaStart/areaEnd in pixels). Inside `OPEN PRINTING JOB` do **not** end with `PAGE BREAK` — `CLOSE PRINTING JOB` prints the last page, and an extra break adds a blank one. The PDF destination itself works headless: `SET PRINT OPTION(Destination option; 3; $path)` + `OPEN PRINTING JOB` in tool4d writes a real PDF with no printer attached. Measured on tool4d 21.2 (100691). |
+| `Print form(form; formData)` on a plain form | Without a marker pair the command prints only the area between the form's Header and Detail **marker lines** — on an ordinary form (no print markers) that area is empty and the print job produces a blank page (a 32-byte PDF). Print the whole form with the section syntax: `Print form(form; formData; 0; formHeight)` (areaStart/areaEnd in pixels). Inside `OPEN PRINTING JOB` do **not** end with `PAGE BREAK` — `CLOSE PRINTING JOB` prints the last page, and an extra break adds a blank one. The PDF destination itself works headless: `SET PRINT OPTION(Destination option; 3; $path)` + `OPEN PRINTING JOB` in tool4d writes a real PDF with no printer attached. **But with a data file open** (`--data x.4DD`) the `OPEN PRINTING JOB`/`CLOSE PRINTING JOB` pair truncated the destination PDF to its 32-byte header on 21.2 LTS (100694), with no error; the jobless pattern (`SET PRINT OPTION`, `FORM LOAD`, `Print form`, `FORM UNLOAD`, no explicit job) wrote a complete file with the data file open too — the file is flushed when the process exits, so check its size after tool4d returns, not inside the method. Measured on tool4d 21.2 (100691, 100694). |
 | `Select document(...)` as a statement | It is a **function** (signature `Select document(...) : Text`): always assign the result; a bare statement call is wrong. |
 | `Select document(...)` result | Returns Text, not a number: `Value type($r)=Is real` is never true and silently skips the whole branch. The text is empty on Cancel, so use `If ((OK=1) & ($r#""))`; it is the file **name** only, so build the `File` from `DOCUMENT` as described in the path section above. With multiple selection test `Size of array($paths)>0`. With `options=0` the dialog is a plain **open** dialog (existing files only); a Save-as dialog with an editable file name field needs the `File name entry` (32) option, the `directory` parameter then carries the **suggested file name** only (e.g. `"Report.pdf"`, no path) and the dialog keeps its own default folder. Even in save mode the result stays the name only — the full access path is in the `Document` system variable. |
 | `OPEN URL($fullPath)` | Accepts a full file path (not only http URLs) and opens the document in the OS default viewer — on macOS a generated PDF opens in Preview. Better success feedback after generating a file than an `ALERT` quoting the path. Pass the POSIX path as returned by the print/`Document` workflow. **Silently does nothing when the path contains non-ASCII characters** (e.g. a Japanese file name): the file is written, no viewer opens, no error anywhere — `lsof` shows no process holding the file. `SHOW ON DISK(<POSIX path>)` fails the same way (classic command: pass `.platformPath`; it then only engages QuickLook). The reliable opener is a SystemWorker handing the file to the OS: `4D.SystemWorker.new("/usr/bin/open \""+$path+"\"")` on macOS, `4D.SystemWorker.new("cmd /c start \"\" \""+$path+"\"")` on Windows. Measured on 21.2 LTS (100695): `ロス登録_20230816.pdf` opened in Preview via the SystemWorker after `OPEN URL` and `SHOW ON DISK` both failed on the same file. One A/B run on the same build did open Preview with the **HFS** form of the same non-ASCII name (`Macintosh HD:Users:…:売上日報_20261201.pdf`) while the POSIX form did nothing — treat `OPEN URL` on non-ASCII paths as unreliable either way and prefer the SystemWorker. |
@@ -563,6 +588,7 @@ https://developer.4d.com/docs/Develop/processes
 | `#DECLARE(... -> $out : Object)` plus `var $out : Object` | The `->` return variable in `#DECLARE` is **already declared** by the declaration itself; a matching `var` line is a hard `Redefinition of the parameter` compile error. Same for a typed loop/entity variable re-declared in a second `Case` branch (see the `var` placement row). Measured on 21.2 LTS (100695). |
 | `var $wins : Integer` plus `ARRAY LONGINT($wins; 0)` | The `var` line declares `$wins` as a **scalar** Integer, and the later `ARRAY` declaration for the same name does not turn it into an array — the array is not created (`WINDOW LIST($wins)` then finds no array to fill) and `Size of array($wins)` returns an **empty string** instead of `0`, with no error at any step. Array variables must not appear in a `var` declaration: declare them with `ARRAY LONGINT($wins; 0)` alone. Hit in a startup smoke test where `WINDOW LIST` kept reporting zero windows; the window was there all along. Measured on 21.2 LTS (100695). |
 | `#DECLARE($a : Text) -> Text` | A bare type after `->` is a syntax error (`Syntax error in the parameters declaration`); the declared-return form needs a **named** variable: `#DECLARE($a : Text) -> $result : Text`, then assign `$result` and `return $result` on every path. Measured on 21.2 LTS (100691). |
+| Class `Function` without `-> $r : Type` | Inside `Class extends …` files, `Function name($p : Text)` with no return declaration fails `Compile project` on **every** method with `The parameter $0 has not been explicitly declared` — the implicit result parameter must be declared like `#DECLARE`'s: `Function name($p : Text) -> $r : Variant`. `return <expr>` still works with the declared `$r`. Measured on 21.2 LTS (100695). |
 
 ## Command Signatures Often Guessed Wrong
 
@@ -571,6 +597,8 @@ https://developer.4d.com/docs/Develop/processes
 | `DIALOG(form; formData)` as a function | Same class as `CONFIRM`: the R5 Check Syntax reports `変数のタイプが異なるため代入できません` on `$result:=DIALOG(...)` -- the command has no assignable return. Run it as a statement and test the `OK` system variable afterwards (`OK=1` after the accept standard action). Found by Check Syntax on a project opened in 4D 21.2 (100711); `tool4d-lsp-stdio validate` reported 0 diagnostics for the same files. |
 | `LOG EVENT(Into system log; ...)` | The `Into system log` constant is not known to Check Syntax: it reports `変数 INTO SYSTEM LOG が明示的に定義されていません` (the constant parsed as an undefined variable). Pass the numeric channel instead -- `LOG EVENT(6; ...)` writes to stderr, which is the only channel visible in a `tool4d` run. Measured on 4D 21.2 (100711). |
 | `FORM LOAD($collection[$i])` | A collection element passed straight to a typed command parameter fails Check Syntax twice (`タイプが一致しません` and `パラメーターが失われています`) because the element's type is unknown at compile time. Copy it into a typed local first: `var $name : Text` / `$name:=$forms[$i]` / `FORM LOAD($name)`. Interpreted runs accept the original form, so the failure only surfaces in a compile check. |
+| `Open form window($p.name; ...)`, `DIALOG($p.name; ...)`, `SET WINDOW TITLE($p.title; ...)` | Same variant-member problem: an `Object` parameter's member (`$p.name`) has no compile-time type, so `Compile project` reports "incompatible type / missing parameters" even though the interpreted run works. Copy each member into a typed local first: `var $name : Text` / `$name:=$p.name` / `Open form window($name; ...)`. Measured on 21.2 LTS (100695). |
+| `FORM LOAD` and the `OK` system variable | Under tool4d a successful `FORM LOAD` leaves `OK` at **0** with no error (21.2 LTS 100694), so `If (OK=1)` after `FORM LOAD` takes the failure branch for a form that loaded fine. Judge success by the absence of an error instead: install `ON ERR CALL` before the call and treat "handler silent" as loaded (optionally confirm with a non-empty `FORM GET OBJECTS` list). |
 | `OBJECT SET VALUE(name; value)` | Object name only -- no `*` parameter |
 | `Focus object` as a setter | `Focus object` is a **getter** only: a pointer to the focused object (nil if none; for a list box, the list box or column pointer). The only programmatic setter is `GOTO OBJECT(*; "objectName")` — it makes the named object the active entry area (an empty name removes focus). For click-does-not-steal-focus buttons prefer the form property `focusable: false` instead (`skills/4dform/references/property-reference.md`). Measured on 21.2 LTS (100695). |
 | `OBJECT Get pointer(*; "name")` | Wrong form — `OBJECT Get pointer` takes **selector constants**, not the `*`-name pair: `OBJECT Get pointer(Object named; "lbOpen")`, `Object with focus`, `Object current`, `Object subform container`. The `*`-name form belongs to the `OBJECT SET ENABLED` / `OBJECT SET TITLE` family. Measured on 21.2 LTS (100695). |
@@ -578,7 +606,10 @@ https://developer.4d.com/docs/Develop/processes
 | `OBJECT SET COORDINATES(*; name; left; top {; right; bottom})` | Absolute coordinates, not width / height (`skills/4dform/references/layout.md`) |
 | `OBJECT SET CSS CLASS` | Does not exist: use `OBJECT SET RGB COLORS`, `OBJECT SET FONT STYLE`, ... (`skills/4dcss/SKILL.md`) |
 | `OBJECT SET DISABLED` | Does not exist: a syntax error. Disable with `OBJECT SET ENABLED(*; "objectName"; False)` and re-enable with `True`. Measured on 21.2 LTS (100694). |
+| `OBJECT SET HIDDEN(*; name; hidden)` | Does not exist (the visibility property's command is `OBJECT SET VISIBLE(*; name; visible)`). The diagnostics are **context-dependent**: in a plain project method the line parses as a call to an unknown method and `tool4d-lsp-stdio validate` reports nothing, while the same line inside a form method is reported as `Syntax error` — so a validator run that only covers plain methods stays green. Measured on 21.2 LTS (100695). |
+| `ds.<Dataclass>.first()` | Not a dataclass function (`entitySelection.first()` is). Both `tool4d-lsp-stdio validate` and `Compile project` report warning 550.2 *The function or property first does not exist on type cs.<Name>* — note the compile still ends `success: true`, so the warning is easy to dismiss. Get the first entity with `$sel:=ds.X.all()` / `If ($sel.length>0)` / `$sel[0]`. Measured on 21.2 LTS (100695). |
 | `BLOB TO PICTURE(blob; picture {; codec})` | Codec is optional |
+| `TEXT TO BLOB(t; blob; UTF8 CLOB)` | `UTF8 CLOB` is **not** a `TEXT TO BLOB` constant: the call errors at run time and the blob keeps whatever it held, so every later indexed read sees stale bytes. The UTF-8 constants are `UTF8 C string`, `UTF8 text with length` and `UTF8 text without length`; the last one writes the raw bytes (`BLOB size("a b")=3`, no BOM, no length prefix). Measured on tool4d 21.2 (100694). |
 | `Time string(time; format)` | One argument only. A format argument is not rejected until run time: `Time string($t; ISO time)` aborts with `[58] A ")" was expected.` |
 | `String(date; ISO date)` | `2026-11-26T00:00:00`, **not** `2026-11-26` -- the string carries a zero time as well |
 | `String(time; ISO time)` | `0000-00-00T05:44:44` -- a zero date as well |
@@ -608,9 +639,11 @@ https://developer.4d.com/docs/Develop/processes
 | Bare `return` without a declared return | A method that ends with `return True` / `return False` but has no `#DECLARE -> $ret : Type` runs fine interpreted and passes `tool4d-lsp-stdio validate` with 0 diagnostics -- but 4D 21 R5's IDE Check Syntax reports `\u30d1\u30e9\u30e1\u30fc\u30bf\u30fc $0 \u304c\u660e\u793a\u7684\u306b\u5b9a\u7fa9\u3055\u308c\u3066\u3044\u307e\u305b\u3093` ($0 is not explicitly defined) at **every** return statement, and the untyped result leaves callers unchecked: comparing it (`If (Save=False)`) or passing it as a parameter adds more Check Syntax errors to every call site. Declare the return (`#DECLARE -> $ok : Boolean`) and drop any same-named `var` -- the declared return variable must not be redeclared (see the redefinition pitfall). Measured on 21 R5 (100189) vs 21.2 LTS (100694). |
 | Ternary with command-call branches | `var $b : Boolean` + `$b:=(cond ? Confirm("a") : Confirm("b"))` passes the 21.2 LTS LSP but 4D 21 R5's IDE Check Syntax aborts the line with `\u5185\u90e8\u30a8\u30e9\u30fc\uff1a# 36` + `\u30b7\u30f3\u30bf\u30c3\u30af\u30b9\u30a8\u30e9\u30fc` (internal error #36, syntax error). Plain `If (cond) ... Else ... End if` checks clean on both. Measured on 21 R5 (100189) vs 21.2 LTS (100694). |
 | `PICTURE TO BLOB(picture; blob; type)` | The picture format is the **third** parameter, after the destination blob; writing the format string second (`PICTURE TO BLOB($pic; "image/png"; $blob)`) fails at runtime with `[59] 4D was expecting a field or a variable or a parameter` and the command silently produces nothing. `tool4d-lsp-stdio check-syntax` on 21.2 LTS (100694) passes the wrong order with 0 diagnostics; 21 R5 (100189) reports `Impossible to cast Text to Blob`. The codec accepts a MIME type (`"image/png"`) or an extension (`".gif"`); list the available ones with `PICTURE CODEC LIST`. Verified against developer.4d.com/docs/commands/picture-to-blob. |
-| `dataClass.count()` | **Does not exist.** Count with **`dataClass.getCount()`** (the ORDA `SELECT COUNT` equivalent -- verified against `.all().length`, same result, without materialising an entity selection), or `.query(...).length` when you need a filtered count. Calling `.count()` on a dataclass aborts with `[-10729] Unknown member method`; the 4dlsp validator does not flag it, and it also misses **undeclared variables** that 4D Developer's Check Syntax reports as hard errors (`The variable $L has not been explicitly declared`) -- run Check Syntax in the IDE for that class of mistake. Measured on 21.2 LTS (100695). (Other runs, on 100694 and on another 100695 project, **did** emit warning 550.2 for `ds.X.count()`: treat that warning as a real error, it looks like a false positive but is not.) |
+| `dataClass.count()` | **Does not exist.** Count with **`dataClass.getCount()`** (the ORDA `SELECT COUNT` equivalent -- verified against `.all().length`, same result, without materialising an entity selection), or `.query(...).length` when you need a filtered count. Calling `.count()` on a dataclass aborts with `[-10729] Unknown member method`; the 4dlsp validator does not flag it, and it also misses **undeclared variables** that 4D Developer's Check Syntax reports as hard errors (`The variable $L has not been explicitly declared`) -- run Check Syntax in the IDE for that class of mistake. Measured on 21.2 LTS (100695). (Other runs, on 100694 and on another 100695 project, **did** emit warning 550.2 for `ds.X.count()`: treat that warning as a real error, it looks like a false positive but is not.) The same class of gap hits other corpus-listed members: `entitySelection.min("attr")` also raises `[-10729] Unknown member method` at runtime on 21.2 (100694) — with the same 550.2 warning from the validator — while `orderBy("attr asc").first().attr` returns the value and runs. |
+| `entitySelection.limit(start; length)` | **Does not exist on 21.2 LTS (100695)** — `ds.X.all().limit(0;0)` compiles with only warning 550.2 (`The function or property limit does not exist on type cs.XSelection`) but raises `[-10729] Unknown member method` at run time (verified live under tool4d). For a guaranteed-empty selection use **`ds.X.newSelection()`** — a blank non-shareable entity selection ([DataClass.newSelection](https://developer.4d.com/docs/API/DataClassClass)). Measured on 21.2 LTS (100695). |
 | `File.exists` / `File.size` / `File.delete` | **Properties, not methods** for the first two: `$file.exists` and `$file.size` (the call forms `$file.exists()` / `$file.size()` abort with `[-10729] Unknown member method`). Deleting a file is `$file.delete()` -- there is no `remove()` member. Measured on 21.2 LTS (100695). |
 | `File.open("append")` on a missing file | Raises error 5 *Access denied* when the file does not exist yet, and `Test path name` on a `/PACKAGE` token path returned `-43` even after the file was created. For an append-style log, write one file per event instead (`Folder(...).create()`, then `File($dir+Generate UUID+".json").setText(...)`): no existence check needed. The 21.2 LTS LSP may also warn that `exists` is not a member of `4D.File` (the member is declared on `Document`); that warning is noise, the property works at runtime (row above). Measured on 21.2 tool4d (100695). |
+| `File(...).append(...)` | **No `.append()` member on `File`**: the call aborts with `[-10729] Unknown member method` — use `setText`/`getText` round-trips or one file per event (row above). Compounding trap: if the *error handler* installed with `ON ERR CALL` itself calls the same missing member, the error raised inside the handler is unhandled and **4D aborts the run into the design environment** (the Explorer window appears, the startup method stalls mid-run) — keep the handler to `LOG EVENT`/variable capture only. Measured on 21.2 LTS (100695). |
 | `var $x : Longint` | **Not a valid type keyword** in the modern `var` declaration: every such line is a parse-time `Syntax error` (4dlsp flags it, unlike undeclared variables which it misses). Use `var $x : Integer` -- in the new syntax `Integer` is the 4-byte integer; `Longint` survives only as the legacy `C_LONGINT` directive. Measured on 21.2 LTS (100695). |
 | `Localized string(name; param1; ...)` | The substitution-parameter signature does not exist on 21.2 LTS: passing more than the resource name fails to **parse** with `[58] A ")" was expected` (the interpreter rejects the extra arguments at token level, so the LSP-free runtime error appears wherever the line lives, e.g. a form method). Fill `{1}`/`{2}` placeholders yourself: `Replace string(Replace string(Localized string("Key"); "{1}"; $a); "{2}"; $b)`. Measured on 21.2 LTS (100695). |
 | `CANCEL DIALOG` | **Does not exist.** With a non-modal `DIALOG(form; data; *)`, the window closes automatically on a standard action or a call to the plain `CANCEL` / `ACCEPT` commands (4D docs, DIALOG). Caveat measured on 21.2 LTS (100695): `CANCEL` only targets the dialog when it runs in **form-related code** (an object method or the form method, e.g. an `On Clicked` or `On Close Box` branch). The same `CANCEL` executed in a worker via a later `CALL WORKER` message -- outside any form event context -- leaves the window open.
@@ -727,9 +760,11 @@ server and an ORDA bridge (miyako/tabularis-4d).
   inside the `Else` branch instead.
 * The inequality operator is `#`. `!=` is not parsed by the 21.2
   interpreter/LSP: the line containing it fails with `Missing expression`
-  (the diagnostic points at the line *after* the condition). Rewrite
-  `$a != ""` as `$a # ""` and `$e != Null` as `$e # Null`. Measured on
-  21.2 LTS (100695).
+  (the diagnostic points at the line *after* the condition). `<>` fails
+  the same way -- it is the SQL/VB spelling agents reach for first, and a
+  file full of `<>` produces a wall of parse errors. Rewrite
+  `$a != ""` / `$a <> ""` as `$a # ""` and `$e != Null` as `$e # Null`.
+  Measured on 21.2 LTS (100695).
 * **Shared singletons**: `cs.MyClass` is the *class object*, not the
   instance -- `cs.MyClass.member()` aborts with `[-10729] Unknown member
   method`. Obtain the instance with `cs.MyClass.new()`; for a class
@@ -767,3 +802,17 @@ server and an ORDA bridge (miyako/tabularis-4d).
   Measured on 21.2 LTS (100694): both spellings validate, only the `-ed`
   spelling resolves. When an event handler "does nothing", print the constant
   with `String()` in a headless probe before trusting a clean syntax check.
+* `#DECLARE` is only recognised as the **first line** of the method --
+  a comment or blank line above it leaves the parameters undeclared and
+  every use reports `$0 has not been explicitly declared`. To return a
+  value the declaration needs an arrow: `#DECLARE($a : Text) -> $r : Text`.
+  `Longint` is **not** a valid declared type (syntax error in the
+  parameter declaration); use `Integer`. `Variant` is accepted and is the
+  right choice for a nullable return. Untyped parameters
+  (`#DECLARE($s)`) accept object members and variants at run time.
+  Measured on 21.2 LTS (100695).
+* A single-line `If cond ... End if` written on one line raises error 15
+  (`This operation is not compatible with the two arguments`) at run
+  time inside entity-class computed getters, and was observed doing the
+  same inside a project method under tool4d. Always write the three-line
+  form. Measured on 21.2 LTS (100695).
