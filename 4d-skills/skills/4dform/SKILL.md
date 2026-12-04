@@ -632,6 +632,15 @@ LIST` updates proved the event loop was alive (measured on 21.2 LTS
    without a pre-opened window, `skills/4dstartup/SKILL.md`) that a
    project-method-level test cannot see.
 
+Dismissing a dialog programmatically inside such a probe is its own trap
+(measured on 21.2 LTS 100695): `SET TIMER` + an `On Timer` branch in the
+form method never fires while the process is blocked inside the
+`DIALOG`, and `New process` with a small stack (64KB) dies into an
+app-modal runtime-error dialog that freezes every process. The reliable
+dismissal is a second process polling `WINDOW LIST` for the dialog's
+title and running `CALL FORM(win; Formula(CANCEL))` in the dialog's own
+process — and `New process` needs the default stack (pass 0).
+
 A static geometry audit over the `.4DForm` JSON catches three further
 defect classes that schema validation passes and that a full-window ink
 check is too coarse to see (measured on 21.2 LTS 100695):
