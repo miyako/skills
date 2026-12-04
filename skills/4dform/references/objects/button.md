@@ -131,7 +131,7 @@ Related commands:
 
 #### `borderStyle` Behavior by Style
 
-- **`flat`**: respects all border styles clearly — `solid`, `raised`, `sunken`, `dotted`, `double` are all visually distinct.
+- **`flat`**: respects all border styles clearly — `solid`, `raised`, `sunken`, `dotted`, `double` are all visually distinct. `"none"` is the exception: it paints a **white pill** in the light scheme, so a white-`stroke` label on a coloured header band vanishes — the pixel histogram of the button crop is ~90 % white where the band colour should show, and OCR reads every label on the form *except* the buttons'. For a borderless button on a coloured band use **`style: "toolbar"`** (transparent background, plain text until hovered); for ordinary buttons prefer explicit contrast (`flat` + dark `stroke`). Do not reach for `defaultButton: true` just to get a coloured primary button: a default button **captures the Return key** (see `checkbox.md`, "Return key") — in a data-entry form Return must keep advancing/staying in the text, so reserve `defaultButton` for forms with a real accept/confirm flow (modal dialogs). Measured on 21.2 LTS (100695), dark-mode desktop, `colorScheme: "light"` forms.
 - **`bevel`**: responds to border overrides. `"none"` removes the border entirely.
 - **`regular`**: largely ignores border overrides (native capsule shape dominates). `"none"` shows dashed outline (like hidden).
 

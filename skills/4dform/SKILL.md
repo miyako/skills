@@ -318,6 +318,23 @@ headless self-test that calls the form's class directly can see it (observed:
 a form whose buttons all did nothing while every headless check passed).
 Only a GUI click or this check does.
 
+4. **The documented per-object rules were re-checked mechanically**, not
+   from memory:
+
+```sh
+python3 skills/4dform/scripts/check_documented_rules.py Project/Sources/Forms
+```
+
+Every rule this script checks is written in the object references -- and
+every one of them was still violated in a real port (an entity-selection
+list box without `listboxType` that rendered empty, single-line inputs
+without `multiline:"no"`, `flat` + `borderStyle:"none"` buttons that
+painted a white pill, `defaultButton` stealing the Return key in a
+data-entry form). Reading a rule once while authoring does not survive
+contact with a hundred-object form; the check has to run at done-time.
+When a new trap is measured, add it to the object reference AND to this
+script.
+
 **A fourth check is cheap and worth adding when 4D is available:** have a
 `tool4d` startup method call `FORM LOAD(<form name>; *)` inside `Try`. It
 loads the definition with no window, and an unknown name raises
@@ -605,6 +622,94 @@ Two traps, observed on 21.2 LTS (21.100694):
 
 `$names` also contains the page and canvas objects, so compare a required-name
 list against it rather than expecting an object count to match the form file.
+
+### Post-capture sanity check (catches "renders empty with no error")
+
+A capture alone does not prove the data is on screen. Some binding mistakes
+render a *plausible-looking but empty* form with **no error anywhere** —
+the canonical case is a list box without `"listboxType": "collection"`:
+schema validation passes, `FORM GET OBJECTS` finds the object, `On Load`
+assigns the entity selection, and the list still draws only headers and
+grid lines. Measure **ink density** (share of dark pixels) inside the
+object's area on the flattened screenshot and compare against an empty
+control region; a populated list has clearly more ink than the margin.
+This catches the class of defects that every other gate — schema
+validation, object-name checks, headless data tests — passes, and it works
+even when the agent cannot view images (stdlib Python over the PNG is
+enough). Flatten first: `FORM SCREENSHOT` PNGs carry alpha, and the raw
+RGB channels under semi-transparent areas are not the rendered colors.
+Also pin `"colorScheme": "light"` on the form when the host may run in
+macOS Dark mode, or every capture silently renders dark (21.2 LTS 100695).
+
+### Verifying button wiring without a real click
+
+`POST CLICK` / `POST EVENT` look like the way to test that a button's
+object method fires, but on a host where 4D is not the frontmost
+application they are a blind spot: clicks posted at the button's
+window-relative *and* screen-relative coordinates (geometry confirmed via
+`GET WINDOW RECT` / `Frontmost window`) produced **no form event at all**
+— the form method logged only `On Load` — while the same run's `WINDOW
+LIST` updates proved the event loop was alive (measured on 21.2 LTS
+100695, macOS). Verify the click path in two layers instead:
+
+1. *Wiring*: a static JSON check that every button's `"method"` file
+   exists and `"events"` contains `"onClick"`.
+2. *Behaviour*: execute the object method's **exact statement** from the
+   form context — open the form like the start method does, then `CALL
+   FORM($win; Formula(ProbeStep))` where `ProbeStep` runs the same
+   `OpenForm(...)`/`DIALOG` call the button would — and assert the
+   expected window title appears in `WINDOW LIST`. This reproduces the
+   form-context failure modes (e.g. error -9909 from an async `DIALOG`
+   without a pre-opened window, `skills/4dstartup/SKILL.md`) that a
+   project-method-level test cannot see.
+
+Dismissing a dialog programmatically inside such a probe is its own trap
+(measured on 21.2 LTS 100695): `SET TIMER` + an `On Timer` branch in the
+form method never fires while the process is blocked inside the
+`DIALOG`, and a probe process started with `--startup-method` cannot
+leave single-process mode at all — `New process` hangs the *caller* at
+any stack size (0 and 1 MB both measured; the child never starts), and
+`CALL WORKER(1; …)` stalls too, because the startup-method process **is**
+process 1, so the call posts a message to the caller's own process.
+Keep probe runs single-process and
+step through forms with `CALL FORM`; assert what the `On Load` log
+shows (window rect, data state) and end the run by killing the process
+rather than trying to dismiss the dialog programmatically.
+
+### Captures show the form canvas, never the hosting window
+
+`FORM SCREENSHOT` captures the form's canvas (objects + margins). A
+hosting window that is *smaller* than the canvas clips the form — the
+user sees buttons cut by the window edge — while every capture still
+looks complete, because the capture never contains the window. The
+600x450 default window that a bare blocking `DIALOG` renders into
+(`skills/4dstartup/SKILL.md`) was invisible to an entire capture pass
+for exactly this reason. Verify window geometry separately: log
+`GET WINDOW RECT` from the form method (`Current form window`) and
+compare against the expected canvas (rightmost object + `rightMargin`,
+bottommost + `bottomMargin`), and when a fix changes how forms are
+*opened*, re-verify through the opening path the user actually
+exercises, not through the capture chain's own `Open form window`.
+
+A static geometry audit over the `.4DForm` JSON catches three further
+defect classes that schema validation passes and that a full-window ink
+check is too coarse to see (measured on 21.2 LTS 100695):
+
+* a `text` label whose box overlaps an input on the same rows — harmless
+  while the label is short, but a 7-glyph label such as メールアドレス
+  (≈91px at 13px) paints straight into an input that starts 80px after
+  the label origin; keep the label column narrower than the gap *and*
+  wide enough for the longest label (glyph runs measured from the
+  capture must end before the input's left edge);
+* a list box whose columns sum wider than the box — the last column and
+  its header are cut off with no error anywhere (headers render
+  centered per column, so measure the header band against the column
+  rect, not the box);
+* `rightMargin` / `bottomMargin` are not padding inside a fixed canvas:
+  the canvas is sized as rightmost-object + margin, so the margin value
+  is exactly the gap between the extreme object and the window edge —
+  20px reads as "touching the edge" for corner buttons; 32px reads as
+  comfortable.
 
 ## Output
 

@@ -730,6 +730,13 @@ form JSON:
 
 Without the `"method"` property, the `.4dm` file is orphaned and never invoked.
 Similarly, without `"events"`, the method won't receive any events even if wired.
+A form missing `"events"` **renders perfectly** -- the button looks and
+positions exactly like a wired one, `FORM SCREENSHOT` and `fourdform`
+captures are identical, and no error is reported anywhere. The only
+detection is dispatch: click the object (synthetic CGEvent per
+`skills/4dcli/SKILL.md`, "Driving a GUI Form with Synthetic Clicks") or call
+the handler path it would run. Generators that emit form JSON must write
+`"events"` on every interactive object, not just `"method"`.
 
 When editing a `.4DForm` with Python's `json` module, round-trip faithfully:
 `json.dump(data, fh, ensure_ascii=False, indent="\t")` and preserve the file's

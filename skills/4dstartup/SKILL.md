@@ -67,6 +67,12 @@ If (Count parameters=0)
 	return 
 End if 
 
+// install the menu bar on EVERY worker-1 pass, BEFORE any early return:
+// the reuse loop below returns when the window is already open, and a
+// process left without a menu bar has no working menus while no form is
+// displayed (a form's associated menu bar only covers while it shows)
+SET MENU BAR(1)
+
 // worker 1 from here on: already open? bring it to the front instead of opening a duplicate
 $title:=Localized string("Main_WindowTitle")  // or a fixed title
 ARRAY LONGINT($windows; 0)
@@ -81,7 +87,6 @@ For ($i; 1; Size of array($windows))
 	End if 
 End for 
 
-SET MENU BAR(1)
 $window:=Open form window("Main"; Plain form window; Horizontally centered; Vertically centered)
 SET WINDOW TITLE($title; $window)
 DIALOG("Main"; $params; *)
@@ -92,10 +97,10 @@ DIALOG("Main"; $params; *)
 | `#DECLARE($params : Object)` | One optional parameter: `Count parameters` tells the two roles apart. The method stays **visible** (it is an entry point -- see the `4dmethods` skill). |
 | `WINDOW LIST` + title match + `SET WINDOW RECT` | Re-running the method (menu, second startup) brings the existing window to the front instead of opening a duplicate. It runs in worker 1, the process that owns the window, so `SET WINDOW RECT` is called directly. |
 | `CALL WORKER(1; Current method name; {})` | Re-runs the method in the application process (worker 1). `{}` (an empty object) is the parameter that selects the worker role. Replaces `New process`. |
-| `SET MENU BAR(1)` | Keeps the menu bar installed after the window closes. |
+| `SET MENU BAR(1)` | Keeps the menu bar installed after the window closes. Call it on every worker-1 pass, **before any early return** — the reuse loop's `return` skips it otherwise, and a process left without a menu bar has no working menus while no form is displayed. It complements, not replaces, the form-level association: set `"menuBar"` on the form too (see `skills/4dform/references/objects/input.md`, "Associated menu bar") so bringing a form's window to the front activates the right bar. |
 | `Plain form window` | A normal movable window. Never `Pop up form window` for a window with controls: pop-ups close when the user clicks outside and are not movable. It is also the default when the type is omitted. |
 | `SET WINDOW TITLE` | The title is what the reuse loop matches on. |
-| `DIALOG(form; data; *)` | `*` makes the dialog non-blocking in the worker; the window lives as long as the form. No `CLOSE WINDOW`. It needs the window opened just before by `Open form window` (without one: error -9909). The data object becomes `Form` inside the form. The form method is never called with a parameter, so do not copy the start method's `#DECLARE($params : Object)` into it (`$params` stays `Null`, silently) -- see `skills/4dform/SKILL.md` "The form method". |
+| `DIALOG(form; data; *)` | `*` makes the dialog non-blocking in the worker; the window lives as long as the form. No `CLOSE WINDOW`. It needs the window opened just before by `Open form window` (without one: error -9909). The data object becomes `Form` inside the form. The form method is never called with a parameter, so do not copy the start method's `#DECLARE($params : Object)` into it (`$params` stays `Null`, silently) -- see `skills/4dform/SKILL.md` "The form method". **Failure signature** (measured on 21.2 LTS 100695): when the call sits in a button's object method and a global `ON ERR CALL` handler is installed, -9909 is swallowed and the only symptom is *the click does nothing* — no dialog, no log, no window. Audit for it statically: every file containing `DIALOG("…"; …; *)` must also contain `Open form window` (the FMP_WidgetDB hub extracts the reuse loop + open + `DIALOG` into one project method so object methods cannot get it wrong). |
 | (closing it) | The window lives as long as the form, and the form closes when `ACCEPT`/`CANCEL` runs **in the form's context** -- an accept-action button, or a `$4d`-invoked method called from the form's web area (see `skills/4dform/references/objects/webArea.md`, "Post-save feedback"). The worker's method must have ENDED for this to work: while it runs (`DELAY PROCESS`, a long loop), form events, timers and queued `$4d` callbacks do not execute. |
 
 Rules:
@@ -226,7 +231,7 @@ a step in a sequence, it stays open and the children open beside it
 |---|---|
 | Project form that is itself a browser (list) | a second non-blocking window **in the hub's process** (worker 1): the tile's object method looks for a window of `Current process` with the **localised** title and brings it to front, otherwise `Open form window` + `SET WINDOW TITLE` + `DIALOG(...; *)` |
 | Classic table forms (`MODIFY SELECTION`, `DISPLAY SELECTION`) | their own process: `New process(Current method name; 0; Current method name; {}; *)` (the `*` reuses a process with that name), then `FORM SET OUTPUT` / `FORM SET INPUT` + `MODIFY SELECTION` |
-| Dialogs that return a result (detail edit, delete confirmation) | modal: `Open form window(...; Movable form dialog box)` + `DIALOG` (blocking) + `CLOSE WINDOW`; read the result from the form object |
+| Dialogs that return a result (detail edit, delete confirmation) | modal: `Open form window(...; Movable form dialog box)` + `DIALOG` (blocking) + `CLOSE WINDOW`; read the result from the form object. **Never a plain blocking `DIALOG(form; data)` on its own** (measured on 21.2 LTS 100695 with `GET WINDOW RECT` logged from the form method): even with a form window already open in the process, it renders the form into a separate **600x450 window titled アプリケーション** — the default application window — clipping any larger form (its bottom-right buttons end up cut by the window edge) and the default window **stays open** after the dialog ends. It does wait for `ACCEPT`/`CANCEL` and mutations of the passed object are visible to the caller, so the *semantics* are right for pickers and nested detail opens — but always wrap it: open the window with `Open form window` first (that sizes it to the form canvas, objects + margins), run the blocking `DIALOG` in it, then `CLOSE WINDOW` (guard with a `WINDOW LIST` membership check — 4D does not close the window when the dialog ends). Extract that into one project method (an `OpenModal(formName; title; data)` helper) so object methods cannot get it wrong, and gate it statically: `DIALOG(` may appear only in the window helpers and the startup method |
 | Actions (regenerate sample data) | run in place, then refresh |
 
 * Hub tiles do **not** use the Accept action: accepting closes the hub.
@@ -264,14 +269,14 @@ Label the corresponding button "Close" (localised), not "Quit 4D".
 | `C_TEXT($cr)`, `If (Shift down)` debug scaffolding | remove dead code |
 | `var $window` in both branches | declare once above the `If` |
 | `WINDOW LIST` check before `CALL WORKER` | check in the worker branch (two quick calls both pass the check otherwise) |
-| Missing `SET MENU BAR(1)` | install the menu bar before opening the window |
+| Missing `SET MENU BAR(1)` | install the menu bar before any early return (before the reuse loop) |
 
 ## Checklist
 
 - [ ] Start method uses `#DECLARE($params : Object)` and `Count parameters=0` to choose the role
 - [ ] "Already open?" check runs **after** the `CALL WORKER` hop (in worker 1), never in the caller; existing window brought to front with `SET WINDOW RECT`
 - [ ] `CALL WORKER(1; Current method name; {})`, no `New process`
-- [ ] `SET MENU BAR(1)` before opening the window
+- [ ] `SET MENU BAR(1)` before any early return, so the reuse loop's `return` cannot skip it
 - [ ] `Plain form window` and `DIALOG(...; *)`; no `CLOSE WINDOW`
 - [ ] Next-form buttons: Accept action + `On Clicked` opening the next form with `DIALOG(...; *)` and the same title
 - [ ] Object methods referenced by `"method"` in `form.4DForm`

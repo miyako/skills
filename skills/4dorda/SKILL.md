@@ -106,7 +106,11 @@ var $status : Object:=$new.save()
   Go through `.all()` first (`ds.Products.all().first()`). A wrong member
   raises `Unknown member method` (-10729) at **runtime only** -- the static
   `checkSyntax` pass reports no diagnostic for it (measured on 21.2 LTS
-  build 21.100691).
+  build 21.100691). The one-shot `tool4d-lsp-stdio validate` *does* flag
+  these as `warning 550.2` ("function or property … does not exist on type
+  cs.X") — easy to dismiss because the same member names exist one class
+  down on EntitySelection, but the warnings are real (confirmed at
+  runtime on 21.2 LTS 100695).
 * Counting: a DataClass has **`getCount()`**, not `.count()` (-10729 at
   runtime; `skills/4dlang/references/pitfalls.md`, `dataClass.count()` row).
   On an entity selection, `.length` is the number of entities, while
@@ -145,6 +149,19 @@ the string: `query("lossEntryID = null")` (or `query("lossEntryID Is
 null")`). Same result either way; the `:1`-bound Null simply never binds.
 Measured on 21.2 LTS (100695) against a table where 6 of 34 rows carry a
 null FK.
+
+**An empty string saved through ORDA reads back as Null.** Seeding
+`"applicationID": ""` from JSON, saving via `$e.save()` and reading the
+attribute on a fresh read gives **Null** (`Value type` = 255), not `""`:
+`Length($appInfo.applicationID)` then raises `[59] 4D was expecting a
+text expression` and assigning it to a typed `Text` variable raises
+`[-10718] The 'null' value cannot be assigned…`. The in-memory entity
+still reports text (Value type 2) until the row is re-read, so the
+round-trip hides in single-process probes. Mark the column
+`never_null="true"` in the catalog ("Map NULL values to blank values")
+and the same seed reads back as empty text; blanket-marking every
+non-PK field makes a port Null-safe by construction. Verified both ways
+on 21.2 LTS (100695) with a fresh data file per run.
 
 BLOB fields are Null until first written, and neither size spelling works
 on Null: `$e.attachment.size` raises `[-10716] Object or Collection
