@@ -129,3 +129,13 @@ Appending helper `Function` blocks after the main body of a `.4dm` project metho
 - **4dform / layout**: inputs stacked at exactly their own height (24 px
   pitch, 24 px inputs) read as one merged area and focus rings overlap
   the neighbours — keep a visible gap (26 px pitch / 22 px inputs here).
+
+- **4dstartup / menu bar**: the reference snippet installed the menu bar
+  **after** the window-reuse loop — whose `return` (window already open)
+  skips it. A process that returns without `SET MENU BAR` has no working
+  menus while no form is displayed. Moved `SET MENU BAR(1)` before the
+  reuse loop (every worker-1 pass reaches it) and documented that it
+  complements, not replaces, the form-level `"menuBar"` association
+  (`4dform` input.md, "Associated menu bar") — the form association
+  activates the right bar when a window comes to the front, the process
+  call covers the no-form state.
