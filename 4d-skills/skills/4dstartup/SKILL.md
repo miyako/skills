@@ -25,7 +25,7 @@ It replaces these legacy patterns:
 * `New process` used only to get a fresh event cycle
 * a bare blocking `DIALOG(form)` (no `Open form window` first) followed by
   `CLOSE WINDOW` -- a result-returning modal is still blocking `DIALOG`,
-  but inside its own window (see "Dialogs that return a result")
+  but inside its own window (see "Hub Start Screen", the row "Dialogs that return a result")
 * chains of blocking `DIALOG` calls from `On Startup` (the first modal
   window stays open behind the next one)
 * `Pop up form window` for a window with interactive controls
