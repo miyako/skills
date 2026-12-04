@@ -635,11 +635,30 @@ LIST` updates proved the event loop was alive (measured on 21.2 LTS
 Dismissing a dialog programmatically inside such a probe is its own trap
 (measured on 21.2 LTS 100695): `SET TIMER` + an `On Timer` branch in the
 form method never fires while the process is blocked inside the
-`DIALOG`, and `New process` with a small stack (64KB) dies into an
-app-modal runtime-error dialog that freezes every process. The reliable
-dismissal is a second process polling `WINDOW LIST` for the dialog's
-title and running `CALL FORM(win; Formula(CANCEL))` in the dialog's own
-process — and `New process` needs the default stack (pass 0).
+`DIALOG`, and a probe process started with `--startup-method` cannot
+leave single-process mode at all — `New process` hangs the *caller* at
+any stack size (0 and 1 MB both measured; the child never starts), and
+`CALL WORKER(1; …)` stalls too, because the startup-method process **is**
+process 1, so the call posts a message to the caller's own process.
+Keep probe runs single-process and
+step through forms with `CALL FORM`; assert what the `On Load` log
+shows (window rect, data state) and end the run by killing the process
+rather than trying to dismiss the dialog programmatically.
+
+### Captures show the form canvas, never the hosting window
+
+`FORM SCREENSHOT` captures the form's canvas (objects + margins). A
+hosting window that is *smaller* than the canvas clips the form — the
+user sees buttons cut by the window edge — while every capture still
+looks complete, because the capture never contains the window. The
+600x450 default window that a bare blocking `DIALOG` renders into
+(`skills/4dstartup/SKILL.md`) was invisible to an entire capture pass
+for exactly this reason. Verify window geometry separately: log
+`GET WINDOW RECT` from the form method (`Current form window`) and
+compare against the expected canvas (rightmost object + `rightMargin`,
+bottommost + `bottomMargin`), and when a fix changes how forms are
+*opened*, re-verify through the opening path the user actually
+exercises, not through the capture chain's own `Open form window`.
 
 A static geometry audit over the `.4DForm` JSON catches three further
 defect classes that schema validation passes and that a full-window ink

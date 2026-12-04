@@ -175,6 +175,40 @@ When porting a FileMaker solution to 4D:
    port only the rows that resolve on both sides, and document the dropped
    ones in the port's notes; the 4D side should re-assert resolution at
    seed time instead of trusting the seed file.
+ 8. **Turn every defect found in review into an automated gate, in the
+    same commit as the fix.** A documented pitfall without a gate recurs —
+    on app0125 the dead-button bug (async `DIALOG` without a window,
+    `skills/4dstartup/SKILL.md`) was documented and then followed by a
+    second dialog defect of the same family, because nothing failed the
+    build. Gates are cheap and mechanical: a grep over `Project/Sources`
+    (e.g. `DIALOG(` may appear only in the window-helper methods), a
+    Python pass over the `.4DForm` JSON (label/input overlap, clipped
+    labels, list-box columns wider than the box), an LSP/compile pass, a
+    headless acceptance suite — all wired into one `dev/run-tests.sh`
+    that ends in a greppable `RESULT: PASS`. When the port's forms come
+    from a generator, patch the generator and regenerate — never hand-edit
+    generated `.4DForm`/object-method files (a generator template kept an
+    old broken statement and resurrected it on the next regeneration) —
+    and let `git diff` after regenerating be part of the gate.
+ 9. **Verify at the layer the user experiences, with the mechanism that
+    can actually observe that layer.** Each verification tool has a blind
+    spot the layer above it hides: exit codes prove nothing (grep log
+    markers), LSP/compile pass code that fails at run time, `FORM
+    SCREENSHOT` captures the form canvas and cannot show a hosting window
+    clipping it (`skills/4dform/SKILL.md`), synthetic clicks never reach
+    forms in a background application. Before declaring a port defect
+    fixed, reproduce the user's original path end to end — real window
+    opens measured with `GET WINDOW RECT` logged from the form method,
+    the button's exact statement executed in the form context — and
+    confirm the *symptom* (not just a proxy) is gone.
+10. **Re-check repo hygiene before committing: 4D runs rewrite structure
+    files behind your back.** A GUI or tool4d run against the project
+    silently rewrote `Project/Sources/catalog.4DCatalog`: the header
+    comment block was stripped and `collation_locale` `ja-jp` was
+    normalised to `ja` (app0125, 21.2 LTS 100695; the rewritten file was
+    caught in `git diff` and restored). `git diff --stat` before every
+    commit and restore rewritten structure files from git unless the
+    change is intended.
 
 ## Limitations
 
