@@ -347,7 +347,7 @@ Object overlap is *not* duplicated here: run `form_layout_calc.py`
 (`references/layout.md`) for that -- it exits non-zero on visual overlaps,
 which is how a button row cutting across a list box is caught without a GUI.
 
-**A fourth check is cheap and worth adding when 4D is available:** have a
+**A sixth check is cheap and worth adding when 4D is available:** have a
 `tool4d` startup method call `FORM LOAD(<form name>; *)` inside `Try`. It
 loads the definition with no window, and an unknown name raises
 `[81] The form was not found`, so a green run proves that the compiler and

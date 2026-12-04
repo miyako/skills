@@ -106,11 +106,8 @@ var $status : Object:=$new.save()
   Go through `.all()` first (`ds.Products.all().first()`). A wrong member
   raises `Unknown member method` (-10729) at **runtime only** -- the static
   `checkSyntax` pass reports no diagnostic for it (measured on 21.2 LTS
-  build 21.100691). The one-shot `tool4d-lsp-stdio validate` *does* flag
-  these as `warning 550.2` ("function or property … does not exist on type
-  cs.X") — easy to dismiss because the same member names exist one class
-  down on EntitySelection, but the warnings are real (confirmed at
-  runtime on 21.2 LTS 100695).
+  build 21.100691). `tool4d-lsp-stdio validate` does flag it (warning 550.2; see
+  `skills/4dlang/references/pitfalls.md`, `ds.<Dataclass>.first()`).
 * Counting: a DataClass has **`getCount()`**, not `.count()` (-10729 at
   runtime; `skills/4dlang/references/pitfalls.md`, `dataClass.count()` row).
   On an entity selection, `.length` is the number of entities, while
