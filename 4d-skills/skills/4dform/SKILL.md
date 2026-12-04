@@ -304,6 +304,23 @@ headless self-test that calls the form's class directly can see it (observed:
 a form whose buttons all did nothing while every headless check passed).
 Only a GUI click or this check does.
 
+4. **The documented per-object rules were re-checked mechanically**, not
+   from memory:
+
+```sh
+python3 skills/4dform/scripts/check_documented_rules.py Project/Sources/Forms
+```
+
+Every rule this script checks is written in the object references -- and
+every one of them was still violated in a real port (an entity-selection
+list box without `listboxType` that rendered empty, single-line inputs
+without `multiline:"no"`, `flat` + `borderStyle:"none"` buttons that
+painted a white pill, `defaultButton` stealing the Return key in a
+data-entry form). Reading a rule once while authoring does not survive
+contact with a hundred-object form; the check has to run at done-time.
+When a new trap is measured, add it to the object reference AND to this
+script.
+
 **A fourth check is cheap and worth adding when 4D is available:** have a
 `tool4d` startup method call `FORM LOAD(<form name>; *)` inside `Try`. It
 loads the definition with no window, and an unknown name raises
