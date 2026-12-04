@@ -139,3 +139,11 @@ Appending helper `Function` blocks after the main body of a `.4dm` project metho
   (`4dform` input.md, "Associated menu bar") — the form association
   activates the right bar when a window comes to the front, the process
   call covers the no-form state.
+
+- **4dform / buttons, follow-up**: do not reach for `defaultButton:true`
+  as a contrast fix for a "primary" button — a default button captures
+  the Return key (checkbox.md, "Return key"), so in a data-entry form
+  Return fires the button instead of staying in the text. Refined the
+  borderStyle note in `button.md`: explicit contrast = `flat` + dark
+  `stroke`; `defaultButton` only for forms with a real accept/confirm
+  flow.
