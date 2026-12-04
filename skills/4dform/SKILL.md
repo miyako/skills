@@ -271,7 +271,7 @@ substitute for reading the body of the file you selected.
 
 ## Definition of Done
 
-A form task is complete when all four hold. Report each explicitly.
+A form task is complete when all three hold. Report each explicitly.
 
 1. **Schema validation passes** for every `.4DForm` written or modified:
 
@@ -288,20 +288,6 @@ A form task is complete when all four hold. Report each explicitly.
 
 3. **Every `ObjectMethods/*.4dm` is referenced by a `"method"` property**
    in the form JSON, and the object also declares the `"events"` it needs.
-
-4. **The layout check passes** for every form whose object geometry the
-   task changed (exit code `0`; overlaps and list box column-fit
-   violations are both failures):
-
-   ```sh
-   python3 skills/4dform/scripts/form_layout_calc.py --form <form.4DForm> --page 1
-   ```
-
-   Geometry edits made through a script are the typical source of
-   violations — a batch move whose selection predicate silently drops one
-   member of a row, or column widths that ignore the vertical scroll bar
-   reserve. The check is cheap; a user review catching the overlap is
-   not. See "Scripted geometry edits" in `references/layout.md`.
 
 Run step 3 with the bundled script (stdlib only, exit code `1` on a problem):
 
@@ -334,6 +320,32 @@ data-entry form). Reading a rule once while authoring does not survive
 contact with a hundred-object form; the check has to run at done-time.
 When a new trap is measured, add it to the object reference AND to this
 script.
+
+**A fifth gate catches the recurring silent layout/property mistakes** --
+the ones whose rules are already documented but that keep being re-authored
+anyway because nothing fails at write time. `form_audit.py` reads the form
+JSON only (stdlib, exit `1` on a finding) and reports:
+
+* single-line inputs without an explicit `"multiline": "no"` (the
+  `"automatic"` default accepts Return and wraps -- `objects/input.md`);
+* inputs with no `"fill"` sitting on a filled rectangle (an input with no
+  fill paints white: white-on-white on a dark banner --
+  `property-reference.md`, "Background Color");
+* list box column `width`/`minWidth` sums that leave no room for the
+  vertical scroll bar (permanent horizontal scroll bar -- `objects/listbox.md`);
+* picture-typed list box columns without `"pictureFormat"` (the default
+  display truncates -- `objects/listbox.md`);
+* forms without an associated `"menuBar"` while the project's `menus.json`
+  defines bars (`4dproject/references/menus.md`).
+
+```sh
+python3 skills/4dform/scripts/form_audit.py Project/Sources/Forms/*/form.4DForm \
+  --project .
+```
+
+Object overlap is *not* duplicated here: run `form_layout_calc.py`
+(`references/layout.md`) for that -- it exits non-zero on visual overlaps,
+which is how a button row cutting across a list box is caught without a GUI.
 
 **A fourth check is cheap and worth adding when 4D is available:** have a
 `tool4d` startup method call `FORM LOAD(<form name>; *)` inside `Try`. It

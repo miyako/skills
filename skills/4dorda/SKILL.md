@@ -346,14 +346,6 @@ Function get fullName() : Text
   `Function orderBy fullName($event : Object)` mapped to stored, indexed
   attributes.
 * Make getters Null-safe: they run for every displayed row.
-* A getter cannot declare `Variant` as its return type — check-syntax rejects
-  the declaration with `Getter function 'X.get y' has invalid return type`.
-  When the value may be absent, declare the scalar type and return the
-  type's **empty value** instead of Null: `EntitySelection.max()` / `.sum()`
-  return Null for an empty selection, so funnel them through a local
-  `Variant` and return `!00-00-00!` / `0` / `""`; test callers against the
-  empty value (`$d=!00-00-00!`), not against `Null`. Measured on 21.2 LTS
-  (100695).
 
 ## Checklist
 

@@ -85,38 +85,12 @@ The calculator defines these presets; adjust `radius` to the project's CSS.
    ```
 
    The report lists declared and visual boxes (page 0 is always included)
-   and exits non-zero if two objects overlap visually, or if a list box's
-   column width/minWidth sums exceed its width minus the vertical scroll
-   bar (~15 px; skipped when `scrollbarHorizontal` is `"hidden"`).
-   Properties are read
+   and exits non-zero if two objects overlap visually. Properties are read
    from the JSON only; for objects styled by CSS add `--css-border` and/or
    `--css-radius N`. Add `--live` for running-form offsets.
 3. Compute new coordinates with the formulas below (or import the module).
 4. Re-run step 2 until no unintended overlap remains, then validate the form
    as described in `skills/4dform/SKILL.md`.
-
-### Scripted geometry edits
-
-Batch edits through a script (`json.load` + `json.dumps`) fail in a
-specific way: the **selection predicate**, not the arithmetic, is wrong.
-A predicate such as "every button below the list box" silently drops the
-member that does not match the pattern — a right-aligned menu button with
-a different name or top — and the form then ships with that object
-overlapping the neighbour it was supposed to move with (observed: a list
-box grew 48 px for photo rows, four footer buttons moved down, the fifth
-— excluded from the predicate by name — stayed behind and overlapped the
-last rows).
-
-* Select batch targets by **geometric extent** (same bottom edge, same
-  top band, same right edge), print the selected set, and eyeball it
-  against the form before writing.
-* Re-run `form_layout_calc.py --form` after **every** scripted geometry
-  edit. It exits non-zero on overlap and column-fit violations; the check
-  costs seconds, while the alternative is the user spotting the overlap
-  in review.
-* After any change that moves the bottom-most or right-most object,
-  verify the capture's pixel size equals content extent + margins — the
-  window must grow with the content.
 
 ## Formulas
 
@@ -162,7 +136,6 @@ Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
 - [ ] Editor vs live: measuring the Form Editor? editor offsets. Measuring a screenshot? live offsets.
 - [ ] The focus ring never appears in the Form Editor: a button's editor offset is 0, not 5.
 - [ ] Check every adjacent pair after moving objects, not only the one you moved.
-- [ ] A batch move selected by a hand-written predicate is the usual overlap cause: the excluded member (different name, different top) stays behind. Select by geometric extent and re-run the checker (`form_layout_calc.py`).
 - [ ] Leave at least 8 px between a text box and the next framed object (input, list box, rectangle): Japanese glyphs are taller and were clipped at 2-4 px gaps.
 - [ ] `borderRadius` on text and input grows the object outward horizontally (not vertically, and not on rectangles): inset it by `r` to line up with a square neighbour.
 - [ ] Moving styling to CSS must not move structural properties out of the JSON -- see "What stays in JSON" in `skills/4dcss/SKILL.md`.

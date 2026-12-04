@@ -82,11 +82,7 @@ keeps content visible.
 **Check the `minWidth` sum, not only `width`.** Column `minWidth`s plus the
 vertical scroll bar (≈ 15 px) must fit the list box width; otherwise a
 permanent horizontal scroll bar appears and the last column is cut
-(observed: `minWidth`s summing to 510 px in a 520 px list box, and column
-`width`s summing to 710 px in a 720 px list box).
-`scripts/form_layout_calc.py --form <form> --page 1` reports both sums and
-exits non-zero on a violation (skipped when `scrollbarHorizontal` is
-`"hidden"`). After
+(observed: `minWidth`s summing to 510 px in a 520 px list box). After
 localisation, size name-like columns for the **widest language**
 (Japanese, German) and widen the form (`windowMinWidth`) rather than
 truncating. On a resizable form, a toolbar background rectangle above the
@@ -133,6 +129,7 @@ the only tab stop and the arrow keys drove row selection.
 | `verticalAlign` | Default `automatic` aligns text to the **bottom** of the row; set `"middle"` explicitly (`skills/4dcss/SKILL.md`, "Limits"). |
 | `events` | React to a selection with `onSelectionChange` (`On Selection Change`), not `onClick`. A click on a row also fires `onSelectionChange`, and so do the arrow keys, Page Up/Down and Home/End; `onClick` alone leaves keyboard users with a stale detail pane. Dispatch it in its own `FORM Event.code=On Selection Change` branch, not inside `On Clicked`, so a click does not run the handler twice. |
 | `enterable` (columns) | Columns are **enterable by default** (official docs, properties_Entry) -- including collection and entity-selection list boxes. In a display grid whose cells show computed properties of detached row objects (`This.label`, per-cell `rowFillSource` slots), an edit writes into the in-memory row only: never saved, silently discarded by the next rebuild, and a double-click starts cell editing instead of firing the `On Double Clicked` flow. Set `"enterable": false` on every display-only column; `On Double Clicked` still fires on non-enterable columns (properties_Entry). Measured on 21.2 LTS (100694). |
+| `pictureFormat` (picture columns) | A column whose expression is a picture (`dataSourceTypeHint: "picture"`) displays with the **default truncation**, not scaled to the cell: a thumbnail shows a crop, not the image. Set `"pictureFormat"` explicitly -- `"scaled"` fills the cell (may distort), `"proportionalCenter"` / `"proportionalTopLeft"` keep the aspect ratio; the vocabulary is the input's (see `objects/input.md`, picture row). Pair it with a generous `rowHeight` (e.g. `"76px"`), or the scaled picture has no room to show anything. Observed on 21.2 LTS (100711): a thumbnail column with no `pictureFormat` rendered crops; `form_audit.py` flags it. |
 
 ```json
 "lbEmployees": {
