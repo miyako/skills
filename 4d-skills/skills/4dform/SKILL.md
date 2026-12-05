@@ -230,13 +230,14 @@ SET WINDOW RECT(76; 70; 1436; 790)
 DIALOG("Main"; {}; *)
 ```
 
-* `DIALOG`'s `*` means **same process**; keep it on every call so the main form
-  and its child dialogs share one event cycle.
+* `DIALOG`'s `*` makes the call **non-blocking**: the form stays on screen and
+  the method continues (`skills/4dstartup/SKILL.md`, `DIALOG(form; data; *)`
+  row). Without `*`, `DIALOG` blocks until the form is accepted or cancelled.
 * Do **not** pass `*` to `Open form window`. There it means "save the current
   position and size", so a remembered rectangle can reopen partly off-screen
   and override the `SET WINDOW RECT` you just wrote. Call `SET WINDOW RECT`
   every time and leave `Open form window` unstarred.
-* `DIALOG` is blocking. Opening another `DIALOG` from an object method of an
+* Opening a blocking (`*`-less) `DIALOG` from an object method of an
   already-open dialog **stacks** the second modal on the first. Closing or
   raising the first later makes the second appear behind it -- the classic
   "the button opened a window behind the dialog" report. Pick one of these
@@ -246,9 +247,11 @@ DIALOG("Main"; {}; *)
     selection state;
   * close the parent before opening the child, then reopen the parent on
     return (pass the selection back as a parameter);
-  * make the child **modeless** (`Open form window` and return to the event
-    loop, no `DIALOG`), with a `WINDOW LIST` singleton guard so repeated clicks
-    do not create duplicates. Close it with `CLOSE WINDOW`, not `CANCEL`.
+  * make the child **non-blocking** (`Open form window` + `DIALOG(form; data; *)`),
+    with a `WINDOW LIST` singleton guard so repeated clicks do not create
+    duplicates. It closes itself on `ACCEPT` / `CANCEL` run from its own form
+    code, with no `CLOSE WINDOW` (`skills/4dlang/references/pitfalls.md`,
+    `CANCEL DIALOG` row).
 * Use a modal only when the caller must wait for a result. A help/reference
   window, or a non-blocking inspector, does not need one.
 * A refresh button must only reload `Form` / data sources. It must never open
@@ -696,7 +699,7 @@ $TYPES from array of type Long integer to variable of type Pointer`,
 
 Two traps, observed on 21.2 LTS (21.100694):
 
-* `FORM GET OBJECTS($names; $types; "Order")` does not exist -- the compiler
+* `FORM GET OBJECTS($names; $vars; "Order")` does not exist -- the compiler
   rejects the third argument with `Impossible to cast Text to Integer.`
   Load the form first, then read the current form's objects.
 * `FORM LOAD` does **not** run the `On Load` method. It validates structure and

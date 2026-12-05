@@ -75,7 +75,7 @@ By default, a text selection made inside an object is cleared from view once the
 
 An input's `dataSource` can be any valid 4D expression (field, variable, object property, formula, or method name), not only a plain variable. Only an **assignable** expression (a simple variable, field, or object/collection property) can be written back into by user data entry; a **non-assignable** expression (e.g. a formula or a method call) can still be displayed and re-evaluated on every form event, but user keystrokes have nothing to write back to and the object behaves as effectively read-only regardless of the `enterable` setting.
 
-### Entity attributes two levels deep render empty
+### Entity attributes under a reassigned `Form` property render empty
 
 A `dataSource` that reaches an entity attribute through a property the form
 reassigns at runtime (`"dataSource": "Form.selected.weight"`, where
