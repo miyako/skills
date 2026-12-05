@@ -1844,7 +1844,12 @@ all-processes form `WINDOW LIST($wins; *)` returned an **empty array** on
 cross-process search can loop forever. Before trusting an empty result,
 rule out a `var $wins : Integer` line ahead of `ARRAY LONGINT($wins; 0)`,
 which also leaves `WINDOW LIST` with no array to fill
-(`skills/4dlang/references/pitfalls.md`). The `--startup-method` already
+(`skills/4dlang/references/pitfalls.md`). Conversely, a window list
+logged from process 1 of a GUI run **includes the Design Explorer**
+(`<Project> - エクスプローラー` / `Explorer`, its own process): exclude it
+before asserting window counts or "all windows in one process" (a smoke
+check failed on it in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition),
+21.2 100711). The `--startup-method` already
 runs in process 1, so do not hop there with `CALL WORKER(1; ...)` (a
 self-queue that never runs); call the app's start method directly so the
 window opens in process 1 (`skills/4dstartup/SKILL.md`, "`--startup-method`
