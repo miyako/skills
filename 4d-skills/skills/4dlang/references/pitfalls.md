@@ -12,7 +12,7 @@ Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
 | Pitfall | Rule |
 |---|---|
 | No arithmetic precedence | Expressions are evaluated strictly left to right: `3+4*5` is `35`. Write `3+(4*5)`. |
-| A comparison mixed with arithmetic | `This.selected=$i-1` is `(This.selected=$i)-1`: a Boolean minus a number, which raises error 15 *This operation is not compatible with the two arguments* **at runtime only**. `validate`, `check-syntax` and `Compile project` (`success:true`) all pass. Write `This.selected=($i-1)`. The same applies inside a ternary condition: `(a=$i-1) ? x : y`. |
+| A comparison mixed with arithmetic | `This.selected=$i-1` is `(This.selected=$i)-1`: a Boolean minus a number, which raises error 15 *This operation is not compatible with the two arguments* **at runtime only**. `validate`, `check-syntax` and `Compile project` (`success:true`) all pass. Write `This.selected=($i-1)`. The same applies inside a ternary condition: `(a=$i-1) ? x : y`. Under an `ON ERR CALL` handler the erroring statement is **aborted and the method continues**, so inside a test harness the assertion that carries the bad expression never runs while the suite stays green -- a port of Claris sample app 0117 had `(ds.Loans.all().length=$n+1)` dead in exactly that way; a suite can report PASS with assertions silently skipped. |
 | Subscripts obey the same rule | `$names[$i-1]` is `($names[$i])-1`: collection element minus a number, error 15 at runtime, 0 diagnostics from `check-syntax`. Parenthesise the index: `$names[($i-1)]`. Inside an entity-class computed attribute the error surfaces as the *getter* failing and the attribute reading as empty, not as a crash at the line that reads it. Measured on 21.2 LTS (100695). |
 | Silent layout errors from the same rule | Where no type error results, the value is just wrong: `$x+$w/2` is `($x+$w)/2` and `$off+($a-$b)*$k` is `($off+($a-$b))*$k`. Geometry, centring and scale code (SVG, form coordinates) draws plausibly but in the wrong place. Parenthesise each sub-expression, and compute a repeated test once (`$sel:=(…=($i-1))`). |
 | `&&` / `\|\|` have no precedence over each other | `$a \|\| $b && $c` is `($a \|\| $b) && $c`. Parenthesise every operand of a mixed condition. |
@@ -324,6 +324,21 @@ https://developer.4d.com/docs/Concepts/classes#class-extends-classname
   and do not assign `Null`.
 * `Picture size` returns **bytes**, not dimensions; use `PICTURE PROPERTIES`
   when the width/height matter.
+* `Generate UUID` returns **32 hex characters without hyphens**
+  (`A5C96FA709894C3F87BAF14275EE4035`), not the dashed 36-character form.
+  When a column keeps foreign-system keys in the dashed shape (e.g.
+  FileMaker UUID 主キー), splice the dashes:
+  `Substring($u; 1; 8)+"-"+Substring($u; 9; 4)+"-"+Substring($u; 13; 4)+"-"+Substring($u; 17; 4)+"-"+Substring($u; 21; 12)`.
+  Measured on 21.2 LTS (100695).
+* `PICTURE SIZE($p; $w; $h)` -- the classic out-parameter command -- **does
+  not exist** in projects: it fails at runtime with `[58] A ")" was
+  expected` and Compile project reports `Incompatible type` /
+  `This function has been called as a procedure`. Test "is this picture
+  empty" with `PICTURE TO BLOB($p; $blob; "image/png")` +
+  `BLOB size($blob)`, or read dimensions with `PICTURE PROPERTIES`; avoid
+  probing pictures in form On Load code -- an empty picture in the probe
+  is another error path on the critical path of every form open.
+  Measured on 21.2 LTS (100695).
 
 ## Formula, `This` and `.call()`
 
