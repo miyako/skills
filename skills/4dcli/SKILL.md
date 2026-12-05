@@ -1355,6 +1355,12 @@ Further measured print-layer behaviour on the same host:
   `Print form`, while full `4D --headless` wrote **0-byte** PDF files even
   after 25 s of in-process polling. Do not assume either side works; gate
   on the rendered PDF, and try `tool4d` first because it also quits itself.
+  **Counter-measured again on 21.2 (100711):** `4D --headless` wrote a
+  complete, data-bearing PDF through `OPEN PRINTING JOB` / `Print form`
+  (header, detail per line, footer) / `CLOSE PRINTING JOB`, exactly like
+  tool4d 100695 did with the same method -- with an explicit job, both
+  engines print ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition),
+  `Invoice_print`).
 - **Fit the form inside the printable area.** `Print form` clips at the
   driver's imageable area (measured on 21.2 LTS, 100695: an A4 sheet printed
   to PDF clips to x 18..577, y 95..824 -- the margins are asymmetric). A
@@ -1838,7 +1844,12 @@ all-processes form `WINDOW LIST($wins; *)` returned an **empty array** on
 cross-process search can loop forever. Before trusting an empty result,
 rule out a `var $wins : Integer` line ahead of `ARRAY LONGINT($wins; 0)`,
 which also leaves `WINDOW LIST` with no array to fill
-(`skills/4dlang/references/pitfalls.md`). The `--startup-method` already
+(`skills/4dlang/references/pitfalls.md`). Conversely, a window list
+logged from process 1 of a GUI run **includes the Design Explorer**
+(`<Project> - エクスプローラー` / `Explorer`, its own process): exclude it
+before asserting window counts or "all windows in one process" (a smoke
+check failed on it in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition),
+21.2 100711). The `--startup-method` already
 runs in process 1, so do not hop there with `CALL WORKER(1; ...)` (a
 self-queue that never runs); call the app's start method directly so the
 window opens in process 1 (`skills/4dstartup/SKILL.md`, "`--startup-method`
@@ -1936,6 +1947,20 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   never appears. Measured on 21.2 LTS (100695), macOS 26: a project under
   `~/Downloads` hung windowless on every launch; the same project under
   `/tmp` opened and captured immediately.
+* A GUI 4D **cannot open a project while the console is locked**, and
+  nothing reports it: launched with `open -g -n -a 4D.app --args --project …
+  --startup-method …`, the process stays alive at 0 % CPU (~56 MB), opens
+  neither the project nor the data file, creates no window and never runs
+  its startup method -- so a quit guard *inside* 4D (a worker that
+  `QUIT 4D`s after a delay) never fires either; only a shell deadline plus
+  `kill -9` of the run's own PID ends it. tool4d and `4D --headless` are
+  unaffected (the same suite ran in 3 s under `4D --headless` with the
+  screen locked). Check the lock before a GUI run and skip instead of
+  waiting out deadlines:
+  `swift -e 'import CoreGraphics; let d = CGSessionCopyCurrentDictionary() as? [String: Any]; print(d?["CGSSessionScreenIsLocked"] ?? 0)'`
+  prints `1` when locked (the window list then also shows `loginwindow`
+  windows at layer 2000/2001). Measured with 4D 21.2 (100711), macOS 27,
+  in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition).
 * **Code after `ACCEPT` never runs** in an object method: `ACCEPT` returns
   control to the `DIALOG` caller, so the statements following it in the
   button method are dead. Put cleanup (dropping rows created for the

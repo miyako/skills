@@ -35,6 +35,15 @@ specificity: `../SKILL.md`.
 
 > **Note:** Colour schemes are not supported with the `win-classic` platform theme.
 
+> **4D 21.2 LTS does not evaluate `form-theme` queries.** On 21.2 (100711)
+> a rule nested in `@media (form-theme: mac-classic)` never applied, while
+> plain `prefers-color-scheme` rules did. Put rules an LTS project needs
+> outside any `form-theme` query; theme queries are for 21 R2+ / 21 R3+
+> only. Conversely, a project that keeps a 21.2 `compatibilityVersion` *is*
+> drawn with Liquid Glass by 4D 21 R5 on macOS 26+ (`FORM theme` =
+> `"LiquidGlass"` measured with 21 R5 100227 on macOS 27), so the same
+> stylesheet serves both ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
+
 ### Syntax
 
 ```css
@@ -280,6 +289,11 @@ are owned by `4dform`:
 
 
 ## Runtime Theme Detection
+
+`FORM theme` does not exist on 21.2 LTS. Code that must run on both (a
+capture harness logging the active theme) can read it as
+`Try(Formula from string("FORM theme").call())`: Null on 21.2, no error
+raised, the theme name on 21 R3+.
 
 The `FORM theme` command returns the current rendering mode as a string at runtime. Possible return values include:
 
