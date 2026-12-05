@@ -258,24 +258,40 @@ When porting a FileMaker solution to 4D:
 ## Legacy fixed-width text exports (Zengin, JIS)
 
 A FileMaker sample that exports Japanese bank/Zengin fixed-length text targets
-**Shift-JIS (CP932)**, where half-width katakana is one byte. `File.setText()`
-writes UTF-8, so a 120-character record becomes ~150 bytes and the bank rejects
-it even though the character counts look correct. Verify the exported **file
-size** (e.g. 1,332 bytes for header + 8 data rows + trailer + end + blank line),
-not just `Length($text)`.
+**Windows-31J (CP932)**, where half-width katakana is one byte. `File.setText()`
+with its default UTF-8 charset turns a 120-character record into ~150 bytes and
+the bank rejects it even though the character counts look correct. Verify the
+exported **file size** (e.g. 1,332 bytes for header + 8 data rows + trailer +
+end + blank line), not just `Length($text)`.
 
-- Encode with `TEXT TO BLOB($text; $blob; Windows text format)` and
-  `$file.setContent($blob)`. `TEXT TO BLOB` appends a NUL terminator: delete
-  the last byte when it is 0.
-- Decode with `BLOB to text($blob; 3)` (`3` = Windows/CP932). Passing the
-  `Windows text format` constant to `BLOB to text` raised `[59]` in 21.2 LTS.
-- Keep Blob encode/decode in **project methods**, not class functions; class
-  methods with Blob parameters/returns failed with `[59]`/`[15]`.
+Use the string API with the ICU charset name; no Blob conversion is needed:
+
+```4d
+$file.setText($text; "Windows-31J"; 0)
+$text:=$file.getText("Windows-31J"; 0)
+```
+
+The third argument is the break mode. `0` preserves CRLF, writes **no BOM** and
+no trailing NUL, so every record stays exactly 120 bytes. Modes `1` (default),
+`2` and `3` produce LF, CRLF and CR respectively; mode `1` silently shrinks each
+CRLF pair to one byte.
+
+- 4D prefers the name **`Windows-31J`**, not `Shift_JIS`: it selects the
+  Microsoft CP932 repertoire that the bank actually uses.
+- Sanitize to ASCII plus half-width katakana before writing. Replace a
+  full-width space with an ASCII space and any other unsupported character
+  with `?`, so a record can never grow past 120 bytes.
+- Detect the import encoding from the first line: a Windows-31J record is
+  exactly 120 bytes (121 with CRLF), UTF-8 is longer and contains `0xE0-0xEF`
+  bytes. Only call `getText()` (UTF-8) after that check fails.
+- `File.setText` with no charset uses UTF-8 even when the text looks like
+  half-width katakana; the bug is invisible until the file is measured.
 - `Character code` takes one argument; use
   `Character code(Substring($text; $i; 1))`.
-- Detect the import encoding from the first line: a Shift-JIS record is
-  exactly 120 bytes (121 with CRLF), UTF-8 is longer and contains `0xE0-0xEF`
-  bytes. Read UTF-8 with `File.getText()` only after that check.
+- If a Blob path is unavoidable, `TEXT TO BLOB($text; $blob; Windows text format)`
+  appends a NUL that must be removed, and `BLOB to text($blob; 3)` avoids the
+  `[59]` error from the named constant. Treat this as a fallback; the string
+  API is shorter and preserves line breaks explicitly.
 
 ## Limitations
 
