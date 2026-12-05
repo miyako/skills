@@ -1,0 +1,30 @@
+[package]
+name = "sqlite2json"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Read SQLite database files (with -wal and -journal sidecars) and export schema and rows as JSON, NDJSON, CSV or SQL, through the embedded SQLite engine or an independent raw-format parser"
+license = "MIT"
+publish = false
+
+[lib]
+name = "sqlite2json"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sqlite2json"
+path = "src/main.rs"
+
+[dependencies]
+# Bundled SQLite (compiled from the amalgamation by the cc crate): no system
+# SQLite library is used at build or run time. Default features are off
+# (statement cache, wasm), column_metadata exposes collation/autoincrement.
+rusqlite = { version = "0.43", default-features = false, features = ["bundled", "column_metadata"] }
+clap = { version = "4.5", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+encoding_rs = "0.8.35"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

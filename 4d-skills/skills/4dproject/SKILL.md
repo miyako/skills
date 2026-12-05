@@ -105,7 +105,9 @@ four-character code `MMRL`:
 | `2009` | 20.9 (LTS) |
 | `2070` | 20 R7 |
 | `20A0` | 20 R10 |
+| `2100` | 21.0 (LTS) |
 | `2101` | 21.1 (LTS) |
+| `2102` | 21.2 (LTS) |
 | `2120` | 21 R2 |
 | `2130` | 21 R3 |
 | `2140` | 21 R4 |
@@ -220,6 +222,10 @@ Thumbs.db
 /tools/4dfmp12/
 /tools/4djetdb/
 /tools/4ddbf/
+/tools/4dparadox/
+/tools/4dtps/
+/tools/4dixf/
+/tools/4dsqlite/
 
 # Staged components (fetched artifact; see references/dependencies.md)
 /Components/

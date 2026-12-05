@@ -321,13 +321,39 @@ contact with a hundred-object form; the check has to run at done-time.
 When a new trap is measured, add it to the object reference AND to this
 script.
 
-**A fourth check is cheap and worth adding when 4D is available:** have a
+**A fifth gate catches the recurring silent layout/property mistakes** --
+the ones whose rules are already documented but that keep being re-authored
+anyway because nothing fails at write time. `form_audit.py` reads the form
+JSON only (stdlib, exit `1` on a finding) and reports:
+
+* single-line inputs without an explicit `"multiline": "no"` (the
+  `"automatic"` default accepts Return and wraps -- `objects/input.md`);
+* inputs with no `"fill"` sitting on a filled rectangle (an input with no
+  fill paints white: white-on-white on a dark banner --
+  `property-reference.md`, "Background Color");
+* list box column `width`/`minWidth` sums that leave no room for the
+  vertical scroll bar (permanent horizontal scroll bar -- `objects/listbox.md`);
+* picture-typed list box columns without `"pictureFormat"` (the default
+  display truncates -- `objects/listbox.md`);
+* forms without an associated `"menuBar"` while the project's `menus.json`
+  defines bars (`4dproject/references/menus.md`).
+
+```sh
+python3 skills/4dform/scripts/form_audit.py Project/Sources/Forms/*/form.4DForm \
+  --project .
+```
+
+Object overlap is *not* duplicated here: run `form_layout_calc.py`
+(`references/layout.md`) for that -- it exits non-zero on visual overlaps,
+which is how a button row cutting across a list box is caught without a GUI.
+
+**A sixth check is cheap and worth adding when 4D is available:** have a
 `tool4d` startup method call `FORM LOAD(<form name>; *)` inside `Try`. It
 loads the definition with no window, and an unknown name raises
 `[81] The form was not found`, so a green run proves that the compiler and
 4D accepted this form -- something schema validation cannot show. Listing the
 loaded objects is covered in "Headless Layout Check" below: only the
-current-form call `FORM GET OBJECTS($names; $types)` was observed to work
+current-form call `FORM GET OBJECTS($names; $vars)` was observed to work
 headlessly. The name-taking variant (`FORM GET OBJECTS($pointers; <name>; "")`)
 and `FORM Convert to dynamic` fail with `[59]` argument errors (see
 `skills/4dcli/SKILL.md`), so per-object property introspection still needs a
@@ -590,11 +616,17 @@ its objects; `FORM GET OBJECTS` then lists them:
 // run from a --startup-method method, with a local error handler installed
 ON ERR CALL("FormLoadError"; ek local)   // records Last errors into a Text var
 FORM LOAD("Order")
-FORM GET OBJECTS($names; $types)          // no form-name parameter
+FORM GET OBJECTS($names; $vars)           // no form-name parameter; $vars: ARRAY POINTER
 // ... assert on $names: every object the form method branches on
 FORM UNLOAD                               // no parameter either
 ON ERR CALL(""; ek local)
 ```
+
+The second array is the objects' **variables** and must be an
+`ARRAY POINTER`: an `ARRAY LONGINT` named `$types` runs interpreted and
+passes the LSP, but `Compile project` rejects it (`Retyping the array
+$TYPES from array of type Long integer to variable of type Pointer`,
+21.2 LTS 100695 and 21.2 100711).
 
 Two traps, observed on 21.2 LTS (21.100694):
 
@@ -608,6 +640,34 @@ Two traps, observed on 21.2 LTS (21.100694):
 
 `$names` also contains the page and canvas objects, so compare a required-name
 list against it rather than expecting an object count to match the form file.
+
+### Headless runtime render (no window, real data)
+
+`FORM LOAD($name; $data)` + the project method the form's On Load runs +
+`FORM SCREENSHOT($pict)` renders a form **with live values** under tool4d:
+inputs, dropdowns and texts show the data the real loader computed. It is
+not a GUI capture -- button captions and list-box rows come out blank in
+this render on 21.2 LTS (100695), while the static template
+(`FORM SCREENSHOT($name; $pict; 1)`) draws both -- but it runs the
+production form logic against seeded data with no window and no dialog.
+In [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition) it found
+two defects every other gate passed: a right-aligned count line wider
+than its field (its first characters clipped), and a computed list-box
+column raising `[54]` per row (the `never_null` trap in
+`skills/4dcatalog/SKILL.md`). To make it systematic, give every form an
+On Load that is a single project-method call and map form name → loader
+in one method, so the render harness runs exactly the same code:
+
+```4d
+FORM LOAD($name; $data)
+EXECUTE METHOD(App_formLoader($name))   // e.g. "Charges_load"
+FORM SCREENSHOT($pict)
+WRITE PICTURE FILE($path; $pict; ".png")
+FORM UNLOAD
+```
+
+Gate the run on runtime errors (an `ON ERR CALL` handler that prints to
+stderr) as well as on the pictures.
 
 ### Post-capture sanity check (catches "renders empty with no error")
 

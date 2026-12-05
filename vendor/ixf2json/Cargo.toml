@@ -1,0 +1,23 @@
+[package]
+name = "ixf2json"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Read IBM PC/IXF files (Db2 EXPORT ... OF IXF) and export schema, indexes and rows as JSON, NDJSON, CSV or SQL"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "ixf2json"
+path = "src/main.rs"
+
+[dependencies]
+encoding_rs = "0.8.35"
+yore = "1.4"
+clap = { version = "4.5", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

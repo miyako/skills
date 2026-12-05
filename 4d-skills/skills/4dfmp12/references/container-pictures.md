@@ -71,6 +71,39 @@ def strip_zlib_tail(blob, known_good):
 Write the reassembled bytes out and verify each file opens as an image
 (`PIL.Image.open(...).verify()`) before trusting the extraction.
 
+## JPEG streams stored under a path key (app0123 variant)
+
+A second variant was observed while porting the Claris sample app 0123
+(現場写真管理): three iPhone JPEGs, no zlib wrapping anywhere. Differences
+from the recipe above:
+
+* The picture bytes are addressed by a **full path key**, not a small
+  object id: the JPEG streams live under the sub-path whose key is
+  `0x4A504547` ("JPEG"), and grouping must use the **whole path**, not
+  its last component -- two different objects can share a prefix.
+* The segment payloads are stored **RAW** (no XOR 0x5A, no deflate);
+  every assembled stream starts directly with a valid magic
+  (`ffd8ffe0`).
+* Segment chunks still use code `0x07` with
+  `segment_index (1 byte) | length (2 bytes BE) | payload`, and the
+  file-order rule stands: a hand-rolled Python block walker mis-grouped
+  the segments (assembled heads like `0021000a` instead of `ffd8ffe0`),
+  while the same chunks walked through fmptools' own parser assembled
+  cleanly.
+
+The reliable way to walk the blocks is to **link against fmptools and
+hook its parser** instead of re-implementing it. A ~150-line C tool
+(`fmp2objects`) built as
+`cc -O2 -o fmp2objects src/bin/fmp2objects.c -Isrc .libs/libfmptools.a -liconv`
+can reuse `process_block`/`process_chunk_chain` (declare the
+`process_chunk_chain`/`free_chunk_chain` prototypes yourself -- they are
+not in a public header), walk `file->blocks[]` in sector-id order, and
+dump every `FMP_CHUNK_DATA_SEGMENT` chunk into `obj/<path>/seg_<idx>`
+files plus a `manifest.tsv`. Verify the mapping from dump tokens
+('8020', '8021', …) to recovered objects by order and corroborate it
+with the image content (EXIF capture time vs. the record's creation
+timestamp matched to the minute on 0123).
+
 For the table dump itself (both `fmp2json` arguments are required: input
 file, then output file or `-`; a single argument fails silently), the
 Private Use Area characters in dumped text, and keeping the `.fmp12` out of

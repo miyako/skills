@@ -548,7 +548,7 @@ Do not install tool4d globally and do not modify the user's PATH.
 | `--startup-method` | 4D method to execute at startup |
 | `--dataless` | No data file. Use whenever the project may be open elsewhere, to avoid lock conflicts |
 | `--data <path>` | Data file to open. On macOS pass an **absolute** path: a relative `--data` fails with *Read-only file system*. The flag is silently ignored unless the path points at the **`.4DD` data file itself** (conventionally inside a `Data/` folder that already exists): another extension (e.g. `.4DBase`) is not rejected, and neither is a plausible-looking name elsewhere -- the run falls back to the project's remembered default location and dies with `[-10524] The current data file was not found at its last known location '…Data/data.4DD'`, quoting the remembered path, not the one you passed (measured on 21.2 LTS 100695) |
-| `--create-data` | With `--data`: create the data file when it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found` |
+| `--create-data` | With `--data`: create the data file when it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found`. The **name** of the file passed to `--data` must still match the project's default data file name (from the project definition, typically `Data/<ProjectName>.4DD`): `--data=.../Data/test.4db --create-data` fails with the same `[-10524]` even though the path is explicit -- the project remembers the default name and tool4d resolves the argument against it. Create the data file under the expected name instead (`Data/data.4DD` for a project whose default is `data.4DD`). Measured on 21.2 LTS (100695). |
 | `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`). It is **not** a positional parameter of the startup method -- `#DECLARE($spec : Text)` leaves `$1` empty (Pattern 3) |
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
 | `--skip-onstartup` | Do not run the `On Startup` database method (which typically opens windows) before `--startup-method`. Without it, tool4d **and** full 4D run both: a start method called from `On Startup` and from the test method runs twice (`skills/4dstartup/SKILL.md`, "Why the check runs in the worker") |
@@ -708,7 +708,9 @@ no Screen Recording/Accessibility permission), `POST CLICK(x; y; process)`
 delivered into the form's own process did **not** dispatch to the button's
 object method -- tried with form-local, window-local (title-bar offset) and
 screen-global (`*`) coordinates against a verified button centre (21.2 LTS
-100694). The reliable pattern is to extract the handler body into a project
+100694; reproduced on 21.2 LTS 100695, where the centre came from
+`GET WINDOW RECT` and the click was also retried with `Current process` and
+with the `*` flag -- no `On Clicked` either way). The reliable pattern is to extract the handler body into a project
 method (`Gantt_ShiftWindow(7)`) that both the object method and the test
 call, then drive it with `CALL FORM($win; Formula(Gantt_ShiftWindow); 7)`
 and assert on the resulting form state (`Form.windowStart`, rebuilt rows).
@@ -1355,6 +1357,12 @@ Further measured print-layer behaviour on the same host:
   `Print form`, while full `4D --headless` wrote **0-byte** PDF files even
   after 25 s of in-process polling. Do not assume either side works; gate
   on the rendered PDF, and try `tool4d` first because it also quits itself.
+  **Counter-measured again on 21.2 (100711):** `4D --headless` wrote a
+  complete, data-bearing PDF through `OPEN PRINTING JOB` / `Print form`
+  (header, detail per line, footer) / `CLOSE PRINTING JOB`, exactly like
+  tool4d 100695 did with the same method -- with an explicit job, both
+  engines print ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition),
+  `Invoice_print`).
 - **Fit the form inside the printable area.** `Print form` clips at the
   driver's imageable area (measured on 21.2 LTS, 100695: an A4 sheet printed
   to PDF clips to x 18..577, y 95..824 -- the margins are asymmetric). A
@@ -1838,7 +1846,12 @@ all-processes form `WINDOW LIST($wins; *)` returned an **empty array** on
 cross-process search can loop forever. Before trusting an empty result,
 rule out a `var $wins : Integer` line ahead of `ARRAY LONGINT($wins; 0)`,
 which also leaves `WINDOW LIST` with no array to fill
-(`skills/4dlang/references/pitfalls.md`). The `--startup-method` already
+(`skills/4dlang/references/pitfalls.md`). Conversely, a window list
+logged from process 1 of a GUI run **includes the Design Explorer**
+(`<Project> - エクスプローラー` / `Explorer`, its own process): exclude it
+before asserting window counts or "all windows in one process" (a smoke
+check failed on it in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition),
+21.2 100711). The `--startup-method` already
 runs in process 1, so do not hop there with `CALL WORKER(1; ...)` (a
 self-queue that never runs); call the app's start method directly so the
 window opens in process 1 (`skills/4dstartup/SKILL.md`, "`--startup-method`
@@ -1936,13 +1949,33 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   never appears. Measured on 21.2 LTS (100695), macOS 26: a project under
   `~/Downloads` hung windowless on every launch; the same project under
   `/tmp` opened and captured immediately.
+* A GUI 4D **cannot open a project while the console is locked**, and
+  nothing reports it: launched with `open -g -n -a 4D.app --args --project …
+  --startup-method …`, the process stays alive at 0 % CPU (~56 MB), opens
+  neither the project nor the data file, creates no window and never runs
+  its startup method -- so a quit guard *inside* 4D (a worker that
+  `QUIT 4D`s after a delay) never fires either; only a shell deadline plus
+  `kill -9` of the run's own PID ends it. tool4d and `4D --headless` are
+  unaffected (the same suite ran in 3 s under `4D --headless` with the
+  screen locked). Check the lock before a GUI run and skip instead of
+  waiting out deadlines:
+  `swift -e 'import CoreGraphics; let d = CGSessionCopyCurrentDictionary() as? [String: Any]; print(d?["CGSSessionScreenIsLocked"] ?? 0)'`
+  prints `1` when locked (the window list then also shows `loginwindow`
+  windows at layer 2000/2001). Measured with 4D 21.2 (100711), macOS 27,
+  in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition).
 * **Code after `ACCEPT` never runs** in an object method: `ACCEPT` returns
   control to the `DIALOG` caller, so the statements following it in the
   button method are dead. Put cleanup (dropping rows created for the
   capture, restoring state) in the dialog *caller*, or run it headlessly
   after the GUI process exits.
 * Omit `--dataless` (see "Flags") only when a test must read or write records, and run
-  it on a copy of the data file.
+  it on a copy of the data file. Note that `--dataless` provides **no ORDA
+  datastore**: `ds.<Table>` still resolves to a non-null object, but
+  `.all()`, `.query()`, `.first()` and friends abort with `[-10716] Object
+  or Collection Expected` or `[-10729] Unknown member method` -- the failure
+  looks like a code bug, not a missing data file (verified 21.2 LTS
+  100695). Any test touching `ds` needs `--data <abs path> --create-data`
+  on a scratch copy.
 * A data file already open by a running **GUI 4D** instance is locked: a
   `tool4d` run against it pops an interception dialog
   (`Intercepted 4D Dialog: [MESSAGE]`) and exits 1 with no test output (a

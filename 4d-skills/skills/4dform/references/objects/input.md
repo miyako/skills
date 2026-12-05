@@ -75,6 +75,33 @@ By default, a text selection made inside an object is cleared from view once the
 
 An input's `dataSource` can be any valid 4D expression (field, variable, object property, formula, or method name), not only a plain variable. Only an **assignable** expression (a simple variable, field, or object/collection property) can be written back into by user data entry; a **non-assignable** expression (e.g. a formula or a method call) can still be displayed and re-evaluated on every form event, but user keystrokes have nothing to write back to and the object behaves as effectively read-only regardless of the `enterable` setting.
 
+### Entity attributes two levels deep render empty
+
+A `dataSource` that reaches an entity attribute through a property the form
+reassigns at runtime (`"dataSource": "Form.selected.weight"`, where
+`Form.selected` holds an ORDA entity that is replaced with
+`Form.selected:=$selection.first()`) displays **nothing**: no schema error, no
+diagnostic from `validate`, no runtime error. Reading the very same path from
+code returns the value, so the field looks empty for a reason nothing in the
+toolchain reports. `"dataSource": "Form.person.name"` — also an entity
+attribute, but reached through a property the form never reassigns — does
+render. Measured on 21.2 LTS (100695) with five inputs on one form: all five
+blank before the change, all five populated after.
+
+Working pattern: mirror the entity into a plain object and bind the inputs to
+that object, then copy back after validation:
+
+```4d
+Form.edit:={measuredOn: $entity.measuredOn; weight: $entity.weight}
+// inputs bind to Form.edit.weight ...
+$entity.weight:=Form.edit.weight
+$entity.save()
+```
+
+This has a second benefit: half-typed values stay out of the entity until
+validation passes, so a cancelled edit cannot leak into another form that
+reads the record.
+
 ## Multiline and Wordwrap
 
 ```json
@@ -165,7 +192,7 @@ An input can carry the same `choiceList` property used by drop-down list/combo b
 | Expression type (`dataSourceTypeHint`) | Format property (JSON key) | Notes |
 |---|---|---|
 | `text` | `textFormat` (Alpha Format) | `#` placeholder characters plus literal punctuation, e.g. `"(###) ### ####"`. **The official Alpha Format property page's own "Objects Supported" list omits Input** (it lists only Drop-down List, Combo Box, List Box Column/Footer), despite Input's own overview page listing Alpha Format as a supported property -- the same kind of doc inconsistency seen previously with Group Box's Title property (see `group-box.md`) |
-| `date` | `dateFormat` | Built-in named formats (`systemShort`, `systemLong`, `iso8601`, etc.) only — the form schema rejects custom patterns such as `yyyy/MM/dd` (the runtime would render them, but the JSON does not validate; see `property-reference.md`); append `" blankIfNull"` to display an empty area instead of a zero date |
+| `date` | `dateFormat` | Built-in named formats (`systemShort`, `systemLong`, `iso8601`, etc.) only — the form schema rejects custom patterns such as `yyyy/MM/dd` (the runtime would render them, but the JSON does not validate; see `property-reference.md`); append `" blankIfNull"` to display an empty area instead of a zero date. The rendering depends on the binding: with the ja locale on 21.2 (100711), an input bound to an entity Date attribute shows `2007/05/25` with `systemShort`, while one bound to a Date in a plain `Form` property (`Form.useDate`) shows a **two-digit year** (`26/12/05`) with `systemShort` *and* `systemMedium`; `systemLong` (`2026年12月5日 土曜日`, ≈190 px) is the named format that shows the full year there. Check `Form`-bound dates in a GUI capture ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)) |
 | `time` | `timeFormat` | Similar named-format-only support (same schema rule) |
 | `number` | `numberFormat` | Built-in or custom numeric pattern |
 | `boolean` | `booleanFormat` | `"<textWhenTrue>;<textWhenFalse>"`, e.g. `"Assigned;Unassigned"` -- displays a boolean expression as text instead of a check box |
