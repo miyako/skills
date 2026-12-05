@@ -1969,7 +1969,13 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   capture, restoring state) in the dialog *caller*, or run it headlessly
   after the GUI process exits.
 * Omit `--dataless` (see "Flags") only when a test must read or write records, and run
-  it on a copy of the data file.
+  it on a copy of the data file. Note that `--dataless` provides **no ORDA
+  datastore**: `ds.<Table>` still resolves to a non-null object, but
+  `.all()`, `.query()`, `.first()` and friends abort with `[-10716] Object
+  or Collection Expected` or `[-10729] Unknown member method` -- the failure
+  looks like a code bug, not a missing data file (verified 21.2 LTS
+  100695). Any test touching `ds` needs `--data <abs path> --create-data`
+  on a scratch copy.
 * A data file already open by a running **GUI 4D** instance is locked: a
   `tool4d` run against it pops an interception dialog
   (`Intercepted 4D Dialog: [MESSAGE]`) and exits 1 with no test output (a
