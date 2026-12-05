@@ -138,4 +138,5 @@ Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
 - [ ] Check every adjacent pair after moving objects, not only the one you moved.
 - [ ] Leave at least 8 px between a text box and the next framed object (input, list box, rectangle): Japanese glyphs are taller and were clipped at 2-4 px gaps.
 - [ ] `borderRadius` on text and input grows the object outward horizontally (not vertically, and not on rectangles): inset it by `r` to line up with a square neighbour.
+- [ ] Check focusable neighbours with `--live`, not `--editor`. Every focusable object gains the 5 px ring on all four sides in the running form and none in the Form Editor, so a row of buttons declared 4-8 px apart is clean in the editor and a 2 px visual overlap in the calculator. Buttons need a **10 px declared gap** to touch and **12 px or more** for clearance; a 600 px card holding a 96 px 保存 and a 96 px 閉じる leaves 20 px and reads the same as 8 px did in the editor.
 - [ ] Moving styling to CSS must not move structural properties out of the JSON -- see "What stays in JSON" in `skills/4dcss/SKILL.md`.
