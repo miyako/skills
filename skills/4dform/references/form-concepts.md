@@ -685,7 +685,9 @@ With **another** window already open (a main form calling a modal child),
 `アプリケーション`, and ignore the child form's dimensions. Always pair the
 child `DIALOG` with its own `Open form window` + `SET WINDOW RECT` (and
 `SET WINDOW TITLE` when the title matters) before `DIALOG`, then
-`CLOSE WINDOW`. Measured on 21.2 LTS (100695) on macOS.
+`CLOSE WINDOW`. Measured on 21.2 LTS (100695) on macOS. Stacking modals and
+the `*` flag of `Open form window`: `../SKILL.md`, "One modal window at a
+time".
 
 ### Lifecycle
 

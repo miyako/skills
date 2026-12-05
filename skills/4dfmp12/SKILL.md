@@ -190,7 +190,9 @@ When porting a FileMaker solution to 4D:
    timestamps stay Text): a seed helper typed `($iso : Text)` fails at
    run time with `[54] Argument types are incompatible`, which tool4d
    reports as a bare `[48] Syntax error` on the calling line and which
-   aborts the method despite `ON ERR CALL`; the LSP sees nothing. Type the
+   aborts the method despite `ON ERR CALL` (unlike the error-15 case in
+   `skills/4dlang/references/pitfalls.md`, where the method resumes after the
+   failing statement); the LSP sees nothing. Type the
    parameter `Variant` and branch on `Value type` (21.2 LTS 100695,
    [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)). Generated
    catalogs also need `never_null` on their fields, or blank seeded text
@@ -271,10 +273,12 @@ $file.setText($text; "Windows-31J"; 0)
 $text:=$file.getText("Windows-31J"; 0)
 ```
 
-The third argument is the break mode. `0` preserves CRLF, writes **no BOM** and
-no trailing NUL, so every record stays exactly 120 bytes. Modes `1` (default),
-`2` and `3` produce LF, CRLF and CR respectively; mode `1` silently shrinks each
-CRLF pair to one byte.
+The third argument is the break mode: `0` (`Document unchanged`) writes the
+line breaks exactly as they are in the text, so CRLF records stay exactly 120
+bytes. `1` (`Document with native format`, the default) converts them to the
+platform's own ending -- LF on macOS, which silently shrinks each CRLF pair to
+one byte; `2`, `3` and `4` force CRLF, CR and LF. Windows-31J has no BOM, and
+`setText` adds no trailing NUL.
 
 - 4D prefers the name **`Windows-31J`**, not `Shift_JIS`: it selects the
   Microsoft CP932 repertoire that the bank actually uses.

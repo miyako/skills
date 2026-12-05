@@ -548,7 +548,7 @@ Do not install tool4d globally and do not modify the user's PATH.
 | `--startup-method` | 4D method to execute at startup |
 | `--dataless` | No data file. Use whenever the project may be open elsewhere, to avoid lock conflicts |
 | `--data <path>` | Data file to open. On macOS pass an **absolute** path: a relative `--data` fails with *Read-only file system*. The flag is silently ignored unless the path points at the **`.4DD` data file itself** (conventionally inside a `Data/` folder that already exists): another extension (e.g. `.4DBase`) is not rejected, and neither is a plausible-looking name elsewhere -- the run falls back to the project's remembered default location and dies with `[-10524] The current data file was not found at its last known location '…Data/data.4DD'`, quoting the remembered path, not the one you passed (measured on 21.2 LTS 100695) |
-| `--create-data` | With `--data`: create the data file when it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found`. The **name** of the file passed to `--data` must still match the project's default data file name (from the project definition, typically `Data/<ProjectName>.4DD`): `--data=.../Data/test.4db --create-data` fails with the same `[-10524]` even though the path is explicit -- the project remembers the default name and tool4d resolves the argument against it. Create the data file under the expected name instead (`Data/data.4DD` for a project whose default is `data.4DD`). Measured on 21.2 LTS (100695). |
+| `--create-data` | With `--data`: create the data file when it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found`. `--data` itself must point at a `.4DD` file (row above): a path such as `Data/test.4db` is ignored and fails with the same `[-10524]`, `--create-data` or not. |
 | `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`). It is **not** a positional parameter of the startup method -- `#DECLARE($spec : Text)` leaves `$1` empty (Pattern 3) |
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
 | `--skip-onstartup` | Do not run the `On Startup` database method (which typically opens windows) before `--startup-method`. Without it, tool4d **and** full 4D run both: a start method called from `On Startup` and from the test method runs twice (`skills/4dstartup/SKILL.md`, "Why the check runs in the worker") |
@@ -699,6 +699,10 @@ skipped").
 ```bash
 /path/to/tool4d --dataless --startup-method=test_all --project=/path/to/{name}.4DProject
 ```
+
+`--dataless` gives the run **no ORDA datastore**: a suite that touches `ds`
+needs `--data <abs path>/<name>.4DD --create-data` on a scratch copy
+instead (see "Flags" and the `--dataless` note under "Tips").
 
 ### Driving form handlers without real clicks
 
@@ -1174,7 +1178,8 @@ has not returned as a hang -- then check `QUIT 4D` placement, and check
 whether `DIALOG` was auto-dismissed because the run used a headless
 binary.
 
-For a test-suite run, gate 2 is the `PASS` marker rather than a file:
+For a test-suite run, gate 2 is the `PASS` marker rather than a file (swap
+`--dataless` for `--data ... --create-data` when the suite touches `ds`):
 
 ```sh
 "$BIN" --dataless --startup-method=test_all --project=<project>/Project/<name>.4DProject \

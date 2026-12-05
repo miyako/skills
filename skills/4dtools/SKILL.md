@@ -65,10 +65,12 @@ with an in-tree TopSpeed parser; no submodule, no C dependencies,
 
 `ixf2json` is built the same way from `vendor/ixf2json` (a Rust crate
 with an in-tree PC/IXF parser; no submodule, no C dependencies,
-`cargo build --release --locked`, Windows x64 only).
+`cargo build --release --locked`; the same platforms are built as for
+`px2json`).
 
 `sqlite2json` is built the same way from `vendor/sqlite2json` (a Rust
-crate; `cargo build --release --locked`, Windows x64 only). It compiles
+crate; `cargo build --release --locked`; the same platforms are built as
+for `px2json`). It compiles
 the SQLite amalgamation bundled by the `rusqlite` crate into the binary,
 so it needs a C compiler to build but no system `libsqlite3` to run.
 
@@ -83,13 +85,10 @@ submodule (upstream `evanmiller/fmptools`, static yajl/sqlite3/iconv), so
 the released binaries are self-contained. Windows builds use the MSYS2
 MinGW-w64 toolchain and are x64-only.
 
-> **Release status (verified 2026-12-02):** the `v0.1.0` gap is closed as of `v0.1.1`. The
-> latest published release now ships the full asset list -- `fmp2json`,
-> `fmp2sqlite`, `fourdform`, `xmllint`, `xsltproc`, `boon`, `jq`, the
-> `4d-language-*` / `4d-catalog-diagram` / `tool4d-lsp-stdio` builds --
-> plus a `SHA256SUMS` manifest. (The gap was real on `v0.1.0`, verified
-> 2026-12-01; keep the check below in your routine, it is cheap.)
-> Confirm asset presence before provisioning:
+> **Release status:** `v0.1.0` shipped without the `fmp2json` /
+> `fmp2sqlite` assets (verified 2026-12-01); releases since `v0.1.1` carry
+> them, the other tools listed above and a `SHA256SUMS` manifest. The
+> check is cheap, so keep it -- confirm asset presence before provisioning:
 >
 > ```sh
 > curl -s https://api.github.com/repos/miyako/skills/releases/latest \
@@ -100,10 +99,11 @@ MinGW-w64 toolchain and are x64-only.
 > 403) and `provision_fourdform.py` fails with `HTTP Error 403: rate
 > limit exceeded` before it downloads anything. When that happens,
 > download the asset with an authenticated client instead and extract it
-> manually (the archive contains the bare executable):
+> manually (the archive contains the bare executable; with no tag,
+> `gh release download` fetches the latest release):
 >
 > ```sh
-> gh release download v0.1.1 -R miyako/skills \
+> gh release download -R miyako/skills \
 >   -p "fourdform-macos-arm64.tar.xz" -O /tmp/fourdform.tar.xz
 > tar xf /tmp/fourdform.tar.xz -C tools/4dform/
 > ```

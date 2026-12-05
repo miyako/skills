@@ -46,8 +46,9 @@ Practical consequences:
   list boxes) may still redraw with the new OS appearance. Mixing those live
   native colours with stale class colours is how a half-light/half-dark form
   appears.
-- To apply the new appearance, reload the form: close and reopen the dialog,
-  call `FORM LOAD` again for the form, or restart the application. The main
+- To apply the new appearance, reload the form: close and reopen its window,
+  or restart the application. (`FORM LOAD` loads a form off-screen for
+  printing or `FORM SCREENSHOT`; it does not reload a form already on screen.) The main
   form, opened once at startup, therefore needs an application restart unless
   the code explicitly reloads it.
 - For testing, do not just toggle the OS appearance and inspect the open
