@@ -680,6 +680,13 @@ equivalents). `DIALOG(form; data; *)` with no window opened raises error
 -9909. Which window type to use and the non-blocking pattern are owned by
 `skills/4dstartup/SKILL.md`.
 
+With **another** window already open (a main form calling a modal child),
+`DIALOG` may instead open a new window at 4D's default 600x478 size, titled
+`アプリケーション`, and ignore the child form's dimensions. Always pair the
+child `DIALOG` with its own `Open form window` + `SET WINDOW RECT` (and
+`SET WINDOW TITLE` when the title matters) before `DIALOG`, then
+`CLOSE WINDOW`. Measured on 21.2 LTS (100695) on macOS.
+
 ### Lifecycle
 
 - With `formClass`: the instance is scoped to the form's lifetime. It is created on load and destroyed on unload.
