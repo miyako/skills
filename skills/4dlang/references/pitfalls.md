@@ -759,6 +759,15 @@ server and an ORDA bridge (miyako/tabularis-4d).
   syntax error, not a continuation: long calls such as a single
   `New object(...)` with many properties must stay on one line. Break the
   value into variables or build the object with several assignments instead.
+* 4D string literals have **no backslash escapes**, and the mistake survives
+  every static check. `"a\rb"` is the five characters `a`, `\`, `r`, `b`, not
+  a carriage return; `tool4d-lsp-stdio validate` reports 0 diagnostics and the
+  headless run stores the literal text. Under the GUI it is worse: the literal
+  `\r` reached a form's text object and 4D popped a modal シンタックスエラー
+  dialog, which in a `DIALOG` + screenshot chain looks like an unexplained hang
+  with no output. 4D's line delimiter is a CR (`Char(13)`), so build multi-line
+  text by concatenation: `$cr:=Char(13)` and `$log:=$a+$cr+$b`. Measured on
+  21.2 LTS (100695).
 * There is **no `Else If`**: `Else If ($x)` on one line after an `If` block is
   a plain syntax error (`[37]`-family at parse time). Nest a second `If`
   inside the `Else` branch instead.
