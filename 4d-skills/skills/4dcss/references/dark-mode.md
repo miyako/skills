@@ -30,6 +30,35 @@ locations, syntax and the specificity rule (form JSON beats CSS) are in
 
 Colour schemes are not supported with the `win-classic` form theme.
 
+## CSS Is Evaluated Once, When the Form Loads
+
+4D resolves the stylesheet, the object's `class`, and any
+`prefers-color-scheme` media query **once, at form load**. It does not
+re-resolve them when macOS/Windows changes appearance while the form is
+open.
+
+Practical consequences:
+
+- Changing the system appearance with a form already displayed does **not**
+  restyle CSS-class fills and strokes. The objects keep the colours that were
+  resolved when that form was loaded.
+- Native controls whose appearance is automatic (buttons, inputs, popups,
+  list boxes) may still redraw with the new OS appearance. Mixing those live
+  native colours with stale class colours is how a half-light/half-dark form
+  appears.
+- To apply the new appearance, reload the form: close and reopen the dialog,
+  call `FORM LOAD` again for the form, or restart the application. The main
+  form, opened once at startup, therefore needs an application restart unless
+  the code explicitly reloads it.
+- For testing, do not just toggle the OS appearance and inspect the open
+  window. Launch the app (or reopen the form) under each appearance, or
+  toggle first and then close/reopen every form before capturing.
+
+If live switching is a requirement, do not rely on class-based colours for
+the affected window: reload the form after an appearance change, or apply
+theme colours at runtime (see "Runtime Color Detection" below) and refresh
+the objects.
+
 ## Automatic Color Values
 
 4D provides special color keywords that adapt to the system color scheme automatically:
@@ -241,4 +270,4 @@ When choosing dark-mode equivalents, follow these principles:
 8. **Add** hidden reference rectangles for any runtime colour logic (meta expressions, programmatic styling). Do not rely on a `.4DForm`-only scan to find these: `grep -rn "rowFillSource\|rowStrokeSource\|rowStyleSource"` across all forms, then `grep -rn` each referenced array/variable name across all `.4dm` files to find every assignment site (there is often more than one, e.g. load-time init plus a refresh/selection-change handler) and confirm none hardcode theme-specific RGB/hex.
 9. **Create** `styleSheets.css` if it doesn't exist; define both `light` and `dark` media query blocks.
 10. **Verify** no inline `.4DForm` property is overriding your CSS (specificity rule).
-11. **Test** by toggling system appearance in System Preferences / Settings.
+11. **Test** under each appearance by launching the app or reopening every form after toggling the system appearance. CSS and `prefers-color-scheme` are resolved only at form load; an already-open window will not restyle its class-based colours.
