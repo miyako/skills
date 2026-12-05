@@ -108,3 +108,36 @@ For the table dump itself (both `fmp2json` arguments are required: input
 file, then output file or `-`; a single argument fails silently), the
 Private Use Area characters in dumped text, and keeping the `.fmp12` out of
 the published repository, see [the skill](../SKILL.md).
+
+## App 0117 variant: marker-anchored scan, segment indices, IEND completion
+
+Porting the Claris sample app 0117 (書籍管理) recovered **11 of 13**
+container pictures byte-identical with a simpler recipe than the block walk
+above -- no fmptools linkage, just a raw scan of the file:
+
+1. Scan the raw bytes for the container **path-push marker**: `38 04`
+   immediately followed by `PNGf` (hex `38 04 50 4E 47 66`).
+2. From the marker, walk the segment chunks
+   (`0x07` / `0x0F`, `segment_index | length (2 bytes BE) | payload`). The
+   payload header carries a **global segment index** that increments across
+   the whole file; a picture is a run of consecutive indices, so a picture
+   **ends where the index stops incrementing**. Concatenate the payloads in
+   index order (they may be scattered -- same rule as above).
+3. If the last segment of a run is truncated, complete it **backwards** from
+   the IEND anchor `49 45 4E 44 AE 42 60 82`: locate the anchor after the
+   payload in the file and splice the missing tail onto the reassembled
+   stream.
+
+This recovered the 基礎編 (2482x3509) and 運用管理編 (2481x3509) book covers,
+a 150x208 SAMPLE BOOK scan and a 593x453 logo, among others. The two
+failures are as instructive as the successes:
+
+* one decorative 288x288 placeholder had a **corrupt segment in the source
+  file itself** (its IDAT zlib header is invalid) -- no tool can inflate it;
+  do not burn time on a corrupt source segment, record the container token
+  in a provenance column and ship a UI placeholder instead;
+* one book's container was genuinely empty in the original -- keep an empty
+  picture, not a placeholder, so the port stays faithful.
+
+Implementation (scan + index run + IEND completion, ~120 lines):
+`dev/make_pictures.py` in <https://github.com/miyako/FMP_Library>.
