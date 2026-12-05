@@ -109,6 +109,17 @@ data files):
 * a Text (type 14) field with `unique="true"` (primary key or not): same
   `Wrong field type` failure at data-file creation. Enforce uniqueness
   with an index, or keep the unique Text column in a non-key role.
+* fields without `never_null="true"`: the structure editor ticks "Map NULL
+  values to blank values" by default, a hand-written catalog does not.
+  Without it a Text field seeded with `""` through `fromCollection` reads
+  back as **Null**, and every attribute of `ds.X.new()` is Null
+  (`Value type` 255). Code that compares with a blank (`If
+  (This.fileName#"")`, `$s.paymentMethod=""`) then raises `[54] Argument
+  types are incompatible` -- in a list-box computed column, once per row,
+  each a modal dialog in the GUI. Write `never_null="true"` on every
+  non-key field of a generated catalog unless the application really
+  distinguishes Null from blank (measured on 21.2 LTS 100695 in
+  [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
 
 When a port must preserve external UUID strings (e.g. FileMaker 主キー),
 use a longint autosequence primary key plus a plain Text column holding

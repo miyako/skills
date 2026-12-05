@@ -70,6 +70,16 @@ evidence for a demo or polish change about those properties. Project `:xliff:` I
 resolve with `--language ja` (from `Resources/ja.lproj`), a quick check for
 literals left in a form.
 
+### SVG under tool4d 21.2 LTS
+
+tool4d 21.2 LTS (100695) draws **no SVG** in `FORM SCREENSHOT`: a static
+`picture` object and a button `icon` pointing at an `.svg` both render
+blank -- no "Picture not found", just nothing -- and
+`CONVERT PICTURE($svg; ".png")` writes a **0-byte** PNG without raising an
+error. Ship icons that must be verified headlessly as PNG (with an `@2x`
+variant) rather than SVG on 21.2 projects, or verify them in a GUI capture.
+Measured in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition).
+
 ## Deterministic Output
 
 For a pinned `fourdform` build and theme, the same `.4DForm` renders to a
