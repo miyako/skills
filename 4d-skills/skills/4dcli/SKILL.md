@@ -708,7 +708,9 @@ no Screen Recording/Accessibility permission), `POST CLICK(x; y; process)`
 delivered into the form's own process did **not** dispatch to the button's
 object method -- tried with form-local, window-local (title-bar offset) and
 screen-global (`*`) coordinates against a verified button centre (21.2 LTS
-100694). The reliable pattern is to extract the handler body into a project
+100694; reproduced on 21.2 LTS 100695, where the centre came from
+`GET WINDOW RECT` and the click was also retried with `Current process` and
+with the `*` flag -- no `On Clicked` either way). The reliable pattern is to extract the handler body into a project
 method (`Gantt_ShiftWindow(7)`) that both the object method and the test
 call, then drive it with `CALL FORM($win; Formula(Gantt_ShiftWindow); 7)`
 and assert on the resulting form state (`Form.windowStart`, rebuilt rows).
