@@ -245,6 +245,28 @@ When porting a FileMaker solution to 4D:
     commit and restore rewritten structure files from git unless the
     change is intended.
 
+## Legacy fixed-width text exports (Zengin, JIS)
+
+A FileMaker sample that exports Japanese bank/Zengin fixed-length text targets
+**Shift-JIS (CP932)**, where half-width katakana is one byte. `File.setText()`
+writes UTF-8, so a 120-character record becomes ~150 bytes and the bank rejects
+it even though the character counts look correct. Verify the exported **file
+size** (e.g. 1,332 bytes for header + 8 data rows + trailer + end + blank line),
+not just `Length($text)`.
+
+- Encode with `TEXT TO BLOB($text; $blob; Windows text format)` and
+  `$file.setContent($blob)`. `TEXT TO BLOB` appends a NUL terminator: delete
+  the last byte when it is 0.
+- Decode with `BLOB to text($blob; 3)` (`3` = Windows/CP932). Passing the
+  `Windows text format` constant to `BLOB to text` raised `[59]` in 21.2 LTS.
+- Keep Blob encode/decode in **project methods**, not class functions; class
+  methods with Blob parameters/returns failed with `[59]`/`[15]`.
+- `Character code` takes one argument; use
+  `Character code(Substring($text; $i; 1))`.
+- Detect the import encoding from the first line: a Shift-JIS record is
+  exactly 120 bytes (121 with CRLF), UTF-8 is longer and contains `0xE0-0xEF`
+  bytes. Read UTF-8 with `File.getText()` only after that check.
+
 ## Limitations
 
 * Layouts, scripts, value lists, custom functions, privileges and
