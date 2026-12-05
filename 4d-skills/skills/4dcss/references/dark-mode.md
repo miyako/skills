@@ -47,6 +47,15 @@ Colour schemes are not supported with the `win-classic` form theme.
 - Replace hardcoded `#000000` or `#FFFFFF` (or near-equivalents like `#212121`) in `stroke` for text and shape primitives with `"automatic"` **only if** you want them to adapt. If specific branded colours are needed, use CSS instead.
 - Form objects that **omit** `fill` or `stroke` entirely use a 4D-internal default, which is **not** the same as `"automatic"`. To ensure they adapt to dark mode, explicitly set `"fill": "automatic"` and/or `"stroke": "automatic"`. This is especially important for full-form background rectangles that rely on the implicit default fill.
 
+- On 4D 21.2 (100711) a regular push button draws a **dark face with a
+  light caption** in dark mode, so a button left without `stroke` reads
+  correctly; do not force a dark caption for "classic dark" (it was
+  measured as white-on-white elsewhere on an earlier build, so capture
+  before writing a rule). Dark `FORM SCREENSHOT` captures are partly
+  transparent: flatten them onto the window colour
+  (`skills/4dcli/scripts/flatten_screenshot.py dark`) before judging
+  contrast, or inputs and the page look white
+  ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
 - Do not force a fixed light page (a full-form `#FFFFFF` rectangle) under native controls. Buttons and list box headers follow the system appearance, so in dark mode a forced white page left them light-on-light and unreadable (observed in a `FORM SCREENSHOT` capture on 21.2 LTS, build 100695). Give the page, text and list box classes light and dark values in `@media (prefers-color-scheme: ...)` instead, and capture the form in the appearance you claim to support.
 
 - **A JSON colour beats a dark CSS rule for that object.** Symptom: in
