@@ -220,6 +220,72 @@ Two related facts, both measured on 21.2 LTS (build 100694):
   plus scalars must be a wrapper: `New object("machine"; $entity)` -- the
   detail form then reads `Form.machine.name`.
 
+### One modal window at a time
+
+A reliable desktop flow is:
+
+```4d
+Open form window("Main"; Plain form window)
+SET WINDOW RECT(76; 70; 1436; 790)
+DIALOG("Main"; {}; *)
+```
+
+* `DIALOG`'s `*` means **same process**; keep it on every call so the main form
+  and its child dialogs share one event cycle.
+* Do **not** pass `*` to `Open form window`. There it means "save the current
+  position and size", so a remembered rectangle can reopen partly off-screen
+  and override the `SET WINDOW RECT` you just wrote. Call `SET WINDOW RECT`
+  every time and leave `Open form window` unstarred.
+* `DIALOG` is blocking. Opening another `DIALOG` from an object method of an
+  already-open dialog **stacks** the second modal on the first. Closing or
+  raising the first later makes the second appear behind it -- the classic
+  "the button opened a window behind the dialog" report. Pick one of these
+  instead of stacking:
+  * swap content **in place** in the existing form (hide the list box and show
+    a preview, then restore it). This avoids a second window and keeps the
+    selection state;
+  * close the parent before opening the child, then reopen the parent on
+    return (pass the selection back as a parameter);
+  * make the child **modeless** (`Open form window` and return to the event
+    loop, no `DIALOG`), with a `WINDOW LIST` singleton guard so repeated clicks
+    do not create duplicates. Close it with `CLOSE WINDOW`, not `CANCEL`.
+* Use a modal only when the caller must wait for a result. A help/reference
+  window, or a non-blocking inspector, does not need one.
+* A refresh button must only reload `Form` / data sources. It must never open
+  a dialog -- a stray modal here is easily mistaken for the refresh itself
+  hanging or opening behind the form.
+
+### Resizable list forms
+
+For a list-based form, fix the width and let the height vary when the columns
+already fill the width:
+
+```json
+"windowSizingX": "fixed",
+"windowSizingY": "variable",
+"windowMinWidth": 1360,
+"windowMinHeight": 680,
+"windowMaxWidth": 1360,
+"windowMaxHeight": 32767,
+"rightMargin": 0,
+"bottomMargin": 0
+```
+
+* Give the list box `"sizingY": "grow"` and give footer lines, status labels and
+  bottom buttons `"sizingY": "move"` (and `"sizingX": "grow"` only for
+  full-width rules). Objects anchored at the top keep their size.
+* Compute the initial list height as `formHeight - listTop - footerHeight`;
+  reserve the footer's height in `windowMinHeight`. At the minimum size every
+  bottom object must still end above `windowMinHeight - bottomMargin`.
+* Keep the default content height inside the usable work area. On a
+  1512x982 display the visible frame is about 948px, so a 720px content form
+  plus a 28px title bar fits; 860px does not. `Screen height` is not the work
+  area (headless 21.2 LTS returned 993 for that display), so do not size
+  solely from it.
+* Verify by resizing the real window (Accessibility `set size`) to the minimum
+  and to a taller size and checking that no button/footer overlaps the list.
+  A form canvas capture keeps the old size and will not show this bug.
+
 ## Route Table
 
 Open only the file for the object(s) the task touches.
