@@ -1520,6 +1520,22 @@ End if
 return {}
 ```
 
+**Caveat -- factory signature.** `EXECUTE METHOD(factory; $form; $formName)`
+uses the three-argument form of `EXECUTE METHOD`, where the **second**
+argument is the out-variable that receives the method's return value and
+the rest are the method's parameters. The factory must therefore be
+`#DECLARE($formName : Text) : Object`. Passing the form-name string as the
+second argument (or an Object-typed first factory parameter) raises
+`[54] Argument types are incompatible` at the call site, the startup method
+aborts before `DIALOG`, and the GUI process then idles with no windows --
+indistinguishable from a hang. The same "error before `QUIT 4D`" trap
+applies to any runtime error in a `--startup-method` under GUI `4D`:
+check that the PNG exists rather than the exit code, and never `kill -9`
+the process mid-capture — a dirty `.4DD` makes the next open raise a
+recovery MESSAGE dialog, which `tool4d` intercepts and aborts on
+(exit 1, no stdout). Use a fresh `--create-data` data file per capture
+run instead.
+
 Keep the factory out of the committed project if it exists only for
 captures.
 
