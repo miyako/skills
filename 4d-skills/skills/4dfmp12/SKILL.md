@@ -302,6 +302,12 @@ one byte; `2`, `3` and `4` force CRLF, CR and LF. Windows-31J has no BOM, and
 * Layouts, scripts, value lists, custom functions, privileges and
   relationships (beyond FK column naming) are not extracted. Reconstruct
   UI behaviour from screenshots or a running FileMaker Pro install.
+  Screenshot text can be recovered without a vision model: macOS Vision's
+  `VNRecognizeTextRequest` reads Japanese UI reliably (request
+  `ja-JP`+`en-US`, upscale small captures with `sips -z` first, sort the
+  `y x w h\ttext` output by the second column to read top-down). tesseract
+  is often absent; a ~30-line Swift script is enough -- see the
+  `dev/ocr.swift` recipe in the FMP_ConstructionWorker port (app0098).
 * Encrypted or password-protected files cannot be read.
 * Legacy fp3/fp5/fp7 support is partial; verify the output against the
   file's known row counts before relying on it.
