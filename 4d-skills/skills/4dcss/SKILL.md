@@ -7,7 +7,7 @@ description: >
   prefers-color-scheme and the "automatic" / "automaticAlternate" colour
   values, resolving theme colours at runtime with hidden reference objects,
   and macOS Tahoe Liquid Glass / Fluent UI form themes (form-theme media
-  queries, 27px button and dropdown heights, FORM theme).
+  queries, theme-specific sizing, FORM theme).
 ---
 
 # 4D CSS, Dark Mode & Form Themes

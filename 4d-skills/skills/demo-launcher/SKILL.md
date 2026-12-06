@@ -106,7 +106,7 @@ the switch (`4dlocalise`).
 `--startup-method` does not replace `On Startup`, and a presenter may
 press the menu shortcut twice. The start method must check for an open
 launcher **inside worker 1**, after its `CALL WORKER` hop, or two
-launchers open (`4dstartup`, "Why the check runs in the worker"). A
+launchers open. A
 `File` menu item ("Demo Launcher…", with a shortcut) that calls `Start`
 brings it back after it is closed.
 

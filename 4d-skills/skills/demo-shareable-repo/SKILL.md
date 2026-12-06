@@ -83,7 +83,7 @@ owner's review.
    later launches.
 7. **Language.** UI follows the OS language, en + ja XLIFF (`4dlocalise`),
    or, when the presenter or attendees need both, an in-app language
-   switch on the start screen (`4dlocalise`, `4dstartup` "Hub Start Screen").
+   switch on the start screen (`4dlocalise`, "Switching Language at Runtime").
    Decide separately whether the **data** and sample inputs are localised.
    If a generator builds data in the current UI language, the shipped data
    file has one language: say which in the README and how to rebuild it in

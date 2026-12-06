@@ -344,8 +344,8 @@ Creating a CSS rule for `button.default` but not adding `"class": "default"` to 
 **Why:** Fixing one button and checking that no other object uses the class
 *yet* leaves every other button (and dropdown) on every other form
 unmigrated. Always grep `Project/Sources/Forms/` and
-`Project/Sources/TableForms/` project-wide -- see "Mandatory Audit Scope"
-above.
+`Project/Sources/TableForms/` project-wide -- see
+[Audit All Buttons and Dropdowns](#audit-all-buttons-and-dropdowns) above.
 
 ## Disabling Liquid Glass (Merged Applications Only)
 

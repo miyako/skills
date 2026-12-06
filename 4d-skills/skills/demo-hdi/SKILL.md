@@ -57,8 +57,7 @@ DIALOG("HDI"; $options; *)
 ```
 
 * **Window title:** the splash is a title-less card, so `$title` is
-  `""`; the reuse loop and the next window use the same title
-  (`4dstartup`, "Moving to the Next Form").
+  `""`; use the same title for the reuse loop and the next window.
 * **Version check (`On Load`):** `minimumVersion` gives the label
   "4D 21 R5 and above" (`HDI_TxtVersion` with `{version}`) and swaps the
   4D icon for the R icon when the release digit is not 0. If
@@ -125,7 +124,7 @@ When the demo is presented in both languages, put an
 `SET DATABASE LOCALIZATION($lang)`, `CANCEL`, then
 `CALL WORKER(1; "<start method>"; {})` (`00_Start` in the template) so the splash reopens and every
 `:xliff:` reference resolves again (`4dlocalise`, "Switching
-Language at Runtime"; `4dstartup`, "Hub Start Screen").
+Language at Runtime").
 
 ## Repository
 

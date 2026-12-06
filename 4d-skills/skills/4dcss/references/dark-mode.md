@@ -231,19 +231,15 @@ If you want a custom odd-row background (instead of fully automatic), do it via 
 3. Keep `alternateFill` as `"automaticAlternate"` for even rows.
 4. Define light/dark odd-row colours in `styleSheets.css`:
 
-   Define the rule on **both** the bare class and the compound
-   `listbox.my-list` selector (one of the two does not always match at
-   runtime -- see "Matching quirk" in `../SKILL.md`):
+   Define the rule on the listbox's class:
 
 ```css
 @media (prefers-color-scheme: light) {
   .my-list { fill: #FDFED3; }
-  listbox.my-list { fill: #FDFED3; }
 }
 
 @media (prefers-color-scheme: dark) {
   .my-list { fill: #3A2F1F; }
-  listbox.my-list { fill: #3A2F1F; }
 }
 ```
 
