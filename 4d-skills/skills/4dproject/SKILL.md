@@ -252,13 +252,16 @@ Rules:
   (e.g. `tools/assets/`) alone.
 * **`Documentation/` is source.** It holds developer-written `.md` files
   attached to methods, classes and forms -- track it.
-* **The compiler writes into the project.** A compile rewrites
-  `Project/Sources/settings.4DSettings` (it adds `error_file="true"` next to
-  `syntax_file`) and generates `Resources/<lang>.lproj/syntax*.json`. Both are
-  byproducts of following the advice to enable the compiler error file
-  (`skills/4dlsp`), so a repository that compiles shows them as changes after
-  every run. Keep the settings file as the one-line intent rather than the
-  compiler's single-line rewrite, and ignore the generated syntax file.
+* **The compiler writes into the project.** With the compiler error file
+  enabled (`skills/4dlsp`), a compile re-serialises
+  `Project/Sources/settings.4DSettings` (the `<compiler><options
+  error_file="true" syntax_file="true"/>` element ends up on one line with
+  the rest of the file) and generates `Resources/<lang>.lproj/syntax*.json`,
+  so a repository that compiles shows both as changes after every run.
+  Commit the settings file once, in its readable form with the
+  `error_file` option added by hand, and discard the compiler's rewrite
+  when it carries no other change; ignore the generated syntax file (the
+  `.gitignore` above).
 * **`Settings/` is a per-repository decision.** It holds *user settings*
   (`settings.4DSettings`, `Backup.4DSettings`, `directory.json`, an optional
   `AIProviders.json`). Track it when those settings are meant to be shared

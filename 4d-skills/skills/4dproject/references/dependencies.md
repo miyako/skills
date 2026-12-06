@@ -220,6 +220,13 @@ generated `Resources/en.lproj/syntaxEN.json` lists only `new()` for
 `cs.DateTime.DateTime`, so the compiler never learns the method
 signatures; the class-store error follows from the same missing metadata.
 
+This is not universal. On the same 21.2 build (100694) and on 21.3 LTS
+(100715), a host with the `miyako/shadow` release staged in `Components/`
+compiled under `tool4d` with the component's class store resolved
+(`skills/4dcli/SKILL.md`, "Compiling with a Component Dependency"). The
+difference observed is the component, not the build, so attempt the compile
+and report what it returns instead of assuming either outcome.
+
 Practical consequences for a **host** project (not a component project):
 
 * Treat an interpreted run against the real component as the acceptance

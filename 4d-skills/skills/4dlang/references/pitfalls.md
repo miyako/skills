@@ -15,7 +15,7 @@ Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
 | A comparison mixed with arithmetic | `This.selected=$i-1` is `(This.selected=$i)-1`: a Boolean minus a number, which raises error 15 *This operation is not compatible with the two arguments* **at runtime only**. `validate`, `check-syntax` and `Compile project` (`success:true`) all pass. Write `This.selected=($i-1)`. The same applies inside a ternary condition: `(a=$i-1) ? x : y`. Under an `ON ERR CALL` handler the erroring statement is **aborted and the method continues**, so inside a test harness the assertion that carries the bad expression never runs while the suite stays green -- a port of Claris sample app 0117 had `(ds.Loans.all().length=$n+1)` dead in exactly that way; a suite can report PASS with assertions silently skipped. Not every error resumes this way: some abort the method despite the handler (`skills/4dfmp12/SKILL.md`, JSON seed files). |
 | Subscripts obey the same rule | `$names[$i-1]` is `($names[$i])-1`: collection element minus a number, error 15 at runtime, 0 diagnostics from `check-syntax`. Parenthesise the index: `$names[($i-1)]`. Inside an entity-class computed attribute the error surfaces as the *getter* failing and the attribute reading as empty, not as a crash at the line that reads it. Measured on 21.2 LTS (100695). |
 | Silent layout errors from the same rule | Where no type error results, the value is just wrong: `$x+$w/2` is `($x+$w)/2` and `$off+($a-$b)*$k` is `($off+($a-$b))*$k`. Geometry, centring and scale code (SVG, form coordinates) draws plausibly but in the wrong place. Parenthesise each sub-expression, and compute a repeated test once (`$sel:=(…=($i-1))`). |
-| `&&` / `\|\|` have no precedence over each other | `$a \|\| $b && $c` is `($a \|\| $b) && $c`. Parenthesise every operand of a mixed condition. |
+| `&&` / `\|\|` have no precedence over each other | `$a \|\| $b && $c` is `($a \|\| $b) && $c`. Parenthesise every operand of a mixed condition. Unlike `&` / `\|`, they short-circuit, which makes them the operators for Null guards (`($o=Null) \|\| ($o.id="")`). |
 | Negation | Use `Not($x)`. `!` delimits date literals (`!2026-01-21!`); `not` / `!` as negation exist only inside ORDA query strings. |
 | Text `=` is not exact | `"a"="A"` is True (case ignored), and `@` in the right operand is a wildcard (`"abcd"="ab@"` is True). The same holds in `Case of` branches such as `:($x="abc")` and for `#`. |
 | Exact text comparison | Compare `Character code` of each character; test a literal `@` with `Character code(At sign)`. |
@@ -74,10 +74,11 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
   the very same PNG. A blank picture in a form after a headless run is usually
   this, not a codec problem: check `Picture size($pic)>0`. Measured on 21.2 LTS
   (100694), macOS.
-* `4D.File.getContent()` is not a Blob accessor in 21.x: it returns an object
-  whose only property is `size`, so `$blob:=$file.getContent()` raises
-  `[-10716] Object or Collection Expected` even though the file is readable.
-  Use `$file.size` for the length; for the bytes themselves go through
+* `4D.File.getContent()` returns a **`4D.Blob` object** (its one property is
+  `size`), not a scalar `Blob`. Assigning it where a scalar `Blob` is
+  expected raised `[-10716] Object or Collection Expected` even though the
+  file is readable. Declare the receiver as `4D.Blob`, use `$file.size` for
+  the length, or read the bytes into a scalar `Blob` with
   `DOCUMENT TO BLOB($file.platformPath; $blob)` (system path). Measured on
   21.2 LTS (100694), macOS.
 * `4D.SystemWorker.new` takes a POSIX `commandLine` on macOS, so build it from
@@ -130,8 +131,10 @@ End use
 The same `Use` rule applies to shared objects returned by `New shared object`
 and to reading properties inside a preemptive process.
 
-A `Storage` object **restored from a data file** (the second launch of the
-same application) refuses a nested write in both shapes:
+A `Storage` object **rebuilt from a data file** refuses a nested write in
+both shapes. 4D does not persist `Storage` between launches, so this is the
+second launch of an application whose `On Startup` re-creates
+`Storage.demo_settings` from settings saved in its data file:
 
 ```4d
 $settings:=This.settings          // Storage.demo_settings
@@ -284,10 +287,13 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
 * The **classic `*` flag** on a command that also takes a typed parameter is
   rejected by the 21.x compiler as `Incompatible type`: `OB Copy($o; *)` fails,
   `OB Copy($o; True)` compiles. Same family as one-parameter `Round`: the
-  interpreter and `validate` accept it, `Compile project` does not. The mirror
-  case fails at *runtime* instead -- `JSON Stringify($o; *)` compiles but raises
-  error 54 (`Argument types are incompatible`) under `tool4d`. Measured on
-  21.3 LTS (100715).
+  interpreter and `validate` accept it, `Compile project` does not. Measured
+  on 21.3 LTS (100715). `JSON Stringify($o; *)` is the documented
+  pretty-print flag and is used throughout `skills/4dcli` under `tool4d`; one
+  run on 21.3 LTS (100715) reported error 54 (`Argument types are
+  incompatible`) on such a call. That has not been reproduced: if it
+  appears, check what `$o` holds (a non-object value, a pointer) before
+  dropping the `*`.
 * `Value type` returns an Integer, not a type name. `"type="+Value type($x)`
   raises a runtime type error instead of concatenating; wrap it:
   `"type="+String(Value type($x))`.
@@ -322,15 +328,18 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   member call. Guard with `$file#Null`.
 * Comparing anything with Null is False, including `$x>=0` and `$x#0`.
   Null is only caught by an explicit `#Null` / `Value type($x)=Is null` test.
-* `Null=""` does not return False — comparing Null against a String raises
-  a type-mismatch error at runtime ("can't compare null against string"), and
-  `&` / `|` do **not** short-circuit, so a guard like
+* `&` / `|` do **not** short-circuit; `&&` / `||` do. A guard like
   `If ((Form.item=Null) | (Form.item.id=""))` still evaluates the right
-  side and aborts whenever `Form.item` is Null (member access on Null
-  yields Null). Use nested `If`s: test the object for Null first, then
-  its attribute. Measured on 21.2 LTS (100695): crashed
-  `OrdersOutput_buildMonth` / `OrderRequest_submit` on first use with no
-  selection; `check-syntax` reports 0 diagnostics.
+  side when `Form.item` is Null, and that side reads a property of a Null
+  value, which raises (see "reading a property of a **Null** value" above;
+  the run reported it as a null-against-string comparison error). Write
+  `If ((Form.item=Null) || (Form.item.id=""))`, or nest the `If`s: test the
+  object for Null first, then its attribute. Measured on 21.2 LTS (100695):
+  crashed `OrdersOutput_buildMonth` / `OrderRequest_submit` on first use
+  with no selection; `check-syntax` reports 0 diagnostics. An **unset**
+  property compared directly (`Form.kind=""`, with `Form` itself
+  non-Null) does not raise -- it is False, per the rule above
+  (`skills/4dform/references/form-concepts.md`).
 * `Length(Null)` raises `[59] 4D was expecting a text expression` at
   runtime — a nullable entity attribute (e.g. a memo that was never
   written) passed straight to `Length` aborts the statement instead of
@@ -343,9 +352,14 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   21.2 LTS (100695): a form bound to a computed attribute that calls
   `Num(Null)` does not crash -- it raises a modal error dialog that
   blocks the GUI session indefinitely under `ui_shot`-style automation.
-* `Date("YYYY-MM-DD")` is not a valid constructor: the text must use
-  `/` separators (`Date("2024/01/31")` parses) or be built from numeric
-  components `Date(2024; 1; 31)`. `Date+Time` does not combine a date
+* `Date($text)` and ISO strings: `Date("2026-11-30")` parses (see the
+  `Date("2026-11-30")` row in the table below, and the JSON helper above,
+  both measured on 21.2), and `Date` takes one parameter only (the
+  `Date(y; m; d)` row). An earlier note on 21.2 LTS (100695) recorded the
+  ISO form as rejected and `Date(2024; 1; 31)` as valid; neither held up.
+  If `Date($text)` returns `!00-00-00!`, check that the text is exactly
+  `YYYY-MM-DD` (no time part, no full-width digits) before switching to
+  `/` separators. `Date+Time` does not combine a date
   and a time into a datetime -- there is no DateTime type; keep them in
   separate attributes. Measured on 21.2 LTS (100695).
 

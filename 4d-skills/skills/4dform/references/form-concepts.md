@@ -594,9 +594,12 @@ Function get employerName() : Text
 
 The same Null rule applies to optional `Form.*` properties used as mode
 flags: a property with no bound value reads as `Null`, not `""`, so
-`If (Form.kind="")` misses the unset case. Write
-`If ((Form.kind=Null) || (Form.kind=""))` (or give the property a real
-default in the form class). Measured on 21.2 LTS (100695).
+`If (Form.kind="")` is False for the unset case and misses it. Write
+`If ((Form.kind=Null) || (Form.kind=""))` -- `||` short-circuits, `|` does
+not -- or give the property a real default in the form class. Measured on
+21.2 LTS (100695). One level deeper (`Form.item.id` while `Form.item` is
+Null) the read itself raises; see `skills/4dlang/references/pitfalls.md`,
+"Value Types, Null and Guards".
 
 ## Form Class
 

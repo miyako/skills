@@ -56,14 +56,13 @@ References:
 | `styleSheets_mac.css` | macOS only -- `liquid-glass` / `mac-classic` rules go here |
 | `styleSheets_windows.css` | Windows only -- `fluent-ui` / `win-classic` rules go here |
 
-A form can load more stylesheets with its `"css"` property (loaded last).
-Only the three files **directly under `Project/Sources/`** auto-load -- a
+Only these three files **directly under `Project/Sources/`** auto-load -- a
 stylesheet placed elsewhere (e.g. `Project/Sources/Forms/styleSheets.css`)
-is silently ignored. `prefers-color-scheme` is resolved when each form
-loads, so theme changes need a form close/reopen (or app restart) to take
-effect; runtime colour logic (meta expressions) should read a hidden
-reference rectangle via `OBJECT GET RGB COLORS` instead of trusting the
-stylesheet value.
+is silently ignored. `prefers-color-scheme` is resolved at form load, and
+runtime colour logic (meta expressions) reads a hidden reference rectangle
+instead of the stylesheet; both are in `references/dark-mode.md`.
+
+A form can load more stylesheets with its `"css"` property (loaded last).
 Paths use the file-system prefixes `/DATA/`, `/LOGS/`, `/PACKAGE/`,
 `/PROJECT/`, `/RESOURCES/`, `/SOURCES/`; a file next to the `.4DForm` can be
 named by file name alone:

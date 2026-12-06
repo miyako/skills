@@ -99,6 +99,8 @@ the objects.
   example `#D6DFFF` / `#C9DCF2` on `#2F54E5`). Reusing the page
   `readout`/`muted` greys makes company/count labels dark-on-blue and
   hard to read. Measured on 21.2 LTS (100695) while porting FMP_Doctors.
+  The band itself is pinned too ("Not Everything Should Follow: Pinned
+  Substrates" below).
 - **Styled-text inputs** carrying `<span style="color:#000000">` stay
   black on a dark page. Strip the colour from the spans (the text, not the
   object) and set `"stroke": "automatic"` on the input. Do not write
@@ -209,7 +211,7 @@ $result:="#"+$hex
 
 When a listbox uses `"metaSource"` to dynamically style rows/cells with fill colours, those colours are hardcoded strings. Use the hidden-rectangle technique to resolve theme-appropriate colours at form load time, then build the meta objects with those resolved values.
 
-Two type/binding traps measured on 21.2 LTS (miyako/FMP_Farming): the meta object's `fill`/`stroke` are **string CSS colours** (`"#RRGGBB"`, `"automatic"`, `"transparent"`) — packed 4D colour longints are silently ignored while string attributes like `fontWeight` still apply; and `This` is not reliably bound inside the meta method, so bind the row explicitly (`"metaSource": "MyMeta(This)"`, `#DECLARE($item : Object)`). For per-row theme colours, resolve them where the theme flag is known (e.g. `$item.fontColor`/`$item.fillColor` built during `On Load`) rather than re-deriving `Form.darkMode` inside the per-row meta method.
+The meta object's `fill`/`stroke` must be **string** CSS colours, and the row must be passed to the meta method as a parameter (`"MyMeta(This)"`); both traps are in `skills/4dform/references/objects/listbox.md` (`metaSource` row). Resolve the theme-dependent colours once, where the theme flag is known (the hidden rectangles or `Form.darkMode` read during `On Load`, stored as `$item.fontColor`/`$item.fillColor` or a per-style `{fill; stroke}` table), and let the per-row method only pick from them -- including the selected-row pair below -- rather than re-deriving the theme for every row.
 
 Palette guidance from miyako/FMP_Farming: in dark mode keep row fills as **dark hues** (blue-800/green-800 family) with near-white text — mid-tone "light-mode" pastels look wrong on dark surfaces. For the selected row (`FORM Event.isRowSelected` + `hideSystemHighlight`), use a **lighter shade of the same hue** per style (a per-style `{fill; stroke}` pair resolved at build time, e.g. `Board_CardSelect`), not one bright accent for every row — a single `#60A5FA`-style highlight reads as neon, while a hue-matched lighter shade stays coherent. In light mode the inverse works: pastel fills, soft tint selection.
 
@@ -319,10 +321,12 @@ When the theme pass reaches a picture that must also be clickable, the obvious
    was `#FFFFFF` in light appearance and `#1E1E1E` in dark, hiding the picture
    underneath in both. `fill: #FF0000` in the same class proves the selector
    reaches the object; `transparent` simply is not a face a button can have.
-2. **`"events": ["onClick"]` on a picture input.** The form then never opens:
-   the run sits at a modal dialog until it is killed. Inputs take
-   `onDataChange`/`onValidate`; an invented `onClick` key is rejected by the
-   form failing to load, not by an error message.
+2. **`"events": ["onClick"]` on a picture input.** The form then never opened:
+   the run sat at a modal dialog until it was killed. `onClick` is a
+   documented input event (`skills/4dform/references/objects/input.md`,
+   "Supported Events"), so this is not a schema rejection; the cause was not
+   established. Treat it as a symptom to bisect, not as a rule that inputs
+   take no clicks.
 3. **A `pictureButton` fed by `OBJECT SET PICTURE`.** A picture button is the
    one object that is both an image and a click target, and
    `{"type": "pictureButton", "rowCount": 1, "columnCount": 1, "events":
