@@ -204,6 +204,8 @@ $result:="#"+$hex
 
 When a listbox uses `"metaSource"` to dynamically style rows/cells with fill colours, those colours are hardcoded strings. Use the hidden-rectangle technique to resolve theme-appropriate colours at form load time, then build the meta objects with those resolved values.
 
+Two type/binding traps measured on 21.2 LTS (miyako/FMP_Farming): the meta object's `fill`/`stroke` are **string CSS colours** (`"#RRGGBB"`, `"automatic"`, `"transparent"`) — packed 4D colour longints are silently ignored while string attributes like `fontWeight` still apply; and `This` is not reliably bound inside the meta method, so bind the row explicitly (`"metaSource": "MyMeta(This)"`, `#DECLARE($item : Object)`). For per-row theme colours, resolve them where the theme flag is known (e.g. `$item.fontColor`/`$item.fillColor` built during `On Load`) rather than re-deriving `Form.darkMode` inside the per-row meta method.
+
 **This is easy to miss with a form-JSON-only audit.** A listbox's `rowFillSource` / `rowStrokeSource` / `rowStyleSource` properties (in `.4DForm`) just name an array or variable — the actual hardcoded colours live in `.4dm` method code (e.g. `_FontBackground{$i}:=0x00FFFFFF`), often in more than one file (an `On Load` initializer and a selection/refresh handler that has to stay in sync with it). A pure `grep`/scan of `.4DForm` for `fill`/`stroke` properties will never surface these. Always additionally:
 
 1. `grep -rn "rowFillSource\|rowStrokeSource\|rowStyleSource" Project/Sources/Forms/` to find every listbox using a meta-expression.

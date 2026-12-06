@@ -343,6 +343,11 @@ for code the IDE check flagged --
   redefinition (warning 520.19). Declaring it in each method that touches
   it is not the fix -- avoid the shared variable, or keep declarations in a
   single compiler declarations method.
+* a local variable used in a **form method or object method** without a
+  `var` declaration -- form/object methods have no implicit locals, and
+  the IDE check / `Compile project` flag each use while `check-syntax`
+  reports 0 diagnostics (21.2 LTS 100695, miyako/FMP_Farming). Declare
+  every local explicitly, including loop variables and temporaries.
 
 After an IDE Check Syntax (or before delivering), read
 `Data/Logs/<project>_errors.xml` as well: the LSP diagnostics alone can
