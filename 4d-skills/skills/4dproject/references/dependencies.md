@@ -13,7 +13,7 @@ project that wants to call a component's classes.
   "version": 2100,
   "dependencies": {
     "DateTime": {
-      "github": "miyako/DateTime",
+      "github": "<owner>/DateTime",
       "version": "0.1.3"
     }
   }
@@ -32,7 +32,7 @@ folder is provided beside the project.
 values:
 
 ```json
-{"dependencies": {"dashboard": {"github": "miyako/dashboard", "version": "latest"}}}
+{"dependencies": {"dashboard": {"github": "<owner>/dashboard", "version": "latest"}}}
 {"dependencies": {"4D AIKit": {"github": "4d/4D-AIKit", "version": "4d"}}}
 ```
 
@@ -218,7 +218,7 @@ The same result appears with the compiled release staged in
 component at the project root, and when `Compile project` is called from a
 separate helper project with the component staged in both: staging does
 not change it, the binary does. A compile that did resolve a component's
-classes (the `miyako/shadow` host on 21.2 100694 / 21.3 100715,
+classes (on 21.2 100694 / 21.3 100715,
 `skills/4dcli/SKILL.md`, "Compiling with a Component Dependency") is a `4D`
 result; when a report says otherwise, check which binary actually ran.
 
@@ -244,20 +244,19 @@ Practical consequences for a **host** project (not a component project):
 * One interpreted acceptance run exercises a success case, a rejection
   (`ok:false` with an error code) and a batch call with a mixed result.
 * Probe the pinned release from the *host* before building a demo on it. A
-  component can pass its own contract tests and still fail in a host: the
-  `miyako/shadow` 0.3.1 release rejected every successful `generate()` with
-  `invalid_protocol` because two validation branches in `_validEnvelope` were
-  inverted — a wrapper bug that a self-test driving the CLI directly never
-  reaches. One call is enough —
+  component can pass its own contract tests and still fail in a host: a
+  release whose wrapper class validated the CLI's reply with two inverted
+  branches rejected every successful call — a bug that a self-test driving
+  the CLI directly never reaches. One call is enough —
   `$tool:=cs.Name.Class.new(); $r:=$tool.version()` shows the class store
-  resolves, and one real call shows the envelope:
-  `$r:=$tool.generate($in; $out; $opts)` must report `ok:true`, a `width` and a
-  file on disk. If it does not, either pin the last good tag or stage the
+  resolves, and one real call shows the envelope: it
+  must report success and leave its output (a file on disk, a value) where
+  the contract says. If it does not, either pin the last good tag or stage the
   release, patch it, and say so in the README and in a findings document, so a
   reader does not mistake a private fix for released behaviour.
 * Expect a release whose sources are shipped (not just a compiled `.4dbase`) to
-  be *loaded* interpreted but still fail the IDE's compiler. `miyako/shadow`
-  0.3.1 opens with a modal *syntax error* on `Generator._execute` while every
+  be *loaded* interpreted but still fail the IDE's compiler: such a host can
+  open with a modal *syntax error* in a component method while every
   `tool4d` run is green, so a host project looks broken to a reader who only
   double-clicks it. The check is cheap: open the host once in the GUI before
   publishing and note what the first window says, or say in the README that a

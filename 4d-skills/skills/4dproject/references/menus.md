@@ -79,7 +79,7 @@ IDs for standard items (see the `4dlocalise` skill).
 
 A bar that only exists because the start method called `SET MENU BAR(n)`
 lives and dies with that one process state. Two failure modes observed on
-21.2 LTS (100711) while porting the app0123 sample:
+21.2 LTS (100711):
 
 * While a form is displayed, the bar shows but every item is dead when the
   item's method hops through `CALL WORKER(1; …)` -- the queued message

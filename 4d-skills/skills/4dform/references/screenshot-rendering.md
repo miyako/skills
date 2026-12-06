@@ -78,7 +78,7 @@ blank -- no "Picture not found", just nothing -- and
 `CONVERT PICTURE($svg; ".png")` writes a **0-byte** PNG without raising an
 error. Ship icons that must be verified headlessly as PNG (with an `@2x`
 variant) rather than SVG on 21.2 projects, or verify them in a GUI capture.
-Measured in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition).
+Measured on 21.2.
 
 ## Deterministic Output
 

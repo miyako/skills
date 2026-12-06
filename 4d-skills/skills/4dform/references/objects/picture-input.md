@@ -12,8 +12,6 @@ of mouse events than a text input, making it the standard object for building
 **clickable maps**, **GUI editors**, and **drag-to-draw/move** interactions —
 especially with SVG as the data source.
 
-Reference project: https://github.com/miyako/svgarea
-
 ## Two Trees: DOM Tree vs. Rendering Tree
 
 When working with SVG in a picture input, there are **two distinct data

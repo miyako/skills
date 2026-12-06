@@ -719,7 +719,7 @@ not a GUI capture -- button captions and list-box rows come out blank in
 this render on 21.2 LTS (100695), while the static template
 (`FORM SCREENSHOT($name; $pict; 1)`) draws both -- but it runs the
 production form logic against seeded data with no window and no dialog.
-In [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition) it found
+In one port it found
 two defects every other gate passed: a right-aligned count line wider
 than its field (its first characters clipped), and a computed list-box
 column raising `[54]` per row (the `never_null` trap in

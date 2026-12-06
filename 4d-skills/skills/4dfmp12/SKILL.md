@@ -76,11 +76,10 @@ characters** (U+E000–U+F8FF), e.g. a value that displays as `01` dumps as
 and it survives into the JSON and SQLite dumps. When porting the data,
 strip the range (keep only code points outside U+E000–U+F8FF) or seeded
 records will not string-compare equal to the literals you see on screen.
-Observed with app0138 (簡易プロジェクト管理) on 21.2-era fmptools.
+Observed on 21.2-era fmptools.
 
 When a download is a **zip archive** (check with `file`), member-name
-encoding varies by sample: some zips are **UTF-8 flagged** (app0125 製品管理
-was), others store **Shift-JIS names**. macOS BSD `unzip` fails on both
+encoding varies by sample: some zips are **UTF-8 flagged**, others store **Shift-JIS names**. macOS BSD `unzip` fails on both
 kinds of non-ASCII names (`Illegal byte sequence`). Extract with Python's
 `zipfile` — it decodes UTF-8-flagged names automatically — and only apply
 the cp437→shift-jis re-decode below when the names come out wrong:
@@ -95,11 +94,10 @@ with zipfile.ZipFile("download.zip") as z:
 
 Do **not** re-decode every name unconditionally with
 `errors='replace'`: on a UTF-8-flagged zip that corrupts the Japanese
-names instead of fixing them (measured with app0125).
+names instead of fixing them.
 
-The Claris sample applications this skillset ports live under
-`https://content.claris.com/jpapps/<NNNN>` (e.g. app0126 at
-`https://content.claris.com/jpapps/0126`); the download delivers the source
+Claris's Japanese sample applications are downloadable from
+`https://content.claris.com/jpapps/<NNNN>`; the download delivers the source
 as `app<NNNN>.bin`; when `file` does not report it as a zip archive, it is
 the `.fmp12` itself under a generic name -- copy it to a `.fmp12` name
 before dumping.
@@ -114,8 +112,8 @@ ERROR processing block, reporting partial results...
 Error code: 11
 ```
 
-exit status 1 and **no output at all** (observed on the app0123 sample
-現場写真管理 App, fmptools v0.2.3 / fd32a6c). The 0x25 code is new in
+exit status 1 and **no output at all** (observed with fmptools v0.2.3 /
+fd32a6c). The 0x25 code is new in
 21.0.1 saves; in every observed occurrence (7 blocks) it sits at payload
 offset [783], exactly where the POP (0x40) that ends a truncated
 column-metadata block would be expected, so it behaves as a
@@ -170,8 +168,7 @@ File names may contain spaces and non-ASCII characters; quote them.
   through as `null` or be absent; do not infer UI behaviour from their
   absence. Unstored calculations are dropped **per record**, not per
   schema: the column still appears in `columns`, but the key is missing
-  from every row of `values` (observed for invoice totals in the 0140
-  bike-shop sample). A port must recompute such values from the fields
+  from every row of `values` (observed for invoice totals). A port must recompute such values from the fields
   they summarize.
 
 ## Verification workflow
@@ -199,7 +196,7 @@ When porting a FileMaker solution to 4D:
    follows the system locale -- see the `Date(...)` rows in
    `skills/4dlang/references/pitfalls.md`), and pass
    `Is null` through as `Null` instead of calling `Date(Null)` (21.2 LTS
-   100695, [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
+   100695).
    Generated catalogs also need `never_null` on their fields, or blank seeded
    text reads back as Null (`skills/4dcatalog/SKILL.md`).
 5. Check the dump's dates against the port's "today-relative" screens. A
@@ -221,15 +218,15 @@ When porting a FileMaker solution to 4D:
    wildcard, so a shell-style `"data:*"` comparison never matches.
 7. **Verify join-row foreign keys programmatically before seeding.**
    Distributed samples accumulate *orphaned join rows* — rows whose
-   `_kf_*ID` no longer matches any `_kp_ID` (app0125 製品管理: 2 of 6
-   製品»»部品 rows and 2 of 4 部品»»仕入先 rows pointed at deleted parents).
+   `_kf_*ID` no longer matches any `_kp_ID` (in one sample, a third to a
+   half of the rows of two join tables pointed at deleted parents).
    Resolve every join row against the parent maps built from the dump,
    port only the rows that resolve on both sides, and document the dropped
    ones in the port's notes; the 4D side should re-assert resolution at
    seed time instead of trusting the seed file.
  8. **Turn every defect found in review into an automated gate, in the
     same commit as the fix.** A documented pitfall without a gate recurs —
-    on app0125 the dead-button bug (async `DIALOG` without a window,
+    the dead-button bug (async `DIALOG` without a window,
     `skills/4dstartup/SKILL.md`) was documented and then followed by a
     second dialog defect of the same family, because nothing failed the
     build. Gates are cheap and mechanical: a grep over `Project/Sources`
@@ -257,7 +254,7 @@ When porting a FileMaker solution to 4D:
     files behind your back.** A GUI or tool4d run against the project
     silently rewrote `Project/Sources/catalog.4DCatalog`: the header
     comment block was stripped and `collation_locale` `ja-jp` was
-    normalised to `ja` (app0125, 21.2 LTS 100695; the rewritten file was
+    normalised to `ja` (21.2 LTS 100695; the rewritten file was
     caught in `git diff` and restored). `git diff --stat` before every
     commit and restore rewritten structure files from git unless the
     change is intended.
@@ -311,8 +308,8 @@ one byte; `2`, `3` and `4` force CRLF, CR and LF. Windows-31J has no BOM, and
   `VNRecognizeTextRequest` reads Japanese UI reliably (request
   `ja-JP`+`en-US`, upscale small captures with `sips -z` first, sort the
   `y x w h\ttext` output by the second column to read top-down). tesseract
-  is often absent; a ~30-line Swift script is enough -- see the
-  `dev/ocr.swift` recipe in the FMP_ConstructionWorker port (app0098).
+  is often absent; a ~30-line Swift script calling the Vision framework is
+  enough.
 * Encrypted or password-protected files cannot be read.
 * Legacy fp3/fp5/fp7 support is partial; verify the output against the
   file's known row counts before relying on it.
@@ -322,13 +319,13 @@ one byte; `2`, `3` and `4` force CRLF, CR and LF. Windows-31J has no BOM, and
   port notes -- or recover the bytes from the raw file first
   ([references/container-pictures.md](references/container-pictures.md);
   the recovered streams can then be seeded into the port's picture
-  fields). Observed on app0130 (購入.写真) and app0123 (撮影写真.写真).
+  fields).
 * A table can store a whole **Web Viewer payload** (an HTML/JS bundle) in a
   single field; the dump contains it verbatim. Decide explicitly whether
   the port keeps a 4D web area or rebuilds the UI natively, and record the
   decision in the port notes.
 * FK/reference columns may not store the related primary key verbatim. In
-  the app0130 sample, 購入.顧客外部キー holds the related customer's UUID
+  one sample, a customer foreign-key column holds the related customer's UUID
   with every hex letter `[A-F]` and the dashes stripped (digits only):
   `CBF9579B-CB11-43BD-813A-CE65A5238713` → `95791143813655238713`. Verify
   the mapping programmatically across all rows before porting (re-derive

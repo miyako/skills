@@ -126,8 +126,7 @@ data files):
   types are incompatible` -- in a list-box computed column, once per row,
   each a modal dialog in the GUI. Write `never_null="true"` on every
   non-key field of a generated catalog unless the application really
-  distinguishes Null from blank (measured on 21.2 LTS 100695 in
-  [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
+  distinguishes Null from blank (measured on 21.2 LTS 100695).
 
 When a port must preserve external UUID strings (e.g. FileMaker 主キー),
 use a longint autosequence primary key plus a plain Text column holding

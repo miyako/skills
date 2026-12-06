@@ -42,7 +42,7 @@ specificity: `../SKILL.md`.
 > only. Conversely, a project that keeps a 21.2 `compatibilityVersion` *is*
 > drawn with Liquid Glass by 4D 21 R5 on macOS 26+ (`FORM theme` =
 > `"LiquidGlass"` measured with 21 R5 100227 on macOS 27), so the same
-> stylesheet serves both ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
+> stylesheet serves both.
 
 ### Syntax
 

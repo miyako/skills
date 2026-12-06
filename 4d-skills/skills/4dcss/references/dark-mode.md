@@ -84,8 +84,7 @@ the objects.
   before writing a rule). Dark `FORM SCREENSHOT` captures are partly
   transparent: flatten them onto the window colour
   (`skills/4dcli/scripts/flatten_screenshot.py dark`) before judging
-  contrast, or inputs and the page look white
-  ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
+  contrast, or inputs and the page look white.
 - Do not force a fixed light page (a full-form `#FFFFFF` rectangle) under native controls. Buttons and list box headers follow the system appearance, so in dark mode a forced white page left them light-on-light and unreadable (observed in a `FORM SCREENSHOT` capture on 21.2 LTS, build 100695). Give the page, text and list box classes light and dark values in `@media (prefers-color-scheme: ...)` instead, and capture the form in the appearance you claim to support.
 
 - **A JSON colour beats a dark CSS rule for that object.** Symptom: in
@@ -98,7 +97,7 @@ the objects.
   on a band-safe class whose value stays light in both schemes (for
   example `#D6DFFF` / `#C9DCF2` on `#2F54E5`). Reusing the page
   `readout`/`muted` greys makes company/count labels dark-on-blue and
-  hard to read. Measured on 21.2 LTS (100695) while porting FMP_Doctors.
+  hard to read. Measured on 21.2 LTS (100695).
   The band itself is pinned too ("Not Everything Should Follow: Pinned
   Substrates" below).
 - **Styled-text inputs** carrying `<span style="color:#000000">` stay
@@ -213,7 +212,7 @@ When a listbox uses `"metaSource"` to dynamically style rows/cells with fill col
 
 The meta object's `fill`/`stroke` must be **string** CSS colours, and the row must be passed to the meta method as a parameter (`"MyMeta(This)"`); both traps are in `skills/4dform/references/objects/listbox.md` (`metaSource` row). Resolve the theme-dependent colours once, where the theme flag is known (the hidden rectangles or `Form.darkMode` read during `On Load`, stored as `$item.fontColor`/`$item.fillColor` or a per-style `{fill; stroke}` table), and let the per-row method only pick from them -- including the selected-row pair below -- rather than re-deriving the theme for every row.
 
-Palette guidance from miyako/FMP_Farming: in dark mode keep row fills as **dark hues** (blue-800/green-800 family) with near-white text — mid-tone "light-mode" pastels look wrong on dark surfaces. For the selected row (`FORM Event.isRowSelected` + `hideSystemHighlight`), use a **lighter shade of the same hue** per style (a per-style `{fill; stroke}` pair resolved at build time, e.g. `Board_CardSelect`), not one bright accent for every row — a single `#60A5FA`-style highlight reads as neon, while a hue-matched lighter shade stays coherent. In light mode the inverse works: pastel fills, soft tint selection.
+Palette guidance: in dark mode keep row fills as **dark hues** (blue-800/green-800 family) with near-white text — mid-tone "light-mode" pastels look wrong on dark surfaces. For the selected row (`FORM Event.isRowSelected` + `hideSystemHighlight`), use a **lighter shade of the same hue** per style (a per-style `{fill; stroke}` pair resolved at build time, e.g. `Board_CardSelect`), not one bright accent for every row — a single `#60A5FA`-style highlight reads as neon, while a hue-matched lighter shade stays coherent. In light mode the inverse works: pastel fills, soft tint selection.
 
 **This is easy to miss with a form-JSON-only audit.** A listbox's `rowFillSource` / `rowStrokeSource` / `rowStyleSource` properties (in `.4DForm`) just name an array or variable — the actual hardcoded colours live in `.4dm` method code (e.g. `_FontBackground{$i}:=0x00FFFFFF`), often in more than one file (an `On Load` initializer and a selection/refresh handler that has to stay in sync with it). A pure `grep`/scan of `.4DForm` for `fill`/`stroke` properties will never surface these. Always additionally:
 

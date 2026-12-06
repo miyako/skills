@@ -28,7 +28,6 @@ splash wholesale carries stale artefacts that the skill does not describe
 `HDI_TxtTitle`/`HDI_Heading`/`HDI_ErrorMainText`/`HDI_ErrorSubText`
 instead of `HDI_Title`/`HDI_HowDoI`/`HDI_ErrorMain`/`HDI_ErrorSub`, keys
 split between the `HDI` pair and `messagesEN.xlf`, template-only objects).
-Found the hard way in [miyako/HDI_ManageIndexes](https://github.com/miyako/HDI_ManageIndexes).
 
 ## Related
 
@@ -149,8 +148,7 @@ Language at Runtime"; `4dstartup`, "Hub Start Screen").
   release.** The committed data file may predate the final generator
   code, so a generator bug surfaces only when a fresh clone first runs
   (or when a schema change forces a regeneration) -- in
-  [miyako/HDI_ManageIndexes](https://github.com/miyako/HDI_ManageIndexes)
-  the generator subscripted 0-based collections with a 1-based index
+  one repository the generator subscripted 0-based collections with a 1-based index
   (`[($i-1)%$length+1]`, error `-10713 Index in collection is out of
   range` at the last element) and never wrote a field the UI needed;
   the committed data predated both defects and hid them. Regenerate,

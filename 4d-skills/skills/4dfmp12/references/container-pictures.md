@@ -2,9 +2,9 @@
 
 fmptools (`fmp2json` / `fmp2sqlite`) dumps tables only; pictures stored in
 container fields stay inside the `.fmp12` and there is no supported CLI to
-export them. They can still be recovered from the raw file. Recipe observed
-while porting the Claris sample app 0133 (絵合わせ) -- nine card faces, a
-card back, logo and title art all came out of one `.fmp12`.
+export them. They can still be recovered from the raw file with the recipes
+below; one `.fmp12` can hold every picture an application uses (card faces,
+logos, title art).
 
 ## Where the bytes are
 
@@ -27,8 +27,7 @@ Two traps:
    fails. Recovery: feed the stream into a
    `zlib.decompressobj()` **primed** from the last known-good offset and try
    `decompressobj.decompress(data)` at every candidate start offset until
-   one yields a plausible image tail. (Offsets found this way on 0133:
-   `0xeb412`, `0x5e025`.)
+   one yields a plausible image tail.
 
 Not every object is recoverable: an object with no complete segment set in
 the file is gone. Log each object's segment inventory before concluding
@@ -71,10 +70,9 @@ def strip_zlib_tail(blob, known_good):
 Write the reassembled bytes out and verify each file opens as an image
 (`PIL.Image.open(...).verify()`) before trusting the extraction.
 
-## JPEG streams stored under a path key (app0123 variant)
+## JPEG streams stored under a path key
 
-A second variant was observed while porting the Claris sample app 0123
-(現場写真管理): three iPhone JPEGs, no zlib wrapping anywhere. Differences
+A second variant stores camera JPEGs with no zlib wrapping anywhere. Differences
 from the recipe above:
 
 * The picture bytes are addressed by a **full path key**, not a small
@@ -102,17 +100,17 @@ dump every `FMP_CHUNK_DATA_SEGMENT` chunk into `obj/<path>/seg_<idx>`
 files plus a `manifest.tsv`. Verify the mapping from dump tokens
 ('8020', '8021', …) to recovered objects by order and corroborate it
 with the image content (EXIF capture time vs. the record's creation
-timestamp matched to the minute on 0123).
+timestamp, which can match to the minute).
 
 For the table dump itself (both `fmp2json` arguments are required: input
 file, then output file or `-`; a single argument fails silently), the
 Private Use Area characters in dumped text, and keeping the `.fmp12` out of
 the published repository, see [the skill](../SKILL.md).
 
-## App 0117 variant: marker-anchored scan, segment indices, IEND completion
+## Marker-anchored scan, segment indices, IEND completion
 
-Porting the Claris sample app 0117 (書籍管理) recovered **11 of 13**
-container pictures byte-identical with a simpler recipe than the block walk
+A simpler recipe recovered **11 of 13** PNG
+container pictures byte-identical in one file than the block walk
 above -- no fmptools linkage, just a raw scan of the file:
 
 1. Scan the raw bytes for the container **path-push marker**: `38 04`
@@ -128,16 +126,15 @@ above -- no fmptools linkage, just a raw scan of the file:
    payload in the file and splice the missing tail onto the reassembled
    stream.
 
-This recovered the 基礎編 (2482x3509) and 運用管理編 (2481x3509) book covers,
-a 150x208 SAMPLE BOOK scan and a 593x453 logo, among others. The two
+It recovered pictures from 150x208 up to about 2500x3500 pixels. The two
 failures are as instructive as the successes:
 
 * one decorative 288x288 placeholder had a **corrupt segment in the source
   file itself** (its IDAT zlib header is invalid) -- no tool can inflate it;
   do not burn time on a corrupt source segment, record the container token
   in a provenance column and ship a UI placeholder instead;
-* one book's container was genuinely empty in the original -- keep an empty
+* one record's container was genuinely empty in the original -- keep an empty
   picture, not a placeholder, so the port stays faithful.
 
-Implementation (scan + index run + IEND completion, ~120 lines):
-`dev/make_pictures.py` in <https://github.com/miyako/FMP_Library>.
+The implementation (scan + index run + IEND completion) is about 120 lines of
+Python.
