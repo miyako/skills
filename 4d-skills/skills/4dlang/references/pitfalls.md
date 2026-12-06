@@ -237,11 +237,20 @@ and to reading properties inside a preemptive process.
   `null` from a CLI envelope: `{"stage": null}`) returns the text `"null"`,
   not `""`. A guard such as `If (String($e.stage)#"")` is always true and
   prints `stage: null`. Test `$e.stage#Null` first. Observed on 21 R5.
-* `Is number` is **not** a `Value type` constant. `Value type($x)#Is number`
-  compiles, runs and is **always true** (the undefined constant evaluates to
-  0 and no type equals 0), so the guard never skips anything. The numeric
+* `Is number` is **not** a `Value type` constant. The undefined constant
+  evaluates to 0 and no type code equals 0, so `Value type($x)#Is number` is
+  **always true** and `Value type($x)=Is number` is **always false** — the
+  second form is the dangerous one: every branch it guards is silently
+  skipped and the code keeps its defaults. Both compile and run. The numeric
   constants are `Is real`, `Is integer` and `Is longint`; test all three when
-  the value may come from an object property or from `JSON Parse`.
+  the value may come from an object property or from `JSON Parse`. Only the
+  compiler reports it (`The variable IS NUMBER has not been explicitly
+  declared`); `validate` and `check-syntax` stay silent. Measured on 21.2 LTS
+  (100694).
+* `Round($value)` with **one** parameter still runs interpreted but fails the
+  21.x compiler prototype with `Missing parameters.`; write
+  `Round($value; 0)`. A host project can therefore pass every headless runtime
+  test while `Compile project` rejects it. Measured on 21.2 LTS (100694).
 * `Value type` returns an Integer, not a type name. `"type="+Value type($x)`
   raises a runtime type error instead of concatenating; wrap it:
   `"type="+String(Value type($x))`.

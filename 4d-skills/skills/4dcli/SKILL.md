@@ -1101,13 +1101,19 @@ Staged executables must keep their Unix modes, or the first process call
 fails with `launch_failed` / `POSX [13] Permission denied`; see
 [4dproject: dependencies](../4dproject/references/dependencies.md#headless-tool4d).
 
-Do not promise the same for compilation. `Compile project` under `tool4d`
-does not resolve a dependency's class store (`The class cs.<Name> is unknown`
-plus warnings for every member beyond `new()`); the cause, the builds tested
-and the practical consequences are in
+Do not promise the same for compilation — but do attempt it, because the
+outcome depends on the build. `Compile project` resolved the staged
+component's class store on 21.2 LTS (100694) and 21.3 LTS (100715): a host
+project with `Components/<name>.4dbase` present compiled with
+`success:true` and zero errors, and the same pass found six
+`The variable IS NUMBER has not been explicitly declared` errors and a
+one-parameter `Round` that every interpreted run had accepted. Other builds
+report `The class cs.<Name> is unknown` plus warnings for every member beyond
+`new()`; the cause and the tested builds are in
 [4dproject: dependencies](../4dproject/references/dependencies.md#compile-time-limit-the-class-store-is-not-resolved-under-tool4d).
 `Compile project` returns a status object; a zero tool exit without a fresh
-`success:true` in that file is not compilation success.
+`success:true` in that file is not compilation success, so delete the report
+file before the run and treat a stale one as `not_run`.
 
 When that happens:
 
