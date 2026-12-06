@@ -1655,6 +1655,32 @@ auto-answers dialog boxes, so `DIALOG` is dismissed before the chained
 `CALL FORM` can run, and the process may then hang. The same applies to
 `run_project_form`.
 
+**Caveat -- content a form fills from `On Timer` is missing from the capture.**
+`CALL FORM` runs the chained method in the **form's own process**, so a
+`DELAY PROCESS` inside `screenshot_and_accept` delays that same process and
+gives its `On Timer` no turn: whatever the form fills after the first display
+cycle (thumbnails, a slow grid, a computed summary) is still absent when the
+screenshot is taken. The capture then shows an empty region of a window that is
+perfectly correct on screen -- and every measurement taken from the PNG agrees
+with the emptiness, so the wrong conclusion survives review. Produce the content
+explicitly from the chain instead of waiting for it:
+
+```4d
+If (Form#Null)
+	If (Form.galleryPending=True)          // a flag the form's On Load sets
+		Form.galleryPending:=False
+		$ms:=MyDemo_Gallery()              // same method the timer would call
+	End if
+End if
+DELAY PROCESS(Current process; 300)        // let the window repaint
+var $screenshot : Picture
+FORM SCREENSHOT($screenshot)
+```
+
+Repaint still needs a slice after the work: without the short delay the
+screenshot can precede the repaint that shows it. Measured on 21.3 LTS (100715)
+with a six-thumbnail gallery rendered from `On Timer`.
+
 **Headless class-form smoke test.** A form that declares a `formClass` can
 be loaded without a window: `FORM LOAD("Lab")` under `tool4d` instantiates
 the class instance, so `Form.<property>` reads are live right after it
