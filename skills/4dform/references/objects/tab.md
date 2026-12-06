@@ -95,17 +95,15 @@ Same convention as drop-down list's array-based mode: the array is **1-based**, 
 
 `labels` (a plain JSON array/collection of strings) is the most intuitive and lowest-effort option when no per-tab icon is needed: the labels are fixed at form-design time, directly in the JSON, with **no `dataSource` and no initialization code required at all**. This is the tab-control-specific "Choice List (static list)" property -- distinct from the generic `choiceList` property used by drop-down list/combo box/hierarchical list, which is **not** in the tab control's supported property set.
 
-### Hierarchical list (icons)
+### Choice lists and icons
 
-The tab control overview page describes assigning "a choice list... through a collection (static list) or a JSON pointer to a json list", noting that icons associated with list items in the Lists editor are displayed in the tab. In practice, per-tab icons require a real **hierarchical list**, not just the plain `labels` string array -- built and managed through the Hierarchical Lists language commands (`New list`, `Load list`, `APPEND TO LIST`, `SET LIST ITEM ICON`, etc., see https://developer.4d.com/docs/commands/theme/Hierarchical_Lists), then attached with `dataSourceTypeHint: "integer"` alone (the same trigger used by drop-down list's hierarchical mode):
-
-```json
-"tabIcons": {
-  "type": "tab",
-  "dataSource": "Form.tabIcons",
-  "dataSourceTypeHint": "integer"
-}
-```
+4D's [Tab Controls documentation](https://developer.4d.com/docs/FormObjects/tabControl)
+states that a tab control can display labels or labels with icons. It
+describes supplying labels as an array, or icons and labels through a
+hierarchical list. A choice list can be assigned from a collection or a
+JSON pointer, and icons associated with list items in the Lists editor
+are displayed in the tab control. Use one of these documented forms and
+verify the result in the target 4D version.
 
 ```4d
 Form.tabIcons:=New list

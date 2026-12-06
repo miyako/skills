@@ -6,15 +6,14 @@ description: >
   which generic 4D skills to apply, headless verification with the
   repository's tools/tool4d.py, and how to split the commits. Use for any
   change to demo/**. Only applies in a 4D technote-localisation repository
-  (one with technote.json at the root, created from
-  miyako/4d-technote-localisation-template); do not use elsewhere.
+  (one with a `technote.json` file at the root); do not use elsewhere.
 ---
 
 # Localise the 4D demo project
 
 > **Scope:** technote-localisation repositories only -- the repository root
-> has a `technote.json`. The `demo/`, `tools/` and `make` paths below belong
-> to that template. In any other repository, do not use this skill; use the
+> has a `technote.json`. The `demo/`, `tools/` and `make` paths belong
+> to that repository structure. Elsewhere, use the
 > generic 4D skills directly.
 
 This skill is the technote-specific wrapper. The 4D know-how lives in the

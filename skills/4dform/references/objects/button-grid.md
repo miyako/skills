@@ -155,7 +155,9 @@ End case
 
 ## Visual Appearance
 
-Without a background graphic, the button grid renders as a bordered grid of cells with a raised/3D appearance. In practice, the grid should always be overlaid on a meaningful graphic so the user sees labeled/illustrated options rather than empty cells.
+When using a button grid, review how its cells are presented in the target
+form. Add labels, icons, or a supporting background where needed to make
+the available choices clear.
 
 The grid always displays internal cell borders. The `borderStyle` property controls the outer border but does not hide the internal grid lines.
 

@@ -197,7 +197,7 @@ When porting a FileMaker solution to 4D:
    convert date-bearing `Is text` explicitly (`Date` needs `/` separators or
    numeric components; see `skills/4dlang/references/pitfalls.md`), and pass
    `Is null` through as `Null` instead of calling `Date(Null)` (21.2 LTS
-   100695, [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
+   100695).
    Generated catalogs also need `never_null` on their fields, or blank seeded
    text reads back as Null (`skills/4dcatalog/SKILL.md`).
 5. Check the dump's dates against the port's "today-relative" screens. A
@@ -310,7 +310,7 @@ one byte; `2`, `3` and `4` force CRLF, CR and LF. Windows-31J has no BOM, and
   `ja-JP`+`en-US`, upscale small captures with `sips -z` first, sort the
   `y x w h\ttext` output by the second column to read top-down). tesseract
   is often absent; a ~30-line Swift script is enough -- see the
-  `dev/ocr.swift` recipe in the FMP_ConstructionWorker port (app0098).
+  a small Swift OCR helper when needed.
 * Encrypted or password-protected files cannot be read.
 * Legacy fp3/fp5/fp7 support is partial; verify the output against the
   file's known row counts before relying on it.

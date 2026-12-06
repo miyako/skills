@@ -4,8 +4,7 @@ description: >
   Publish the localised PDF and the zipped 4D demo as a GitHub release.
   Use when the user asks to release, tag, or publish the localised
   technical note. Only applies in a 4D technote-localisation repository
-  (one with technote.json at the root, created from
-  miyako/4d-technote-localisation-template); do not use elsewhere.
+  (one with a `technote.json` file at the root); do not use elsewhere.
 ---
 
 # Release the localised technical note

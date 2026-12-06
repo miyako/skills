@@ -135,8 +135,8 @@ release before relaunching.
 
 ## Background servers started by the project
 
-Components such as `miyako/llama-cpp` start helper servers (llama-server)
-that can outlive the 4D process that started them:
+Components that start helper servers such as `llama-server` can leave
+them running after the 4D process that started them exits:
 
 * An orphan left by the component ignored `SIGTERM` (a llama-server
   started by hand from the shell does exit on `SIGTERM`, so test the

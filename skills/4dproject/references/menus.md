@@ -79,12 +79,11 @@ IDs for standard items (see the `4dlocalise` skill).
 
 A bar that only exists because the start method called `SET MENU BAR(n)`
 lives and dies with that one process state. Two failure modes observed on
-21.2 LTS (100711) while porting the app0123 sample:
+21.2 LTS (100711):
 
-* While a form is displayed, the bar shows but every item is dead when the
-  item's method hops through `CALL WORKER(1; …)` -- the queued message
-  never runs behind the displayed dialog (see `4dstartup`, "A second
-  window"). Menu item methods must open their windows **directly in the
+* While a form is displayed, the bar shows but a menu item's method may
+  not run if it queues work through `CALL WORKER(1; …)`. Menu item methods
+  should open their windows **directly in the
   current process**; from a displayed form that is a nested `DIALOG(...; *)`,
   from idle process 1 a fresh window.
 * With every window closed, the bar has no window to attach to and the

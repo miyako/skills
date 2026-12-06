@@ -551,7 +551,7 @@ Do not install tool4d globally and do not modify the user's PATH.
 | `--create-data` | With `--data`: create the data file when it does not exist instead of failing. Easy to miss in `tool4d --help`; without it a fresh checkout fails with `[-10524] current data file not found`. `--data` itself must point at a `.4DD` file (row above): a path such as `Data/test.4db` is ignored and fails with the same `[-10524]`, `--create-data` or not. |
 | `--user-param` | A single text argument, read back with `Get database parameter(User param value; $text)` -- it is a **function**: capture the return value or the compiler rejects the bare procedure form (`skills/4dlang/references/pitfalls.md`). It is **not** a positional parameter of the startup method -- `#DECLARE($spec : Text)` leaves `$1` empty (Pattern 3) |
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
-| `--skip-onstartup` | Do not run the `On Startup` database method (which typically opens windows) before `--startup-method`. Without it, tool4d **and** full 4D run both: a start method called from `On Startup` and from the test method runs twice (`skills/4dstartup/SKILL.md`, "Why the check runs in the worker") |
+| `--skip-onstartup` | Do not run the `On Startup` database method (which typically opens windows) before `--startup-method`. Without it, tool4d **and** full 4D run both: a start method called from `On Startup` and from the test method runs twice |
 
 `--create-data` is the missing piece for headless builds that start from an
 empty checkout (the repository ships no `Data/`, or the build drops and
@@ -988,7 +988,7 @@ reads as "this 4D build is broken" rather than "the sandbox did it". Run 4D
 invocations with filesystem write access to the user cache
 (`~/Library/Caches/4D`), not just the workspace. Measured on 21 R5
 (100175 / 100176 / 100189) in
-[miyako/HDI_ManageIndexes](https://github.com/miyako/HDI_ManageIndexes).
+the sample application.
 
 ## Driving a GUI Form with Synthetic Clicks
 
@@ -1127,7 +1127,7 @@ component or the empty scratch declaration.
 
 Staged executables must keep their Unix modes, or the first process call
 fails with `launch_failed` / `POSX [13] Permission denied`; see
-[4dproject: dependencies](../4dproject/references/dependencies.md#headless-tool4d).
+[4dproject: dependencies](../4dproject/references/dependencies.md#headless-validation).
 
 Do not promise the same for compilation — but do attempt it, because the
 outcome depends on the build. `Compile project` resolved the staged
@@ -1138,7 +1138,7 @@ project with `Components/<name>.4dbase` present compiled with
 one-parameter `Round` that every interpreted run had accepted. Other builds
 report `The class cs.<Name> is unknown` plus warnings for every member beyond
 `new()`; the cause and the tested builds are in
-[4dproject: dependencies](../4dproject/references/dependencies.md#compile-time-limit-the-class-store-is-not-resolved-under-tool4d).
+[4dproject: dependencies](../4dproject/references/dependencies.md#headless-validation).
 `Compile project` returns a status object; a zero tool exit without a fresh
 `success:true` in that file is not compilation success, so delete the report
 file before the run and treat a stale one as `not_run`.
@@ -1454,8 +1454,7 @@ Further measured print-layer behaviour on the same host:
   complete, data-bearing PDF through `OPEN PRINTING JOB` / `Print form`
   (header, detail per line, footer) / `CLOSE PRINTING JOB`, exactly like
   tool4d 100695 did with the same method -- with an explicit job, both
-  engines print ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition),
-  `Invoice_print`).
+  engines print (`Invoice_print`).
 - **Fit the form inside the printable area.** `Print form` clips at the
   driver's imageable area (measured on 21.2 LTS, 100695: an A4 sheet printed
   to PDF clips to x 18..577, y 95..824 -- the margins are asymmetric). A
@@ -1671,7 +1670,7 @@ return {}
 ```
 
 Measured on 21 R5 (100189) in
-[miyako/HDI_ManageIndexes](https://github.com/miyako/HDI_ManageIndexes):
+the sample application:
 `dialog_screenshot` OCR'd as only the series brand and the Demo button, the
 factory capture showed title, version, info and blog rows.
 
@@ -1985,12 +1984,11 @@ which also leaves `WINDOW LIST` with no array to fill
 logged from process 1 of a GUI run **includes the Design Explorer**
 (`<Project> - エクスプローラー` / `Explorer`, its own process): exclude it
 before asserting window counts or "all windows in one process" (a smoke
-check failed on it in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition),
-21.2 100711). The `--startup-method` already
+check failed on it in a sample application,
+21.2 100711). the `--startup-method` already
 runs in process 1, so do not hop there with `CALL WORKER(1; ...)` (a
 self-queue that never runs); call the app's start method directly so the
-window opens in process 1 (`skills/4dstartup/SKILL.md`, "`--startup-method`
-runs in process 1"). To probe
+window opens in process 1. To probe
 a running app (menus, table forms, a language switch), use a test startup
 method that calls the app's real entry points and then captures each
 window this way. Keep such harness methods out of the committed project.
@@ -2103,7 +2101,7 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   `swift -e 'import CoreGraphics; let d = CGSessionCopyCurrentDictionary() as? [String: Any]; print(d?["CGSSessionScreenIsLocked"] ?? 0)'`
   prints `1` when locked (the window list then also shows `loginwindow`
   windows at layer 2000/2001). Measured with 4D 21.2 (100711), macOS 27,
-  in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition).
+  in a sample application.
 * **Code after `ACCEPT` never runs** in an object method: `ACCEPT` returns
   control to the `DIALOG` caller, so the statements following it in the
   button method are dead. Put cleanup (dropping rows created for the
@@ -2139,7 +2137,7 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   the load by calling one, since the `PackageManager ... cannot be found`
   lines print even when it works -- see "Compiling with a Component
   Dependency" and
-  [4dproject: dependencies](../4dproject/references/dependencies.md#headless-tool4d).
+  [4dproject: dependencies](../4dproject/references/dependencies.md#headless-validation).
 * `SVG EXPORT TO PICTURE` needs an XML tree reference, not SVG text. Passing
   the source text compiles (a reference is a Text) and fails, in the GUI as
   well as headless, with `-9926 The referenced element is invalid` /
