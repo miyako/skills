@@ -254,3 +254,10 @@ Practical consequences for a **host** project (not a component project):
   file on disk. If it does not, either pin the last good tag or stage the
   release, patch it, and say so in the README and in a findings document, so a
   reader does not mistake a private fix for released behaviour.
+* Expect a release whose sources are shipped (not just a compiled `.4dbase`) to
+  be *loaded* interpreted but still fail the IDE's compiler. `miyako/shadow`
+  0.3.1 opens with a modal *syntax error* on `Generator._execute` while every
+  `tool4d` run is green, so a host project looks broken to a reader who only
+  double-clicks it. The check is cheap: open the host once in the GUI before
+  publishing and note what the first window says, or say in the README that a
+  launch-time compiler dialog can be dismissed with *Continue*.
