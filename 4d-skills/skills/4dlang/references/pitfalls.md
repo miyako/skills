@@ -251,6 +251,13 @@ and to reading properties inside a preemptive process.
   21.x compiler prototype with `Missing parameters.`; write
   `Round($value; 0)`. A host project can therefore pass every headless runtime
   test while `Compile project` rejects it. Measured on 21.2 LTS (100694).
+* The **classic `*` flag** on a command that also takes a typed parameter is
+  rejected by the 21.x compiler as `Incompatible type`: `OB Copy($o; *)` fails,
+  `OB Copy($o; True)` compiles. Same family as one-parameter `Round`: the
+  interpreter and `validate` accept it, `Compile project` does not. The mirror
+  case fails at *runtime* instead -- `JSON Stringify($o; *)` compiles but raises
+  error 54 (`Argument types are incompatible`) under `tool4d`. Measured on
+  21.3 LTS (100715).
 * `Value type` returns an Integer, not a type name. `"type="+Value type($x)`
   raises a runtime type error instead of concatenating; wrap it:
   `"type="+String(Value type($x))`.
