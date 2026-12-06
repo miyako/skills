@@ -311,34 +311,27 @@ Note that "pin the substrate" is a decision per object, not per form: a form
 whose stage is pinned and whose chrome follows the OS is not half-migrated,
 it is finished.
 
-## Three Controls That Will Not Be Themed
+## Two Controls That Will Not Be Themed
 
 When the theme pass reaches a picture that must also be clickable, the obvious
-4D answers do not work. All three were measured on 21.2/21.3 LTS:
+4D answers do not work. Both were measured on 21.2/21.3 LTS:
 
 1. **A flat button laid over a picture input, with `fill: transparent`.**
    A flat button paints an opaque face whatever the stylesheet says. The face
    was `#FFFFFF` in light appearance and `#1E1E1E` in dark, hiding the picture
    underneath in both. `fill: #FF0000` in the same class proves the selector
    reaches the object; `transparent` simply is not a face a button can have.
-2. **`"events": ["onClick"]` on a picture input.** The form then never opened:
-   the run sat at a modal dialog until it was killed. `onClick` itself is
-   valid: it is the JSON name of the event whose code constant is
-   `On Clicked`, and JSON property names do not always match the token used
-   in code (`skills/4dform/references/objects/input.md`, "Supported
-   Events"). Check the method's `FORM Event.code=On Clicked` branch (not an
-   `onClick` token in code) and bisect before concluding that picture
-   inputs take no clicks; the cause was not established.
-3. **A `pictureButton` fed by `OBJECT SET PICTURE`.** A picture button is the
+2. **A `pictureButton` fed by `OBJECT SET PICTURE`.** A picture button is the
    one object that is both an image and a click target, and
    `{"type": "pictureButton", "rowCount": 1, "columnCount": 1, "events":
    ["onClick"]}` compiles and runs -- but every frame renders empty (the page
    shows through) when the picture is assigned at runtime.
 
-So a non-transparent picture that must handle clicks has no single supported
-object on these builds. Ship a reference sheet plus a separate control (a
-dropdown, a button per row) rather than three hacks stacked, and say in the
-README that the tiles are not clickable instead of leaving a dead target.
+Neither gives a themed, clickable picture. Handle the click on the picture
+input itself (its `onClick` event; `skills/4dform/references/objects/input.md`,
+"Supported Events"), or ship a reference sheet plus a separate control (a
+dropdown, a button per row), and say in the README that the tiles are not
+clickable instead of leaving a dead target.
 
 
 ## Checklist for Dark Mode Migration
