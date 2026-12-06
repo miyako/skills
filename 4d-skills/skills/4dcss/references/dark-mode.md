@@ -310,29 +310,6 @@ Note that "pin the substrate" is a decision per object, not per form: a form
 whose stage is pinned and whose chrome follows the OS is not half-migrated,
 it is finished.
 
-## Two Controls That Will Not Be Themed
-
-When the theme pass reaches a picture that must also be clickable, the obvious
-4D answers do not work. Both were measured on 21.2/21.3 LTS:
-
-1. **A flat button laid over a picture input, with `fill: transparent`.**
-   A flat button paints an opaque face whatever the stylesheet says. The face
-   was `#FFFFFF` in light appearance and `#1E1E1E` in dark, hiding the picture
-   underneath in both. `fill: #FF0000` in the same class proves the selector
-   reaches the object; `transparent` simply is not a face a button can have.
-2. **A `pictureButton` fed by `OBJECT SET PICTURE`.** A picture button is the
-   one object that is both an image and a click target, and
-   `{"type": "pictureButton", "rowCount": 1, "columnCount": 1, "events":
-   ["onClick"]}` compiles and runs -- but every frame renders empty (the page
-   shows through) when the picture is assigned at runtime.
-
-Neither gives a themed, clickable picture. Handle the click on the picture
-input itself (its `onClick` event; `skills/4dform/references/objects/input.md`,
-"Supported Events"), or ship a reference sheet plus a separate control (a
-dropdown, a button per row), and say in the README that the tiles are not
-clickable instead of leaving a dead target.
-
-
 ## Checklist for Dark Mode Migration
 
 1. **Scan forms** for hardcoded `stroke` and `fill` colours across **every** object type, not just shapes — a `text` object's `fill` is its background and is just as easy to leave hardcoded as a rectangle's; check `stroke` and `fill` independently on each object since one can be `"automatic"` while the other is still a fixed hex value. Restrict this to `form.4DForm`/CSS property values, not colour-looking hex codes inside JSON/HTML/rich-text *content* fields (see scope note above).

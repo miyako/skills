@@ -151,26 +151,6 @@ To initialize a choice list drop-down list: set the data source to `0` when usin
 
 A choice list dropdown cannot be combined with an object or array data source -- entering a field/variable name directly in "Variable or Expression" always forces this mode.
 
-### A choice-list dropdown bound to one specific expression hung the form
-
-One case worth knowing when a window never appears: a `choiceList` dropdown with
-`saveAs: "value"` whose `dataSource` was the literal expression `Form.sample`
-made `Open form window` + `DIALOG` return, `On Load` run to completion
-(`Form.ready` was `True`) and then the window sit there for ever -- no error, no
-dialog, no log line, and a screenshot chain or a `CALL FORM` probe hung with it.
-
-Bisecting a 22-object form narrowed it to that one object. Renaming the object
-changed nothing; pointing the same object at `Form.to` or `Form.chunker` opened
-the form in three seconds, and the same object with no `dataSource` opened
-normally, so neither the object shape nor the list contents were involved. The
-value did not matter either (`Form.sample:="md"` still hung). Renaming the
-**key** to `Form.source` fixed it.
-
-The cause is not established, and `sample` is not a documented reserved name.
-Measured on 21.2 LTS (100695), macOS. If a form opens from the editor but never
-from code, bisect the interactive objects by data source, and try the same
-object with a different expression before rewriting the form.
-
 ### Hierarchical
 
 Setting only `"dataSourceTypeHint": "integer"` (with `"type": "dropdown"` and no `choiceList`/object/array data source) declares a **hierarchical** drop-down list ("List reference" mode of the "Data Type (list)" property), limited to two levels in forms. In this mode the data source itself is the **hierarchical list reference** (an integer) -- resolving the actual selected item requires the Hierarchical Lists language commands (e.g. `Selected list items`, `Select list items by reference`, `Select list items by position`), unlike the `"value"`/`"reference"` choice-list modes above where the data source already holds a usable selected value or item reference.

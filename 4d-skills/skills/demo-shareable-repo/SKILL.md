@@ -140,4 +140,4 @@ owner's review.
 - [ ] Skills submodule decision recorded; if kept, `.agents` on `dist` + update workflow
 - [ ] README follows `references/readme.md`
 - [ ] No orphan helper processes after quit
-- [ ] The real application opened once with a real data file (not only `--dataless`): a modal startup error is invisible to a headless acceptance run (the measured case: a nested write to a `Storage` object rebuilt from the data file; `skills/4dlang/references/pitfalls.md`)
+- [ ] The real application opened once with a real data file (not only `--dataless`): a modal startup error is invisible to a headless acceptance run

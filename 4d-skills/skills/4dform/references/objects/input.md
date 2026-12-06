@@ -308,8 +308,6 @@ The `events` array uses these exact JSON enum values (not the runtime `FORM Even
 
 In 4D code, compare against the runtime constant (e.g. `$event.code=On Clicked`), not the JSON key.
 
-One unexplained observation (21.2/21.3 LTS): a form with `"events": ["onClick"]` on a picture input never opened -- the run sat at a modal dialog until it was killed. `onClick` is valid there, so this is not a schema rejection; if it happens, check the object method's `On Clicked` branch and bisect the form before concluding that picture inputs take no clicks.
-
 ## On Data Change: The General-Purpose Event
 
 Reference: https://developer.4d.com/docs/Events/onDataChange

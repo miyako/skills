@@ -728,32 +728,23 @@ instead (see "Flags" and the `--dataless` note under "Tips").
 
 ### Driving form handlers without real clicks
 
-Synthetic events are not a reliable way to exercise button handlers: on a
-host where the 4D window is never composited on screen (background launch,
-no Screen Recording/Accessibility permission), `POST CLICK(x; y; process)`
-delivered into the form's own process did **not** dispatch to the button's
-object method -- tried with form-local, window-local (title-bar offset) and
-screen-global (`*`) coordinates against a verified button centre (21.2 LTS
-100694; reproduced on 21.2 LTS 100695, where the centre came from
-`GET WINDOW RECT` and the click was also retried with `Current process` and
-with the `*` flag -- no `On Clicked` either way). The reliable pattern is to extract the handler body into a project
+To exercise a button handler from a test, do not depend on synthetic
+clicks (`POST CLICK`, `POST EVENT`) reaching it: they go through 4D's
+hit-testing on a window that a background or headless run may never put on
+screen. Extract the handler body into a project
 method (`Gantt_ShiftWindow(7)`) that both the object method and the test
 call, then drive it with `CALL FORM($win; Formula(Gantt_ShiftWindow); 7)`
 and assert on the resulting form state (`Form.windowStart`, rebuilt rows).
-This tests the same code the click would run; only 4D's own hit-testing
-remains unverified. The same caveat applies to `POST EVENT`: use the
-6-argument signature `POST EVENT(what; message; when; mouseX; mouseY;
+This tests the same code the click would run, not 4D's own hit-testing.
+When you do use `POST EVENT`, it takes the 6-argument signature `POST EVENT(what; message; when; mouseX; mouseY;
 modifiers {; process})` -- the shorter historical form raises error 59.
 
 ### Test the seam, not only the depths
 
-A suite can pass every case and still ship a form that disagrees with itself.
-Measured case: six CLI presets each rendered correctly (pixels, envelopes,
-byte counts all green), while the parameter fields beside the picture kept
-their defaults, because the preset -> field mapping used
-`Value type($v)=Is number` (always false; `skills/4dlang/references/pitfalls.md`).
-Every assertion sat on the engine side of the seam; nothing asserted what the
-form handed the engine.
+A suite can pass every case and still ship a form that disagrees with itself
+when every assertion sits on the engine side and nothing asserts what the form
+hands the engine (for example a mapping guarded by `Value type($v)=Is number`,
+which is always false; `skills/4dlang/references/pitfalls.md`).
 
 * Assert the **wiring** numerically: preset input -> the form object's fields
   -> the options object passed to the CLI. If the form builds its arguments
@@ -766,11 +757,9 @@ form handed the engine.
   which turns a red case into a diagnosis.
 * **Mutation-test the new case once.** Reinstate the bug, watch the case fail,
   then restore the fix. A case written after a bug is worth nothing until it
-  has been seen to fail; this one failed with exactly the five wrong fields.
+  has been seen to fail.
 * A runtime capture is not that assertion. OCR proves what rendered, not that
-  it was right -- the wrong capture printed `10 40 8` for a preset whose
-  options were `18 35 12`, and the numbers looked perfectly plausible. Compare
-  the numbers in the capture with the source data they came from before
+  it was right. Compare the numbers in the capture with the source data they came from before
   believing it.
 
 ### Web areas: capturing them

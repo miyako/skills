@@ -131,38 +131,6 @@ End use
 The same `Use` rule applies to shared objects returned by `New shared object`
 and to reading properties inside a preemptive process.
 
-A `Storage` object **rebuilt from a data file** refuses a nested write in
-both shapes. 4D does not persist `Storage` between launches, so this is the
-second launch of an application whose `On Startup` re-creates
-`Storage.demo_settings` from settings saved in its data file:
-
-```4d
-$settings:=This.settings          // Storage.demo_settings
-Use ($settings)
-	$settings.language:=2          // [-10702] You are trying to write to a
-End use                            // non-writable object property
-```
-
-```4d
-Use (Storage)
-	Storage.demo_settings.language:=2   // [-10719] Shared Object needs a "Use"
-End use                                 // before altering a property
-```
-
-Only a write to `Storage`'s **own** property is accepted in every case, so
-replace the object instead of mutating it:
-
-```4d
-Use (Storage)
-	Storage.demo_settings:=New shared object("language"; $language)
-End use
-```
-
-A `tool4d --dataless` run never restores `Storage`, so no headless test can see
-either error: the suite stays green while the application cannot start. Open the
-built application once with a real data file (measured on 21.2 LTS 100695,
-macOS; the failing write was inside `On Startup`, where the dialog is modal).
-
 ## Objects and Literals
 
 * Keys written in a `{}` literal must be valid identifiers (start with a
@@ -621,14 +589,6 @@ https://developer.4d.com/docs/Develop/processes
 
 ## Web areas
 
-* **Check the engine before debugging a web area that never loads.** On one
-  install (4D 21.2 LTS build 100691, macOS arm64) a web area with
-  `webEngine: "embedded"` (CEF) never loaded any page: the CEF framework and
-  its helper processes existed, but nothing rendered and
-  `WA Evaluate JavaScript` **blocked forever** returning `""` -- a run that
-  hangs until killed, with no error. Switching the form JSON to
-  `"webEngine": "system"` (WKWebView) made the same code work. A hung
-  `WA Evaluate JavaScript` is a symptom of a dead engine, not of bad JS.
 * **WKWebView refuses `file://` subresources** for pages pushed with
   `WA SET PAGE CONTENT`: `<script src="qrcode.js">` in the HTML never loads
   even though `typeof makeQR` answers `"undefined"` and the base URL points
