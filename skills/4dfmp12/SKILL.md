@@ -193,10 +193,13 @@ When porting a FileMaker solution to 4D:
    aborts the method despite `ON ERR CALL` (unlike the error-15 case in
    `skills/4dlang/references/pitfalls.md`, where the method resumes after the
    failing statement); the LSP sees nothing. Type the
-   parameter `Variant` and branch on `Value type` (21.2 LTS 100695,
-   [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)). Generated
-   catalogs also need `never_null` on their fields, or blank seeded text
-   reads back as Null (`skills/4dcatalog/SKILL.md`).
+   parameter `Variant` and branch on `Value type` — return `Is date` as-is,
+   convert date-bearing `Is text` explicitly (`Date` needs `/` separators or
+   numeric components; see `skills/4dlang/references/pitfalls.md`), and pass
+   `Is null` through as `Null` instead of calling `Date(Null)` (21.2 LTS
+   100695, [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
+   Generated catalogs also need `never_null` on their fields, or blank seeded
+   text reads back as Null (`skills/4dcatalog/SKILL.md`).
 5. Check the dump's dates against the port's "today-relative" screens. A
    sample authored years earlier seeds today-based screens (a day-detail
    view that opens on the current date, a month calendar) empty and makes
@@ -318,6 +321,10 @@ one byte; `2`, `3` and `4` force CRLF, CR and LF. Windows-31J has no BOM, and
   ([references/container-pictures.md](references/container-pictures.md);
   the recovered streams can then be seeded into the port's picture
   fields). Observed on app0130 (購入.写真) and app0123 (撮影写真.写真).
+* A table can store a whole **Web Viewer payload** (an HTML/JS bundle) in a
+  single field; the dump contains it verbatim. Decide explicitly whether
+  the port keeps a 4D web area or rebuilds the UI natively, and record the
+  decision in the port notes.
 * FK/reference columns may not store the related primary key verbatim. In
   the app0130 sample, 購入.顧客外部キー holds the related customer's UUID
   with every hex letter `[A-F]` and the dashes stripped (digits only):
