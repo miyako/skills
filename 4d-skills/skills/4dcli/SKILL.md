@@ -1924,6 +1924,12 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
 ## Tips
 
 * `QUIT 4D`: always include, or 4D stays open indefinitely in GUI mode.
+* Give tool4d a pseudo-terminal and clear stale runs first. In a shell
+  with no controlling tty, tool4d can block in `open()` before printing
+  anything, so invoke it as `timeout 180 script -q /dev/null "$TOOL4D" ...`.
+  A timed-out or killed tool4d can keep the project locked and the next
+  run waits silently; before a retry `pkill -9 -f` only a pattern matched
+  on the project path, never a bare `tool4d`. Measured on 21.2 LTS (100695).
 * `Application info.headless`: branch behavior on it, for example logging
   to stdout when headless and showing UI otherwise.
 * Output format: JSON is easiest to parse; use `JSON Stringify($obj; *)`
