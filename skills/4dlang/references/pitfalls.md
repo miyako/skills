@@ -117,6 +117,36 @@ End use
 The same `Use` rule applies to shared objects returned by `New shared object`
 and to reading properties inside a preemptive process.
 
+A `Storage` object **restored from a data file** (the second launch of the
+same application) refuses a nested write in both shapes:
+
+```4d
+$settings:=This.settings          // Storage.demo_settings
+Use ($settings)
+	$settings.language:=2          // [-10702] You are trying to write to a
+End use                            // non-writable object property
+```
+
+```4d
+Use (Storage)
+	Storage.demo_settings.language:=2   // [-10719] Shared Object needs a "Use"
+End use                                 // before altering a property
+```
+
+Only a write to `Storage`'s **own** property is accepted in every case, so
+replace the object instead of mutating it:
+
+```4d
+Use (Storage)
+	Storage.demo_settings:=New shared object("language"; $language)
+End use
+```
+
+A `tool4d --dataless` run never restores `Storage`, so no headless test can see
+either error: the suite stays green while the application cannot start. Open the
+built application once with a real data file (measured on 21.2 LTS 100695,
+macOS; the failing write was inside `On Startup`, where the dialog is modal).
+
 ## Objects and Literals
 
 * Keys written in a `{}` literal must be valid identifiers (start with a
