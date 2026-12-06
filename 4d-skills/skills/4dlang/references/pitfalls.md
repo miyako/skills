@@ -364,9 +364,15 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   invalid or **undefined** expression returns the empty date `!00-00-00!`
   without an error (unlike Null; see the `Date($x)` on a Null row). Send
   dates as ISO text across boundaries, not as localized strings.
-  `XML DECODE($text; $value)` also converts ISO text, choosing the result by
-  the receiver's type: a `Date` receiver gets a date, a `Time` receiver a
-  time (`XML DECODE("2026-11-30"; $d)`, `XML DECODE("09:13:57"; $t)`). `Date`
+  `XML DECODE($text; $value)` also converts an XML (ISO) date-time,
+  choosing the result by the receiver's type
+  (https://developer.4d.com/docs/commands/xml-decode). A `Date` receiver
+  keeps the date part as written and drops the time **and** the time zone:
+  `"2009-10-25T01:03:20+01:00"` gives `!2009-10-25!`. A `Time` receiver
+  drops the date part but **applies** the time zone when it differs from
+  local time: `"2009-10-25T01:03:20+05:00"` decodes to `?21:03:20?` on a
+  UTC+1 machine. So the Date form is the one to use for "the date as
+  stamped", and a Time decoded from a zoned stamp is local time. `Date`
   takes one parameter only (the `Date(y; m; d)` row). `Date+Time` does not combine a date
   and a time into a datetime -- there is no DateTime type; keep them in
   separate attributes. Measured on 21.2 LTS (100695).
@@ -732,7 +738,7 @@ https://developer.4d.com/docs/Develop/processes
 | `String($d;"M月D日")` | The `D` picture token is the **day of year**, not the day of month: `String(!2026-12-05!;"M月D日")` gives `12月339日`. For day-of-month compose with the `Day of` command (`String($d;"M月")+String(Day of($d))+"日"`). `Day of Week` does not exist -- use `Day number` (see its row). Measured on 21.2 LTS (100695). |
 | `Date($x)` on a Null value | Runtime error **8** `An Alphanumeric argument was expected` — `Date()` does not accept Null, and entity attributes that are legitimately empty (e.g. an unset 完了日) hit it on real data. Guard first: `If ($x#Null)`. Measured on 21.2 LTS (100695). |
 | `Time($x)` on a Null value | Runtime error **59** `4D was expecting a text expression or a time expression or a document reference or a numeric expression` — same guard as the `Date(Null)` row. Measured on 21.2 LTS (100691). |
-| `Time("9:13:57")` with a single-digit hour | Runtime error **54** `Argument types are incompatible` — the text form of `Time()` expects a fully zero-padded `hh:mm:ss` (or `hh:mm:ss am/pm`) string; `9:13:57` is not parsed as a time. Zero-pad before converting (`String($h; "00")+":"+$m+":"+$s`). For ISO time text, `XML DECODE($text; $time)` with a `Time` receiver is the other converter (see the `Date($text)` bullet). Sample data exported from FileMaker carries single-digit hours verbatim, so a seed script hits this on the first one-digit time. Measured on 21.2 LTS (100695). |
+| `Time("9:13:57")` with a single-digit hour | Runtime error **54** `Argument types are incompatible` — the text form of `Time()` expects a fully zero-padded `hh:mm:ss` (or `hh:mm:ss am/pm`) string; `9:13:57` is not parsed as a time. Zero-pad before converting (`String($h; "00")+":"+$m+":"+$s`). For an ISO date-time, `XML DECODE($text; $time)` with a `Time` receiver is the other converter; it converts the time zone to local time (see the `Date($text)` bullet). Sample data exported from FileMaker carries single-digit hours verbatim, so a seed script hits this on the first one-digit time. Measured on 21.2 LTS (100695). |
 | `Date(y; m; d)` | `Date` takes **one** parameter; there is no three-argument date constructor. IDE Check Syntax rejects `Date(Year of(Current date); Month of(Current date); 1)` with `Integer型をDate型にキャストすることは不可能です` + `タイプが一致しません` (`tool4d-lsp-stdio validate` reports 0 diagnostics for it). Build the date by arithmetic instead: first of the current month is `Current date-(Day of(Current date)-1)` (Date ± Integer is day arithmetic). Measured on 21.2 LTS (100691). |
 | `DateTime(...)` | **Not a 4D command** — in any version (the Date and Time theme has `Date`, `Time`, `Timestamp`, `Add to date`, …; no `DateTime`). The parser resolves `DateTime($x)` as a call to a **project method** named DateTime, so `validate` reports a bare `Syntax error`, hover finds nothing, and at runtime it raises `[-10508] Project method not found` (which an `ON ERR CALL` handler then swallows, leaving the result empty). 4D has no combined date+time type: use `Timestamp` for a UTC ISO stamp (takes **no** arguments — `Timestamp($x)` is a syntax error **58**) or combine a Date and a Time explicitly. Measured on 21.2 LTS (100691). |
 | `Null` into a typed `#DECLARE` parameter | The type error is raised **at argument binding**, so a `Null` guard inside the method body never runs: `#DECLARE($d : Date)` + `$d:=Null` at the call site aborts even though the method starts with `If ($d#Null)`. Same for `Integer` parameters fed nullable entity attributes (e.g. unset FK IDs). Type the parameter `Variant` (`#DECLARE($d : Variant)`) and keep the in-body guard — or guard at every call site. Hit on real data: `DateText($work.dueDate)` with 12 of 17 work items storing no 納期. Measured on 21.2 LTS (100691). |
