@@ -194,10 +194,9 @@ When porting a FileMaker solution to 4D:
    `skills/4dlang/references/pitfalls.md`, where the method resumes after the
    failing statement); the LSP sees nothing. Type the
    parameter `Variant` and branch on `Value type` — return `Is date` as-is,
-   convert date-bearing `Is text` explicitly (`Date($v)` follows the system
-   locale's date format, so build the date from the ISO components with
-   `Add to date`; see the `Date(...)` rows in
-   `skills/4dlang/references/pitfalls.md`), and pass
+   convert date-bearing `Is text` explicitly (`Date($v)` parses ISO
+   `YYYY-MM-DD` on any locale; other spellings follow the system locale --
+   see the `Date(...)` rows in `skills/4dlang/references/pitfalls.md`), and pass
    `Is null` through as `Null` instead of calling `Date(Null)` (21.2 LTS
    100695, [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
    Generated catalogs also need `never_null` on their fields, or blank seeded
