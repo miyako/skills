@@ -248,6 +248,15 @@ and to reading properties inside a preemptive process.
   member call. Guard with `$file#Null`.
 * Comparing anything with Null is False, including `$x>=0` and `$x#0`.
   Null is only caught by an explicit `#Null` / `Value type($x)=Is null` test.
+* `Null=""` does not return False — comparing Null against a String raises
+  a type-mismatch error at runtime ("can't compare null against string"), and
+  `&` / `|` do **not** short-circuit, so a guard like
+  `If ((Form.item=Null) | (Form.item.id=""))` still evaluates the right
+  side and aborts whenever `Form.item` is Null (member access on Null
+  yields Null). Use nested `If`s: test the object for Null first, then
+  its attribute. Measured on 21.2 LTS (100695): crashed
+  `OrdersOutput_buildMonth` / `OrderRequest_submit` on first use with no
+  selection; `check-syntax` reports 0 diagnostics.
 * `Length(Null)` raises `[59] 4D was expecting a text expression` at
   runtime — a nullable entity attribute (e.g. a memo that was never
   written) passed straight to `Length` aborts the statement instead of
