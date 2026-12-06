@@ -592,6 +592,12 @@ Function get employerName() : Text
 "dataSource": "Form.employerName"
 ```
 
+The same Null rule applies to optional `Form.*` properties used as mode
+flags: a property with no bound value reads as `Null`, not `""`, so
+`If (Form.kind="")` misses the unset case. Write
+`If ((Form.kind=Null) || (Form.kind=""))` (or give the property a real
+default in the form class). Measured on 21.2 LTS (100695).
+
 ## Form Class
 
 Since 4D 20 R8, you can associate a user class with a form. This enables:

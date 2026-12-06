@@ -87,6 +87,14 @@ grep -oE '<(base|table|field|index|relation) [^>]*uuid="[^"]*"' Project/Sources/
 (no output = no duplicates; only defining elements are matched, not
 `field_ref` / `table_ref` / `field_uuid` references).
 
+A duplicate or copy-pasted field `uuid` can present as a **silent hang**
+rather than an import error: on 21.2 LTS (100695) a `nameKana` field that
+reused its table's `ID` uuid passed DTD validation, then tool4d produced no
+output until the caller's `timeout` killed it (rc 124). When a headless run
+dies that way, run the duplicate-uuid grep above and check that every
+`field_ref` / `field_uuid` points at a field on the relation's own table
+before suspecting the methods.
+
 Some catalog defects are **silent** -- 4D imports the rest and never tells
 you what it dropped (all observed on 4D 21.2 LTS build 100691 with clean
 data files):
