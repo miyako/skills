@@ -204,8 +204,8 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   decisions derived from them. The same key can arrive as text or date
   depending on the value, so read date-bearing JSON through a
   Variant-typed helper that handles `Is date` and `Is text` (return the
-  date as-is, `Date($v)` for a 10-character ISO string, a sentinel
-  otherwise). Measured on 21.2 LTS (100695); `String()` of the converted
+  date as-is, `Date($v+"T00:00:00")` for a 10-character ISO string (see
+  the `Date($text)` bullet), a sentinel otherwise). Measured on 21.2 LTS (100695); `String()` of the converted
   date renders localized (`2023/10/01`), not ISO.
 * Large inline literals (long text, big `{}` / `[]` blocks) can fail
   silently: observed as the expression evaluating to Null once the source
@@ -352,12 +352,15 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   21.2 LTS (100695): a form bound to a computed attribute that calls
   `Num(Null)` does not crash -- it raises a modal error dialog that
   blocks the GUI session indefinitely under `ui_shot`-style automation.
-* `Date($text)` accepts an **ISO** date (`YYYY-MM-DD`, always that order)
-  on every locale, so `Date("2026-11-30")` and
-  `Date(Substring(Timestamp; 1; 10))` are locale-independent. Any other
-  spelling is read in the current system locale's date format:
-  `Date("2024/01/31")` parses only where that format is `YYYY/MM/DD`. Send
-  dates as ISO text across boundaries, not as localized strings.
+* `Date($text)` accepts two things (documented,
+  https://developer.4d.com/docs/commands/date): the system locale's short
+  date format, or the full ISO pattern `YYYY-MM-DDTHH:MM:SS`. A bare
+  `YYYY-MM-DD` is **not** that pattern: `Date("2026-11-30")` parses only on
+  a locale whose short date format happens to be `YYYY-MM-DD`, and
+  `Date("2024/01/31")` only where it is `YYYY/MM/DD` -- which is why
+  separate measurements on 21.2 disagreed. For locale-independent code,
+  complete the pattern: `Date($iso+"T00:00:00")`. Send dates as ISO text
+  across boundaries, not as localized strings.
   `XML DECODE($text; $value)` also converts ISO text, choosing the result by
   the receiver's type: a `Date` receiver gets a date, a `Time` receiver a
   time (`XML DECODE("2026-11-30"; $d)`, `XML DECODE("09:13:57"; $t)`). `Date`
@@ -713,7 +716,7 @@ https://developer.4d.com/docs/Develop/processes
 | `String(date; ISO date)` | `2026-11-26T00:00:00`, **not** `2026-11-26` -- the string carries a zero time as well |
 | `String(time; ISO time)` | `0000-00-00T05:44:44` -- a zero date as well |
 | `String(date; ISO date; time)` | `2026-11-26T05:44:44`: the three-argument form is the one that yields an ISO timestamp |
-| `Current date` / `Current time` | **Local** date and time. A field labelled UTC (an RFC 3339 `...Z` stamp) built from `Current date` is a day off near local midnight. `Timestamp` is always UTC (`2026-11-26T05:13:17.085Z`): use `Date(Substring(Timestamp; 1; 10))` for the UTC date (ISO, so locale-independent). Measured on 4D 21 R5 / tool4d. |
+| `Current date` / `Current time` | **Local** date and time. A field labelled UTC (an RFC 3339 `...Z` stamp) built from `Current date` is a day off near local midnight. `Timestamp` is always UTC (`2026-11-26T05:13:17.085Z`): use `Date(Substring(Timestamp; 1; 10)+"T00:00:00")` for the UTC date (the full ISO pattern, so locale-independent; a bare 10-character substring would be read in the locale's format). Measured on 4D 21 R5 / tool4d. |
 | The command is `FORM GOTO PAGE`, not `GOTO PAGE` | `GOTO PAGE` does not exist. Inside `Formula(...)` / `CALL FORM(...; Formula(...))` the parser does not reject the unknown name -- it looks it up as a **project method** and fails with `The method cannot be executed. Project method not found. GOTO PAGE (3)`, which reads like a missing method, not a typo'd command. |
 | `OBJECT SET PADDING` right after `FORM LOAD` | On a loaded-but-never-displayed form, the **first** `OBJECT SET PADDING` on an object applies only `top` (`OBJECT Get padding` returns the other three as 0); the second call applies all four. On a displayed form the first call applies all four sides. When asserting padding headlessly, set twice or display the form. Measured on 21 R5 build 100189. |
 | `Field(tableNum; fieldNum)` | Two **Integer** arguments return a field pointer; `Field(fieldPtr)` is the reverse lookup (returns the field number). A table Pointer as the first argument does not parse: `[58] A ")" was expected`. `Table number` does not exist -- enumerate with `Table name` over `Last table number`. Measured on 21 R5 (100189). |
@@ -722,7 +725,7 @@ https://developer.4d.com/docs/Develop/processes
 | `CREATE INDEX` on an already-indexed field | **Silent no-op.** Creating an index whose field/type combination the field already carries (for example a second B-tree on `Companies.companyName` next to a named `Companies_companyName`) raises no error, creates no index and changes `getIndexes()` not at all -- a `done` status after the call proves nothing. Verify the round trip by re-reading `getIndexes()` and looking for the new name. Measured on 21 R5 (100189). |
 | `DELETE INDEX(name)` on a catalog-defined index | Transient. The index disappears from `getIndexes()` for the session, but the catalog definition recreates it at the next database open (the index builder logs it "built" again). Deleting a runtime-created index is permanent. Measured on 21 R5 (100189). |
 | `Not($x)` for logical NOT | The `!` prefix is the **date literal** marker (`!2026-11-30!`), so `!$flag` is a type error, not a negation. There is no `!`/`NOT` operator on booleans in 4D code: write `Not($flag)`. Measured on 21.2 (100694). |
-| `Date("2026-11-30")` | Parses an ISO `YYYY-MM-DD` string directly, on any locale -- no `Date from string` round trip needed. Non-ISO spellings (`2026/11/30`) follow the system locale's date format (see "Value Types, Null and Guards"). Measured on 21.2 (100694). |
+| `Date("2026-11-30")` | Locale-dependent: a bare `YYYY-MM-DD` parses only when it matches the system's short date format (it did on the 21.2 (100694) host where this was measured). `Date` accepts ISO only as `YYYY-MM-DDTHH:MM:SS`, so write `Date("2026-11-30T00:00:00")` (see "Value Types, Null and Guards"). |
 | `String($d;"M月D日")` | The `D` picture token is the **day of year**, not the day of month: `String(!2026-12-05!;"M月D日")` gives `12月339日`. For day-of-month compose with the `Day of` command (`String($d;"M月")+String(Day of($d))+"日"`). `Day of Week` does not exist -- use `Day number` (see its row). Measured on 21.2 LTS (100695). |
 | `Date($x)` on a Null value | Runtime error **8** `An Alphanumeric argument was expected` — `Date()` does not accept Null, and entity attributes that are legitimately empty (e.g. an unset 完了日) hit it on real data. Guard first: `If ($x#Null)`. Measured on 21.2 LTS (100695). |
 | `Time($x)` on a Null value | Runtime error **59** `4D was expecting a text expression or a time expression or a document reference or a numeric expression` — same guard as the `Date(Null)` row. Measured on 21.2 LTS (100691). |
