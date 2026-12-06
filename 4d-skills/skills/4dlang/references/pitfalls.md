@@ -67,6 +67,19 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
 * A worker, callback or `--user-param` payload does not inherit your
   convention: decide one spelling for the boundary and convert on the sending
   side (see `skills/4dcli/SKILL.md`, "Path Arguments").
+* Picture reads follow the same rule and fail **without an error**:
+  `READ PICTURE FILE($file.path; $pic)` and `$file.picture` both hand back a
+  Picture of size 0 (no `ON ERR CALL` fires, the value type is still
+  `Is picture`), while `READ PICTURE FILE($file.platformPath; $pic)` decodes
+  the very same PNG. A blank picture in a form after a headless run is usually
+  this, not a codec problem: check `Picture size($pic)>0`. Measured on 21.2 LTS
+  (100694), macOS.
+* `4D.File.getContent()` is not a Blob accessor in 21.x: it returns an object
+  whose only property is `size`, so `$blob:=$file.getContent()` raises
+  `[-10716] Object or Collection Expected` even though the file is readable.
+  Use `$file.size` for the length; for the bytes themselves go through
+  `DOCUMENT TO BLOB($file.platformPath; $blob)` (system path). Measured on
+  21.2 LTS (100694), macOS.
 * `4D.SystemWorker.new` takes a POSIX `commandLine` on macOS, so build it from
   `File(...; fk posix path).platformPath`, never by concatenating an HFS
   folder path with a name.
@@ -254,11 +267,27 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   `null` from a CLI envelope: `{"stage": null}`) returns the text `"null"`,
   not `""`. A guard such as `If (String($e.stage)#"")` is always true and
   prints `stage: null`. Test `$e.stage#Null` first. Observed on 21 R5.
-* `Is number` is **not** a `Value type` constant. `Value type($x)#Is number`
-  compiles, runs and is **always true** (the undefined constant evaluates to
-  0 and no type equals 0), so the guard never skips anything. The numeric
+* `Is number` is **not** a `Value type` constant. The undefined constant
+  evaluates to 0 and no type code equals 0, so `Value type($x)#Is number` is
+  **always true** and `Value type($x)=Is number` is **always false** — the
+  second form is the dangerous one: every branch it guards is silently
+  skipped and the code keeps its defaults. Both compile and run. The numeric
   constants are `Is real`, `Is integer` and `Is longint`; test all three when
-  the value may come from an object property or from `JSON Parse`.
+  the value may come from an object property or from `JSON Parse`. Only the
+  compiler reports it (`The variable IS NUMBER has not been explicitly
+  declared`); `validate` and `check-syntax` stay silent. Measured on 21.2 LTS
+  (100694).
+* `Round($value)` with **one** parameter still runs interpreted but fails the
+  21.x compiler prototype with `Missing parameters.`; write
+  `Round($value; 0)`. A host project can therefore pass every headless runtime
+  test while `Compile project` rejects it. Measured on 21.2 LTS (100694).
+* The **classic `*` flag** on a command that also takes a typed parameter is
+  rejected by the 21.x compiler as `Incompatible type`: `OB Copy($o; *)` fails,
+  `OB Copy($o; True)` compiles. Same family as one-parameter `Round`: the
+  interpreter and `validate` accept it, `Compile project` does not. The mirror
+  case fails at *runtime* instead -- `JSON Stringify($o; *)` compiles but raises
+  error 54 (`Argument types are incompatible`) under `tool4d`. Measured on
+  21.3 LTS (100715).
 * `Value type` returns an Integer, not a type name. `"type="+Value type($x)`
   raises a runtime type error instead of concatenating; wrap it:
   `"type="+String(Value type($x))`.
