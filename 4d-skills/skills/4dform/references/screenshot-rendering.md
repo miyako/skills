@@ -111,6 +111,22 @@ that drive these captures, see the `4dcli` skill
   --user-param=<FormName>:<PageNumber>:<OutputPath.png>
 ```
 
+#### A live capture can hang on a multi-page form with a tab control
+
+`FORM SCREENSHOT($picture)` with no form name captures the form that is
+currently displayed, data included -- the only way to get a capture with the
+values `On Load` produced, because the template path never runs `On Load`. It
+hung on one of five forms: a six-page form with a `tab` control
+(`action: "gotoPage"`, four labels) never returned from the capture, while the
+other four forms (single page, no tab) captured in a few seconds each. The same
+form opened and ran `On Load` normally in three seconds, so the form was not the
+problem.
+
+No cause established; measured on 21.2 LTS (100695), macOS, in-process capture
+from a `CALL FORM` chain after `DIALOG(..., *)`. When a live capture of a tabbed
+form hangs, capture the pages you need with the two-argument template call, or
+omit that form from the documentation and say so.
+
 ### Print to PDF -- CSS applied
 
 ```bash
