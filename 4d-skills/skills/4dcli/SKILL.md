@@ -988,7 +988,7 @@ reads as "this 4D build is broken" rather than "the sandbox did it". Run 4D
 invocations with filesystem write access to the user cache
 (`~/Library/Caches/4D`), not just the workspace. Measured on 21 R5
 (100175 / 100176 / 100189) in
-[miyako/HDI_ManageIndexes](https://github.com/miyako/HDI_ManageIndexes).
+the sample application.
 
 ## Driving a GUI Form with Synthetic Clicks
 
@@ -1454,8 +1454,7 @@ Further measured print-layer behaviour on the same host:
   complete, data-bearing PDF through `OPEN PRINTING JOB` / `Print form`
   (header, detail per line, footer) / `CLOSE PRINTING JOB`, exactly like
   tool4d 100695 did with the same method -- with an explicit job, both
-  engines print ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition),
-  `Invoice_print`).
+  engines print (`Invoice_print`).
 - **Fit the form inside the printable area.** `Print form` clips at the
   driver's imageable area (measured on 21.2 LTS, 100695: an A4 sheet printed
   to PDF clips to x 18..577, y 95..824 -- the margins are asymmetric). A
@@ -1671,7 +1670,7 @@ return {}
 ```
 
 Measured on 21 R5 (100189) in
-[miyako/HDI_ManageIndexes](https://github.com/miyako/HDI_ManageIndexes):
+the sample application:
 `dialog_screenshot` OCR'd as only the series brand and the Demo button, the
 factory capture showed title, version, info and blog rows.
 
@@ -1985,7 +1984,7 @@ which also leaves `WINDOW LIST` with no array to fill
 logged from process 1 of a GUI run **includes the Design Explorer**
 (`<Project> - エクスプローラー` / `Explorer`, its own process): exclude it
 before asserting window counts or "all windows in one process" (a smoke
-check failed on it in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition),
+check failed on it in a sample application,
 21.2 100711). The `--startup-method` already
 runs in process 1, so do not hop there with `CALL WORKER(1; ...)` (a
 self-queue that never runs); call the app's start method directly so the
@@ -2103,7 +2102,7 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   `swift -e 'import CoreGraphics; let d = CGSessionCopyCurrentDictionary() as? [String: Any]; print(d?["CGSSessionScreenIsLocked"] ?? 0)'`
   prints `1` when locked (the window list then also shows `loginwindow`
   windows at layer 2000/2001). Measured with 4D 21.2 (100711), macOS 27,
-  in [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition).
+  in a sample application.
 * **Code after `ACCEPT` never runs** in an object method: `ACCEPT` returns
   control to the `DIALOG` caller, so the statements following it in the
   button method are dead. Put cleanup (dropping rows created for the

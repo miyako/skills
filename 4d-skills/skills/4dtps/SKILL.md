@@ -64,7 +64,7 @@ If `4dtools` reports no matching release asset for this machine, build
 from source:
 
 ```sh
-cd vendor/tps2json   # in a clone of https://github.com/miyako/skills
+cd vendor/tps2json   # in a clone of the skills repository
 cargo build --release --locked
 cp target/release/tps2json <project>/tools/4dtps/
 ```

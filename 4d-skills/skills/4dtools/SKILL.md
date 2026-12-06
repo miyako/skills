@@ -271,17 +271,17 @@ python .agents/skills/4dtools/scripts/provision_fourdform.py `
 If the skillset is mounted elsewhere, resolve its actual path first.
 The script and `release.json` live together under
 `skills/4dtools/scripts/` relative to the skillset root.
-In a checkout of the `miyako/skills` source repository, the script is at
+In a checkout of this skills source repository, the script is at
 `4d-skills/skills/4dtools/scripts/provision_fourdform.py`; pass the actual
 4D project repository path as `--repo-root`, not the skills checkout.
 The source repository does not have an `.agents` submodule.
 
-The source pin is the merged Windows-support source revision from
-[`miyako/4d-form#2`](https://github.com/miyako/4d-form/pull/2).
+The source pin is the merged Windows-support revision from
+[the upstream change](https://github.com/miyako/4d-form/pull/2).
 The CLI version remains `fourdform 0.1.0`.
 Supported hosts are macOS **12.0+** and Windows **10+**, arm64 or x64.
 The installer selects the matching architecture archive from
-the latest stable `miyako/skills` release. macOS archives contain the root
+the latest stable skills release. macOS archives contain the root
 executable `fourdform`; Windows ZIPs contain `fourdform.exe`, companion
 Swift/MSVC DLLs, and the WebView2 license notice. Each archive's SHA-256
 is read from that release's
@@ -574,7 +574,7 @@ report the tool as installed.
 
 ## Security
 
-Only download tool assets from the selected `miyako/skills` release,
+Only download tool assets from the selected skills release,
 including `fourdform`. Its upstream source repository is not an
 alternative download source for this procedure.
 

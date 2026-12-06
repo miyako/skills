@@ -346,7 +346,7 @@ for code the IDE check flagged --
 * a local variable used in a **form method or object method** without a
   `var` declaration -- form/object methods have no implicit locals, and
   the IDE check / `Compile project` flag each use while `check-syntax`
-  reports 0 diagnostics (21.2 LTS 100695, miyako/FMP_Farming). Declare
+  reports 0 diagnostics (21.2 LTS 100695). Declare
   every local explicitly, including loop variables and temporaries.
 
 After an IDE Check Syntax (or before delivering), read
@@ -687,9 +687,7 @@ startup cost each time. It also exposes the LSP capabilities directly as
 one-shot CLI subcommands (see "One-shot commands" below) -- most agent
 tasks should prefer those over talking MCP/JSON-RPC directly.
 
-> **Note:** this section describes the design agreed in
-> https://github.com/miyako/skills/issues/27 -- check
-> `tools/4dlsp/tool4d-lsp-stdio --version` and `--help` to confirm which of
+> **Note:** check `tools/4dlsp/tool4d-lsp-stdio --version` and `--help` to confirm which of
 > these subcommands/flags are present in your provisioned build before
 > relying on them. Older builds only have `mcp` (stdio, foreground) and
 > `validate`; fall back to "No MCP client available" below if `hover`
@@ -789,16 +787,9 @@ tools/4dlsp/tool4d-lsp-stdio mcp --project Project/MyApp.4DProject
 # -> pid=12345 socket=/tmp/tool4d-lsp-<hash>.sock
 ```
 
-> **Note on `tool4d-lsp-stdio` 0.3.0:** the originally-shipped 0.3.0
-> build of this daemonize/attach workflow was broken (tracked in
-> https://github.com/miyako/language-4dm-nova/issues/42 -- daemonize
-> always failed to start, and attached one-shot calls returned no
-> hover/completion/etc info even for valid commands). A fix has been
-> merged upstream (PR #43); builds that include it run the
-> daemonize/attach pattern below reliably. If you're working from a
-> `tool4d-lsp-stdio` build that predates that fix, fall back to running
-> one-shot subcommands directly with `--project`/`--workspace` on every
-> call, or `mcp --foreground`.
+> If daemonize/attach is unreliable in the installed build, use one-shot
+> subcommands with `--project`/`--workspace` on every call, or run
+> `mcp --foreground`.
 
 Use this at the start of a multi-step `.4dm` task, then call one-shot
 subcommands without `--project`/`--workspace` for the rest of the task.

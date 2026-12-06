@@ -467,7 +467,7 @@ schemas/4dform/formsSchema.json
 The path is relative to the skillset root (the folder holding `AGENTS.md`),
 not to this skill: `.agents/schemas/4dform/formsSchema.json` in a consumer
 repository, `4d-skills/schemas/4dform/formsSchema.json` in the
-`miyako/skills` source checkout.
+source checkout.
 
 Use this schema when validating a `.4DForm` file.
 
@@ -719,8 +719,8 @@ not a GUI capture -- button captions and list-box rows come out blank in
 this render on 21.2 LTS (100695), while the static template
 (`FORM SCREENSHOT($name; $pict; 1)`) draws both -- but it runs the
 production form logic against seeded data with no window and no dialog.
-In [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition) it found
-two defects every other gate passed: a right-aligned count line wider
+One runtime capture found two defects not caught by the other gates: a
+right-aligned count line wider
 than its field (its first characters clipped), and a computed list-box
 column raising `[54]` per row (the `never_null` trap in
 `skills/4dcatalog/SKILL.md`). To make it systematic, give every form an

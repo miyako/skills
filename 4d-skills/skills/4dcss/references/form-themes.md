@@ -1,30 +1,32 @@
 # Form Themes: Liquid Glass & Fluent UI
 
 References:
+- FORM theme command and supported versions: https://developer.4d.com/docs/commands/form-theme
+- Form theme media queries: https://developer.4d.com/docs/FormEditor/stylesheets#media-queries
+- Form theme settings: https://developer.4d.com/docs/FormEditor/propertiesForm#form-theme-on-windows
 - Liquid Glass announcement: https://blog.4d.com/the-new-macos-tahoe-design-comes-to-your-4d-applications/
 - CSS media queries: https://developer.4d.com/docs/FormEditor/stylesheets#media-queries
-- `FORM theme` command: https://developer.4d.com/docs/commands/form-theme
 - Apple Liquid Glass: https://developer.apple.com/documentation/technologyoverviews/liquid-glass
 
-Starting with macOS Tahoe (macOS 26) and 4D 21 R3, Apple's Liquid Glass
-visual language is applied automatically to 4D desktop applications. No
-code change is strictly required, but push buttons and dropdowns need
-height adjustments to render correctly. Version gates: "4D Version
-Detection" in `skills/4dproject/SKILL.md`. Stylesheet files, syntax and
-specificity: `../SKILL.md`.
+Starting with macOS Tahoe (macOS 26) and 4D 21 R3, 4D and 4D Server use
+Liquid Glass on macOS. Review form layouts under each supported theme.
+Version gates: "4D Version Detection" in `skills/4dproject/SKILL.md`.
+Stylesheet files, syntax and specificity: `../SKILL.md`.
 
 ## Form Theme Media Queries
 
-4D supports the `form-theme` media feature in CSS stylesheets. This allows you to write theme-specific rules that apply automatically based on the active platform rendering.
+4D supports the `form-theme` media feature in CSS stylesheets. Use it to
+write rules for a documented form theme, and check the target 4D version
+before relying on a version-specific feature.
 
 ### Available `form-theme` Values
 
 | Value | Platform | Description |
 |-------|----------|-------------|
-| `liquid-glass` | macOS Tahoe+ (4D 21 R3+) | Apple's translucent Liquid Glass rendering |
-| `mac-classic` | macOS (pre-Tahoe or compatibility mode) | Traditional macOS control rendering |
-| `fluent-ui` | Windows 11+ (4D 21 R2+) | Microsoft Fluent UI rendering |
-| `win-classic` | Windows (classic) | Traditional Windows control rendering |
+| `liquid-glass` | macOS | Liquid Glass rendering (supported by `FORM theme` starting in 4D 21 R3) |
+| `mac-classic` | macOS | Classic macOS rendering |
+| `fluent-ui` | Windows | Fluent UI rendering (supported by `FORM theme` starting in 4D 21 R2) |
+| `win-classic` | Windows | Classic Windows rendering |
 
 ### Available `prefers-color-scheme` Values
 
@@ -35,14 +37,10 @@ specificity: `../SKILL.md`.
 
 > **Note:** Colour schemes are not supported with the `win-classic` platform theme.
 
-> **4D 21.2 LTS does not evaluate `form-theme` queries.** On 21.2 (100711)
-> a rule nested in `@media (form-theme: mac-classic)` never applied, while
-> plain `prefers-color-scheme` rules did. Put rules an LTS project needs
-> outside any `form-theme` query; theme queries are for 21 R2+ / 21 R3+
-> only. Conversely, a project that keeps a 21.2 `compatibilityVersion` *is*
-> drawn with Liquid Glass by 4D 21 R5 on macOS 26+ (`FORM theme` =
-> `"LiquidGlass"` measured with 21 R5 100227 on macOS 27), so the same
-> stylesheet serves both ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
+The `FORM theme` history documents its availability from 4D 21 R2 and
+Liquid Glass support from 4D 21 R3. Do not infer stylesheet behavior for
+other versions or compatibility settings from these command history
+entries; verify on the target version.
 
 ### Syntax
 
@@ -81,50 +79,32 @@ Media queries can be nested for theme + colour scheme combinations:
 ```
 
 
-## Button Sizing for Liquid Glass
+## Sizing Controls for Each Theme
 
-### The Problem
+4D's official documentation describes the form themes and stylesheet media
+queries, but does not specify a universal pixel-height threshold for
+buttons or dropdowns. Set sizes to suit the form and theme, then verify
+each supported target in the running 4D version. A stylesheet can scope
+the values by theme:
 
-In Liquid Glass, push buttons have two visual variants based on height:
-
-- **Regular variant** — square corners (shorter buttons)
-- **Large variant** — rounded corners with Liquid Glass translucency (taller buttons)
-
-The switch between these variants occurs at a **one-pixel threshold**. A button must be at least **27px high** to receive the rounded Liquid Glass appearance.
-
-Many legacy forms use hardcoded button heights of 20px or 23px. These render as flat, square buttons under Liquid Glass, which looks inconsistent with the rest of the Tahoe UI.
-
-### The Fix
-
-Use CSS media queries in `styleSheets_mac.css` to set appropriate button heights per theme. Define height on **both** the class-only selector (`.default`) and the compound type+class selector (`button.default`):
+The dimensions below are illustrative only; they are not recommended
+defaults or 4D-specified thresholds.
 
 ```css
 @media (form-theme: liquid-glass) {
     .default {
-        height: 27px;
-    }
-
-    button.default {
-        height: 27px;
+        height: 28px;
     }
 }
 
 @media (form-theme: mac-classic) {
     .default {
-        height: 23px;
-    }
-
-    button.default {
-        height: 23px;
+        height: 24px;
     }
 }
 ```
 
-**Why both selectors?** See "Matching quirk" in `../SKILL.md`: the class-only `.default` makes the rule apply reliably; the compound `button.default` is kept for when other object types also use the `default` class.
-
-**This was discovered in practice**: a button with `"class": "default"` and no `height` in the form JSON rendered as a flat, square button because only `button.default` was defined in the CSS. Adding `.default` alongside it fixed it immediately.
-
-### Mandatory Audit Scope: Every Button and Dropdown in Every Form
+### Audit All Buttons and Dropdowns
 
 Control height is a project-wide concern, not a single-form concern. Before
 declaring this migration done, enumerate every button **and** every
@@ -142,18 +122,9 @@ property and a `class` property. A button is only "done" once **both**:
 1. `height`/`bottom` has been removed, and
 2. `"class": "default"` (or the appropriate class) has been added.
 
-**This was missed in practice**: a pass migrated the one button on the
-first form, confirmed that no *other object* used the new class yet, and
-stopped -- while five buttons on a second form kept a hardcoded
-`height: 20`/`21` and rendered flat and square next to the one rounded
-button.
-
-**Rule:** "no other button uses this class yet" is not a stopping point --
-it is a prompt to find every other button that should use it.
-
 **Exclude from the height audit** buttons with `"style": "custom"` (no
-native chrome, so the 27px threshold does not apply: coloured tiles,
-toolbar icons) and `"display": false` hit areas laid over another object.
+native chrome, so native-theme sizing guidance does not apply: coloured
+tiles, toolbar icons) and `"display": false` hit areas laid over another object.
 Listing them produces false positives. A custom button that paints
 nothing or a grey pill under Liquid Glass is missing
 `"borderStyle": "custom"` (`skills/4dform/references/objects/button.md`,
@@ -217,40 +188,25 @@ Combo boxes use translucent rendering under Liquid Glass, meaning background obj
 
 ### Dropdown / Popup Menus
 
-Dropdown and popup menu controls (`"type": "dropdown"`) follow the **same 27px height threshold** as push buttons. A dropdown must be at least **27px high** to receive the rounded Liquid Glass appearance; at 26px or below it renders as a flat, square control.
-
-Unlike buttons, dropdowns are usually **not** managed via CSS classes -- their height stays in the form JSON. Ensure every dropdown in the project has `"height": 27` (or greater), using the same project-wide grep as for buttons.
-
-**This was missed in practice**: one dropdown was 26px while its sibling on the same form was 27px; one rendered with Liquid Glass styling and the other without.
+Dropdown and popup menu controls (`"type": "dropdown"`) also need visual
+review under each supported theme. Do not assume their sizing behavior
+matches buttons; use the form property reference and verify in the target
+runtime.
 
 ### Sequences of Buttons
 
 If a form contains multiple buttons in a row, ensure they all have **consistent heights**. A one-pixel difference can cause some buttons to render as square and others as rounded, creating a visually jarring mix.
 
-### Fluent UI (Windows): Unverified Heights
+### Fluent UI (Windows)
 
-The 27px threshold is a Liquid Glass fact. No equivalent threshold has
-been verified for `fluent-ui`. Projects copying the macOS sheet into
-`styleSheets_windows.css` with a 23px or 27px height have only been checked
-on macOS. Until it is captured on Windows 11 with 4D 21 R2+, put the
-Windows rule behind `@media (form-theme: fluent-ui)`, keep the height
-equal to the existing Windows forms, and record "Fluent UI unverified"
-in the PR description instead of asserting it works.
-
-One en/ja demo (21 R5) used `fluent-ui` 32 px / `win-classic` 23 px
-next to `liquid-glass` 27 px / `mac-classic` 23 px. The Windows values
-are still unverified on Windows.
+Test Fluent UI rules on Windows and macOS rules on macOS; do not treat a
+capture on one platform as evidence for another.
 
 ### Fluent UI (Windows): Enabling It
 
-Fluent UI is opt-in. It is a project setting (Settings > Interface) or a
-per-form JSON property, `"fluentUI": true` (absent = inherited from the
-project; ignored on macOS). The project setting lives in `Settings/`,
-which many repositories ignore: set the **form** property when the
-project is shared (an attendee demo), so the choice travels with the
-repository. The 4D blog (October 2025) says Fluent UI needs the Windows
-App SDK (1.7.3) at runtime; without it the form falls back to the classic
-theme with no error. Treat that as unverified until captured on Windows.
+Fluent UI can be configured at the application or form level on Windows.
+See the official form-theme settings reference; test deployment
+requirements on the target Windows environment.
 
 
 ## Input Border Style: System vs System Rounded
@@ -282,7 +238,7 @@ OBJECT SET BORDER STYLE(*; "myInput"; Border System Rounded)  // 8
 The media query is what makes the stylesheet form safe on every host:
 on pre-Tahoe macOS and on Windows the rounded style renders like
 `system` anyway, but expressing the intent per theme keeps the classic
-look explicit and reviewable. Behaviour details (the multiline
+Look explicit and reviewable. Behaviour details (the multiline
 scroll-bar fallback, the numeric constant map, the padding interplay)
 are owned by `4dform`:
 `../4dform/references/objects/input.md`, "System Rounded".
@@ -290,21 +246,21 @@ are owned by `4dform`:
 
 ## Runtime Theme Detection
 
-`FORM theme` does not exist on 21.2 LTS. Code that must run on both (a
-capture harness logging the active theme) can read it as
-`Try(Formula from string("FORM theme").call())`: Null on 21.2, no error
-raised, the theme name on 21 R3+.
-
 The `FORM theme` command returns the current rendering mode as a string at runtime. Possible return values include:
 
 | Value | Meaning |
 |-------|---------|
-| `"LiquidGlass"` | Liquid Glass is active (verified casing, 4D 21 R5 build 100189 on macOS 26) |
-| `"classic"` | Classic rendering |
+| `"LiquidGlass"` | Liquid Glass is active on macOS |
+| `"FluentUI"` | Fluent UI is active on Windows |
+| `"Classic"` | Classic rendering |
 
-Use this when you need to adjust behaviour programmatically beyond what CSS can handle — for example, dynamically setting meta-source colours in listboxes, or keeping buttons resized in code at 27px or more: `$height:=(FORM theme="LiquidGlass") ? 27 : $classicHeight`.
+Use this when code must respond to the active theme and CSS is not
+sufficient. Do not treat this command as a sizing specification; consult
+the form-object property reference and test the result in each target
+runtime.
 
-`FORM theme` returns `""` outside a form context (e.g. in a startup method before the form is open). Call it from the form or a `CALL FORM` callback.
+`FORM theme` returns an empty string when there is no current form. Call
+it in a form context or through an appropriate form callback.
 
 Code that resizes controls must re-apply the same minimums after a theme switch. `OBJECT GET BEST SIZE` on an input under the System theme returned ~18px, shorter than the text line; clamp it (`$height:=($best<28) ? 28 : $best`).
 
@@ -313,11 +269,6 @@ If (FORM theme="LiquidGlass")
     // adjust programmatic styling for Liquid Glass
 End if
 ```
-
-> **Compare case-insensitively.** The value observed at runtime is
-> `"LiquidGlass"` with both words capitalised; older notes and examples
-> used `"liquidGlass"`. Verify the exact value on your build before
-> relying on `=`.
 
 > **Prefer CSS over runtime detection** whenever possible. CSS media queries are declarative, automatic, and require no method code.
 
@@ -360,7 +311,9 @@ button.default {
 }
 ```
 
-**Why:** This gives 27px on classic macOS too, where 23px is the standard button height. Always use media queries to set theme-appropriate values.
+**Why:** Different themes and controls may need different dimensions.
+Use media queries where appropriate, then verify every supported
+platform/theme.
 
 ### ❌ Putting macOS-specific rules in `styleSheets.css`
 
@@ -385,17 +338,6 @@ button.default {
 ### ❌ Forgetting the `class` property on buttons
 
 Creating a CSS rule for `button.default` but not adding `"class": "default"` to the button in the form JSON. The rule will not match.
-
-### ❌ Using only the compound `button.default` selector
-
-```css
-/* WRONG — may not match at runtime */
-@media (form-theme: liquid-glass) {
-    button.default { height: 27px; }
-}
-```
-
-**Why:** the compound selector may not match at runtime ("Matching quirk" in `../SKILL.md`). Define height on **both** `.default` and `button.default`.
 
 ### ❌ Migrating only the first form/button you find
 
@@ -423,15 +365,15 @@ When adapting a 4D project for Liquid Glass:
 
 - [ ] Ran `grep -rn '"type": "button"\|"type": "dropdown"' Project/Sources/Forms/ Project/Sources/TableForms/` and accounted for **every** result across **every** form — not just the form initially in scope
 - [ ] `styleSheets_mac.css` exists in `Project/Sources/`
-- [ ] `@media (form-theme: liquid-glass)` rule sets `height: 27px` for **both** `.default` and `button.default`
-- [ ] `@media (form-theme: mac-classic)` rule sets `height: 23px` for **both** `.default` and `button.default`
+- [ ] Theme-specific rules use documented 4D property names and selectors
+- [ ] Theme-specific sizing has been visually checked in the target runtime
 - [ ] `style: custom` buttons and `display: false` hit areas left out of the height audit; coloured custom buttons carry `borderStyle: custom`
 - [ ] All target buttons in `form.4DForm` have `"class"` assigned (e.g., `"default"`)
 - [ ] `height` property removed from target buttons in `form.4DForm`
 - [ ] `bottom` property removed from target buttons in `form.4DForm` (if present)
 - [ ] Only `top`, `left`, `width` (or `right`) remain as positioning properties
 - [ ] All buttons in a visual group use the same class for consistent rendering
-- [ ] All dropdowns (`"type": "dropdown"`) have `"height": 27` or greater in the form JSON
+- [ ] Dropdown sizing has been visually checked in the target runtime
 - [ ] No `!important` used to override JSON-defined heights (remove from JSON instead)
 - [ ] Radio buttons and checkboxes reviewed for spacing under Liquid Glass
 - [ ] Combo boxes reviewed for background transparency under Liquid Glass

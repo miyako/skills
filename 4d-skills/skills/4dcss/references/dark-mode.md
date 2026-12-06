@@ -77,16 +77,10 @@ the objects.
 - Replace hardcoded `#000000` or `#FFFFFF` (or near-equivalents like `#212121`) in `stroke` for text and shape primitives with `"automatic"` **only if** you want them to adapt. If specific branded colours are needed, use CSS instead.
 - Form objects that **omit** `fill` or `stroke` entirely use a 4D-internal default, which is **not** the same as `"automatic"`. To ensure they adapt to dark mode, explicitly set `"fill": "automatic"` and/or `"stroke": "automatic"`. This is especially important for full-form background rectangles that rely on the implicit default fill.
 
-- On 4D 21.2 (100711) a regular push button draws a **dark face with a
-  light caption** in dark mode, so a button left without `stroke` reads
-  correctly; do not force a dark caption for "classic dark" (it was
-  measured as white-on-white elsewhere on an earlier build, so capture
-  before writing a rule). Dark `FORM SCREENSHOT` captures are partly
-  transparent: flatten them onto the window colour
-  (`skills/4dcli/scripts/flatten_screenshot.py dark`) before judging
-  contrast, or inputs and the page look white
-  ([miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
-- Do not force a fixed light page (a full-form `#FFFFFF` rectangle) under native controls. Buttons and list box headers follow the system appearance, so in dark mode a forced white page left them light-on-light and unreadable (observed in a `FORM SCREENSHOT` capture on 21.2 LTS, build 100695). Give the page, text and list box classes light and dark values in `@media (prefers-color-scheme: ...)` instead, and capture the form in the appearance you claim to support.
+- Do not assume that native controls and custom form colours respond
+  identically to an appearance change. Capture and review the form in each
+  supported colour scheme; use CSS media queries for custom colours that
+  need light and dark variants.
 
 - **A JSON colour beats a dark CSS rule for that object.** Symptom: in
   dark mode, panels stay white and their text (now light) is invisible.
@@ -94,11 +88,8 @@ the objects.
   `.4DForm`, while the class gives a dark value. Remove the JSON value and
   give the class a `prefers-color-scheme` pair (`../SKILL.md`,
   "Specificity").
-- Text on a fixed coloured band (brand header) is not page text: keep it
-  on a band-safe class whose value stays light in both schemes (for
-  example `#D6DFFF` / `#C9DCF2` on `#2F54E5`). Reusing the page
-  `readout`/`muted` greys makes company/count labels dark-on-blue and
-  hard to read. Measured on 21.2 LTS (100695) while porting FMP_Doctors.
+- Text on a fixed coloured band is not page text: choose a foreground
+  colour with sufficient contrast against that band in every scheme.
 - **Styled-text inputs** carrying `<span style="color:#000000">` stay
   black on a dark page. Strip the colour from the spans (the text, not the
   object) and set `"stroke": "automatic"` on the input. Do not write
@@ -108,7 +99,10 @@ the objects.
 
 `"automatic"` and `"automaticAlternate"` are only meaningful as the value of a `fill`/`stroke`/`alternateFill` **property on a form object or CSS class** (in `form.4DForm`, `styleSheets*.css`). They are **not** valid inside inline HTML/rich-text markup such as `<span style="color:#000000">` embedded in JSON sample data, area/4D Write Pro content, or any other string that is rendered by an HTML/rich-text parser rather than 4D's own form-CSS engine.
 
-A real mistake to avoid: a project-wide grep-and-replace for hardcoded hex colours accidentally rewrote `color:#000000`/`color:#01168B` inside `<span style="color:...">` tags in `Resources/*.json` sample text (data consumed by a styled-text/rich-text area, not a form object) to `color:automatic`. This silently breaks rendering, since `automatic` is not a real CSS/HTML colour keyword outside 4D's own form styling. Before replacing any hardcoded colour, confirm the string is a `.4DForm`/CSS property value, not the *content* of a JSON/text/HTML field that merely happens to contain colour-looking hex codes.
+Before replacing a hardcoded colour, confirm that it is a `.4DForm` or
+4D stylesheet property. The special 4D colour values described above are
+not general HTML/CSS colour keywords and should not be substituted into
+embedded markup or sample text.
 
 
 ## Runtime Color Detection (Hidden Reference Objects)
@@ -209,9 +203,9 @@ $result:="#"+$hex
 
 When a listbox uses `"metaSource"` to dynamically style rows/cells with fill colours, those colours are hardcoded strings. Use the hidden-rectangle technique to resolve theme-appropriate colours at form load time, then build the meta objects with those resolved values.
 
-Two type/binding traps measured on 21.2 LTS (miyako/FMP_Farming): the meta object's `fill`/`stroke` are **string CSS colours** (`"#RRGGBB"`, `"automatic"`, `"transparent"`) — packed 4D colour longints are silently ignored while string attributes like `fontWeight` still apply; and `This` is not reliably bound inside the meta method, so bind the row explicitly (`"metaSource": "MyMeta(This)"`, `#DECLARE($item : Object)`). For per-row theme colours, resolve them where the theme flag is known (e.g. `$item.fontColor`/`$item.fillColor` built during `On Load`) rather than re-deriving `Form.darkMode` inside the per-row meta method.
-
-Palette guidance from miyako/FMP_Farming: in dark mode keep row fills as **dark hues** (blue-800/green-800 family) with near-white text — mid-tone "light-mode" pastels look wrong on dark surfaces. For the selected row (`FORM Event.isRowSelected` + `hideSystemHighlight`), use a **lighter shade of the same hue** per style (a per-style `{fill; stroke}` pair resolved at build time, e.g. `Board_CardSelect`), not one bright accent for every row — a single `#60A5FA`-style highlight reads as neon, while a hue-matched lighter shade stays coherent. In light mode the inverse works: pastel fills, soft tint selection.
+For list boxes with per-row styling, use the properties and value types
+documented for the target 4D version. Review row, text, and selection
+contrast in both colour schemes.
 
 **This is easy to miss with a form-JSON-only audit.** A listbox's `rowFillSource` / `rowStrokeSource` / `rowStyleSource` properties (in `.4DForm`) just name an array or variable — the actual hardcoded colours live in `.4dm` method code (e.g. `_FontBackground{$i}:=0x00FFFFFF`), often in more than one file (an `On Load` initializer and a selection/refresh handler that has to stay in sync with it). A pure `grep`/scan of `.4DForm` for `fill`/`stroke` properties will never surface these. Always additionally:
 

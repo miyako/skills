@@ -62,7 +62,7 @@ If `4dtools` reports no matching release asset for this machine, build
 from source:
 
 ```sh
-cd vendor/dbf2json   # in a clone of https://github.com/miyako/skills
+cd vendor/dbf2json   # in a clone of the skills repository
 cargo build --release --locked
 cp target/release/dbf2json <project>/tools/4ddbf/
 ```

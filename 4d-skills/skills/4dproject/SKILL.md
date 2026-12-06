@@ -300,7 +300,7 @@ check these; each was found in a real demo:
   data, end with `TRACE`, or carry default names (`Methode2`). Remove them
   from shipped projects.
 * **Vendored agent files.** A copied `.agents/skills/` folder conflicts
-  with the canonical skillset; replace it with the `miyako/skills` `dist`
+  with the canonical skillset; use the documented skills distribution
   submodule ("Using the skills in a 4D repository" in the skillset README).
 * **Foreign-locale defaults.** A French 4D install leaves `"Barre #1"` in
   `menus.json` and French folder names in `folders.json`. Harmless, but

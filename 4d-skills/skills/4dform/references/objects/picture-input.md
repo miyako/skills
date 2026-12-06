@@ -12,8 +12,6 @@ of mouse events than a text input, making it the standard object for building
 **clickable maps**, **GUI editors**, and **drag-to-draw/move** interactions —
 especially with SVG as the data source.
 
-Reference project: https://github.com/miyako/svgarea
-
 ## Two Trees: DOM Tree vs. Rendering Tree
 
 When working with SVG in a picture input, there are **two distinct data
@@ -45,7 +43,7 @@ structures** in play:
 
 ### Pattern: Interactive Editing
 
-The svgarea project demonstrates the standard pattern:
+One interactive editing pattern is:
 
 ```
 On Clicked / On Timer (drag):
@@ -130,13 +128,13 @@ End case
 
 ### Why Timer over On Mouse Up
 
-| Approach | Tracks outside object | Requires Draggable=false | Complexity |
-|----------|----------------------|--------------------------|------------|
-| `On Mouse Up` | No | Yes | Low |
-| `On Timer` + `MOUSE POSITION` | **Yes** | No | Medium |
+| Approach | Typical use | Complexity |
+|----------|-------------|------------|
+| `On Mouse Up` | Handle a release on the object | Low |
+| `On Timer` + `MOUSE POSITION` | Track pointer position during a drag | Medium |
 
-The svgarea project uses `On Timer` for exactly this reason — the user can drag
-an object's handle outside the picture area and the tracking continues smoothly.
+For drags that may continue outside the object, validate the timer-based
+approach in the target runtime rather than assuming a mouse event will fire.
 
 ## `Is waiting mouse up`
 
@@ -192,8 +190,8 @@ End case
 
 ## Architecture: Interactive SVG Editor
 
-The reference project (svgarea) implements a complete interactive SVG editor
-as a 4D component (subform). The general architecture:
+An interactive SVG editor can be structured as a 4D component (subform).
+One possible architecture is:
 
 ### Event Flow
 

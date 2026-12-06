@@ -35,8 +35,8 @@ skill) -- always still compile-check the code you write.
 
 ### Corpus version and verification scope
 
-The source pins in this skillset use **21 R5 BETA**, from
-`miyako/4d-static-docs` commit
+The source pins in this skillset use **21 R5 BETA**, from the documentation
+corpus at commit
 `1dfd4e7eb832d19361f8ec1f4801603899087ca3`: 1,460 classic commands and
 528 OOP members across 51 class records. Installed binaries can be older:
 updating `.agents` does not replace `tools/4dlang/`. Reprovision both tools

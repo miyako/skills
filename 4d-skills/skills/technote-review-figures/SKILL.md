@@ -6,8 +6,7 @@ description: >
   technote-localise-screenshots. Use after translating
   figures/fig-NN.<tgt>.txt, when the user reports a figure problem, or
   before release. Only applies in a 4D technote-localisation repository
-  (one with technote.json at the root, created from
-  miyako/4d-technote-localisation-template); do not use elsewhere.
+  (one with a `technote.json` file at the root); do not use elsewhere.
 ---
 
 # Review localised figures

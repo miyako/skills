@@ -7,11 +7,9 @@ manager. A CLI-backed 4D component is still a component, not a native 4D
 plug-in. Do not assume component dependency rules describe native plug-in
 distribution.
 
-The [CLI component template's AGENTS.md](https://github.com/miyako/4d-component-template/blob/main/AGENTS.md)
-and [4d-cli-component skill](https://github.com/miyako/4d-component-template/blob/main/.github/skills/4d-cli-component/SKILL.md)
-own that template's packaging, version synchronization and publication
-workflow. Read the destination repository's instructions and scripts too.
-This shared reference defines the tag convention, not permission to publish.
+Follow the destination component repository's instructions and scripts for
+packaging, version synchronization, and publication. This shared reference
+defines the tag convention, not permission to publish.
 
 ## Default component convention: prefix-free major.minor.patch
 

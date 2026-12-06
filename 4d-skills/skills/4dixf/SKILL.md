@@ -69,7 +69,7 @@ If `4dtools` reports no matching release asset for this machine, build
 from source:
 
 ```sh
-cd vendor/ixf2json   # in a clone of https://github.com/miyako/skills
+cd vendor/ixf2json   # in a clone of the skills repository
 cargo build --release --locked
 cp target/release/ixf2json <project>/tools/4dixf/
 ```

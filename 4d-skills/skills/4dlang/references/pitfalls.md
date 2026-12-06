@@ -4,8 +4,6 @@ Language constraints and rules that can compile cleanly but behave differently
 from what an agent used to other languages expects. Look up exact signatures with the lookup tools
 (`skills/4dlang/SKILL.md`); validate with `skills/4dlsp/SKILL.md`.
 
-Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
-(MIT License).
 
 ## Operators
 
@@ -750,8 +748,8 @@ Measured on 21 R5 (100176).
 
 ## SQL: `QUERY BY SQL`, the SQL server and 4D's SQL dialect
 
-Measured on 4D 21.2 while building a Tabularis driver that talks to 4D's SQL
-server and an ORDA bridge (miyako/tabularis-4d).
+Measured on 4D 21.2 while testing an application that uses 4D's SQL server
+and an ORDA bridge.
 
 * **tool4d has no SQL engine.** `SQL EXECUTE`, `START SQL SERVER`,
   `QUERY BY SQL` and `Get database parameter(SQL Server Port ID)` all raise

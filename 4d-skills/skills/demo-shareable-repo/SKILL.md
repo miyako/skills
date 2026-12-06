@@ -43,9 +43,8 @@ owner's review.
 1. **Survey** (`4dproject`) and record findings before changing anything.
    Record the audience, what the demo is *about* (polishing must not hide
    the subject, e.g. the Fluent UI forms), and whether attendees get data
-   or generate it (`demo-sample-data`). Older personal templates (e.g.
-   HDI_Template) are a **baseline**: confirm each preference with the
-   owner, and record which ones were not adopted and why
+   or generate it (`demo-sample-data`). Existing templates are examples,
+   not rules: confirm each preference against the current requirements
    (`references/template-baseline.md`).
 2. **Version.** The README badge and Requirements name the release that
    `compatibilityVersion` encodes. A value **newer** than the release the
@@ -68,8 +67,8 @@ owner's review.
    `4dstartup` pattern (worker, reuse an open window, menu bar, `DIALOG(*)`,
    localised window title).
 
-   In a non-HDI demo, a splash inherited from a template (e.g.
-   HDI_Template) still has value as the **version gate**: it shows the
+   In a non-HDI demo, a splash inherited from a template can still serve
+   as the **version gate**: it shows the
    required version and turns its button into "Close" when
    `Application version` is too old. Keep the form for that case only --
    open the demo directly when the version is new enough, and show the
@@ -114,8 +113,8 @@ owner's review.
    `Settings/` folder when it holds machine-specific user settings.
 9. **Skills submodule (owner's choice).** Ask whether attendees should get
    the agent skills. A submodule is not included in GitHub's "Download
-   ZIP", and attendees who only run the demo do not need it. When kept: `.agents` is the `dist` branch of
-   miyako/skills (see the repository README); never edit inside
+   ZIP", and attendees who only run the demo do not need it. When kept: `.agents` tracks the `dist` branch of
+   the skills distribution repository; never edit inside
    `.agents`. Add `.github/workflows/update-skills.yml` (weekly bump of
    the submodule pointer) and `copilot-setup-steps.yml` with
    `submodules: true`. Templates: `references/workflows.md`.

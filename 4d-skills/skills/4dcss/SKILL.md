@@ -111,11 +111,6 @@ CSS:
 Do not reach for `!important` to override a JSON value -- remove the JSON
 value instead.
 
-**Matching quirk.** 4D does not always match a compound `type.class`
-selector at runtime. When a rule must apply, define it on **both** the bare
-class and the compound selector (`.default` and `button.default`,
-`.my-list` and `listbox.my-list`).
-
 ## What stays in JSON
 
 If removing a property from the JSON would change **which native widget is
@@ -136,9 +131,9 @@ Visual properties are safe in CSS: `fill`, `stroke`, `alternateFill`,
 `fontSize`, `fontWeight`, `fontStyle`, `borderStyle`, `borderRadius`,
 `textAlign`, `verticalAlign`.
 
-* Write `borderRadius` **without a unit** (`borderRadius: 8;`): `8px`
-  produced CSS parse error 555 in practice. `height` and `fontSize` accept
-  `px`, as in 4D's own examples (`fontSize: 14px;`, `height: 27px;`).
+* Use the property names and value formats in 4D's form-object property
+  reference. Do not assume that browser CSS properties or units are valid
+  in 4D stylesheets.
 * A CSS class for a `roundedBevel` button must set `textAlign: center` and
   an explicit `fontSize`; without `fontSize` the property list shows `0` and
   a runtime error follows.
@@ -146,10 +141,8 @@ Visual properties are safe in CSS: `fill`, `stroke`, `alternateFill`,
   properties set only in CSS -- one more reason to keep them in JSON.
 * `borderStyle` / `borderRadius` change the rendered size of the object;
   see `skills/4dform/references/layout.md`.
-* **Coloured tiles** (21 R5 custom buttons, structural pair under
-  "Limits"): a base class plus one colour class per tile
-  (`class: "tile tileBlue"`) holding `borderFillColor`, `stroke`,
-  `fontSize: 15px` and `borderRadius: 12`. Verified on macOS 21 R5.
+* **Coloured tiles**: use a base class plus a colour class per tile, and
+  verify the appearance in the target 4D version and platform.
 
 ## Fonts
 
@@ -167,17 +160,17 @@ Visual properties are safe in CSS: `fill`, `stroke`, `alternateFill`,
 |---|---|
 | Not settable from CSS | `method`, `type`, `class`, `events`, and the list attributes `choiceList`, `excludedList`, `labels`, `list`, `requiredList` |
 | Web alias + 4D value | 4D-specific values (e.g. `sunken`) work only with the 4D name: `borderStyle: sunken;`, not `border-style: sunken;` |
-| `borderRadius` | Documented for Input, Rectangle and Text Area (inputs / text areas only with `none`, `solid` or `dotted` borders). On buttons it was observed to round only the fill while a `solid` border stays square: use `fill` + `borderStyle: none` for rounded flat buttons. |
-| Button colours (21 R5) | `borderFillColor` / `borderColor` need `style: custom` **and** `borderStyle: custom` on the button; without both they are ignored (under Liquid Glass the button paints nothing, or a grey pill with `defaultButton`; `fill` does not help). See `skills/4dform/references/objects/button.md`. |
-| Vertical text alignment | Before 21 R5, `verticalAlign` applies to list boxes, columns, headers and footers only: centre text in an input by making its `height` close to the line height (observed). From **21 R5** it also applies to inputs and text objects, together with `paddingLeft` / `paddingRight` / `paddingTop` / `paddingBottom` (`skills/4dform/references/property-reference.md`). Gate on the project's `compatibilityVersion` (`4dproject`). |
+| `borderRadius` | Use only for object types and border styles listed in 4D's property reference. |
+| Button colours | Use only properties supported by the button's documented style. See `skills/4dform/references/objects/button.md` and verify the result in the target runtime. |
+| Vertical text alignment | Check the property's supported object types and version in `skills/4dform/references/property-reference.md`; do not infer support from browser CSS. |
 | List box `verticalAlign` | `automatic` (default) means **bottom** for text (top for pictures). Set `verticalAlign: middle` explicitly on list box classes. |
-| No web border box model | Only `borderStyle` (4D enum: `system`, `plain`, `none`, `custom`, ...) and `borderRadius` exist. Web properties `borderWidth`, `borderBottomWidth`, `borderColor`, `border-style: solid` are **not** 4D properties: a stylesheet containing them fails to parse and the **first form open aborts with `555 (xmlc) CSS parsing error`** naming the line -- in an interactive run this surfaces as an error dialog at the window-opening call, far from the stylesheet. Underline a section header with a `line` object in the form instead. Measured on 21.2 LTS (100695). |
+| No web border box model | Use the 4D property reference rather than assuming browser box-model properties such as `borderWidth` or `borderColor` are supported. For a divider, use a `line` object. |
 
-Reference: https://developer.4d.com/docs/FormObjects/propertiesText#vertical-alignment,
-https://developer.4d.com/docs/FormObjects/propertiesCoordinatesAndSizing#corner-radius
-
-Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
-(MIT License).
+References:
+- CSS in 4D: https://developer.4d.com/docs/FormEditor/stylesheets
+- Form JSON properties: https://developer.4d.com/docs/FormEditor/jsonReference
+- Text vertical alignment: https://developer.4d.com/docs/FormObjects/propertiesText#vertical-alignment
+- Corner radius: https://developer.4d.com/docs/FormObjects/propertiesCoordinatesAndSizing#corner-radius
 
 ## Verification
 
@@ -188,5 +181,5 @@ Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
 * Test by toggling the system appearance (light/dark) and, for form themes,
   on the platform concerned.
 * Every theme a rule names sits in its platform file ("Stylesheet Files").
-* Header comments name **this** project; copied sheets carried another
-  project's name.
+* Keep stylesheet comments generic so copied sheets do not carry unrelated
+  project-specific names.
