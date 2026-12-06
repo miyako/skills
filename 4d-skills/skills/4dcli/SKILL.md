@@ -1388,18 +1388,28 @@ the chain accept the dialog without writing a file.
   status line polling a download -- is still empty or still showing its
   placeholder. Measured with a form whose `On Load` only starts
   `SET TIMER(5)` and whose `On Timer` renders six previews through a CLI:
-  the capture showed the placeholder in all six cells. Insert the wait into
-  the chain's method rather than guessing at a delay:
+  the capture showed the placeholder in all six cells. **A
+  `DELAY PROCESS` does not fix this**: the chain runs in the form's own
+  process (`CALL FORM`), so the delay holds that process and its timer never
+  gets a turn. Call what the timer would have called, then let the window
+  repaint:
 
   ```4d
-  DIALOG($formName; *)
-  DELAY PROCESS(Current process; 120)   // let On Timer do its pass
+  If (Form#Null)
+  	If (Form.galleryPending=True)     // flag set by the form's On Load
+  		Form.galleryPending:=False
+  		MyDemo_Gallery()                // the method On Timer would call
+  	End if
+  End if
+  DELAY PROCESS(Current process; 300)   // repaint, not "wait for the timer"
   var $screenshot : Picture
   ```
 
-  Patch the copy of `dialog_screenshot.4dm` in the scratch project (an
+  Patch the copy of `screenshot_and_accept.4dm` in the scratch project (an
   insertion before its `FORM SCREENSHOT` line) and keep the shipped asset
-  unmodified, so the next project starts from the plain chain.
+  unmodified, so the next project starts from the plain chain. Guard the call
+  on `Form#Null` and on a flag the form already sets, so the same patch is
+  harmless in every other form it is copied into.
 
 **Caveat -- verify the PDF is not blank.** An 800-byte PDF with a valid
 `MediaBox` can be completely blank. On one host (macOS arm64, 4D 21.2 LTS
