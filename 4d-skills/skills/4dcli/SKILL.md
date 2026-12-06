@@ -1134,16 +1134,17 @@ Staged executables must keep their Unix modes, or the first process call
 fails with `launch_failed` / `POSX [13] Permission denied`; see
 [4dproject: dependencies](../4dproject/references/dependencies.md#headless-tool4d).
 
-Do not promise the same for compilation — but do attempt it, because the
-outcome depends on the component, not only on the build. On 21.2 LTS
-(100694) and 21.3 LTS (100715), a host with the `miyako/shadow` release
-staged as `Components/<name>.4dbase` had its class store resolved: the pass
-reported six `The variable IS NUMBER has not been explicitly declared`
-errors and a one-parameter `Round` that every interpreted run had accepted,
-and once those were fixed it compiled with `success:true` and zero errors.
-On the same 21.2 build (100694), a host calling the `DateTime` component got
-`The class cs.<Name> is unknown` plus warnings for every member beyond
-`new()`; the cause and the tested builds are in
+Do not promise the same for compilation under `tool4d`: whether the
+component's classes are resolved depends on the binary, not the build or the
+staging. `tool4d` does not resolve the project's dependencies, so
+`Compile project` there reports `The class cs.<Name> is unknown` plus
+warnings for every member beyond `new()`. `4D` (the IDE, or `4D --headless`)
+resolves them: a host with the `miyako/shadow` release compiled with its
+class store resolved on 21.2 LTS (100694) and 21.3 LTS (100715), and that
+pass reported six `The variable IS NUMBER has not been explicitly declared`
+errors and a one-parameter `Round` that every interpreted run had accepted;
+once fixed it compiled with `success:true` and zero errors. Details and the
+tested builds are in
 [4dproject: dependencies](../4dproject/references/dependencies.md#compile-time-limit-the-class-store-is-not-resolved-under-tool4d).
 `Compile project` returns a status object; a zero tool exit without a fresh
 `success:true` in that file is not compilation success, so delete the report
@@ -1157,13 +1158,12 @@ screen-scrape the `シンタックスエラー` dialog and do not OCR a screensh
 it: the XML is one small file that names the method and the line, and it
 does not depend on which window is frontmost.
 
-When that happens:
+When a `tool4d` compile reports `cs.<Name>` as unknown:
 
 1. State that compiled-mode evidence is `not_run`; keep the interpreted
    runtime acceptance that actually exercised the component.
-2. Compile in the 4D IDE with the dependency installed through the
-   Dependencies panel, and say that path is unverified rather than
-   inferring success from the interpreted run.
+2. Compile with `4D` instead (the IDE, or `4D --headless`), which
+   resolves the dependencies, and report that result.
 3. Do not shadow `cs` with variants or delete type declarations to make
    the diagnostics disappear; the host code is correct for the runtime and
    for an IDE compile.

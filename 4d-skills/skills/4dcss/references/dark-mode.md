@@ -322,11 +322,13 @@ When the theme pass reaches a picture that must also be clickable, the obvious
    underneath in both. `fill: #FF0000` in the same class proves the selector
    reaches the object; `transparent` simply is not a face a button can have.
 2. **`"events": ["onClick"]` on a picture input.** The form then never opened:
-   the run sat at a modal dialog until it was killed. `onClick` is a
-   documented input event (`skills/4dform/references/objects/input.md`,
-   "Supported Events"), so this is not a schema rejection; the cause was not
-   established. Treat it as a symptom to bisect, not as a rule that inputs
-   take no clicks.
+   the run sat at a modal dialog until it was killed. `onClick` itself is
+   valid: it is the JSON name of the event whose code constant is
+   `On Clicked`, and JSON property names do not always match the token used
+   in code (`skills/4dform/references/objects/input.md`, "Supported
+   Events"). Check the method's `FORM Event.code=On Clicked` branch (not an
+   `onClick` token in code) and bisect before concluding that picture
+   inputs take no clicks; the cause was not established.
 3. **A `pictureButton` fed by `OBJECT SET PICTURE`.** A picture button is the
    one object that is both an image and a click target, and
    `{"type": "pictureButton", "rowCount": 1, "columnCount": 1, "events":

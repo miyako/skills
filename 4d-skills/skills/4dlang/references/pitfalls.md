@@ -204,7 +204,8 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   decisions derived from them. The same key can arrive as text or date
   depending on the value, so read date-bearing JSON through a
   Variant-typed helper that handles `Is date` and `Is text` (return the
-  date as-is, `Date($v)` for a 10-character ISO string, a sentinel
+  date as-is, a 10-character ISO string built from its components --
+  `Date($text)` is locale-dependent, see below -- and a sentinel
   otherwise). Measured on 21.2 LTS (100695); `String()` of the converted
   date renders localized (`2023/10/01`), not ISO.
 * Large inline literals (long text, big `{}` / `[]` blocks) can fail
@@ -288,12 +289,12 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   rejected by the 21.x compiler as `Incompatible type`: `OB Copy($o; *)` fails,
   `OB Copy($o; True)` compiles. Same family as one-parameter `Round`: the
   interpreter and `validate` accept it, `Compile project` does not. Measured
-  on 21.3 LTS (100715). `JSON Stringify($o; *)` is the documented
-  pretty-print flag and is used throughout `skills/4dcli` under `tool4d`; one
-  run on 21.3 LTS (100715) reported error 54 (`Argument types are
-  incompatible`) on such a call. That has not been reproduced: if it
-  appears, check what `$o` holds (a non-object value, a pointer) before
-  dropping the `*`.
+  on 21.3 LTS (100715). This is not a reason to drop `*` elsewhere:
+  `JSON Stringify($o; *)` is correct syntax (the pretty-print flag). An error
+  54 (`Argument types are incompatible`) reported on such a line comes from
+  the assignment, not the call -- the Text result was assigned to a receiver
+  of an incompatible type (e.g. a variable or property already typed Object
+  or Blob). Fix the receiver, keep the `*`.
 * `Value type` returns an Integer, not a type name. `"type="+Value type($x)`
   raises a runtime type error instead of concatenating; wrap it:
   `"type="+String(Value type($x))`.
@@ -352,14 +353,14 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   21.2 LTS (100695): a form bound to a computed attribute that calls
   `Num(Null)` does not crash -- it raises a modal error dialog that
   blocks the GUI session indefinitely under `ui_shot`-style automation.
-* `Date($text)` and ISO strings: `Date("2026-11-30")` parses (see the
-  `Date("2026-11-30")` row in the table below, and the JSON helper above,
-  both measured on 21.2), and `Date` takes one parameter only (the
-  `Date(y; m; d)` row). An earlier note on 21.2 LTS (100695) recorded the
-  ISO form as rejected and `Date(2024; 1; 31)` as valid; neither held up.
-  If `Date($text)` returns `!00-00-00!`, check that the text is exactly
-  `YYYY-MM-DD` (no time part, no full-width digits) before switching to
-  `/` separators. `Date+Time` does not combine a date
+* `Date($text)` reads the text in the **current system locale's date
+  format**. `Date("2026-11-30")` parses only where that format is
+  `YYYY-MM-DD`, and `Date("2024/01/31")` only where it is `YYYY/MM/DD`,
+  which is why separate measurements on 21.2 disagreed. For a
+  locale-independent conversion of an ISO string, build the date from its
+  components: `Add to date(!00-00-00!; Num(Substring($t; 1; 4));
+  Num(Substring($t; 6; 2)); Num(Substring($t; 9; 2)))`. `Date` takes one
+  parameter only (the `Date(y; m; d)` row). `Date+Time` does not combine a date
   and a time into a datetime -- there is no DateTime type; keep them in
   separate attributes. Measured on 21.2 LTS (100695).
 
@@ -711,7 +712,7 @@ https://developer.4d.com/docs/Develop/processes
 | `String(date; ISO date)` | `2026-11-26T00:00:00`, **not** `2026-11-26` -- the string carries a zero time as well |
 | `String(time; ISO time)` | `0000-00-00T05:44:44` -- a zero date as well |
 | `String(date; ISO date; time)` | `2026-11-26T05:44:44`: the three-argument form is the one that yields an ISO timestamp |
-| `Current date` / `Current time` | **Local** date and time. A field labelled UTC (an RFC 3339 `...Z` stamp) built from `Current date` is a day off near local midnight. `Timestamp` is always UTC (`2026-11-26T05:13:17.085Z`): use `Date(Substring(Timestamp; 1; 10))` for the UTC date. Measured on 4D 21 R5 / tool4d. |
+| `Current date` / `Current time` | **Local** date and time. A field labelled UTC (an RFC 3339 `...Z` stamp) built from `Current date` is a day off near local midnight. `Timestamp` is always UTC (`2026-11-26T05:13:17.085Z`): take the UTC date from its first 10 characters (`Date(Substring(Timestamp; 1; 10))` works only on a `YYYY-MM-DD` locale; build it with `Add to date` otherwise, see the `Date("2026-11-30")` row). Measured on 4D 21 R5 / tool4d. |
 | The command is `FORM GOTO PAGE`, not `GOTO PAGE` | `GOTO PAGE` does not exist. Inside `Formula(...)` / `CALL FORM(...; Formula(...))` the parser does not reject the unknown name -- it looks it up as a **project method** and fails with `The method cannot be executed. Project method not found. GOTO PAGE (3)`, which reads like a missing method, not a typo'd command. |
 | `OBJECT SET PADDING` right after `FORM LOAD` | On a loaded-but-never-displayed form, the **first** `OBJECT SET PADDING` on an object applies only `top` (`OBJECT Get padding` returns the other three as 0); the second call applies all four. On a displayed form the first call applies all four sides. When asserting padding headlessly, set twice or display the form. Measured on 21 R5 build 100189. |
 | `Field(tableNum; fieldNum)` | Two **Integer** arguments return a field pointer; `Field(fieldPtr)` is the reverse lookup (returns the field number). A table Pointer as the first argument does not parse: `[58] A ")" was expected`. `Table number` does not exist -- enumerate with `Table name` over `Last table number`. Measured on 21 R5 (100189). |
@@ -720,7 +721,7 @@ https://developer.4d.com/docs/Develop/processes
 | `CREATE INDEX` on an already-indexed field | **Silent no-op.** Creating an index whose field/type combination the field already carries (for example a second B-tree on `Companies.companyName` next to a named `Companies_companyName`) raises no error, creates no index and changes `getIndexes()` not at all -- a `done` status after the call proves nothing. Verify the round trip by re-reading `getIndexes()` and looking for the new name. Measured on 21 R5 (100189). |
 | `DELETE INDEX(name)` on a catalog-defined index | Transient. The index disappears from `getIndexes()` for the session, but the catalog definition recreates it at the next database open (the index builder logs it "built" again). Deleting a runtime-created index is permanent. Measured on 21 R5 (100189). |
 | `Not($x)` for logical NOT | The `!` prefix is the **date literal** marker (`!2026-11-30!`), so `!$flag` is a type error, not a negation. There is no `!`/`NOT` operator on booleans in 4D code: write `Not($flag)`. Measured on 21.2 (100694). |
-| `Date("2026-11-30")` | Parses an ISO `YYYY-MM-DD` string directly -- no `Date from string` round trip needed. Measured on 21.2 (100694). |
+| `Date("2026-11-30")` | Parses only when the current system locale's date format is `YYYY-MM-DD` (it did on the 21.2 (100694) host where this was measured). Elsewhere it returns `!00-00-00!`; build the date with `Add to date(!00-00-00!; y; m; d)` for locale-independent code (see "Value Types, Null and Guards"). |
 | `String($d;"M月D日")` | The `D` picture token is the **day of year**, not the day of month: `String(!2026-12-05!;"M月D日")` gives `12月339日`. For day-of-month compose with the `Day of` command (`String($d;"M月")+String(Day of($d))+"日"`). `Day of Week` does not exist -- use `Day number` (see its row). Measured on 21.2 LTS (100695). |
 | `Date($x)` on a Null value | Runtime error **8** `An Alphanumeric argument was expected` — `Date()` does not accept Null, and entity attributes that are legitimately empty (e.g. an unset 完了日) hit it on real data. Guard first: `If ($x#Null)`. Measured on 21.2 LTS (100695). |
 | `Time($x)` on a Null value | Runtime error **59** `4D was expecting a text expression or a time expression or a document reference or a numeric expression` — same guard as the `Date(Null)` row. Measured on 21.2 LTS (100691). |

@@ -690,8 +690,13 @@ equivalents). `DIALOG(form; data; *)` with no window opened raises error
 `skills/4dstartup/SKILL.md`.
 
 With **another** window already open (a main form calling a modal child),
-`DIALOG` may instead open a new window at 4D's default 600x478 size, titled
-`アプリケーション`, and ignore the child form's dimensions. Always pair the
+a `DIALOG` that has no window of its own falls back to the application
+(splash) window, titled `アプリケーション`, and ignores the child form's
+dimensions. There is no default window size: the form takes whatever size
+the splash window has at that moment (600x478 in one run, 600x450 in
+another). That window is a leftover from early versions of 4D, where it was
+the only window and received every dialog; an application should never use
+it. Always pair the
 child `DIALOG` with its own `Open form window` + `SET WINDOW RECT` (and
 `SET WINDOW TITLE` when the title matters) before `DIALOG`, then
 `CLOSE WINDOW`. Measured on 21.2 LTS (100695) on macOS. Stacking modals and

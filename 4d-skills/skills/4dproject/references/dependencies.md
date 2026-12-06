@@ -203,7 +203,8 @@ it.
 ## Compile-time limit: the class store is not resolved under tool4d
 
 `Compile project` in a `tool4d` session does **not** see a dependency
-component's class store. Compiling a host that calls
+component's class store, because `tool4d` does not resolve the project's
+dependencies; `4D` (the IDE, or `4D --headless`) does. Compiling a host that calls
 `cs.DateTime.DateTime.new(...)` produced, on 21.2 LTS (builds 21.100691
 and 21.100694) and 21 R5 (21R5.100176):
 
@@ -215,29 +216,22 @@ warning: The function or property convert does not exist on type cs.DateTime.Dat
 The same result appears with the compiled release staged in
 `Components/`, with the component's source project staged there, with the
 component at the project root, and when `Compile project` is called from a
-separate helper project with the component staged in both. The release's
-generated `Resources/en.lproj/syntaxEN.json` lists only `new()` for
-`cs.DateTime.DateTime`, so the compiler never learns the method
-signatures; the class-store error follows from the same missing metadata.
-
-This is not universal. On the same 21.2 build (100694) and on 21.3 LTS
-(100715), a host with the `miyako/shadow` release staged in `Components/`
-compiled under `tool4d` with the component's class store resolved
-(`skills/4dcli/SKILL.md`, "Compiling with a Component Dependency"). The
-difference observed is the component, not the build, so attempt the compile
-and report what it returns instead of assuming either outcome.
+separate helper project with the component staged in both: staging does
+not change it, the binary does. A compile that did resolve a component's
+classes (the `miyako/shadow` host on 21.2 100694 / 21.3 100715,
+`skills/4dcli/SKILL.md`, "Compiling with a Component Dependency") is a `4D`
+result; when a report says otherwise, check which binary actually ran.
 
 Practical consequences for a **host** project (not a component project):
 
 * Treat an interpreted run against the real component as the acceptance
-  evidence for headless CI. Do not promise a compiled-mode check there.
+  evidence for `tool4d`-based CI. For a compiled-mode check, compile with
+  `4D` (`4D --headless` on a CI host that has a 4D licence), not `tool4d`.
 * Keep host code typed as `cs.<ComponentName>.<Class>`: that is the API
   the IDE compiles against once the Dependency manager has installed the
   dependency.
-* Compile in the 4D IDE, where the Dependencies panel performs the
-  install. This reference has not verified that IDE compile path on a
-  clean machine; say so in evidence instead of inferring it from a
-  successful interpreted run.
+* Compile in `4D` (the IDE, or `4D --headless`), which resolves the
+  dependencies before compiling.
 * This is about hosts of a dependency. Compiling a component's own
   matrix project has no such class-store dependency.
 
