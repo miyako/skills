@@ -12,7 +12,7 @@ Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
 | Pitfall | Rule |
 |---|---|
 | No arithmetic precedence | Expressions are evaluated strictly left to right: `3+4*5` is `35`. Write `3+(4*5)`. |
-| A comparison mixed with arithmetic | `This.selected=$i-1` is `(This.selected=$i)-1`: a Boolean minus a number, which raises error 15 *This operation is not compatible with the two arguments* **at runtime only**. `validate`, `check-syntax` and `Compile project` (`success:true`) all pass. Write `This.selected=($i-1)`. The same applies inside a ternary condition: `(a=$i-1) ? x : y`. Under an `ON ERR CALL` handler the erroring statement is **aborted and the method continues**, so inside a test harness the assertion that carries the bad expression never runs while the suite stays green -- a port of Claris sample app 0117 had `(ds.Loans.all().length=$n+1)` dead in exactly that way; a suite can report PASS with assertions silently skipped. Not every error resumes this way: some abort the method despite the handler (`skills/4dfmp12/SKILL.md`, JSON seed files). |
+| A comparison mixed with arithmetic | `This.selected=$i-1` is `(This.selected=$i)-1`: a Boolean minus a number, which raises error 15 *This operation is not compatible with the two arguments* **at runtime only**. `validate`, `check-syntax` and `Compile project` (`success:true`) all pass. Write `This.selected=($i-1)`. The same applies inside a ternary condition: `(a=$i-1) ? x : y`. Under an `ON ERR CALL` handler the erroring statement is **aborted and the method continues**, so inside a test harness the assertion that carries the bad expression never runs while the suite stays green -- an assertion `(ds.Loans.all().length=$n+1)` was dead in exactly that way; a suite can report PASS with assertions silently skipped. Not every error resumes this way: some abort the method despite the handler (`skills/4dfmp12/SKILL.md`, JSON seed files). |
 | Subscripts obey the same rule | `$names[$i-1]` is `($names[$i])-1`: collection element minus a number, error 15 at runtime, 0 diagnostics from `check-syntax`. Parenthesise the index: `$names[($i-1)]`. Inside an entity-class computed attribute the error surfaces as the *getter* failing and the attribute reading as empty, not as a crash at the line that reads it. Measured on 21.2 LTS (100695). |
 | Silent layout errors from the same rule | Where no type error results, the value is just wrong: `$x+$w/2` is `($x+$w)/2` and `$off+($a-$b)*$k` is `($off+($a-$b))*$k`. Geometry, centring and scale code (SVG, form coordinates) draws plausibly but in the wrong place. Parenthesise each sub-expression, and compute a repeated test once (`$sel:=(…=($i-1))`). |
 | `&&` / `\|\|` have no precedence over each other | `$a \|\| $b && $c` is `($a \|\| $b) && $c`. Parenthesise every operand of a mixed condition. Unlike `&` / `\|`, they short-circuit, which makes them the operators for Null guards (`($o=Null) \|\| ($o.id="")`). |
@@ -352,15 +352,18 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   21.2 LTS (100695): a form bound to a computed attribute that calls
   `Num(Null)` does not crash -- it raises a modal error dialog that
   blocks the GUI session indefinitely under `ui_shot`-style automation.
-* `Date($text)` accepts two things (documented,
-  https://developer.4d.com/docs/commands/date): the system locale's short
-  date format, or the full ISO pattern `YYYY-MM-DDTHH:MM:SS`. A bare
-  `YYYY-MM-DD` is **not** that pattern: `Date("2026-11-30")` parses only on
-  a locale whose short date format happens to be `YYYY-MM-DD`, and
-  `Date("2024/01/31")` only where it is `YYYY/MM/DD` -- which is why
-  separate measurements on 21.2 disagreed. For locale-independent code,
-  complete the pattern: `Date($iso+"T00:00:00")`. Send dates as ISO text
-  across boundaries, not as localized strings.
+* `Date($text)` (https://developer.4d.com/docs/commands/date) is
+  locale-independent **only** for text that matches
+  `YYYY-MM-DDTHH:MM:SS` exactly (decimal seconds `.9854` allowed). Anything
+  else -- including a bare `YYYY-MM-DD` and a `...Z` stamp -- is read as a
+  short date in the system's regional order (`/`, space, `.`, `,` and `-`
+  are all separators), so `Date("2026-11-30")` only works where that order
+  is year-month-day. That is why separate measurements on 21.2 disagreed.
+  Complete the pattern instead: `Date($iso+"T00:00:00")`. In regional
+  parsing a two-digit year pivots at 30 (`SET DEFAULT CENTURY`), and an
+  invalid or **undefined** expression returns the empty date `!00-00-00!`
+  without an error (unlike Null; see the `Date($x)` on a Null row). Send
+  dates as ISO text across boundaries, not as localized strings.
   `XML DECODE($text; $value)` also converts ISO text, choosing the result by
   the receiver's type: a `Date` receiver gets a date, a `Time` receiver a
   time (`XML DECODE("2026-11-30"; $d)`, `XML DECODE("09:13:57"; $t)`). `Date`
@@ -769,8 +772,8 @@ Measured on 21 R5 (100176).
 
 ## SQL: `QUERY BY SQL`, the SQL server and 4D's SQL dialect
 
-Measured on 4D 21.2 while building a Tabularis driver that talks to 4D's SQL
-server and an ORDA bridge (miyako/tabularis-4d).
+Measured on 4D 21.2 while building an external client for 4D's SQL server
+and an ORDA bridge.
 
 * **tool4d has no SQL engine.** `SQL EXECUTE`, `START SQL SERVER`,
   `QUERY BY SQL` and `Get database parameter(SQL Server Port ID)` all raise
