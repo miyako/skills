@@ -140,3 +140,4 @@ owner's review.
 - [ ] Skills submodule decision recorded; if kept, `.agents` on `dist` + update workflow
 - [ ] README follows `references/readme.md`
 - [ ] No orphan helper processes after quit
+- [ ] The real application opened once with a real data file (not only `--dataless`): a modal startup error is invisible to a headless acceptance run, and `Storage` restored from that data file is the usual cause

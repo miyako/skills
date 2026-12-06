@@ -117,6 +117,36 @@ End use
 The same `Use` rule applies to shared objects returned by `New shared object`
 and to reading properties inside a preemptive process.
 
+A `Storage` object **restored from a data file** (the second launch of the
+same application) refuses a nested write in both shapes:
+
+```4d
+$settings:=This.settings          // Storage.demo_settings
+Use ($settings)
+	$settings.language:=2          // [-10702] You are trying to write to a
+End use                            // non-writable object property
+```
+
+```4d
+Use (Storage)
+	Storage.demo_settings.language:=2   // [-10719] Shared Object needs a "Use"
+End use                                 // before altering a property
+```
+
+Only a write to `Storage`'s **own** property is accepted in every case, so
+replace the object instead of mutating it:
+
+```4d
+Use (Storage)
+	Storage.demo_settings:=New shared object("language"; $language)
+End use
+```
+
+A `tool4d --dataless` run never restores `Storage`, so no headless test can see
+either error: the suite stays green while the application cannot start. Open the
+built application once with a real data file (measured on 21.2 LTS 100695,
+macOS; the failing write was inside `On Startup`, where the dialog is modal).
+
 ## Objects and Literals
 
 * Keys written in a `{}` literal must be valid identifiers (start with a
@@ -263,6 +293,15 @@ and to reading properties inside a preemptive process.
   member call. Guard with `$file#Null`.
 * Comparing anything with Null is False, including `$x>=0` and `$x#0`.
   Null is only caught by an explicit `#Null` / `Value type($x)=Is null` test.
+* `Null=""` does not return False — comparing Null against a String raises
+  a type-mismatch error at runtime ("can't compare null against string"), and
+  `&` / `|` do **not** short-circuit, so a guard like
+  `If ((Form.item=Null) | (Form.item.id=""))` still evaluates the right
+  side and aborts whenever `Form.item` is Null (member access on Null
+  yields Null). Use nested `If`s: test the object for Null first, then
+  its attribute. Measured on 21.2 LTS (100695): crashed
+  `OrdersOutput_buildMonth` / `OrderRequest_submit` on first use with no
+  selection; `check-syntax` reports 0 diagnostics.
 * `Length(Null)` raises `[59] 4D was expecting a text expression` at
   runtime — a nullable entity attribute (e.g. a memo that was never
   written) passed straight to `Length` aborts the statement instead of
@@ -639,6 +678,7 @@ https://developer.4d.com/docs/Develop/processes
 | `DELETE INDEX(name)` on a catalog-defined index | Transient. The index disappears from `getIndexes()` for the session, but the catalog definition recreates it at the next database open (the index builder logs it "built" again). Deleting a runtime-created index is permanent. Measured on 21 R5 (100189). |
 | `Not($x)` for logical NOT | The `!` prefix is the **date literal** marker (`!2026-11-30!`), so `!$flag` is a type error, not a negation. There is no `!`/`NOT` operator on booleans in 4D code: write `Not($flag)`. Measured on 21.2 (100694). |
 | `Date("2026-11-30")` | Parses an ISO `YYYY-MM-DD` string directly -- no `Date from string` round trip needed. Measured on 21.2 (100694). |
+| `String($d;"M月D日")` | The `D` picture token is the **day of year**, not the day of month: `String(!2026-12-05!;"M月D日")` gives `12月339日`. For day-of-month compose with the `Day of` command (`String($d;"M月")+String(Day of($d))+"日"`). `Day of Week` does not exist -- use `Day number` (see its row). Measured on 21.2 LTS (100695). |
 | `Date($x)` on a Null value | Runtime error **8** `An Alphanumeric argument was expected` — `Date()` does not accept Null, and entity attributes that are legitimately empty (e.g. an unset 完了日) hit it on real data. Guard first: `If ($x#Null)`. Measured on 21.2 LTS (100695). |
 | `Time($x)` on a Null value | Runtime error **59** `4D was expecting a text expression or a time expression or a document reference or a numeric expression` — same guard as the `Date(Null)` row. Measured on 21.2 LTS (100691). |
 | `Time("9:13:57")` with a single-digit hour | Runtime error **54** `Argument types are incompatible` — the text form of `Time()` expects a fully zero-padded `hh:mm:ss` (or `hh:mm:ss am/pm`) string; `9:13:57` is not parsed as a time. Zero-pad before converting (`String($h; "00")+":"+$m+":"+$s`). Sample data exported from FileMaker carries single-digit hours verbatim, so a seed script hits this on the first one-digit time. Measured on 21.2 LTS (100695). |
