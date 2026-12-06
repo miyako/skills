@@ -94,6 +94,11 @@ the objects.
   `.4DForm`, while the class gives a dark value. Remove the JSON value and
   give the class a `prefers-color-scheme` pair (`../SKILL.md`,
   "Specificity").
+- Text on a fixed coloured band (brand header) is not page text: keep it
+  on a band-safe class whose value stays light in both schemes (for
+  example `#D6DFFF` / `#C9DCF2` on `#2F54E5`). Reusing the page
+  `readout`/`muted` greys makes company/count labels dark-on-blue and
+  hard to read. Measured on 21.2 LTS (100695) while porting FMP_Doctors.
 - **Styled-text inputs** carrying `<span style="color:#000000">` stay
   black on a dark page. Strip the colour from the spans (the text, not the
   object) and set `"stroke": "automatic"` on the input. Do not write
