@@ -6,8 +6,7 @@ description: >
   license; title-less card window; Demo / Close button and version or
   license error state; splash XLIFF keys), chaining to the demo form, an
   optional "English | 日本語" switch on the splash, and the HDI README
-  intro and modernisation-branches table. Replaces the HDI_Template
-  instruction files. Use when converting, modernising, localising or
+  intro and modernisation-branches table. Use when converting, modernising, localising or
   documenting an HDI repository (topic 4d-hdi, a form named HDI).
 ---
 
@@ -15,20 +14,10 @@ description: >
 
 HDI ("How do I") demos are small 4D examples, each showing one feature.
 They open on a branded splash (form `HDI`) that checks the 4D version and
-license, then chain to the demo form (often `HDI2`). This skill holds
-only the HDI-specific parts; the generic rules live in the skills linked
-below. It replaces the instruction files of the archived `HDI_Template`
-repository (`startup`, `readme.structure`, `readme.branches`). Those
-files were a baseline: confirm current choices with the owner.
-
-`HDI_Template` is **archived and not canonical**: build a new splash from
-this skill instead of copying its form or assets. Copying the template
-splash wholesale carries stale artefacts that the skill does not describe
-(a v17-era 4D icon, XLIFF key names that predate the spec --
-`HDI_TxtTitle`/`HDI_Heading`/`HDI_ErrorMainText`/`HDI_ErrorSubText`
-instead of `HDI_Title`/`HDI_HowDoI`/`HDI_ErrorMain`/`HDI_ErrorSub`, keys
-split between the `HDI` pair and `messagesEN.xlf`, template-only objects).
-Found the hard way in [miyako/HDI_ManageIndexes](https://github.com/miyako/HDI_ManageIndexes).
+license, then chain to the demo form (often `HDI2`). This skill holds only HDI-specific guidance; the generic rules live in
+the skills linked below. Treat example conventions as starting points,
+not as requirements for every demo. Confirm project-specific choices
+against the current project and its documentation.
 
 ## Related
 
@@ -68,8 +57,7 @@ DIALOG("HDI"; $options; *)
 ```
 
 * **Window title:** the splash is a title-less card, so `$title` is
-  `""`; the reuse loop and the next window use the same title
-  (`4dstartup`, "Moving to the Next Form").
+  `""`; use the same title for the reuse loop and the next window.
 * **Version check (`On Load`):** `minimumVersion` gives the label
   "4D 21 R5 and above" (`HDI_TxtVersion` with `{version}`) and swaps the
   4D icon for the R icon when the release digit is not 0. If
@@ -136,7 +124,7 @@ When the demo is presented in both languages, put an
 `SET DATABASE LOCALIZATION($lang)`, `CANCEL`, then
 `CALL WORKER(1; "<start method>"; {})` (`00_Start` in the template) so the splash reopens and every
 `:xliff:` reference resolves again (`4dlocalise`, "Switching
-Language at Runtime"; `4dstartup`, "Hub Start Screen").
+Language at Runtime").
 
 ## Repository
 
@@ -145,16 +133,9 @@ Language at Runtime"; `4dstartup`, "Hub Start Screen").
 * The `.agents` skills submodule is a per-project choice: the template
   had it; a demo handed to attendees may leave it out
   (`demo-shareable-repo`, "Skills submodule").
-* **Regenerate the shipped data with the shipped generator before
-  release.** The committed data file may predate the final generator
-  code, so a generator bug surfaces only when a fresh clone first runs
-  (or when a schema change forces a regeneration) -- in
-  [miyako/HDI_ManageIndexes](https://github.com/miyako/HDI_ManageIndexes)
-  the generator subscripted 0-based collections with a 1-based index
-  (`[($i-1)%$length+1]`, error `-10713 Index in collection is out of
-  range` at the last element) and never wrote a field the UI needed;
-  the committed data predated both defects and hid them. Regenerate,
-  re-run the headless self-tests against the fresh file, then commit.
+* Regenerate shipped data from the current generator and run the
+  available checks against that output before release. This helps ensure
+  that checked-in data matches the current schema and generation logic.
 
 ## README
 
@@ -168,9 +149,8 @@ HDI parts:
   no Modernisation notes.
 * **Key commands** table: 4-10 commands central to the demo; no
   boilerplate (`ALERT`, `Localized string`, `ARRAY TEXT`).
-* **References:** the 4D blog post, the 4D documentation page, the
-  original download, and the index
-  [miyako/4d-hdi](https://github.com/miyako/4d-hdi).
+* **References:** link to the relevant 4D blog post, documentation page,
+  and original download when available.
 * **Screenshots:** keep the existing `<img>` tags.
 * **Modernisation notes:** this intro sentence and header, verbatim:
 
@@ -179,7 +159,7 @@ HDI parts:
 
   | Branch | Description | Guidance |
   |--------|-------------|----------|
-  | [`<branch>`](../../tree/<branch>) | <one sentence: what changed and why> | [`<skill>`](https://github.com/miyako/skills/tree/main/4d-skills/skills/<skill>) |
+  | [`<branch>`](../../tree/<branch>) | <one sentence: what changed and why> | [`<skill>`](../skills/<skill>/SKILL.md) |
   ```
 
   One row per branch **that exists on the remote** (`git branch -r`),

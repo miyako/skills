@@ -16,8 +16,6 @@ The window itself (`CALL WORKER(1; ...)`, `Open form window`,
 `DIALOG(form; data; *)`) is owned by `skills/4dstartup/SKILL.md`; this file
 covers what happens inside an open form.
 
-Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
-(MIT License).
 
 ## Choosing a Pattern
 

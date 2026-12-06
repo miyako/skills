@@ -223,9 +223,9 @@ Three named options, all controlled by the same `saveAs` JSON property:
 
 ## Supported Properties Summary
 
-Alpha Format, Bold, Bottom, Button Style, Choice List, Class, Data Type (expression type), Data Type (list), Date Format, Expression Type, Focusable, Font, Font Color, Font Size, Height, Help Tip, Horizontal Alignment, Horizontal Sizing, Italic, Left, Not rendered, Object Name, Right, Standard action, Save value, Time Format, Top, Type, Underline, Variable or Expression, Vertical Sizing, Visibility, Width.
+Alpha Format, Bold, Bottom, Choice List, Class, Data Type (expression type), Data Type (list), Date Format, Expression Type, Focusable, Font, Font Color, Font Size, Height, Help Tip, Horizontal Alignment, Horizontal Sizing, Italic, Left, Not rendered, Object Name, Right, Standard action, Save value, Time Format, Top, Type, Underline, Variable or Expression, Vertical Sizing, Visibility, Width.
 
-`Button Style` (https://developer.4d.com/docs/FormObjects/propertiesTextAndPicture#button-style) is listed in the 4D documentation as supported for drop-down lists, but the JSON schema defines no `style` key for `dropdown`. In practice, setting a `style` value on a drop-down list produces **no visible difference** -- every style renders as the same native pop-up-menu control (blue rounded rectangle with up/down chevrons on macOS). Unlike buttons, checkboxes, and radio buttons, where `style` dramatically changes appearance, a drop-down list's rendered chrome is controlled entirely by the platform/OS, not by this property.
+4D documents the `style` property for buttons, radio buttons, and checkboxes, not drop-down lists. Do not copy button-style properties to a drop-down unless the current drop-down reference explicitly supports them. See [4D's Button Style reference](https://developer.4d.com/docs/FormObjects/propertiesTextAndPicture#button-style) and [Drop-down List reference](https://developer.4d.com/docs/FormObjects/dropdownListOverview).
 
 ## Supported Events
 

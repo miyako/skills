@@ -4,12 +4,9 @@
 
 Use this reference when a GitHub Actions release/acceptance pipeline in a
 4D component repository fails in a way that produces no normal error
-message. It covers failure modes observed live in a production component
-release (2026-11-21, a repository derived from
-[4d-component-template](https://github.com/miyako/4d-component-template)).
-The template's own validation rules and
-[its repo skill](https://github.com/miyako/4d-component-template/blob/main/.github/skills/4d-cli-component/SKILL.md)
-own the canonical workflow contract; this page is the triage knowledge.
+message. It records pipeline failure modes and diagnostic procedures.
+Follow the destination repository's own validation rules and workflow
+contract; this page is triage guidance.
 Component tag/version rules live in
 [component-releases.md](component-releases.md); tool4d download URLs and
 digest pinning live in `4dcli`, "Obtaining tool4d".
@@ -34,8 +31,8 @@ otherwise identical file let the same push create all four jobs (one
 concurrency-cancelled but each job enumerated); the digit-first file at
 the neighboring commit had created none.
 
-`4d-component-template`'s `workflow_contract.py` rejects such
-identifiers proactively; do not bypass that rule when adding jobs.
+The component template's `workflow_contract.py` rejects such identifiers
+proactively; do not bypass that rule when adding jobs.
 
 ## Retired hosted runner labels
 
@@ -54,8 +51,8 @@ Rules:
 
 - pin concrete images (`macos-15`, `ubuntu-24.04`), never
   `*-latest`, in release pipelines that must reproduce;
-- keep the labels aligned with the audited gold-standard component
-  repositories (e.g. the mirror repository of the same release process);
+- keep the labels aligned with runner images supported by the repository's
+  release workflow;
 - on the annotation above, bump the label only; do not add mitigations
   around jobs that never started.
 
@@ -74,8 +71,8 @@ release asset verification/publication failed: acceptance evidence does
 not identify the final archive
 ```
 
-The template's release scripts enforce the relative form; extensions and
-ports must not regress it.
+The release scripts enforce the relative form; extensions and ports must
+not regress it.
 
 ## Expect gitignored cache directories to be absent on the runner
 
@@ -123,8 +120,7 @@ accepts any root inside it (`pathlib.Path.is_relative_to`), so the enclosing
 repository's HEAD becomes the release revision -- exactly the SHA the
 workflows bind. Apply the same walk-up wherever remote identity is derived
 (`initialize.github_repository()`), or `initialize`/`doctor`/`bump` reject the
-same monorepo checkout. Verified live (2026-11-21) in a component derived from
-`4d-component-template`.
+same monorepo checkout. This behavior was verified in a component repository.
 
 Two test-suite consequences follow when the walk-up lands:
 

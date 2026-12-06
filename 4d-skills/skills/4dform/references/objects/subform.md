@@ -10,8 +10,6 @@ summary: "Page subform container: what Form returns inside a subform, form class
 Reference: https://developer.4d.com/docs/FormObjects/subformOverview
 Properties: `references/property-reference.md` ("Subform-Specific")
 
-Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
-(MIT License).
 
 ## Basic Definition
 

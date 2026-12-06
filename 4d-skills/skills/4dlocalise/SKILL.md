@@ -252,8 +252,6 @@ data source becomes such an object. The same works for parallel lists
   ("Nov 25, 2026" on an English OS), not the database localisation. List
   it as a known gap rather than calling the UI fully localised.
 
-Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
-(MIT License).
 
 ## XLIFF Rules
 

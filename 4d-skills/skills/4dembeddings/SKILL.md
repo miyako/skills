@@ -2,7 +2,7 @@
 name: 4dembeddings
 description: >
   Local text embeddings for 4D vector search: running a GGUF model with the
-  miyako/llama-cpp component and calling it through 4D AI Kit (no API key,
+  llama-cpp component and calling it through 4D AI Kit (no API key,
   no AIProviders.json), downloading models from Hugging Face, model prefixes,
   server lifecycle in GUI and headless runs, and the acceptance test every
   embedding model must pass before data is built (GGUF tokenizer metadata,
@@ -31,10 +31,10 @@ description: >
 
 ## Setup
 
-`Project/Sources/dependencies.json` declares `4d/4D-AIKit` and
-`miyako/llama-cpp` with the components it needs (`miyako/event`,
-`miyako/workers`, `miyako/tcp`, `miyako/hash`); take the versions from
-their releases (`4dproject`, `references/component-releases.md`).
+`Project/Sources/dependencies.json` declares 4D AI Kit and the `llama-cpp`
+component, with its `event`, `workers`, `tcp`, and `hash` dependencies.
+Use repository coordinates and versions from the selected component
+releases (`4dproject`, `references/component-releases.md`).
 
 Wrap the model in one class (`cs.EmbeddingModel`) holding: port,
 Hugging Face repository and file, local folder (`~/.GGUF/<repo>`), model

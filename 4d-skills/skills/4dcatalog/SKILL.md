@@ -29,9 +29,6 @@ but is not sufficient to establish that the artifact is a valid 4D Catalog.
 | Per-language field naming (`nameEN` / `nameJA`) | `4dlocalise` |
 | Project layout (`Project/Sources/`, `Resources/`) | `4dproject` |
 
-Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
-(MIT License).
-
 ## Creating a new catalog
 
 When instructed to create a new database schema:
@@ -69,65 +66,32 @@ first by reading `skills/4dtools/SKILL.md`.
 
 ### When 4D refuses the catalog
 
-4D reports an unreadable catalog with generic messages (observed: "XML
-structure elements definition is damaged", "Impossible to import the
-structure") without naming the culprit. Usual causes:
+DTD validation checks the XML against the local catalog grammar; it does
+not establish that a catalog will import or behave as intended in a
+particular 4D version. When the DTD-valid file is rejected or behaves
+differently after import:
 
-* an attribute the DTD does not declare (e.g. `auto_delete` on a relation,
-  `path` on a field) -- DTD validation reports it;
-* a value outside an attribute's enumeration (e.g. `foreign_key="automatic"`;
-  it is `true` or `false`) -- DTD validation reports it;
-* the same `uuid` used twice -- the DTD does **not** catch it. Check with:
+1. Keep the original file and work on a disposable copy of the project and
+   data.
+2. Record the exact 4D version/build and the complete error or observed
+   result.
+3. Reduce the catalog to the smallest case that still reproduces the
+   problem, then check the relevant field, index, and relation definitions
+   against the DTD and current 4D documentation.
+
+Do not treat a successful DTD validation as proof of runtime acceptance.
+The local DTD declares UUID attributes as character data, so it does not
+enforce their uniqueness. To check for duplicate identifiers in defining
+elements, use:
 
 ```sh
 grep -oE '<(base|table|field|index|relation) [^>]*uuid="[^"]*"' Project/Sources/catalog.4DCatalog \
   | grep -oE ' uuid="[^"]*"' | sort | uniq -d
 ```
 
-(no output = no duplicates; only defining elements are matched, not
-`field_ref` / `table_ref` / `field_uuid` references).
-
-A duplicate or copy-pasted field `uuid` can present as a **silent hang**
-rather than an import error: on 21.2 LTS (100695) a `nameKana` field that
-reused its table's `ID` uuid passed DTD validation, then tool4d produced no
-output until the caller's `timeout` killed it (rc 124). When a headless run
-dies that way, run the duplicate-uuid grep above and check that every
-`field_ref` / `field_uuid` points at a field on the relation's own table
-before suspecting the methods.
-
-Some catalog defects are **silent** -- 4D imports the rest and never tells
-you what it dropped (all observed on 4D 21.2 LTS build 100691 with clean
-data files):
-
-* `<schema name="DEFAULT_SCHEMA"/>` missing as the first child of `<base>`:
-  the DTD marks it optional and xmllint passes, but the importer rejects
-  the whole catalog ("Impossible to import all structure elements. The xml
-  definition contains invalid elements that were ignored.") and **tables
-  do not import either**.
-* a `<relation>` whose source or destination field is an Alpha field with
-  `store_as_UUID="true"` or `autogenerate="true"`: tables, fields and
-  indexes import, but the relation is **silently dropped** -- ORDA
-  traversal (`$entity.customer`) returns Null with no dialog and no log.
-  Diagnose with `ds.Table.getInfo()` (no `relations` key appears) and by
-  re-testing the identical catalog with longint endpoints.
-* a Text (type 14) or plain Alpha (type 10, no UUID flavour) field used as
-  a primary key: data-file creation fails with `tool4d.dbmg [1126] Wrong
-  field type` / `[1007] Cannot create data file of database` at startup,
-  long after the catalog passed DTD validation.
-* a Text (type 14) field with `unique="true"` (primary key or not): same
-  `Wrong field type` failure at data-file creation. Enforce uniqueness
-  with an index, or keep the unique Text column in a non-key role.
-* fields without `never_null="true"`: the structure editor ticks "Map NULL
-  values to blank values" by default, a hand-written catalog does not.
-  Without it a Text field seeded with `""` through `fromCollection` reads
-  back as **Null**, and every attribute of `ds.X.new()` is Null
-  (`Value type` 255). Code that compares with a blank (`If
-  (This.fileName#"")`, `$s.paymentMethod=""`) then raises `[54] Argument
-  types are incompatible` -- in a list-box computed column, once per row,
-  each a modal dialog in the GUI. Write `never_null="true"` on every
-  non-key field of a generated catalog unless the application really
-  distinguishes Null from blank (measured on 21.2 LTS 100695 in
-  [miyako/FMP_Tuition](https://github.com/miyako/FMP_Tuition)).
+(no output = no duplicate identifiers in the matched defining elements).
+References such as `field_ref`, `table_ref`, and `field_uuid` are not
+definitions and are not included by this check.
 
 When a port must preserve external UUID strings (e.g. FileMaker 主キー),
 use a longint autosequence primary key plus a plain Text column holding
@@ -213,7 +177,11 @@ its index = `C0010002000000000000000000000000`.
 
 ## Naming Rules for Tables and Fields
 
-Reference: https://developer.4d.com/docs/Concepts/identifiers
+References:
+- 4D identifiers: https://developer.4d.com/docs/Concepts/identifiers
+- Project catalog location and format: https://developer.4d.com/docs/21/Project/architecture
+- Field definitions: https://developer.4d.com/docs/Develop/structure-fields
+- Indexes: https://developer.4d.com/docs/Develop/structure-indexes
 
 **Constraints:**
 - Max **31 characters**
@@ -283,11 +251,6 @@ Also avoid 4D keywords: `If`, `Else`, `End if`, `For`, `While`, `Repeat`,
 **Invalid type codes** (will cause 4D to reject/strip the field): `2`, `7`,
 `11`, `13`, `15`, `16`, `17`, `19`, `20`. Always use the codes listed above.
 
-Catalogs saved by recent 4D versions were observed to declare text fields
-as `type="10"` without `limiting_length` (older ones use `type="14"`). When
-modifying a catalog, keep the form it already uses; when creating one,
-follow the table above.
-
 **Vector field (4D 21+)** -- an Object field restricted to `4D.Vector`
 values, required for vector similarity queries
 (`skills/4dorda/references/queries.md`):
@@ -298,13 +261,12 @@ values, required for vector similarity queries
 </field>
 ```
 
-`<field_extra>` must stay the last child of `<field>`.
+`<field_extra>` must stay the last child of `<field>` in the example
+structure. See the 4D documentation for the supported vector field and
+index behavior.
 
 **Vector index** -- a top-level `<index>` with `type="20"` on the vector
-field (see "Indexes"). As observed after
-`CREATE INDEX([T]; $fields; Vector cosine index; "name")`, the metric is
-not written to the catalog; the index data lives in `data.4DVI/` next to
-the data file (one folder per index, e.g. `t3_f3_c` for table 3, field 3):
+field (see "Indexes"):
 
 ```xml
 <index kind="regular" name="IndexedVector_cosine" uuid="{UUID}" type="20">
@@ -354,24 +316,6 @@ for disposable fixtures.
 <field name="ID" uuid="{UUID}" type="10" limiting_length="255" unique="true" autogenerate="true" not_null="true" id="1"/>
 <primary_key field_name="ID" field_uuid="{UUID}"/>
 ```
-
-Do not add `store_as_UUID="true"` to the text PK: with it present the 4D
-Analyzer reports `The property <relationName> is unexpected` for **every**
-ORDA relation access -- false positives (the relations still work at
-runtime, but every validation pass drowns in them). Bisected on 21.2 LTS
-(build 100694): the attribute alone triggers it; the same field without
-`store_as_UUID` resolves relations cleanly. Also note that
-`autogenerate="true"` on a text PK does **not** auto-fill a UUID at runtime
--- set ids in code with `Generate UUID`, which returns 32 hex characters
-without hyphens on 21.2.
-
-The UUID PK works for storage and ORDA access, but on 4D 21.2 a
-`<relation>` whose endpoint is such a field is **silently dropped** at
-import (see [When 4D refuses the catalog](#when-4d-refuses-the-catalog)):
-only longint endpoints carry declared relations. If the schema needs
-relations and external UUID strings at the same time, prefer the longint
-PK plus a plain Text column for the original UUID, and resolve foreign
-keys in the import code.
 
 ## Journaling and Disposable Probes
 
@@ -558,17 +502,13 @@ Reference: https://developer.4d.com/docs/ORDA/dsmapping
 
 For agent-generated projects, use only `format="text"` (skip RTF).
 
-### 4D Rewrites the Catalog on Every GUI Open
+### Review 4D-Saved Catalog Changes
 
-When the project is opened in the 4D design environment, 4D re-serialises
-`Project/Sources/catalog.4DCatalog` (and `catalog_editor.json`) in its own
-canonical form: XML comments are stripped, indentation and attribute order
-are normalised. The element inventory is preserved -- verify once by
-comparing the `(element, uuid)` multiset before and after -- but anything
-stored *only* in catalog comments is lost for good. Keep documentation in
-the README (or a schema diagram), not in catalog comments, and commit the
-canonical rewrite after the first GUI open so the working tree does not
-look permanently dirty. Measured on 4D 21.2 (100711).
+After opening or saving a catalog in 4D, inspect the diff before accepting
+the rewrite. Confirm that intended schema elements and identifiers remain
+and that no unrelated changes were introduced. The serialization details
+may vary by 4D version; do not rely on comments or formatting as a
+persistent documentation store.
 
 ## Modifying an existing catalog
 

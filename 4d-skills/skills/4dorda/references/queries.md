@@ -6,8 +6,6 @@ both.
 
 Reference: https://developer.4d.com/docs/API/DataClassClass#query
 
-Some rules adapted from the 4d-depot agent instructions by Mathieu Ferry
-(MIT License).
 
 ## Shape
 

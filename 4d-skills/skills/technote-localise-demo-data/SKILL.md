@@ -5,8 +5,7 @@ description: >
   equivalents relevant to the target audience, sourced from Wikidata, and
   recompute every example number in the translated text and figures. Use
   only after the user agreed to localise the data. Only applies in a 4D
-  technote-localisation repository (one with technote.json at the root,
-  created from miyako/4d-technote-localisation-template); do not use
+  technote-localisation repository (one with a `technote.json` file at the root); do not use
   elsewhere.
 ---
 

@@ -140,4 +140,4 @@ failures are as instructive as the successes:
   picture, not a placeholder, so the port stays faithful.
 
 Implementation (scan + index run + IEND completion, ~120 lines):
-`dev/make_pictures.py` in <https://github.com/miyako/FMP_Library>.
+[`dev/make_pictures.py`](https://github.com/miyako/FMP_Library).

@@ -23,10 +23,10 @@ Record the repository revision and SDK provenance; identical API names do
 not prove identical ownership across versions.
 
 The baseline below is the bundled
-[4DPluginAPI.c at Poppler commit 39a961c](https://github.com/miyako/4d-plugin-poppler/blob/39a961c8fbe543640fcb3c53d483fb90bbe22586/4D%20Plugin%20API/4DPluginAPI.c).
+[4DPluginAPI.c at commit 39a961c](https://github.com/miyako/4d-plugin-poppler/blob/39a961c8fbe543640fcb3c53d483fb90bbe22586/4D%20Plugin%20API/4DPluginAPI.c).
 Its header says `rev : v14`; this is not a verified upstream SDK release
 identifier or a guarantee about every SDK version.
-[Poppler #11](https://github.com/miyako/4d-plugin-poppler/pull/11) fixed an
+[An upstream change](https://github.com/miyako/4d-plugin-poppler/pull/11) fixed an
 immediate dispose after text-array insertion. The original compiled plugin
 failed an ownership-tracking host shim and the fix passed it; that evidence
 does not reproduce the exact Windows 4D host crash.

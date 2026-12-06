@@ -6,8 +6,7 @@ description: >
   Distinguish 4D UI, demo UI, browser content/chrome and native OS dialogs;
   use full GUI 4D capture when rendering is uncertain. Use for screenshot
   figures, not diagram overlays. Only applies in a 4D technote-localisation
-  repository (technote.json at the root, created from
-  miyako/4d-technote-localisation-template); do not use elsewhere.
+  repository (with `technote.json` at the root); do not use elsewhere.
 ---
 
 # Localise screenshots

@@ -4,8 +4,7 @@ description: >
   Change a term or proper noun consistently across the glossary, the
   translated text and the figure label files. Use when the user changes
   terminology or asks to make wording consistent. Only applies in a 4D
-  technote-localisation repository (one with technote.json at the root,
-  created from miyako/4d-technote-localisation-template); do not use
+  technote-localisation repository (one with a `technote.json` file at the root); do not use
   elsewhere.
 ---
 

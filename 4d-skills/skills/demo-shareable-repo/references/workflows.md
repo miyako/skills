@@ -1,7 +1,7 @@
 # Workflows for a Demo Repository
 
 Both files go in `.github/workflows/`. They assume `.gitmodules` declares
-`.agents` on branch `dist` of `https://github.com/miyako/skills.git`.
+`.agents` on branch `dist` of the skills distribution repository.
 
 ## `update-skills.yml`
 
@@ -9,7 +9,7 @@ Weekly bump of the `.agents` pointer. `actions/checkout` fetches only the
 pinned submodule commit, so fetch the branch tip explicitly.
 
 ```yaml
-# Moves the `.agents` submodule (miyako/skills, branch dist) to the latest commit and pushes the new
+# Moves the `.agents` submodule (branch dist) to the latest commit and pushes the new
 # pointer to the default branch. Runs weekly and on demand. Nothing is committed when skills are unchanged.
 name: Update skills
 
@@ -52,7 +52,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .agents
-          git commit -m "Update skills (.agents → miyako/skills@$(git -C .agents rev-parse --short HEAD))"
+          git commit -m "Update skills (.agents@$(git -C .agents rev-parse --short HEAD))"
           git push origin "HEAD:${{ github.event.repository.default_branch }}"
 ```
 
@@ -64,7 +64,7 @@ The job name `copilot-setup-steps` is required; keep `submodules: true`.
 # Prepares the environment for the GitHub Copilot cloud agent.
 # https://docs.github.com/copilot/customizing-copilot/customizing-the-development-environment-for-copilot-coding-agent
 # The job name `copilot-setup-steps` is required. Keep `submodules: true` on the checkout step so the
-# agent sees the skills in `.agents/` (miyako/skills, branch dist). Add repository-specific steps below it.
+# agent sees the skills in `.agents/` (branch dist). Add repository-specific steps below it.
 name: Copilot setup steps
 
 on:
