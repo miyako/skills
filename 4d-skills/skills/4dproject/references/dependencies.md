@@ -242,3 +242,15 @@ Practical consequences for a **host** project (not a component project):
   (`version()`), so a stale staging is detectable.
 * One interpreted acceptance run exercises a success case, a rejection
   (`ok:false` with an error code) and a batch call with a mixed result.
+* Probe the pinned release from the *host* before building a demo on it. A
+  component can pass its own contract tests and still fail in a host: the
+  `miyako/shadow` 0.3.1 release rejected every successful `generate()` with
+  `invalid_protocol` because two validation branches in `_validEnvelope` were
+  inverted — a wrapper bug that a self-test driving the CLI directly never
+  reaches. One call is enough —
+  `$tool:=cs.Name.Class.new(); $r:=$tool.version()` shows the class store
+  resolves, and one real call shows the envelope:
+  `$r:=$tool.generate($in; $out; $opts)` must report `ok:true`, a `width` and a
+  file on disk. If it does not, either pin the last good tag or stage the
+  release, patch it, and say so in the README and in a findings document, so a
+  reader does not mistake a private fix for released behaviour.

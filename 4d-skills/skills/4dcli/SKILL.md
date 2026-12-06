@@ -656,6 +656,23 @@ $made:=$out.create()   // create() returns a Boolean, not the folder
 `tool4d` and in the IDE alike, which also makes the output easy to find
 afterwards and trivial to gitignore (`/output/`).
 
+One spelling of the temporary folder does survive `--dataless`:
+`Folder(Temporary folder; fk platform path)`. The second parameter tells
+`Folder` that the value is a system path, so it converts instead of rejecting
+it, and a run that must exercise a component writing to the temp folder works:
+
+```4d
+var $tmp : 4D.Folder
+$tmp:=Folder(Temporary folder; fk platform path)   // /var/folders/.../T/
+var $out : 4D.File
+$out:=$tmp.file("probe.png")                       // writable, readable back
+```
+
+Still prefer `Folder(fk database folder)` for artefacts you want to keep; this
+one is the escape hatch for a dependency that hard-codes the temp folder.
+Measured with `tool4d --skip-onstartup --dataless` on 21.2 LTS (100694) and
+21.3 LTS (100715).
+
 ### The resource folder is Null even with a data file
 
 The Null is not limited to `--dataless`: `Folder(Resource folder)` returns

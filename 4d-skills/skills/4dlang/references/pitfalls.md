@@ -67,6 +67,19 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
 * A worker, callback or `--user-param` payload does not inherit your
   convention: decide one spelling for the boundary and convert on the sending
   side (see `skills/4dcli/SKILL.md`, "Path Arguments").
+* Picture reads follow the same rule and fail **without an error**:
+  `READ PICTURE FILE($file.path; $pic)` and `$file.picture` both hand back a
+  Picture of size 0 (no `ON ERR CALL` fires, the value type is still
+  `Is picture`), while `READ PICTURE FILE($file.platformPath; $pic)` decodes
+  the very same PNG. A blank picture in a form after a headless run is usually
+  this, not a codec problem: check `Picture size($pic)>0`. Measured on 21.2 LTS
+  (100694), macOS.
+* `4D.File.getContent()` is not a Blob accessor in 21.x: it returns an object
+  whose only property is `size`, so `$blob:=$file.getContent()` raises
+  `[-10716] Object or Collection Expected` even though the file is readable.
+  Use `$file.size` for the length; for the bytes themselves go through
+  `DOCUMENT TO BLOB($file.platformPath; $blob)` (system path). Measured on
+  21.2 LTS (100694), macOS.
 * `4D.SystemWorker.new` takes a POSIX `commandLine` on macOS, so build it from
   `File(...; fk posix path).platformPath`, never by concatenating an HFS
   folder path with a name.
