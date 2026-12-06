@@ -273,6 +273,64 @@ When choosing dark-mode equivalents, follow these principles:
 | Panel grey (`#C0C0C0`) | Dark panel (`#3A3A3A`) | Structural differentiation |
 
 
+## Not Everything Should Follow: Pinned Substrates
+
+Some windows exist to show something that a dark background would hide. A demo
+of a soft, near-black shadow is the clearest case: a `#111827` shadow on a
+`#15171C` page is not a demonstration of anything. Theme the **chrome** and
+pin the **substrate**, deliberately and in writing:
+
+- Keep the form following the OS (omit `colorScheme`; there is no `automatic`
+  value) and move the page, card, caption and field colours into the CSS
+  `prefers-color-scheme` pair -- never leave a `fill` in the `.4DForm`, which
+  would win over the stylesheet.
+- Pin the stage, the previews and any comparison tile to the light colour in
+  **both** branches. Say why in a comment at the top of the stylesheet, or the
+  next maintainer "fixes" it into `automatic`.
+- Prefer baking the substrate into the picture over relying on the panel
+  behind it. A transparent PNG on a themed panel changes meaning with the
+  appearance; the same picture rendered on an opaque background does not. A
+  shadow CLI that takes `--background` is the cheapest place to do this.
+- Pin the brand band too. A logo lockup on a fixed dark bar reads the same in
+  both appearances, and it stops the header from competing with the content.
+
+Verified pair from a 4D demo form, same form, `colorScheme` absent:
+
+| | page | panel | header band | stage |
+| --- | --- | --- | --- | --- |
+| light | `#F3F4F6` | `#FFFFFF` | `#111827` | `#FFFFFF` |
+| dark | `#15171C` | `#1E2128` | `#111827` | `#FFFFFF` |
+
+Note that "pin the substrate" is a decision per object, not per form: a form
+whose stage is pinned and whose chrome follows the OS is not half-migrated,
+it is finished.
+
+## Three Controls That Will Not Be Themed
+
+When the theme pass reaches a picture that must also be clickable, the obvious
+4D answers do not work. All three were measured on 21.2/21.3 LTS:
+
+1. **A flat button laid over a picture input, with `fill: transparent`.**
+   A flat button paints an opaque face whatever the stylesheet says. The face
+   was `#FFFFFF` in light appearance and `#1E1E1E` in dark, hiding the picture
+   underneath in both. `fill: #FF0000` in the same class proves the selector
+   reaches the object; `transparent` simply is not a face a button can have.
+2. **`"events": ["onClick"]` on a picture input.** The form then never opens:
+   the run sits at a modal dialog until it is killed. Inputs take
+   `onDataChange`/`onValidate`; an invented `onClick` key is rejected by the
+   form failing to load, not by an error message.
+3. **A `pictureButton` fed by `OBJECT SET PICTURE`.** A picture button is the
+   one object that is both an image and a click target, and
+   `{"type": "pictureButton", "rowCount": 1, "columnCount": 1, "events":
+   ["onClick"]}` compiles and runs -- but every frame renders empty (the page
+   shows through) when the picture is assigned at runtime.
+
+So a non-transparent picture that must handle clicks has no single supported
+object on these builds. Ship a reference sheet plus a separate control (a
+dropdown, a button per row) rather than three hacks stacked, and say in the
+README that the tiles are not clickable instead of leaving a dead target.
+
+
 ## Checklist for Dark Mode Migration
 
 1. **Scan forms** for hardcoded `stroke` and `fill` colours across **every** object type, not just shapes — a `text` object's `fill` is its background and is just as easy to leave hardcoded as a rectangle's; check `stroke` and `fill` independently on each object since one can be `"automatic"` while the other is still a fixed hex value. Restrict this to `form.4DForm`/CSS property values, not colour-looking hex codes inside JSON/HTML/rich-text *content* fields (see scope note above).

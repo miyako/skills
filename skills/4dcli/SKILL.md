@@ -656,6 +656,23 @@ $made:=$out.create()   // create() returns a Boolean, not the folder
 `tool4d` and in the IDE alike, which also makes the output easy to find
 afterwards and trivial to gitignore (`/output/`).
 
+One spelling of the temporary folder does survive `--dataless`:
+`Folder(Temporary folder; fk platform path)`. The second parameter tells
+`Folder` that the value is a system path, so it converts instead of rejecting
+it, and a run that must exercise a component writing to the temp folder works:
+
+```4d
+var $tmp : 4D.Folder
+$tmp:=Folder(Temporary folder; fk platform path)   // /var/folders/.../T/
+var $out : 4D.File
+$out:=$tmp.file("probe.png")                       // writable, readable back
+```
+
+Still prefer `Folder(fk database folder)` for artefacts you want to keep; this
+one is the escape hatch for a dependency that hard-codes the temp folder.
+Measured with `tool4d --skip-onstartup --dataless` on 21.2 LTS (100694) and
+21.3 LTS (100715).
+
 ### The resource folder is Null even with a data file
 
 The Null is not limited to `--dataless`: `Folder(Resource folder)` returns
@@ -722,6 +739,34 @@ This tests the same code the click would run; only 4D's own hit-testing
 remains unverified. The same caveat applies to `POST EVENT`: use the
 6-argument signature `POST EVENT(what; message; when; mouseX; mouseY;
 modifiers {; process})` -- the shorter historical form raises error 59.
+
+### Test the seam, not only the depths
+
+A suite can pass every case and still ship a form that disagrees with itself.
+Measured case: six CLI presets each rendered correctly (pixels, envelopes,
+byte counts all green), while the parameter fields beside the picture kept
+their defaults, because the preset -> field mapping used
+`Value type($v)=Is number` (always false; `skills/4dlang/references/pitfalls.md`).
+Every assertion sat on the engine side of the seam; nothing asserted what the
+form handed the engine.
+
+* Assert the **wiring** numerically: preset input -> the form object's fields
+  -> the options object passed to the CLI. If the form builds its arguments
+  from form state, that mapping is part of the product, not glue.
+* Write the expected values **literally** in the test
+  (`New object("blur"; 18; "opacityPct"; 35; ...)`), not by recomputing them
+  with the same helper the form uses. A test that mirrors the implementation
+  agrees with any implementation, including a wrong one.
+* Report the mismatch as *got / want* per field (`drop.blur got 10 want 18`),
+  which turns a red case into a diagnosis.
+* **Mutation-test the new case once.** Reinstate the bug, watch the case fail,
+  then restore the fix. A case written after a bug is worth nothing until it
+  has been seen to fail; this one failed with exactly the five wrong fields.
+* A runtime capture is not that assertion. OCR proves what rendered, not that
+  it was right -- the wrong capture printed `10 40 8` for a preset whose
+  options were `18 35 12`, and the numbers looked perfectly plausible. Compare
+  the numbers in the capture with the source data they came from before
+  believing it.
 
 ### Web areas: capturing them
 
@@ -1084,13 +1129,27 @@ Staged executables must keep their Unix modes, or the first process call
 fails with `launch_failed` / `POSX [13] Permission denied`; see
 [4dproject: dependencies](../4dproject/references/dependencies.md#headless-tool4d).
 
-Do not promise the same for compilation. `Compile project` under `tool4d`
-does not resolve a dependency's class store (`The class cs.<Name> is unknown`
-plus warnings for every member beyond `new()`); the cause, the builds tested
-and the practical consequences are in
+Do not promise the same for compilation — but do attempt it, because the
+outcome depends on the build. `Compile project` resolved the staged
+component's class store on 21.2 LTS (100694) and 21.3 LTS (100715): a host
+project with `Components/<name>.4dbase` present compiled with
+`success:true` and zero errors, and the same pass found six
+`The variable IS NUMBER has not been explicitly declared` errors and a
+one-parameter `Round` that every interpreted run had accepted. Other builds
+report `The class cs.<Name> is unknown` plus warnings for every member beyond
+`new()`; the cause and the tested builds are in
 [4dproject: dependencies](../4dproject/references/dependencies.md#compile-time-limit-the-class-store-is-not-resolved-under-tool4d).
 `Compile project` returns a status object; a zero tool exit without a fresh
-`success:true` in that file is not compilation success.
+`success:true` in that file is not compilation success, so delete the report
+file before the run and treat a stale one as `not_run`.
+
+When the compile happens in the IDE instead, read
+`Data/Logs/<project>_errors.xml` (enable `<options error_file="true"/>`
+once in `Project/Sources/settings.4DSettings`; `skills/4dlsp` covers the
+format and the `tool4d --opening-mode=compiled` smoke test). Do not
+screen-scrape the `シンタックスエラー` dialog and do not OCR a screenshot of
+it: the XML is one small file that names the method and the line, and it
+does not depend on which window is frontmost.
 
 When that happens:
 
@@ -1322,6 +1381,35 @@ table) -- additionally:
 `dialog_screenshot` does none of those three: it cannot call
 `FORM GET PROPERTIES` before the form is open, and an empty path makes
 the chain accept the dialog without writing a file.
+
+* **Content produced after `On Load` is not in the picture.**
+  `dialog_screenshot` captures on the first display cycle, so anything the
+  form fills from `On Timer` -- gallery thumbnails generated by a loop, a
+  status line polling a download -- is still empty or still showing its
+  placeholder. Measured with a form whose `On Load` only starts
+  `SET TIMER(5)` and whose `On Timer` renders six previews through a CLI:
+  the capture showed the placeholder in all six cells. **A
+  `DELAY PROCESS` does not fix this**: the chain runs in the form's own
+  process (`CALL FORM`), so the delay holds that process and its timer never
+  gets a turn. Call what the timer would have called, then let the window
+  repaint:
+
+  ```4d
+  If (Form#Null)
+  	If (Form.galleryPending=True)     // flag set by the form's On Load
+  		Form.galleryPending:=False
+  		MyDemo_Gallery()                // the method On Timer would call
+  	End if
+  End if
+  DELAY PROCESS(Current process; 300)   // repaint, not "wait for the timer"
+  var $screenshot : Picture
+  ```
+
+  Patch the copy of `screenshot_and_accept.4dm` in the scratch project (an
+  insertion before its `FORM SCREENSHOT` line) and keep the shipped asset
+  unmodified, so the next project starts from the plain chain. Guard the call
+  on `Form#Null` and on a flag the form already sets, so the same patch is
+  harmless in every other form it is copied into.
 
 **Caveat -- verify the PDF is not blank.** An 800-byte PDF with a valid
 `MediaBox` can be completely blank. On one host (macOS arm64, 4D 21.2 LTS
@@ -1592,6 +1680,32 @@ factory capture showed title, version, info and blog rows.
 auto-answers dialog boxes, so `DIALOG` is dismissed before the chained
 `CALL FORM` can run, and the process may then hang. The same applies to
 `run_project_form`.
+
+**Caveat -- content a form fills from `On Timer` is missing from the capture.**
+`CALL FORM` runs the chained method in the **form's own process**, so a
+`DELAY PROCESS` inside `screenshot_and_accept` delays that same process and
+gives its `On Timer` no turn: whatever the form fills after the first display
+cycle (thumbnails, a slow grid, a computed summary) is still absent when the
+screenshot is taken. The capture then shows an empty region of a window that is
+perfectly correct on screen -- and every measurement taken from the PNG agrees
+with the emptiness, so the wrong conclusion survives review. Produce the content
+explicitly from the chain instead of waiting for it:
+
+```4d
+If (Form#Null)
+	If (Form.galleryPending=True)          // a flag the form's On Load sets
+		Form.galleryPending:=False
+		$ms:=MyDemo_Gallery()              // same method the timer would call
+	End if
+End if
+DELAY PROCESS(Current process; 300)        // let the window repaint
+var $screenshot : Picture
+FORM SCREENSHOT($screenshot)
+```
+
+Repaint still needs a slice after the work: without the short delay the
+screenshot can precede the repaint that shows it. Measured on 21.3 LTS (100715)
+with a six-thumbnail gallery rendered from `On Timer`.
 
 **Headless class-form smoke test.** A form that declares a `formClass` can
 be loaded without a window: `FORM LOAD("Lab")` under `tool4d` instantiates
