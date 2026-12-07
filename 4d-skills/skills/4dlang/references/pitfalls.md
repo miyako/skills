@@ -29,15 +29,16 @@ https://developer.4d.com/docs/Concepts/string
 
 ## Paths, File and Folder
 
-Three path conventions meet in one call chain and 4D converts none of them:
+Choose the constructor's path type to match the supplied string's syntax:
 
 | Value | Convention | Construct with |
 |---|---|---|
 | `Get 4D folder(...)` (e.g. `Database folder`) | HFS system path, **volume-qualified** on macOS (`Macintosh HD:Users:...:`), `:`-separated | `Folder(...; fk platform path)`, then colon-join children |
-| `.platformPath` of a 4D object | HFS on macOS | `File(x; fk platform path)` |
+| `.platformPath` of a 4D object | Platform syntax: HFS on macOS, Windows path on Windows | `File(x; fk platform path)` |
 | path produced by Python, a shell or a CLI | POSIX (`/Users/...`) | `File(x; fk posix path)` |
+| 4D filesystem path | POSIX-style contextual root, e.g. `/DATA/info.txt` | `File("/DATA/info.txt")` (default `fk posix path`) |
 
-A system path passed to `File()` / `Folder()` without a kind raises
+On macOS, passing an HFS path to `File()` / `Folder()` without a kind raises
 `[3] A valid posix path was expected`; the constructor then yields Null and
 later accesses cascade into `[-10716] Object or Collection Expected` /
 `[55] A Boolean argument was expected` (the first error is the real one).
@@ -51,9 +52,13 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
   already a platform path, so branch on `Is Windows` rather than converting
   unconditionally.
 * `File("/tmp/x.png")` (POSIX) works as-is, and `Folder("/RESOURCES/...")`
-  is a 4D relative path that also works. The failure is easy to miss because
+  uses a contextual 4D filesystem root. These constructors require absolute
+  paths; filesystem paths resolve to absolute paths. The failure is easy to miss because
   the POSIX branch succeeds and the system path shows up only on the
   machine-specific branch.
+* See the official [File command](https://developer.4d.com/docs/21/commands/file)
+  and [Pathnames](https://developer.4d.com/docs/21/Concepts/paths) documentation
+  for path types and filesystem roots.
 * `Folder(<HFS path>; fk platform path).posixPath` returns **empty**: a Folder
   configured from an HFS path has no POSIX form. Convert explicitly with
   `Convert path system to POSIX($folder.platformPath)`.
