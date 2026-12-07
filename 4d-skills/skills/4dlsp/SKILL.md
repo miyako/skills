@@ -20,6 +20,11 @@ pattern matching or guesswork to verify 4D code. Note that the LSP does
 not run the compiled-mode type checker; see "Compiled-mode errors the
 LSP does not catch" below.
 
+For form or object methods, also use [4dform's done-gate](../4dform/SKILL.md#definition-of-done)
+to check form schema and event wiring; use the [4dcli task router](../4dcli/SKILL.md#task-router)
+for compilation and runtime behavior. A syntax check alone cannot establish
+that an object method is bound or invoked.
+
 ## When to use
 
 - Before writing an unfamiliar 4D command, to look up its correct syntax

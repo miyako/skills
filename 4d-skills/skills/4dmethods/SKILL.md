@@ -6,7 +6,7 @@ description: >
   publishedWeb/Soap/Wsdl/Sql, executedOnServer), METHOD GET/SET ATTRIBUTES,
   and when to hide subroutines, Form-dependent and callback methods from the
   Run Method dialog. Use when creating project methods or auditing which
-  methods should be invisible.
+  methods should be invisible. For form and object method wiring use 4dform.
 ---
 
 # 4D Method Attributes & Visibility
@@ -29,6 +29,7 @@ visibility at the same time, and vice versa.
 
 | Topic | Skill |
 |---|---|
+| Form methods, object method bindings and events | [4dform](../4dform/SKILL.md#starting-skeleton) |
 | `C_*` → `#DECLARE` | `4dmodernise` |
 | `menus.json` method vs standard action | `4dproject` (`references/menus.md`) |
 | Checking `.4dm` syntax | `4dlsp` |

@@ -2,7 +2,8 @@
 name: 4dform
 description: >
   Design, modify, and validate 4D Form source files (.4DForm): form and
-  object JSON structure, per-object reference material (including list box
+  object JSON structure, form methods and object-method wiring, per-object
+  reference material (including list box
   display defaults), layout geometry (rendered vs declared size, alignment,
   overlap checks with form_layout_calc.py), an index of the official form
   documentation pages, the authoring protocol to follow, and schema
@@ -31,6 +32,8 @@ table below.
 ### Not in this skill
 
 * `.4dm` code validation -- `skills/4dlsp/SKILL.md`
+* project method attributes and visibility -- `skills/4dmethods/SKILL.md`;
+  form and object method bindings are covered here
 * 4D command and OOP class syntax -- `skills/4dlang/SKILL.md`. Before
   writing geometry code (centring, `OBJECT SET COORDINATES`, sizes from
   `OBJECT GET BEST SIZE`): 4D evaluates arithmetic **left to right with no
@@ -291,11 +294,15 @@ already fill the width:
 
 ## Route Table
 
-Open only the file for the object(s) the task touches.
+For object references, open only the file for the object(s) the task touches.
+Follow the cross-skill routes when the task also involves code or runtime work.
 
 | Task involves | Open |
 |---|---|
 | Form structure: pages, events, window sizing, entry order, form class, data sources, fonts, icons | `references/form-concepts.md` |
+| Form method or object method: file placement, bindings and events | [Starting Skeleton](#starting-skeleton), [The form method](#the-form-method), and [Definition of Done](#definition-of-done); for project method attributes use [4dmethods](../4dmethods/SKILL.md) |
+| 4D syntax or API used by a form or object method | [4dlang](../4dlang/SKILL.md); then validate changed code with [4dlsp](../4dlsp/SKILL.md) |
+| Execute or test form behavior, compile, or capture in 4D | [4dcli task router](../4dcli/SKILL.md#task-router); schema and syntax checks alone do not prove event dispatch |
 | Stylesheets, `class`, dark mode, Liquid Glass / Fluent UI, button heights | `skills/4dcss/SKILL.md` |
 | Button | `references/objects/button.md` |
 | Checkbox / three-state | `references/objects/checkbox.md` |
