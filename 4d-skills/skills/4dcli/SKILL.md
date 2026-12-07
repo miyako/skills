@@ -36,6 +36,9 @@ Reference: https://developer.4d.com/docs/Admin/cli
 
 ## Task Router
 
+Before running tool4d on a project with `dependencies.json`, follow
+[4dcomponents](../4dcomponents/SKILL.md) to stage its dependencies.
+
 Find the row for what you are trying to do. Open the section it names,
 and use the binary it names. Choosing the wrong binary is a real and
 confusing failure, not a style preference -- see "Choosing the Right
@@ -1112,7 +1115,8 @@ Two defect shapes from one interpreted-only HDI demo (21 R5, 110 errors
 
 A host project that calls `cs.<ComponentName>.<Class>` needs the component
 installed. For the declaration file and `Components/` staging, see
-[4dproject: dependencies](../4dproject/references/dependencies.md).
+[4dproject: dependencies](../4dproject/references/dependencies.md) and
+[4dcomponents](../4dcomponents/SKILL.md).
 
 `tool4d` does not run the Dependency manager, but it does load a component
 staged in `Components/`, so an **interpreted** run works after staging.

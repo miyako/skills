@@ -31,6 +31,7 @@ This skill owns project-level knowledge that every other 4D skill relies on:
   priority, headless `tool4d` and its package-manager warning) --
   `references/dependencies.md`; for the LSP's expected unknown-component-class
   diagnostics see `4dlsp`
+* staging declared dependencies for tool4d -- see `4dcomponents`
 * hosted CI release-pipeline failures (zero-job workflow-file rejection,
   retired runner labels, cross-job artifact/evidence portability, PR creation
   permission, force-push lease rejection, Windows-runner gaps) --
@@ -219,6 +220,7 @@ Thumbs.db
 /tools/4dlsp/
 /tools/4dlang/
 /tools/4dcli/
+/tools/4dcomponents/
 /tools/4dfmp12/
 /tools/4djetdb/
 /tools/4ddbf/

@@ -46,6 +46,10 @@ execution mode.
 
 ## Headless Validation
 
+Before using tool4d or its LSP on a project with dependencies, use
+[4dcomponents](../../4dcomponents/SKILL.md) to resolve and stage them.
+The experimental CLI does not replace the full 4D Dependency manager.
+
 Do not infer component discovery, dependency installation, or compilation
 behavior in a headless tool from the 4D IDE documentation. Validate with
 the exact tool and 4D version used by the project:

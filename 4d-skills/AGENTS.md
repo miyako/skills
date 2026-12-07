@@ -68,6 +68,8 @@ The `4dtools` skill currently provisions tools such as:
 - `xmllint`
 - `boon` (JSON Schema validator)
 - `tool4d-lsp-stdio` (4D LSP bridge for validation and code intelligence)
+- `dependencies-cli` (experimental component staging for tool4d; its
+  releases are published separately in `miyako/dependencies-cli`)
 - `4d-language-classic` (natural-language lookup service for 4D
   classic-language commands)
 - `4d-language-oop` (natural-language lookup service for the 4D object
@@ -129,6 +131,7 @@ and reading budget.
 | Change a project method or its visibility | [4dmethods](skills/4dmethods/SKILL.md) owns project method attributes, not form/object method wiring; use [4dlang](skills/4dlang/SKILL.md) for syntax and [4dlsp](skills/4dlsp/SKILL.md) for validation. |
 | Look up a 4D command, class member or language pitfall | [4dlang](skills/4dlang/SKILL.md#route-table), then [4dlsp](skills/4dlsp/SKILL.md#validate-command) for changed code. |
 | Validate code, compilation and runtime behavior | [4dlsp](skills/4dlsp/SKILL.md#validate-command) checks changed `.4dm` files; its [compiled-mode limitations](skills/4dlsp/SKILL.md#compiled-mode-errors-the-lsp-does-not-catch) route to a real compile. Use [4dcli](skills/4dcli/SKILL.md#task-router) for compilation, runtime tests or captures; syntax checks alone do not prove behavior. |
+| Run tool4d or LSP on a project with component dependencies | [4dcomponents](skills/4dcomponents/SKILL.md) stages and verifies dependencies before starting tool4d; then use [4dlsp](skills/4dlsp/SKILL.md) or [4dcli](skills/4dcli/SKILL.md). |
 | Pass or construct file paths | [4dlang's path guidance](skills/4dlang/SKILL.md#route-table) covers `File` / `Folder` modes; [4dcli path arguments](skills/4dcli/SKILL.md#path-arguments) covers shell-to-4D boundaries. |
 | Style or localise a form | [4dform](skills/4dform/SKILL.md#route-table) for objects; [4dcss](skills/4dcss/SKILL.md) for themes and stylesheets, [4dlocalise](skills/4dlocalise/SKILL.md) for XLIFF and language behavior, and [4dcli](skills/4dcli/SKILL.md#task-router) for runtime captures. |
 | Create a project or open its first form | [4dproject](skills/4dproject/SKILL.md#route-table) for layout and version; [4dstartup](skills/4dstartup/SKILL.md) for startup/window flow; [4dform](skills/4dform/SKILL.md) for form authoring. |
@@ -140,6 +143,7 @@ and reading budget.
 | `.4DCatalog` (database schema) | 4dcatalog | `skills/4dcatalog/SKILL.md` |
 | `.4DForm` (form design + validation, list box defaults, layout geometry, doc index, standalone PNG preview with `fourdform`) | 4dform | `skills/4dform/SKILL.md` |
 | `.4DProject`, project layout, version detection, token suffixes, `.gitignore`, `menus.json`, component release tags / Dependency manager version rules, hosted CI release-pipeline failure triage | 4dproject | `skills/4dproject/SKILL.md` |
+| Stage `dependencies.json` components for tool4d or LSP | 4dcomponents | `skills/4dcomponents/SKILL.md` |
 | `.4DSettings` (settings) | 4dsettings | `skills/4dsettings/SKILL.md` |
 | `.4dm` validation / syntax check / LSP / MCP | 4dlsp | `skills/4dlsp/SKILL.md` |
 | `.fmp12` (and legacy `.fp3`/`.fp5`/`.fp7`) FileMaker source files: dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys | 4dfmp12 | `skills/4dfmp12/SKILL.md` |
