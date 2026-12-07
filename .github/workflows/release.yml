@@ -7,15 +7,57 @@ on:
         description: "Release tag (e.g. v0.1.0)"
         required: true
         type: string
+      force_rebuild:
+        description: "Rebuild all tools instead of reusing verified release assets"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install recipe parser
+        run: python -m pip install PyYAML==6.0.3
+      - name: Plan and verify reusable archives
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          FORCE_REBUILD: ${{ inputs.force_rebuild }}
+        run: |
+          args=()
+          if [ "$FORCE_REBUILD" = "true" ]; then
+            args+=(--force)
+          fi
+          python .github/scripts/release_reuse.py plan \
+            --repo "$RELEASE_REPO" --tag "$RELEASE_TAG" "${args[@]}"
+      - name: Preserve plan and verified reusable archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-plan
+          path: release-plan/
+          if-no-files-found: error
+          retention-days: 5
+
   # ---------------------------------------------------------------------------
   # jq - Linux
   # ---------------------------------------------------------------------------
   jq-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['jq'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -102,6 +144,8 @@ jobs:
   # jq - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   jq-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['jq'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -264,6 +308,8 @@ jobs:
   # jq - Windows
   # ---------------------------------------------------------------------------
   jq-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['jq'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -355,6 +401,8 @@ jobs:
   # xmllint + xsltproc - Linux
   # ---------------------------------------------------------------------------
   xml-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['xml'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -470,6 +518,8 @@ jobs:
   # xmllint + xsltproc - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   xml-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['xml'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -679,6 +729,8 @@ jobs:
   # xmllint + xsltproc - Windows
   # ---------------------------------------------------------------------------
   xml-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['xml'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -771,6 +823,8 @@ jobs:
   # boon (JSON Schema validator) - Linux
   # ---------------------------------------------------------------------------
   boon-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['boon'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -844,6 +898,8 @@ jobs:
   # boon (JSON Schema validator) - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   boon-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['boon'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -996,6 +1052,8 @@ jobs:
   # boon (JSON Schema validator) - Windows
   # ---------------------------------------------------------------------------
   boon-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['boon'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1080,6 +1138,8 @@ jobs:
   # 4d-language-classic (4D command reference lookup service) - Linux
   # ---------------------------------------------------------------------------
   _4d-language-classic-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['4d-language-classic'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1153,6 +1213,8 @@ jobs:
   # 4d-language-classic (4D command reference lookup service) - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   _4d-language-classic-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['4d-language-classic'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1305,6 +1367,8 @@ jobs:
   # 4d-language-classic (4D command reference lookup service) - Windows
   # ---------------------------------------------------------------------------
   _4d-language-classic-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['4d-language-classic'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1364,6 +1428,8 @@ jobs:
   # 4d-language-oop (4D OOP class reference lookup service) - Linux
   # ---------------------------------------------------------------------------
   _4d-language-oop-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['4d-language-oop'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1437,6 +1503,8 @@ jobs:
   # 4d-language-oop (4D OOP class reference lookup service) - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   _4d-language-oop-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['4d-language-oop'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1589,6 +1657,8 @@ jobs:
   # 4d-language-oop (4D OOP class reference lookup service) - Windows
   # ---------------------------------------------------------------------------
   _4d-language-oop-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['4d-language-oop'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1648,6 +1718,8 @@ jobs:
   # tool4d-lsp-stdio (4D LSP bridge) - macOS
   # ---------------------------------------------------------------------------
   tool4d-lsp-stdio-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['tool4d-lsp-stdio'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1800,6 +1872,8 @@ jobs:
   # tool4d-lsp-stdio (4D LSP bridge) - Windows
   # ---------------------------------------------------------------------------
   tool4d-lsp-stdio-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['tool4d-lsp-stdio'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1859,6 +1933,8 @@ jobs:
   # tool4d-lsp-stdio (4D LSP bridge) - Linux
   # ---------------------------------------------------------------------------
   tool4d-lsp-stdio-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['tool4d-lsp-stdio'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -1940,6 +2016,8 @@ jobs:
   # 4d-catalog-diagram (4D catalog visualiser) - Linux
   # ---------------------------------------------------------------------------
   catalog-diagram-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['catalog-diagram'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -2020,6 +2098,8 @@ jobs:
   # 4d-catalog-diagram (4D catalog visualiser) - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   catalog-diagram-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['catalog-diagram'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -2183,6 +2263,8 @@ jobs:
   # 4d-catalog-diagram (4D catalog visualiser) - Windows
   # ---------------------------------------------------------------------------
   catalog-diagram-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['catalog-diagram'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -2251,6 +2333,8 @@ jobs:
   # fourdform (standalone 4D form PNG renderer) - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   _fourdform-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['fourdform'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -2416,6 +2500,8 @@ jobs:
   # fourdform - Windows (unsigned; bundled Swift/MSVC runtimes)
   # ---------------------------------------------------------------------------
   _fourdform-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['fourdform'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -2479,6 +2565,8 @@ jobs:
   # released binaries are self-contained; iconv comes from glibc.
   # ---------------------------------------------------------------------------
   fmptools-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['fmptools'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -2607,6 +2695,8 @@ jobs:
   # from libSystem. Binaries are signed and notarized like the other tools.
   # ---------------------------------------------------------------------------
   fmptools-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['fmptools'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -2815,6 +2905,8 @@ jobs:
   # with this codebase.
   # ---------------------------------------------------------------------------
   fmptools-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['fmptools'] }}
     runs-on: windows-2022
 
     defaults:
@@ -2922,6 +3014,8 @@ jobs:
   # cross-compile.
   # ---------------------------------------------------------------------------
   jetdb-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['jetdb'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -2982,6 +3076,8 @@ jobs:
   # signed and notarized like the other tools.
   # ---------------------------------------------------------------------------
   jetdb-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['jetdb'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -3131,6 +3227,8 @@ jobs:
   # ships. ARM64 Windows is not built, matching the fmptools coverage.
   # ---------------------------------------------------------------------------
   jetdb-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['jetdb'] }}
     runs-on: windows-2022
 
     steps:
@@ -3186,6 +3284,8 @@ jobs:
   # pins every dependency to the committed Cargo.lock.
   # ---------------------------------------------------------------------------
   dbf2json-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['dbf2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -3234,6 +3334,8 @@ jobs:
   # dbf2json - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   dbf2json-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['dbf2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -3371,6 +3473,8 @@ jobs:
   # dbf2json - Windows x64 (MSVC target, like jetdb; ARM64 Windows not built)
   # ---------------------------------------------------------------------------
   dbf2json-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['dbf2json'] }}
     runs-on: windows-2022
 
     steps:
@@ -3419,6 +3523,8 @@ jobs:
   # pins every dependency to the committed Cargo.lock.
   # ---------------------------------------------------------------------------
   px2json-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['px2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -3467,6 +3573,8 @@ jobs:
   # px2json - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   px2json-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['px2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -3604,6 +3712,8 @@ jobs:
   # px2json - Windows x64 (MSVC target, like jetdb; ARM64 Windows not built)
   # ---------------------------------------------------------------------------
   px2json-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['px2json'] }}
     runs-on: windows-2022
 
     steps:
@@ -3654,6 +3764,8 @@ jobs:
   # Cargo.lock.
   # ---------------------------------------------------------------------------
   sqlite2json-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['sqlite2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -3702,6 +3814,8 @@ jobs:
   # sqlite2json - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   sqlite2json-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['sqlite2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -3839,6 +3953,8 @@ jobs:
   # sqlite2json - Windows x64 (MSVC target, like jetdb; ARM64 Windows not built)
   # ---------------------------------------------------------------------------
   sqlite2json-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['sqlite2json'] }}
     runs-on: windows-2022
 
     steps:
@@ -3888,6 +4004,8 @@ jobs:
   # dependency to the committed Cargo.lock.
   # ---------------------------------------------------------------------------
   tps2json-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['tps2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -3936,6 +4054,8 @@ jobs:
   # tps2json - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   tps2json-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['tps2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -4073,6 +4193,8 @@ jobs:
   # tps2json - Windows x64 (MSVC target, like jetdb; ARM64 Windows not built)
   # ---------------------------------------------------------------------------
   tps2json-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['tps2json'] }}
     runs-on: windows-2022
 
     steps:
@@ -4121,6 +4243,8 @@ jobs:
   # pins every dependency to the committed Cargo.lock.
   # ---------------------------------------------------------------------------
   ixf2json-linux:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['ixf2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -4169,6 +4293,8 @@ jobs:
   # ixf2json - macOS (signed + notarized)
   # ---------------------------------------------------------------------------
   ixf2json-macos:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['ixf2json'] }}
     strategy:
       fail-fast: false
       matrix:
@@ -4306,6 +4432,8 @@ jobs:
   # ixf2json - Windows x64 (MSVC target, like jetdb; ARM64 Windows not built)
   # ---------------------------------------------------------------------------
   ixf2json-windows:
+    needs: [plan]
+    if: ${{ fromJSON(needs.plan.outputs.build)['ixf2json'] }}
     runs-on: windows-2022
 
     steps:
@@ -4347,7 +4475,9 @@ jobs:
           retention-days: 5
 
   release:
+    if: ${{ always() && !cancelled() && needs.plan.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     needs:
+      - plan
       - jq-linux
       - jq-macos
       - jq-windows
@@ -4396,16 +4526,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout release helpers
+        uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install recipe parser
+        run: python -m pip install PyYAML==6.0.3
       - name: Download all artifacts
         uses: actions/download-artifact@v4
         with:
-          path: artifacts
-          merge-multiple: true
+          path: downloads
 
-      - name: Generate archive checksums
+      - name: Assemble and verify complete release inventory
+        run: python .github/scripts/release_reuse.py assemble
+
+      - name: Verify archive checksums
         working-directory: artifacts
         run: |
-          LC_ALL=C sha256sum -- *.tar.xz *.zip > SHA256SUMS
           sha256sum --check SHA256SUMS
           python3 - <<'PY'
           from pathlib import Path
@@ -4431,9 +4569,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
+          target_commitish: ${{ github.sha }}
           name: ${{ inputs.tag }}
           generate_release_notes: true
           files: |
             artifacts/*.tar.xz
             artifacts/*.zip
             artifacts/SHA256SUMS
+            artifacts/BUILD_KEYS.json
