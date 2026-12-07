@@ -22,6 +22,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | Skill | Scope |
 |---|---|
 | [`4dproject`](skills/4dproject/SKILL.md) | The project as a whole: `.4DProject`, version detection, token suffixes, folder layout, `menus.json`, the canonical `.gitignore`, component release tags and Dependency manager version rules, hosted CI release-pipeline failure triage |
+| [`4dcomponents`](skills/4dcomponents/SKILL.md) | Experimental `dependencies-cli` staging and verification of declared components before tool4d or LSP work |
 | [`4dcatalog`](skills/4dcatalog/SKILL.md) | `.4DCatalog` database schema: structure, DTD validation, diagrams |
 | [`4dform`](skills/4dform/SKILL.md) | `.4DForm` JSON: objects, list box defaults, layout geometry and overlap checks, form documentation index, schema validation, quick PNG assessment with `fourdform` (macOS/Windows), then 4D/tool4d captures for a second opinion when needed |
 | [`4dsettings`](skills/4dsettings/SKILL.md) | `.4DSettings` (placeholder) |
@@ -130,7 +131,7 @@ Once mounted:
 ## Third-party tools
 
 The skillset itself is [MIT licensed](LICENSE). The external command-line
-tools it uses are separate projects, pinned as submodules under `vendor/`
+tools it uses are separate projects, generally pinned as submodules under `vendor/`
 and distributed under their own licenses (`dbf2json`, `px2json`,
 `tps2json`, `ixf2json` and `sqlite2json` are the exceptions: they are
 maintained in this repository, under this repository's license):
@@ -148,6 +149,7 @@ maintained in this repository, under this repository's license):
 | `tps2json` | in-tree ([`vendor/tps2json`](https://github.com/miyako/skills/tree/main/vendor/tps2json)) | MIT |
 | `ixf2json` | in-tree ([`vendor/ixf2json`](https://github.com/miyako/skills/tree/main/vendor/ixf2json)) | MIT |
 | `sqlite2json` | in-tree ([`vendor/sqlite2json`](https://github.com/miyako/skills/tree/main/vendor/sqlite2json)) | MIT |
+| `dependencies-cli` | [miyako/dependencies-cli](https://github.com/miyako/dependencies-cli) | MIT |
 
 The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and
@@ -186,6 +188,8 @@ workflow and published as assets of
 [`miyako/skills` releases](https://github.com/miyako/skills/releases).
 The `dist` branch carries skills and installers, not the binaries.
 Updating the skillset does not build or replace installed tools.
+`dependencies-cli` is an exception: its assets are published by its own
+upstream release, not by the skills release.
 
 All macOS release targets use `.github/scripts/notarize.py`: submit once,
 then poll the same submission ID for up to 20 minutes. Failed status

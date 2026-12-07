@@ -51,6 +51,10 @@ On Windows, check for `tools\4dlsp\tool4d-lsp-stdio.exe`.
 
 ## Prerequisites
 
+Before starting the LSP for a project with `dependencies.json`, use
+[4dcomponents](../4dcomponents/SKILL.md) to stage its dependencies.
+Restart an existing LSP session after staging so it loads the components.
+
 `tool4d-lsp-stdio` requires **tool4d** (the headless 4D runtime). It
 searches for tool4d automatically in this order:
 
@@ -482,9 +486,8 @@ via `dependencies.json`.
 > **not** fetch or download anything itself. It assumes the project's
 > components are already present on disk -- fetched out-of-band, or by
 > a prior IDE/VS Code session -- and just tells tool4d to (re)load them.
-> Parsing `dependencies.json`, GitHub/GitLab auth, and actually
-> downloading components are out of scope here and deferred to a future
-> change.
+> Use [4dcomponents](../4dcomponents/SKILL.md) to resolve and download
+> dependencies before starting or reloading the LSP.
 
 ```sh
 tools/4dlsp/tool4d-lsp-stdio install-components --workspace Project/

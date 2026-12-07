@@ -13,9 +13,13 @@ description: >
 This skill provisions the external command-line tools used by the 4D
 development skills.
 
-Tools are distributed as GitHub Release assets from:
+Most tools are distributed as GitHub Release assets from:
 
 `https://github.com/miyako/skills/releases/latest`
+
+`dependencies-cli` is an exception: obtain its assets from
+[`miyako/dependencies-cli`](https://github.com/miyako/dependencies-cli/releases),
+not the skills release.
 
 Currently the release provides platform-specific builds of:
 
@@ -146,6 +150,7 @@ is genuinely needed by more than one skill, install it directly under
 | `tps2json` | `tools/4dtps/` | `4dtps` only; macOS/Linux arm64+x64, Windows x64 |
 | `ixf2json` | `tools/4dixf/` | `4dixf` only; macOS/Linux arm64+x64, Windows x64 |
 | `sqlite2json` | `tools/4dsqlite/` | `4dsqlite` only; macOS/Linux arm64+x64, Windows x64 |
+| `dependencies-cli` | `tools/4dcomponents/` | `4dcomponents`; macOS/Windows, Linux layout experimental |
 
 `4d-language-classic` and `4d-language-oop` are natural-language lookup
 tools for the two 4D language subsets and are consumed together by the
@@ -331,6 +336,49 @@ automatically, or substitute an HTML output for the requested PNG.
 After installation, follow `skills/4dform/SKILL.md` to render a `.4DForm`
 path and verify that the output really is PNG. No 4D/tool4d runtime or
 startup method is needed.
+
+### dependencies-cli provisioning
+
+This tool is published separately from the skills releases. First reuse a
+compatible `tools/4dcomponents/dependencies-cli` (or `.exe`) if it runs.
+Otherwise inspect the latest stable release with
+`gh release view -R miyako/dependencies-cli` and select its exact tag and
+version. Download that release's `SHA256SUMS` and exactly one archive into
+a new temporary directory with `gh release download -R
+miyako/dependencies-cli <tag> -p SHA256SUMS -p <archive> -D <temp-dir>`.
+Do not install when a release, matching asset, or checksum is missing.
+
+The upstream release workflow names archives as follows (`VERSION` is the
+release's Cargo version, without a leading `v`):
+
+| Platform | Archive |
+|---|---|
+| macOS arm64 or x64 | `dependencies-cli_VERSION_macos_universal.zip` |
+| Windows x64 or arm64 | `dependencies-cli_VERSION_windows_x64.zip` or `dependencies-cli_VERSION_windows_arm64.zip` |
+| Linux x64 or arm64 | `dependencies-cli_VERSION_linux_x64.tar.gz` or `dependencies-cli_VERSION_linux_arm64.tar.gz` |
+
+Verify the archive against the matching line in `SHA256SUMS` **before**
+extracting (for example `shasum -a 256 <archive>` on macOS, `sha256sum
+<archive>` on Linux, or `Get-FileHash <archive> -Algorithm SHA256` on
+Windows). Compare the complete digest and exact filename, not just a
+prefix. Extract only the root `dependencies-cli` or `dependencies-cli.exe`
+from the verified archive into `tools/4dcomponents/`, preserving executable
+permissions on Unix; do not overwrite a working installation. Verify
+`--version` and `--help` before use. On macOS do not alter the signed
+binary or bypass Gatekeeper.
+
+If there is no suitable release asset, follow the normal failure policy:
+report the missing asset and stop; never build automatically. If the user
+explicitly requests or approves a source build, clone the upstream repository
+to a temporary directory, check out a specific reviewed commit, and run
+`cargo build --release --locked` there. Copy the resulting
+`target/release/dependencies-cli` (or `.exe`) to the ignored destination
+and verify it as above. A local macOS build is not the notarized upstream
+release. Do not silently use it as a substitute for a signed distribution.
+
+The upstream project currently describes the CLI as experimental and warns
+against production use. Follow [4dcomponents](../4dcomponents/SKILL.md)
+for staging, platform limits, and verification.
 
 ### macOS and Linux
 
@@ -566,6 +614,9 @@ If no release asset matches the current platform and architecture:
 * report the available matching information when possible;
 * stop with a clear error.
 
+The explicit upstream source-build option for `dependencies-cli` is the
+exception described above; it requires user authorization.
+
 If `curl` is unavailable, report the problem rather than silently switching
 to an unrelated package manager.
 
@@ -574,9 +625,10 @@ report the tool as installed.
 
 ## Security
 
-Only download tool assets from the selected skills release,
-including `fourdform`. Its upstream source repository is not an
-alternative download source for this procedure.
+Only download tool assets from the selected skills release, including
+`fourdform`, except for `dependencies-cli`, which comes from its own
+upstream release as described above. The `fourdform` upstream source
+repository is not an alternative download source for this procedure.
 
 Do not execute arbitrary files downloaded from other URLs.
 
@@ -607,6 +659,7 @@ The dependency relationships are:
 4dtps     --> tps2json            --> 4dtools provisions tools/4dtps/tps2json
 4dixf     --> ixf2json            --> 4dtools provisions tools/4dixf/ixf2json
 4dsqlite  --> sqlite2json         --> 4dtools provisions tools/4dsqlite/sqlite2json
+4dcomponents --> dependencies-cli --> 4dtools provisions tools/4dcomponents/dependencies-cli
 ```
 
 The individual 4D skills should concentrate on 4D-specific behavior,
