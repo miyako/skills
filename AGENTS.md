@@ -63,6 +63,11 @@ required tool.
 Do not duplicate tool-download or installation logic in individual 4D
 skills.
 
+Before every tool4d or LSP start, check the target project's
+`Project/Sources/dependencies.json`, including when the project is nested
+inside the repository. If declared dependencies need staging, follow
+[4dcomponents](skills/4dcomponents/SKILL.md) before starting.
+
 The `4dtools` skill currently provisions tools such as:
 
 - `xmllint`

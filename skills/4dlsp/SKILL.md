@@ -51,9 +51,11 @@ On Windows, check for `tools\4dlsp\tool4d-lsp-stdio.exe`.
 
 ## Prerequisites
 
-Before starting the LSP for a project with `dependencies.json`, use
-[4dcomponents](../4dcomponents/SKILL.md) to stage its dependencies.
-Restart an existing LSP session after staging so it loads the components.
+Before every LSP start, check the target project's
+`Project/Sources/dependencies.json` (relative to that project's root, not
+necessarily the repository root). If it declares dependencies that need
+staging, follow [4dcomponents](../4dcomponents/SKILL.md) first. Restart an
+existing LSP session after staging so it loads the components.
 
 `tool4d-lsp-stdio` requires **tool4d** (the headless 4D runtime). It
 searches for tool4d automatically in this order:
