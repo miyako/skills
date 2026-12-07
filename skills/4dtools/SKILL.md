@@ -361,9 +361,11 @@ Verify the archive against the matching line in `SHA256SUMS` **before**
 extracting (for example `shasum -a 256 <archive>` on macOS, `sha256sum
 <archive>` on Linux, or `Get-FileHash <archive> -Algorithm SHA256` on
 Windows). Compare the complete digest and exact filename, not just a
-prefix. Extract only the root `dependencies-cli` or `dependencies-cli.exe`
-from the verified archive into `tools/4dcomponents/`, preserving executable
-permissions on Unix; do not overwrite a working installation. Verify
+prefix. Extract only the executable into `tools/4dcomponents/`: the macOS
+ZIP contains `package/dependencies-cli`; the Windows ZIP contains
+`dependencies-cli.exe` at its root, and the Linux tarball contains
+`dependencies-cli` at its root. Preserve executable permissions on Unix;
+do not overwrite a working installation. Verify
 `--version` and `--help` before use. On macOS do not alter the signed
 binary or bypass Gatekeeper.
 
