@@ -116,6 +116,23 @@ the group is in the name:
 | `demo-*` | Demo repositories | demos shared with attendees |
 | `technote-*` | Technote localisation | technote-localisation repositories only |
 
+### Cross-skill task routes
+
+Many changes cross artifact boundaries. Start at the owning skill, then follow
+the other routes needed by the task; its route table selects its references
+and reading budget.
+
+| Task | Start and follow through |
+|---|---|
+| Design or change form JSON, object properties, events or layout | [4dform route table](skills/4dform/SKILL.md#route-table) selects the form and object references; use [4dform's done-gate](skills/4dform/SKILL.md#definition-of-done) for schema and wiring checks. |
+| Write a form method or object method | [4dform skeleton](skills/4dform/SKILL.md#starting-skeleton) covers file paths, bindings and events; [form method](skills/4dform/SKILL.md#the-form-method) covers its context. Look up code in [4dlang](skills/4dlang/SKILL.md), validate with [4dlsp](skills/4dlsp/SKILL.md), then exercise behavior with [4dcli](skills/4dcli/SKILL.md#automated-testing). |
+| Change a project method or its visibility | [4dmethods](skills/4dmethods/SKILL.md) owns project method attributes, not form/object method wiring; use [4dlang](skills/4dlang/SKILL.md) for syntax and [4dlsp](skills/4dlsp/SKILL.md) for validation. |
+| Look up a 4D command, class member or language pitfall | [4dlang](skills/4dlang/SKILL.md#route-table), then [4dlsp](skills/4dlsp/SKILL.md#validate-command) for changed code. |
+| Validate code, compilation and runtime behavior | [4dlsp](skills/4dlsp/SKILL.md#validate-command) checks changed `.4dm` files; its [compiled-mode limitations](skills/4dlsp/SKILL.md#compiled-mode-errors-the-lsp-does-not-catch) route to a real compile. Use [4dcli](skills/4dcli/SKILL.md#task-router) for compilation, runtime tests or captures; syntax checks alone do not prove behavior. |
+| Pass or construct file paths | [4dlang's path guidance](skills/4dlang/SKILL.md#route-table) covers `File` / `Folder` modes; [4dcli path arguments](skills/4dcli/SKILL.md#path-arguments) covers shell-to-4D boundaries. |
+| Style or localise a form | [4dform](skills/4dform/SKILL.md#route-table) for objects; [4dcss](skills/4dcss/SKILL.md) for themes and stylesheets, [4dlocalise](skills/4dlocalise/SKILL.md) for XLIFF and language behavior, and [4dcli](skills/4dcli/SKILL.md#task-router) for runtime captures. |
+| Create a project or open its first form | [4dproject](skills/4dproject/SKILL.md#route-table) for layout and version; [4dstartup](skills/4dstartup/SKILL.md) for startup/window flow; [4dform](skills/4dform/SKILL.md) for form authoring. |
+
 ### 4D artifacts and tooling
 
 | Task / artifact | Skill | File path |

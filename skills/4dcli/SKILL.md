@@ -43,6 +43,7 @@ Engine".
 
 | Task | Open | Binary |
 |---|---|---|
+| Verify form / object method bindings and events before testing behavior | [4dform done-gate](../4dform/SKILL.md#definition-of-done), then "Automated Testing" | none for wiring checks; `tool4d` or `4D` for runtime |
 | Quickly assess a `.4DForm` visually before requesting a 4D-produced second opinion | `skills/4dform/SKILL.md`, "Visual Assessment: Quick Preview First" | `fourdform` (macOS/Windows; static reference preview, not a native screenshot) |
 | Capture a form to PNG as the Form Editor draws it | "Contracts" -> `project_form_to_image` | `tool4d` |
 | Print a form to PDF with stylesheets applied | "Contracts" -> `print_form_to_file` | `tool4d` |
