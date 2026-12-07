@@ -8,7 +8,8 @@ description: >
   Also covers language pitfalls that compile but misbehave: left-to-right
   operator evaluation, case-insensitive text comparison and the @ wildcard,
   object literal keys and computed-key assignments, Value type / Is number
-  guards and Null, HFS versus POSIX path conventions, number formatting
+  guards and Null, File / Folder path types (platform versus POSIX and 4D
+  filesystem paths), number formatting
   (`String` with a format pattern or a locale decimal separator), `4D.File` /
   `4D.Folder` behaviour, `var`
   inside blocks, Formula and This capture, .call() arguments, 4D.HTTPRequest body
@@ -82,6 +83,12 @@ against the intended runtime, not merely the corpus's R5 compiler.
 |---|---|
 | Looking up a command or class member | this file |
 | Operator precedence, text comparison, literals and computed object-key assignments, Object guards for instance checks, inheritance boundaries, `Value type` / `Is number` guards, Null and process-scoped `var`, path conventions (HFS vs POSIX), `Formula` / `This`, `.call()`, `4D.HTTPRequest`, `4D.SystemWorker`, workers and `Signal.wait()` timeouts, stretched timers, mis-guessed command signatures, number formatting (`String` with a format or locale), Text member access (`Length` vs `.length`), `For each` loop-variable typing, `4D.File` / `4D.Folder` behaviour, `var` placement, tool4d's form-method blind spot, `QUERY BY SQL` / SQL server / 4D SQL dialect (tool4d has no SQL, TLS, quirks) | `references/pitfalls.md` |
+
+For `File()` / `Folder()` path strings, choose the path type by **syntax**, not
+by whether the path refers to a system location: platform-formatted paths
+(such as `Get 4D folder` or `.platformPath`) require `fk platform path`;
+POSIX paths and 4D filesystem paths such as `/DATA/...` use the default
+`fk posix path`. See `references/pitfalls.md` for examples and boundaries.
 
 ## Why one skill, not two
 
