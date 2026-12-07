@@ -36,8 +36,10 @@ Reference: https://developer.4d.com/docs/Admin/cli
 
 ## Task Router
 
-Before running tool4d on a project with `dependencies.json`, follow
-[4dcomponents](../4dcomponents/SKILL.md) to stage its dependencies.
+Before every tool4d start, check the target project's
+`Project/Sources/dependencies.json` (relative to that project's root, not
+necessarily the repository root). If it declares dependencies that need
+staging, follow [4dcomponents](../4dcomponents/SKILL.md) first.
 
 Find the row for what you are trying to do. Open the section it names,
 and use the binary it names. Choosing the wrong binary is a real and

@@ -10,8 +10,9 @@ description: >
 
 ## When and why
 
-Before starting tool4d or its LSP on a project that declares components in
-`Project/Sources/dependencies.json`, check that the dependencies are staged.
+Before every tool4d or LSP start, check the target project's
+`Project/Sources/dependencies.json`. If it declares components, check
+whether they are staged before starting.
 Unlike full 4D or 4D Server, tool4d has no Dependency manager: it loads
 components already in the project's `Components/` folder but does not
 download the declarations. LSP's `install-components` notification only
