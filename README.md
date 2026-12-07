@@ -191,6 +191,26 @@ Updating the skillset does not build or replace installed tools.
 `dependencies-cli` is an exception: its assets are published by its own
 upstream release, not by the skills release.
 
+By default, an Ubuntu planning job reuses unchanged tools from the latest
+previous stable release of this repository. Build keys bind source submodule
+pins (or tracked source trees), the tool's inline build recipes and toolchain
+references, and relevant signing/test helpers. Every archive in a tool's group
+must download successfully and match the previous `SHA256SUMS` before its
+build jobs are skipped, without allocating macOS or Windows runners.
+`xmllint`/`xsltproc` and `fmp2json`/`fmp2sqlite` are paired groups; changing
+any platform recipe rebuilds the whole group on all supported platforms.
+
+Reused archives are transferred unchanged, preserving macOS signatures and
+notarization. Publication checks the complete archive inventory and publishes
+new `SHA256SUMS` and `BUILD_KEYS.json` assets without changing installer asset
+names or checksum format. Missing/incompatible build metadata requires a full
+bootstrap build; missing or corrupt tool archives rebuild that tool instead.
+Select **force_rebuild** when dispatching to rebuild everything, including
+after rotating signing credentials or deliberately refreshing floating
+toolchains and runner images. Build keys track declared inputs, not changes
+to floating package/toolchain contents. Planning and publication still require
+Ubuntu runners and archive downloads.
+
 All macOS release targets use `.github/scripts/notarize.py`: submit once,
 then poll the same submission ID for up to 20 minutes. Failed status
 requests are retried every 15 seconds (each request is capped at two
