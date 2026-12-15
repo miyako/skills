@@ -138,8 +138,17 @@ omit that form from the documentation and say so.
   --user-param=<FormName>:<PageNumber>:<OutputPath.pdf>
 ```
 
-`FORM SCREENSHOT` does **not** apply CSS stylesheets. To verify anything
-driven by a stylesheet, use the print-to-PDF output instead.
+`FORM SCREENSHOT` called with a form name renders the static template and
+does **not** apply CSS stylesheets or the form theme. To verify anything
+driven by a stylesheet, use the print-to-PDF output instead. After
+`FORM LOAD`, `FORM SCREENSHOT($pict)` does resolve stylesheets: measured on
+21 R5 (100233) in headless tool4d, `OBJECT GET COORDINATES` reported the
+CSS height of a button styled under `@media (form-theme: liquid-glass)` and
+`FORM theme` returned `"LiquidGlass"`. The off-screen picture still drew
+the Liquid Glass button bodies **without their labels**, while a full-GUI
+capture (`DIALOG` + `FORM SCREENSHOT` in the form context) showed every
+label. A headless capture verifies stylesheet geometry only; check Liquid
+Glass labels in a full-GUI capture.
 
 `FORM SCREENSHOT` returns a picture with a real alpha channel when the
 window renders in **dark appearance**: the form background comes back

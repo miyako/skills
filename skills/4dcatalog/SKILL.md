@@ -399,6 +399,13 @@ Indexes are defined as top-level elements (siblings of `<table>`, before
 </index>
 ```
 
+Symptom of a missing one: the data file opens, but every save fails with
+`Impossible to check non-indexed field ID in table X for uniqueness`,
+then `The new entity of the "X" dataclass cannot be saved` -- 4D cannot
+enforce `unique="true"` without an index. Seen on 21 R5 (100233) with a
+hand-generated catalog that declared `<primary_key>` but no index; adding
+the index element fixed it.
+
 **Foreign key index:**
 ```xml
 <index kind="regular" unique_keys="false" uuid="{INDEX_UUID}" type="3">

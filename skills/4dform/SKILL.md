@@ -412,7 +412,9 @@ JSON only (stdlib, exit `1` on a finding) and reports:
 * picture-typed list box columns without `"pictureFormat"` (the default
   display truncates -- `objects/listbox.md`);
 * forms without an associated `"menuBar"` while the project's `menus.json`
-  defines bars (`4dproject/references/menus.md`).
+  defines bars (`4dproject/references/menus.md`). `menus.json` comes from
+  `--project DIR`, or else from the `Sources` folder above each form; when
+  neither has one the check is skipped and a `NOTE:` line says so.
 
 ```sh
 python3 skills/4dform/scripts/form_audit.py Project/Sources/Forms/*/form.4DForm \

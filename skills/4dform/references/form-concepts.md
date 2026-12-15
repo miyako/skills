@@ -118,9 +118,20 @@ content stream is just `q Q` -- valid page geometry (`MediaBox`, page count,
 fonts referenced) with nothing drawn, and no error anywhere. Declaring
 `"markerHeader": 0, "markerBody": <detail height>` fixes it (measured on
 21.2 LTS build 21.100691: the same form went from an 889-byte blank PDF to a
-76 KB report). This silently-blank failure mode is easy to misdiagnose as a
+76 KB report; reproduced identically on 21 R5 build 100233). This silently-blank failure mode is easy to misdiagnose as a
 broken host print layer -- check the form's markers before blaming the
 environment, and verify printed output by rendering it, not by file size.
+
+**`Print form` events and area selector.** `Print form` generates only the
+`On Printing Detail` event in the form method, and the `formData` object is
+available there ([Print form](https://developer.4d.com/docs/commands/print-form)).
+A printer form whose method fills its variables in `On Load` prints them
+empty with no error: enable `onPrintingDetail` in the form's `events` and
+test `FORM Event.code=On Printing Detail`. With three parameters the third
+is a print-marker constant (`Form detail` = 0, `Form header` = 200,
+`Form footer` = 100, `Form break0`.. = 300..) -- not a mode flag -- and with
+four, `areaStart`/`areaEnd` in pixels. The function returns the height of
+the printed section, so 0 means nothing printed; still verify the PDF itself.
 
 **But keep the form shorter than the paper.** The print engine does not print
 into the full `MediaBox`: it offsets the form from the page top (measured

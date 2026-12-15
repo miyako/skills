@@ -22,6 +22,11 @@ attributePath comparator value {& | | attributePath comparator value} {order by 
   diacritic-sensitive. `===` / `IS` treats `@` as a literal character.
 * `IN :1` takes a collection value: `query("status IN :1"; ["open"; "new"])`.
 * Booleans in the string are `true` / `false` (lowercase).
+* Filter on a related entity through its key, `query("customer.ID = :1";
+  $customer.ID)`. The value must match the attribute's data type, and an
+  entity object passed against the relation attribute itself
+  (`"customer = :1"; $customer`) is not a documented value: on 21 R5
+  (100233) it raised no error and returned no usable selection.
 
 ## Placeholders
 
