@@ -209,6 +209,19 @@ and to reading properties inside a preemptive process.
   `null` from a CLI envelope: `{"stage": null}`) returns the text `"null"`,
   not `""`. A guard such as `If (String($e.stage)#"")` is always true and
   prints `stage: null`. Test `$e.stage#Null` first. Observed on 21 R5.
+  The formatted variant behaves the same: `String($n; "###,###,##0")` on a
+  Null Real attribute returns `"null"` (measured on tool4d 21R5 100227), so
+  every display-formatted column fed by a nullable numeric needs a `#Null`
+  guard or a `_Fmt_num`-style helper. The two Null shapes differ: reading
+  an attribute *through* a Null entity relation (`$member.plan.planName`
+  with no plan) evaluated to `""`, while `String()` of a Null scalar
+  attribute gave `"null"` — probe before assuming which you have.
+* Ported and JSON-sourced text mixes line endings: `Char(Carriage return)`
+  is CR (13) only, while FileMaker exports and `JSON Parse` text can carry
+  LF (`Char(10)`) or CRLF, so
+  `Replace string($x; Char(Carriage return); " / ")` leaves `Char(10)`
+  behind. Flatten both (two `Replace string` passes) before feeding a
+  single-line display or print field. Measured on tool4d 21R5 (100227).
 * `Is number` is **not** a `Value type` constant. `Value type($x)#Is number`
   compiles, runs and is **always true** (the undefined constant evaluates to
   0 and no type equals 0), so the guard never skips anything. The numeric

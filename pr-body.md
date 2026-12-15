@@ -1,68 +1,23 @@
-Third round of findings from porting the Claris FileMaker sample 「食品ロス管理」 (app 0131) to a 4D 21.2 project, following #154/#156.
-
-## 4dmethods — a project-method file holds exactly one method
-
-Appending helper `Function` blocks after the main body of a `.4dm` project method (the habit that works in class files) creates nothing callable: `tool4d-lsp-stdio check-syntax` reports **0 diagnostics**, but every call aborts at runtime with `[-10508] Project method not found`. Documented with the fix (helpers go in a class or separate files), found in a headless self-test method.
-
-## 4dorda — relation attributes take entities, not PKs; null queries need the literal
-
-- `$item.food := 12` (a longint PK into a relation attribute) passes `check-syntax` — the attribute is type-agnostic to the analyzer — and aborts at runtime with `[1508] Wrong value type passed to the "food" attribute`. Seed-time lookup maps must store entity objects (`$foodIds[$uuid]:=$food`), not `.ID` values.
-- `query("attr = :1"; Null)` matches **nothing** on a nullable FK (0 rows, no error); the null literal must go into the query string: `query("attr = null")`. Verified against a table with 6 null-FK rows out of 34.
+Findings from a second review pass on the FMP_Membership port (Claris FileMaker sample 0094 「会員管理」 → 4D 21 R5 project mode, ORDA + project forms), verified on tool4d 21R5 (build 100227) with headless `Test_all`, `check-syntax`, `Compile project`, boon schema validation and a temporary `_Probe.4dm` runtime oracle. Distributed to the owning skills:
 
 ## 4dlang pitfalls
 
-- **Subscripts obey the left-to-right rule too**: `$dayNames[$d.dayOfWeek-1]` is `($dayNames[$d.dayOfWeek])-1` — error 15 at runtime, 0 diagnostics; and inside an entity-class computed attribute the failure surfaces as the *getter* returning empty, not as a crash at the reading line.
-- **Date objects have no `.dayOfWeek`** — weekday arithmetic is the `Day number` command (1–7, Sunday=1, and **2 for a null date**, so guard nulls first).
-- **`Length(Null)` raises error 59** — a nullable entity attribute needs a `Not($x=Null)` guard before `Length`.
-- **`Folder(fk desktop)`** — the constant is `fk desktop folder`; the wrong name parses as an undefined variable and aborts with `[59] 4D was expecting a text expression`.
-- **Error-handler recursion trigger**: `Last errors` properties (`$e.message`, `$e.method`) can be Null, so concatenating them inside the handler raises error 15 again and re-enters the handler until `-9996 Stack is full`. Guard each property with `Value type(...) = Is text`.
+- `String(Null; "###,###,##0")` returns the literal `"null"`, same as `String(Null)` — every display-formatted column fed by a nullable numeric needs a `#Null` guard. The two Null shapes differ: attribute access *through* a Null entity relation (`$member.plan.planName`) evaluated to `""` while `String()` of a Null scalar gave `"null"`.
+- Ported/JSON text mixes CR/LF/CRLF: `Char(Carriage return)` misses `Char(10)`, so flatten both before single-line display or print fields.
 
-## 4dform property reference
+## 4dorda
 
-- **`style` has no `"default"` value** — schema enum is `regular`/`toolbar`/`bevel`/…/`flat`; the plain look is `"regular"` and Return-key behaviour is the separate `defaultButton: true` property.
-- **A `text` object ignores its `dataSource` entirely** — a static text object bound to `Form.dateLine` renders only its `text` property, on screen and in a printed PDF alike, with no error. Dynamic values need a non-enterable `input` (`enterable:false`, `borderStyle:"none"`, `fill:"none"`). Found when a printed PDF produced bare labels (`登録日:`) with no values.
+- **Attribute drift fails at run time, not compile time**: `$e.createdStamp:=...` on a table without that field raises -10729 while `validate`, `check-syntax` and `Compile project` all stay clean — a newsletter save method passed every gate and would have failed on first use. When a GUI save fails while tests are green, diff written attributes against the catalog.
 
-## Round 4 — the オーダー管理 UI pass (same project, follow-up turns)
+## 4dform
 
-- **4dform property reference / focus**: `focusable: false` is the primary
-  tool for click-does-not-steal-focus (list box keeps arrow keys, `EDIT
-  ITEM` cell protected); `Focus object` is a getter, `GOTO OBJECT(*; name)`
-  the only setter; `OBJECT Get pointer` takes selector constants (`Object
-  named; …`), not the `*`-name form.
-- **4dform screenshot rendering**: a selection made in the same cycle as a
-  list box dataSource reassignment is wiped by the end-of-cycle re-render —
-  defer the re-select one cycle via `CALL FORM`; `LISTBOX GET CELL
-  POSITION` is not proof of a visible highlight; `POST KEY` does not reach
-  a cell editor from a `CALL FORM` helper; assert the visible highlight by
-  row-background pixel diff (dark mode `(30,30,30)` vs `(69,69,69)`).
-- **4dstartup**: `--startup-method` runs in process 1 (the `On Startup`
-  start task queued via `CALL WORKER(1; …)` is starved behind it — call
-  the start method directly); `CALL WORKER(1; …)` from process 1 is a
-  self-queue that never runs before `QUIT 4D`; a `CALL FORM` task is
-  delivered only when the target process goes idle (a `DELAY PROCESS`
-  wait loop starves it — return instead).
-- **4dcli tips**: 4D ignores SIGTERM (`timeout`/`kill -TERM` leave it
-  running — `pkill -9 -f` on the run's unique token); code after `ACCEPT`
-  in an object method never runs; `Form.xxx:=` outside a form context
-  raises 未定義のオブジェクトです.
-- **4dlang pitfalls**: `WRITE PICTURE FILE` silently writes nothing with a
-  raw POSIX path — use `File($path).platformPath`.
-- **4dorda**: `indexOf` is an entity method (`$entity.indexOf($selection)`);
-  `EntitySelection.length` vs the attribute-argument `.count()` overload
-  (LSP flags neither); `reload()` before `save()` on long-held entities;
-  `integrity="reject"` relations refuse `drop()` of a referenced parent at
-  the datastore level even when child rows hold only snapshot columns.
+- `"droppable": true` on an input is a dead key (validates clean, ignored at runtime); the real property is `"dropping"`, and automatic picture drag & drop needs no opt-in.
+- A *wired* object method's body still never runs under `FORM LOAD`/headless tests — keep write logic in project methods the suite can call.
 
-## Round 5 — the hand-off redone (same project)
+## 4dstartup
 
-- **4dorda**: entity selections are shareable by default — `.add()` on a
-  `query()`/`all()` result raises 1637; build list-backing selections with
-  `.copy()` and grow them in place (`.or()` reassigns the dataSource and
-  re-triggers the wipe).
-- **4dform screenshot-rendering**: appended rows need TWO deferred cycles —
-  binding+sync at N+1 (paints nothing; `LISTBOX SELECT ROW` here writes
-  Null back through currentItemSource), row select at N+2; the selected-row
-  background is `(70,70,70)` with `(69,69,69)` anti-aliasing.
-- **4dform property-reference / formData**: the form class instance passed
-  to DIALOG carries results back on itself (`$form.createdOrder`) — no host
-  object needed.
+- Derived lists/counts must be rebuilt at **each** `DIALOG(...; *)` return point, not only at load — plan member counts were stale after member edits.
+
+## 4dlsp
+
+- New "Runtime semantics the compiler cannot check" note: the temporary `_Probe.4dm` + `--startup-method` + `--create-data` headless run as a cheap oracle for Null semantics the compiler cannot settle.

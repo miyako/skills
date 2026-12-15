@@ -302,7 +302,10 @@ all -- it is simply never called, so the form appears to load correctly and
 does nothing. Neither schema validation, `validate`/`check-syntax`, nor a
 headless self-test that calls the form's class directly can see it (observed:
 a form whose buttons all did nothing while every headless check passed).
-Only a GUI click or this check does.
+Only a GUI click or this check does. The same blind spot covers a *wired*
+object method's body: `FORM LOAD` never runs the click path, so write logic
+that must be tested belongs in project methods the suite can call, not only
+in `ObjectMethods/*.4dm`.
 
 **A fourth check is cheap and worth adding when 4D is available:** have a
 `tool4d` startup method call `FORM LOAD(<form name>; *)` inside `Try`. It
@@ -338,7 +341,11 @@ reference file, you are inventing it -- do not write it. A real-world
 example: `"fontColor"` on a text object sounds right, validates clean
 against the schema, and is silently ignored -- the text colour property
 is `stroke` (Font/Line Color), which is also what the Form Editor
-writes.
+writes. A second measured instance: `"droppable": true` on an `input` —
+the real property is `"dropping"` (`"none"` / `"automatic"` / `"custom"`),
+and automatic drag & drop (including picture drops into a picture input)
+needs no key at all; the dead key validated clean and did nothing.
+Measured on tool4d 21R5 (100227).
 
 Do not add `additionalProperties: false` to the schema to close this gap.
 `AGENTS.md` forbids modifying a schema to change what passes, and the

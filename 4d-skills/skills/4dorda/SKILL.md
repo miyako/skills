@@ -233,6 +233,15 @@ plain `ds.X.all().drop()` calls and assert emptiness afterwards
   another process holds the lock. Call `.unlock()` as many times as
   `.lock()`; a lock is also released when no reference to the entity remains
   in memory.
+* **Attribute drift fails at run time, not compile time.** Assigning an
+  attribute the dataclass does not have (`$e.createdStamp:=Current date`
+  on a table without that field) raises `[-10729] Unknown member method`
+  — and `validate`, `check-syntax` and `Compile project` all report
+  clean. Measured on tool4d 21R5 (100227): a form save method writing
+  stamp attributes to a table that lacked them passed every gate, then
+  failed on the first user save. When a save "mysteriously" fails in the
+  GUI while tests are green, diff the attributes the method writes
+  against the catalog.
 * **Dropping a 1-to-N relation's children stales the parent's stamp.**
   After `$parent.childSelection.drop()` the parent entity object in memory
   no longer matches the table (its optimistic-lock stamp has advanced), so

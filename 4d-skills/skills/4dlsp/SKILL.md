@@ -392,6 +392,18 @@ but fail `Compile project` with タイプが一致しません. Validate the gat
 itself with a negative control (reintroduce a known-bad line, expect
 `success: false`) before trusting clean results.
 
+### Runtime semantics the compiler cannot check
+
+`validate`, `check-syntax` and `Compile project` cannot answer semantic
+questions — what `String(Null; "###,###,##0")` returns (`"null"`, measured
+on tool4d 21R5 100227), whether attribute access through a Null entity
+relation yields `""` or raises, and similar. The cheap oracle is a
+temporary project method run headless: `_Probe.4dm` under
+`Project/Sources/Methods/`, launched with `--startup-method=_Probe` on a
+scratch `--create-data` file, logging through `LOG EVENT` (the tool4d
+invocation is covered by `skills/4dcli/SKILL.md`), then deleted before
+delivering. One run settles what documentation arguments cannot.
+
 ## Diagnostics scope
 
 `--diagnostics-scope <document|workspace>` controls how much of the

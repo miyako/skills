@@ -162,6 +162,16 @@ End if
 * The object method only runs if the object in `form.4DForm` has
   `"method": "ObjectMethods/<name>.4dm"` and `"events": ["onClick"]`.
 
+## Rebuild derived state after the dialog returns
+
+`DIALOG(...; *)` returns control to the caller when the user closes the
+form — after edits, not just on open. Every list, count or summary built
+from mutable data must be rebuilt at **each** return point (button,
+double-click, delete), not only at load: a member-count column fed once
+at `On Load` stays stale after any edit until the window is reopened.
+Measured on tool4d 21R5 (100227): plan member counts computed on launcher
+load were stale after editing a member's plan.
+
 ## A second window, and why `CALL WORKER` breaks it
 
 The start method's `CALL WORKER(1; Current method name; {})` is for taking
