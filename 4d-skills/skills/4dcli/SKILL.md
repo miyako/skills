@@ -717,6 +717,15 @@ workflows, use `4D` **without** `--headless`. Under tool4d, `ALERT`,
 continues with `OK`=0 (see "Dialog commands under tool4d are forbidden, not
 skipped").
 
+Under tool4d the window commands are processed but no real OS windows are
+hosted: `WINDOW LIST` can stay empty after `Open form window`,
+`Get window title` returns `""`, and `DIALOG` returns immediately even
+without `*`. Window-title singleton guards, window raising,
+cross-window `CALL FORM`, and blocking-dialog return values therefore
+cannot be verified there. Exercise that choreography in the full 4D GUI,
+or keep headless suites on the logic layer (`skills/4dstartup/SKILL.md`,
+"Reuse and Notify Windows"). Measured on tool4d 21 R5 BETA (100227).
+
 ## Automated Testing
 
 ```bash

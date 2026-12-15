@@ -399,6 +399,13 @@ Indexes are defined as top-level elements (siblings of `<table>`, before
 </index>
 ```
 
+The `<primary_key>` declaration alone is not enough. A catalog with a PK
+but no matching `<index>` can open and then have IndexManager log
+`Index on <Table>.<field> has been deleted`, dropping the auto-created PK
+index that `ds.Table.get(id)` and relations rely on. Ship the explicit
+index for every table that needs ORDA or journaling. Measured on tool4d
+21 R5 BETA (100227).
+
 **Foreign key index:**
 ```xml
 <index kind="regular" unique_keys="false" uuid="{INDEX_UUID}" type="3">
@@ -407,6 +414,13 @@ Indexes are defined as top-level elements (siblings of `<table>`, before
   </field_ref>
 </index>
 ```
+
+Use `unique_keys="true"` for business keys where duplicates are
+meaningless, such as queue numbers or external identifiers. A plain
+B-tree can allow silent duplicates; a unique index turns a would-be
+corrupt row into a loud `save()` failure. Tighten an existing table only
+after checking it is empty or already clean, because the index rebuild
+fails on existing duplicates. Measured on tool4d 21 R5 BETA (100227).
 
 **Keyword index (for text search):**
 ```xml

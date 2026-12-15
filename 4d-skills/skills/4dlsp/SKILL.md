@@ -359,6 +359,12 @@ for code the IDE check flagged --
   the IDE check / `Compile project` flag each use while `check-syntax`
   reports 0 diagnostics (21.2 LTS 100695). Declare
   every local explicitly, including loop variables and temporaries.
+* A missing `var` declaration in a **project method** can pass `validate`,
+  `check-syntax` and an interpreted run, then fail `Compile project` with
+  `The variable $X has not been explicitly declared`. Measured on tool4d
+  21 R5 BETA (100227): a headless test assigning `$entity:=...` ran fine
+  until the compiled-mode gate went red. Keep `Compile project` in the
+  verification sequence for this class of error.
 
 After an IDE Check Syntax (or before delivering), read
 `Data/Logs/<project>_errors.xml` as well: the LSP diagnostics alone can

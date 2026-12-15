@@ -346,6 +346,10 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   21.2 LTS (100695): a form bound to a computed attribute that calls
   `Num(Null)` does not crash -- it raises a modal error dialog that
   blocks the GUI session indefinitely under `ui_shot`-style automation.
+* `Num("")` and `Num("abc")` both return `0` without an error, so blank or
+  non-numeric Text becomes a valid-looking number. When `0` is meaningful
+  and blank means "no value", test `Trim($text)=""` and validate the text
+  before converting. Measured on tool4d 21 R5 BETA (100227).
 * `Date("YYYY-MM-DD")` is not a valid constructor: the text must use
   `/` separators (`Date("2024/01/31")` parses) or be built from numeric
   components `Date(2024; 1; 31)`. `Date+Time` does not combine a date

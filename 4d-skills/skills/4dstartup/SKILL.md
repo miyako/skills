@@ -44,6 +44,10 @@ DIALOG("Main"; $data)
 CLOSE WINDOW($window)
 ```
 
+`CLOSE WINDOW($window)` is safe even when the user already closed the
+window: on 21 R5 it is a no-op, not an error. Measured on tool4d 21 R5
+BETA (100227).
+
 Use a window type appropriate to the form. `Open form window` documents
 the available window types and options.
 
@@ -64,6 +68,14 @@ DIALOG("Main"; $data; *)
 
 Do not add `CLOSE WINDOW` after this non-blocking call unless the
 application intentionally closes the window through a separate action.
+
+Because `DIALOG(...; *)` returns immediately, code after it cannot wait
+for the form's accept/cancel result or for `$data` fields the form sets
+later. A startup launcher or home gate that must branch on the user's
+choice needs the blocking form above: close the window, then inspect
+`$data` or `OK` before opening the next screen. Putting the transition
+after `DIALOG(...; *)` makes it dead code. Reserve the non-blocking form
+for a persistent window whose lifecycle the form owns.
 
 ## Pass Data to a Form
 
@@ -89,6 +101,28 @@ When opening another form from a user action, choose whether the current
 dialog should close or remain available, then implement the matching
 standard action and window flow. Verify the form and event wiring in
 `4dform`.
+
+## Reuse and Notify Windows
+
+When a start or menu method can run while its window is already open,
+find the window with `WINDOW LIST` and match both
+`Window process($window)=Current process` and `Get window title($window)`
+against a title set explicitly with `SET WINDOW TITLE` after
+`Open form window`. Do not rely on the form's `windowTitle`: it can differ
+between the GUI and other environments. On a match, queue the window's
+refresh with `CALL FORM($window; Formula(RefreshMethod))` before raising
+it, or the reused window can show stale data.
+
+`CALL FORM` to a window that has since closed errors. Keep the window
+reference in the callee's form data (for example `$data.manageWin`) and
+test membership in `WINDOW LIST` before every callback. Mutations made in
+one window do not reach sibling windows automatically: after changing
+shared data, scan `WINDOW LIST` for the sibling title and `CALL FORM` its
+refresh method. When a refresh rebuilds a bound collection
+(`Form.rows:=...`), reassign `Form.selected` to the matching new row or
+the user's selection silently disappears; the list-box details are in
+`skills/4dform/references/objects/listbox.md`. Measured on tool4d 21 R5
+BETA (100227).
 
 ## Checklist
 

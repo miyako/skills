@@ -106,6 +106,12 @@ var $status : Object:=$new.save()
   `checkSyntax` pass reports no diagnostic for it (measured on 21.2 LTS
   build 21.100691). `tool4d-lsp-stdio validate` does flag it (warning 550.2; see
   `skills/4dlang/references/pitfalls.md`, `ds.<Dataclass>.first()`).
+* An entity selection has no guaranteed order unless `orderBy` (or an
+  `order by` query clause) supplies one. `.first()` / `.last()` on
+  `ds.Table.all()` or an unordered `query()` return whatever storage order
+  happens to be; for "latest", "oldest" or a numeric maximum use
+  `orderBy(...)` or compute the maximum explicitly. Measured on tool4d
+  21 R5 BETA (100227).
 * Counting: a DataClass has **`getCount()`**, not `.count()` (-10729 at
   runtime; `skills/4dlang/references/pitfalls.md`, `dataClass.count()` row).
   On an entity selection, `.length` is the number of entities, while

@@ -80,6 +80,12 @@ $sel:=ds.Employee.query("salary > :1 order by lastName asc, firstName asc"; $min
 
 Several keys are separated by commas; the default direction is ascending.
 
+`order by` on a Text attribute is lexicographic. Zero-padded numeric text
+sorts correctly only while every value has the same width: once a
+four-digit value appears, `"999" > "1000"`. For numeric ordering, store a
+Numeric attribute or scan `Num(attr)` for the maximum instead of trusting
+text order. Measured on tool4d 21 R5 BETA (100227).
+
 ## Relation Attributes in Queries
 
 Attribute paths may traverse ORDA relation attributes without joins:
