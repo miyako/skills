@@ -217,6 +217,18 @@ error names a table, not the mistake. Wipe tables in a seed/test method with
 plain `ds.X.all().drop()` calls and assert emptiness afterwards
 (`ds.X.all().length=0`). Measured on 21.2 LTS (100695).
 
+* **Status fields besides `success` can be Null.** When logging a failed
+  `.save()`, `$status.errorMessage` can be Null; concatenating it into a log
+  line raises error 15 and hides the original failure. Check
+  `Not($status.success)` first, log `String($status.errorCode)` only (or
+  guard `#Null` before concatenating), and format Booleans explicitly.
+  Measured on 21 R5 (100235).
+* **Sequential numbers need a unique index and a retry loop.** `Max+1`
+  computed from a selection is not atomic: two saves can choose the same
+  number, and with a unique index the loser's `.save()` fails. Wrap issue in
+  a short retry loop that recomputes the next number and treat a final
+  failure as an error (do not return an empty string as a valid number).
+  Measured on 21 R5 (100235).
 * **Entity selections are shareable (non-alterable) by default**: the
   selections `query()` / `all()` / a relation return refuse in-place edits —
   `.add()` raises `1637 このエンティティセレクションは変更できません` (This

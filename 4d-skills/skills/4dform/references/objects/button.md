@@ -268,6 +268,17 @@ Only applicable when `style` is `"custom"`:
 | `customBorderY` | Vertical internal margin (pixels) |
 | `customOffset` | Icon offset (pixels) |
 
+**Custom background picture rendering.** On 21 R5 (100235), a
+`style:"custom"` button with `customBackgroundPicture` rendered its image
+cropped, offset and mis-scaled in real 4D even though the static
+`fourdform` preview looked correct. When artwork or a logo must sit at an
+exact position, place a static `picture` object (`"type": "picture"`,
+`"pictureFormat": "scaled"`, same rect) underneath an invisible `button`
+(`"display": false`, `"focusable": false`, same rect, `onClick` method)
+as the click target. Verify with a runtime capture
+(`dialog_screenshot` / `dialog_screenshot_with_data`), not only a static
+preview.
+
 ### Coloured buttons (21 R5)
 
 21 R5 can colour a button's background and border. The colours apply only

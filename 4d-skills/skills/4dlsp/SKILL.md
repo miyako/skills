@@ -158,6 +158,13 @@ expected line). Run a negative control through the same batch before
 trusting a clean result; if the control also comes back clean, fix the
 project path, not the code.
 
+**Relative file arguments need a reliable workspace anchor.** If relative
+`--project` or `.4dm` arguments report `file not found` even though the
+paths exist (seen with nested or wrapper project layouts), pass an absolute
+`--project` path and absolute `.4dm` paths instead of relying on workspace
+auto-detection. Re-run a known-good file with the same arguments to confirm
+the anchor actually resolved before trusting per-file diagnostics.
+
 ### Multiple files
 
 Pass multiple file paths to validate them all in one session:

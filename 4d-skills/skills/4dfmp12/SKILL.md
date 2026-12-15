@@ -200,6 +200,12 @@ When porting a FileMaker solution to 4D:
    100695).
    Generated catalogs also need `never_null` on their fields, or blank seeded
    text reads back as Null (`skills/4dcatalog/SKILL.md`).
+   Do not trim whitespace while copying: multi-line comments may contain
+   embedded line feeds and trailing full-width spaces (U+3000) are part of
+   the source text. Because seed code usually runs only when the table is
+   empty, verify seed fidelity on a fresh data file (`--data ... --create-data`)
+   and assert the exact strings in a test; an existing `Data/` file keeps
+   the old seed.
 5. Check the dump's dates against the port's "today-relative" screens. A
    sample authored years earlier seeds today-based screens (a day-detail
    view that opens on the current date, a month calendar) empty and makes
