@@ -359,6 +359,11 @@ for code the IDE check flagged --
   the IDE check / `Compile project` flag each use while `check-syntax`
   reports 0 diagnostics (21.2 LTS 100695). Declare
   every local explicitly, including loop variables and temporaries.
+* the same in **project methods** on 21 R5 (100233): an undeclared
+  `For each` loop variable (one *The variable $ROW has not been explicitly
+  declared* error per use) and a process variable assigned without a
+  `var` line (`vticketNo:=$number`) both passed `check-syntax` and failed
+  `Compile project`.
 
 After an IDE Check Syntax (or before delivering), read
 `Data/Logs/<project>_errors.xml` as well: the LSP diagnostics alone can

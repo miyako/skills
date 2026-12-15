@@ -1268,9 +1268,12 @@ not speculation:
   the literal text `Form.myText`. The capture is correct; the
   expectation was wrong. Use `dialog_screenshot` when you need the
   runtime appearance.
-* **Wrong styling.** `FORM SCREENSHOT` does not apply CSS stylesheets;
-  printing to PDF does. A PNG that disagrees with the stylesheet is the
-  expected result of that path, not a defect.
+* **Wrong styling.** `FORM SCREENSHOT` with a form name (the static
+  template) does not apply CSS stylesheets; printing to PDF does. After
+  `FORM LOAD`, the picture form (`FORM SCREENSHOT($pict)`) does resolve the
+  stylesheet geometry (see
+  `skills/4dform/references/screenshot-rendering.md`). A PNG that disagrees
+  with the stylesheet is the expected result of that path, not a defect.
 * **Wrong page.** A page number beyond the form's page count is clamped
   to the last page, and a page below `1` is clamped to `1`. Clamping is
   silent: you get a valid capture of a page you did not ask for. Confirm
@@ -2065,6 +2068,12 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   A timed-out or killed tool4d can keep the project locked and the next
   run waits silently; before a retry `pkill -9 -f` only a pattern matched
   on the project path, never a bare `tool4d`. Measured on 21.2 LTS (100695).
+  Where the shell may not allocate a pty (some agent sandboxes), `script`
+  itself fails with `script: openpty: Operation not permitted` before
+  tool4d starts. Then run tool4d directly under `timeout` with stdout and
+  stderr redirected to a file, and end the startup method with an
+  unconditional `QUIT 4D` so termination does not depend on the tty
+  (21 R5 100233).
 * `Application info.headless`: branch behavior on it, for example logging
   to stdout when headless and showing UI otherwise.
 * Output format: JSON is easiest to parse; use `JSON Stringify($obj; *)`

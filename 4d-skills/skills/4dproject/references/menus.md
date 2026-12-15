@@ -104,6 +104,28 @@ The robust wiring is both halves:
 `skills/4dform/scripts/form_audit.py` flags forms without `"menuBar"` when
 the project's `menus.json` defines bars.
 
+Three things that make a correctly associated bar look broken (measured on
+21 R5 100233, macOS, project opened in 4D):
+
+* **Menus run only when the process is idle.** A menu item's method and
+  `On Menu Selected` are dispatched from the process's event loop. While
+  the startup method is still running after `DIALOG(...; *)` (for example
+  a `DELAY PROCESS` poll loop), clicks on the bar do nothing; once the
+  method ends and the process idles in the dialog, the same click runs the
+  item. The same rule as for `CALL FORM` callbacks
+  (`skills/4dcli/SKILL.md`).
+* **The Design environment has its own bar.** Custom menu bars belong to
+  the Application environment
+  ([Menu bar features](https://developer.4d.com/docs/Menus/bars)); with the
+  Design/Explorer window frontmost, 4D shows its design bar and the
+  form's bar disappears. Test menus with *Test Application*.
+* **`Get menu bar reference` does not see the form's bar.** It returns
+  the bar of the current (or given) process
+  ([Get menu bar reference](https://developer.4d.com/docs/commands/get-menu-bar-reference));
+  with no `SET MENU BAR` call it returned `""` in the form's process while
+  the form's bar was on screen. Do not use it to check the association;
+  check the form JSON (`form_audit.py`).
+
 ## Audit procedure
 
 1. Scan `menus.json` for items with a `"method"` property.
