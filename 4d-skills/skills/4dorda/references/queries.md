@@ -98,6 +98,12 @@ Attribute paths may traverse ORDA relation attributes without joins:
   `orderOrderDetails.product.productCode = :1 and
   orderOrderDetails{2}.product.productCode = :2` returns orders having one
   line with product A and (possibly a different) line with product B.
+* **Binding an entity to a relation-path criterion matches nothing.**
+  `$sel.query("customer = :1"; $customerEntity)` returns a Null/empty
+  selection silently instead of matching the related entity. Compare the
+  key attribute instead:
+  `$sel.query("customer.ID = :1"; $customerEntity.ID)`. Measured on 21 R5
+  (100233).
 
 Two more comparators worth knowing: `IN :1` takes a Collection value
 (`query("statusId IN :1"; New collection(0;1))`), and `%` is *contains

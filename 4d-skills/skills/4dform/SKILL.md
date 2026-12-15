@@ -264,7 +264,9 @@ DIALOG("Main"; {}; *)
 ### Resizable list forms
 
 For a list-based form, fix the width and let the height vary when the columns
-already fill the width:
+already fill the width. `windowSizingX`/`windowSizingY` only size the window
+frame: a `"variable"` axis leaves every object at its declared size and
+position unless each object carries a `sizingX`/`sizingY` anchor.
 
 ```json
 "windowSizingX": "fixed",
@@ -752,8 +754,11 @@ render a *plausible-looking but empty* form with **no error anywhere** —
 the canonical case is a list box without `"listboxType": "collection"`:
 schema validation passes, `FORM GET OBJECTS` finds the object, `On Load`
 assigns the entity selection, and the list still draws only headers and
-grid lines. Measure **ink density** (share of dark pixels) inside the
-object's area on the flattened screenshot and compare against an empty
+grid lines. An `On Load` prep that aborts silently because a generated
+`dataSource` names an attribute missing from the catalog leaves the same
+empty form (`skills/4dorda/SKILL.md`). Measure **ink density** (share of dark
+pixels) inside the object's area on the flattened screenshot and compare
+against an empty
 control region; a populated list has clearly more ink than the margin.
 This catches the class of defects that every other gate — schema
 validation, object-name checks, headless data tests — passes, and it works

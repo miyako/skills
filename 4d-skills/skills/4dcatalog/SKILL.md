@@ -576,6 +576,15 @@ Do NOT change the `uuid` when renaming.
 
 After any modification, validate the resulting file against the DTD.
 
+### Data files after a catalog change
+
+A catalog change invalidates existing `.4DD` data files: data files carry
+indexes tied to the catalog's field IDs, so the next open removes those
+indexes and later saves fail with `Impossible to check non-indexed field ID …
+for uniqueness`. Delete the existing data file after changing the catalog
+and recreate it (IDE, or `--create-data` on a headless run) instead of
+debugging the save error; regenerate seed data for the new schema.
+
 ## Visualizing a catalog
 
 When the user asks to see, diagram, chart, map, or explore a catalog's schema

@@ -65,6 +65,12 @@ var $status : Object:=$new.save()
 
 * Dataclass, attribute and relation names come from the catalog and are
   case-sensitive in code (`ds.Employee.lastName`).
+* Assigning an attribute that is not in the catalog reads back as Null but
+  aborts the running method at runtime when written. A form `On Load` prep
+  that stops on such a line (a typo or a generated form `dataSource` that
+  drifted from the catalog) leaves its bound list box empty with no error in
+  a headless run; audit form `dataSource` names and entity assignments
+  against the catalog before runtime tests. Measured on 21 R5 (100233).
 * A table is visible to ORDA only if it has a single-field primary key
   (`skills/4dcatalog/SKILL.md`).
 * Navigate relations instead of querying foreign keys:

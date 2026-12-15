@@ -565,6 +565,25 @@ recreates it): point `--data` at the wanted path and add `--create-data`, and
 tool4d creates the data file before running the startup method. Measured on
 21 R5 (100189).
 
+**`--startup-method` runs alongside `On Startup`.** Without
+`--skip-onstartup`, both execute **concurrently in the same process**, not
+one after the other. If both entry points call a seeder or initializer that
+checks `getCount()=0` and saves entities at the end, each sees an empty
+datastore and both insert the data, doubling every table. Pass
+`--skip-onstartup` on test runs that do not need the production startup, or
+guard the check-and-seed with a process-local semaphore:
+
+```4d
+If (Semaphore("seed")=0)
+    // check-and-seed
+    CLEAR SEMAPHORE("seed")
+End if
+```
+
+Local semaphores coordinate two entry points in one process; they are
+**not** shared across separate tool4d applications (verified with two
+concurrent processes). Measured on 21 R5 (100233).
+
 The CLI parser rejects macOS app-style flags: passing
 `-AppleInterfaceStyle Light` to the `4D` binary fails with
 `error: unknown option 'A'` (verified 21 R5 build 100189), and there is no

@@ -206,7 +206,13 @@ When porting a FileMaker solution to 4D:
    overdue lists either empty or all-inclusive. Shift every seeded date by
    one offset — `Current date - SeedAnchorDate()`, the anchor being a
    meaningful source date — so the demo is live on first launch, and assert
-   the shifted counterpart in the port's seed test.
+   the shifted counterpart in the port's seed test. For month-anchored
+   screens (a calendar grid, a month schedule, anything showing the current
+   month), align the anchor's **month** instead:
+   `(Current date-(Day of(Current date)-1))-$anchor`; an offset computed from
+   `Current date` can push most of the anchor month's records into the
+   previous month and leave the current grid sparse. Measured on 21 R5
+   (100233).
 6. When the source stores **Web Viewer content in a field**, the field
    value is usually the *whole* `data:` URL, prefix included
    (`data:text/html,…<!DOCTYPE html>…`), not the page source. Keep the
