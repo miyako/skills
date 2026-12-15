@@ -155,6 +155,9 @@ The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and
 [SQLite](https://sqlite.org/copyright.html) (public domain). See each
 submodule's `LICENSE`, `COPYING` or `Copyright` file for the full terms.
+The `boon`, `jq`, `xmllint`, `xsltproc`, `fmp2json` and `fmp2sqlite`
+release archives ship these license files under `licenses/<tool>/`, next
+to the executable.
 The released `dbf2json` binaries statically include the Rust crates
 pinned in `vendor/dbf2json/Cargo.lock`, among them
 [dbase](https://crates.io/crates/dbase) (MIT),
