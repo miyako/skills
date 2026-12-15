@@ -278,6 +278,9 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   `null` from a CLI envelope: `{"stage": null}`) returns the text `"null"`,
   not `""`. A guard such as `If (String($e.stage)#"")` is always true and
   prints `stage: null`. Test `$e.stage#Null` first. Observed on 21 R5.
+  A display picture does not help: `String($n; "###,###,##0")` on a Null
+  attribute also returns `"null"` (21 R5 100227), so guard every
+  formatted column fed by a nullable number.
 * `Is number` is **not** a `Value type` constant. The undefined constant
   evaluates to 0 and no type code equals 0, so `Value type($x)#Is number` is
   **always true** and `Value type($x)=Is number` is **always false** — the
@@ -360,6 +363,12 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   21.2 LTS (100695): a form bound to a computed attribute that calls
   `Num(Null)` does not crash -- it raises a modal error dialog that
   blocks the GUI session indefinitely under `ui_shot`-style automation.
+* `Num` of text without digits returns **0**, not an error: "if expression
+  consists only of one or more alphabetic characters, Num returns a zero"
+  and letters mixed with digits are ignored (`Num("a1b2c3")` = 123)
+  ([Num](https://developer.4d.com/docs/commands/num)); `Num("")` is 0 as
+  well (21 R5). A blank cell and a real zero are indistinguishable after
+  conversion: test `Trim($text)=""` (and validate the text) first.
 * `Date("YYYY-MM-DD")` is not a valid constructor: the text must use
   `/` separators (`Date("2024/01/31")` parses) or be built from numeric
   components `Date(2024; 1; 31)`. `Date+Time` does not combine a date
@@ -553,6 +562,10 @@ https://developer.4d.com/docs/Develop/processes
 
 ## Timers, Ticks and Background Windows
 
+* `SET TIMER` takes **ticks** (1/60 s), not seconds or milliseconds
+  ([SET TIMER](https://developer.4d.com/docs/commands/set-timer)):
+  `SET TIMER(5)` fires about 12 times a second; a 5-second refresh is
+  `SET TIMER(60*5)`.
 * macOS App Nap stretches timers in an unattended application: a
   `SET TIMER(1000)` window was measured updating roughly every 16 s, and
   `DELAY PROCESS` ticks stretch the same way. Never derive correctness from a
@@ -668,7 +681,7 @@ https://developer.4d.com/docs/Develop/processes
 | `String(value)` and the locale | Single-argument `String` uses the host decimal separator, so a comma-decimal system emits `41,313` — fatal in a JSON number or an SVG coordinate. Normalise the separator before writing structured text. |
 | `String(value; format; separator)` | Not an overload: the third argument is not a decimal-separator argument, and this call fails compilation with `At least one parameter type does not match the prototype(s) of the function "String"` plus `Invalid constant type : Alphanumeric`. |
 | `String(n; "&x")` | Already returns the `0x` prefix, zero-padded to four digits: `String(81; "&x")` is `0x0051`. Prepending `"0x"` yourself prints `0x0x0051`. Measured on 21 R5 (100175). |
-| `String(n; "#,##0")` | Every `#` group of a thousands-separator picture must have **three** digits: `"###,##0"` and `"###,###,##0"` format every magnitude correctly, but `"#,##0"` returns `<<<<<` once the value reaches 10,000 (`2,300` still formats, `25,300` does not). The same pictures in a form object's `numberFormat` property fail the same way on screen. Found by extracting the text of a printed PDF with PDFKit (`doc.page(at:i)?.string`) after the on-screen version showed `<<<<<`; confirmed with a headless probe over candidate pictures. Measured on tool4d 21.2 (100691). |
+| `String(n; "#,##0")` | Every `#` group of a thousands-separator picture must have **three** digits: `"###,##0"` and `"###,###,##0"` format every magnitude correctly, but `"#,##0"` returns `<<<<<` once the value reaches 10,000 (`2,300` still formats, `25,300` does not). A picture never widens: it needs a placeholder for every digit of the largest value, so `"###,##0.##"` overflows at 1,000,000 and `String(1001; "000")` returns `"<<<"` (21 R5 100233); zero-pad by hand when values can outgrow the width. The same pictures in a form object's `numberFormat` property fail the same way on screen. Found by extracting the text of a printed PDF with PDFKit (`doc.page(at:i)?.string`) after the on-screen version showed `<<<<<`; confirmed with a headless probe over candidate pictures. Measured on tool4d 21.2 (100691). |
 | `Print form(form; formData)` on a plain form | Without a marker pair the command prints only the area between the form's Header and Detail **marker lines** — on an ordinary form (no print markers) that area is empty and the print job produces a blank page (a 32-byte PDF). Print the whole form with the section syntax: `Print form(form; formData; 0; formHeight)` (areaStart/areaEnd in pixels). Inside `OPEN PRINTING JOB` do **not** end with `PAGE BREAK` — `CLOSE PRINTING JOB` prints the last page, and an extra break adds a blank one. The PDF destination itself works headless: `SET PRINT OPTION(Destination option; 3; $path)` + `OPEN PRINTING JOB` in tool4d writes a real PDF with no printer attached. **But with a data file open** (`--data x.4DD`) the `OPEN PRINTING JOB`/`CLOSE PRINTING JOB` pair truncated the destination PDF to its 32-byte header on 21.2 LTS (100694), with no error; the jobless pattern (`SET PRINT OPTION`, `FORM LOAD`, `Print form`, `FORM UNLOAD`, no explicit job) wrote a complete file with the data file open too — the file is flushed when the process exits, so check its size after tool4d returns, not inside the method. Measured on tool4d 21.2 (100691, 100694). |
 | `Select document(...)` as a statement | It is a **function** (signature `Select document(...) : Text`): always assign the result; a bare statement call is wrong. |
 | `Select document(...)` result | Returns Text, not a number: `Value type($r)=Is real` is never true and silently skips the whole branch. The text is empty on Cancel, so use `If ((OK=1) & ($r#""))`; it is the file **name** only, so build the `File` from `DOCUMENT` as described in the path section above. With multiple selection test `Size of array($paths)>0`. With `options=0` the dialog is a plain **open** dialog (existing files only); a Save-as dialog with an editable file name field needs the `File name entry` (32) option, the `directory` parameter then carries the **suggested file name** only (e.g. `"Report.pdf"`, no path) and the dialog keeps its own default folder. Even in save mode the result stays the name only — the full access path is in the `Document` system variable. |
@@ -684,7 +697,7 @@ https://developer.4d.com/docs/Develop/processes
 | `Open document(path)` as a statement | It is a function: `This function has been called as a procedure.` Assign or discard the result (`$opened:=String(Open document($path))`). |
 | `CONFIRM(...)` / `DIALOG(...)` as a function, `Not(OK)` | Both are procedures: they return nothing and report the choice in the `OK` system variable (`1` = OK / accepted). Call the command on its own line, then test `If (OK=1)` / `If (OK#1)`. `OK` is a **Longint**, so `Not(OK)` fails IDE Check Syntax (「変数"OK"のタイプは 倍長整数 から ブール に変更できません」). `If (Not(CONFIRM(...)))`, `$b:=Confirm(…)` and `If (DIALOG("Form")=1)` all pass `tool4d-lsp-stdio validate`/`check-syntax` with 0 diagnostics (21.2 LTS 100694/100695, 21 R5 100189) and fail only the IDE Check Syntax or `Compile project`; at runtime the guard evaluates nothing, so Cancel still takes the OK path (it shipped that way in two ports, caught in review). The title order is OK first, then Cancel: `CONFIRM($msg; "Cancel"; "Title")` labels the OK button "Cancel" (a trap when accidental; for destructive actions see the next row, which keeps the meaning of `OK`). Under tool4d the call does not display: it is HDLS-forbidden, execution continues and `OK` reads `0`, so a headless run exercises the cancel branch (`skills/4dcli/SKILL.md`, "Dialog commands under tool4d are forbidden, not skipped"). developer.4d.com/docs/commands/confirm. |
 | Destructive `CONFIRM` button order | The optional parameters customize button **text** only: the OK button is always the default (Enter/Return) button and the cancel button answers Esc, and the on-screen order of the two is platform dependent, so never rely on position. Keep the meaning of `OK` and put the destructive verb on the OK button: `CONFIRM("点検を破棄しますか？"; "破棄"; "キャンセル")`, then `If (OK=1)` → destroy. Do **not** swap the roles to make Enter land on the safe action (`CONFIRM($msg; "キャンセル"; "破棄")` + `If (OK=0)` → destroy): Esc then destroys, and under tool4d `CONFIRM` does not display and `OK` reads `0` (row above), so every headless run takes the destructive branch. If Enter must not confirm a destructive action, `CONFIRM` cannot express it (two buttons, fixed default): use a small dialog form whose safe button has `defaultButton: true` and whose Esc/cancel path is also safe. Measured on 21.2 LTS (100694); the button order on Windows and the Esc mapping were not re-measured in that run. |
-| `For each ($v; $array)` | `For each` accepts a collection or an object only; an array from `ARRAY TEXT` / `OB GET PROPERTY NAMES` fails at runtime with `"For each" statement expects a collection or an object`. Use `OB Keys($object)` for property names. |
+| `For each ($v; $array)` | `For each` accepts a collection or an object only; an array from `ARRAY TEXT` / `OB GET PROPERTY NAMES` fails at runtime with `"For each" statement expects a collection or an object`. Use `OB Keys($object)` for property names. Over an **object**, the loop variable receives each property **name** (Text) in creation order, not the value: read the value as `$object[$key]` ([For each...End for each](https://developer.4d.com/docs/Concepts/flow-control#loop-through-object-properties)). |
 | `For each ($t : Text; $nested)` | The loop variable's declared type must accept the **items**: iterating a nested collection — e.g. a collection whose items are themselves collections of `{type, value}` pairs — into a Text variable hangs the form process under a local `ON ERR CALL` handler and raises `[54] Argument types are incompatible` without one (tool4d 21.2 LTS 100694 reproduces the error headlessly). Declare the loop variable as `Collection` and iterate the inner pairs with an `Object` variable. A `.length` assertion passes while the iteration fails — assert structure, not just cardinality. |
 | Restoring an error handler | `ON ERR CALL($previous; ek local)` restores nothing if `$previous` was never assigned: an empty text removes the handler. Capture it first, `$previous:=Method called on error(ek local)`, then install yours. The analyzer reports no diagnostic for an unassigned `$previous`. Found by code review, not a measured run. |
 | `var` placement | A `var` inside an `If` or `For each` block compiles, but its scope is still the **whole method**, not the block: the "declarations must be at the top" rule forbids a redeclaration (the same name declared in two branches is a "Redefinition of variable"; `skills/4dmodernise/references/declarations.md`), not a declaration inside a block. Keep declarations at the top by convention, and do not diagnose a `var` inside a block as a syntax error. |
@@ -765,7 +778,9 @@ https://developer.4d.com/docs/Develop/processes
 
 The `ISO` format constants produce full date+time strings, so a value destined
 for an API that wants `YYYY-MM-DD` or `HH:MM:SS` needs a slice
-(`Substring(String($d; ISO date); 1; 10)`) or the three-argument combined form.
+(`Substring(String($d; ISO date); 1; 10)`), a date pattern such as
+`String($d; "yyyy-MM-dd")` ([String](https://developer.4d.com/docs/commands/string)),
+or the three-argument combined form.
 Measured on 21 R5 (100176).
 
 ## SQL: `QUERY BY SQL`, the SQL server and 4D's SQL dialect

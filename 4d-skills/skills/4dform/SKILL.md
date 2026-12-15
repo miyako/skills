@@ -459,7 +459,9 @@ reference file, you are inventing it -- do not write it. A real-world
 example: `"fontColor"` on a text object sounds right, validates clean
 against the schema, and is silently ignored -- the text colour property
 is `stroke` (Font/Line Color), which is also what the Form Editor
-writes.
+writes. Another: `"droppable": true` validates clean and does nothing; the
+drop property's JSON name is `dropping` (`"none"` by default, `"custom"`,
+`"automatic"`; [Droppable](https://developer.4d.com/docs/FormObjects/propertiesAction#droppable)).
 
 Do not add `additionalProperties: false` to the schema to close this gap.
 `AGENTS.md` forbids modifying a schema to change what passes, and the

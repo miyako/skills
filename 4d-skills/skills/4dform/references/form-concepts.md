@@ -131,7 +131,9 @@ test `FORM Event.code=On Printing Detail`. With three parameters the third
 is a print-marker constant (`Form detail` = 0, `Form header` = 200,
 `Form footer` = 100, `Form break0`.. = 300..) -- not a mode flag -- and with
 four, `areaStart`/`areaEnd` in pixels. The function returns the height of
-the printed section, so 0 means nothing printed; still verify the PDF itself.
+the printed section, but do not use it as a success gate: a blank no-marker
+form returns 0, and so did a complete, data-bearing PDF on 21 R5 tool4d
+(100233). Verify the PDF itself.
 
 **But keep the form shorter than the paper.** The print engine does not print
 into the full `MediaBox`: it offsets the form from the page top (measured

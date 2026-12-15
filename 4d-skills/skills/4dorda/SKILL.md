@@ -106,6 +106,18 @@ var $status : Object:=$new.save()
   `checkSyntax` pass reports no diagnostic for it (measured on 21.2 LTS
   build 21.100691). `tool4d-lsp-stdio validate` does flag it (warning 550.2; see
   `skills/4dlang/references/pitfalls.md`, `ds.<Dataclass>.first()`).
+* Entity selections are **unordered** unless `orderBy()` (or an `order by`
+  query clause) made them ordered; `query()`, `newSelection()`, `or()`,
+  `and()` and `minus()` all return unordered ones
+  ([Ordered or unordered entity selection](https://developer.4d.com/docs/ORDA/dsMapping#ordered-or-unordered-entity-selection)).
+  `.first()` / `.last()` on such a selection are not "oldest" / "latest":
+  order first.
+* Writing an attribute the dataclass does not have (`$e.createdStamp:=...`
+  on a table without that field, or a name that drifted from the catalog)
+  aborts the method at **run time**, while `validate`, `check-syntax` and
+  `Compile project` all stay clean (21 R5 100227 and 100233). When a GUI save
+  fails while tests pass, diff the attributes the code writes against the
+  catalog.
 * Counting: a DataClass has **`getCount()`**, not `.count()` (-10729 at
   runtime; `skills/4dlang/references/pitfalls.md`, `dataClass.count()` row).
   On an entity selection, `.length` is the number of entities, while
@@ -207,6 +219,12 @@ If (Not($status.success))
 	// $status.status is a dk status ... constant, $status.statusText a label
 End if
 ```
+
+`status` and `statusText` exist **only in case of error**
+([entity.save()](https://developer.4d.com/docs/API/EntityClass#save)): on
+success they are Null, and a log line such as `"saved: "+$status.statusText`
+raises error 15 on the success path. Read them only inside the
+`If (Not($status.success))` branch.
 
 Only the **entity** methods return a status. `EntitySelection.drop()`
 returns the entity selection (`JSON Stringify($sel.drop())` is
