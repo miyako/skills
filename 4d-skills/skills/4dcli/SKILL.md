@@ -1453,18 +1453,12 @@ Further measured print-layer behaviour on the same host:
   `File()`, mind the path type: `Create document`/`Document` return a
   **platform path**, while `File()` defaults to `fk posix path` -- pass
   `fk platform path` or the constructor raises an error right after the job.
-- `tool4d` runs with `Application info.headless` true and cannot drive the
-  print layer -- use full `4D` for print verification.
-  **Counter-measured on 21.2 LTS (100695), macOS arm64:** the roles were
-  inverted there -- `tool4d` printed a valid, data-bearing PDF through
-  `Print form`, while full `4D --headless` wrote **0-byte** PDF files even
-  after 25 s of in-process polling. Do not assume either side works; gate
-  on the rendered PDF, and try `tool4d` first because it also quits itself.
-  **Counter-measured again on 21.2 (100711):** `4D --headless` wrote a
-  complete, data-bearing PDF through `OPEN PRINTING JOB` / `Print form`
-  (header, detail per line, footer) / `CLOSE PRINTING JOB`, exactly like
-  tool4d 100695 did with the same method -- with an explicit job, both
-  engines print (`Invoice_print`).
+- Both `tool4d` and `4D --headless` print to a PDF destination. With an
+  explicit `OPEN PRINTING JOB` / `Print form` / `CLOSE PRINTING JOB`, both
+  wrote complete, data-bearing PDFs (21.2 LTS 100694, 100695 and 100711).
+  Without an explicit job, full `4D --headless` once wrote only 0-byte files
+  (100695), so use an explicit job, try `tool4d` first because it also quits
+  itself, and gate on the rendered PDF, not the file size.
 - **Fit the form inside the printable area.** `Print form` clips at the
   driver's imageable area (measured on 21.2 LTS, 100695: an A4 sheet printed
   to PDF clips to x 18..577, y 95..824 -- the margins are asymmetric). A
@@ -1554,11 +1548,6 @@ Further measured print-layer behaviour on the same host:
   (100694): a full-A4 form printed with default margins put its bottom object
   exactly on the page edge; with paper margins zeroed and the form at 760 pt,
   the rendered ink sat 51 pt from the right and 140 pt from the bottom edge.
-- **`tool4d` printed fine on 21.2 LTS (100694)** -- `Print form` to a
-  `Destination option; 3` PDF produced a 236 KB one-page report with photo
-  and text. The "cannot drive the print layer" note above was measured on an
-  earlier build; re-test before trusting either way, and gate on rendered
-  content, not file size.
 
 `project_form_to_image` renders the **static template**, so it never
 reflects `On Load` or any `Form.xxx` value. That is a property of
