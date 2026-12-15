@@ -147,6 +147,25 @@ would not scan. Keep right-edge objects inside x ≤ 577, then confirm by
 decoding/scanning the *rendered* page -- an intact embedded image says
 nothing about what the print clip leaves visible.
 
+### Printer form events
+
+`Print form` raises **only `On Printing Detail`** for each detail pass --
+`On Load` never fires during printing. A printer form whose method prepares
+the data in `On Load` therefore prints a complete-looking page with every
+variable still empty and no error: list `"onPrintingDetail"` in the form's
+`events` array and guard the form method with
+`If (FORM Event.code=On Printing Detail)`. The data argument of
+`Print form("Report"; $data; Form detail)` is available in `Form` there.
+
+The third argument of `Print form` is an **area selector constant**, not a
+mode: passing numeric `1` selects `Form header` and prints only the header
+band (blank detail, no error). Use `Form detail`, or the pixel-range form
+`Print form(form; data; areaStart; areaEnd)`. Do not use the numeric return
+as a success/failure gate: on 21 R5 `tool4d` (100233) a complete,
+data-bearing PDF came back with `Print form` returning `0`, and a blank
+no-marker form also returns `0`. Gate on the written artifact or rendered
+page. Measured on 21 R5 (100233).
+
 ## Pages
 
 The `pages` array defines logical rendering layers.

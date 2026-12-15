@@ -1438,6 +1438,13 @@ Further measured print-layer behaviour on the same host:
 - `SET PRINT OPTION(Destination option; ...)` must run **before**
   `OPEN PRINTING JOB`; changing the destination inside an open job fails with
   error 1009.
+- **`Print form`'s return value is not a success gate.** On 21 R5 `tool4d`
+  (100233) a complete, data-bearing PDF came back with `Print form`
+  returning `0`, and a blank no-marker form also returns `0`. Gate on the
+  rendered artifact, not the return value. The printer form's method must
+  handle `On Printing Detail` (never `On Load`), and `Print form`'s third
+  argument is an area selector (`Form detail`); see
+  `skills/4dform/references/form-concepts.md` ("Printer form events").
 - `PRINT SELECTION`'s `*` (suppress the print dialog) and `>` (keep the
   current print parameters) are mutually exclusive doc syntaxes, not
   combinable flags. With a programmatic PDF destination, `>` raised error 81;

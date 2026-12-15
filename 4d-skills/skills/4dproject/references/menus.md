@@ -104,6 +104,14 @@ The robust wiring is both halves:
 `skills/4dform/scripts/form_audit.py` flags forms without `"menuBar"` when
 the project's `menus.json` defines bars.
 
+**Do not verify form association with `Get menu bar reference`.** It reads
+the **process-level** bar installed by `SET MENU BAR`, so it can return
+`""` while a form-associated `"menuBar"` is visibly displayed (measured on
+21 R5, 100233) -- it measures the wrong thing. Check the form's `"menuBar"`
+property and confirm the rendered menu in application mode. 4D's design
+environment has its own menu bar, so a bar that looks detached during
+development is not evidence of a wiring bug.
+
 ## Audit procedure
 
 1. Scan `menus.json` for items with a `"method"` property.

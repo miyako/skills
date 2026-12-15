@@ -141,6 +141,16 @@ omit that form from the documentation and say so.
 `FORM SCREENSHOT` does **not** apply CSS stylesheets. To verify anything
 driven by a stylesheet, use the print-to-PDF output instead.
 
+Measured nuance on 21 R5 (100233) in `tool4d`: that no-CSS rule describes
+the name-taking static-template call. After `FORM LOAD("Form")`, the
+current-form call `FORM SCREENSHOT($pict)` **does** apply the project
+stylesheets -- button heights follow CSS and `FORM theme` reports
+`LiquidGlass` even headless. The off-screen compositor then draws Liquid
+Glass buttons **without their labels**; the same labels appear in full-GUI
+captures, so do not report missing button text as a form defect from a
+headless capture alone. Verify labels in a GUI capture and keep `FORM LOAD`
+before `FORM SCREENSHOT($pict)` when CSS-driven sizing matters.
+
 `FORM SCREENSHOT` returns a picture with a real alpha channel when the
 window renders in **dark appearance**: the form background comes back
 only ~9 % opaque, so opening the raw PNG over white looks washed out and

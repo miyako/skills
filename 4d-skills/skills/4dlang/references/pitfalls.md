@@ -15,6 +15,8 @@ from what an agent used to other languages expects. Look up exact signatures wit
 | Silent layout errors from the same rule | Where no type error results, the value is just wrong: `$x+$w/2` is `($x+$w)/2` and `$off+($a-$b)*$k` is `($off+($a-$b))*$k`. Geometry, centring and scale code (SVG, form coordinates) draws plausibly but in the wrong place. Parenthesise each sub-expression, and compute a repeated test once (`$sel:=(…=($i-1))`). |
 | `&&` / `\|\|` have no precedence over each other | `$a \|\| $b && $c` is `($a \|\| $b) && $c`. Parenthesise every operand of a mixed condition. |
 | Negation | Use `Not($x)`. `!` delimits date literals (`!2026-01-21!`); `not` / `!` as negation exist only inside ORDA query strings. |
+| `#=` is not an operator | The inequality operator is `#` alone. `If ($n#=$values.length)` passes `tool4d-lsp-stdio validate` with 0 diagnostics and raises `[55] A Boolean argument was expected` at runtime; `Error method` / `Error line` can point at the **first line of the method**, not the bad expression. Write `$n#$values.length`. Measured on 21 R5 (100233). |
+| A comparison mixed with `+` concatenation | `$ok:=($name=$title+" ("+$code+")")` is evaluated as `(($name=$title)+" (")+$code+")"` -- a Boolean plus Text, error 15 at runtime. Build the expected string first (`$expected:=$title+" ("+$code+")"`) or parenthesise the whole right-hand concatenation. Measured on 21 R5 (100233). |
 | Text `=` is not exact | `"a"="A"` is True (case ignored), and `@` in the right operand is a wildcard (`"abcd"="ab@"` is True). The same holds in `Case of` branches such as `:($x="abc")` and for `#`. |
 | Exact text comparison | Compare `Character code` of each character; test a literal `@` with `Character code(At sign)`. |
 | No implicit number-to-text conversion | `"count: "+$count` fails (*These operators cannot be used together*, or a compile error on the analyzer): wrap every number, `"count: "+String($count)`. The same applies to `Real`, `Integer` and object/collection `.length` values. |
@@ -216,7 +218,15 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   from JSON. A guard such as `Value type($o.count)=Is longint` is never
   true and silently skips its branch. Accept `Is real` (add `Is longint`
   only for values that are not object properties) and check integrality
-  separately if it matters.
+  separately if it matters. Assigning the property to a typed local
+  (`var $i : Integer:=$o.count`) converts it, so `Value type($i)` becomes
+  `Is integer`, not `Is real` -- test the object property before the
+  assignment, or accept `Is real`, `Is integer` and `Is longint`. Measured
+  on 21 R5 (100233).
+* **`For each ($key; $object)` iterates property names**, not values: each
+  item is a Text key, and the value is `$object[$key]`. Declare the loop
+  variable `Text` (or untyped) and index the object inside the body; do not
+  expect the loop variable to hold the property value.
 * **Collections are 0-based**, while arrays are 1-based. `$c[0]` is the
   first element, `$c.length` is the count, so the array idiom
   `For ($i; 1; $c.length)` skips element 0 and then raises
@@ -300,6 +310,12 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   the failure from `Last errors` (a collection; `[0].errCode`,
   `[0].message`) plus `Error method`, `Error line` and `Error formula`.
   Measured on tool4d 21R4 with `ON ERR CALL(...; ek local)`.
+* **`Last errors()` is Null outside an error handler / `Try`**, not an empty
+  collection: `Last errors().length` then raises `[-10713] Index in
+  collection is out of range`, pointing nowhere near the real cause. Guard
+  with `If ($errs#Null)` or read it only inside the handler; the entry
+  properties are `errCode`, `message` and `componentSignature` (not
+  `errMsg` / `errLine`). Measured on 21 R5 (100233).
 * An error handler is called with **no parameters** (`Count parameters`
   is 0 there, measured on tool4d 21R4). `#DECLARE($type : Integer)` plus
   `If ($type=2)` is never true, so the handler never reports. If the
@@ -346,6 +362,11 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   21.2 LTS (100695): a form bound to a computed attribute that calls
   `Num(Null)` does not crash -- it raises a modal error dialog that
   blocks the GUI session indefinitely under `ui_shot`-style automation.
+* `Num("")` returns **0** without an error, so a blank Text cell and a
+  genuine zero are indistinguishable after conversion. When 0 is a valid
+  value (a score, a quantity) and blank means "no row" or "not answered",
+  test `Trim($text)=""` before calling `Num`; never infer absence from the
+  converted number. Measured on 21 R5 (100233).
 * `Date("YYYY-MM-DD")` is not a valid constructor: the text must use
   `/` separators (`Date("2024/01/31")` parses) or be built from numeric
   components `Date(2024; 1; 31)`. `Date+Time` does not combine a date
@@ -651,6 +672,7 @@ https://developer.4d.com/docs/Develop/processes
 | Pitfall | Rule |
 |---|---|
 | `String(value; "0.#####")` | Not a safe general formatter: values with two or more integer digits come back as `<<<<<<<` (`41.313` -> `<<<<<<<`, `5618.49` -> `<<<<`, while `0.4` stays `0.4`). `String(value; "##.#####")` works. For machine-readable text (JSON, SVG attributes) use plain `String(value)` or format by hand. |
+| `String(value; "0.00")` | 4D pictures are built from `#` / `0` placeholders, not printf styles: `"0.00"` passes the LSP and raises `[55] A Boolean argument was expected` at runtime (again possibly pointing at the method's first line). Use `"##0.00"` / `"##0.0"`. Measured on 21 R5 (100233). |
 | `String(value)` and the locale | Single-argument `String` uses the host decimal separator, so a comma-decimal system emits `41,313` — fatal in a JSON number or an SVG coordinate. Normalise the separator before writing structured text. |
 | `String(value; format; separator)` | Not an overload: the third argument is not a decimal-separator argument, and this call fails compilation with `At least one parameter type does not match the prototype(s) of the function "String"` plus `Invalid constant type : Alphanumeric`. |
 | `String(n; "&x")` | Already returns the `0x` prefix, zero-padded to four digits: `String(81; "&x")` is `0x0051`. Prepending `"0x"` yourself prints `0x0x0051`. Measured on 21 R5 (100175). |
@@ -671,6 +693,7 @@ https://developer.4d.com/docs/Develop/processes
 | `For each ($t : Text; $nested)` | The loop variable's declared type must accept the **items**: iterating a nested collection — e.g. a collection whose items are themselves collections of `{type, value}` pairs — into a Text variable hangs the form process under a local `ON ERR CALL` handler and raises `[54] Argument types are incompatible` without one (tool4d 21.2 LTS 100694 reproduces the error headlessly). Declare the loop variable as `Collection` and iterate the inner pairs with an `Object` variable. A `.length` assertion passes while the iteration fails — assert structure, not just cardinality. |
 | Restoring an error handler | `ON ERR CALL($previous; ek local)` restores nothing if `$previous` was never assigned: an empty text removes the handler. Capture it first, `$previous:=Method called on error(ek local)`, then install yours. The analyzer reports no diagnostic for an unassigned `$previous`. Found by code review, not a measured run. |
 | `var` placement | A `var` inside an `If` or `For each` block compiles, but its scope is still the **whole method**, not the block: the "declarations must be at the top" rule forbids a redeclaration (the same name declared in two branches is a "Redefinition of variable"; `skills/4dmodernise/references/declarations.md`), not a declaration inside a block. Keep declarations at the top by convention, and do not diagnose a `var` inside a block as a syntax error. |
+| Loop-carried locals | A local declared once in a method **keeps the previous iteration's value** on the next loop pass: if a branch does not assign it, the old value is reused (a score cell whose `Else` reset was dropped saved the *previous* row's score after the column became Text). Reset every accumulator and per-row variable at the top of each iteration, especially after changing a column's type between Text and Number. Measured on 21 R5 (100233). |
 | `#DECLARE(... -> $out : Object)` plus `var $out : Object` | The `->` return variable in `#DECLARE` is **already declared** by the declaration itself; a matching `var` line is a hard `Redefinition of the parameter` compile error. Same for a typed loop/entity variable re-declared in a second `Case` branch (see the `var` placement row). Measured on 21.2 LTS (100695). |
 | `var $wins : Integer` plus `ARRAY LONGINT($wins; 0)` | The `var` line declares `$wins` as a **scalar** Integer, and the later `ARRAY` declaration for the same name does not turn it into an array — the array is not created (`WINDOW LIST($wins)` then finds no array to fill) and `Size of array($wins)` returns an **empty string** instead of `0`, with no error at any step. Array variables must not appear in a `var` declaration: declare them with `ARRAY LONGINT($wins; 0)` alone. Hit in a startup smoke test where `WINDOW LIST` kept reporting zero windows; the window was there all along. Measured on 21.2 LTS (100695). |
 | `#DECLARE($a : Text) -> Text` | A bare type after `->` is a syntax error (`Syntax error in the parameters declaration`); the declared-return form needs a **named** variable: `#DECLARE($a : Text) -> $result : Text`, then assign `$result` and `return $result` on every path. Measured on 21.2 LTS (100691). |
