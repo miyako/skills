@@ -808,7 +808,9 @@ rather than trying to dismiss the dialog programmatically.
 hosting window that is *smaller* than the canvas clips the form — the
 user sees buttons cut by the window edge — while every capture still
 looks complete, because the capture never contains the window. The
-600x450 default window that a bare blocking `DIALOG` renders into
+application (splash) window that a bare blocking `DIALOG` falls back to
+when the code opens no window of its own -- there is no default dialog
+window, and the form takes whatever size that window has at the time
 (`skills/4dstartup/SKILL.md`) was invisible to an entire capture pass
 for exactly this reason. Verify window geometry separately: log
 `GET WINDOW RECT` from the form method (`Current form window`) and

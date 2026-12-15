@@ -78,10 +78,12 @@ later accesses cascade into `[-10716] Object or Collection Expected` /
   the very same PNG. A blank picture in a form after a headless run is usually
   this, not a codec problem: check `Picture size($pic)>0`. Measured on 21.2 LTS
   (100694), macOS.
-* `4D.File.getContent()` is not a Blob accessor in 21.x: it returns an object
-  whose only property is `size`, so `$blob:=$file.getContent()` raises
-  `[-10716] Object or Collection Expected` even though the file is readable.
-  Use `$file.size` for the length; for the bytes themselves go through
+* `4D.File.getContent()` returns a **`4D.Blob` object**
+  ([File.getContent()](https://developer.4d.com/docs/API/FileClass#getcontent)),
+  not a scalar `Blob`; its one property is `size`. Assigning it where a
+  scalar `Blob` is expected raised `[-10716] Object or Collection Expected`
+  even though the file is readable. Declare the receiver as `4D.Blob`, use
+  `$file.size` for the length, or read the bytes into a scalar `Blob` with
   `DOCUMENT TO BLOB($file.platformPath; $blob)` (system path). Measured on
   21.2 LTS (100694), macOS.
 * `4D.SystemWorker.new` takes a POSIX `commandLine` on macOS, so build it from
@@ -176,21 +178,6 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
 * Keys written in a `{}` literal must be valid identifiers (start with a
   letter, `_` or `$`; no spaces, dashes or dots). For other names use
   `New object("first name"; $v)` or `$o["first name"]:=$v`.
-* One user's runtime observation: the direct computed-key assignment
-  `Form.timings[Form.indexedSearch ? "indexed" : "scan"]:=$elapsed` threw an
-  error. In the same context, both of these alternatives worked:
-
-  ```4d
-  OB SET(Form.timings; Form.indexedSearch ? "indexed" : "scan"; $elapsed)
-
-  var $attr : Text:=Form.indexedSearch ? "indexed" : "scan"
-  Form.timings[$attr]:=$elapsed
-  ```
-
-  This observation does not establish a general problem with computed keys.
-  When a compressed expression behaves unexpectedly, prefer explicit,
-  readable code and verify it in the runtime rather than relying on
-  over-optimised syntax.
 * A computed key holding a **member access** (`$map[$entity.fmUID]:=$entity.ID`)
   runs fine in the tool4d interpreter but `tool4d-lsp-stdio validate`
   rejects it (`Syntax error` at the assignment line, then cascading
@@ -212,7 +199,7 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   decisions derived from them. The same key can arrive as text or date
   depending on the value, so read date-bearing JSON through a
   Variant-typed helper that handles `Is date` and `Is text` (return the
-  date as-is, `Date($v)` for a 10-character ISO string, a sentinel
+  date as-is, `Date($v+"T00:00:00")` for a 10-character ISO string, a sentinel
   otherwise). Measured on 21.2 LTS (100695); `String()` of the converted
   date renders localized (`2023/10/01`), not ISO.
 * Large inline literals (long text, big `{}` / `[]` blocks) can fail
@@ -369,9 +356,16 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
   ([Num](https://developer.4d.com/docs/commands/num)); `Num("")` is 0 as
   well (21 R5). A blank cell and a real zero are indistinguishable after
   conversion: test `Trim($text)=""` (and validate the text) first.
-* `Date("YYYY-MM-DD")` is not a valid constructor: the text must use
-  `/` separators (`Date("2024/01/31")` parses) or be built from numeric
-  components `Date(2024; 1; 31)`. `Date+Time` does not combine a date
+* `Date($text)` is locale-independent **only** for text that matches
+  `YYYY-MM-DDTHH:MM:SS` exactly (decimal seconds allowed). Anything else,
+  a bare `YYYY-MM-DD` or a `...Z` stamp included, is read as a short date in
+  the system's regional order, with `/`, space, `.`, `,` and `-` all valid
+  separators ([Date](https://developer.4d.com/docs/commands/date)). So
+  `Date("2026-11-30")` works only where that order is year-month-day; write
+  `Date($iso+"T00:00:00")` instead. An invalid or **undefined** expression
+  returns the empty date `!00-00-00!` without an error (unlike Null; see
+  the `Date($x)` on a Null row). `Date` takes one parameter only (the
+  `Date(y; m; d)` row). `Date+Time` does not combine a date
   and a time into a datetime -- there is no DateTime type; keep them in
   separate attributes. Measured on 21.2 LTS (100695).
 
@@ -730,7 +724,7 @@ https://developer.4d.com/docs/Develop/processes
 | `String(date; ISO date)` | `2026-11-26T00:00:00`, **not** `2026-11-26` -- the string carries a zero time as well |
 | `String(time; ISO time)` | `0000-00-00T05:44:44` -- a zero date as well |
 | `String(date; ISO date; time)` | `2026-11-26T05:44:44`: the three-argument form is the one that yields an ISO timestamp |
-| `Current date` / `Current time` | **Local** date and time. A field labelled UTC (an RFC 3339 `...Z` stamp) built from `Current date` is a day off near local midnight. `Timestamp` is always UTC (`2026-11-26T05:13:17.085Z`): use `Date(Substring(Timestamp; 1; 10))` for the UTC date. Measured on 4D 21 R5 / tool4d. |
+| `Current date` / `Current time` | **Local** date and time. A field labelled UTC (an RFC 3339 `...Z` stamp) built from `Current date` is a day off near local midnight. `Timestamp` is always UTC (`2026-11-26T05:13:17.085Z`): use `Date(Substring(Timestamp; 1; 10)+"T00:00:00")` for the UTC date (the full ISO pattern, so it does not depend on the locale). Measured on 4D 21 R5 / tool4d. |
 | The command is `FORM GOTO PAGE`, not `GOTO PAGE` | `GOTO PAGE` does not exist. Inside `Formula(...)` / `CALL FORM(...; Formula(...))` the parser does not reject the unknown name -- it looks it up as a **project method** and fails with `The method cannot be executed. Project method not found. GOTO PAGE (3)`, which reads like a missing method, not a typo'd command. |
 | `OBJECT SET PADDING` right after `FORM LOAD` | On a loaded-but-never-displayed form, the **first** `OBJECT SET PADDING` on an object applies only `top` (`OBJECT Get padding` returns the other three as 0); the second call applies all four. On a displayed form the first call applies all four sides. When asserting padding headlessly, set twice or display the form. Measured on 21 R5 build 100189. |
 | `Field(tableNum; fieldNum)` | Two **Integer** arguments return a field pointer; `Field(fieldPtr)` is the reverse lookup (returns the field number). A table Pointer as the first argument does not parse: `[58] A ")" was expected`. `Table number` does not exist -- enumerate with `Table name` over `Last table number`. Measured on 21 R5 (100189). |
@@ -739,7 +733,7 @@ https://developer.4d.com/docs/Develop/processes
 | `CREATE INDEX` on an already-indexed field | **Silent no-op.** Creating an index whose field/type combination the field already carries (for example a second B-tree on `Companies.companyName` next to a named `Companies_companyName`) raises no error, creates no index and changes `getIndexes()` not at all -- a `done` status after the call proves nothing. Verify the round trip by re-reading `getIndexes()` and looking for the new name. Measured on 21 R5 (100189). |
 | `DELETE INDEX(name)` on a catalog-defined index | Transient. The index disappears from `getIndexes()` for the session, but the catalog definition recreates it at the next database open (the index builder logs it "built" again). Deleting a runtime-created index is permanent. Measured on 21 R5 (100189). |
 | `Not($x)` for logical NOT | The `!` prefix is the **date literal** marker (`!2026-11-30!`), so `!$flag` is a type error, not a negation. There is no `!`/`NOT` operator on booleans in 4D code: write `Not($flag)`. Measured on 21.2 (100694). |
-| `Date("2026-11-30")` | Parses an ISO `YYYY-MM-DD` string directly -- no `Date from string` round trip needed. Measured on 21.2 (100694). |
+| `Date("2026-11-30")` | Locale-dependent: a bare `YYYY-MM-DD` parses only where the system's short date order is year-month-day (as on the 21.2 (100694) host where it was measured). `Date` reads ISO only as `YYYY-MM-DDTHH:MM:SS`, so write `Date("2026-11-30T00:00:00")` (see "Value Types, Null and Guards"). |
 | `String($d;"M月D日")` | The `D` picture token is the **day of year**, not the day of month: `String(!2026-12-05!;"M月D日")` gives `12月339日`. For day-of-month compose with the `Day of` command (`String($d;"M月")+String(Day of($d))+"日"`). `Day of Week` does not exist -- use `Day number` (see its row). Measured on 21.2 LTS (100695). |
 | `Date($x)` on a Null value | Runtime error **8** `An Alphanumeric argument was expected` — `Date()` does not accept Null, and entity attributes that are legitimately empty (e.g. an unset 完了日) hit it on real data. Guard first: `If ($x#Null)`. Measured on 21.2 LTS (100695). |
 | `Time($x)` on a Null value | Runtime error **59** `4D was expecting a text expression or a time expression or a document reference or a numeric expression` — same guard as the `Date(Null)` row. Measured on 21.2 LTS (100691). |
