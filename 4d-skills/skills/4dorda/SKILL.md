@@ -208,6 +208,14 @@ If (Not($status.success))
 End if
 ```
 
+`$status.statusText` is **Null on success** — the label is only populated
+for a failure. Do not read it unconditionally: a trailing log line such as
+`ALERT("failed: "+$status.statusText)` after a successful save aborts with
+`[15] This operation is not compatible with the two arguments` (Null
+concatenated into Text), turning the success path into an error dialog.
+Read `status` / `statusText` only inside the `If (Not($status.success))`
+branch. Measured on 4D 21 R5.
+
 Only the **entity** methods return a status. `EntitySelection.drop()`
 returns the entity selection (`JSON Stringify($sel.drop())` is
 `"[object EntityCollection]"`), and reading `.success` on it raises

@@ -273,10 +273,17 @@ already fill the width:
 "windowMinHeight": 680,
 "windowMaxWidth": 1360,
 "windowMaxHeight": 32767,
-"rightMargin": 0,
+"rightMargin": 20,
 "bottomMargin": 0
 ```
 
+* **Never let the list box touch the window's right edge.** Give the form a
+  visible `rightMargin` (20 px is the minimum gutter; 32 px reads better if
+  a focusable control sits near the edge) or add a banner/right-edge object
+  whose bounds dictate the form width, and stop the list box before it.
+  With the fixed-width layout above the list width is
+  `windowMinWidth - listLeft - rightMargin`; a list box ending at
+  `windowMinWidth` with `rightMargin: 0` sits flush against the window border.
 * Give the list box `"sizingY": "grow"` and give footer lines, status labels and
   bottom buttons `"sizingY": "move"` (and `"sizingX": "grow"` only for
   full-width rules). Objects anchored at the top keep their size.
