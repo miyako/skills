@@ -191,7 +191,11 @@ see `menus.md` before adding or changing menu items.
 **File**: `Project/Sources/Methods/{MethodName}.4dm`
 
 - Method names follow the same identifier rules (max 31 chars, no reserved
-  names -- see the `4dcatalog` skill for the full list).
+  names -- see the `4dcatalog` skill for the full list;
+  [Identifiers](https://developer.4d.com/docs/Concepts/identifiers)). A
+  longer name is not reported at its definition: the errors land on the
+  **call sites** as plain syntax errors (32 characters, 21 R5 100233), so
+  check the length when a caller fails on a name it does not define.
 - The first line may carry method attributes (`//%attributes = {...}`) --
   see the `4dmethods` skill.
 - Whether to write token suffixes (`:C###`) is governed by `tokenizedText`

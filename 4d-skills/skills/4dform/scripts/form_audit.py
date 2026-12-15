@@ -17,7 +17,11 @@ Checks, each tied to an observed live failure:
    display truncates instead of scaling (listbox.md).
 5. forms without an associated menu bar while the project's menus.json
    defines bars -- the bar then only exists while the start method's
-   process keeps it installed (menus.md).
+   process keeps it installed (menus.md). menus.json is read from
+   --project DIR when given, otherwise from the Sources folder above each
+   form (Project/Sources/Forms/<name>/form.4DForm); when none is found the
+   check is skipped and a NOTE says so, so a run that cannot see menus.json
+   does not pass for a clean one.
 
 Usage:
     python3 form_audit.py <form.4DForm> [more.4DForm ...] [--project DIR]
@@ -126,6 +130,20 @@ def audit_form(path, bar_names):
     return findings
 
 
+def bar_names_from(menus):
+    data = load(menus)
+    return [b.get("name") for b in data.get("bars", []) if b.get("name")]
+
+
+def menus_for_form(path):
+    """menus.json of the project a form belongs to: the nearest ancestor
+    folder named Sources that holds one (Project/Sources/Forms/X/form.4DForm)."""
+    for parent in Path(path).resolve().parents:
+        if parent.name == "Sources" and (parent / "menus.json").exists():
+            return parent / "menus.json"
+    return None
+
+
 def main(argv):
     argv = list(argv[1:])
     project = None
@@ -134,21 +152,36 @@ def main(argv):
         project = Path(argv[i + 1])
         del argv[i : i + 2]
     args = argv
-    bar_names = None
+    notes = []
+    project_menus = None
     if project is not None:
-        menus = project / "Project/Sources/menus.json"
-        if not menus.exists():
-            menus = project / "Sources/menus.json"
-        if menus.exists():
-            data = load(menus)
-            bar_names = [b.get("name") for b in data.get("bars", []) if b.get("name")]
+        project_menus = project / "Project/Sources/menus.json"
+        if not project_menus.exists():
+            project_menus = project / "Sources/menus.json"
+        if not project_menus.exists():
+            project_menus = None
+            notes.append(
+                f"no menus.json under {project} -- menu bar check skipped"
+            )
 
     all_findings = []
+    skipped = 0
     for path in args:
+        menus = project_menus if project is not None else menus_for_form(path)
+        if menus is None and project is None:
+            skipped += 1
+        bar_names = bar_names_from(menus) if menus is not None else None
         all_findings += audit_form(path, bar_names)
+    if skipped:
+        notes.append(
+            f"{skipped} form(s) not inside a project's Sources folder with a "
+            "menus.json -- menu bar check skipped for them; pass --project DIR"
+        )
 
     for f in all_findings:
         print("FINDING:", f)
+    for n in notes:
+        print("NOTE:", n)
     print(f"{len(args)} form(s) audited, {len(all_findings)} finding(s)")
     return 1 if all_findings else 0
 
