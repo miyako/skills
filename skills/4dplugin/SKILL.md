@@ -17,6 +17,10 @@ releases or general `.4dm` development. Use [4dlsp](../4dlsp/SKILL.md) for
 syntax checking changed 4D test methods and [4dcli](../4dcli/SKILL.md) for
 running them in 4D/tool4d.
 
+For everything else about writing a plugin (manifest, build, CI, events of
+plug-in areas, printing, known pitfalls) read the
+[4D Plugin Development Guide](https://github.com/miyako/4d-plugin-template/blob/main/.github/instructions/plugin-dev.instructions.md).
+
 Inspect the SDK headers and implementation actually compiled by the plugin,
 including wrappers and platform-specific copies, before changing cleanup.
 Record the repository revision and SDK provenance; identical API names do
@@ -85,6 +89,19 @@ Do not share an array-owned allocation with an independently cleaned-up
 callback variable. Delayed callbacks need a lifetime that extends through
 their last use, including cancellation/abort cleanup. Do not remove scalar
 or callback disposal merely because array insertion transfers ownership.
+
+### Uninitialized `PA_Variable`
+
+The setters `PA_SetStringVariable` and `PA_SetObjectVariable` write `fType` and
+the value, but not `fFiller`. A `PA_Variable` declared without an initializer
+therefore reaches 4D with a random byte. Always write `PA_Variable v = {0};`.
+
+SDK helpers make this mistake too. In the
+[4D-Plugin-SDK at `cd97d18`](https://github.com/4d/4D-Plugin-SDK/blob/cd97d18/4D%20Plugin%20API/4DPluginAPI.c),
+`PA_ExecuteObjectMethod` passes two such variables. In one plugin 4D crashed at
+random in these calls, and stopped when they were made with cleared variables;
+the link to the byte is inferred from that. Check the helper in the SDK that
+you compile before suspecting your own string ownership.
 
 ## Audit and regression procedure
 

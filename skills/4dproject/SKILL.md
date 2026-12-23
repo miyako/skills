@@ -138,6 +138,10 @@ reverse also works, but the project may use commands or features that do
 not exist in the older version. See `skills/4dcli/SKILL.md` for choosing a
 binary.
 
+`compatibilityVersion` does not make a newer 4D reject syntax that only newer
+builds accept. Run `Compile project` with the oldest version the project
+supports as well, not only with the build installed locally.
+
 ## Token Suffixes
 
 4D source may carry token suffixes on commands (`ALERT:Cnnn`) and constants

@@ -135,6 +135,18 @@ the printed section, but do not use it as a success gate: a blank no-marker
 form returns 0, and so did a complete, data-bearing PDF on 21 R5 tool4d
 (100233). Verify the PDF itself.
 
+**Plug-in areas on printed forms.** Measured on 21.3 LTS (100719), macOS:
+
+- Printing creates a separate instance of the area. It does not show the
+  document of the area on screen: fill it in `On Printing Detail`.
+- The area is printed at its size in the form and the rest is cut, with
+  `Print form` and with `PRINT RECORD`, even when the plug-in asks 4D for more
+  height. Make the object high enough for its content.
+- On Windows a plug-in area can print blank with the default printing layer
+  ([4D knowledge base](https://kb.4d.com/assetid=78818)). Call
+  `SET PRINT OPTION(Legacy printing layer option; 1)` before
+  `OPEN PRINTING JOB`.
+
 **But keep the form shorter than the paper.** The print engine does not print
 into the full `MediaBox`: it offsets the form from the page top (measured
 ~18 pt on the same build, macOS PDF destination) and breaks pages at the
