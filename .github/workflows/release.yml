@@ -4500,6 +4500,62 @@ jobs:
           if-no-files-found: error
           retention-days: 5
 
+  windows-sign-upload:
+    needs:
+      - plan
+      - jq-windows
+      - xml-windows
+      - boon-windows
+      - _4d-language-classic-windows
+      - _4d-language-oop-windows
+      - tool4d-lsp-stdio-windows
+      - catalog-diagram-windows
+      - _fourdform-windows
+      - fmptools-windows
+      - jetdb-windows
+      - dbf2json-windows
+      - px2json-windows
+      - sqlite2json-windows
+      - tps2json-windows
+      - ixf2json-windows
+    if: ${{ always() && needs.plan.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+      artifact-digest: ${{ steps.unsigned.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Download release archives and plan
+        uses: actions/download-artifact@v4
+        with:
+          path: downloads
+      - name: Stage unsigned Windows executables
+        run: python .github/scripts/windows_signing.py stage --downloads downloads --output unsigned
+      - name: Upload unsigned Windows executables
+        id: unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-unsigned-${{ github.run_id }}-${{ github.run_attempt }}
+          path: unsigned/
+          if-no-files-found: error
+          retention-days: 1
+
+  windows-sign:
+    needs: windows-sign-upload
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: miyako/4d-windows-signing/.github/workflows/sign-windows.yml@64b109de5473650452815bffe045dc2006abfaf4
+    with:
+      unsigned-artifact-id: ${{ needs.windows-sign-upload.outputs.artifact-id }}
+      unsigned-artifact-digest: ${{ needs.windows-sign-upload.outputs.artifact-digest }}
+
   release:
     if: ${{ always() && !cancelled() && needs.plan.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     needs:
@@ -4548,6 +4604,8 @@ jobs:
       - ixf2json-linux
       - ixf2json-macos
       - ixf2json-windows
+      - windows-sign-upload
+      - windows-sign
 
     runs-on: ubuntu-latest
 
@@ -4563,6 +4621,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: downloads
+
+      - name: Replace Windows executables with signed copies
+        run: python .github/scripts/windows_signing.py apply --downloads downloads
+
+      - name: Remove signing intermediates
+        run: rm -rf downloads/windows-unsigned-* downloads/windows-signed-*
 
       - name: Assemble and verify complete release inventory
         run: python .github/scripts/release_reuse.py assemble

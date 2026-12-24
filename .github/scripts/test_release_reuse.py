@@ -84,7 +84,7 @@ class KeyTests(unittest.TestCase):
         workflow["name"] = "A renamed workflow"
         self.assertEqual(self.changed(workflow), set())
         for name, job in workflow["jobs"].items():
-            if name not in {"plan", "release"}:
+            if name not in reuse.ORCHESTRATION_JOBS:
                 tool = reuse.tool_for_job(name)
                 job["needs"] = ["plan"]
                 job["if"] = "${{ fromJSON(needs.plan.outputs.build)['" + tool + "'] }}"
@@ -127,7 +127,7 @@ class KeyTests(unittest.TestCase):
     def test_workflow_gates_before_matrix_and_allows_skipped_builds(self):
         jobs = self.workflow["jobs"]
         for name, job in jobs.items():
-            if name in {"plan", "release"}:
+            if name in reuse.ORCHESTRATION_JOBS:
                 continue
             tool = reuse.tool_for_job(name)
             self.assertEqual(job["needs"], ["plan"])

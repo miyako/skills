@@ -217,6 +217,14 @@ toolchains and runner images. Build keys track declared inputs, not changes
 to floating package/toolchain contents. Planning and publication still require
 Ubuntu runners and archive downloads.
 
+Every Windows target executable is submitted to the pinned
+`miyako/4d-windows-signing` reusable workflow as one unsigned artifact,
+then the signed files are restored to their release archives before
+packaging. The central policy allowlists the exact 26 executable paths;
+the workflow must keep that inventory in sync with
+`.github/scripts/windows_signing.py`. The non-publishing identity probe is
+`.github/workflows/windows-signing-identity.yml`.
+
 All macOS release targets use `.github/scripts/notarize.py`: submit once,
 then poll the same submission ID for up to 20 minutes. Failed status
 requests are retried every 15 seconds (each request is capped at two
@@ -243,8 +251,10 @@ the merged Windows-support revision from
 CLI version remains `0.1.0`. `_fourdform-macos` builds
 `fourdform-macos-arm64.tar.xz` and `fourdform-macos-x64.tar.xz`; these
 macOS 12+ builds remain Developer ID signed and notarized. Windows
-builds use upstream `scripts/build-windows.ps1` to produce unsigned
-`fourdform-windows-x64.zip` and `fourdform-windows-arm64.zip`.
+builds use upstream `scripts/build-windows.ps1` to produce
+`fourdform-windows-x64.zip` and `fourdform-windows-arm64.zip`; every
+release executable is Authenticode-signed by the centrally enrolled
+`miyako/4d-windows-signing` service before the archive is published.
 Windows 10+ and the Evergreen Microsoft Edge WebView2 Runtime are required.
 Linux is unavailable.
 

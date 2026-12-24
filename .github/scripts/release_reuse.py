@@ -34,6 +34,7 @@ SOURCES = {
     "tps2json": ["vendor/tps2json"],
     "ixf2json": ["vendor/ixf2json"],
 }
+ORCHESTRATION_JOBS = {"plan", "release", "windows-sign-upload", "windows-sign"}
 FORM_INPUTS = [
     "4d-skills/skills/4dtools/scripts/provision_fourdform.py",
     "4d-skills/skills/4dtools/scripts/release.json",
@@ -138,7 +139,7 @@ def make_manifest(root=ROOT, workflow=None):
     tools = {}
     all_names = []
     for name, job in workflow["jobs"].items():
-        if name in {"plan", "release"}:
+        if name in ORCHESTRATION_JOBS:
             continue
         tool = tool_for_job(name)
         gate = "${{ fromJSON(needs.plan.outputs.build)['" + tool + "'] }}"
@@ -153,6 +154,7 @@ def make_manifest(root=ROOT, workflow=None):
         "schema": SCHEMA,
         "planner": digest(Path(__file__)),
         "submodules": digest(root / ".gitmodules"),
+        "windows_signing": digest(root / ".github/scripts/windows_signing.py"),
         "env": workflow.get("env", {}),
         "defaults": workflow.get("defaults", {}),
     }
