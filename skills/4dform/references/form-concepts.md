@@ -105,72 +105,7 @@ The JSON to start from is the "Starting Skeleton" in
 
 ### Markers (print areas)
 
-`markerHeader`, `markerBody`, `markerFooter` and `markerBreak` are optional
-integer properties at the form root (pixel offsets from the top; the schema
-also accepts arrays of offsets for repeated markers). They define the
-header/detail/footer areas that the print engine and list display use.
-
-**A printer form without markers prints blank pages.** The detail area of a
-`detailPrinter` table form defaults to zero height when no `markerBody` is
-declared: `Print form([Table]; "Form")` then returns 0, and both
-`PRINT SELECTION` and the bundled `print_form_to_file` asset emit pages whose
-content stream is just `q Q` -- valid page geometry (`MediaBox`, page count,
-fonts referenced) with nothing drawn, and no error anywhere. Declaring
-`"markerHeader": 0, "markerBody": <detail height>` fixes it (measured on
-21.2 LTS build 21.100691: the same form went from an 889-byte blank PDF to a
-76 KB report; reproduced identically on 21 R5 build 100233). This silently-blank failure mode is easy to misdiagnose as a
-broken host print layer -- check the form's markers before blaming the
-environment, and verify printed output by rendering it, not by file size.
-
-**`Print form` events and area selector.** `Print form` generates only the
-`On Printing Detail` event in the form method, and the `formData` object is
-available there ([Print form](https://developer.4d.com/docs/commands/print-form)).
-A printer form whose method fills its variables in `On Load` prints them
-empty with no error: enable `onPrintingDetail` in the form's `events` and
-test `FORM Event.code=On Printing Detail`. With three parameters the third
-is a print-marker constant (`Form detail` = 0, `Form header` = 200,
-`Form footer` = 100, `Form break0`.. = 300..) -- not a mode flag -- and with
-four, `areaStart`/`areaEnd` in pixels. The function returns the height of
-the printed section, but do not use it as a success gate: a blank no-marker
-form returns 0, and so did a complete, data-bearing PDF on 21 R5 tool4d
-(100233). Verify the PDF itself.
-
-**Plug-in areas on printed forms.** Measured on 21.3 LTS (100719), macOS:
-
-- Printing creates a separate instance of the area. It does not show the
-  document of the area on screen: fill it in `On Printing Detail`.
-- The area is printed at its size in the form and the rest is cut, with
-  `Print form` and with `PRINT RECORD`, even when the plug-in asks 4D for more
-  height. Make the object high enough for its content.
-- On Windows a plug-in area can print blank with the default printing layer
-  ([4D knowledge base](https://kb.4d.com/assetid=78818)). Call
-  `SET PRINT OPTION(Legacy printing layer option; 1)` before
-  `OPEN PRINTING JOB`.
-
-**But keep the form shorter than the paper.** The print engine does not print
-into the full `MediaBox`: it offsets the form from the page top (measured
-~18 pt on the same build, macOS PDF destination) and breaks pages at the
-printable boundary near the bottom. A form sized to the full A4 height
-(842 pt) with `markerBody: 842` therefore pushed its bottom-most object onto
-a spill page and appended a blank trailing page to *every* record -- 6
-records printed as 13 pages, 6 of them blank, with no error. Resizing the
-form to 760 pt (`markerBody: 760`, bottom object ~80 pt above the page
-bottom) printed the same data as 7 pages with the footer rule on page 1.
-Size a one-record-per-page printer form to fit inside the printable area,
-not the paper, and count the output pages: more pages than records is the
-tell.
-
-**The horizontal margins clip too.** The same 18 pt margins apply on the
-left and right: with `PRINT FORM` the whole form is shifted by the margins
-and clipped to the printable window, so a form sized to the full A4 width
-(595 pt) only prints inside x ∈ [18, 577] -- the PDF page is still 595 pt
-wide, but a clip rectangle `18 … 577 … W n` in the content stream cuts
-everything beyond, with no error. A QR box at x 480-600 "printed" as a
-QR truncated on the right even though the embedded image was complete
-(verified by decoding the image out of the PDF); the visible page render
-would not scan. Keep right-edge objects inside x ≤ 577, then confirm by
-decoding/scanning the *rendered* page -- an intact embedded image says
-nothing about what the print clip leaves visible.
+For printer forms, read [printer form markers and printable bounds](printing.md). Missing markers can produce blank pages without an error.
 
 ## Pages
 
@@ -407,105 +342,7 @@ Reference: https://developer.4d.com/docs/commands/get-style-sheet-info
 
 ## Icons and Pictures for Form Objects
 
-Reference: https://developer.4d.com/docs/FormObjects/propertiesTextAndPicture#number-of-states
-
-Buttons, checkboxes, and radio buttons can display icons. The `custom` style (referred to as "3D button" in legacy documentation) is specifically designed for fully customized appearance using icons and/or background pictures, with developer control over offset and margins.
-
-### Picture Locations
-
-Images can be referenced in three ways:
-
-1. **Resources folder**: `"/RESOURCES/Images/myIcon.png"` -- shared across all forms in the project
-2. **Adjacent to the form**: `"myIcon.png"` -- resolved relative to the form folder (e.g., `Forms/MyForm/myIcon.png`). Useful when the image should travel with the form.
-3. **Variable**: `"var:myPictureVar"` -- loaded from a 4D picture variable at runtime
-
-### Path Syntax Differences
-
-The syntax differs between JSON properties and CSS:
-
-**In JSON (.4DForm)** -- plain path string:
-```json
-{
-  "icon": "/RESOURCES/Images/edit.png",
-  "customBackgroundPicture": "/RESOURCES/Images/bg.png"
-}
-```
-
-**In CSS** -- wrapped in `url()`:
-```css
-button {
-  icon: url("/RESOURCES/Images/edit.png");
-  customBackgroundPicture: url("/RESOURCES/Images/bg.png");
-}
-```
-
-Adjacent (relative) paths also work:
-```json
-{ "icon": "edit.png" }
-```
-```css
-button { icon: url("edit.png"); }
-```
-
-### Custom Style Properties
-
-The `custom` style supports additional properties for appearance control:
-
-| Property | Type | Description |
-|----------|------|-------------|
-| `icon` | string | Path to the icon image |
-| `iconFrames` | number | Number of states in the icon (1-6) |
-| `customBackgroundPicture` | string | Path to background image |
-| `customBorderX` | number | Horizontal margin in pixels |
-| `customBorderY` | number | Vertical margin in pixels |
-| `customOffset` | number | Click offset in pixels (3D click effect) |
-
-### Icon States (Multi-State Icons)
-
-Reference: https://developer.4d.com/docs/FormObjects/propertiesTextAndPicture#number-of-states
-
-Icons can have multiple states stacked vertically in a single image. It is the **designer's responsibility** to ensure the source image contains exactly the correct number of frames to match the object's `iconFrames` value. Mismatched frames will cause images to display incorrectly.
-
-| Frames | States (buttons) | States (checkbox/radio) |
-|--------|-------------------|-------------------------|
-| 1 | Single image for all states | Single image for all states |
-| 2 | Normal, Clicked | Unchecked, Checked |
-| 3 | Normal, Clicked, Rollover | Unchecked, Checked, Rollover |
-| 4 | Normal, Clicked, Rollover, Disabled | Unchecked, Checked, Rollover, Disabled |
-| 5 | -- | Unchecked, Checked, True Rollover, False Rollover, Disabled |
-| 6 | -- | Unchecked, Checked, True Rollover, False Rollover, True Disabled, False Disabled |
-
-5 and 6-state icons are only available for checkboxes and radio buttons (since v20).
-
-**Supported image formats**: PNG, JPEG, SVG (preferred). TIFF, BMP, GIF are also supported.
-
-Reference: https://developer.4d.com/docs/Concepts/picture
-Reference: https://developer.4d.com/docs/commands/picture-codec-list
-
-### High-Resolution Images (Retina / HiDPI)
-
-Reference: https://developer.4d.com/docs/FormEditor/pictures#scale-factor
-
-For raster image formats (PNG, JPEG, etc.), supply high-resolution variants for Retina/HiDPI displays. 4D uses a naming convention with `@nx` suffix:
-
-| File | Scale |
-|------|-------|
-| `icon.png` | 1x (standard) |
-| `icon@2x.png` | 2x (Retina) |
-| `icon@3x.png` | 3x (high-density) |
-
-Place all variants in the same folder. 4D automatically selects the highest available resolution for the current display. SVG images scale natively and do not need `@nx` variants.
-
-### Dark Mode Images
-
-Reference: https://developer.4d.com/docs/FormEditor/pictures#dark-mode-pictures
-
-4D automatically loads dark mode variants when the form uses the dark color scheme. The convention:
-
-- Name the dark variant with a `_dark` suffix: `icon_dark.png`
-- Store it next to the standard (light) version: `icon.png`
-
-At runtime, 4D selects the light or dark image based on the form's current color scheme. This combines with the `@nx` convention: `icon_dark@2x.png` for high-resolution dark mode.
+For icon paths, styles, states, resolution, dark variants and CSS switching, read [form icons](form-icons.md).
 
 ### Pin the Form's Color Scheme
 
@@ -524,26 +361,6 @@ light-only design (verified by runtime captures and pixel histograms of the
 header band: with the pin the band region contains no dark text pixels).
 Designs that want both appearances need per-theme colours instead — see
 `skills/4dcss` (`prefers-color-scheme`, `automatic` values).
-
-### CSS-Based Icon Switching
-
-You can also use CSS media queries to switch icons based on platform or color scheme:
-
-```css
-@media (prefers-color-scheme: dark) {
-  #myButton {
-    icon: url("/RESOURCES/Images/icon_dark.png");
-  }
-}
-
-@media (form-theme: fluent-ui) {
-  #myButton {
-    icon: url("/RESOURCES/Images/icon_fluent.png");
-  }
-}
-```
-
-This gives explicit control over which icon is used per platform/theme, as an alternative to the automatic `_dark` naming convention.
 
 ## CSS Stylesheets
 
