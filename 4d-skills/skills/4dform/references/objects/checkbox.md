@@ -138,7 +138,7 @@ Checkboxes support 11 styles (the schema's `style` enum: all button styles excep
 
 ### Icon States for Non-Regular Styles
 
-With bevel-family or toolbar styles, an icon can have up to 6 states (since v20); the frame-to-state table is in `references/form-concepts.md`, "Icon States (Multi-State Icons)".
+With bevel-family or toolbar styles, an icon can have up to 6 states (since v20); the frame-to-state table is in `references/form-icons.md`, "Icon States (Multi-State Icons)".
 
 ## Visual Properties
 

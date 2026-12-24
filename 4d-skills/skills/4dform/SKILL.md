@@ -78,6 +78,13 @@ The reading budget for a whole task is:
 
 * `references/form-concepts.md` -- once, for any form work
 * one file from `references/objects/` per object type in the task
+* `references/objects/input-interaction.md` -- for input context menus,
+  passwords, styled text, system pickers, or drag and drop; also for the
+  pasteboard and drop-acceptance protocol used by other objects
+* `references/printing.md` -- when working on printer forms
+* `references/form-icons.md` -- when using icons or picture variants
+* `references/visual-assessment.md` -- when previewing, capturing, or
+  verifying form behavior or window geometry using its headless workflows
 * `references/property-reference.md` -- only when resolving a specific
   property name you could not resolve from the object file
 * `references/screenshot-rendering.md` -- only when rendering a capture
@@ -87,10 +94,9 @@ The reading budget for a whole task is:
 * `references/docs-index.md` -- only when the object file and
   `references/property-reference.md` leave a question open
 
-You will never need more than three reference files for a single-object
-task. There is no prerequisite chain to follow and nothing to remember
-across turns: if you lose context, re-enter at PHASE: ROUTE and read the
-one file the current object needs.
+Select every reference required by the task, even if it needs more than
+three. Do not follow unrelated references. If you lose context, re-enter
+at PHASE: ROUTE and read the references the current work needs.
 
 ### PHASE: BUILD
 
@@ -124,7 +130,8 @@ building**:
   having already listed it.
 * You are about to list a directory "to understand the structure".
 * Three consecutive reference reads or exploratory listings have happened
-  with no file write between them.
+  with no file write between them, unless the task needs the next selected
+  reference before building.
 * Your last message began with "Let me look at", "Let me examine", or any
   other phrase that describes looking rather than doing.
 
@@ -299,7 +306,8 @@ Follow the cross-skill routes when the task also involves code or runtime work.
 
 | Task involves | Open |
 |---|---|
-| Form structure: pages, events, window sizing, entry order, form class, data sources, fonts, icons | `references/form-concepts.md` |
+| Form structure: pages, events, window sizing, entry order, form class, data sources, fonts | `references/form-concepts.md` |
+| Icons, icon states, picture paths and appearance variants | `references/form-icons.md` |
 | Form method or object method: file placement, bindings and events | [Starting Skeleton](#starting-skeleton), [The form method](#the-form-method), and [Definition of Done](#definition-of-done); for project method attributes use [4dmethods](../4dmethods/SKILL.md) |
 | 4D syntax or API used by a form or object method | [4dlang](../4dlang/SKILL.md); then validate changed code with [4dlsp](../4dlsp/SKILL.md) |
 | Execute or test form behavior, compile, or capture in 4D | [4dcli task router](../4dcli/SKILL.md#task-router); schema and syntax checks alone do not prove event dispatch |
@@ -324,6 +332,7 @@ Follow the cross-skill routes when the task also involves code or runtime work.
 | Tab control | `references/objects/tab.md` |
 | Group box | `references/objects/group-box.md` |
 | Input / field / text entry | `references/objects/input.md` |
+| Input context menus, passwords, styled text, system pickers, drag and drop; pasteboard/drop protocol for other objects | `references/objects/input-interaction.md` |
 | Static text / label / rotation / dynamic reference | `references/objects/text.md` |
 | Hierarchical list / tree / ListRef / choice list | `references/objects/list.md` |
 | Picture input: interactive SVG, mouse tracking, clickable map, drawing tool | `references/objects/picture-input.md` |
@@ -333,10 +342,11 @@ Follow the cross-skill routes when the task also involves code or runtime work.
 | Long operations without freezing the form: `SET TIMER`, `CALL FORM`, async callbacks, status lines fed by callbacks | `references/async-ui.md` |
 | Positioning, sizing, aligning, spacing objects; rendered vs declared size; overlap checks | `references/layout.md` (+ `scripts/form_layout_calc.py`) |
 | Official doc page for an object type, property group or event | `references/docs-index.md` |
+| Printer-form markers, print events, plug-in areas and printable bounds | `references/printing.md` |
 | Fake buttons (hidden button over a rectangle and a label) to real buttons | `references/objects/button.md` (+ `scripts/fake_buttons.py`) |
 | SVG rendering engine: supported elements, filters, `SVG SET ATTRIBUTE` | `references/objects/svg-rendering.md` |
 | Resolving a property name: JSON key, CSS name, getter/setter command | `references/property-reference.md` |
-| Quick visual assessment with `fourdform`, or a second opinion using `FORM SCREENSHOT` or printing | `references/screenshot-rendering.md` |
+| Quick visual assessment, 4D/tool4d captures, headless form loading or runtime render, button probes, window geometry | `references/visual-assessment.md` and `references/screenshot-rendering.md` as applicable |
 
 If a task spans several objects, open the files for exactly those objects.
 Do not open unrelated files "just in case".
@@ -430,7 +440,7 @@ which is how a button row cutting across a list box is caught without a GUI.
 loads the definition with no window, and an unknown name raises
 `[81] The form was not found`, so a green run proves that the compiler and
 4D accepted this form -- something schema validation cannot show. Listing the
-loaded objects is covered in "Headless Layout Check" below: only the
+loaded objects is covered in [Headless Layout Check](references/visual-assessment.md#headless-layout-check-no-window): only the
 current-form call `FORM GET OBJECTS($names; $vars)` was observed to work
 headlessly. The name-taking variant (`FORM GET OBJECTS($pointers; <name>; "")`)
 and `FORM Convert to dynamic` fail with `[59]` argument errors (see
@@ -586,258 +596,7 @@ Do not duplicate tool installation logic in this skill.
 
 ## Visual Assessment: Quick Preview First
 
-For a quick visual assessment of layout, spacing, labels, or appearance
-on macOS or Windows, start with `tools/4dform/fourdform` or
-`tools\4dform\fourdform.exe`, respectively. It previews a `.4DForm`
-without opening 4D or installing a startup method. Provision
-it through `skills/4dtools/SKILL.md` if missing. Read
-`references/screenshot-rendering.md` for preview limitations and the
-distinction from actual 4D runtime captures.
-Do not launch 4D/tool4d for every initial assessment. If the user explicitly
-needs runtime behavior or a 4D-produced capture, go directly to the
-appropriate 4D/tool4d workflow below instead.
-
-```sh
-tools/4dform/fourdform --help
-tools/4dform/fourdform --version
-tools/4dform/fourdform Project/Sources/Forms/Login/form.4DForm \
-  --output Login.png \
-  --theme classic-light \
-  --page 1 \
-  --scale 2 \
-  --max-dimension 4096 \
-  --language en
-```
-
-On Windows (PowerShell), with the packaged companion DLLs and WebView2
-license notice beside the executable and the Evergreen Microsoft Edge
-WebView2 Runtime installed:
-
-```powershell
-& tools\4dform\fourdform.exe --help
-& tools\4dform\fourdform.exe --version
-& tools\4dform\fourdform.exe Project/Sources/Forms/Login/form.4DForm `
-  --output Login.png `
-  --theme fluent-light `
-  --page 1 `
-  --scale 2 `
-  --max-dimension 4096 `
-  --language en
-```
-
-The positional input is a `.4DForm` **file path**, not a form name or a
-`.4DProject` path. `--output` names the actual PNG file.
-
-| Host | Accepted `--theme` values | Default without `--theme` |
-|---|---|---|
-| macOS | `classic-light`, `classic-dark`, `liquid-glass-light`, `liquid-glass-dark` | `classic-dark` if the form's `colorScheme` forces dark, otherwise `classic-light` |
-| Windows | `classic`, `fluent-light`, `fluent-dark` | `fluent-dark` if the form forces dark; otherwise `fluent-light` if `fluentUI` is set, otherwise `classic` |
-
-Cross-platform themes are rejected with exit code **2**. There are no
-theme aliases or Windows previews on macOS: do not map `classic` to
-`classic-light`, or try Fluent themes on a Mac.
-Use `--page N`, `--scale NUMBER`,
-`--max-dimension NUMBER`, and `--language TAG` as needed. Check the
-installed CLI's `--help` for defaults and numeric limits rather than
-guessing them.
-
-Respect a forced form color scheme: an explicitly incompatible theme is
-an error, not a request to silently override the form.
-
-After a successful exit, check that the requested file exists and is
-recognized as PNG (for example, `file Login.png` on macOS, or a PNG-aware
-image reader on Windows), then inspect the image. An HTML file or an
-unverified filename is not a PNG result.
-Rendering produces a static reference preview, not a native screenshot,
-schema validation, or evidence that form methods executed in real 4D.
-Windows tab controls and group boxes are approximate, and popups display
-the object name rather than runtime values. Neither a plausible preview
-nor a second-opinion capture replaces the done-gate.
-
-The standalone CLI supports macOS 12+ and Windows 10+, arm64/x64; Linux
-is unavailable. Do not download a different platform's binary or
-silently substitute HTML for PNG. See `skills/4dtools/SKILL.md` for
-platform prerequisites, release availability, and verified installation.
-
-### Second Opinion with 4D/tool4d
-
-Use a 4D-produced capture when the quick preview is ambiguous, an object
-or property is unsupported, the result seems inconsistent with the form
-source, or the user asks for a second opinion. Also use this route when
-the standalone CLI is unavailable on the current platform. Report any
-preview error or limitation before switching engines; do not silently
-hide a failure or present the fallback as a `fourdform` result.
-
-Choose the capture that answers the actual question, following
-`skills/4dcli/SKILL.md` for version checks, startup-method installation,
-invocation, and output verification:
-
-| Question | Capture |
-|---|---|
-| How does 4D draw the Form Editor's static template? | `tool4d` with `project_form_to_image`, using `FORM SCREENSHOT`; no form methods or CSS stylesheets |
-| How does the form print with stylesheets applied? | `tool4d` with `print_form_to_file`; PDF, not a screen screenshot |
-| How does the form look after `On Load` or runtime bindings? | Full `4D`, without `--headless`, with the `dialog_screenshot` chain (`DIALOG` + `CALL FORM` + `FORM SCREENSHOT`) |
-
-Inspect the second capture and compare the relevant objects, page,
-language, and appearance with the first preview. Explain discrepancies
-in terms of each renderer's scope rather than assuming either image is
-proof of all runtime behavior. If the required 4D engine is unavailable,
-report that the second opinion could not be obtained.
-
-### Headless Layout Check (no window)
-
-When no capture is possible -- `FORM SCREENSHOT` needs 4D 21 R3 or later, or
-the host is `tool4d` in CI -- a `--startup-method` run can still prove that
-the `.4DForm` JSON and its object tree are loadable, and that the objects a
-form method dispatches on still exist. `FORM LOAD` parses the form and builds
-its objects; `FORM GET OBJECTS` then lists them:
-
-```4d
-// run from a --startup-method method, with a local error handler installed
-ON ERR CALL("FormLoadError"; ek local)   // records Last errors into a Text var
-FORM LOAD("Order")
-FORM GET OBJECTS($names; $vars)           // no form-name parameter; $vars: ARRAY POINTER
-// ... assert on $names: every object the form method branches on
-FORM UNLOAD                               // no parameter either
-ON ERR CALL(""; ek local)
-```
-
-The second array is the objects' **variables** and must be an
-`ARRAY POINTER`: an `ARRAY LONGINT` named `$types` runs interpreted and
-passes the LSP, but `Compile project` rejects it (`Retyping the array
-$TYPES from array of type Long integer to variable of type Pointer`,
-21.2 LTS 100695 and 21.2 100711).
-
-Two traps, observed on 21.2 LTS (21.100694):
-
-* `FORM GET OBJECTS($names; $vars; "Order")` does not exist -- the compiler
-  rejects the third argument with `Impossible to cast Text to Integer.`
-  Load the form first, then read the current form's objects.
-* `FORM LOAD` does **not** run the `On Load` method. It validates structure and
-  object names only; call the form's binding entry point directly (keep the
-  binding in a class method that takes a plain object) if its behaviour must be
-  covered headlessly.
-
-`$names` also contains the page and canvas objects, so compare a required-name
-list against it rather than expecting an object count to match the form file.
-
-### Headless runtime render (no window, real data)
-
-`FORM LOAD($name; $data)` + the project method the form's On Load runs +
-`FORM SCREENSHOT($pict)` renders a form **with live values** under tool4d:
-inputs, dropdowns and texts show the data the real loader computed. It is
-not a GUI capture -- button captions and list-box rows come out blank in
-this render on 21.2 LTS (100695), while the static template
-(`FORM SCREENSHOT($name; $pict; 1)`) draws both -- but it runs the
-production form logic against seeded data with no window and no dialog.
-One runtime capture found two defects not caught by the other gates: a
-right-aligned count line wider
-than its field (its first characters clipped), and a computed list-box
-column raising `[54]` per row (the `never_null` trap in
-`skills/4dcatalog/SKILL.md`). To make it systematic, give every form an
-On Load that is a single project-method call and map form name → loader
-in one method, so the render harness runs exactly the same code:
-
-```4d
-FORM LOAD($name; $data)
-EXECUTE METHOD(App_formLoader($name))   // e.g. "Charges_load"
-FORM SCREENSHOT($pict)
-WRITE PICTURE FILE($path; $pict; ".png")
-FORM UNLOAD
-```
-
-Gate the run on runtime errors (an `ON ERR CALL` handler that prints to
-stderr) as well as on the pictures.
-
-### Post-capture sanity check (catches "renders empty with no error")
-
-A capture alone does not prove the data is on screen. Some binding mistakes
-render a *plausible-looking but empty* form with **no error anywhere** —
-the canonical case is a list box without `"listboxType": "collection"`:
-schema validation passes, `FORM GET OBJECTS` finds the object, `On Load`
-assigns the entity selection, and the list still draws only headers and
-grid lines. Measure **ink density** (share of dark pixels) inside the
-object's area on the flattened screenshot and compare against an empty
-control region; a populated list has clearly more ink than the margin.
-This catches the class of defects that every other gate — schema
-validation, object-name checks, headless data tests — passes, and it works
-even when the agent cannot view images (stdlib Python over the PNG is
-enough). Flatten first: `FORM SCREENSHOT` PNGs carry alpha, and the raw
-RGB channels under semi-transparent areas are not the rendered colors.
-Also pin `"colorScheme": "light"` on the form when the host may run in
-macOS Dark mode, or every capture silently renders dark (21.2 LTS 100695).
-
-### Verifying button wiring without a real click
-
-`POST CLICK` / `POST EVENT` look like the way to test that a button's
-object method fires, but on a host where 4D is not the frontmost
-application they are a blind spot: clicks posted at the button's
-window-relative *and* screen-relative coordinates (geometry confirmed via
-`GET WINDOW RECT` / `Frontmost window`) produced **no form event at all**
-— the form method logged only `On Load` — while the same run's `WINDOW
-LIST` updates proved the event loop was alive (measured on 21.2 LTS
-100695, macOS). Verify the click path in two layers instead:
-
-1. *Wiring*: a static JSON check that every button's `"method"` file
-   exists and `"events"` contains `"onClick"`.
-2. *Behaviour*: execute the object method's **exact statement** from the
-   form context — open the form like the start method does, then `CALL
-   FORM($win; Formula(ProbeStep))` where `ProbeStep` runs the same
-   `OpenForm(...)`/`DIALOG` call the button would — and assert the
-   expected window title appears in `WINDOW LIST`. This reproduces the
-   form-context failure modes (e.g. error -9909 from an async `DIALOG`
-   without a pre-opened window, `skills/4dstartup/SKILL.md`) that a
-   project-method-level test cannot see.
-
-Dismissing a dialog programmatically inside such a probe is its own trap
-(measured on 21.2 LTS 100695): `SET TIMER` + an `On Timer` branch in the
-form method never fires while the process is blocked inside the
-`DIALOG`, and a probe process started with `--startup-method` cannot
-leave single-process mode at all — `New process` hangs the *caller* at
-any stack size (0 and 1 MB both measured; the child never starts), and
-`CALL WORKER(1; …)` stalls too, because the startup-method process **is**
-process 1, so the call posts a message to the caller's own process.
-Keep probe runs single-process and
-step through forms with `CALL FORM`; assert what the `On Load` log
-shows (window rect, data state) and end the run by killing the process
-rather than trying to dismiss the dialog programmatically.
-
-### Captures show the form canvas, never the hosting window
-
-`FORM SCREENSHOT` captures the form's canvas (objects + margins). A
-hosting window that is *smaller* than the canvas clips the form — the
-user sees buttons cut by the window edge — while every capture still
-looks complete, because the capture never contains the window. The
-application (splash) window that a bare blocking `DIALOG` falls back to
-when the code opens no window of its own -- there is no default dialog
-window, and the form takes whatever size that window has at the time
-(`skills/4dstartup/SKILL.md`) was invisible to an entire capture pass
-for exactly this reason. Verify window geometry separately: log
-`GET WINDOW RECT` from the form method (`Current form window`) and
-compare against the expected canvas (rightmost object + `rightMargin`,
-bottommost + `bottomMargin`), and when a fix changes how forms are
-*opened*, re-verify through the opening path the user actually
-exercises, not through the capture chain's own `Open form window`.
-
-A static geometry audit over the `.4DForm` JSON catches three further
-defect classes that schema validation passes and that a full-window ink
-check is too coarse to see (measured on 21.2 LTS 100695):
-
-* a `text` label whose box overlaps an input on the same rows — harmless
-  while the label is short, but a 7-glyph label such as メールアドレス
-  (≈91px at 13px) paints straight into an input that starts 80px after
-  the label origin; keep the label column narrower than the gap *and*
-  wide enough for the longest label (glyph runs measured from the
-  capture must end before the input's left edge);
-* a list box whose columns sum wider than the box — the last column and
-  its header are cut off with no error anywhere (headers render
-  centered per column, so measure the header band against the column
-  rect, not the box);
-* `rightMargin` / `bottomMargin` are not padding inside a fixed canvas:
-  the canvas is sized as rightmost-object + margin, so the margin value
-  is exactly the gap between the extreme object and the window edge —
-  20px reads as "touching the edge" for corner buttons; 32px reads as
-  comfortable.
+For visual assessment, captures, headless form loading, runtime rendering, button probes or window geometry verification, follow [visual assessment](references/visual-assessment.md). Use `fourdform` first for a quick static preview on macOS/Windows; go directly to 4D/tool4d when runtime behavior or a 4D-produced capture is requested. Static previews and captures do not replace the done-gate.
 
 ## Output
 

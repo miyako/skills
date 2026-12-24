@@ -1432,7 +1432,7 @@ root cause was **not** the host or the print layer: the table form declared
 no print-area markers, so its detail area had zero height. Declaring
 `markerHeader`/`markerBody` on the form fixed every path at once (same host,
 same code: a 76 KB 13-page report). See
-`skills/4dform/references/form-concepts.md` ("Markers") for the form-side
+`skills/4dform/references/printing.md` ("Markers") for the form-side
 detail. Gate any print verification on rendered content (render the PDF to
 an image and check it is not single-colour), not on the file existing.
 
