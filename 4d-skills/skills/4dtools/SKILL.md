@@ -21,7 +21,7 @@ Most tools are distributed as GitHub Release assets from:
 [`miyako/dependencies-cli`](https://github.com/miyako/dependencies-cli/releases),
 not the skills release.
 
-`4dcompile-errors` is also an exception: obtain its signed assets from
+`4dcompile-errors` is also an exception: obtain its release assets from
 [`miyako/4d-compile-errors-cli`](https://github.com/miyako/4d-compile-errors-cli/releases),
 not the skills release.
 
@@ -49,8 +49,8 @@ Currently the release provides platform-specific builds of:
 * `sqlite2json` (SQLite 3 database reader; macOS and Linux arm64/x64,
   Windows x64)
 * `4dcompile-errors` (4D compiler diagnostic lookup and statement context;
-  signed macOS universal and Windows x64 releases published separately by
-  `miyako/4d-compile-errors-cli`)
+  macOS universal, Linux x64/arm64 and Windows x64 releases published
+  separately by `miyako/4d-compile-errors-cli`)
 
 `jetdb` is built from the pinned `vendor/jetdb` submodule (upstream
 `dominion525/jetdb`, pure Rust, no C dependencies) with `cargo build
@@ -158,7 +158,7 @@ is genuinely needed by more than one skill, install it directly under
 | `ixf2json` | `tools/4dixf/` | `4dixf` only; macOS/Linux arm64+x64, Windows x64 |
 | `sqlite2json` | `tools/4dsqlite/` | `4dsqlite` only; macOS/Linux arm64+x64, Windows x64 |
 | `dependencies-cli` | `tools/4dcomponents/` | `4dcomponents`; macOS/Windows, Linux layout experimental |
-| `4dcompile-errors` | `tools/4dcompile-errors/` | `4dcompile-errors` only; signed macOS universal, Windows x64 |
+| `4dcompile-errors` | `tools/4dcompile-errors/` | `4dcompile-errors` only; macOS universal, Linux x64/arm64, Windows x64 |
 
 `4d-language-classic` and `4d-language-oop` are natural-language lookup
 tools for the two 4D language subsets and are consumed together by the
@@ -198,7 +198,7 @@ into `tools/4dlsp/`; reprovision it into `tools/4dlang/`.
     4dsqlite/
       sqlite2json              (or sqlite2json.exe on Windows)
     4dcompile-errors/
-      4dcompile-errors         (macOS universal)
+      4dcompile-errors         (macOS universal or Linux x64/arm64)
       4dcompile-errors.exe     (Windows x64)
   Project/
     ...
@@ -361,7 +361,7 @@ directory:
 
 ```sh
 gh release download -R miyako/4d-compile-errors-cli <tag> \
-  -p SHA256SUMS -p 4dcompile-errors-macos-universal.tar.xz -D <temp-dir>
+  -p SHA256SUMS -p <archive> -D <temp-dir>
 ```
 
 The release assets are:
@@ -369,16 +369,19 @@ The release assets are:
 | Platform | Archive | Binary inside |
 |---|---|---|
 | macOS (Apple silicon or Intel) | `4dcompile-errors-macos-universal.tar.xz` | `4dcompile-errors` (Developer ID signed and notarized) |
+| Linux x64 | `4dcompile-errors-linux-x64.tar.gz` | `4dcompile-errors` (unsigned) |
+| Linux arm64 | `4dcompile-errors-linux-arm64.tar.gz` | `4dcompile-errors` (unsigned) |
 | Windows x64 | `4dcompile-errors-windows-x64.zip` | `4dcompile-errors.exe` (Authenticode signed) |
 
 Verify the archive against the matching line in `SHA256SUMS` **before**
 extracting. Compare the complete digest and exact filename. Extract only
 the executable into `tools/4dcompile-errors/`, preserve executable
-permissions on macOS, and verify `--version` and `--help`. On macOS do not
-strip, alter, or bypass the signature; on Windows do not replace the signed
-executable with a local build. Do not install the Windows x64 asset on
-Windows arm64. Do not build the CLI automatically; if no suitable signed
-release asset exists, report the missing asset and stop.
+permissions on macOS and Linux, and verify `--version` and `--help`. On
+macOS do not strip, alter, or bypass the signature; on Windows do not
+replace the signed executable with a local build. Do not install the
+Windows x64 asset on Windows arm64, and do not use the x64 Linux archive on
+arm64. Do not build the CLI automatically; if no suitable release asset
+exists, report the missing asset and stop.
 
 The CLI is read-only and embeds the compiler catalogue. The Rust source,
 catalogue updates and release/signing tooling are maintained in

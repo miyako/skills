@@ -105,8 +105,8 @@ The `4dtools` skill currently provisions tools such as:
   WAL and journal handling, integrity checks with an independent raw
   parser; macOS/Linux arm64/x64, Windows x64)
 - `4dcompile-errors` (4D compiler diagnostic lookup and statement context;
-  signed macOS universal and Windows x64 releases from the separate
-  `miyako/4d-compile-errors-cli` repository)
+  macOS universal, Linux x64/arm64 and Windows x64 releases from the
+  separate `miyako/4d-compile-errors-cli` repository)
 
 Individual skills specify which tools they require.
 
