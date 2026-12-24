@@ -8,10 +8,9 @@ description: >
 
 # 4D Binary-to-Project Conversion
 
-Use for a conversion log, not general compiler diagnostics. The 4D v18
-[conversion guide](https://library.4d-japan.com/doc/4Dv18/4D/18/Converting-databases-to-projects.300-4606146.en.html)
-describes a JSON log with `message` and `severity`; use **Reveal log** or
-find the conversion log in `Logs`. Preserve every entry's exact text, severity,
+Use for a conversion log, not general compiler diagnostics. The conversion
+log is JSON with `message` and `severity`; use **Reveal log** or find the
+conversion log in `Logs`. Preserve every entry's exact text, severity,
 object/form/method context, and source and target 4D versions. Do not assume
 all entries have the same contextual fields or that this catalogue is complete.
 
@@ -49,8 +48,8 @@ all entries have the same contextual fields or that this catalogue is complete.
    where applicable. A clean log or successful startup is not proof of
    equivalent behavior; report unresolved entries and tests not run.
 
-The supplied message inventory is not exhaustive and some message triggers
-and conversion outcomes are not publicly documented. Unknown messages,
-including form-helper diagnostics, require investigation against the actual
-log, target-version documentation and the converted artifacts; do not infer
-success or delete anything to suppress them.
+The message inventory is not exhaustive and some triggers and conversion
+outcomes remain unverified. For unknown messages, including form-helper
+diagnostics, inspect the actual log and compare the affected binary and
+converted artifacts; report uncertainty rather than guessing, inferring
+success or deleting anything to suppress a message.
