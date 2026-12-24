@@ -45,6 +45,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dplugin`](4d-skills/skills/4dplugin/SKILL.md) | Native C/C++ plugin string ownership, text-array lifetimes, callbacks and non-release validation |
 | [`4dmethods`](4d-skills/skills/4dmethods/SKILL.md) | Method attributes and which methods to hide from the Run Method dialog |
 | [`4dmodernise`](4d-skills/skills/4dmodernise/SKILL.md) | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands and their replacements |
+| [`4dcompile-errors`](4d-skills/skills/4dcompile-errors/SKILL.md) | 4D compiler and Check Syntax diagnostics by exact message/id in all available UI localizations: lookup, safe syntax/type repair, caller/callee conflicts, object syntax and build errors |
 | [`4dbugreport`](4d-skills/skills/4dbugreport/SKILL.md) | Reporting a bug to 4D: title, summary, environment (OS version and build, architecture, 4D version and build number), steps, expected/actual results, notes; a standalone reproduction project run headless on every installed build with `run_repro.py`, and isolating the real trigger with controls |
 | [`4dlocalise`](4d-skills/skills/4dlocalise/SKILL.md) | XLIFF localisation and generation scripts, `Localized string`, stored enumerations (key stored, label shown), attributes that follow the UI language, following the OS language or an in-app language switch |
 | [`4dstartup`](4d-skills/skills/4dstartup/SKILL.md) | The non-blocking startup window pattern and chaining forms |
@@ -150,6 +151,7 @@ maintained in this repository, under this repository's license):
 | `ixf2json` | in-tree ([`vendor/ixf2json`](https://github.com/miyako/skills/tree/main/vendor/ixf2json)) | MIT |
 | `sqlite2json` | in-tree ([`vendor/sqlite2json`](https://github.com/miyako/skills/tree/main/vendor/sqlite2json)) | MIT |
 | `dependencies-cli` | [miyako/dependencies-cli](https://github.com/miyako/dependencies-cli) | MIT |
+| `4dcompile-errors` | [miyako/4d-compile-errors-cli](https://github.com/miyako/4d-compile-errors-cli) | MIT |
 
 The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and

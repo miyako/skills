@@ -222,6 +222,7 @@ Thumbs.db
 /tools/4dcatalog/
 /tools/4dform/
 /tools/4dlsp/
+/tools/4dcompile-errors/
 /tools/4dlang/
 /tools/4dcli/
 /tools/4dcomponents/

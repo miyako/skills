@@ -104,6 +104,9 @@ The `4dtools` skill currently provisions tools such as:
   keys, views and triggers, JSON/CSV/SQL export, column storage profiles,
   WAL and journal handling, integrity checks with an independent raw
   parser; macOS/Linux arm64/x64, Windows x64)
+- `4dcompile-errors` (4D compiler diagnostic lookup and statement context;
+  signed macOS universal and Windows x64 releases from the separate
+  `miyako/4d-compile-errors-cli` repository)
 
 Individual skills specify which tools they require.
 
@@ -135,6 +138,7 @@ and reading budget.
 | Write a form method or object method | [4dform skeleton](skills/4dform/SKILL.md#starting-skeleton) covers file paths, bindings and events; [form method](skills/4dform/SKILL.md#the-form-method) covers its context. Look up code in [4dlang](skills/4dlang/SKILL.md), validate with [4dlsp](skills/4dlsp/SKILL.md), then exercise behavior with [4dcli](skills/4dcli/SKILL.md#automated-testing). |
 | Change a project method or its visibility | [4dmethods](skills/4dmethods/SKILL.md) owns project method attributes, not form/object method wiring; use [4dlang](skills/4dlang/SKILL.md) for syntax and [4dlsp](skills/4dlsp/SKILL.md) for validation. |
 | Look up a 4D command, class member or language pitfall | [4dlang](skills/4dlang/SKILL.md#route-table), then [4dlsp](skills/4dlsp/SKILL.md#validate-command) for changed code. |
+| Fix a 4D compiler or Check Syntax diagnostic by message/id | [4dcompile-errors](skills/4dcompile-errors/SKILL.md) for the exact message and repair procedure; use [4dlang](skills/4dlang/SKILL.md) for the correct API and [4dlsp](skills/4dlsp/SKILL.md#validate-command) to revalidate. |
 | Validate code, compilation and runtime behavior | [4dlsp](skills/4dlsp/SKILL.md#validate-command) checks changed `.4dm` files; its [compiled-mode limitations](skills/4dlsp/SKILL.md#compiled-mode-errors-the-lsp-does-not-catch) route to a real compile. Use [4dcli](skills/4dcli/SKILL.md#task-router) for compilation, runtime tests or captures; syntax checks alone do not prove behavior. |
 | Run tool4d or LSP on a project with component dependencies | [4dcomponents](skills/4dcomponents/SKILL.md) stages and verifies dependencies before starting tool4d; then use [4dlsp](skills/4dlsp/SKILL.md) or [4dcli](skills/4dcli/SKILL.md). |
 | Pass or construct file paths | [4dlang's path guidance](skills/4dlang/SKILL.md#route-table) covers `File` / `Folder` modes; [4dcli path arguments](skills/4dcli/SKILL.md#path-arguments) covers shell-to-4D boundaries. |
@@ -170,6 +174,7 @@ and reading budget.
 | Native C/C++ plugin string ownership, text-array lifetimes, callbacks and non-release validation | 4dplugin | `skills/4dplugin/SKILL.md` |
 | Method attributes, `invisible`, Run Method dialog | 4dmethods | `skills/4dmethods/SKILL.md` |
 | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands | 4dmodernise | `skills/4dmodernise/SKILL.md` |
+| Compiler / Check Syntax diagnostics by exact message or id in any UI language, syntax/type repair, build errors | 4dcompile-errors | `skills/4dcompile-errors/SKILL.md` |
 | XLIFF localisation and generation scripts, `Localized string`, stored enumerations (key stored, label shown), language-following attributes, following the OS language or an in-app language switch | 4dlocalise | `skills/4dlocalise/SKILL.md` |
 | Startup / first window, chaining forms, `DIALOG(...; *)` | 4dstartup | `skills/4dstartup/SKILL.md` |
 | 4D AI Kit, async callbacks and streaming | 4daikit | `skills/4daikit/SKILL.md` |
