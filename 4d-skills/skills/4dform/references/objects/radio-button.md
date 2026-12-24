@@ -156,7 +156,7 @@ Radio buttons do **not** support `popupPlacement`. Pop-up menus are button-only.
 
 ### Icon States
 
-Same as checkboxes -- up to 6 states with non-regular styles (since v20); table in `references/form-concepts.md`, "Icon States (Multi-State Icons)".
+Same as checkboxes -- up to 6 states with non-regular styles (since v20); table in `references/form-icons.md`, "Icon States (Multi-State Icons)".
 
 ## Visual Properties
 

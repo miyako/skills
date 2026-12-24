@@ -29,7 +29,7 @@ hardcoded values in `.4DForm` JSON:
 | Topic | Skill |
 |---|---|
 | Form JSON structure, object types, every property's JSON/CSS name | `4dform` (`references/property-reference.md`) |
-| Icons and `_dark` picture variants | `4dform` (`references/form-concepts.md`) |
+| Icons and `_dark` picture variants | `4dform` (`references/form-icons.md`) |
 | Rendered border/radius/focus-ring offsets when laying out objects | `4dform` (`references/layout.md`) |
 | Version detection (Fluent UI needs 21 R2, Liquid Glass 21 R3) | `4dproject` |
 
