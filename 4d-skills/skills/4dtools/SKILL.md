@@ -21,6 +21,10 @@ Most tools are distributed as GitHub Release assets from:
 [`miyako/dependencies-cli`](https://github.com/miyako/dependencies-cli/releases),
 not the skills release.
 
+`4dcompile-errors` is also an exception: obtain its signed assets from
+[`miyako/4d-compile-errors-cli`](https://github.com/miyako/4d-compile-errors-cli/releases),
+not the skills release.
+
 Currently the release provides platform-specific builds of:
 
 * `xmllint`
@@ -44,6 +48,9 @@ Currently the release provides platform-specific builds of:
   and Linux arm64/x64, Windows x64)
 * `sqlite2json` (SQLite 3 database reader; macOS and Linux arm64/x64,
   Windows x64)
+* `4dcompile-errors` (4D compiler diagnostic lookup and statement context;
+  signed macOS universal and Windows x64 releases published separately by
+  `miyako/4d-compile-errors-cli`)
 
 `jetdb` is built from the pinned `vendor/jetdb` submodule (upstream
 `dominion525/jetdb`, pure Rust, no C dependencies) with `cargo build
@@ -151,6 +158,7 @@ is genuinely needed by more than one skill, install it directly under
 | `ixf2json` | `tools/4dixf/` | `4dixf` only; macOS/Linux arm64+x64, Windows x64 |
 | `sqlite2json` | `tools/4dsqlite/` | `4dsqlite` only; macOS/Linux arm64+x64, Windows x64 |
 | `dependencies-cli` | `tools/4dcomponents/` | `4dcomponents`; macOS/Windows, Linux layout experimental |
+| `4dcompile-errors` | `tools/4dcompile-errors/` | `4dcompile-errors` only; signed macOS universal, Windows x64 |
 
 `4d-language-classic` and `4d-language-oop` are natural-language lookup
 tools for the two 4D language subsets and are consumed together by the
@@ -189,6 +197,9 @@ into `tools/4dlsp/`; reprovision it into `tools/4dlang/`.
       ixf2json                 (or ixf2json.exe on Windows)
     4dsqlite/
       sqlite2json              (or sqlite2json.exe on Windows)
+    4dcompile-errors/
+      4dcompile-errors         (macOS universal)
+      4dcompile-errors.exe     (Windows x64)
   Project/
     ...
 ```
@@ -197,7 +208,8 @@ Do not install them globally and do not modify the user's PATH.
 
 Before downloading, confirm the working repo's `.gitignore` ignores the
 destination directory of each tool you provision (`/tools/4dcatalog/`,
-`/tools/4dform/`, `/tools/4dlsp/`, `/tools/4dlang/`), and append any
+`/tools/4dform/`, `/tools/4dlsp/`, `/tools/4dlang/`,
+`/tools/4dcompile-errors/`), and append any
 missing entry without disturbing existing ones. (`/tools/4dcli/` holds
 tool4d, which this skill does not provision; `4dcli` installs it there --
 see "Obtaining tool4d" in `skills/4dcli/SKILL.md`.) The canonical list is in the ".gitignore" section of
@@ -336,6 +348,42 @@ automatically, or substitute an HTML output for the requested PNG.
 After installation, follow `skills/4dform/SKILL.md` to render a `.4DForm`
 path and verify that the output really is PNG. No 4D/tool4d runtime or
 startup method is needed.
+
+### 4dcompile-errors provisioning
+
+This tool is published separately from the skills releases by
+[`miyako/4d-compile-errors-cli`](https://github.com/miyako/4d-compile-errors-cli).
+First reuse a compatible `tools/4dcompile-errors/4dcompile-errors` (or
+`.exe`) if it runs. Otherwise inspect the latest release with
+`gh release view -R miyako/4d-compile-errors-cli`, select its exact tag,
+and download `SHA256SUMS` plus exactly one archive into a new temporary
+directory:
+
+```sh
+gh release download -R miyako/4d-compile-errors-cli <tag> \
+  -p SHA256SUMS -p 4dcompile-errors-macos-universal.tar.xz -D <temp-dir>
+```
+
+The release assets are:
+
+| Platform | Archive | Binary inside |
+|---|---|---|
+| macOS (Apple silicon or Intel) | `4dcompile-errors-macos-universal.tar.xz` | `4dcompile-errors` (Developer ID signed and notarized) |
+| Windows x64 | `4dcompile-errors-windows-x64.zip` | `4dcompile-errors.exe` (Authenticode signed) |
+
+Verify the archive against the matching line in `SHA256SUMS` **before**
+extracting. Compare the complete digest and exact filename. Extract only
+the executable into `tools/4dcompile-errors/`, preserve executable
+permissions on macOS, and verify `--version` and `--help`. On macOS do not
+strip, alter, or bypass the signature; on Windows do not replace the signed
+executable with a local build. Do not install the Windows x64 asset on
+Windows arm64. Do not build the CLI automatically; if no suitable signed
+release asset exists, report the missing asset and stop.
+
+The CLI is read-only and embeds the compiler catalogue. The Rust source,
+catalogue updates and release/signing tooling are maintained in
+`miyako/4d-compile-errors-cli`; the skills repository does not build or
+re-sign it.
 
 ### dependencies-cli provisioning
 
