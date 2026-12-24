@@ -82,8 +82,9 @@ that entry.
 The skill uses the read-only Rust CLI `4dcompile-errors`, maintained in its
 own repository, [`miyako/4d-compile-errors-cli`](https://github.com/miyako/4d-compile-errors-cli).
 That repository owns the Rust source, the message catalogue and the release
-tooling. This skills repository consumes the prebuilt, signed and notarized
-release assets; it does not build the CLI or re-sign its binaries.
+tooling. This skills repository consumes the prebuilt release assets; it does
+not build the CLI or re-sign its binaries. The macOS and Windows assets are
+signed (and macOS is notarized); the Linux assets are unsigned.
 
 The binary embeds the message catalogue and family definitions, so the
 `lookup` and `context` commands do not need the 4D installation or network
@@ -98,9 +99,10 @@ $TOOL --help
 ```
 
 Provision it with [4dtools](../4dtools/SKILL.md#4dcompile-errors-provisioning).
-Do not download a different architecture or substitute a local unsigned
-build for the released asset. On macOS, do not modify the signed binary
-after extraction. On Windows, use the Authenticode-signed release ZIP.
+Do not download a different architecture or substitute a local build for
+the released asset. On macOS, do not modify the signed binary after
+extraction. On Windows, use the Authenticode-signed release ZIP. The Linux
+x64 and arm64 archives are unsigned.
 
 `build-catalogue` and the other maintenance commands live in the CLI
 repository, not here. Keep this skill's Markdown reference pages in this
