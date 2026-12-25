@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import subprocess
+from unittest import mock
 
 SCRIPT = Path(__file__).with_name("skill_inventory.py")
 SPEC = importlib.util.spec_from_file_location("skill_inventory", SCRIPT)
@@ -180,8 +181,53 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(entry["bytes"], len(archive.read("AGENTS.md")))
             self.assertEqual(entry["sha256"], hashlib.sha256(archive.read("AGENTS.md")).hexdigest())
 
+    def test_profile_bundle_uses_selected_commit_not_worktree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            profiles = root / ".github/skills/bundles.json"
+            profiles.parent.mkdir(parents=True)
+            router = root / "4d-skills/AGENTS.md"
+            router.parent.mkdir(parents=True)
+            router.write_text("# Router\n", encoding="utf-8")
+            for name in ("alpha", "beta"):
+                entry = root / "4d-skills/skills" / name / "SKILL.md"
+                entry.parent.mkdir(parents=True)
+                entry.write_text(f"# {name}\n", encoding="utf-8")
+
+            def commit():
+                subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
+                subprocess.run(["git", "-C", str(root), "-c", "user.name=Test",
+                                "-c", "user.email=test@example.invalid", "commit",
+                                "-qm", "fixture"], check=True)
+                return subprocess.check_output(
+                    ["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+
+            profiles.write_text('{"task":["alpha"]}', encoding="utf-8")
+            first = commit()
+            profiles.write_text('{"task":["beta"]}', encoding="utf-8")
+            second = commit()
+            profiles.write_text('{"task":["missing"]}', encoding="utf-8")
+            with mock.patch.object(skill_bundle, "ROOT", root):
+                old_bundle = skill_bundle.build(first, "task")
+                self.assertEqual(old_bundle, skill_bundle.build(first, "task"))
+                for revision, expected in ((first, "alpha"), (second, "beta")):
+                    with zipfile.ZipFile(io.BytesIO(skill_bundle.build(revision, "task"))) as archive:
+                        manifest = json.loads(archive.read("MANIFEST.json"))
+                        self.assertEqual(manifest["skills"], [expected])
+                        self.assertEqual(manifest["configuration"]["roots"], [expected])
+                        self.assertEqual(manifest["configuration"]["profile_source"],
+                                         f"{revision}:.github/skills/bundles.json")
+                profiles.unlink()
+                missing = commit()
+                profiles.write_text('{"task":["alpha"]}', encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "cannot read .github/skills/bundles.json"):
+                    skill_bundle.build(missing, "task")
+
     def test_task_bundles_keep_internal_markdown_links(self):
-        profiles = json.loads(skill_bundle.PROFILES.read_text(encoding="utf-8"))
+        profiles = json.loads(subprocess.check_output(
+            ["git", "-C", str(skill_bundle.ROOT), "show",
+             f"HEAD:{skill_bundle.PROFILE_PATH}"]))
         with zipfile.ZipFile(io.BytesIO(skill_bundle.build("HEAD"))) as full:
             canonical = {name: full.read(name) for name in full.namelist()
                          if name.startswith(("skills/", "schemas/"))}

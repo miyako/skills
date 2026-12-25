@@ -44,7 +44,9 @@ The manifest records the source revision, configuration, selected skills,
 explicit link graph, and each included path, mode, byte count and hash.
 Snapshots do not include uncommitted source changes or external binaries and
 do not replace the existing dist publisher. The profile configuration comes
-from the working checkout; its selected roots are recorded in the manifest.
+from that same committed revision; its source and selected roots are recorded
+in the manifest. A revision without the profile configuration cannot produce
+a profile bundle; the full bundle remains available.
 Optional links are included in the conservative closure, which may package
 many skills; inclusion does not mean they should all be loaded into context.
 Explicit dependency declarations have not been implemented.

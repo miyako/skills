@@ -77,7 +77,8 @@ link cycles rather than
 claiming these are hard dependencies; its largest mutually reachable group
 now has 25 skills, so conservative bundle closure can be large.
 `skill_bundle.py` packages a committed
-canonical snapshot reproducibly with a manifest. Optional token measurement
+canonical snapshot reproducibly with a manifest; profile roots now come from
+the selected commit rather than the working checkout. Optional token measurement
 reports unavailable implementations rather than estimating. Six derived
 task profiles conservatively include their explicit-link closure and
 resources; they do not prove semantic dependency completeness. Complete
@@ -95,7 +96,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 130 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 131 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 149 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 149 Markdown files |

@@ -55,8 +55,8 @@ candidates, not proof that content is unused or a path is missing.
 Choose a new bundle output path: the generator refuses to overwrite an
 existing file. The ZIP is built from committed content, not the working
 tree. The six task profiles are `application`, `language`, `database`,
-`forms`, `plugin`, and `maintenance`; profile roots come from the working
-checkout's `.github/skills/bundles.json` and are recorded in the manifest.
+`forms`, `plugin`, and `maintenance`; profile roots come from the selected
+revision's `.github/skills/bundles.json` and are recorded in the manifest.
 The optional tokenizer utility additionally requires a compatible
 locally installed `transformers` package and local tokenizer files; it
 never downloads a model. Run `python3 .github/scripts/measure_skill_tokens.py

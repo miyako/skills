@@ -12,7 +12,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 PREFIX = "4d-skills/"
-PROFILES = ROOT / ".github" / "skills" / "bundles.json"
+PROFILE_PATH = ".github/skills/bundles.json"
 SKILL_PATH = re.compile(r"(?:skills/|(?:\.\./)+)([a-z0-9-]+)(?=/|[`#])")
 
 
@@ -51,7 +51,16 @@ def build(revision, profile=None):
         dependencies[skill] = sorted(skill_mentions(text, all_names) - {skill})
     configuration = {"kind": "complete canonical skillset"}
     if profile is not None:
-        profiles = json.loads(PROFILES.read_text(encoding="utf-8"))
+        try:
+            profile_data = subprocess.check_output(
+                ["git", "-C", str(ROOT), "show", f"{commit}:{PROFILE_PATH}"],
+                stderr=subprocess.PIPE)
+        except subprocess.CalledProcessError as error:
+            raise ValueError(
+                f"cannot read {PROFILE_PATH} from revision {commit}: "
+                f"{error.stderr.decode('utf-8', errors='replace').strip()}"
+            ) from error
+        profiles = json.loads(profile_data)
         if profile not in profiles:
             raise ValueError(f"unknown profile: {profile}")
         roots = profiles[profile]
@@ -77,6 +86,7 @@ def build(revision, profile=None):
                  if not name.startswith("skills/") or name.split("/")[1] in selected}
         configuration = {
             "kind": "task-specific subset", "profile": profile, "roots": roots,
+            "profile_source": f"{commit}:{PROFILE_PATH}",
             "router": "canonical AGENTS.md with table rows for excluded skills removed",
             "selection": "transitive explicit skill-path mentions, plus router non-table mentions",
             "limitations": "Path mentions are not declared dependencies; runtime requirements may be missing. MIGRATION.json covers the full canonical skillset.",
