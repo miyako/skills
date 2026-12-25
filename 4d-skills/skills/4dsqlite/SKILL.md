@@ -117,9 +117,9 @@ SQ="$PROJECT_ROOT/tools/4dsqlite/sqlite2json"
 # What the columns really hold (storage classes, ranges, text lengths,
 # date-like text, BLOB formats) -- read this before choosing 4D types
 "$SQ" profile "$DB"
-"$SQ" profile "$DB" -t orders --limit 100000   # one table, sampled
+"$SQ" profile "$DB" -t orders --limit 100000   # one table, up to 100000 rows
 
-# Rows, in rowid order (primary key order for WITHOUT ROWID tables)
+# Row order is not guaranteed; do not assume a representative sample
 "$SQ" export "$DB" -t customer                 # JSON array of objects
 "$SQ" export "$DB" -t customer -f ndjson       # one object per line (alias: jsonl)
 "$SQ" export "$DB" -t customer -f csv -o customer.csv
@@ -128,7 +128,7 @@ SQ="$PROJECT_ROOT/tools/4dsqlite/sqlite2json"
 "$SQ" export "$DB" -t customer --rowid         # adds _rowid
 "$SQ" export "$DB" -t photo --blobs ./blobs    # BLOBs to files, referenced by path
 "$SQ" export "$DB" -t photo --blobs base64     # or inline (hex|base64)
-"$SQ" export "$DB" -t customer --limit 20      # first rows only
+"$SQ" export "$DB" -t customer --limit 20      # up to 20 rows
 
 # Every table (-t/-x select; --include-internal adds sqlite_sequence,
 # sqlite_stat* and virtual-table shadow tables)

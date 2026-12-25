@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 393,
-    "tracked_bytes": 4290131,
-    "tracked_markdown_bytes": 2040603,
+    "tracked_bytes": 4290518,
+    "tracked_markdown_bytes": 2040724,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1699,10 +1699,10 @@
       "group": "tooling and development",
       "purpose": "Read SQLite 3 database files (.db, .sqlite, .sqlite3, .db3 and application files of any extension, with their -wal and -journal sidecars) with the sqlite2json CLI: header, schema (tables, columns, declared types and affinity, keys, indexes, foreign keys, views, triggers, original SQL), rows as JSON, NDJSON, CSV or SQL, BLOBs, per-column storage profiles for choosing 4D field types, read-only integrity checks, and an independent raw parser for damaged files. Use when porting an application built on SQLite (desktop, mobile, Electron, Python, PHP, embedded) to 4D, surveying an inherited project that ships SQLite files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read SQLite 3 database files (.db, .sqlite, .sqlite3, .db3 and application files of any extension, with their -wal and -journal sidecars) with the sqlite2json CLI: header, schema (tables, columns, declared types and affinity, keys, indexes, foreign keys, views, triggers, original SQL), rows as JSON, NDJSON, CSV or SQL, BLOBs, per-column storage profiles for choosing 4D field types, read-only integrity checks, and an independent raw parser for damaged files. Use when porting an application built on SQLite (desktop, mobile, Electron, Python, PHP, embedded) to 4D, surveying an inherited project that ships SQLite files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 18822,
+      "bytes": 18831,
       "lines": 353,
-      "words": 2695,
-      "sha256": "7be3d6ddafaaff9ad33f9aefc80fbb7138691e2d7860adf8261b479764705460",
+      "words": 2699,
+      "sha256": "1c796c01c4a5d216efaf16bc9428b2315e6cdcc9dc6a618c1e6c4ae02390b8ee",
       "tokens": null,
       "references": [
         {
@@ -4482,10 +4482,10 @@
     {
       "path": "4d-skills/skills/4dsqlite/SKILL.md",
       "index_mode": "100644",
-      "index_object": "a426c13360ae704bf796b26d085799df1dce3e80",
+      "index_object": "f9cc81fb2adf6d5a21452d2581c40383429ed69d",
       "kind": "file",
-      "bytes": 18822,
-      "sha256": "7be3d6ddafaaff9ad33f9aefc80fbb7138691e2d7860adf8261b479764705460",
+      "bytes": 18831,
+      "sha256": "1c796c01c4a5d216efaf16bc9428b2315e6cdcc9dc6a618c1e6c4ae02390b8ee",
       "executable": false
     },
     {
@@ -5049,10 +5049,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9250982c61faa9678b5ca7423d980e786ab4037a",
+      "index_object": "73d11f00885c8bc5141f86b9c24300b8c9c878e7",
       "kind": "file",
-      "bytes": 51138,
-      "sha256": "d90bc690de98acc504468b4f95bf913a7062f7b333e4e651f32f875cc5d32274",
+      "bytes": 51250,
+      "sha256": "f6b0bdb70841b3298e7fd0fb5bd78e9c5fffa7a9e24168b20b12cc4cee99e315",
       "executable": false
     },
     {
@@ -5063,10 +5063,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "fdd75f75f3f00fe7100f53d35bff279f1e261c7a",
+      "index_object": "e550317c1fadfcfcdf4c3b2267369d42f3273a1f",
       "kind": "file",
       "bytes": 6409,
-      "sha256": "190e3d8d09f15ea3a8896259ab752bbaf14891f83a94e555178b347dc522788c",
+      "sha256": "0223c71e3033981a376a609f07f27ced9b33c747e2fa148fcc010c1270de8077",
       "executable": false
     },
     {
@@ -5090,10 +5090,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "ee64e150cd8b2ead18e15ef17673f3ff84d273cf",
+      "index_object": "6d193e86e684cd48a4f24057c937e2901154deb4",
       "kind": "file",
-      "bytes": 190557,
-      "sha256": "e09f7a0e3ee950feeaeac398e57843e312029b97ac6e2683c5fdb39598d77061",
+      "bytes": 190823,
+      "sha256": "641c2517fe7f905ed159dac6a1e1f735e7b5fbb35f79f325db5cd6f89e79aabf",
       "executable": false
     },
     {

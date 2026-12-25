@@ -451,7 +451,7 @@ none lack one. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Its optional section queue compares baseline ATX headings with exact
-normalized ledger heading text: 330 of 1,835 headings match and 1,505
+normalized ledger heading text: 331 of 1,835 headings match and 1,504
 are unmatched candidates. These are not counts of audited or missing
 rules: grouped descriptions, duplicate names, preambles, Setext headings
 and non-Markdown content require separate review.
@@ -733,7 +733,9 @@ archive-path and collision protections. They are explicitly gated from
 execution; a safe general-purpose installer has not been implemented.
 The SQLite reader's summary now distinguishes read-only database contents
 from separately written exports and the optional `--in-place` shared-memory
-sidecar, consistent with its detailed guidance.
+sidecar, consistent with its detailed guidance. Its usage examples no longer
+promise row order or representative samples: the engine's query has no
+`ORDER BY`.
 The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit
 replacement path and the skill requires the user's approval for it.
