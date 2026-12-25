@@ -451,7 +451,7 @@ none lack one. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Its optional section queue compares baseline ATX headings with exact
-normalized ledger heading text: 337 of 1,835 headings match and 1,498
+normalized ledger heading text: 338 of 1,835 headings match and 1,497
 are unmatched candidates. These are not counts of audited or missing
 rules: grouped descriptions, duplicate names, preambles, Setext headings
 and non-Markdown content require separate review.
@@ -741,7 +741,8 @@ in-place reads can update it and delay checkpoint progress. The SQLite skill
 entry point was compared against the baseline by rule group; this is not a
 runtime test of every reader option. Its mapping reference now requires
 reviewed money conversion, key capacity, uniqueness across write paths and
-approval before cache regeneration; these are migration safeguards, not
+approval before cache regeneration. Timezone preservation and search and
+spatial semantic checks are explicit; these are migration safeguards, not
 validated target behavior.
 The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit

@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 393,
-    "tracked_bytes": 4295502,
-    "tracked_markdown_bytes": 2042110,
+    "tracked_bytes": 4296500,
+    "tracked_markdown_bytes": 2042410,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1707,8 +1707,8 @@
       "references": [
         {
           "path": "4d-skills/skills/4dsqlite/references/sqlite-to-4d.md",
-          "bytes": 9012,
-          "sha256": "58ec74bfe9f7dbddd225ebf881cc48763dc47789c724d7f9ca692d5aef182f2b"
+          "bytes": 9237,
+          "sha256": "0f27a4f7d114d49f77c7b21b68623657a32bcec62cf79539ae7b029ff02ac179"
         }
       ],
       "resources": [],
@@ -4491,10 +4491,10 @@
     {
       "path": "4d-skills/skills/4dsqlite/references/sqlite-to-4d.md",
       "index_mode": "100644",
-      "index_object": "d2bcc256b81866939cf5ff50fad81a62873f7e2d",
+      "index_object": "5a33c11ccdc52778f07f931dfdb704cff1a9814d",
       "kind": "file",
-      "bytes": 9012,
-      "sha256": "58ec74bfe9f7dbddd225ebf881cc48763dc47789c724d7f9ca692d5aef182f2b",
+      "bytes": 9237,
+      "sha256": "0f27a4f7d114d49f77c7b21b68623657a32bcec62cf79539ae7b029ff02ac179",
       "executable": false
     },
     {
@@ -5049,10 +5049,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "353e8f9c07cf79ec54abf5994aebb2f76403e84c",
+      "index_object": "c1ac89aa010e24127b615d0fb5153e9c3f8e4688",
       "kind": "file",
-      "bytes": 51789,
-      "sha256": "367f078ad7146a136cb919e49154c61337ed9c0ef1f652aae46f7b0898d70e89",
+      "bytes": 51864,
+      "sha256": "0e395ac0e7d492a79001b22ad0ffc6513ef4f9b4b94e0948f2f0a369c5beee67",
       "executable": false
     },
     {
@@ -5063,10 +5063,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "92527eea3d14788719ee5d4bc5e1a257d827cef1",
+      "index_object": "5b3016b28e34e98b7f4ed75f1ad066636c6d3da2",
       "kind": "file",
       "bytes": 6409,
-      "sha256": "b667be63a252af2915c0f650cc32804d33bc699d9a8665700309fcdd6182aa99",
+      "sha256": "efd0187f5abf4767a1a125bf1ba8116d542b9f92e4486a81d299d9d30d71131a",
       "executable": false
     },
     {
@@ -5090,10 +5090,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "c273453a2b5e280ca04d0b8a6257a8d851491e9b",
+      "index_object": "bfe69b049321a0d7d1e5f1ccce15289e4191372b",
       "kind": "file",
-      "bytes": 194421,
-      "sha256": "c61fd1bbb8a19c725cba50721130924c0a2514829e62ca292174ab30c4d92b76",
+      "bytes": 195119,
+      "sha256": "904c6e332f47d5120920b019f6a4bc758c5d47aee3223e300faec14db04d18ea",
       "executable": false
     },
     {

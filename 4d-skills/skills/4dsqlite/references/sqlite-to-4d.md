@@ -12,9 +12,9 @@ imports and save paths on isolated copies.
 SQLite has five storage classes (NULL, INTEGER, REAL, TEXT, BLOB) and
 stores them per *value*, not per column. A column's declared type only
 sets its affinity, which converts values on insert when it can (`'42'`
-into an INTEGER-affinity column becomes 42, `'abc'` stays text). Unless
-the table is `STRICT`, choose the 4D type from `profile`, using the
-declared type as a hint for intent:
+into an INTEGER-affinity column becomes 42, `'abc'` stays text). Choose
+the 4D type from `profile` and the application's intent, using the
+declared type and any `STRICT` constraints as evidence:
 
 | `profile.storage` | Facts to read | Suggested 4D type |
 |---|---|---|
@@ -53,8 +53,9 @@ convention per column from `profile` and the code (`strftime`, `date()`,
 | .NET ticks | INTEGER about 6e17 | 100-ns units since 0001-01-01 |
 
 Store UTC values as UTC in 4D and convert at display time, or convert to
-local once during import -- decide and record it. 4D Date covers years
-100 to 32,767.
+local once during import -- decide and record it. Preserve the source
+instant and relevant offset or zone when needed, and verify daylight-saving
+transitions and ambiguous local times. 4D Date covers years 100 to 32,767.
 
 ## Declared types seen in practice
 
@@ -121,8 +122,8 @@ range and conversion results, and preserve the original values.
 | View | `schema.views[].sql` | ORDA query in a dataclass function, or a computed attribute |
 | Trigger | `schema.triggers[].sql` | 4D trigger or ORDA entity event |
 | Generated column | `generated`, table `sql` | computed attribute |
-| FTS virtual table | `type: "virtual"`, `module` | 4D keyword index on the source field |
-| R*Tree virtual table | `type: "virtual"`, `module: "rtree"` | range queries on indexed numeric fields |
+| FTS virtual table | `type: "virtual"`, `module` | Evaluate a 4D keyword index on the source field; verify search semantics |
+| R*Tree virtual table | `type: "virtual"`, `module: "rtree"` | Evaluate range queries on indexed numeric fields; verify spatial semantics |
 | `user_version` and migrations | `info.header.userVersion`, application code | port the current schema only; keep the version for data imports |
 | SQL in the application | plain text | ORDA `query()` / `orderBy()`, or 4D SQL |
 
