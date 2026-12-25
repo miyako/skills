@@ -12,7 +12,7 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4144731,
+    "tracked_bytes": 4145494,
     "tracked_markdown_bytes": 1998917,
     "skill_count": 49,
     "router": {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "abec087a48353179ac4f3de9135b91cc2b6a0e29",
+      "index_object": "c68a5135d0d51c6e08f1fc52cb1b0973cde0fd34",
       "kind": "file",
-      "bytes": 115417,
-      "sha256": "336ff31476beaf6349cf0cb1b8f7c3b17596d5265ba72a21a6cb404007fc7fdd",
+      "bytes": 116180,
+      "sha256": "b9bf36072a30fc1b463f797c1367af09c69767e96c249bec3860c0811a59420a",
       "executable": false
     },
     {
