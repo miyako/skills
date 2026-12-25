@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4167859,
-    "tracked_markdown_bytes": 2004364,
+    "tracked_bytes": 4169246,
+    "tracked_markdown_bytes": 2004693,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1013,10 +1013,10 @@
       "group": "tooling and development",
       "purpose": "Read IBM PC/IXF files (.ixf, written by Db2 EXPORT ... OF IXF, Db2 Control Center / Data Studio exports and other IBM tools) with the ixf2json CLI, without Db2: table and column definitions (Db2 types, nullability, primary key, code pages), Db2 index records, rows as JSON, NDJSON, CSV or SQL, external LOB files (lobsinfile) and XML files, and read-only consistency checks. Use when porting a Db2 application or database to 4D from IXF exports, surveying an inherited project that ships .ixf files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read IBM PC/IXF files (.ixf, written by Db2 EXPORT ... OF IXF, Db2 Control Center / Data Studio exports and other IBM tools) with the ixf2json CLI, without Db2: table and column definitions (Db2 types, nullability, primary key, code pages), Db2 index records, rows as JSON, NDJSON, CSV or SQL, external LOB files (lobsinfile) and XML files, and read-only consistency checks. Use when porting a Db2 application or database to 4D from IXF exports, surveying an inherited project that ships .ixf files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 14648,
-      "lines": 283,
-      "words": 2150,
-      "sha256": "69cd2756fc7ca22ad7048a26faa5bdd6b3c86685df0d3890454c298c1db8a045",
+      "bytes": 14840,
+      "lines": 285,
+      "words": 2178,
+      "sha256": "9ebe880d79347c84f4f760b51a7d6c2814fb4769fc040578db6d8f508e1f5167",
       "tokens": null,
       "references": [
         {
@@ -3961,10 +3961,10 @@
     {
       "path": "4d-skills/skills/4dixf/SKILL.md",
       "index_mode": "100644",
-      "index_object": "7ae499620a8804472c9a81c33b039c2f1cf77939",
+      "index_object": "47baa58049a963079066da86ab02d03b97a8a58c",
       "kind": "file",
-      "bytes": 14648,
-      "sha256": "69cd2756fc7ca22ad7048a26faa5bdd6b3c86685df0d3890454c298c1db8a045",
+      "bytes": 14840,
+      "sha256": "9ebe880d79347c84f4f760b51a7d6c2814fb4769fc040578db6d8f508e1f5167",
       "executable": false
     },
     {
@@ -4906,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "fa2333c33054dd55dca59c0a63c7424ce7a8fde2",
+      "index_object": "c32884f148dee02cd85c999189da3e750787bc67",
       "kind": "file",
-      "bytes": 36772,
-      "sha256": "481ad0617d0f1cfb20ce626ef1af1f08635857c7f567c7d59e9d173f63adc780",
+      "bytes": 36909,
+      "sha256": "e55f998da56fcb99199f967ebdd824ef5d8ea1c3d1815cf7dcfe968383edaa1d",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "17b6318c20069b167103878030e392b575c83ea5",
+      "index_object": "d569af415241c0cdf07281a4cdc2653fd7e9d8ef",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "419f6b67f1e7bf574804caa4c0c9f96b7c6e2d9707ce036d425976090a76aa52",
+      "sha256": "8f0fe7a7d44ca88dd84d009b82e26f7a9c2425aa25d271cc7ed9409142c7eb77",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "133274195774dff25e4ae99cbb51cf91992485b9",
+      "index_object": "d41280b9bc26462f74071039c5e6212bc30e700d",
       "kind": "file",
-      "bytes": 133098,
-      "sha256": "5097a2ae93028ca093bda9fb5a210847fbea6cd1b8e44a6908e2b001e1c71c80",
+      "bytes": 134156,
+      "sha256": "a16767322ace16e72585a9555cfe9882fba7a59430b8a2cebfe86a37ce31c7ad",
       "executable": false
     },
     {

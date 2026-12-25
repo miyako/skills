@@ -188,7 +188,9 @@ a place where the data is not what the schema promises.
   one order only (business values between 1e-30 and 1e30), and `schema`
   shows `byteOrder` (`little-endian (detected)` ...). A warning appears
   when values look wrong in the chosen order; then re-run with
-  `--float-order big` or `little`.
+  `--float-order big` or `little`. Plausibility is not proof: compare
+  representative values with the source, retain raw data and report the
+  byte order as unresolved if it cannot be confirmed.
 * **DATE** exports as `YYYY-MM-DD`, **TIME** as `HH:MM:SS`, **TIMESTAMP**
   as `YYYY-MM-DDTHH:MM:SS.ffffff` (as many fraction digits as stored; no
   time zone). Values that are not valid dates come out as
@@ -252,8 +254,8 @@ independent backups before making changes.
    primary key and the indexes, and the relations from the foreign keys.
 3. Data: `export` every table (`--blobs DIR` when there are BLOBs; give
    `--resource-dir` when the LOB/XML files are elsewhere) and rebuild the
-   port's sample data from it, preserving text verbatim (`--trim` for
-   CHAR columns) unless there is a reason not to.
+   port's sample data from it, preserving text and CHAR padding by default.
+   Use `--trim` only after confirming that removing padding is acceptable.
 4. Application layer: port SQL and stored procedures deliberately (to
    ORDA queries and methods), not statement by statement.
 5. Verify: compare row counts and spot-check values per table against
