@@ -6,6 +6,10 @@ skill links resolve from this document, not from the application's repository.
 The learning protocol and chosen brief are part of the assignment. Do not
 include a secret value in the prompt.
 
+Before starting to build, read the short
+[execution checklist](execution-checklist.md). It gives a gated path for an
+agent that is new to the challenge or working with limited context.
+
 ## Organizer inputs
 
 | Input | Required value |

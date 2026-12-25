@@ -28,6 +28,7 @@ skill or choosing a brief does not authorize running a challenge.
 | Need | Read |
 |---|---|
 | Prepare or execute an explicitly requested challenge | [Agent challenge prompt](references/agent-prompt.md) |
+| Follow a short, gated path when the agent is new or capacity is limited | [Execution checklist](references/execution-checklist.md) |
 | Select a business and compare different domains | [Business briefs](references/business-briefs.md) |
 | Record observations, evaluate a product or propose a skill update | [Learning and feedback protocol](references/learning-and-feedback.md) |
 | Project layout, version and Git ignores | [4dproject](../4dproject/SKILL.md) |
