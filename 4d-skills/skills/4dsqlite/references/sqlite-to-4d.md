@@ -73,19 +73,22 @@ local once during import -- decide and record it. 4D Date covers years
 | `UUID`, `GUID` | NUMERIC | text `xxxxxxxx-...` or 16-byte BLOBs |
 
 `DECIMAL` money stored as REAL is binary floating point already: sums
-may be off by a cent in the original too. When exactness matters, store
-integer minor units in 4D (Integer 64-bit) and convert on import.
+may be off by a cent in the original too. If using integer minor units in
+4D, first establish the currency scale and approved rounding rules, check
+range and conversion results, and preserve the original values.
 
 ## Keys, indexes and relations
 
-* **Primary key.** A single `INTEGER PRIMARY KEY` (`rowidAlias`) maps
-  directly to a Longint (or Integer 64-bit) 4D primary key; with
-  `autoincrement`, make it an auto-sequence and set the 4D sequence above
-  `sequence` after seeding. Compound or text keys: add a Longint
-  auto-sequence primary key in 4D and keep the original columns with a
-  composite unique index. Tables with neither a primary key nor a rowid
-  alias are identified only by their rowid: export `--rowid` if other
-  tables refer to it.
+* **Primary key.** For a single `INTEGER PRIMARY KEY` (`rowidAlias`),
+  choose Longint only when the values and expected growth fit; otherwise
+  verify an Integer 64-bit or other lossless key path on the target. With
+  `autoincrement`, configure an appropriate sequence above `sequence`
+  after seeding and verify its range. For compound or text keys, consider
+  a surrogate such as a Longint auto-sequence only after reviewing its
+  capacity and relationships; preserve the original key semantics with a
+  verified unique constraint. Ordinary tables have a rowid even without
+  an alias, but the application may identify rows by other keys; export
+  `--rowid` if other tables refer to it.
 * **UNIQUE constraints and indexes** (`indexes[]` with `unique: true`)
   become unique 4D indexes. Check case first: 4D string comparison is
   case-insensitive by default, SQLite's `BINARY` collation is not, so
@@ -94,7 +97,9 @@ integer minor units in 4D (Integer 64-bit) and convert on import.
   before claiming equivalent behavior.
 * **Partial indexes** (`partial: true`) and **expression indexes**
   (`expression`) have no direct 4D equivalent: index the underlying
-  column, and enforce partial uniqueness in trigger or entity code.
+  column, and enforce partial uniqueness using a reviewed target design.
+  Verify concurrency and every write path, including non-ORDA and bulk
+  writes, rather than assuming entity code covers them.
 * **Foreign keys** become Many-to-one relations in the `.4DCatalog`.
   SQLite enforces them only when the application enables
   `PRAGMA foreign_keys`; run `verify` and fix or document violations
@@ -129,8 +134,9 @@ Porting notes:
   `OFFSET`, `INSERT OR REPLACE` / `ON CONFLICT` upserts, date functions
   (`date('now','-7 days')`), `json_*` functions. Port the intent.
 * Applications often keep several SQLite files (data, cache, settings,
-  bundled reference data). Port the data; regenerate caches; import
-  reference data as seed data.
+  bundled reference data). Port the data and import reference data as
+  seed data. Regenerate caches only after confirming they are reproducible
+  and obtaining approval; preserve the originals.
 * Inspect ORM conventions (Django `*_id`, Rails `created_at`/`updated_at`,
   Core Data `Z_PK`, `Z_ENT`, `Z_OPT` and `Z_PRIMARYKEY`) for application,
   synchronization and relation dependencies. Preserve or deliberately map

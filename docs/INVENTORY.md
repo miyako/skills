@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 116 (1,591,597 bytes).
+Skills: 49. Skill reference files: 116 (1,592,080 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -38,7 +38,7 @@ Skills: 49. Skill reference files: 116 (1,591,597 bytes).
 | [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 16,776 | 346 | 2,406 | 6 | 38,918 |
 | [4dscrollablearea](../4d-skills/skills/4dscrollablearea/SKILL.md) | tooling and development | 4,795 | 94 | 639 | 0 | 0 |
 | [4dsettings](../4d-skills/skills/4dsettings/SKILL.md) | project and artifact management | 1,161 | 42 | 172 | 0 | 0 |
-| [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 19,195 | 357 | 2,745 | 1 | 8,529 |
+| [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 19,195 | 357 | 2,745 | 1 | 9,012 |
 | [4dstartup](../4d-skills/skills/4dstartup/SKILL.md) | forms and UI | 3,831 | 101 | 570 | 0 | 0 |
 | [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 23,484 | 494 | 2,937 | 4 | 16,839 |
 | [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,946 | 266 | 1,871 | 1 | 7,714 |
