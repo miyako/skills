@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4158419,
-    "tracked_markdown_bytes": 2001623,
+    "tracked_bytes": 4159994,
+    "tracked_markdown_bytes": 2002212,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1045,10 +1045,10 @@
       "group": "tooling and development",
       "purpose": "Read Microsoft Access database files (.mdb/.accdb, Access 97 through 2019) with the jetdb CLI: list tables, dump schemas as DDL, export rows as CSV, and extract saved queries, VBA modules, forms, reports, macros and object properties. Use when porting an Access application to 4D, surveying an inherited project that ships an Access database, or verifying that a port's schema and seeded data match the original.",
       "description": "Read Microsoft Access database files (.mdb/.accdb, Access 97 through 2019) with the jetdb CLI: list tables, dump schemas as DDL, export rows as CSV, and extract saved queries, VBA modules, forms, reports, macros and object properties. Use when porting an Access application to 4D, surveying an inherited project that ships an Access database, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 9916,
-      "lines": 211,
-      "words": 1405,
-      "sha256": "48989b216c9303e2d2f8cbc888674e5b68a3b71ee1b55400b1d6c77e15c22148",
+      "bytes": 10351,
+      "lines": 217,
+      "words": 1473,
+      "sha256": "414448a6fbcee4445d532c267a3fe04b6569f56a4b7c0bcd613a050ac7b32c16",
       "tokens": null,
       "references": [
         {
@@ -3979,10 +3979,10 @@
     {
       "path": "4d-skills/skills/4djetdb/SKILL.md",
       "index_mode": "100644",
-      "index_object": "7763ec8ff1b7596c5a6e8bd53f0d0c328616f081",
+      "index_object": "cafaecb4b742aed55995e766b5b5046b7e7c5606",
       "kind": "file",
-      "bytes": 9916,
-      "sha256": "48989b216c9303e2d2f8cbc888674e5b68a3b71ee1b55400b1d6c77e15c22148",
+      "bytes": 10351,
+      "sha256": "414448a6fbcee4445d532c267a3fe04b6569f56a4b7c0bcd613a050ac7b32c16",
       "executable": false
     },
     {
@@ -4906,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9b029bb1062fd3fa09ad87f176e594fc47c4e2df",
+      "index_object": "2db47d754e54858a643245cb9688239532fdb511",
       "kind": "file",
-      "bytes": 36120,
-      "sha256": "16d8fc836fcb41e8f7182a635a2293d0030a48a281781c44bd9662f1f2042ef6",
+      "bytes": 36273,
+      "sha256": "31e6cb1aa9215edf4e4c429e3099d1f9e78e71de94a7b8c31d85494ba3b26f5a",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "df6857fd55b33f8b43fb5fd2808b3f9d74ff8f1c",
+      "index_object": "83206296dd018643f84a882d3b21e04e2bc29149",
       "kind": "file",
-      "bytes": 6400,
-      "sha256": "7abaa73dfadd0ff2706852ce18b83af943d4d1fd2cfe74932db1c7eb4bdf237c",
+      "bytes": 6401,
+      "sha256": "00841ca9319a508ad69f4c968dbb55bd3d882a4600e09426df4cbe03539be5e9",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "a787c5c5fc3f5697d05f4d4df9575abc4c0e45d0",
+      "index_object": "b3ac75debd6d0ed2ddfef43e6e990bfc1848f607",
       "kind": "file",
-      "bytes": 126399,
-      "sha256": "c2a5f483ba139cfb7d4da51453d5ca59306bd7cf3859b2495190939d209e38fa",
+      "bytes": 127385,
+      "sha256": "e96e0f20877230f4c4bdd24948a36b8eca70fd7516cee3010718f8fd4552d71f",
       "executable": false
     },
     {

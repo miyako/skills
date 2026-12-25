@@ -25,11 +25,12 @@ back to a `.mdb`/`.accdb` file.
 
 ## Why
 
-When an Access database file is available, it is authoritative. Do not
+When an Access database file is available, it is the source to inspect. Do not
 reconstruct its schema or sample data from screenshots, string dumps or
-guesswork: extract it, then verify any port against the extraction. A
-reconstruction can silently diverge (missing rows, invented field types,
-misread lookup vs. free-text fields); a dump cannot. Unlike FileMaker
+guesswork: extract it, then verify the extraction and any port against the
+source where feasible. Both a reconstruction and an incomplete or lossy
+dump can silently diverge (missing rows, invented field types, misread lookup
+vs. free-text fields). Unlike FileMaker
 (see `4dfmp12`), jetdb also recovers the *application* layer -- saved
 queries, VBA code, form/report designs and macros -- which is most of
 what a port has to reproduce.
@@ -125,6 +126,10 @@ JETDB="$PROJECT_ROOT/tools/4djetdb/jetdb"
 Global option: `--password <PASSWORD>` before the subcommand opens
 password-protected `.accdb` files (Agile, RC4 CryptoAPI, and
 Standard/NonStandard AES encryption are supported).
+Command-line passwords may be exposed in process listings, shell history,
+logs or reports. Do not place real passwords in examples or captured output;
+use an approved secure input mechanism if the installed tool supports one,
+or disclose the exposure and obtain approval before using this option.
 
 File names may contain spaces and non-ASCII characters; quote them.
 
@@ -187,8 +192,9 @@ When porting an Access application to 4D:
 5. Count records per table and compare against the port's seeded data --
    both schema (types, free text vs. fixed value sets via RowSource
    combos) and content.
-6. Check the dump's dates against the port's "today-relative" screens and
-   shift seeded dates by one offset where needed, as in `4dfmp12`.
+6. Check the dump's dates against the port's "today-relative" screens. If
+   the owner approves shifting sample dates, apply one documented offset
+   to an isolated copy as in `4dfmp12`; retain the original extraction.
 
 ## Limitations
 

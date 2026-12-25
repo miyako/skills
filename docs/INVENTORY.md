@@ -24,7 +24,7 @@ Skills: 49. Skill reference files: 109 (1,570,132 bytes).
 | [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 19,532 | 355 | 2,843 | 1 | 7,900 |
 | [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 22,281 | 470 | 3,066 | 38 | 466,137 |
 | [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,478 | 280 | 2,129 | 1 | 6,973 |
-| [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 9,916 | 211 | 1,405 | 1 | 5,354 |
+| [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 10,351 | 217 | 1,473 | 1 | 5,354 |
 | [4dlang](../4d-skills/skills/4dlang/SKILL.md) | language and database development | 15,557 | 313 | 2,067 | 2 | 107,921 |
 | [4dlocalise](../4d-skills/skills/4dlocalise/SKILL.md) | tooling and development | 24,000 | 472 | 3,343 | 6 | 16,254 |
 | [4dlsp](../4d-skills/skills/4dlsp/SKILL.md) | tooling and development | 37,699 | 813 | 5,239 | 2 | 7,793 |
