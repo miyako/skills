@@ -13,6 +13,9 @@ import skill_bundle
 import io
 import json
 import hashlib
+import posixpath
+import re
+from urllib.parse import unquote
 import zipfile
 
 
@@ -66,6 +69,53 @@ class InventoryTests(unittest.TestCase):
             entry = next(item for item in manifest["files"] if item["path"] == "AGENTS.md")
             self.assertEqual(entry["bytes"], len(archive.read("AGENTS.md")))
             self.assertEqual(entry["sha256"], hashlib.sha256(archive.read("AGENTS.md")).hexdigest())
+
+    def test_task_bundles_keep_internal_markdown_links(self):
+        profiles = json.loads(skill_bundle.PROFILES.read_text(encoding="utf-8"))
+        with zipfile.ZipFile(io.BytesIO(skill_bundle.build("HEAD"))) as full:
+            canonical = {name: full.read(name) for name in full.namelist()
+                         if name.startswith(("skills/", "schemas/"))}
+        for profile in profiles:
+            with self.subTest(profile=profile):
+                first = skill_bundle.build("HEAD", profile)
+                self.assertEqual(first, skill_bundle.build("HEAD", profile))
+                with zipfile.ZipFile(io.BytesIO(first)) as archive:
+                    names = set(archive.namelist())
+                    manifest = json.loads(archive.read("MANIFEST.json"))
+                    self.assertTrue(set(profiles[profile]) <= set(manifest["skills"]))
+                    self.assertLess(len(manifest["skills"]), 47)
+                    for skill in manifest["skills"]:
+                        self.assertTrue(set(manifest["explicit_skill_links"][skill])
+                                        <= set(manifest["skills"]))
+                    expected = {name for name in canonical
+                                if name.startswith("schemas/")
+                                or name.split("/")[1] in manifest["skills"]}
+                    actual = {name for name in names if name.startswith(("skills/", "schemas/"))}
+                    self.assertEqual(expected, actual)
+                    for name in expected:
+                        self.assertEqual(canonical[name], archive.read(name), name)
+                    for name in sorted(n for n in names if n.endswith(".md")):
+                        fenced = False
+                        for line in archive.read(name).decode("utf-8").splitlines():
+                            if line.lstrip().startswith(("```", "~~~")):
+                                fenced = not fenced
+                            if fenced:
+                                continue
+                            for target in re.findall(r"(?<!!)\[[^\]]*\]\(([^)\s]+)", line):
+                                if re.match(r"^[a-z][a-z0-9+.-]*:", target) or target.startswith("#"):
+                                    continue
+                                path = unquote(target.split("#", 1)[0])
+                                resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+                                self.assertTrue(resolved in names or any(
+                                    item.startswith(resolved.rstrip("/") + "/") for item in names),
+                                    f"{profile}: {name} -> {target}")
+                            for target in re.findall(r"`((?:skills|schemas)/[^`\s]+)`", line):
+                                if any(char in target for char in "<>{}*?$|"):
+                                    continue
+                                target = target.rstrip(".,:;)")
+                                self.assertTrue(target in names or any(
+                                    item.startswith(target.rstrip("/") + "/") for item in names),
+                                    f"{profile}: {name} -> {target}")
 
 
 if __name__ == "__main__":

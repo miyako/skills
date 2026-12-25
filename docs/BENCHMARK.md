@@ -6,8 +6,7 @@ quantizations, compatible tokenizers and a controlled runtime was not
 established. Do not infer model performance from byte counts.
 
 Compare A: original canonical repository; B: refined canonical repository;
-and C: generated task-specific distribution. C is not yet implemented, so
-the three-way comparison is currently blocked. Pin each source revision and
+and C: generated task-specific distribution. Pin each source revision and
 record the bundle manifest. Use separate tuning and held-out evaluation
 tasks; the business briefs used for evaluation must not be used for tuning.
 

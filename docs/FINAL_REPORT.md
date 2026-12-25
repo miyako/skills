@@ -3,7 +3,7 @@
 **Status: partial; acceptance criteria are not yet met.** Baseline metrics,
 an initial inventory, pilot safety corrections and several reproducible
 utilities are implemented. The complete semantic inventory, substantive-rule
-audit, systematic skill refinement, task bundles, model-based routing
+audit, systematic skill refinement, model-based routing
 evaluation and six-model bake-off remain unfinished.
 
 ## Architecture and changes
@@ -28,9 +28,11 @@ version/tool mentions; completeness and ownership are not established by
 these detections. `skill_links.py` reports explicit link cycles rather than
 claiming these are hard dependencies. `skill_bundle.py` packages a committed
 canonical snapshot reproducibly with a manifest. Optional token measurement
-reports unavailable implementations rather than estimating. Task-specific
-bundles, complete dependency resolution and broader technical regression
-coverage are not implemented.
+reports unavailable implementations rather than estimating. Six derived
+task profiles conservatively include their explicit-link closure and
+resources; they do not prove semantic dependency completeness. Complete
+dependency resolution and broader technical regression coverage are not
+implemented.
 
 ## Evidence
 
@@ -43,7 +45,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 90 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 91 passed, including mocked release/provisioning tests and new tooling regressions |
 | `python3 .github/scripts/validate_skills.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; three mutually reachable groups require semantic review |
@@ -90,7 +92,7 @@ These are route and prerequisite checks, not completed development tasks:
 Audit every original skill and substantive rule, resolve any verified
 contradictions without losing knowledge, validate the pilot, and perform
 systematic refinement. Implement complete dependency and reference checks,
-reproducible task bundles, execute and independently assess the routing
+execute and independently assess the routing
 cases, and expand technical regressions and functional dry runs. Complete the controlled
 benchmark only with the required local models, tokenizers and consistent
 runtime available. Update this report with actual outcomes before claiming

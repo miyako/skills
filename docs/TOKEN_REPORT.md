@@ -19,3 +19,23 @@ against the local files. Per-file counts cannot simply be summed to assert
 the cost of a combined chat prompt; separators and the chat template matter.
 The router's 1,000-token and typical-task 6,000-token figures are design
 targets, not measured outcomes or deletion thresholds.
+
+For source revision `6ffdea8`, the ZIP generator and the six profile
+configurations produced the following **byte counts**, not context costs.
+File bytes exclude `MANIFEST.json`; ZIP bytes include it. Archives are
+uncompressed so their contents and manifests can be reproduced without
+depending on a compressor version.
+
+| Bundle | Skills | Source files | File bytes | ZIP bytes |
+|---|---:|---:|---:|---:|
+| Complete | 47 | 180 | 2,272,719 | 2,343,121 |
+| Application | 26 | 150 | 2,029,146 | 2,088,005 |
+| Language | 19 | 109 | 1,287,472 | 1,328,773 |
+| Database | 19 | 109 | 1,287,472 | 1,328,777 |
+| Forms | 19 | 109 | 1,287,472 | 1,328,770 |
+| Plugin | 20 | 110 | 1,296,853 | 1,338,514 |
+| Maintenance | 24 | 136 | 1,977,067 | 2,029,573 |
+
+These are package sizes, not content that an agent is instructed to load.
+The conservative transitive link closure includes optional cross-links and
+therefore can be substantially larger than the minimal task reading set.

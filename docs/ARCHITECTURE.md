@@ -12,11 +12,23 @@ dependency: links may describe an exclusion, an optional operation, or a
 reverse relationship. Consequently the link report's cycles are evidence for
 review, not proof of dependency cycles.
 
-`skill_bundle.py` produces a complete canonical ZIP from a committed Git
-revision. Its manifest records each included path, mode, byte count and hash.
-It is a derived snapshot, not another source of truth; uncommitted changes
-are not included. It is not a replacement for the existing dist publisher.
-Task-specific bundles and dependency declarations have not been implemented.
+`skill_bundle.py` produces a complete canonical ZIP or a task-specific ZIP
+from a committed Git revision. Profiles and their root skills are defined in
+`.github/skills/bundles.json`. A task bundle includes the full resources of
+each selected skill, all schemas, and the transitive closure of explicit
+skill-path mentions in their Markdown. It retains the canonical router's
+non-table text and filters table rows referencing excluded skills; the full
+`MIGRATION.json` still describes the canonical skillset. The generated
+router is not an independently maintained source.
+
+The manifest records the source revision, configuration, selected skills,
+explicit link graph, and each included path, mode, byte count and hash.
+Snapshots do not include uncommitted source changes or external binaries and
+do not replace the existing dist publisher. The profile configuration comes
+from the working checkout; its selected roots are recorded in the manifest.
+Optional links are included in the conservative closure, which may package
+many skills; inclusion does not mean they should all be loaded into context.
+Explicit dependency declarations have not been implemented.
 
 The inventory and link report are lexical, not proof of ownership,
 completeness or technical correctness. In particular, textual backreferences

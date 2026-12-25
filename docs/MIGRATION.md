@@ -14,6 +14,7 @@ python3 .github/scripts/skill_inventory.py > inventory.json
 python3 .github/scripts/skill_links.py
 python3 .github/scripts/routing_fixture.py
 python3 .github/scripts/skill_bundle.py --revision HEAD --output /tmp/skills-snapshot.zip
+python3 .github/scripts/skill_bundle.py --revision HEAD --profile language --output /tmp/skills-language.zip
 ```
 
 For repeatable inventory provenance after making a commit, pass
@@ -22,7 +23,10 @@ tree and its hashes must be checked against the intended source.
 
 Choose a new bundle output path: the generator refuses to overwrite an
 existing file. The ZIP is built from committed content, not the working
-tree. The optional tokenizer utility additionally requires a compatible
+tree. The six task profiles are `application`, `language`, `database`,
+`forms`, `plugin`, and `maintenance`; profile roots come from the working
+checkout's `.github/skills/bundles.json` and are recorded in the manifest.
+The optional tokenizer utility additionally requires a compatible
 locally installed `transformers` package and local tokenizer files; it
 never downloads a model. Run `python3 .github/scripts/measure_skill_tokens.py
 --help` for the required provenance and special-token arguments.
