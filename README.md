@@ -12,9 +12,8 @@ per skill under [`4d-skills/skills/`](skills) (each with a
 owning skill; the others link to it.
 
 Skill folders are flat so agent hosts discover them; the group is in the
-name: `4d*` general (any 4D project), `github-*` GitHub Actions release
-operations, `polish-*` UI polish, `demo-*` attendee-shared demos,
-`technote-*` technote localisation only.
+name: `4d*` general (any 4D project), `polish-*` UI polish, `demo-*`
+attendee-shared demos, `technote-*` technote localisation only.
 
 ## Skills
 
@@ -62,12 +61,6 @@ operations, `polish-*` UI polish, `demo-*` attendee-shared demos,
 | [`4daikit`](skills/4daikit/SKILL.md) | 4D AI Kit: chat, vision, async callbacks and streaming |
 | [`4dembeddings`](skills/4dembeddings/SKILL.md) | Local embedding models with the llama.cpp component and AI Kit, GGUF download, embedding-model acceptance test (`check_gguf.py`) |
 | [`4dorda`](skills/4dorda/SKILL.md) | ORDA queries and placeholders, null handling, saving and locking, `fromCollection`, vector similarity |
-
-### GitHub Actions release operations
-
-| Skill | Scope |
-|---|---|
-| [`github-actions-self-hosted-macos`](skills/github-actions-self-hosted-macos/SKILL.md) | Using a local Mac as a temporary self-hosted runner when hosted macOS runners are scarce: registration, workflow targeting, skipping queued hosted tests, replacing an existing release, keychain safety and cleanup |
 
 ### UI polish
 
