@@ -214,8 +214,12 @@ process (or after `CLEAR ENTITY SELECTION`) does. Measured on 21.2 LTS
 
 The same cache covers 1-to-N collections: after inserting child rows, an
 already-loaded parent's `$e.children.length` can still report the old
-count. Re-read the parent (`ds.Parent.get($e.ID)`) before trusting relation
-lengths in the same process. Measured on 21.2 LTS (100695) while porting
+count. Earlier guidance suggested re-reading the parent
+(`ds.Parent.get($e.ID)`), but another `get` can return an in-memory cached
+entity as noted above; do not assume it guarantees a fresh relation.
+Preserve unsaved changes before any reload, check its result, and verify
+relation counts through an independent read appropriate to the target
+runtime. The stale count was observed on 21.2 LTS (100695) while porting
 FileMaker join tables.
 
 ## Saving and Dropping
