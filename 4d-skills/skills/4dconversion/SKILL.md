@@ -21,15 +21,9 @@ For a binary database that contains legacy 4D Write plugin calls, convert the
 database structure to a project **before replacing** the old plugin. Preserve
 the original and review the export diagnostics before migrating plugin calls.
 
-4D Write commands and constants in interpreted structure can appear as numeric
-tokens after legacy plugin parsing, for example:
-
-```text
-'12000;109'($Zone; 'k12003;22'; 2)
-```
-
-Do not report these tokens as source text or manually guess new command names
-from them alone. Export first, then replace the plugin with a compatible release
+4D Write commands and constants can appear as numeric tokens after legacy
+plugin parsing. Do not manually guess command names from these tokens alone.
+Export first, then replace the plugin with a compatible release
 and compare the exported methods and forms against the original binary
 behavior. The replacement repository must be named explicitly and its version
 and manifest provenance retained. `miyako/4d-plugin-4D-Write` is the
@@ -45,17 +39,18 @@ to headless export attempts that can remain alive without producing a usable
 export result. Suppressing startup is an opening aid, not evidence that export
 succeeded.
 
-For legacy structures that open in application mode, a local `.4DLink` can
-request a standard opening that still bypasses startup. Set
-`open_in_custom_mode="false"` explicitly; do not rely on omission or on a
-previous custom-mode link. This does **not** guarantee Design mode: a structure
-configured to start in Application mode may still open there. On macOS,
-Option-context-click and select **Go to Design Mode**, as documented in
-[4D's knowledge base](https://kb.4d.com/assetid=79609). Verify the mode before
-exporting. The 4D 21 application DTD also defines
-`structure_opening_mode="1"` for interpreted mode,
-`skip_onstartup_method="true"`, and `reopen_design_windows="true"`. Supply the
-actual system path in `structure_file`.
+For a tested binary database configured to start in Application mode, setting
+`open_in_custom_mode="false"` in a local `.4DLink` did not override that
+startup environment. Do not treat it as a way to force Design mode. Likewise,
+`--opening-mode` selects interpreted or compiled execution, not Design or
+Application mode. The 4DLink `structure_opening_mode="1"` selects interpreted
+execution; `skip_onstartup_method="true"` suppresses the startup method, not
+the configured startup environment. Supply the actual path in `structure_file`.
+
+4D documents Option-context-click followed by **Go to Design Mode** on macOS
+([knowledge base](https://kb.4d.com/assetid=79609)); this requires an
+accessible application window and was not verified for the tested database.
+Verify that Design mode is actually available before exporting.
 
 Preselect a matching working-copy data file with `data_opening_mode="2"` and
 `data_file="..."`, or create a new data file for the isolated structure using
