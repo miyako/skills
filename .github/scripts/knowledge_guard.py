@@ -81,15 +81,32 @@ def snapshot_worktree():
     return snapshot
 
 
-def unaccounted_changes(records, ledger):
+def ledger_sources(ledger):
     with ledger.open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
         if not reader.fieldnames or "original source" not in reader.fieldnames:
             raise ValueError(f"{ledger}: missing 'original source' column")
-        documented = {row["original source"] for row in reader}
+        return {row["original source"] for row in reader}
+
+
+def unaccounted_changes(records, ledger):
+    documented = ledger_sources(ledger)
     return [record["path"] for record in records
             if record["status"] == "removed"
             or (record["status"] == "changed" and record["path"] not in documented)]
+
+
+def baseline_markdown_mentions(baseline, ledger):
+    """Identify unmentioned files; a mention does not establish semantic coverage."""
+    markdown = {path for path in baseline if path.lower().endswith(".md")}
+    documented = ledger_sources(ledger)
+    unmentioned = sorted(markdown - documented)
+    return {
+        "baseline_files": len(markdown),
+        "files_with_any_source_entry": len(markdown & documented),
+        "files_without_source_entry": unmentioned,
+        "limitations": "A source entry is not proof of inspection or rule coverage; non-Markdown files are excluded.",
+    }
 
 
 def main():
@@ -107,6 +124,8 @@ def main():
               "files": records}
     if args.check_ledger:
         result["unaccounted_files"] = unaccounted_changes(records, args.check_ledger)
+        result["baseline_markdown_ledger_mentions"] = baseline_markdown_mentions(
+            baseline, args.check_ledger)
     print(json.dumps(result, indent=2))
     if args.check_ledger and result["unaccounted_files"]:
         raise SystemExit(1)

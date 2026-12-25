@@ -52,6 +52,11 @@ Markdown links and backticked paths outside fenced code. Unreached Markdown
 references, unresolved paths and possible cross-skill owners are review
 candidates, not proof that content is unused or a path is missing.
 
+The knowledge guard's ledger output also lists baseline Markdown paths
+without any source entry. This is an audit queue, not a semantic coverage
+measurement: a mentioned file may still contain unreviewed rules, and
+non-Markdown sources are excluded.
+
 Choose a new bundle output path: the generator refuses to overwrite an
 existing file. The ZIP is built from committed content, not the working
 tree. The six task profiles are `application`, `language`, `database`,

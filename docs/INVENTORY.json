@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 375,
-    "tracked_bytes": 4001569,
-    "tracked_markdown_bytes": 1960688,
+    "tracked_bytes": 4003748,
+    "tracked_markdown_bytes": 1961219,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2386,10 +2386,10 @@
     {
       "path": ".github/scripts/knowledge_guard.py",
       "index_mode": "100644",
-      "index_object": "687ec3fc2a79f82b8c785d2bfd72aacd54f4aa2e",
+      "index_object": "61a36c79539b7a046e24dcbe11d53f381c5429ed",
       "kind": "file",
-      "bytes": 4401,
-      "sha256": "08c338841207d9599c4ebf96335c59bf4a0b9977d2ed2a77519a1d4ff88deb84",
+      "bytes": 5186,
+      "sha256": "28313bd9cc4e97c0a439270a04f8b6105ef5a89b7d3e400c56eeacae1c1b9cbb",
       "executable": false
     },
     {
@@ -2512,10 +2512,10 @@
     {
       "path": ".github/scripts/test_knowledge_guard.py",
       "index_mode": "100644",
-      "index_object": "a02c51d12f6e847fcfd7c0aa8ed910d92ceee8f9",
+      "index_object": "e42dca62ae634214bb5125c07ea0ff850a23dc09",
       "kind": "file",
-      "bytes": 1759,
-      "sha256": "39e20a26f114e248dcb056661120ca9e217531ecd66a75be6dcc8c058f7c877e",
+      "bytes": 2622,
+      "sha256": "6c1cf630202b69328e493f185d963ce1c44a83e34ded5042dd9b9a0c442ed45f",
       "executable": false
     },
     {
@@ -4834,10 +4834,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "e44cdb28d019e383d9134337d7e5fef34b3f9bfd",
+      "index_object": "6eb7d72aedf7b6d58622f6c4ab3076de155cb134",
       "kind": "file",
-      "bytes": 22419,
-      "sha256": "2a359af0b487bd0e6baec16f60fc663a1d30f4329fd1c1e07601c755d8eb2c31",
+      "bytes": 22699,
+      "sha256": "e5a1c01ece78c0b50d294807efc9ab3c6070fe05def1d7e2b4aa48fe1fa6b15d",
       "executable": false
     },
     {
@@ -4857,10 +4857,10 @@
     {
       "path": "docs/MIGRATION.md",
       "index_mode": "100644",
-      "index_object": "68ab6c21fafd0299c2accc8b4ca783e329845531",
+      "index_object": "e4eb2e6ee829eb2366b8a37834e5f046dc36ac4c",
       "kind": "file",
-      "bytes": 4061,
-      "sha256": "5d21ce5951e83ef44c1bf28981f0adf6927a5522029baeb294c7fc2d7981fbe1",
+      "bytes": 4312,
+      "sha256": "1cd4416e83edc16f899d8214171e2585f403292417f33a30f525808043e2c743",
       "executable": false
     },
     {

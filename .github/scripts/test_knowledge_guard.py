@@ -31,6 +31,20 @@ class KnowledgeGuardTests(unittest.TestCase):
             self.assertEqual(knowledge_guard.unaccounted_changes(records, ledger),
                              ["unlisted", "removed"])
 
+    def test_baseline_markdown_mentions_do_not_claim_rule_coverage(self):
+        baseline = {"4d-skills/AGENTS.md": (b"", False),
+                    "4d-skills/skills/a/SKILL.md": (b"", False),
+                    "4d-skills/schema.json": (b"", False)}
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "ledger.csv"
+            ledger.write_text("original source\n4d-skills/AGENTS.md\n"
+                              "4d-skills/new.md\n", encoding="utf-8")
+            report = knowledge_guard.baseline_markdown_mentions(baseline, ledger)
+        self.assertEqual(report["baseline_files"], 2)
+        self.assertEqual(report["files_with_any_source_entry"], 1)
+        self.assertEqual(report["files_without_source_entry"], ["4d-skills/skills/a/SKILL.md"])
+        self.assertIn("not proof", report["limitations"])
+
 
 if __name__ == "__main__":
     unittest.main()
