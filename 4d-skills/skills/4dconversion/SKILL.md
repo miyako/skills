@@ -46,6 +46,19 @@ to headless export attempts that can remain alive without producing a usable
 export result. Suppressing startup is an opening aid, not evidence that export
 succeeded.
 
+For legacy structures that open in application mode, a local `.4DLink` can
+request a custom opening. The 4D 21 application DTD defines
+`open_in_custom_mode="true"`, `structure_opening_mode="1"` for interpreted
+mode, `skip_onstartup_method="true"`, `reopen_design_windows="true"`, and
+`structure_conversion_mode="2"` for an unattended structure conversion
+selection. Supply the actual system path in `structure_file`.
+
+If no current data file exists, preselect a disposable working-copy data file
+with `data_opening_mode="2"` and `data_file="..."`; do not copy or alter
+production data merely to run structure export. A missing data file must not
+be confused with an export result, and an opened 4D window in application mode
+is not evidence that Design-mode export controls are available.
+
 ## QuickDraw PICT assets
 
 When a converted project or binary package contains classic QuickDraw PICT
