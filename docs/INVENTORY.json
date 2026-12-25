@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4114254,
-    "tracked_markdown_bytes": 1989288,
+    "tracked_bytes": 4116517,
+    "tracked_markdown_bytes": 1989443,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9f14bc9cbd3067a268c5b7937ebc9cf6f58a22bd",
+      "index_object": "3df034b026eb2fc00a281a671e8e15639ac2c3e4",
       "kind": "file",
-      "bytes": 32282,
-      "sha256": "8b0d726b9febcd5cd52fcb292516a4a348bd5c22f583587384e8bf4b8ff168d5",
+      "bytes": 32437,
+      "sha256": "ae65f59b52a1a42452a01b5d2198cefa0035d992afbf69a9278a1778e9b0af48",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "ce3a67e1d27915564f2ea37df02d3cd3406178a5",
+      "index_object": "02d5f9511f4d697ce8d7312756b1160eb20b87bd",
       "kind": "file",
-      "bytes": 101787,
-      "sha256": "876a276b7634b3edd4abad26102d2d16e1085200f039e3133ac47c5dace0d9ed",
+      "bytes": 103895,
+      "sha256": "6bcd5c869ae9333c612939ca3620caf65ca088d81b7131a964920fd7ef0641a2",
       "executable": false
     },
     {

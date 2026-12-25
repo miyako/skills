@@ -58,7 +58,9 @@ project skill now preserves existing tokenization settings and treats token
 diffs as review candidates rather than proof of invented tokens; prior
 wrong-token observations remain. Compiler settings and candidate scratch
 methods receive preservation and approval checks. These changes are static
-guidance and do not validate token mappings at runtime. The
+guidance and do not validate token mappings at runtime. The project entry
+point's major rule groups are also recorded against the baseline; its
+references and version assertions have not thereby been validated. The
 XLIFF generator rejects differing existing outputs and unsafe output paths,
 and reuses identical files without writing them. Form localization defaults
 to a dry run and requires reviewed input digests before an explicit apply.
