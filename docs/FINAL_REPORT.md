@@ -14,7 +14,9 @@ directories; detailed references and schemas remain canonical in
 and conditional retrieval. The pilot clarifies `4dlang` ownership, allows
 `4dform` references to be revisited for verification, corrects the count of
 its required checks, and reconciles unsafe `4dcli` cleanup advice with
-PID-scoped shared-desktop guidance. Subsequent targeted safety changes cover
+PID-scoped shared-desktop guidance. Web-area capture now follows the same
+run-owned PID rule rather than matching a window by owner and title alone;
+no new GUI capture was performed. Subsequent targeted safety changes cover
 data files, untracking provisioned binaries and historical tool-installation
 examples. The eight bundled 4dcli startup-method contracts and installation
 guidance were moved intact to a task-specific reference, with routes from the
