@@ -39,6 +39,12 @@ Some cross-links have been reviewed in context:
 * `demo-localise` owns the end-to-end demo workflow, while `4dlocalise` owns
   implementation details. The latter's browser reference points back for
   the demo-specific language-source decision.
+* `4dcatalog` owns tables, fields, relations and indexes; `4dorda` owns
+  queries and entity behavior. References in both directions connect
+  catalog prerequisites to the specific ORDA operations that need them.
+* `4dform` owns form structures, object properties and layout, while
+  `4dcss` owns stylesheet behavior and theming. A form task needs the CSS
+  owner when styling crosses that boundary, not simply because a form exists.
 
 The conversion routes now form part of a 25-skill mutually reachable group
 in the lexical graph, which has not been semantically audited as a whole.

@@ -18,7 +18,8 @@ is checked with real label lengths.
 
 ## Ask first
 
-Ask the owner, one question at a time, and record the answers in the PR.
+Ask the owner, one question at a time, and record the answers with the work
+(or in an existing PR). Do not create a PR solely to record them.
 Typical defaults for an en/ja demo presented in Japan:
 
 | Decision | Default |

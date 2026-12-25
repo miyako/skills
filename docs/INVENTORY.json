@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4131346,
-    "tracked_markdown_bytes": 1994111,
+    "tracked_bytes": 4132134,
+    "tracked_markdown_bytes": 1994614,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2033,10 +2033,10 @@
       "group": "demonstrations",
       "purpose": "Ordered route for localising an attendee-shared 4D demo end to end (for example English source plus Japanese): the decisions to ask first, strings out of forms, code and the data file into XLIFF, the language switch, companion browser pages with their own language selection, Japanese review, per-language verification and the bilingual README. Routes each step to the owning skill. Use when asked to localise a demo, webinar or seminar project.",
       "description": "Ordered route for localising an attendee-shared 4D demo end to end (for example English source plus Japanese): the decisions to ask first, strings out of forms, code and the data file into XLIFF, the language switch, companion browser pages with their own language selection, Japanese review, per-language verification and the bilingual README. Routes each step to the owning skill. Use when asked to localise a demo, webinar or seminar project.",
-      "bytes": 3883,
-      "lines": 68,
-      "words": 591,
-      "sha256": "d04022c8883687d3fcde85e62d0653d49c85cce026c39a76d203bb66619c037b",
+      "bytes": 3952,
+      "lines": 69,
+      "words": 605,
+      "sha256": "e32f306e769cacefd3be37a3d56b28fe2e5d56892797953044d4c2e9a9363258",
       "tokens": null,
       "references": [
         {
@@ -4579,10 +4579,10 @@
     {
       "path": "4d-skills/skills/demo-localise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "e4e34c60360f6ed9a824cb48724147dbda2ef14e",
+      "index_object": "cccdfa6bc0d40370422711c5713be52b03ca188f",
       "kind": "file",
-      "bytes": 3883,
-      "sha256": "d04022c8883687d3fcde85e62d0653d49c85cce026c39a76d203bb66619c037b",
+      "bytes": 3952,
+      "sha256": "e32f306e769cacefd3be37a3d56b28fe2e5d56892797953044d4c2e9a9363258",
       "executable": false
     },
     {
@@ -4876,10 +4876,10 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "index_mode": "100644",
-      "index_object": "e5fb4c61fbb07ddb2743e5cd4da84a5014ee324f",
+      "index_object": "24746caf0c361c5604b47b856e52cf9522c14df7",
       "kind": "file",
-      "bytes": 5710,
-      "sha256": "5146b3a9b486a1dc1c75c945a1e09f1e23257f5c60dc3aeb62e12f7decab8f4f",
+      "bytes": 6144,
+      "sha256": "b942d7e7b7420b930e1d075c061440403936dd85256078d1cd8f0d6e4ac6897d",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "2ff3056a287902416c64d6b97f0b03528f04ec95",
+      "index_object": "f5ff9d277ef2ef6ce3dca44ee8331d512720b175",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "470c3ed8eb484f06a268633817457fe932e21355cf62da5e08493288c90f05c2",
+      "sha256": "46a124ce4091f7878c43963f2a9b544a147a6d646ddda81f8e6a46b9b1479c44",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "4f57e624c2cdb17bd8f8f279344196404989b9dd",
+      "index_object": "2cc0f13081430622dad4a6065fd9dce3c1eea7b2",
       "kind": "file",
-      "bytes": 109050,
-      "sha256": "92ed2e9f31d18319fc1ae1121c2e59578a5e704dc44fd98b310cb61bfce8facf",
+      "bytes": 109335,
+      "sha256": "b7e6b986d61f46f1f357c55db36a1790608d06db765ac47ff09eb9e56b0b7641",
       "executable": false
     },
     {
