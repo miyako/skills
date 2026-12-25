@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4166812,
-    "tracked_markdown_bytes": 2004127,
+    "tracked_bytes": 4167859,
+    "tracked_markdown_bytes": 2004364,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1813,10 +1813,10 @@
       "group": "tooling and development",
       "purpose": "Read Clarion TopSpeed database files (.tps) with the tps2json CLI: list the tables a file holds, dump field, MEMO/BLOB and key definitions, export rows as JSON, NDJSON, CSV or SQL, extract MEMO text and BLOB files, open OWNER-password files, and verify or recover damaged files. Use when porting a Clarion application to 4D, surveying an inherited project that ships .tps files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read Clarion TopSpeed database files (.tps) with the tps2json CLI: list the tables a file holds, dump field, MEMO/BLOB and key definitions, export rows as JSON, NDJSON, CSV or SQL, extract MEMO text and BLOB files, open OWNER-password files, and verify or recover damaged files. Use when porting a Clarion application to 4D, surveying an inherited project that ships .tps files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 12808,
-      "lines": 265,
-      "words": 1851,
-      "sha256": "4ea5f453d8c449f7270948db9960082983605d869cc4dbf2182cb3ab9463ac52",
+      "bytes": 12946,
+      "lines": 266,
+      "words": 1871,
+      "sha256": "28ea0474a9dffbd6e0b758bc450202819414f6ed1f37452b4d7e383d281bfb53",
       "tokens": null,
       "references": [
         {
@@ -4429,10 +4429,10 @@
     {
       "path": "4d-skills/skills/4dtps/SKILL.md",
       "index_mode": "100644",
-      "index_object": "08cdeb212a46bac422e9f1abedca6bf1751d96ac",
+      "index_object": "9b9ca70db31a98fb371faeea99905410aae3845a",
       "kind": "file",
-      "bytes": 12808,
-      "sha256": "4ea5f453d8c449f7270948db9960082983605d869cc4dbf2182cb3ab9463ac52",
+      "bytes": 12946,
+      "sha256": "28ea0474a9dffbd6e0b758bc450202819414f6ed1f37452b4d7e383d281bfb53",
       "executable": false
     },
     {
@@ -4906,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "26f6d70830be391ae3a7162505f669197b9cd797",
+      "index_object": "fa2333c33054dd55dca59c0a63c7424ce7a8fde2",
       "kind": "file",
-      "bytes": 36673,
-      "sha256": "a877e3035cc04bd7a6a6e47e2bbd38dcfb48e0fd76cc14ec14d458b8af126b2e",
+      "bytes": 36772,
+      "sha256": "481ad0617d0f1cfb20ce626ef1af1f08635857c7f567c7d59e9d173f63adc780",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "65ba01855586252ae1fccf10a77b57f8e8ffef41",
+      "index_object": "17b6318c20069b167103878030e392b575c83ea5",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "a8d6de31eb8a8898509cf8b8628aa64fbe109aa12185634899ecb170a83fefec",
+      "sha256": "419f6b67f1e7bf574804caa4c0c9f96b7c6e2d9707ce036d425976090a76aa52",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "9b388f9392a96981647703d3edce13bb58451814",
+      "index_object": "133274195774dff25e4ae99cbb51cf91992485b9",
       "kind": "file",
-      "bytes": 132288,
-      "sha256": "c594c3e0217a7e504264e1b126617aecd1b90f44b87f74eb71e1b317685240c1",
+      "bytes": 133098,
+      "sha256": "5097a2ae93028ca093bda9fb5a210847fbea6cd1b8e44a6908e2b001e1c71c80",
       "executable": false
     },
     {

@@ -315,7 +315,8 @@ All six reader guides now align with the FileMaker rule for approved synthetic
 demo-date shifts in a separate derived dataset and require approved isolated
 targets for rebuilding port data.
 The dBase guide also calls for an owner decision about deleted records and
-capacity checks before loading large tables.
+capacity checks before loading large tables. The Clarion guide treats
+date-like numeric ranges as candidates rather than proof of a date field.
 
 The tool-provisioning entry point links to preserved per-tool details and
 historical recipes instead of embedding them. It now consistently identifies

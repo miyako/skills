@@ -202,12 +202,13 @@ dictionary or the window. Nothing in the `.tps` marks them, so tps2json
 exports them as integers.
 
 Identify them from the `.txd` (field type `LONG` with a `@D`/`@T`
-picture), from the code (`FORMAT(CUS:SINCE, @D2)`, `TODAY()`,
-`CLOCK()`), or from the data (5-digit values around 70000–85000 are
-1992–2033 dates), then re-export with `--clarion-date COL,...` /
-`--clarion-time COL,...` (case-insensitive labels). 0 becomes `null`;
-out-of-range values stay numbers with a warning. Record the list in the
-port's notes.
+picture) or from the code (`FORMAT(CUS:SINCE, @D2)`, `TODAY()`,
+`CLOCK()`). Values around 70000–85000 could represent dates in
+1992–2033, but a value range alone is not proof; confirm ambiguous columns
+with the owner before converting. Re-export confirmed columns with
+`--clarion-date COL,...` / `--clarion-time COL,...` (case-insensitive
+labels). 0 becomes `null`; out-of-range values stay numbers with a warning.
+Record the list in the port's notes and preserve the original extraction.
 
 ## Damaged files
 
