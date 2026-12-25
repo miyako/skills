@@ -99,7 +99,9 @@ its demo windows. The comparison guide checks form bindings instead of
 assuming a shared class guarantees identical behavior and scopes a measured
 offset to its observed case. Presentation guidance reviews automatic sample
 actions and does not assume every audience needs en/ja; no new GUI behavior
-was validated.
+was validated. Destructive sample-data regeneration now requires an
+authorized disposable target and independently verified backups of existing
+data; the generator was not run.
 
 Shareable-demo guidance now treats scheduled direct pushes as a separate
 owner choice and protects legitimate close and cleanup behavior. Its
@@ -377,7 +379,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 180 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 181 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 158 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 158 Markdown files |

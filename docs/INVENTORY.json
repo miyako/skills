@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4139028,
-    "tracked_markdown_bytes": 1996395,
+    "tracked_bytes": 4141075,
+    "tracked_markdown_bytes": 1997257,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2088,10 +2088,10 @@
       "group": "demonstrations",
       "purpose": "Sample data for a 4D demo that is presented and shared: per-language Resources/<lang>.lproj/sampleData.json loaded with Localized document path, a generator method and a \"regenerate data\" button, realistic names per audience (e.g. Japanese person and project names), stored keys rather than labels, unique values, a sentence separator per language, and whether to commit Data/. Use when a demo's data must match the presentation language or look plausible to a local audience.",
       "description": "Sample data for a 4D demo that is presented and shared: per-language Resources/<lang>.lproj/sampleData.json loaded with Localized document path, a generator method and a \"regenerate data\" button, realistic names per audience (e.g. Japanese person and project names), stored keys rather than labels, unique values, a sentence separator per language, and whether to commit Data/. Use when a demo's data must match the presentation language or look plausible to a local audience.",
-      "bytes": 5011,
-      "lines": 121,
-      "words": 712,
-      "sha256": "781f0e1389c31c7307d40f03e6e874b87954bb7353ac1736bfbc35b076c1dd36",
+      "bytes": 5711,
+      "lines": 132,
+      "words": 813,
+      "sha256": "f1effe3dcd99d8abf29291a8753c09e19a8f2270522d5eddcb48beac67fa5285",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -2635,10 +2635,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "c78507bb850a1c8d57b49fc8a825481f37b7cfc8",
+      "index_object": "3c4b9f9484777b72f148f62709c7f6eef566c199",
       "kind": "file",
-      "bytes": 33095,
-      "sha256": "1dce378b1c10ba8c723ef561995ea4cf6acfed22933e2f53ce29a14c99cad82d",
+      "bytes": 33557,
+      "sha256": "4e7a17ebf9b3db28bf9f0b252b7a8f87c23f6c38a34c7e8810bc9bf5a7c1053d",
       "executable": false
     },
     {
@@ -4606,10 +4606,10 @@
     {
       "path": "4d-skills/skills/demo-sample-data/SKILL.md",
       "index_mode": "100644",
-      "index_object": "4d5a0e2fe0985eeacf03e3078255074a63759f13",
+      "index_object": "0d03ed5aefbc10f97f6336c1da258c9849afb13b",
       "kind": "file",
-      "bytes": 5011,
-      "sha256": "781f0e1389c31c7307d40f03e6e874b87954bb7353ac1736bfbc35b076c1dd36",
+      "bytes": 5711,
+      "sha256": "f1effe3dcd99d8abf29291a8753c09e19a8f2270522d5eddcb48beac67fa5285",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "874f0c2f3af557e801dd7c54125c3f088b539b99",
+      "index_object": "ba885c2e255f307217cfb71fd7b79a69239ccea1",
       "kind": "file",
-      "bytes": 34119,
-      "sha256": "f25a3f1287e327a207dcc302d7ae537b3bf3a2228860e514d66f6e2d9add8f50",
+      "bytes": 34281,
+      "sha256": "334e9db0f7c7f641ba0a09a9fdb48ad448260435776430d21985e2b32e1b9594",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "0afdaff4a233546bdd3dbbdcc1d9daef211a27ea",
+      "index_object": "aecd0fe636ff401497fc2ac016a81e87f0555d70",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "107de65ae227f4f78bb5c732ce59e8c527806fc7c24e412067db909600f924fe",
+      "sha256": "d534aa16ee15e6aa4ae49b702f9644f3b87928df4bbc3206fac2f2e9c4ac3344",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "b2946d2f86fb9475f9cbff348c4b64b1731416ea",
+      "index_object": "fc015d17f3fd072c2cd8347f11445bd3e33033e1",
       "kind": "file",
-      "bytes": 113638,
-      "sha256": "28a4eb5fe5519ee4eeded6fbab9f7047eb40528345392bf6463545521d7f469b",
+      "bytes": 114361,
+      "sha256": "67e2f9e9f953ab8646ca9aeebe8ea9cc852ab0952d62f964b9078ac0c6e8ff5c",
       "executable": false
     },
     {

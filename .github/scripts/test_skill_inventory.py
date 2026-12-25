@@ -195,6 +195,13 @@ class InventoryTests(unittest.TestCase):
                 self.assertIn("mapping verification", " ".join(text.split()))
                 self.assertNotIn("unless the exact token already", text)
 
+    def test_sample_data_generator_requires_disposable_authorized_target(self):
+        skill = (inventory_module.SKILLS / "demo-sample-data" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("it drops records and resets sequence numbers", skill)
+        self.assertIn("explicit approval", skill)
+        self.assertIn("backups outside disposable worktrees", skill)
+        self.assertIn("Do not invoke it automatically", " ".join(skill.split()))
+
     @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
     def test_glossary_search_treats_term_as_literal(self):
         skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")
