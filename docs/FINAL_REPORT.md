@@ -538,6 +538,10 @@ and a separate method with invalid syntax. `validate --json --tool
 diagnostics for the former and one severity-1 syntax error for the latter;
 the process exited 1. This validates the control and those two files, not
 full compiled-mode checking or other projects.
+With `check-syntax --json` anchored on `QueryCheck`, the same tool4d
+reported seven project methods and the syntax error in the unopened
+negative-control method; it exited 1. This is a project-specific negative
+control, not proof of complete compiler coverage.
 
 For the sample-data lookup, a temporary copy of `Project/` had an
 `Resources/en.lproj/sampleData.json` fixture beside it. The first 4D block
