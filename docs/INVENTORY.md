@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 100 (1,498,722 bytes).
+Skills: 49. Skill reference files: 100 (1,499,876 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -21,7 +21,7 @@ Skills: 49. Skill reference files: 100 (1,498,722 bytes).
 | [4ddbf](../4d-skills/skills/4ddbf/SKILL.md) | tooling and development | 12,149 | 252 | 1,766 | 1 | 6,717 |
 | [4dembeddings](../4d-skills/skills/4dembeddings/SKILL.md) | tooling and development | 6,441 | 134 | 911 | 0 | 0 |
 | [4denablebutton](../4d-skills/skills/4denablebutton/SKILL.md) | tooling and development | 4,945 | 97 | 648 | 0 | 0 |
-| [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 19,488 | 354 | 2,836 | 1 | 6,746 |
+| [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 19,488 | 354 | 2,836 | 1 | 7,900 |
 | [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 27,114 | 605 | 3,838 | 37 | 455,426 |
 | [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,441 | 279 | 2,124 | 1 | 6,733 |
 | [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 9,879 | 210 | 1,400 | 1 | 4,854 |
