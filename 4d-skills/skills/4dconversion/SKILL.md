@@ -15,6 +15,59 @@ In 4D v20 a conversion produces a JSON log even if the conversion fails. Use **R
 or find `Conversion YYYY-MM-DDTHH-mm-ss.json` in the database's `Logs`
 folder; the timestamp identifies when it was generated.
 
+## Binary conversion and 4D Write
+
+For a binary database that contains legacy 4D Write plugin calls, convert the
+database structure to a project **before replacing or removing** the old
+plugin. This is a sequencing constraint, not a preference: project export
+captures the plugin-dependent structure and method text first; installing a
+replacement in the binary copy before export can add token or syntax diagnostics
+that obscure the conversion state.
+
+4D Write commands and constants in interpreted structure can appear as numeric
+tokens after legacy plugin parsing, for example:
+
+```text
+'12000;109'($Zone; 'k12003;22'; 2)
+```
+
+Do not report these tokens as source text or manually guess new command names
+from them alone. Export first, then replace the plugin with a compatible release
+and compare the exported methods and forms against the original binary
+behavior. The replacement repository must be named explicitly and its version
+and manifest provenance retained. `miyako/4d-plugin-4D-Write` is the
+compatibility replacement for 4D 21 or later; it also ships `WriteKit.4dbase`
+for optional class support.
+
+When a GUI opening reaches startup code or a modal application screen before
+Design mode, use the supported full-4D `--skip-onstartup` launch flag on a fresh
+working copy. This suppresses the `On Startup` database method and is preferable
+to headless export attempts that can remain alive without producing a usable
+export result. Suppressing startup is an opening aid, not evidence that export
+succeeded.
+
+## QuickDraw PICT assets
+
+When a converted project or binary package contains classic QuickDraw PICT
+assets, use `miyako/quickdraw-cli` rather than an undocumented rename or
+blind format conversion. Inspect the input first, convert with an explicit
+PNG/SVG/PDF policy, and retain the CLI fidelity diagnostics:
+
+```sh
+quickdraw inspect --input drawing.pict
+quickdraw list-pictures --input archive.bin
+quickdraw convert --input drawing.pict --output drawing.png
+```
+
+QuickDraw PICT support is deliberately bounded; unsupported operations must
+fail instead of silently disappearing. Updating a filename or reference is
+only complete after confirming the target asset exists and every relevant
+form, method, resource or menu reference resolves to it. For an archive or
+resource fork, preserve a real PICT resource ID and do not substitute an
+ordinal. Absence in the CLI inventory is evidence of no detected PICT container
+for the tested inputs, not proof that a binary format contains no PICT data
+under another container or resource representation.
+
 The v20 log has a top-level `messages` array and Boolean `success`. Each
 message has `message` and `severity`; optional context can include `table`,
 `tableName`, `form`, `object` and `menu`. `success: true` means a project
