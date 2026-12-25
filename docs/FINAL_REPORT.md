@@ -642,12 +642,15 @@ The fixerupper release's macOS executable passed `codesign --verify --strict
 local `spctl --assess --type execute` rejected the standalone executable as
 not an app; this is **not** an independent notarization verification.
 
-The bundled form example was inspected by `check_object_methods.py` (one
-form, no unwired object methods), `check_documented_rules.py` (one menu bar
-review notice), and `form_audit.py` (zero findings, menu check skipped
-because `menus.json` was absent). These are static checks, not 4D runtime
-validation. An isolated copy of the root `Project/DropdownExamples.4DProject`
-was opened with tool4d 21.3 LTS build 100719 and compiled as described below.
+The root bundled form was inspected by `check_object_methods.py` (one form,
+no unwired object methods) and `form_audit.py` (zero findings, menu check
+skipped because `menus.json` was absent). The corrected
+`check_documented_rules.py` reports three input objects without an explicit
+`multiline` property and one menu bar review notice; the form was not changed.
+An earlier direct-form invocation did not inspect the form and is not evidence
+of a clean rules check. These are static checks, not 4D runtime validation.
+An isolated copy of the root `Project/DropdownExamples.4DProject` was opened
+with tool4d 21.3 LTS build 100719 and compiled as described below.
 
 The bundled bug-reproduction catalog passed `xmllint --noout --nonet
 --dtdvalid` against the local DTD with the system `xmllint`; the expected
