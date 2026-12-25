@@ -45,6 +45,26 @@ class KnowledgeGuardTests(unittest.TestCase):
         self.assertEqual(report["files_without_source_entry"], ["4d-skills/skills/a/SKILL.md"])
         self.assertIn("not proof", report["limitations"])
 
+    def test_section_candidates_ignore_fences_and_preserve_unmatched_locations(self):
+        baseline = {
+            "4d-skills/a.md": (
+                b"# Title\n\n## **Recorded**\n````md\n## not a heading\n```\n"
+                b"## still fenced\n````\n### Unmatched\n## Recorded\n", False),
+            "4d-skills/b.json": (b"# not markdown\n", False),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "ledger.csv"
+            ledger.write_text("original source,original heading\n"
+                              "4d-skills/a.md,recorded\n", encoding="utf-8")
+            report = knowledge_guard.section_candidates(baseline, ledger)
+        self.assertEqual(report["atx_headings"], 4)
+        self.assertEqual(report["headings_with_matching_ledger_text"], 2)
+        self.assertEqual(report["unmatched_candidates"], [
+            {"path": "4d-skills/a.md", "line": 1, "heading": "Title"},
+            {"path": "4d-skills/a.md", "line": 9, "heading": "Unmatched"},
+        ])
+        self.assertIn("not rule coverage", report["limitations"])
+
 
 if __name__ == "__main__":
     unittest.main()

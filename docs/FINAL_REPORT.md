@@ -413,6 +413,11 @@ Of 139 baseline Markdown files, 139 have at least one ledger source entry and
 none lack one. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
+Its optional section queue compares baseline ATX headings with exact
+normalized ledger heading text: 262 of 1,835 headings match and 1,573
+are unmatched candidates. These are not counts of audited or missing
+rules: grouped descriptions, duplicate names, preambles, Setext headings
+and non-Markdown content require separate review.
 Against the original baseline, the file-level preservation check reports
 64 unchanged canonical files, 116 changed files, 34 added files and
 no removals. This comparison checks bytes and executable bits; it does not
@@ -462,7 +467,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 189 passed, including mocked release/provisioning and token-budget tests, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 190 passed, including mocked release/provisioning and token-budget tests, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 164 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 164 Markdown files |

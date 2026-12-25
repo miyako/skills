@@ -6,8 +6,10 @@ import hashlib
 import io
 import json
 import os
+import re
 import subprocess
 import tarfile
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -109,12 +111,69 @@ def baseline_markdown_mentions(baseline, ledger):
     }
 
 
+def heading_key(value):
+    value = unicodedata.normalize("NFKC", value)
+    return " ".join(re.sub(r"[`*_]", "", value).casefold().split())
+
+
+def section_candidates(baseline, ledger):
+    """Find ATX headings lacking an exact normalized ledger heading mention."""
+    with ledger.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames or not {"original source", "original heading"} <= set(reader.fieldnames):
+            raise ValueError(f"{ledger}: missing original source or original heading column")
+        documented = {(row["original source"], heading_key(row["original heading"]))
+                      for row in reader}
+    fence_re = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+    heading_re = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*$")
+    candidates = []
+    total = matched = 0
+    for path, (data, _) in sorted(baseline.items()):
+        if not path.lower().endswith(".md"):
+            continue
+        fence = None
+        for line_number, line in enumerate(data.decode("utf-8").splitlines(), 1):
+            fence_match = fence_re.match(line)
+            if fence_match:
+                marker, suffix = fence_match.groups()
+                if fence is None:
+                    fence = marker
+                elif marker[0] == fence[0] and len(marker) >= len(fence) and not suffix.strip():
+                    fence = None
+                continue
+            if fence is not None:
+                continue
+            match = heading_re.match(line)
+            if not match:
+                continue
+            heading = match.group(2).strip()
+            total += 1
+            if (path, heading_key(heading)) in documented:
+                matched += 1
+            else:
+                candidates.append({"path": path, "line": line_number, "heading": heading})
+    return {
+        "atx_headings": total,
+        "headings_with_matching_ledger_text": matched,
+        "unmatched_candidates": candidates,
+        "limitations": (
+            "Exact normalized heading mentions are not rule coverage; grouped or differently "
+            "named entries may cover unmatched headings. Duplicate names are not disambiguated. "
+            "Setext headings, preambles, non-Markdown files and rules within sections are excluded."
+        ),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True, help="committed baseline revision")
     parser.add_argument("--check-ledger", type=Path,
                         help="fail on removed or changed files without a ledger source entry")
+    parser.add_argument("--section-candidates", action="store_true",
+                        help="report baseline ATX headings without matching ledger heading text")
     args = parser.parse_args()
+    if args.section_candidates and not args.check_ledger:
+        parser.error("--section-candidates requires --check-ledger")
     commit, baseline = snapshot_baseline(args.base)
     records = compare(baseline, snapshot_worktree())
     counts = {status: sum(r["status"] == status for r in records)
@@ -126,6 +185,8 @@ def main():
         result["unaccounted_files"] = unaccounted_changes(records, args.check_ledger)
         result["baseline_markdown_ledger_mentions"] = baseline_markdown_mentions(
             baseline, args.check_ledger)
+        if args.section_candidates:
+            result["baseline_heading_candidates"] = section_candidates(baseline, args.check_ledger)
     print(json.dumps(result, indent=2))
     if args.check_ledger and result["unaccounted_files"]:
         raise SystemExit(1)

@@ -65,6 +65,12 @@ The knowledge guard's ledger output also lists baseline Markdown paths
 without any source entry. This is an audit queue, not a semantic coverage
 measurement: a mentioned file may still contain unreviewed rules, and
 non-Markdown sources are excluded.
+For a narrower manual audit queue, add `--section-candidates` to
+`knowledge_guard.py --base REV --check-ledger docs/rule-ledger.csv`. It lists
+baseline ATX headings whose normalized text has no exact ledger heading
+match, with source line numbers. Grouped or differently named entries may
+already cover a candidate; a matched heading does not prove its rules were
+reviewed. Setext headings, preambles and non-Markdown files are not included.
 
 Choose a new bundle output path: the generator refuses to overwrite an
 existing file. The ZIP is built from committed content, not the working
