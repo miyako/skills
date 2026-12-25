@@ -67,6 +67,11 @@ def request(base, path, body=None):
         return json.load(response)
 
 
+def http_error(error, stage):
+    return {"stage": stage, "status": error.code,
+            "body": error.read(4096).decode("utf-8", errors="replace")}
+
+
 def checked_file(profile, manifest, name):
     entries = {item["path"]: item for item in manifest["files"]}
     if name not in entries:
@@ -186,6 +191,7 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
     finish_reasons = []
     final = None
     phase = 0
+    request_error = None
     for turn in range(8):
         body = {
             "model": model, "messages": messages,
@@ -200,7 +206,11 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
                 body["tools"] = [TOOLS[0] if phase == 0 else TOOLS[1]]
                 body["tool_choice"] = {"type": "function", "function": {
                     "name": ("read_card" if phase == 0 else "retrieve")}}
-        result = request(base, "/v1/chat/completions", body)
+        try:
+            result = request(base, "/v1/chat/completions", body)
+        except urllib.error.HTTPError as error:
+            request_error = http_error(error, "initial")
+            break
         usages.append(result["usage"])
         fingerprints.append(result.get("system_fingerprint"))
         finish_reasons.append(result["choices"][0]["finish_reason"])
@@ -277,34 +287,42 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
             replay_body["tool_choice"] = {"type": "function", "function": {"name": "finish"}}
         else:
             replay_body["tools"] = TOOLS
-        replay = request(base, "/v1/chat/completions", replay_body)
-        response = replay["choices"][0]["message"]
-        replay_calls = response.get("tool_calls") or []
-        if (mode == "enforced" and len(replay_calls) == 1
-                and replay_calls[0]["function"]["name"] == "finish"):
-            replay_text = replay_calls[0]["function"]["arguments"]
-        else:
-            replay_text = response.get("content") or ""
         try:
-            replay_answer = json.loads(replay_text)
-        except json.JSONDecodeError:
-            replay_answer = None
-        replay_selected = replay_answer.get("primary") if isinstance(replay_answer, dict) else None
-        state_test = {"status": "pass" if replay_selected == selected and selected is not None
-                      and (mode == "enforced" or not replay_calls) else "fail",
-                      "checkpoint_sha256": digest(state), "selected": replay_selected,
-                      "final": replay_text, "usage": replay["usage"],
-                      "system_fingerprint": replay.get("system_fingerprint")}
+            replay = request(base, "/v1/chat/completions", replay_body)
+        except urllib.error.HTTPError as error:
+            request_error = http_error(error, "replay")
+            state_test = {"status": "fail", "checkpoint_sha256": digest(state)}
+        else:
+            response = replay["choices"][0]["message"]
+            replay_calls = response.get("tool_calls") or []
+            if (mode == "enforced" and len(replay_calls) == 1
+                    and replay_calls[0]["function"]["name"] == "finish"):
+                replay_text = replay_calls[0]["function"]["arguments"]
+            else:
+                replay_text = response.get("content") or ""
+            try:
+                replay_answer = json.loads(replay_text)
+            except json.JSONDecodeError:
+                replay_answer = None
+            replay_selected = replay_answer.get("primary") if isinstance(replay_answer, dict) else None
+            state_test = {"status": "pass" if replay_selected == selected and selected is not None
+                          and (mode == "enforced" or not replay_calls) else "fail",
+                          "checkpoint_sha256": digest(state), "selected": replay_selected,
+                          "final": replay_text, "usage": replay["usage"],
+                          "system_fingerprint": replay.get("system_fingerprint")}
     successful = [event["name"] for event in events if event["ok"]]
     recovered_pass = (selected in acceptable and card_ok and retrieval_ok
                       and successful == ["read_card", "retrieve", "retrieve"]
                       and state_test["status"] == "pass")
-    return {"case": case["id"], "seed": seed, "expected": case["expected"],
-            "selected": selected, "final": final, "tool_events": events,
-            "usage_per_request": usages, "system_fingerprints": fingerprints,
-            "finish_reasons": finish_reasons,
-            "replay": state_test, "recovered_pass": recovered_pass,
-            "passed": recovered_pass and all(event["ok"] for event in events)}
+    outcome = {"case": case["id"], "seed": seed, "expected": case["expected"],
+               "selected": selected, "final": final, "tool_events": events,
+               "usage_per_request": usages, "system_fingerprints": fingerprints,
+               "finish_reasons": finish_reasons,
+               "replay": state_test, "recovered_pass": recovered_pass,
+               "passed": recovered_pass and all(event["ok"] for event in events)}
+    if request_error:
+        outcome["request_error"] = request_error
+    return outcome
 
 
 def main():
@@ -373,7 +391,8 @@ def main():
             json.dump(report, handle, indent=2, ensure_ascii=False)
             handle.write("\n")
         passed = sum(item["passed"] for item in results)
-        print(f"{passed}/{len(results)} passed; report: {args.output}")
+        errors = sum("request_error" in item for item in results)
+        print(f"{passed}/{len(results)} passed; {errors} HTTP errors; report: {args.output}")
         return int(passed != len(results))
     except (OSError, ValueError, KeyError, TypeError, urllib.error.URLError) as error:
         parser.exit(2, f"small-model-harness: {error}\n")

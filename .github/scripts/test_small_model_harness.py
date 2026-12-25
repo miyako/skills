@@ -89,6 +89,38 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(result["tool_events"], [])
         self.assertEqual(result["replay"]["status"], "pass")
 
+    def test_http_error_preserves_prior_events_as_failed_case(self):
+        first = {"choices": [{"message": {"tool_calls": [
+            {"id": "a", "function": {"name": "read_card",
+                                     "arguments": '{"skill":"4dform"}'}}]},
+                              "finish_reason": "tool_calls"}],
+                 "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+        error = harness.urllib.error.HTTPError(
+            "http://127.0.0.1:18933", 500, "parse error", {}, io.BytesIO(b'{"error":"bad tool call"}'))
+        case = {"id": "form", "prompt": "Form", "expected": "4dform"}
+        with patch.object(harness, "request", side_effect=[first, error]):
+            result = harness.run_case("unused", "model", self.profile, self.manifest,
+                                      "router", case, 41, "enforced")
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["tool_events"][0]["name"], "read_card")
+        self.assertEqual(result["request_error"]["status"], 500)
+        self.assertEqual(result["request_error"]["stage"], "initial")
+        self.assertIn("bad tool call", result["request_error"]["body"])
+
+    def test_http_error_during_replay_fails_explicitly(self):
+        answer = {"choices": [{"message": {"content": '{"primary":"4dform"}'},
+                                "finish_reason": "stop"}],
+                  "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+        error = harness.urllib.error.HTTPError(
+            "http://127.0.0.1:18933", 500, "parse error", {}, io.BytesIO(b"bad replay"))
+        case = {"id": "form", "prompt": "Form", "expected": "4dform"}
+        with patch.object(harness, "request", side_effect=[answer, error]):
+            result = harness.run_case("unused", "model", self.profile, self.manifest,
+                                      "router", case, 41)
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["replay"]["status"], "fail")
+        self.assertEqual(result["request_error"]["stage"], "replay")
+
     def test_router_section_must_reveal_the_actual_owner(self):
         case = {"id": "plugin", "expected": "canonical-router", "owner": "4dplugin"}
 
@@ -223,21 +255,28 @@ class HarnessTests(unittest.TestCase):
                   for profile, model in (("candidate", "gemma"), ("baseline", "qwen"),
                                          ("candidate", "qwen"), ("candidate", "qwen25"))
                   for mode in ("auto", "enforced")]
+        names += [f"small-model-heldout-{model}-{mode}" for model, mode in (
+            ("gemma", "auto"), ("qwen25", "auto"), ("qwen25", "enforced"))]
         for name in names:
             path = harness.ROOT / "docs" / "evidence" / f"{name}.json"
             report = json.loads(path.read_bytes())
             revision = report["source_revision"]
             self.assertRegex(revision, r"^[0-9a-f]{40}$")
-            for source_path, field in ((".github/scripts/small_model_harness.py", "harness_sha256"),
-                                       (".github/tests/small-model-routing.json", "fixture_sha256")):
+            fixture_path = report.get("fixture_path", ".github/tests/small-model-routing.json")
+            fixture_revision = report.get("fixture_revision", revision)
+            for source_path, field, source_revision in (
+                    (".github/scripts/small_model_harness.py", "harness_sha256",
+                     report.get("harness_revision", revision)),
+                    (fixture_path, "fixture_sha256", fixture_revision)):
+                self.assertRegex(source_revision, r"^[0-9a-f]{40}$")
                 content = subprocess.check_output(
-                    ["git", "-C", str(harness.ROOT), "show", f"{revision}:{source_path}"])
+                    ["git", "-C", str(harness.ROOT), "show", f"{source_revision}:{source_path}"])
                 self.assertEqual(hashlib.sha256(content).hexdigest(), report[field])
             self.assertEqual(report["settings"]["mode"], name.rsplit("-", 1)[-1])
             self.assertEqual(report["server_model_meta"]["n_ctx"], 32768)
             fixtures = json.loads(subprocess.check_output(
                 ["git", "-C", str(harness.ROOT), "show",
-                 f"{revision}:.github/tests/small-model-routing.json"]))
+                 f"{fixture_revision}:{fixture_path}"]))
             self.assertEqual(
                 {(result["case"], result["seed"]) for result in report["results"]},
                 {(case["id"], seed) for case in fixtures

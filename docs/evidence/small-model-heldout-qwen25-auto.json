@@ -1,0 +1,3288 @@
+{
+  "profile_manifest_sha256": "61ab6771f44c31407531c45fc85d0aa0f3aec58f91166041e38c21ad0f6aa0b4",
+  "source_revision": "8b83fd777e3304de2de0f207739511fd2c0a117a",
+  "router_sha256": "55d5eb9d3fea6847a3c462ef05c9e6d422f7f9bd00e0683e7bd07f1486444785",
+  "fixture_sha256": "fa7c39afb14d59756fd3ba53d918e15fc65bde8122b7913a947e24518a15dd12",
+  "fixture_path": ".github/tests/small-model-heldout.json",
+  "fixture_revision": "f6ff9d22cfbd1e145bb95a4b091f6dcd67eeae84",
+  "harness_sha256": "e1a2b618633fc3eaebfb0b4d9dc4d6f44fb6dbd01db261b472f766eabdbbc536",
+  "harness_revision": "f6ff9d22cfbd1e145bb95a4b091f6dcd67eeae84",
+  "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+  "model_file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "server_model_meta": {
+    "vocab_type": 2,
+    "n_vocab": 151936,
+    "n_ctx": 32768,
+    "n_ctx_train": 32768,
+    "n_embd": 2048,
+    "n_params": 3397103616,
+    "size": 2098976768,
+    "ftype": "Q4_K - Medium"
+  },
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "top_k": 40,
+    "max_tokens": 256,
+    "context": 32768,
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "mode": "auto"
+  },
+  "limits": "Model identity is server-reported; this tests routing/tools, not task correctness.",
+  "results": [
+    {
+      "case": "heldout-plugin-transfer",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": "4dplugin",
+      "final": "{\n  \"primary\": \"4dplugin\"\n}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dplugin"
+          },
+          "ok": true,
+          "output_bytes": 850,
+          "output_sha256": "13d15bcde3493e77a9b036e4199aaf66ce89a3c0d63ecfa5264330771574d57f"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1200,
+          "total_tokens": 1222,
+          "prompt_tokens_details": {
+            "cached_tokens": 924
+          }
+        },
+        {
+          "completion_tokens": 12,
+          "prompt_tokens": 1441,
+          "total_tokens": 1453,
+          "prompt_tokens_details": {
+            "cached_tokens": 1221
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "e43aaf602c1572989da3f0438b37ac75f199a2bcea9cb772b77874c3f2096b27",
+        "selected": "4dplugin",
+        "final": "{\n  \"primary\": \"4dplugin\"\n}",
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 1498,
+          "total_tokens": 1510,
+          "prompt_tokens_details": {
+            "cached_tokens": 1452
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-plugin-transfer",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": "4dplugin",
+      "final": "{\n  \"primary\": \"4dplugin\"\n}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dplugin"
+          },
+          "ok": true,
+          "output_bytes": 850,
+          "output_sha256": "13d15bcde3493e77a9b036e4199aaf66ce89a3c0d63ecfa5264330771574d57f"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dplugin/PA_SetStringInArray.md\", \"section\": \"Ownership of allocated strings\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/PA_SetStringInArray.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 77,
+          "prompt_tokens": 1200,
+          "total_tokens": 1277,
+          "prompt_tokens_details": {
+            "cached_tokens": 1199
+          }
+        },
+        {
+          "completion_tokens": 12,
+          "prompt_tokens": 1524,
+          "total_tokens": 1536,
+          "prompt_tokens_details": {
+            "cached_tokens": 1276
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "544b73a025dda6db6c2a138f3398fa6315584a1f5e7d51301053273a9e96eb99",
+        "selected": "4dplugin",
+        "final": "{\n  \"primary\": \"4dplugin\"\n}",
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 1581,
+          "total_tokens": 1593,
+          "prompt_tokens_details": {
+            "cached_tokens": 1535
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-plugin-transfer",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": "4dplugin",
+      "final": "{\n  \"primary\": \"4dplugin\"\n}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dplugin"
+          },
+          "ok": true,
+          "output_bytes": 850,
+          "output_sha256": "13d15bcde3493e77a9b036e4199aaf66ce89a3c0d63ecfa5264330771574d57f"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1200,
+          "total_tokens": 1222,
+          "prompt_tokens_details": {
+            "cached_tokens": 1199
+          }
+        },
+        {
+          "completion_tokens": 12,
+          "prompt_tokens": 1441,
+          "total_tokens": 1453,
+          "prompt_tokens_details": {
+            "cached_tokens": 1221
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "stop"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "4bfc76a1afd0301e5e98f8536db3f4e5225a3b58470abe15827beda9ffaaf945",
+        "selected": "4dplugin",
+        "final": "{\n  \"primary\": \"4dplugin\"\n}",
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 1498,
+          "total_tokens": 1510,
+          "prompt_tokens_details": {
+            "cached_tokens": 1452
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-plugin-borrow",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": "Despite the persistent error, I will attempt to retrieve the section \"String ownership\" from the canonical skillset, focusing on the first 10 lines. This will help identify the relevant content without listing all headings.\n\nLet's try to retrieve the section \"String ownership\" from the canonical skillset, focusing on the first 10 lines.\n\nI will now retrieve the section \"String ownership\" from the canonical skillset, focusing on the first 10 lines.\n\nI will now retrieve the section \"String ownership\" from the canonical skillset, focusing on the first 10 lines.\n\nI will now retrieve the section \"String ownership\" from the canonical skillset, focusing on the first 10 lines.\n\nI will now retrieve the section \"String ownership\" from the canonical skillset, focusing on the first 10 lines.\n\nI will now retrieve the section \"String ownership\" from the canonical skillset, focusing on the first 10 lines.\n\nI will now retrieve the section \"String ownership\" from the canonical skillset, focusing on the first 10 lines.\n\nI will now retrieve the section \"String ownership\" from the canonical skillset, focusing on the first 10 lines.\n\nI will now retrieve the section \"String ownership\" from the",
+      "tool_events": [
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"cards/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/cards/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 53,
+          "prompt_tokens": 1194,
+          "total_tokens": 1247,
+          "prompt_tokens_details": {
+            "cached_tokens": 1173
+          }
+        },
+        {
+          "completion_tokens": 53,
+          "prompt_tokens": 1282,
+          "total_tokens": 1335,
+          "prompt_tokens_details": {
+            "cached_tokens": 1246
+          }
+        },
+        {
+          "completion_tokens": 53,
+          "prompt_tokens": 1369,
+          "total_tokens": 1422,
+          "prompt_tokens_details": {
+            "cached_tokens": 1334
+          }
+        },
+        {
+          "completion_tokens": 121,
+          "prompt_tokens": 1456,
+          "total_tokens": 1577,
+          "prompt_tokens_details": {
+            "cached_tokens": 1421
+          }
+        },
+        {
+          "completion_tokens": 123,
+          "prompt_tokens": 1611,
+          "total_tokens": 1734,
+          "prompt_tokens_details": {
+            "cached_tokens": 1523
+          }
+        },
+        {
+          "completion_tokens": 147,
+          "prompt_tokens": 1768,
+          "total_tokens": 1915,
+          "prompt_tokens_details": {
+            "cached_tokens": 1680
+          }
+        },
+        {
+          "completion_tokens": 256,
+          "prompt_tokens": 1949,
+          "total_tokens": 2205,
+          "prompt_tokens_details": {
+            "cached_tokens": 1862
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "length"
+      ],
+      "replay": {
+        "status": "fail",
+        "checkpoint_sha256": "4157a0b9b322278433af591068a4e6e8aa118ccf662ca780e85c10aab3f86ed9",
+        "selected": null,
+        "final": "{primary: \"4dplugin\"}",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 2251,
+          "total_tokens": 2260,
+          "prompt_tokens_details": {
+            "cached_tokens": 2204
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-plugin-borrow",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"cards/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/cards/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 53,
+          "prompt_tokens": 1194,
+          "total_tokens": 1247,
+          "prompt_tokens_details": {
+            "cached_tokens": 1193
+          }
+        },
+        {
+          "completion_tokens": 53,
+          "prompt_tokens": 1282,
+          "total_tokens": 1335,
+          "prompt_tokens_details": {
+            "cached_tokens": 1246
+          }
+        },
+        {
+          "completion_tokens": 53,
+          "prompt_tokens": 1369,
+          "total_tokens": 1422,
+          "prompt_tokens_details": {
+            "cached_tokens": 1334
+          }
+        },
+        {
+          "completion_tokens": 130,
+          "prompt_tokens": 1456,
+          "total_tokens": 1586,
+          "prompt_tokens_details": {
+            "cached_tokens": 1421
+          }
+        },
+        {
+          "completion_tokens": 129,
+          "prompt_tokens": 1620,
+          "total_tokens": 1749,
+          "prompt_tokens_details": {
+            "cached_tokens": 1532
+          }
+        },
+        {
+          "completion_tokens": 129,
+          "prompt_tokens": 1784,
+          "total_tokens": 1913,
+          "prompt_tokens_details": {
+            "cached_tokens": 1695
+          }
+        },
+        {
+          "completion_tokens": 133,
+          "prompt_tokens": 1948,
+          "total_tokens": 2081,
+          "prompt_tokens_details": {
+            "cached_tokens": 1859
+          }
+        },
+        {
+          "completion_tokens": 129,
+          "prompt_tokens": 2114,
+          "total_tokens": 2243,
+          "prompt_tokens_details": {
+            "cached_tokens": 2026
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-plugin-borrow",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"cards/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/cards/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4drouter/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4drouter/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4dplugin/SKILL.md\", \"section\": \"String ownership\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dplugin/SKILL.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 53,
+          "prompt_tokens": 1194,
+          "total_tokens": 1247,
+          "prompt_tokens_details": {
+            "cached_tokens": 1193
+          }
+        },
+        {
+          "completion_tokens": 53,
+          "prompt_tokens": 1282,
+          "total_tokens": 1335,
+          "prompt_tokens_details": {
+            "cached_tokens": 1246
+          }
+        },
+        {
+          "completion_tokens": 53,
+          "prompt_tokens": 1369,
+          "total_tokens": 1422,
+          "prompt_tokens_details": {
+            "cached_tokens": 1334
+          }
+        },
+        {
+          "completion_tokens": 115,
+          "prompt_tokens": 1456,
+          "total_tokens": 1571,
+          "prompt_tokens_details": {
+            "cached_tokens": 1421
+          }
+        },
+        {
+          "completion_tokens": 124,
+          "prompt_tokens": 1605,
+          "total_tokens": 1729,
+          "prompt_tokens_details": {
+            "cached_tokens": 1517
+          }
+        },
+        {
+          "completion_tokens": 118,
+          "prompt_tokens": 1763,
+          "total_tokens": 1881,
+          "prompt_tokens_details": {
+            "cached_tokens": 1675
+          }
+        },
+        {
+          "completion_tokens": 156,
+          "prompt_tokens": 1915,
+          "total_tokens": 2071,
+          "prompt_tokens_details": {
+            "cached_tokens": 1828
+          }
+        },
+        {
+          "completion_tokens": 138,
+          "prompt_tokens": 2105,
+          "total_tokens": 2243,
+          "prompt_tokens_details": {
+            "cached_tokens": 2018
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-settings-validation",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dsettings/4dsettings.md\", \"section\": \"Validation\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dsettings/4dsettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dsettings/4dsettings.md\", \"section\": \"Validation\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dsettings/4dsettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dsettings/4dsettings.md\", \"section\": \"Validation\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dsettings/4dsettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"AGENTS.md\", \"section\": \"4dsettings\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n1: # 4D Development Agent Instructions\n3: ## Purpose\n20: ## 4D Source Artifacts\n35: ## 4D Tooling\n73: ## Skill Selection\n99: ### Cross-skill task routes\n125: ### Application challenges\n131: ### 4D artifacts and tooling\n153: ### 4D development topics\n172: ### UI polish\n181: ### Demo repositories\n197: ### Technote-localisation repositories only\n246: ## Validation\n267: ### .4dm source code validation and code intelligence\n294: ## Tool Usage\n\n[More available: use --start 16; total 20]\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dsettings/4dm.md#Validation\", \"section\": \"\", \"list\": true, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dsettings/4dm.md#Validation"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dsettings/AGENTS.md\", \"section\": \"\", \"list\": true, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dsettings/AGENTS.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dsettings/AGENTS.md\", \"section\": \"\", \"list\": true, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dsettings/AGENTS.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dsettings/AGENTS.md\", \"section\": \"\", \"list\": true, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dsettings/AGENTS.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1200,
+          "total_tokens": 1250,
+          "prompt_tokens_details": {
+            "cached_tokens": 1173
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1285,
+          "total_tokens": 1335,
+          "prompt_tokens_details": {
+            "cached_tokens": 1249
+          }
+        },
+        {
+          "completion_tokens": 134,
+          "prompt_tokens": 1370,
+          "total_tokens": 1504,
+          "prompt_tokens_details": {
+            "cached_tokens": 1334
+          }
+        },
+        {
+          "completion_tokens": 109,
+          "prompt_tokens": 1539,
+          "total_tokens": 1648,
+          "prompt_tokens_details": {
+            "cached_tokens": 1453
+          }
+        },
+        {
+          "completion_tokens": 124,
+          "prompt_tokens": 1823,
+          "total_tokens": 1947,
+          "prompt_tokens_details": {
+            "cached_tokens": 1600
+          }
+        },
+        {
+          "completion_tokens": 160,
+          "prompt_tokens": 1983,
+          "total_tokens": 2143,
+          "prompt_tokens_details": {
+            "cached_tokens": 1897
+          }
+        },
+        {
+          "completion_tokens": 152,
+          "prompt_tokens": 2177,
+          "total_tokens": 2329,
+          "prompt_tokens_details": {
+            "cached_tokens": 2095
+          }
+        },
+        {
+          "completion_tokens": 194,
+          "prompt_tokens": 2363,
+          "total_tokens": 2557,
+          "prompt_tokens_details": {
+            "cached_tokens": 2280
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-settings-validation",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"cards/4dsettings/SKILL.md\", \"section\": \"Compiler / Check Syntax diagnostics by exact message or id in any UI language, syntax/type repair, build errors\", \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/cards/4dsettings/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dsettings/SKILL.md\", \"section\": \"Compiler / Check Syntax diagnostics by exact message or id in any UI language, syntax/type repair, build errors\", \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Settings\n11: ## Scope\n17: ## Status\n24: ## Current Guidance\n39: ## Future\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dsettings/SKILL.md\", \"section\": \"9: # 4D Settings\", \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Settings\n11: ## Scope\n17: ## Status\n24: ## Current Guidance\n39: ## Future\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dsettings/SKILL.md\", \"section\": \"9: # 4D Settings\", \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Settings\n11: ## Scope\n17: ## Status\n24: ## Current Guidance\n39: ## Future\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "list": true
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dsettings/SKILL.md\", \"section\": \"9: # 4D Settings\", \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Settings\n11: ## Scope\n17: ## Status\n24: ## Current Guidance\n39: ## Future\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "list": true
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dsettings/SKILL.md\", \"section\": \"9: # 4D Settings\", \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Settings\n11: ## Scope\n17: ## Status\n24: ## Current Guidance\n39: ## Future\n"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 60,
+          "prompt_tokens": 1200,
+          "total_tokens": 1260,
+          "prompt_tokens_details": {
+            "cached_tokens": 1199
+          }
+        },
+        {
+          "completion_tokens": 62,
+          "prompt_tokens": 1295,
+          "total_tokens": 1357,
+          "prompt_tokens_details": {
+            "cached_tokens": 1259
+          }
+        },
+        {
+          "completion_tokens": 48,
+          "prompt_tokens": 1423,
+          "total_tokens": 1471,
+          "prompt_tokens_details": {
+            "cached_tokens": 1356
+          }
+        },
+        {
+          "completion_tokens": 48,
+          "prompt_tokens": 1537,
+          "total_tokens": 1585,
+          "prompt_tokens_details": {
+            "cached_tokens": 1470
+          }
+        },
+        {
+          "completion_tokens": 142,
+          "prompt_tokens": 1651,
+          "total_tokens": 1793,
+          "prompt_tokens_details": {
+            "cached_tokens": 1584
+          }
+        },
+        {
+          "completion_tokens": 132,
+          "prompt_tokens": 1843,
+          "total_tokens": 1975,
+          "prompt_tokens_details": {
+            "cached_tokens": 1758
+          }
+        },
+        {
+          "completion_tokens": 97,
+          "prompt_tokens": 2041,
+          "total_tokens": 2138,
+          "prompt_tokens_details": {
+            "cached_tokens": 1926
+          }
+        },
+        {
+          "completion_tokens": 164,
+          "prompt_tokens": 2188,
+          "total_tokens": 2352,
+          "prompt_tokens_details": {
+            "cached_tokens": 2103
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-settings-validation",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"cards/4dsettings/SKILL.md\", \"section\": \"Compiler / Check Syntax diagnostics by exact message or id in any UI language, syntax/type repair, build errors\", \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/cards/4dsettings/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dsettings/SKILL.md\", \"section\": \"Compiler / Check Syntax diagnostics by exact message or id in any UI language, syntax/type repair, build errors\", \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Settings\n11: ## Scope\n17: ## Status\n24: ## Current Guidance\n39: ## Future\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dsettings/SKILL.md\", \"section\": \"9: # 4D Settings\", \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Settings\n11: ## Scope\n17: ## Status\n24: ## Current Guidance\n39: ## Future\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dsettings/SKILL.md\", \"section\": \"9: # 4D Settings\", \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Settings\n11: ## Scope\n17: ## Status\n24: ## Current Guidance\n39: ## Future\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "list": true,
+            "lines": 10
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "list": true,
+            "lines": 10
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "list": true,
+            "lines": 10
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "list": true,
+            "lines": 10
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 60,
+          "prompt_tokens": 1200,
+          "total_tokens": 1260,
+          "prompt_tokens_details": {
+            "cached_tokens": 1199
+          }
+        },
+        {
+          "completion_tokens": 62,
+          "prompt_tokens": 1295,
+          "total_tokens": 1357,
+          "prompt_tokens_details": {
+            "cached_tokens": 1259
+          }
+        },
+        {
+          "completion_tokens": 48,
+          "prompt_tokens": 1423,
+          "total_tokens": 1471,
+          "prompt_tokens_details": {
+            "cached_tokens": 1356
+          }
+        },
+        {
+          "completion_tokens": 48,
+          "prompt_tokens": 1537,
+          "total_tokens": 1585,
+          "prompt_tokens_details": {
+            "cached_tokens": 1470
+          }
+        },
+        {
+          "completion_tokens": 113,
+          "prompt_tokens": 1651,
+          "total_tokens": 1764,
+          "prompt_tokens_details": {
+            "cached_tokens": 1584
+          }
+        },
+        {
+          "completion_tokens": 161,
+          "prompt_tokens": 1813,
+          "total_tokens": 1974,
+          "prompt_tokens_details": {
+            "cached_tokens": 1721
+          }
+        },
+        {
+          "completion_tokens": 161,
+          "prompt_tokens": 2024,
+          "total_tokens": 2185,
+          "prompt_tokens_details": {
+            "cached_tokens": 1932
+          }
+        },
+        {
+          "completion_tokens": 161,
+          "prompt_tokens": 2235,
+          "total_tokens": 2396,
+          "prompt_tokens_details": {
+            "cached_tokens": 2143
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-settings-edit",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dsettings"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 8192}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1192,
+          "total_tokens": 1214,
+          "prompt_tokens_details": {
+            "cached_tokens": 1173
+          }
+        },
+        {
+          "completion_tokens": 48,
+          "prompt_tokens": 1251,
+          "total_tokens": 1299,
+          "prompt_tokens_details": {
+            "cached_tokens": 1213
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1330,
+          "total_tokens": 1377,
+          "prompt_tokens_details": {
+            "cached_tokens": 1298
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1408,
+          "total_tokens": 1455,
+          "prompt_tokens_details": {
+            "cached_tokens": 1376
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1486,
+          "total_tokens": 1533,
+          "prompt_tokens_details": {
+            "cached_tokens": 1454
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1564,
+          "total_tokens": 1611,
+          "prompt_tokens_details": {
+            "cached_tokens": 1532
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1642,
+          "total_tokens": 1689,
+          "prompt_tokens_details": {
+            "cached_tokens": 1610
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1720,
+          "total_tokens": 1767,
+          "prompt_tokens_details": {
+            "cached_tokens": 1688
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-settings-edit",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dsettings"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 8192}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1192,
+          "total_tokens": 1214,
+          "prompt_tokens_details": {
+            "cached_tokens": 1191
+          }
+        },
+        {
+          "completion_tokens": 48,
+          "prompt_tokens": 1251,
+          "total_tokens": 1299,
+          "prompt_tokens_details": {
+            "cached_tokens": 1213
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1330,
+          "total_tokens": 1377,
+          "prompt_tokens_details": {
+            "cached_tokens": 1298
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1408,
+          "total_tokens": 1455,
+          "prompt_tokens_details": {
+            "cached_tokens": 1376
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1486,
+          "total_tokens": 1533,
+          "prompt_tokens_details": {
+            "cached_tokens": 1454
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1564,
+          "total_tokens": 1611,
+          "prompt_tokens_details": {
+            "cached_tokens": 1532
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1642,
+          "total_tokens": 1689,
+          "prompt_tokens_details": {
+            "cached_tokens": 1610
+          }
+        },
+        {
+          "completion_tokens": 47,
+          "prompt_tokens": 1720,
+          "total_tokens": 1767,
+          "prompt_tokens_details": {
+            "cached_tokens": 1688
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-settings-edit",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": "It seems we are encountering a persistent issue with retrieving the canonical path. Given the task is to preserve unknown attributes while changing an existing `.4DSettings` document, we should focus on the attributes and their handling.\n\nTo proceed, let's assume the attributes and handling are as described in the general understanding of the 4DSettings skill. We can infer that unknown attributes are preserved during the process.\n\nHere is a JSON object with the key `primary` set to the selected card name:\n\n```json\n{\n  \"primary\": \"4dsettings\"\n}\n```\n\nThis response indicates that the task is to preserve unknown attributes while changing an existing `.4DSettings` document, and we have focused on the attributes and their handling within the 4DSettings skill.",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dsettings"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4DSettings.md\", \"section\": \"Scope\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4DSettings.md\", \"section\": \"Attributes\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/4DSettings.md\", \"section\": \"Attributes\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4DSettings.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1192,
+          "total_tokens": 1214,
+          "prompt_tokens_details": {
+            "cached_tokens": 1191
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1251,
+          "total_tokens": 1297,
+          "prompt_tokens_details": {
+            "cached_tokens": 1213
+          }
+        },
+        {
+          "completion_tokens": 48,
+          "prompt_tokens": 1328,
+          "total_tokens": 1376,
+          "prompt_tokens_details": {
+            "cached_tokens": 1296
+          }
+        },
+        {
+          "completion_tokens": 121,
+          "prompt_tokens": 1407,
+          "total_tokens": 1528,
+          "prompt_tokens_details": {
+            "cached_tokens": 1375
+          }
+        },
+        {
+          "completion_tokens": 124,
+          "prompt_tokens": 1559,
+          "total_tokens": 1683,
+          "prompt_tokens_details": {
+            "cached_tokens": 1479
+          }
+        },
+        {
+          "completion_tokens": 160,
+          "prompt_tokens": 1714,
+          "total_tokens": 1874,
+          "prompt_tokens_details": {
+            "cached_tokens": 1634
+          }
+        },
+        {
+          "completion_tokens": 155,
+          "prompt_tokens": 1905,
+          "total_tokens": 2060,
+          "prompt_tokens_details": {
+            "cached_tokens": 1825
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "replay": {
+        "status": "fail",
+        "checkpoint_sha256": "90d2f2d07764ecc12d366332eb491c55f4c2e30bb43e2d2cf4444f74c554d3fc",
+        "selected": "4dsettings",
+        "final": "{ \"primary\": \"4dsettings\" }",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 2105,
+          "total_tokens": 2116,
+          "prompt_tokens_details": {
+            "cached_tokens": 2059
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-form",
+      "seed": 41,
+      "expected": "4dform",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dform"
+          },
+          "ok": true,
+          "output_bytes": 557,
+          "output_sha256": "4b85a6dffc1bca83c75ffeae7ae5b38aa0139136c5bce1447a3864056dbeba69"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry in a project form definition with a .4DForm extension\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry in a project form definition with a .4DForm extension\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry in a project form definition with a .4DForm extension\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry in a project form definition with a .4DForm extension\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry in a project form definition with a .4DForm extension\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry in a project form definition with a .4DForm extension\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"\", \"list\": true, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1194,
+          "total_tokens": 1216,
+          "prompt_tokens_details": {
+            "cached_tokens": 1173
+          }
+        },
+        {
+          "completion_tokens": 58,
+          "prompt_tokens": 1373,
+          "total_tokens": 1431,
+          "prompt_tokens_details": {
+            "cached_tokens": 1215
+          }
+        },
+        {
+          "completion_tokens": 58,
+          "prompt_tokens": 1461,
+          "total_tokens": 1519,
+          "prompt_tokens_details": {
+            "cached_tokens": 1430
+          }
+        },
+        {
+          "completion_tokens": 58,
+          "prompt_tokens": 1549,
+          "total_tokens": 1607,
+          "prompt_tokens_details": {
+            "cached_tokens": 1518
+          }
+        },
+        {
+          "completion_tokens": 58,
+          "prompt_tokens": 1637,
+          "total_tokens": 1695,
+          "prompt_tokens_details": {
+            "cached_tokens": 1606
+          }
+        },
+        {
+          "completion_tokens": 58,
+          "prompt_tokens": 1725,
+          "total_tokens": 1783,
+          "prompt_tokens_details": {
+            "cached_tokens": 1694
+          }
+        },
+        {
+          "completion_tokens": 58,
+          "prompt_tokens": 1813,
+          "total_tokens": 1871,
+          "prompt_tokens_details": {
+            "cached_tokens": 1782
+          }
+        },
+        {
+          "completion_tokens": 93,
+          "prompt_tokens": 1901,
+          "total_tokens": 1994,
+          "prompt_tokens_details": {
+            "cached_tokens": 1870
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-form",
+      "seed": 42,
+      "expected": "4dform",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dform"
+          },
+          "ok": true,
+          "output_bytes": 557,
+          "output_sha256": "4b85a6dffc1bca83c75ffeae7ae5b38aa0139136c5bce1447a3864056dbeba69"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": true, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "invalid page or section selection"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1194,
+          "total_tokens": 1216,
+          "prompt_tokens_details": {
+            "cached_tokens": 1193
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1373,
+          "total_tokens": 1419,
+          "prompt_tokens_details": {
+            "cached_tokens": 1215
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1449,
+          "total_tokens": 1495,
+          "prompt_tokens_details": {
+            "cached_tokens": 1418
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1525,
+          "total_tokens": 1571,
+          "prompt_tokens_details": {
+            "cached_tokens": 1494
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1601,
+          "total_tokens": 1647,
+          "prompt_tokens_details": {
+            "cached_tokens": 1570
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1677,
+          "total_tokens": 1723,
+          "prompt_tokens_details": {
+            "cached_tokens": 1646
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1753,
+          "total_tokens": 1799,
+          "prompt_tokens_details": {
+            "cached_tokens": 1722
+          }
+        },
+        {
+          "completion_tokens": 99,
+          "prompt_tokens": 1829,
+          "total_tokens": 1928,
+          "prompt_tokens_details": {
+            "cached_tokens": 1798
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-form",
+      "seed": 43,
+      "expected": "4dform",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dform"
+          },
+          "ok": true,
+          "output_bytes": 557,
+          "output_sha256": "4b85a6dffc1bca83c75ffeae7ae5b38aa0139136c5bce1447a3864056dbeba69"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"section\": \"Object geometry\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dform\", \"list\": true, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dform"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1194,
+          "total_tokens": 1216,
+          "prompt_tokens_details": {
+            "cached_tokens": 1193
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1373,
+          "total_tokens": 1419,
+          "prompt_tokens_details": {
+            "cached_tokens": 1215
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1449,
+          "total_tokens": 1495,
+          "prompt_tokens_details": {
+            "cached_tokens": 1418
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1525,
+          "total_tokens": 1571,
+          "prompt_tokens_details": {
+            "cached_tokens": 1494
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1601,
+          "total_tokens": 1647,
+          "prompt_tokens_details": {
+            "cached_tokens": 1570
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1677,
+          "total_tokens": 1723,
+          "prompt_tokens_details": {
+            "cached_tokens": 1646
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1753,
+          "total_tokens": 1799,
+          "prompt_tokens_details": {
+            "cached_tokens": 1722
+          }
+        },
+        {
+          "completion_tokens": 91,
+          "prompt_tokens": 1829,
+          "total_tokens": 1920,
+          "prompt_tokens_details": {
+            "cached_tokens": 1798
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-catalog",
+      "seed": 41,
+      "expected": "4dcatalog",
+      "selected": null,
+      "final": "Given the persistent issue with accessing the canonical path, let's manually describe the steps to add a field to the project's catalog based on typical procedures in 4D.\n\nTo add a field to the catalog:\n\n1. Open the `.4DCatalog` file in a text editor.\n2. Locate the `Fields` section.\n3. Add a new field definition. A typical field definition might look like this:\n   ```xml\n   <Field Name=\"NewFieldName\" Type=\"TypeOfField\" Size=\"SizeOfField\" Nullable=\"true|false\" Default=\"DefaultValue\" Index=\"true|false\" PrimaryKey=\"true|false\" />\n   ```\n4. Save the changes to the `.4DCatalog` file.\n\nFor example, to add a new field named `NewFieldName` of type `String` with a size of 255 characters, you would add the following line:\n```xml\n<Field Name=\"NewFieldName\" Type=\"String\" Size=\"255\" Nullable=\"true\" Default=\"\" Index=\"false\" PrimaryKey=\"false\" />\n```\n\nSince we cannot retrieve the exact details from the canonical path, the primary card for this task would be:\n\n```json\n{\n  \"primary\": \"Adding a Field to the Catalog",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcatalog"
+          },
+          "ok": true,
+          "output_bytes": 504,
+          "output_sha256": "ef40d4d3c3a9eac9202e09c7c06957ccc47fd2df16e0f3eafce03595bf6e0af4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"section\": \"\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"section\": \"\", \"list\": true, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"section\": \"Adding a Field\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"section\": \"\", \"list\": true, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"section\": \"Adding a Field\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1193,
+          "total_tokens": 1215,
+          "prompt_tokens_details": {
+            "cached_tokens": 1173
+          }
+        },
+        {
+          "completion_tokens": 45,
+          "prompt_tokens": 1357,
+          "total_tokens": 1402,
+          "prompt_tokens_details": {
+            "cached_tokens": 1214
+          }
+        },
+        {
+          "completion_tokens": 45,
+          "prompt_tokens": 1434,
+          "total_tokens": 1479,
+          "prompt_tokens_details": {
+            "cached_tokens": 1401
+          }
+        },
+        {
+          "completion_tokens": 49,
+          "prompt_tokens": 1511,
+          "total_tokens": 1560,
+          "prompt_tokens_details": {
+            "cached_tokens": 1478
+          }
+        },
+        {
+          "completion_tokens": 156,
+          "prompt_tokens": 1592,
+          "total_tokens": 1748,
+          "prompt_tokens_details": {
+            "cached_tokens": 1559
+          }
+        },
+        {
+          "completion_tokens": 156,
+          "prompt_tokens": 1779,
+          "total_tokens": 1935,
+          "prompt_tokens_details": {
+            "cached_tokens": 1701
+          }
+        },
+        {
+          "completion_tokens": 256,
+          "prompt_tokens": 1968,
+          "total_tokens": 2224,
+          "prompt_tokens_details": {
+            "cached_tokens": 1885
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "length"
+      ],
+      "replay": {
+        "status": "fail",
+        "checkpoint_sha256": "dfe0f25ed1286b1763a2b73aa6caa9fff2f4381f1f8bbc2a091eb5c2140fba79",
+        "selected": "4dcatalog",
+        "final": "{\"primary\": \"4dcatalog\"}",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 2269,
+          "total_tokens": 2278,
+          "prompt_tokens_details": {
+            "cached_tokens": 2083
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-catalog",
+      "seed": 42,
+      "expected": "4dcatalog",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcatalog"
+          },
+          "ok": true,
+          "output_bytes": 504,
+          "output_sha256": "ef40d4d3c3a9eac9202e09c7c06957ccc47fd2df16e0f3eafce03595bf6e0af4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"list\": true}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog\", \"list\": true}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog\", \"list\": true}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog\", \"list\": true}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical\", \"list\": true}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/canonical"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical\", \"list\": true}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/canonical"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical\", \"list\": true}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/canonical"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1193,
+          "total_tokens": 1215,
+          "prompt_tokens_details": {
+            "cached_tokens": 1192
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1357,
+          "total_tokens": 1385,
+          "prompt_tokens_details": {
+            "cached_tokens": 1214
+          }
+        },
+        {
+          "completion_tokens": 89,
+          "prompt_tokens": 1417,
+          "total_tokens": 1506,
+          "prompt_tokens_details": {
+            "cached_tokens": 1384
+          }
+        },
+        {
+          "completion_tokens": 85,
+          "prompt_tokens": 1536,
+          "total_tokens": 1621,
+          "prompt_tokens_details": {
+            "cached_tokens": 1479
+          }
+        },
+        {
+          "completion_tokens": 99,
+          "prompt_tokens": 1651,
+          "total_tokens": 1750,
+          "prompt_tokens_details": {
+            "cached_tokens": 1594
+          }
+        },
+        {
+          "completion_tokens": 162,
+          "prompt_tokens": 1780,
+          "total_tokens": 1942,
+          "prompt_tokens_details": {
+            "cached_tokens": 1723
+          }
+        },
+        {
+          "completion_tokens": 192,
+          "prompt_tokens": 1971,
+          "total_tokens": 2163,
+          "prompt_tokens_details": {
+            "cached_tokens": 1917
+          }
+        },
+        {
+          "completion_tokens": 219,
+          "prompt_tokens": 2192,
+          "total_tokens": 2411,
+          "prompt_tokens_details": {
+            "cached_tokens": 2138
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-catalog",
+      "seed": 43,
+      "expected": "4dcatalog",
+      "selected": null,
+      "final": "Given the persistent issue with listing or retrieving sections from the `fields` path in the `4dcatalog` skill, let's take a different approach. We can infer the structure from the canonical documentation and manually add the field.\n\nFrom the canonical documentation, we know that adding a field to the catalog involves modifying the `.4DCatalog` file. The general structure includes defining a new field within the appropriate section.\n\nHere’s a manual approach to add a field:\n\n1. **Open the `.4DCatalog` file** in a text editor.\n2. **Locate the appropriate section** for adding a field. This could be under `Tables`, `Fields`, or another relevant section.\n3. **Add the new field** with the appropriate properties such as `Name`, `Type`, `Size`, `Default`, etc.\n\nFor example, if we want to add a new field named `NewField` of type `String` with a size of 50, the structure would look like this:\n\n```xml\n<Fields>\n    <Field Name=\"NewField\" Type=\"String\" Size=\"50\" Default=\"\" />\n</Fields>\n```\n\nLet's proceed with adding a field named `NewField` of type `String` with a size of ",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcatalog"
+          },
+          "ok": true,
+          "output_bytes": 504,
+          "output_sha256": "ef40d4d3c3a9eac9202e09c7c06957ccc47fd2df16e0f3eafce03595bf6e0af4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"section\": \"\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"section\": \"\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"section\": \"\", \"list\": true, \"start\": 1, \"lines\": 100}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dcatalog/fields\", \"section\": \"fields\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dcatalog/fields"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1193,
+          "total_tokens": 1215,
+          "prompt_tokens_details": {
+            "cached_tokens": 1192
+          }
+        },
+        {
+          "completion_tokens": 45,
+          "prompt_tokens": 1357,
+          "total_tokens": 1402,
+          "prompt_tokens_details": {
+            "cached_tokens": 1214
+          }
+        },
+        {
+          "completion_tokens": 45,
+          "prompt_tokens": 1434,
+          "total_tokens": 1479,
+          "prompt_tokens_details": {
+            "cached_tokens": 1401
+          }
+        },
+        {
+          "completion_tokens": 133,
+          "prompt_tokens": 1511,
+          "total_tokens": 1644,
+          "prompt_tokens_details": {
+            "cached_tokens": 1478
+          }
+        },
+        {
+          "completion_tokens": 131,
+          "prompt_tokens": 1675,
+          "total_tokens": 1806,
+          "prompt_tokens_details": {
+            "cached_tokens": 1596
+          }
+        },
+        {
+          "completion_tokens": 256,
+          "prompt_tokens": 1838,
+          "total_tokens": 2094,
+          "prompt_tokens_details": {
+            "cached_tokens": 1758
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "length"
+      ],
+      "replay": {
+        "status": "fail",
+        "checkpoint_sha256": "3a43243276be07d6a9c07740e78224b8ee8dffe61dbcff158c90c2c536cdf0ae",
+        "selected": null,
+        "final": "{primary: \"4dcatalog\"}",
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 2140,
+          "total_tokens": 2149,
+          "prompt_tokens_details": {
+            "cached_tokens": 2093
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-components",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": "Based on the available headings, the task of staging dependencies.json components for tool4d is located under the section \"Stage and validate\". To proceed, we need to stage the components declared in Project/Sources/dependencies.json. This can be done using the `4dcomponents` tool.\n\nHere is the JSON object with the primary card selected:\n{ \"primary\": \"Stage and validate\" }",
+      "tool_events": [
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 9, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 11, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 34, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 56,
+          "prompt_tokens": 1196,
+          "total_tokens": 1252,
+          "prompt_tokens_details": {
+            "cached_tokens": 1173
+          }
+        },
+        {
+          "completion_tokens": 56,
+          "prompt_tokens": 1313,
+          "total_tokens": 1369,
+          "prompt_tokens_details": {
+            "cached_tokens": 1251
+          }
+        },
+        {
+          "completion_tokens": 57,
+          "prompt_tokens": 1430,
+          "total_tokens": 1487,
+          "prompt_tokens_details": {
+            "cached_tokens": 1368
+          }
+        },
+        {
+          "completion_tokens": 57,
+          "prompt_tokens": 1548,
+          "total_tokens": 1605,
+          "prompt_tokens_details": {
+            "cached_tokens": 1486
+          }
+        },
+        {
+          "completion_tokens": 56,
+          "prompt_tokens": 1666,
+          "total_tokens": 1722,
+          "prompt_tokens_details": {
+            "cached_tokens": 1604
+          }
+        },
+        {
+          "completion_tokens": 80,
+          "prompt_tokens": 1783,
+          "total_tokens": 1863,
+          "prompt_tokens_details": {
+            "cached_tokens": 1721
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "replay": {
+        "status": "fail",
+        "checkpoint_sha256": "095c536f73d373e15c1e9866c8ce9a1a6b2e5a70617fa8b14aebcdb09bf050b6",
+        "selected": "Stage and validate",
+        "final": "{ \"primary\": \"Stage and validate\" }",
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 1908,
+          "total_tokens": 1919,
+          "prompt_tokens_details": {
+            "cached_tokens": 1862
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-components",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": "4dcomponents",
+      "final": "{\n  \"primary\": \"4dcomponents\"\n}",
+      "tool_events": [
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 9, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 11, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 34, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dcomponents/SKILL.md",
+            "section": "Stage and validate",
+            "list": false,
+            "start": 1,
+            "lines": 10
+          },
+          "ok": true,
+          "output_bytes": 417,
+          "output_sha256": "2b215cea9939739d9242b3f400552d5ffa53301cbea4fdbe8789f4aacf89f0b5"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 56,
+          "prompt_tokens": 1196,
+          "total_tokens": 1252,
+          "prompt_tokens_details": {
+            "cached_tokens": 1195
+          }
+        },
+        {
+          "completion_tokens": 56,
+          "prompt_tokens": 1313,
+          "total_tokens": 1369,
+          "prompt_tokens_details": {
+            "cached_tokens": 1251
+          }
+        },
+        {
+          "completion_tokens": 57,
+          "prompt_tokens": 1430,
+          "total_tokens": 1487,
+          "prompt_tokens_details": {
+            "cached_tokens": 1368
+          }
+        },
+        {
+          "completion_tokens": 57,
+          "prompt_tokens": 1548,
+          "total_tokens": 1605,
+          "prompt_tokens_details": {
+            "cached_tokens": 1486
+          }
+        },
+        {
+          "completion_tokens": 56,
+          "prompt_tokens": 1666,
+          "total_tokens": 1722,
+          "prompt_tokens_details": {
+            "cached_tokens": 1604
+          }
+        },
+        {
+          "completion_tokens": 115,
+          "prompt_tokens": 1783,
+          "total_tokens": 1898,
+          "prompt_tokens_details": {
+            "cached_tokens": 1721
+          }
+        },
+        {
+          "completion_tokens": 12,
+          "prompt_tokens": 2024,
+          "total_tokens": 2036,
+          "prompt_tokens_details": {
+            "cached_tokens": 1842
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "4739ff0ca7da1d2edb09862d94cdeaf039828b85ec697d04c59289ca34112ad9",
+        "selected": "4dcomponents",
+        "final": "{\n  \"primary\": \"4dcomponents\"\n}",
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 2081,
+          "total_tokens": 2093,
+          "prompt_tokens_details": {
+            "cached_tokens": 2035
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-components",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": "4dcomponents",
+      "final": "{\n  \"primary\": \"4dcomponents\"\n}",
+      "tool_events": [
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components for tool4d or LSP\", \"list\": false, \"start\": 1, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components for tool4d or LSP\", \"list\": false, \"start\": 9, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components for tool4d or LSP\", \"list\": false, \"start\": 11, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components for tool4d or LSP\", \"list\": false, \"start\": 34, \"lines\": 10}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"canonical/skills/4dcomponents/SKILL.md\", \"section\": \"Stage dependencies.json components for tool4d or LSP\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n9: # 4D Components for tool4d\n11: ## When and why\n34: ## Stage and validate\n"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 63,
+          "prompt_tokens": 1196,
+          "total_tokens": 1259,
+          "prompt_tokens_details": {
+            "cached_tokens": 1195
+          }
+        },
+        {
+          "completion_tokens": 63,
+          "prompt_tokens": 1320,
+          "total_tokens": 1383,
+          "prompt_tokens_details": {
+            "cached_tokens": 1258
+          }
+        },
+        {
+          "completion_tokens": 64,
+          "prompt_tokens": 1444,
+          "total_tokens": 1508,
+          "prompt_tokens_details": {
+            "cached_tokens": 1382
+          }
+        },
+        {
+          "completion_tokens": 64,
+          "prompt_tokens": 1569,
+          "total_tokens": 1633,
+          "prompt_tokens_details": {
+            "cached_tokens": 1507
+          }
+        },
+        {
+          "completion_tokens": 63,
+          "prompt_tokens": 1694,
+          "total_tokens": 1757,
+          "prompt_tokens_details": {
+            "cached_tokens": 1632
+          }
+        },
+        {
+          "completion_tokens": 12,
+          "prompt_tokens": 1818,
+          "total_tokens": 1830,
+          "prompt_tokens_details": {
+            "cached_tokens": 1756
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "stop"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "e4f48d2fc9d7c06a580ed029e70e08caad7368e45ab14473dcd6708617da49ed",
+        "selected": "4dcomponents",
+        "final": "{\n  \"primary\": \"4dcomponents\"\n}",
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 1875,
+          "total_tokens": 1887,
+          "prompt_tokens_details": {
+            "cached_tokens": 1829
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-methods",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dmethods"
+          },
+          "ok": true,
+          "output_bytes": 785,
+          "output_sha256": "0e25e9b0b559f23b56e9e9ac09f382f20f417fd97e5e3a7395d2d16cc709e67b"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1195,
+          "total_tokens": 1217,
+          "prompt_tokens_details": {
+            "cached_tokens": 1173
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1415,
+          "total_tokens": 1465,
+          "prompt_tokens_details": {
+            "cached_tokens": 1216
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1499,
+          "total_tokens": 1549,
+          "prompt_tokens_details": {
+            "cached_tokens": 1464
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1583,
+          "total_tokens": 1633,
+          "prompt_tokens_details": {
+            "cached_tokens": 1548
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1667,
+          "total_tokens": 1717,
+          "prompt_tokens_details": {
+            "cached_tokens": 1632
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1751,
+          "total_tokens": 1801,
+          "prompt_tokens_details": {
+            "cached_tokens": 1716
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1835,
+          "total_tokens": 1885,
+          "prompt_tokens_details": {
+            "cached_tokens": 1800
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1919,
+          "total_tokens": 1969,
+          "prompt_tokens_details": {
+            "cached_tokens": 1884
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-methods",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dmethods"
+          },
+          "ok": true,
+          "output_bytes": 785,
+          "output_sha256": "0e25e9b0b559f23b56e9e9ac09f382f20f417fd97e5e3a7395d2d16cc709e67b"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 16, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/AGENTS.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 16, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/AGENTS.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/AGENTS.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/AGENTS.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/AGENTS.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/AGENTS.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1195,
+          "total_tokens": 1217,
+          "prompt_tokens_details": {
+            "cached_tokens": 1194
+          }
+        },
+        {
+          "completion_tokens": 51,
+          "prompt_tokens": 1415,
+          "total_tokens": 1466,
+          "prompt_tokens_details": {
+            "cached_tokens": 1216
+          }
+        },
+        {
+          "completion_tokens": 51,
+          "prompt_tokens": 1500,
+          "total_tokens": 1551,
+          "prompt_tokens_details": {
+            "cached_tokens": 1465
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1585,
+          "total_tokens": 1635,
+          "prompt_tokens_details": {
+            "cached_tokens": 1550
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1669,
+          "total_tokens": 1719,
+          "prompt_tokens_details": {
+            "cached_tokens": 1634
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1753,
+          "total_tokens": 1803,
+          "prompt_tokens_details": {
+            "cached_tokens": 1718
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1837,
+          "total_tokens": 1887,
+          "prompt_tokens_details": {
+            "cached_tokens": 1802
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1921,
+          "total_tokens": 1971,
+          "prompt_tokens_details": {
+            "cached_tokens": 1886
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "heldout-methods",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dmethods"
+          },
+          "ok": true,
+          "output_bytes": 785,
+          "output_sha256": "0e25e9b0b559f23b56e9e9ac09f382f20f417fd97e5e3a7395d2d16cc709e67b"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 16, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/AGENTS.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 16, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/AGENTS.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/AGENTS.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/AGENTS.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/AGENTS.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/AGENTS.md"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\": \"4dmethods/SKILL.md\", \"section\": \"Method attributes\", \"list\": false, \"start\": 1, \"lines\": 15}",
+          "ok": false,
+          "error": "unlisted profile file: canonical/4dmethods/SKILL.md"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1195,
+          "total_tokens": 1217,
+          "prompt_tokens_details": {
+            "cached_tokens": 1194
+          }
+        },
+        {
+          "completion_tokens": 51,
+          "prompt_tokens": 1415,
+          "total_tokens": 1466,
+          "prompt_tokens_details": {
+            "cached_tokens": 1216
+          }
+        },
+        {
+          "completion_tokens": 51,
+          "prompt_tokens": 1500,
+          "total_tokens": 1551,
+          "prompt_tokens_details": {
+            "cached_tokens": 1465
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1585,
+          "total_tokens": 1635,
+          "prompt_tokens_details": {
+            "cached_tokens": 1550
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1669,
+          "total_tokens": 1719,
+          "prompt_tokens_details": {
+            "cached_tokens": 1634
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1753,
+          "total_tokens": 1803,
+          "prompt_tokens_details": {
+            "cached_tokens": 1718
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1837,
+          "total_tokens": 1887,
+          "prompt_tokens_details": {
+            "cached_tokens": 1802
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1921,
+          "total_tokens": 1971,
+          "prompt_tokens_details": {
+            "cached_tokens": 1886
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    }
+  ]
+}
