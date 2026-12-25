@@ -186,8 +186,8 @@ target 4D version and the specific properties being assessed.
 | **Tab control** (static `labels` list, no `dataSource`) | **Real tab strip with all configured labels** (the one exception -- content is fully known at design time) |
 | **Picture pop-up menu** | **Frame 0** of the picture at the object's declared size -- never literal text |
 | **Static picture** | Real image content |
-| **Group box** | True runtime appearance (static by nature) |
-| **Button / Checkbox / Radio** | True runtime appearance (label, style) |
+| **Group box** | Group box styling as rendered by the static template |
+| **Button / Checkbox / Radio** | Label and style as rendered by the static template |
 
 ### Inline Properties Observed in the Static Template
 
