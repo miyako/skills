@@ -13,19 +13,23 @@ language with its own selector is a decision: see
 [`demo-localise` browser localisation](../../demo-localise/references/browser-localisation.md)):
 
 ```4d
+// Assumes $url already has a query, no fragment, and no lang parameter.
 $url+="&lang="+Get database localization(Current localization)
 OPEN URL($url)
 ```
 
+For other URLs, construct the query correctly and encode the parameter
+value; preserve any existing fragment and avoid duplicate `lang` parameters.
 The page falls back to `navigator.language` when `?lang=` is absent.
 
 ## Dictionary file
 
-Load `page.i18n.js` before the page's own script:
+Load `page.i18n.js` before the page's own deferred script, so the document
+body exists before the tree walk:
 
 ```html
-<script src="./page.i18n.js"></script>
-<script src="./page.js"></script>
+<script defer src="./page.i18n.js"></script>
+<script defer src="./page.js"></script>
 ```
 
 ```js
@@ -49,7 +53,12 @@ function translatePage() {
   if (!I18N[LANG]) return;
   document.documentElement.lang = LANG;
   document.title = t(document.title);
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      return node.parentElement?.closest('script, style, textarea, code, pre, [contenteditable]')
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    },
+  });
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const key = node.nodeValue.replace(/\s+/g, ' ').trim();
     if (key && I18N[LANG][key] !== undefined) {
@@ -72,6 +81,11 @@ translatePage();
 
 * Keys are the **exact English text** of the node, whitespace collapsed.
   The English page needs no dictionary.
+* This example assumes a small static page with an English/Japanese language
+  choice. Review the selected nodes and attributes: matching text elsewhere
+  can be translated accidentally. Do not apply a document-wide walk to user
+  content; scope it to an owned static container instead. Two-letter language
+  selection does not distinguish regional or script variants.
 * Strings built in script go through `t('... {name} ...', {name})`, with
   named placeholders, never concatenation.
 * **Inputs inside a sentence** ("Generate [1000] bytes of data") are
@@ -80,8 +94,8 @@ translatePage();
   "bytes of data" → 「バイト」.
 * Dates and times use the page language
   (`toLocaleTimeString(LANG, ...)`), not a hard-coded locale.
-* Translate code comments left in another language while you are there
-  (attendees read the source).
+* Review source comments for the intended audience; change them only when
+  that is within the requested scope, preserving their technical meaning.
 * Check every page state (results, errors, bursts) in each language: the
   TreeWalker runs once, at load, and dynamic text relies on `t()`.
 

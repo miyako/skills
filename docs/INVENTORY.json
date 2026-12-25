@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 389,
-    "tracked_bytes": 4215400,
-    "tracked_markdown_bytes": 2023044,
+    "tracked_regular_files": 390,
+    "tracked_bytes": 4218978,
+    "tracked_markdown_bytes": 2024245,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1176,8 +1176,8 @@
         },
         {
           "path": "4d-skills/skills/4dlocalise/references/web-pages.md",
-          "bytes": 3221,
-          "sha256": "5ff8431794f1ca8107964e48942eaaf03951b1782163175729ecde75a6a06c8f"
+          "bytes": 4126,
+          "sha256": "6610a89489ef2b959195b198ad4552c5f68502bee37d87bc8833d5f1e638bb3e"
         },
         {
           "path": "4d-skills/skills/4dlocalise/references/what-to-localise.md",
@@ -2705,6 +2705,15 @@
       "executable": false
     },
     {
+      "path": ".github/scripts/test_web_localisation.py",
+      "index_mode": "100644",
+      "index_object": "72f19ce706d89961482bfb0940e3d8d6503ce1d5",
+      "kind": "file",
+      "bytes": 1990,
+      "sha256": "19b88210a0334dc6697734501c13e1843812027bc64a7587a2fbc1117776695f",
+      "executable": false
+    },
+    {
       "path": ".github/scripts/test_windows_signing.py",
       "index_mode": "100644",
       "index_object": "9466a67b5f532b2310bb963903f650e4c4611626",
@@ -4120,10 +4129,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/references/web-pages.md",
       "index_mode": "100644",
-      "index_object": "4a074575573722dffd7178d36765e5777c917da2",
+      "index_object": "cd5aa6c0d1b8df1c4684f8deda59327e58c93631",
       "kind": "file",
-      "bytes": 3221,
-      "sha256": "5ff8431794f1ca8107964e48942eaaf03951b1782163175729ecde75a6a06c8f",
+      "bytes": 4126,
+      "sha256": "6610a89489ef2b959195b198ad4552c5f68502bee37d87bc8833d5f1e638bb3e",
       "executable": false
     },
     {
@@ -5002,10 +5011,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "214d92d53dd48d85b2f6fdee355f045e5de05e26",
+      "index_object": "0ad58b54c8a18dc512c8a5a7abead794d4bdf6c8",
       "kind": "file",
-      "bytes": 41293,
-      "sha256": "c8c9cade9f08cefe0868684651c68d24996567f8d45c1756e934322b3afcf6fc",
+      "bytes": 41589,
+      "sha256": "aaeaf4964a3d67243e882774c57cee1387ff0e3e9518840150584d429e123bb6",
       "executable": false
     },
     {
@@ -5016,10 +5025,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "3fbcb5430fb29c10171b7ff225d135c0ab72ac5d",
+      "index_object": "3dc5248d6f4599209f11d74be2bd39d6ba7f01dc",
       "kind": "file",
       "bytes": 6409,
-      "sha256": "192c25eff3f72495fd812bb79fa7dbad9c9f7648d719e4ad5cb4bc4597a9ce44",
+      "sha256": "616accd62c6b298172f71fc75d1a5fb4ecd0ceda5bc03f465ec0ac7313e66cbf",
       "executable": false
     },
     {
@@ -5043,10 +5052,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "11e2853b2fd58b60b1e887d2dbad0c2b50aaee7b",
+      "index_object": "fd2cf4f7126e59cdef5380f6b8156ab5354b8546",
       "kind": "file",
-      "bytes": 160014,
-      "sha256": "b10f7942d5bc7fc2dd57291dd4c9e95363e88a66cd42eec329a12f006413967c",
+      "bytes": 160401,
+      "sha256": "655cf8a2d411aebe1138492ffd05a25b0236604bb8f9986b39ee99bed26f1717",
       "executable": false
     },
     {
