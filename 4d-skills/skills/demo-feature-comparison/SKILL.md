@@ -78,12 +78,13 @@ The README's before/after images are the point of the repository:
 * **Runtime only.** Capture each form in each UI language with full 4D
   (`4dcli`, `dialog_screenshot_with_data`, which sets the language and the
   `formClass` data; or the real-window capture in
-  `skills/4dcli/references/shared-desktop.md` for README images), into
-  `docs/images/<Form>_<lang>.png`. A static
+  `skills/4dcli/references/shared-desktop.md` for README images), first into
+  a fresh private output path. After review and authorization, place them in
+  `docs/images/<Form>_<lang>.png` without overwriting unrelated captures. A static
   preview (`fourdform`) does not draw `padding*` or `verticalAlign` and
   shows SVG icons as text: never use it as evidence for the feature.
-* Wrap every capture in `timeout` (e.g. 90 s) and kill stragglers by PID,
-  so a capture loop is not cut off by the agent's own timeout instead.
+* Use an available deadline controller (e.g. 90 s), and stop only processes
+  started and owned by this task. Do not assume GNU `timeout` is installed.
 * Capture from a scratch copy of the project, so harness methods never
   enter the shipped demo.
 * Look at every capture: a misplaced label (operator precedence) or

@@ -37,8 +37,8 @@ below (`Demo_*`, `Launcher`, `FormA`/`FormB`) are examples.
 | One button per demo form | label = what the audience sees, not the form name |
 | "Side by side" button | when two forms are compared |
 
-Pin `"colorScheme"` on the launcher as on every demo form
-(`demo-presentation`, "Appearance").
+Choose the launcher's `"colorScheme"` consistently with the intended demo
+appearance (`demo-presentation`, "Appearance").
 
 ## Methods
 
@@ -50,7 +50,7 @@ demo windows open in the same process with `DIALOG(...; *)`.
 |---|---|
 | `Start` | the `4dstartup` start method; passes its parameter object to the launcher as `Form` (`{reopen: [...]}` after a language switch) |
 | `Demo_windowTitle(form)` | the localised title of a demo window; the single place that maps a form to its title |
-| `Demo_openForm(form; position)` | finds the window by title and moves it to the front (and to `position`), or opens it with `Open form window(form; Plain form window; left; top)` + `DIALOG(form; {}; *)` |
+| `Demo_openForm(form; position)` | identifies an owned demo window and moves it to the front (and to `position`), or opens it with `Open form window(form; Plain form window; left; top)` + `DIALOG(form; {}; *)` |
 | `Demo_sideBySide` | computes two positions and calls `Demo_openForm` twice |
 | `Demo_switchLanguage(lang)` | the switch below |
 
@@ -75,8 +75,8 @@ Demo_openForm("FormB"; {left: $left2; top: $top+24})
 ```
 
 Parenthesise every sub-expression: 4D has no operator precedence
-(`skills/4dlang/references/pitfalls.md`). Check the result at the
-projector's resolution (1280×800 is a safe assumption).
+(`skills/4dlang/references/pitfalls.md`). Check the result at the actual
+projector's resolution; 1280×800 is an example, not a guaranteed size.
 
 ### Language switch
 
@@ -84,9 +84,10 @@ projector's resolution (1280×800 is a safe assumption).
 menus built from `:xliff:` keep their language until the menu bar is
 installed again. So the switch rebuilds everything:
 
-1. In the launcher's form method, collect each open demo window (form
-   name and rect, found by its localised title) and close it with
-   `CALL FORM($window; Formula(CANCEL))`.
+1. In the launcher's form method, collect each task-owned demo window (form
+   name and rect) and close it with `CALL FORM($window; Formula(CANCEL))`
+   only after preserving or explicitly resolving unsaved changes. Do not
+   identify ownership by localized title alone: titles can collide.
 2. `SET DATABASE LOCALIZATION($lang)`.
 3. `CANCEL` the launcher itself.
 4. `CALL WORKER(1; "Start"; {reopen: $reopen})`. `Start` runs
@@ -123,7 +124,7 @@ harness in a scratch copy of the project.
 ## Checklist
 
 - [ ] Launcher opens first; one button per demo form; side by side when forms are compared
-- [ ] Every demo window title comes from one function; reuse finds windows by that title
+- [ ] Every demo window title comes from one function; reuse verifies window ownership
 - [ ] Language switch closes and reopens demo windows at the same rects, rebuilds the menu bar
 - [ ] No `Common*` XLIFF IDs on the launcher, demo forms or menus
 - [ ] One launcher after `On Startup` + `--startup-method`, and after a double shortcut

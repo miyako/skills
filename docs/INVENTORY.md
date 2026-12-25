@@ -43,12 +43,12 @@ Skills: 49. Skill reference files: 108 (1,561,200 bytes).
 | [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 24,477 | 531 | 2,998 | 3 | 15,145 |
 | [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,638 | 262 | 1,830 | 1 | 7,479 |
 | [create-new-application-from-brief](../4d-skills/skills/create-new-application-from-brief/SKILL.md) | application challenges | 7,026 | 109 | 917 | 9 | 55,019 |
-| [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 3,113 | 83 | 544 | 0 | 0 |
-| [demo-feature-comparison](../4d-skills/skills/demo-feature-comparison/SKILL.md) | demonstrations | 4,904 | 100 | 757 | 0 | 0 |
+| [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 4,659 | 114 | 729 | 0 | 0 |
+| [demo-feature-comparison](../4d-skills/skills/demo-feature-comparison/SKILL.md) | demonstrations | 5,033 | 101 | 772 | 0 | 0 |
 | [demo-hdi](../4d-skills/skills/demo-hdi/SKILL.md) | demonstrations | 8,468 | 176 | 1,257 | 0 | 0 |
-| [demo-launcher](../4d-skills/skills/demo-launcher/SKILL.md) | demonstrations | 5,847 | 131 | 905 | 0 | 0 |
+| [demo-launcher](../4d-skills/skills/demo-launcher/SKILL.md) | demonstrations | 6,013 | 132 | 921 | 0 | 0 |
 | [demo-localise](../4d-skills/skills/demo-localise/SKILL.md) | demonstrations | 3,725 | 67 | 572 | 1 | 2,794 |
-| [demo-presentation](../4d-skills/skills/demo-presentation/SKILL.md) | demonstrations | 4,138 | 90 | 677 | 0 | 0 |
+| [demo-presentation](../4d-skills/skills/demo-presentation/SKILL.md) | demonstrations | 4,261 | 91 | 693 | 0 | 0 |
 | [demo-sample-data](../4d-skills/skills/demo-sample-data/SKILL.md) | demonstrations | 5,011 | 121 | 712 | 0 | 0 |
 | [demo-shareable-repo](../4d-skills/skills/demo-shareable-repo/SKILL.md) | demonstrations | 8,411 | 142 | 1,233 | 4 | 11,364 |
 | [demo-vector-search](../4d-skills/skills/demo-vector-search/SKILL.md) | demonstrations | 3,498 | 86 | 556 | 0 | 0 |
