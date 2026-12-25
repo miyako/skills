@@ -424,10 +424,13 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
   throw-away startup method can loop over the languages, call the real
   init code and write the results with
   `File($path; fk posix path).setText(JSON Stringify($results; *))`.
-  Use authorized synthetic data, check method-name collisions, and choose a
-  new private output path: `setText` overwrites an existing file. Inspect
-  the output before sharing. The JSON demonstrates resolution for the
-  tested IDs and languages without a GUI. Built-in `Common*` IDs were observed
+  First inspect the init code and startup path for writes, external calls
+  and other side effects; do not run them unless those effects and the
+  target are authorized. Use authorized synthetic data, check method-name
+  collisions, and choose a new private output path: `setText` overwrites an
+  existing file. Inspect the output before sharing. The JSON demonstrates
+  resolution for the tested IDs and languages without a GUI. Built-in
+  `Common*` IDs were observed
   to stay English in tool4d (`CommonMenuItemQuit` → "Quit" under `ja`)
   and in the 4D GUI after a runtime switch (above). On a Japanese OS they
   have not been checked.
