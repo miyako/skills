@@ -134,6 +134,13 @@ their entry behavior or full application parity. The exports used different
 version and preparation paths; success in the older version does not prove
 the newer error or behavioral issue is resolved.
 
+A separate campaign reported Mandatory errors for `ID` in `DICO` or
+`(DICO)` in four distinct structures, each also reporting a missing picture.
+No field-level remediation was validated for those cases. Apply the
+decision and validation steps to each actual field and handle the picture
+diagnostic independently; neither the field name nor another sample's
+result establishes a safe automatic change.
+
 On separate copied data, classic programmatic saves
 accepted blank text, a blank hidden unique field, zero and nonzero integers,
 and a NULL assignment on a mapped text field. The binary and partial project
