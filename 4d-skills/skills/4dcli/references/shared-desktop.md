@@ -51,9 +51,10 @@ pgrep -n -f "$PWD/Project/MyDemo.4DProject"    # the PID of this instance
 ```
 
 `-g` keeps it in the background, `-n` starts a new instance. Use absolute
-paths and a fresh scratch project. A `pgrep -f` match is only a candidate:
-verify it is the instance this run started before targeting it. A matching
-path alone does not establish process ownership.
+paths, a fresh scratch project and an authorized isolated data copy. A
+`pgrep -f` match is only a candidate: verify it is the instance this run
+started before targeting it. A matching path alone does not establish
+process ownership.
 
 Do not trust `$!` for the 4D PID: in `bash -c` it is the PID of the
 **subshell** that spawned 4D, not of 4D itself, so window checks against it
@@ -67,7 +68,8 @@ the path appears in that shell's own command line (an agent's one-shot
 then reports as invalid, and a "none left" check never succeeds. Run the
 check from a script whose command line does not contain the path, or
 filter with `ps -o pid=,command= -p <pids>` and keep only the `MacOS/4D`
-entries before killing anything.
+entries as candidates. This filter alone does not establish ownership;
+verify the run-owned PID before stopping it.
 
 ## Capturing one window, even when occluded
 
@@ -86,13 +88,18 @@ for w in list where (w[kCGWindowOwnerPID as String] as? Int) == pid {
 }
 ```
 
-Compile once (`swiftc winid.swift -o winid`) and pick the largest window
-that is not the Explorer:
+Compile once (`swiftc winid.swift -o winid`) in a new private scratch
+directory, verify the run-owned PID and select the intended window. Choose
+a new private `out.png` path; the command can overwrite an existing file:
 
 ```sh
-ID=$(./winid "$PID" | grep -v "Explorer\|エクスプローラー" | sort -k2 -n | tail -1 | cut -d' ' -f1)
+./winid "$PID"
+ID="<verified-window-id>"
 screencapture -x -o -l"$ID" out.png
 ```
+
+The largest non-Explorer window may be a useful candidate, but size alone
+does not identify the intended window.
 
 Window names and captures need the Screen Recording permission for the
 terminal. Without it `kCGWindowName` is empty: match on PID and bounds,

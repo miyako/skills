@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 386,
-    "tracked_bytes": 4202384,
-    "tracked_markdown_bytes": 2015924,
+    "tracked_bytes": 4203937,
+    "tracked_markdown_bytes": 2016407,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -214,8 +214,8 @@
         },
         {
           "path": "4d-skills/skills/4dcli/references/shared-desktop.md",
-          "bytes": 7896,
-          "sha256": "54c2315af49b17f148cc77a7d857c932784eed61d33d792927365f9318f22839"
+          "bytes": 8180,
+          "sha256": "55901b6483e9d6bac23f287437030732f261c45b58789c93eaf2156d5f030925"
         },
         {
           "path": "4d-skills/skills/4dcli/references/startup-method-patterns.md",
@@ -229,8 +229,8 @@
         },
         {
           "path": "4d-skills/skills/4dcli/references/testing-and-diagnostics.md",
-          "bytes": 12657,
-          "sha256": "6ce4f1c19653766c32527d1044a7a741719bdd3c8f83b32ff41c62ac648292e3"
+          "bytes": 12760,
+          "sha256": "116e42b2b5fcaa60a8a36d6c08fac50406930f5a47104a9b6578bc72c89aab18"
         }
       ],
       "resources": [
@@ -1089,8 +1089,8 @@
         },
         {
           "path": "4d-skills/skills/4dlang/references/pitfalls.md",
-          "bytes": 96327,
-          "sha256": "cb5b637c8e983fe4e763ec0aa09dd0d42dd8390196e5d0a7a2f16dc301b5284f"
+          "bytes": 96423,
+          "sha256": "1d6d0ead625aea38f22795f7d725554ba8591e57db8ee53cb3c02f322ddb1f62"
         }
       ],
       "resources": [],
@@ -3239,10 +3239,10 @@
     {
       "path": "4d-skills/skills/4dcli/references/shared-desktop.md",
       "index_mode": "100644",
-      "index_object": "3145a5268c214a77e55cd498a5fc620535dd5c18",
+      "index_object": "e3f4fbb2d137879eb378a17c347cbf3454ca2b9b",
       "kind": "file",
-      "bytes": 7896,
-      "sha256": "54c2315af49b17f148cc77a7d857c932784eed61d33d792927365f9318f22839",
+      "bytes": 8180,
+      "sha256": "55901b6483e9d6bac23f287437030732f261c45b58789c93eaf2156d5f030925",
       "executable": false
     },
     {
@@ -3266,10 +3266,10 @@
     {
       "path": "4d-skills/skills/4dcli/references/testing-and-diagnostics.md",
       "index_mode": "100644",
-      "index_object": "bdf15d61bb49d9e444468ed638aa381122c96bf3",
+      "index_object": "9d623109c381e8070ca5f515c139933d1f006ccf",
       "kind": "file",
-      "bytes": 12657,
-      "sha256": "6ce4f1c19653766c32527d1044a7a741719bdd3c8f83b32ff41c62ac648292e3",
+      "bytes": 12760,
+      "sha256": "116e42b2b5fcaa60a8a36d6c08fac50406930f5a47104a9b6578bc72c89aab18",
       "executable": false
     },
     {
@@ -4040,10 +4040,10 @@
     {
       "path": "4d-skills/skills/4dlang/references/pitfalls.md",
       "index_mode": "100644",
-      "index_object": "4087a6c3bf1c4318d7e4a17ff9d09312da2891cd",
+      "index_object": "8fa61fe4289ac5350eb97f0150a10358fc9f7905",
       "kind": "file",
-      "bytes": 96327,
-      "sha256": "cb5b637c8e983fe4e763ec0aa09dd0d42dd8390196e5d0a7a2f16dc301b5284f",
+      "bytes": 96423,
+      "sha256": "1d6d0ead625aea38f22795f7d725554ba8591e57db8ee53cb3c02f322ddb1f62",
       "executable": false
     },
     {
@@ -4972,10 +4972,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "4c98aac83c95722801e8ed24f55f2934f4e66d89",
+      "index_object": "1daee64b80e08b26e5758faed74c25895d3a55a1",
       "kind": "file",
       "bytes": 6404,
-      "sha256": "68fe94c3e9969ff0911c90519b1f215d71a39fe62b43ce5151ea2277fb539cf8",
+      "sha256": "a22d38b28a2d22e87913b2f37a24c7621588a46faa2e47266cecf0de652631c3",
       "executable": false
     },
     {
@@ -4999,10 +4999,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "b4289bfc56280c88f34de7f1ac3b9656d6cd539e",
+      "index_object": "2ba040e1e9b8c2bd5e25c8a37b6f654e569789d1",
       "kind": "file",
-      "bytes": 154318,
-      "sha256": "47c26a3205fddf2fbb6ba9f39881c7d5de91d6b88102acd38402be1c0a08f265",
+      "bytes": 155388,
+      "sha256": "598d72d0a0e0d7b781bdec2e9bb6b9939d90fa037576ecc64d3d05aee817d7fd",
       "executable": false
     },
     {

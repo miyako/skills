@@ -585,8 +585,10 @@ https://developer.4d.com/docs/Develop/processes
   `LOG EVENT(Into system standard outputs; ...)`** -- the same grep-for-PASS
   harness that works with `tool4d` works for GUI-only paths (web areas,
   printing). Measured on 21.2 LTS (100691), `4D ... > run.log 2>&1`. For a
-  packaged application the harness can only observe files the code writes
-  itself, so still design the run to publish a machine-readable report.
+  redirected run, choose a new private log path: shell `>` overwrites an
+  existing file. For a packaged application the harness can only observe
+  files the code writes itself, so still design the run to publish a
+  machine-readable report.
 * **tool4d never parses form-path methods** (the `method.4dm` inside a
   `.4DForm` folder), so a headless smoke suite can pass completely while the
   forms crash on first open in the IDE. Measured with tool4d 21.2 LTS

@@ -55,17 +55,18 @@ never takes part in that render: with either engine (`embedded` CEF or
 painted on screen, and the offscreen render drives no web-area load events
 either, which can make a working page look broken. Measured on 21.2 LTS
 (100711, macOS). `FORM SCREENSHOT` remains the right tool for web-area-free
-forms. To capture a form that hosts a web area, capture the live window:
+forms. To capture a form that hosts a web area, use an authorized, watched
+live-window run and follow the [shared-desktop safeguards](shared-desktop.md):
 
 1. Open the form (blocking `DIALOG`, or `DIALOG(...; *)` plus a delay in
    the startup method) and load the page after the first display cycle
    (`WA OPEN URL` in `On Load` does nothing; see
    `skills/4dform/references/objects/webArea.md`).
-2. Find the window id from `CGWindowListCopyWindowInfo`, matched on owner
-   `4D` and the **exact** window title (several 4D processes may be
-   running); a small Swift or PyObjC snippet prints `kCGWindowNumber` +
-   `kCGWindowName`.
-3. `screencapture -x -l <windowID> out.png`. The capture is Retina 2x and
+2. Find the window id from `CGWindowListCopyWindowInfo`, matching the
+   verified PID of the process started by this run, not the owner name or
+   window title alone; several 4D processes may be running.
+3. Use a new private non-colliding output path with
+   `screencapture -x -l <windowID> out.png`. The capture is Retina 2x and
    includes the window shadow; crop to the window rect before comparing
    with `FORM SCREENSHOT` output of web-free forms.
 4. Let the startup method finish on its own (delay + `QUIT 4D`) instead of
