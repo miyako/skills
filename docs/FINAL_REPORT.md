@@ -52,8 +52,10 @@ rules and the LSP blind spot and decreased from 17,279 to 16,483 bytes.
 This is a byte comparison, not a token measurement.
 The ORDA skill's bulk-import mapping, relation and partial-failure details
 also moved to a conditional reference, with write-safety gates retained in
-the entry point. Its entry point decreased from 20,834 to 19,231 bytes;
-this is not a token measurement or runtime test.
+the entry point. The 21 R5 beta API documentation warns that attributes not
+defined in the collection are Null; the guidance now explicitly cautions
+against assuming omitted properties preserve existing values. This is a
+documentation review, not a runtime test or token measurement.
 Detailed host MCP setup guidance moved from the
 router into a `4dlsp` reference, with a pointer retained in the router.
 

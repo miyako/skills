@@ -321,8 +321,9 @@ save explicitly; the first save may already have persisted a record.
 
 `fromCollection()` creates or updates records; it is not a preview.
 Use only authorized data and targets, verify independent backups, test on a
-disposable copy, and handle errors and possible partial writes. Load
-`references/bulk-import.md` for keys, relations and the call shape.
+disposable copy, and handle errors and possible partial writes. Do not assume
+omitted properties preserve existing values. Load
+`references/bulk-import.md` for mapping, keys, relations and the call shape.
 
 ## Entity Classes and Computed Attributes
 

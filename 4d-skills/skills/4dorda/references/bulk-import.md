@@ -12,7 +12,11 @@ This is a write operation, not a read-only import preview: supplied existing
 keys can update records. Use only the authorized target and data, verify
 independent backups, review the intended keys and changes, and test first on a
 disposable copy. Handle errors and possible partial results explicitly; do
-not assume that catching an error rolls back earlier writes.
+not assume that catching an error rolls back earlier writes. The
+[21 R5 beta API reference](https://developer.4d.com/docs/API/DataClassClass#fromcollection)
+states that an attribute not defined in the collection is Null; do not
+assume an omitted property preserves an existing value. Verify mappings
+and update behavior against representative records before importing.
 
 * Property names must equal attribute names **exactly** (case included).
   Unknown properties are ignored; a property whose type does not match the
@@ -20,7 +24,11 @@ not assume that catching an error rolls back earlier writes.
   which then fails on a `not_null` field.
 * Primary key omitted → entity created, key generated. Key given and
   existing → entity updated. `__NEW: true` forces creation and errors if the
-  key exists.
+  key exists. `__KEY` is considered only when `__NEW` is false or omitted
+  and a matching entity exists; otherwise supply the primary-key attribute
+  itself when a key is required.
+* If `__STAMP` is supplied, 4D checks it against the datastore stamp and
+  can return a mismatch error. Plan how to handle concurrent updates.
 * Link a related entity in the same pass with a nested object holding its
   key: `{lastName: "Smith"; employer: {__KEY: 121}}`. The related entity
   itself is not created or updated this way.
