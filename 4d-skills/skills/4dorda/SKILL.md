@@ -230,9 +230,14 @@ conflicts are **not** thrown. Always check `success`:
 ```4d
 var $status : Object:=$e.save()
 If (Not($status.success))
-	// $status.status is a dk status ... constant, $status.statusText a label
+	throw(1001; "Entity save failed: "+$status.statusText)
 End if
 ```
+
+This example uses `throw`, available since 20 R2. Choose an error code and
+handling mechanism appropriate to the application's target version; on older
+versions use its supported error-handling pattern. Do not continue as though
+the save succeeded.
 
 `status` and `statusText` exist **only in case of error**
 ([entity.save()](https://developer.4d.com/docs/API/EntityClass#save)).
