@@ -395,8 +395,18 @@ are tested; its cases have not been evaluated by a model.
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
 | Isolated `tool4d` compilation | 21.3 LTS build 100719: copied root `DropdownExamples` project compiled with `success: true` and no errors; no GUI behavior exercised |
+| Sample-data resource lookup | 21 R5 build 100233 compiled the documented lookup and read an English JSON fixture in an isolated project; forcing the lookup path empty exercised the fallback. Destructive regeneration was not run. |
 | Isolated `project_form_to_image` capture | The bundled method produced a valid 700×381 PNG of the copied root form; static template only |
 | Six-model evaluation | Not run |
+
+For the sample-data lookup, a temporary copy of `Project/` had an
+`Resources/en.lproj/sampleData.json` fixture beside it. The first 4D block
+from `demo-sample-data/SKILL.md` was installed as a temporary startup method,
+followed by a write of `$data.probe` to a new `/PACKAGE/probe-result.txt`
+and `QUIT 4D`. Tool4d ran with `--dataless --skip-onstartup` and that
+startup method. A separate copy inserted `$path:=""` immediately after
+the lookup to exercise the English fallback; both runs exited 0 and wrote
+the fixture's expected value. This does not test data regeneration.
 
 The original metrics and baseline integrity results are in
 [BASELINE.md](BASELINE.md). No token counts were measured; see
