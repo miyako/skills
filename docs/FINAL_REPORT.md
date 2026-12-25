@@ -320,6 +320,8 @@ capacity checks before loading large tables. The Clarion guide treats
 date-like numeric ranges as candidates rather than proof of a date field.
 The IXF guide preserves CHAR padding by default and treats inferred float
 byte order as unconfirmed until checked against source values.
+The SQLite guide likewise avoids inferring date or Boolean meaning solely
+from observed value ranges.
 
 The tool-provisioning entry point links to preserved per-tool details and
 historical recipes instead of embedding them. It now consistently identifies

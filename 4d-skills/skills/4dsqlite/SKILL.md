@@ -202,8 +202,11 @@ sidecars.
   milliseconds), as Julian day REAL, or as Core Data / Cocoa REAL seconds
   since 2001-01-01. `profile.text.looksLike` counts ISO dates, datetimes
   and times; for numbers, check the range (`profile.integer.min/max`) and
-  the application code. Record the convention per column.
-* **Booleans** are integers 0/1 (`profile.integer.only0and1`).
+  the application code. Ranges alone do not prove a date convention.
+  Record the confirmed convention per column and preserve ambiguous values.
+* **Booleans** are commonly represented as integers 0/1
+  (`profile.integer.only0and1`), but those values alone do not establish
+  that a column is Boolean; verify its intended use.
 * **BLOBs** export as `{"bytes": N, "format": "png"}` by default in JSON
   (`format` when the content is a recognised image, document, archive,
   plist or nested SQLite database), hex in CSV, `X'..'` literals in SQL;
