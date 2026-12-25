@@ -17,11 +17,15 @@ development skills.
 verify the selected release archive against its matching published checksum,
 inspect its member paths and types, and stage it in a new disposable
 directory. Do not follow archive links outside that directory or overwrite
-any differing existing file. If safe verification or collision-free
-installation is unavailable, stop and report the limitation. The historical
+a differing existing file without the user's explicit approval. If safe
+verification or collision-free installation is unavailable, stop and report
+the limitation. The historical
 generic shell and PowerShell recipes below do not implement these safeguards
 and must not be executed as written; prefer the verified per-tool installers
-where available.
+where available only after confirming they meet the same gate. The
+`fourdform` installer refuses differing companion files by default.
+Treat `--replace` as requiring explicit user approval for every differing
+file it would replace.
 
 Most tools are distributed as GitHub Release assets from:
 
@@ -338,10 +342,11 @@ It appends only `/tools/4dform/` to the consumer
 accidentally expose the binary to Git. It does not alter PATH or install inside `.agents`.
 A compatible existing installation is reused without downloading; an
 incompatible one is retained and reported, and requires `--replace`.
-Use `--replace` to explicitly reprovision, with the old installation
-retained if verification fails.
+Use `--replace` to reprovision only after the user explicitly approves
+replacement of the binary and any differing companion files; the old
+installation is retained if verification fails.
 A previously installed compatible universal binary can also be reused;
-use `--replace` to migrate it to the skills-built release.
+use `--replace` to migrate it to the skills-built release only with that approval.
 
 The skills release workflow **Developer ID signs and notarizes** the
 macOS executables, like the other macOS tools. The installer does not strip quarantine, disable

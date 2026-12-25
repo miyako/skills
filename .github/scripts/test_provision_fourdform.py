@@ -437,6 +437,59 @@ class WindowsProvisionTests(unittest.TestCase):
         self.fetch.assert_not_called()
         self.assert_untouched()
 
+    def test_existing_different_companion_file_blocks_fresh_install(self):
+        self.destination.parent.mkdir(parents=True)
+        sidecar = self.destination.parent / "swiftCore.dll"
+        sidecar.write_bytes(b"existing file")
+        with self.assertRaisesRegex(installer.ProvisionError, "Existing file differs"):
+            self.provision()
+        self.assertEqual(sidecar.read_bytes(), b"existing file")
+        self.assertFalse(self.destination.exists())
+        self.assertFalse((self.root / ".gitignore").exists())
+
+    def test_identical_companion_file_is_reused_on_fresh_install(self):
+        self.destination.parent.mkdir(parents=True)
+        sidecar = self.destination.parent / "swiftCore.dll"
+        sidecar.write_bytes(pe_image())
+        original_inode = sidecar.stat().st_ino
+        self.provision()
+        self.assertEqual(sidecar.stat().st_ino, original_inode)
+        self.assertEqual(sidecar.read_bytes(), pe_image())
+        self.assertTrue(self.destination.exists())
+
+    def test_file_created_during_install_is_not_overwritten(self):
+        created = []
+        link = installer.os.link
+
+        def collide(source, target):
+            target = Path(target)
+            target.write_bytes(b"concurrent file")
+            created.append(target)
+            return link(source, target)
+
+        with patch.object(installer.os, "link", side_effect=collide):
+            with self.assertRaises(FileExistsError):
+                self.provision()
+        self.assertEqual(created[0].read_bytes(), b"concurrent file")
+        self.assertFalse(self.destination.exists())
+
+    def test_late_collision_rolls_back_new_files_without_removing_collision(self):
+        created = []
+        link = installer.os.link
+
+        def collide_later(source, target):
+            target = Path(target)
+            created.append(target)
+            if len(created) == 2:
+                target.write_bytes(b"concurrent file")
+            return link(source, target)
+
+        with patch.object(installer.os, "link", side_effect=collide_later):
+            with self.assertRaises(FileExistsError):
+                self.provision()
+        self.assertFalse(created[0].exists())
+        self.assertEqual(created[1].read_bytes(), b"concurrent file")
+
     def test_reuses_compatible_binary_and_keeps_boon_on_replacement(self):
         self.provision()
         boon = self.destination.parent / "boon.exe"

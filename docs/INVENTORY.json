@@ -10,8 +10,8 @@
   ],
   "totals": {
     "tracked_regular_files": 339,
-    "tracked_bytes": 3758942,
-    "tracked_markdown_bytes": 1874999,
+    "tracked_bytes": 3763103,
+    "tracked_markdown_bytes": 1875575,
     "skill_count": 47,
     "router": {
       "bytes": 29220,
@@ -1478,17 +1478,17 @@
       "group": "tooling and development",
       "purpose": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
       "description": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
-      "bytes": 32652,
-      "lines": 733,
-      "words": 4132,
-      "sha256": "3a972d4cb45c4dceb070fb8100c23aee4eddf1f754c27264667d8afc914fa98d",
+      "bytes": 33013,
+      "lines": 738,
+      "words": 4186,
+      "sha256": "91dcf901f0429d544c599cb409eec5d7b8f645e7ba517d2c041593081a7aee5c",
       "tokens": null,
       "references": [],
       "resources": [
         {
           "path": "4d-skills/skills/4dtools/scripts/provision_fourdform.py",
-          "bytes": 13433,
-          "sha256": "ea5083188416fc662da8136171b446bf8defdad3e8f55af71c74a599657ea20f"
+          "bytes": 14210,
+          "sha256": "d6061d617545f7c85cf2b9e8173cc0b485e6fde0030214ac37c33d14da849b3a"
         },
         {
           "path": "4d-skills/skills/4dtools/scripts/release.json",
