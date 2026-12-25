@@ -53,6 +53,15 @@ Application mode. The 4DLink `structure_opening_mode="1"` selects interpreted
 execution; `skip_onstartup_method="true"` suppresses the startup method, not
 the configured startup environment. Supply the actual path in `structure_file`.
 
+To return from Application to Design, use the default menu's **Design mode**
+item or an application menu item linked to the **Return to Design mode**
+standard action, if available and permitted by the configured Design access
+group. Once in Design, change **Database Settings > General > At startup** to
+Design when appropriate. These are general recovery steps provided by the
+user; they were not verified on the tested database. If the menu action or
+access rights are unavailable, resolve the configuration rather than
+repeatedly relaunching.
+
 4D documents Option-context-click followed by **Go to Design Mode** on macOS
 ([knowledge base](https://kb.4d.com/assetid=79609)); this requires an
 accessible application window and was not verified for the tested database.
