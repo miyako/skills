@@ -146,6 +146,26 @@ class FormValidationHelpersTest(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertIn('has no "events"', result.stdout)
 
+    def test_documented_rules_uses_schema_date_and_time_formats(self):
+        def check_formats(date_format, time_format):
+            self.write_form({"menuBar": "Main", "pages": [{"objects": {
+                "field": {"type": "input", "multiline": "automatic",
+                          "dateFormat": date_format, "timeFormat": time_format}
+            }}]})
+            return self.run_helper("check_documented_rules.py", self.form)
+
+        for date_format, time_format in (("iso8601", "hh_mm_ss"),
+                                         ("shortCentury blankIfNull", "HH_MM blankIfNull")):
+            with self.subTest(date_format=date_format, time_format=time_format):
+                result = check_formats(date_format, time_format)
+                self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+        for date_format, time_format, invalid_key in (("ISO8601", "hh_mm_ss", "dateFormat"),
+                                                      ("iso8601", "rfc822", "timeFormat")):
+            with self.subTest(invalid_key=invalid_key):
+                result = check_formats(date_format, time_format)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(invalid_key, result.stdout)
+
     @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
     def test_documented_commands_run_from_consumer_root(self):
         (self.root / ".agents").symlink_to(ROOT / "4d-skills", target_is_directory=True)

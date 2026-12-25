@@ -12,15 +12,18 @@ Usage: check_documented_rules.py [Project/Sources/Forms | <form dir> ...]
 Exit code 0 when clean, 1 for findings, 2 for invalid input.
 Warnings (review flags) exit 0.
 """
-import json, os, sys
+import json, os, re, sys
+from pathlib import Path
 
 from form_paths import form_directories
 
-DATE_FORMAT_ENUMS = {
-    "systemShort", "systemLong", "systemMedium", "systemShort blankIfNull",
-    "systemLong blankIfNull", "systemMedium blankIfNull",
-    "ISO8601", "RFC2822", "RFC1123", "blankIfNull",
-}
+SCHEMA = Path(__file__).resolve().parents[3] / "schemas/4dform/formsSchema.json"
+
+
+def load_format_patterns():
+    with SCHEMA.open(encoding="utf-8-sig") as fh:
+        types = json.load(fh)["definitions"]["types"]
+    return {key: re.compile(types[key]["pattern"]) for key in ("dateFormat", "timeFormat")}
 
 
 def objects(form):
@@ -31,12 +34,14 @@ def objects(form):
     return out
 
 
-def check(form_dir):
+def check(form_dir, format_patterns=None):
     form_path = os.path.join(form_dir, "form.4DForm")
     with open(form_path, encoding="utf-8-sig") as fh:
         form = json.load(fh)
     if not isinstance(form, dict):
         raise ValueError(f"{form_path}: form root must be a JSON object")
+    if format_patterns is None:
+        format_patterns = load_format_patterns()
     problems, warnings = [], []
     objs = objects(form)
     if "menuBar" not in form:
@@ -68,11 +73,11 @@ def check(form_dir):
                 warnings.append(f"{form_path}: {name}: defaultButton captures the Return "
                                 "key -- confirm this form has an accept/confirm flow "
                                 "(button.md, checkbox.md)")
-        for key in ("dateFormat", "timeFormat"):
+        for key, pattern in format_patterns.items():
             v = o.get(key)
-            if isinstance(v, str) and v not in DATE_FORMAT_ENUMS:
-                problems.append(f"{form_path}: {name}: {key} \"{v}\" is not a named enum "
-                                "(custom patterns fail schema validation -- input.md)")
+            if isinstance(v, str) and not pattern.search(v):
+                problems.append(f"{form_path}: {name}: {key} \"{v}\" is not permitted "
+                                "by the bundled schema (input.md)")
     return problems, warnings
 
 
@@ -85,11 +90,12 @@ def main():
         sys.exit(2)
     problems, warnings = [], []
     try:
+        format_patterns = load_format_patterns()
         for d in dirs:
-            p, w = check(d)
+            p, w = check(d, format_patterns)
             problems += p
             warnings += w
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, KeyError, re.error) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(2)
     for line in problems:
