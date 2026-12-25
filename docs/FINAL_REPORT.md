@@ -56,6 +56,9 @@ while `!important` can override it according to the 4D 21 R5 beta reference.
 Theme migration now separates inspecting shared-rule effects from authorized
 edits, retains the CSS-managed geometry pattern, and does not infer general
 clickable-picture impossibility or sufficient contrast from isolated examples.
+Platform files are an organization convention rather than a requirement for
+theme media queries, observed size clamps are not universal, and list-box
+meta-source discovery covers project and table forms.
 
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice

@@ -266,7 +266,12 @@ runtime.
 `FORM theme` returns an empty string when there is no current form. Call
 it in a form context or through an appropriate form callback.
 
-Code that resizes controls must re-apply the same minimums after a theme switch. `OBJECT GET BEST SIZE` on an input under the System theme returned ~18px, shorter than the text line; clamp it (`$height:=($best<28) ? 28 : $best`).
+Code that resizes controls may need to re-apply its chosen sizes after a
+theme switch. In one observation, `OBJECT GET BEST SIZE` on a System-theme
+input returned ~18px, shorter than the text line; the example clamp
+`$height:=($best<28) ? 28 : $best` was one workaround. Neither value is a
+universal threshold: choose and validate sizes for the target controls,
+versions and themes.
 
 ```4d
 If (FORM theme="LiquidGlass")
@@ -321,16 +326,21 @@ button.default {
 Use media queries where appropriate, then verify every supported
 platform/theme.
 
-### ❌ Putting macOS-specific rules in `styleSheets.css`
+### Organizing platform-specific rules
 
 ```css
-/* In styleSheets.css — WRONG */
+/* In styleSheets.css */
 @media (form-theme: liquid-glass) {
     button.default { height: 27px; }
 }
 ```
 
-**Why:** `liquid-glass` and `mac-classic` are macOS-only themes. Place them in `styleSheets_mac.css`. Similarly, `fluent-ui` and `win-classic` rules belong in `styleSheets_windows.css`. Cross-platform rules (e.g., `prefers-color-scheme`) belong in `styleSheets.css`.
+`liquid-glass` and `mac-classic` are macOS-only themes; `fluent-ui` and
+`win-classic` are Windows themes. The shared `styleSheets.css` can contain
+theme media queries, as shown in the 4D stylesheet reference. Putting
+platform-specific rules in `styleSheets_mac.css` or
+`styleSheets_windows.css` is an organization convention, not a syntax
+requirement. Check load order and shared-rule effects whichever layout is used.
 
 ### ❌ Inconsistent button heights in a button group
 
@@ -380,5 +390,4 @@ When adapting a 4D project for Liquid Glass:
 - [ ] No `!important` used to override JSON-defined heights (remove from JSON instead)
 - [ ] Radio buttons and checkboxes reviewed for spacing under Liquid Glass
 - [ ] Combo boxes reviewed for background transparency under Liquid Glass
-- [ ] macOS-specific rules are in `styleSheets_mac.css`, not `styleSheets.css`
-- [ ] Windows-specific rules (if any) are in `styleSheets_windows.css`
+- [ ] Platform-specific rules have the intended scope and load order

@@ -183,6 +183,8 @@ References:
   Do not expand edits beyond the authorized scope.
 * Test by toggling the system appearance (light/dark) and, for form themes,
   on the platform concerned.
-* Every theme a rule names sits in its platform file ("Stylesheet Files").
+* Check the intended platform scope and load order of each stylesheet
+  ("Stylesheet Files"); platform-specific files are a useful convention,
+  not a requirement for `form-theme` media queries.
 * Keep stylesheet comments generic so copied sheets do not carry unrelated
   project-specific names.
