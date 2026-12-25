@@ -63,6 +63,12 @@ for Picture, Object and Text attributes stored outside records; that
 exception was not separately runtime-tested.
 Detailed host MCP setup guidance moved from the
 router into a `4dlsp` reference, with a pointer retained in the router.
+Observed compiled-mode diagnostic examples and the historical headless
+fallback also moved to a conditional LSP reference. The entry point retains
+the compile gate, negative control, existing anchors and process-ownership
+rule. Settings changes in the reference are scoped to a disposable copy;
+no new compilation was run for this extraction. The LSP entry point fell
+from 37,699 to 33,662 bytes, not measured tokens.
 
 The [ledger](rule-ledger.csv) records changed rules and selected reviewed
 AI Kit and 4D language rules, including safer cleanup guidance. The
@@ -399,7 +405,7 @@ none lack one. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Against the original baseline, the file-level preservation check reports
-64 unchanged canonical files, 116 changed files, 28 added files and
+64 unchanged canonical files, 116 changed files, 34 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -410,7 +416,7 @@ its own self-hash; semantic completeness and ownership are not established by
 these detections. The generated [Markdown summary](INVENTORY.md) reports
 per-skill and reference sizes without treating them as token counts.
 The reference reachability scanner finds no unreached Markdown references
-among the 107 tracked Markdown references by its literal-path rules; this
+among the 113 tracked Markdown references by its literal-path rules; this
 does not prove an agent will select them appropriately. It reports no
 unresolved local-path candidates or possible cross-skill-owner references
 under its literal-path rules. Markdown links are resolved relative to their
@@ -449,11 +455,11 @@ are tested; its cases have not been evaluated by a model.
 |---|---|
 | `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 186 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
-| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 163 Markdown files |
-| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 163 Markdown files |
+| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 164 Markdown files |
+| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 164 Markdown files |
 | `python3 .github/scripts/skill_links.py --check` | No missing explicit `SKILL.md` targets detected; the larger mutually reachable group still requires semantic review |
-| `python3 .github/scripts/reference_reachability.py --check` | 112 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 64 unchanged, 116 changed, 33 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/reference_reachability.py --check` | 113 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 64 unchanged, 116 changed, 34 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |

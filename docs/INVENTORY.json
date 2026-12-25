@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 388,
-    "tracked_bytes": 4212688,
-    "tracked_markdown_bytes": 2021305,
+    "tracked_regular_files": 389,
+    "tracked_bytes": 4214747,
+    "tracked_markdown_bytes": 2022716,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1234,12 +1234,17 @@
       "group": "tooling and development",
       "purpose": "Validate and explore 4D source code (.4dm files) using tool4d-lsp-stdio. One-shot validation via CLI, or persistent MCP server for completions, hover, goto-definition, and more. Look up correct 4D command and OOP class member syntax via the 4dlang skill before writing code.",
       "description": "Validate and explore 4D source code (.4dm files) using tool4d-lsp-stdio. One-shot validation via CLI, or persistent MCP server for completions, hover, goto-definition, and more. Look up correct 4D command and OOP class member syntax via the 4dlang skill before writing code.",
-      "bytes": 37699,
-      "lines": 813,
-      "words": 5239,
-      "sha256": "4163414de66b07c6758677a255f77d7798680b02a7d262c9607784e395bef664",
+      "bytes": 33662,
+      "lines": 727,
+      "words": 4649,
+      "sha256": "e49ec77906593b9fee87dc6990dfcc1d1011657776a7705124463046d311e990",
       "tokens": null,
       "references": [
+        {
+          "path": "4d-skills/skills/4dlsp/references/compiled-mode-diagnostics.md",
+          "bytes": 4981,
+          "sha256": "309de5b93295582e72cbdf55dca47239ce1b102e66b32786adc9fe5abe8b9034"
+        },
         {
           "path": "4d-skills/skills/4dlsp/references/host-mcp.md",
           "bytes": 1058,
@@ -2675,10 +2680,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "19098ed106ce2d66e2c3dc9dedf15be63abb0df3",
+      "index_object": "2e2e5a6b14e20d5c486d9cc8362f7d82bf0c9041",
       "kind": "file",
-      "bytes": 34497,
-      "sha256": "b86869195a90adfcf66be6ea62525360643dd9aa8d0119036dbda3933d4d23fd",
+      "bytes": 34697,
+      "sha256": "95f35e3875e364cc08ce9f8e1a1df8979820a7f9487807b65e53860da48c9269",
       "executable": false
     },
     {
@@ -4160,10 +4165,19 @@
     {
       "path": "4d-skills/skills/4dlsp/SKILL.md",
       "index_mode": "100644",
-      "index_object": "1169f1206dd2fa3679cc2dfa89eb96e969c24673",
+      "index_object": "9a464f0141b02673f40bca80114421ccf54ee9a0",
       "kind": "file",
-      "bytes": 37699,
-      "sha256": "4163414de66b07c6758677a255f77d7798680b02a7d262c9607784e395bef664",
+      "bytes": 33662,
+      "sha256": "e49ec77906593b9fee87dc6990dfcc1d1011657776a7705124463046d311e990",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlsp/references/compiled-mode-diagnostics.md",
+      "index_mode": "100644",
+      "index_object": "698b92e89644442b52fad06e0a89c1ef12c7aa3c",
+      "kind": "file",
+      "bytes": 4981,
+      "sha256": "309de5b93295582e72cbdf55dca47239ce1b102e66b32786adc9fe5abe8b9034",
       "executable": false
     },
     {
@@ -4988,10 +5002,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "583820008656ded8619c2b256fff9d1fabfc104a",
+      "index_object": "379cfd021e3645392ace7ab651043051c436a09a",
       "kind": "file",
-      "bytes": 40710,
-      "sha256": "6078d2c7692d8c47c74efe3c96cd2aeb48a56cdd3d565bf35e12d28544bffa4f",
+      "bytes": 41128,
+      "sha256": "dbde733a8df366cb63512c2ecba81db8da454c07728b0ee5ed9db77be0838877",
       "executable": false
     },
     {
@@ -5002,10 +5016,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "4133551ed18ddd63f138cd458cfcffcc0fb9fbed",
+      "index_object": "e84ec3b97bb6e286b73c55c11ec66d07248441f2",
       "kind": "file",
-      "bytes": 6408,
-      "sha256": "accb97797a1799372747cf5f1972756f3e4c9e2b15bd196423c3e88803058960",
+      "bytes": 6409,
+      "sha256": "a4bd92b7dc9fcea0f4d021a1602bf610ab84e7491ae1c3ed71d941238ecc6ef6",
       "executable": false
     },
     {
@@ -5020,19 +5034,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "25f88cd27949e414c9c2d6b20f372ad019b120ce",
+      "index_object": "49c19f9c6f03b17220787441475f25b6e510ff5c",
       "kind": "file",
-      "bytes": 3861,
-      "sha256": "e57217495ff3f1ea6e2493feb5c56cd0cc7c2547af0ed65a9fb50dcab8dec42c",
+      "bytes": 3909,
+      "sha256": "1c3ec5ff889309898dfe8062df33c9e68a34bb6ca26b54e5832468f623684699",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "5651c2d17c0a42ac6c1c907f9cc3ce93febd63bd",
+      "index_object": "ec49bc8fa838e93ba6fc78438d5f43801650db64",
       "kind": "file",
-      "bytes": 159241,
-      "sha256": "8b861325e88e95dcb813aef9b9f7c16405e37335d95eab5f5b0af7631497764a",
+      "bytes": 159689,
+      "sha256": "731a96aad69473c693d5e1d1bca3b27c08fe0d99bf9b1976552218367162dce4",
       "executable": false
     },
     {

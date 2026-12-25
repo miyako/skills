@@ -33,8 +33,9 @@ The `4dlang` entry point is 15,557 bytes, down from 25,240 bytes before
 moving lookup-result examples and the class taxonomy to a reference.
 The `4dform` entry point is 22,281 bytes, down from 27,114 bytes before
 moving the starting skeleton and window examples to a reference.
-The `4dlsp` entry point is 37,699 bytes, down from 42,249 bytes before
-moving self-managed server and protocol details to a reference.
+The `4dlsp` entry point is 33,662 bytes, down from 42,249 bytes before
+moving self-managed server and protocol details, followed by detailed
+compiled-mode diagnostics, to references.
 The `4dcatalog` entry point is 27,599 bytes, down from 30,372 bytes before
 moving visualization guidance intact to a conditionally loaded reference.
 Current entry points for `4dproject`, `4dorda`, `4dlocalise` and `4dmethods`
