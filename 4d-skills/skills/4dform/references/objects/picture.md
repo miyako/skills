@@ -45,9 +45,10 @@ Both `/RESOURCES/Images/...` and form-relative filenames (bare filename or `Imag
 `type: "picture"` is static: it reads only `picture` (a path or `var:name`). A
 `dataSource` such as `"Form.sourcePicture"` on it **validates against the
 schema but is ignored**, and the object renders empty -- no error, no log
-line. To show a picture held in `Form`, an object property or a variable the
-code assigns at runtime, use an input instead (see `input.md`, "Picture-Type
-Input"):
+line in the observed case. To bind a picture held in `Form` or an object
+property, use an input instead (see `input.md`, "Picture-Type Input").
+The separate `var:name` pathname form above refers to a named picture
+variable, not a `dataSource` expression:
 
 ```json
 {
@@ -79,11 +80,15 @@ Only these four values are supported for the static picture object (`OBJECT Get 
 
 ## High-Resolution Pictures (`@nx`)
 
-Add `@2x`, `@3x`, etc. to a filename placed **next to** the base picture (`icon.png`, `icon@2x.png`, `icon@3x.png`) to supply pre-rendered high-DPI variants. 4D automatically substitutes the highest-resolution variant available for the current screen -- you still reference only the base name (`"picture": "/RESOURCES/Images/icon.png"`) in the JSON; you never reference the `@nx` file directly. This prioritization only happens for on-screen display, never for printing. In a headless render with no physical high-DPI display, the `1x` (base) variant is always used.
+Add `@2x`, `@3x`, etc. to a filename placed **next to** the base picture (`icon.png`, `icon@2x.png`, `icon@3x.png`) to supply pre-rendered high-DPI variants. 4D selects a variant for the current screen while the JSON references the base name (`"picture": "/RESOURCES/Images/icon.png"`). This prioritization is for on-screen display, not printing. Verify the selected asset in the target runtime, including headless captures.
 
 ## SVG Pictures
 
-SVG is a native, fully supported picture format. A plain-text SVG file (`<?xml version="1.0"?><svg xmlns="...">...</svg>`) can be referenced from `"picture"` exactly like a PNG/JPEG; vector content (shapes, text) is rasterized into the object at whatever size/crop the `pictureFormat` dictates, following the same distortion/cropping rules as raster formats.
+SVG is a native picture format, but its supported features depend on 4D's
+renderer and target build; see `svg-rendering.md`. A plain-text SVG file
+(`<?xml version="1.0"?><svg xmlns="...">...</svg>`) can be referenced from
+`"picture"` like a PNG/JPEG. Verify its actual size, crop and features in
+the target runtime.
 
 ### `vector-effect="non-scaling-stroke"`
 

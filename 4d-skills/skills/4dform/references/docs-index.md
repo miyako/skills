@@ -44,8 +44,9 @@ Form objects: `https://developer.4d.com/docs/FormObjects/<slug>`
 | Web area | `webArea` | `webAreaOverview` |
 | 4D Write Pro area | `write` | `writeProAreaOverview` |
 
-Check the `type` value against `schemas/4dform/formsSchema.json` before
-writing it; the schema is authoritative for JSON names.
+Check the `type` value against `schemas/4dform/formsSchema.json` and the
+documentation for the target 4D version. Schema acceptance alone does not
+prove that a property is supported by that object or runtime.
 
 Property groups: `https://developer.4d.com/docs/FormObjects/<slug>`
 
