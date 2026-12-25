@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 385,
-    "tracked_bytes": 4198562,
-    "tracked_markdown_bytes": 2014175,
+    "tracked_bytes": 4199011,
+    "tracked_markdown_bytes": 2014269,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1150,8 +1150,8 @@
       "references": [
         {
           "path": "4d-skills/skills/4dlocalise/references/data-text-migration.md",
-          "bytes": 2847,
-          "sha256": "f7a664fb995f5afa82299e2fd1c112b5c44827edc55c6f7465acd6b46fa325e6"
+          "bytes": 2941,
+          "sha256": "8427336462c45d1515d51b1973d5baabee0b6605ad4602e4738e5270c076ebc6"
         },
         {
           "path": "4d-skills/skills/4dlocalise/references/japanese.md",
@@ -4052,10 +4052,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/references/data-text-migration.md",
       "index_mode": "100644",
-      "index_object": "985873c4deaf1c063dadb79301aa2c6ee6953fe6",
+      "index_object": "45f069d4f07042cd153ffcedd91327811a623a6a",
       "kind": "file",
-      "bytes": 2847,
-      "sha256": "f7a664fb995f5afa82299e2fd1c112b5c44827edc55c6f7465acd6b46fa325e6",
+      "bytes": 2941,
+      "sha256": "8427336462c45d1515d51b1973d5baabee0b6605ad4602e4738e5270c076ebc6",
       "executable": false
     },
     {
@@ -4957,10 +4957,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "c00f35d37a09118d11efc64c4acf329d93d0ff0b",
+      "index_object": "fe8b4c38d0a2de11365ace94d9e3d7730b9d3fe5",
       "kind": "file",
       "bytes": 6404,
-      "sha256": "965ca15fe44fa1c152516866c6c790520a8a109515a142a12c25d6717f8e2555",
+      "sha256": "daa19967e689195ab78f91384fd0d391ce6b5665aa772a880085c17fcdaa63dd",
       "executable": false
     },
     {
@@ -4984,10 +4984,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "5545f577a31ac8af2e2937343abacb153df90693",
+      "index_object": "6973ca5d28d8ae988cba3d2a7849835089f4f22a",
       "kind": "file",
-      "bytes": 152245,
-      "sha256": "c0e7843fc20eee6cab43406b879c94ef2eb9ac2c93a6f151f21529d524a25efc",
+      "bytes": 152600,
+      "sha256": "c2d5fa50e3edce72157e8fc8a4cea1e2601707297f23930d329d11cf7ab1c641",
       "executable": false
     },
     {

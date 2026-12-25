@@ -51,4 +51,5 @@ Different from `language-attributes.md`, which keeps per-language
    Static renders do not prove runtime content or interaction.
 6. **Leave the table** in the catalog and data unless the owner agrees to
    drop it: removing a table changes the structure and the shipped data.
-   Say in the PR that it is now unused.
+   Report which consumers were migrated and any remaining or unknown uses;
+   static searches alone do not prove the table is unused.
