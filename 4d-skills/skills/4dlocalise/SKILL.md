@@ -402,6 +402,7 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
   ```
 
   It reports `MISSING` and `PARTIAL` IDs (exit 1) and `UNUSED` ones.
+  Missing `Project/Sources` or invalid UTF-8 is an error, not a clean check.
   `Localized string("Step_Tab"+String($i))` is detected as a dynamic
   prefix; pass `--dynamic PREFIX` for IDs built in other ways.
 * Each `.xlf` is well-formed XML (e.g. `python3 -c "import
