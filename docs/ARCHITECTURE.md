@@ -25,6 +25,10 @@ Some cross-links have been reviewed in context:
   back for project compatibility and misplaced-anchor diagnosis. These
   describe task-specific ownership handoffs, not a requirement to keep
   reloading both skills.
+* `4dlsp` directs projects with unstaged declared dependencies to
+  `4dcomponents`; after staging, `4dcomponents` routes validation back to
+  `4dlsp`. This is a staged workflow with a clear order, not an instruction
+  to repeat staging and validation indefinitely.
 
 The conversion routes now form part of a 25-skill mutually reachable group
 in the lexical graph, which has not been semantically audited as a whole.

@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4120304,
-    "tracked_markdown_bytes": 1990542,
+    "tracked_bytes": 4120569,
+    "tracked_markdown_bytes": 1990807,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -4876,10 +4876,10 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "index_mode": "100644",
-      "index_object": "d13e27d9f56559f5507a9ebcbc67e9189d0af2e1",
+      "index_object": "710945be0469b62de6b4421b15ae4a4636505ac9",
       "kind": "file",
-      "bytes": 4784,
-      "sha256": "4bc476f4cb5793efd966dc3c3287922b49527597ab46ebd286620047e0ed82f6",
+      "bytes": 5049,
+      "sha256": "c496618dbf891d1f7d35daafdb33b36ef55682319f76579c76c53c7364d8b42f",
       "executable": false
     },
     {
