@@ -57,6 +57,7 @@ are tested; its cases have not been evaluated by a model.
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 140 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; two smaller mutually reachable groups reviewed as conditional handoffs, larger group still requires semantic review |
 | `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 168 unchanged, twelve changed, one added, none removed; all changed files have ledger entries, not necessarily every rule |
+| JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
 | 4D compilation / runtime | Not run |
@@ -72,13 +73,20 @@ The bundled form example was inspected by `check_object_methods.py` (one
 form, no unwired object methods), `check_documented_rules.py` (one menu bar
 review notice), and `form_audit.py` (zero findings, menu check skipped
 because `menus.json` was absent). These are static checks, not 4D runtime
-or schema validation. An installed tool4d reports 21.3 build 21.100719;
+validation. An installed tool4d reports 21.3 build 21.100719;
 the example was not compiled or executed with it.
 
 The bundled bug-reproduction catalog passed `xmllint --noout --nonet
 --dtdvalid` against the local DTD with the system `xmllint`; the expected
 blocked-network DOCTYPE warning appeared. This was a static grammar check,
 not an import or runtime test, and it did not use the provisioned tool path.
+
+The form schema check used `jsonschema` 4.26.0 in an isolated Python
+environment:
+
+```sh
+python -c 'import json; from pathlib import Path; from jsonschema import Draft4Validator; s=json.loads(Path("4d-skills/schemas/4dform/formsSchema.json").read_text()); Draft4Validator.check_schema(s); v=Draft4Validator(s); [v.validate(json.loads(Path(p).read_text())) for p in ("Project/Sources/Forms/DropdownExamples/form.4DForm", "4d-skills/Project/Sources/Forms/DropdownExamples/form.4DForm")]'
+```
 
 ## Static workflow walkthroughs
 
@@ -88,7 +96,7 @@ These are route and prerequisite checks, not completed development tasks:
 |---|---|
 | 4dproject | Detect `.4DProject` and compatibility before choosing code conventions; the bundled form example has no project anchor. |
 | 4dcatalog | The repro template passed the local DTD check above; runtime acceptance remains unknown. |
-| 4dform | The bundled example passed the static checks above; schema, wiring at runtime and visual behavior were not verified. |
+| 4dform | Both bundled examples passed the Draft 4 schema; wiring at runtime and visual behavior were not verified. |
 | 4dlang | Both local lookup binaries are required for an unfamiliar API; they were not present in the workspace. |
 | 4dlsp | Check dependencies and pin a suitable tool4d; the LSP executable was not available on PATH or in this workspace. |
 | 4dcli | tool4d is installed; executing a project requires a compatible disposable project, staged dependencies and task-specific output checks. No runtime was launched. |
