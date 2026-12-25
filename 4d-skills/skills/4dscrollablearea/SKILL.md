@@ -83,12 +83,6 @@ each case.
 
 ## Evidence and attribution
 
-On an isolated Encyclopedia project, both `Doc_Interface` diagnostics
-(`KeyList`, `KeyList1`) had **no supported editor group**. The helper left the
-form unchanged. The two list boxes have different positions and data sources;
-do not combine them merely because both produced the same diagnostic. Their
-binary conversion errors and runtime behavior remain unresolved.
-
 The conversion approach is adapted from the user-provided
 [fixerupper macro](https://github.com/miyako/fixerupper/blob/main/FixerUpper/Project/Sources/Methods/scrollable_area_to_listbox.4dm)
 under MIT; see [THIRD_PARTY_LICENSE](THIRD_PARTY_LICENSE).

@@ -108,6 +108,8 @@ def scan_text(text, relative):
         number = match.group("number")
         if number and number != ("192" if action == "ENABLE" else "193"):
             reason = "command name and numeric identifier disagree"
+        elif not number and not match.group().upper().startswith("_O_"):
+            reason = "bare spelling may be a project method; verify command identity"
         elif "\n" in original or "\r" in original:
             reason = "multiline call"
         elif VARIABLE.fullmatch(argument):

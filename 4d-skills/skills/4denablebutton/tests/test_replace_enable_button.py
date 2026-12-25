@@ -21,17 +21,19 @@ class ButtonReplacementTests(unittest.TestCase):
             '/* _O_ENABLE BUTTON(<>ignored) */\n'
             '_O_ENABLE BUTTON (<>bEdit)\n'
             '_O_DISABLE BUTTON:C193(*; "My button") // keep\n'
-            'ENABLE BUTTON($button)\n'
+            'ENABLE BUTTON:C192($button)\n'
+            'DISABLE BUTTON:C193(<>button)\n'
             '_O_DISABLE BUTTON(<>a) : _O_ENABLE BUTTON(<>b)\n'
         )
         candidates, skipped = module.scan_text(text, "method.4dm")
-        self.assertEqual(len(candidates), 5)
+        self.assertEqual(len(candidates), 6)
         self.assertFalse(skipped)
         self.assertEqual(
             [c["replacement"] for c in candidates],
             ['OBJECT SET ENABLED(<>bEdit; True)',
              'OBJECT SET ENABLED(*; "My button"; False)',
              'OBJECT SET ENABLED($button; True)',
+             'OBJECT SET ENABLED(<>button; False)',
              'OBJECT SET ENABLED(<>a; False)',
              'OBJECT SET ENABLED(<>b; True)'],
         )
@@ -49,6 +51,13 @@ class ButtonReplacementTests(unittest.TestCase):
         self.assertEqual(candidates, [])
         self.assertEqual(len(skipped), 6)
         self.assertEqual(skipped[2]["reason"], "command name and numeric identifier disagree")
+
+    def test_bare_spelling_is_reported_for_identity_review(self):
+        text = 'DISABLE BUTTON(*; "name")\nENABLE BUTTON($button)\n'
+        candidates, skipped = module.scan_text(text, "method.4dm")
+        self.assertEqual(candidates, [])
+        self.assertEqual(len(skipped), 2)
+        self.assertTrue(all("project method" in item["reason"] for item in skipped))
 
     def test_reports_unterminated_strings_and_comments(self):
         for text, reason in [

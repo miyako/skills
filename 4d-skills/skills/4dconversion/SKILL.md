@@ -134,14 +134,6 @@ Keep unsupported PICTs and their references intact until a faithful conversion
 is available, and distinguish an existing referenced file from a format the
 target runtime can actually render.
 
-On the isolated Encyclopedia copy, QuickDraw v0.1.2 emitted valid PNGs for
-28 of 29 PICTs in strict mode. All 28 carry `unverified_fidelity`; one menu
-picture still fails: strict mode rejects its `ditherCopy`; approximate mode
-then requires an explicit font binding (`id=3`, 12 pt, face 0). In a separate
-project copy, 10 of 11 PICT references were changed to the matching PNG; the
-remaining reference was left unchanged. All 12 audited image references
-resolve to files. This does not establish visual fidelity or runtime behavior.
-
 The v20 log has a top-level `messages` array and Boolean `success`. Each
 message has `message` and `severity`; optional context can include `table`,
 `tableName`, `form`, `object` and `menu`. `success: true` means a project
@@ -161,6 +153,12 @@ have the same contextual fields or that this catalogue is complete.
 | Unsupported legacy Mandatory field attribute | [4dmandatory](../4dmandatory/SKILL.md) |
 | Obsolete enable/disable button calls, including runtime error 33 on them | [4denablebutton](../4denablebutton/SKILL.md) |
 | Unsupported scrollable-area/list-box grouping | [4dscrollablearea](../4dscrollablearea/SKILL.md) |
+
+The reviewed in-tree helpers remain the available routes until an actual
+[`fixerupper-cli`](https://github.com/miyako/fixerupper-cli) release,
+platform assets, integrity checks and command contracts are independently
+verified. Do not infer support for Mandatory, radio groups, dark mode,
+highlighting or color migration from a planned CLI interface.
 
 ## Safe workflow
 

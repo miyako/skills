@@ -68,8 +68,14 @@ explicit multi-form solution rather than approving a direct replacement.
    [4dconversion](../4dconversion/SKILL.md); do not change the recorded
    exporter result.
 
-The helper handles English command names with simple variable targets or
-`*; "literal object name"`, including optional `:C192`/`:C193` identifiers.
+The helper handles `_O_ENABLE BUTTON` and `_O_DISABLE BUTTON`, and English
+spellings with matching `:C192`/`:C193` identifiers, for simple variable
+targets or `*; "literal object name"`. It reports bare unnumbered
+`ENABLE BUTTON` and `DISABLE BUTTON` as skipped: those spellings can be project
+method calls, not identified legacy commands. In one 4D 21.2 project,
+`DISABLE BUTTON(*; "name")` was an unknown project method; this does not
+establish how every historical version parsed it. Verify identity against the
+original before any manual change. See [4dlang pitfalls](../4dlang/references/pitfalls.md).
 It ignores quoted text and comments and skips complex, dynamic or multiline
 targets for manual review. Non-English spellings carrying `:C192` or `:C193`
 are reported as skipped; other localized or unusual spellings may not be
@@ -77,11 +83,6 @@ detected, so inspect the actual methods and diagnostics too. It does not scan
 compiled methods.
 
 ## Evidence and attribution
-
-On an isolated Encyclopedia project, the helper identified seven calls in
-four files. Its reviewed output matched the independently made runtime fix;
-the application then opened past the previous error. That does not establish
-multi-window parity or a successful binary export.
 
 The replacement approach is adapted from the user-provided
 [fixerupper macro](https://github.com/miyako/fixerupper/blob/main/FixerUpper/Project/Sources/Methods/macro_replace_enable_button.4dm)
