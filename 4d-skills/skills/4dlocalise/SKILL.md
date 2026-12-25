@@ -404,8 +404,8 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
 
 ## Verification
 
-* Every ID referenced by `:xliff:` or `Localized string` exists in every
-  language's files, and every defined ID is used:
+* Check that referenced IDs exist in the required languages and investigate
+  apparently unused IDs, including dynamically constructed references:
 
   ```sh
   python3 skills/4dlocalise/scripts/xliff_check.py .
@@ -423,8 +423,11 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
   and again for the source language. On a temporary copy of the project, a
   throw-away startup method can loop over the languages, call the real
   init code and write the results with
-  `File($path; fk posix path).setText(JSON Stringify($results; *))`; the
-  JSON proves the XLIFF resolves without a GUI. Built-in `Common*` IDs were observed
+  `File($path; fk posix path).setText(JSON Stringify($results; *))`.
+  Use authorized synthetic data, check method-name collisions, and choose a
+  new private output path: `setText` overwrites an existing file. Inspect
+  the output before sharing. The JSON demonstrates resolution for the
+  tested IDs and languages without a GUI. Built-in `Common*` IDs were observed
   to stay English in tool4d (`CommonMenuItemQuit` → "Quit" under `ja`)
   and in the 4D GUI after a runtime switch (above). On a Japanese OS they
   have not been checked.
@@ -453,12 +456,14 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
   `入力オブジェクト`, `パディング`).
 * `fourdform <form> --language ja` (`4dform`) resolves `:xliff:` from
   `Resources/ja.lproj`: a quick way to spot a literal left in a form.
-* **Per-language runtime captures** are the recommended visual check and
-  need no one at the screen: full 4D (tool4d cannot show forms) with
+* **Per-language runtime captures** can check visual fit with full 4D
+  (tool4d cannot show forms). When a live capture is authorized, use
   `4dcli`'s `dialog_screenshot_with_data`, which sets the UI language
   before opening the form, or the real-window capture in its
-  [shared-desktop reference](../4dcli/references/shared-desktop.md) for review images. Capture each form in
-  each language: Japanese is wider at the same font size, and two
+  [shared-desktop reference](../4dcli/references/shared-desktop.md) for
+  review images. Follow its watched shared-desktop safeguards and use
+  private, non-colliding outputs. Capture relevant forms and languages:
+  Japanese can be wider at the same font size, and two
   truncations in one demo (a tile subtitle, list box names) showed only in
   `ja` runtime captures. Static previews do not show strings built in
   code. Without 4D, ask the user to check label fit.
@@ -472,7 +477,7 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
 - [ ] ID-based entries directly under `<body>`, not in form groups
 - [ ] No `Common*` ID redefined; none used where the language is switched at runtime
 - [ ] Multi-line strings keep CR line breaks (`&#13;`)
-- [ ] IDs match `^[A-Za-z][A-Za-z0-9_]*$`
+- [ ] New IDs follow the project's naming convention; existing IDs are not renamed without an approved migration
 - [ ] `xliff_check.py` reports no `MISSING` / `PARTIAL`; `UNUSED` reviewed
 - [ ] Reviewed application UI text stored in data files and served HTML; preserved intended user data and documented any remaining localization gaps (`references/data-text-migration.md`, `references/web-pages.md`)
 - [ ] Stored enumerations displayed through labels, never the stored key

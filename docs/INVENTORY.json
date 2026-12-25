@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 385,
-    "tracked_bytes": 4192276,
-    "tracked_markdown_bytes": 2011277,
+    "tracked_bytes": 4193036,
+    "tracked_markdown_bytes": 2011674,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1142,10 +1142,10 @@
       "group": "tooling and development",
       "purpose": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
       "description": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
-      "bytes": 24589,
-      "lines": 481,
-      "words": 3418,
-      "sha256": "eff576bbe3feadb520f29af27f5ddc87e8a380eb58f18afda135b610a9ba8826",
+      "bytes": 24986,
+      "lines": 486,
+      "words": 3467,
+      "sha256": "19a4005493c80b1ad2235cf710241a90f295959181dc9c34c5a5ef96074c26a8",
       "tokens": null,
       "references": [
         {
@@ -4043,10 +4043,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "31d6a8ce6112616848ef6ca1881ac575fd0ae3f7",
+      "index_object": "48609a73141ad4bbfbe75e8fad22793e6c09e9c2",
       "kind": "file",
-      "bytes": 24589,
-      "sha256": "eff576bbe3feadb520f29af27f5ddc87e8a380eb58f18afda135b610a9ba8826",
+      "bytes": 24986,
+      "sha256": "19a4005493c80b1ad2235cf710241a90f295959181dc9c34c5a5ef96074c26a8",
       "executable": false
     },
     {
@@ -4957,10 +4957,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "c67fa8075d2ab31ecc5dc6958b2727972e57fe1c",
+      "index_object": "12b80dca4c01c932e8574a35ea796b8cb19a4cff",
       "kind": "file",
       "bytes": 6402,
-      "sha256": "f97e492b3752d52a60a0fb0f684c39e34fd8d639d29f45ec61bb4fbace7a2d84",
+      "sha256": "c68f378814beb66a03cd28e1400a120e5e3e25a8f4200001cbb7620013c7f2a4",
       "executable": false
     },
     {
@@ -4984,10 +4984,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "7a5c6f069b5b4dbf02d60b9e6dc77ae17edc4e2f",
+      "index_object": "f3ee7d3864684dc1caece469b3f2cadb2e85b354",
       "kind": "file",
-      "bytes": 148857,
-      "sha256": "f53c97890997dbe53224353913dc1151df69119f31d43e5a2d5d63c38ea45e40",
+      "bytes": 149220,
+      "sha256": "469430169906c714c08a7162ba09e9ba3c8846a7f173afc9fd7c92660e5f3ff1",
       "executable": false
     },
     {
