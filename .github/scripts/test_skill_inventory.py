@@ -35,6 +35,8 @@ class InventoryTests(unittest.TestCase):
                             for name in skills["4dform"]["schemas_mentioned"]))
         self.assertTrue(any(item["path"].endswith("shared-desktop.md")
                             for item in skills["4dcli"]["references"]))
+        self.assertTrue(any(item["path"].endswith("check_catalog_uuids.py")
+                            for item in skills["4dcatalog"]["resources"]))
         self.assertTrue(all(skill["tokens"] is None for skill in skills.values()))
 
     def test_inventory_is_stable_without_source_changes(self):

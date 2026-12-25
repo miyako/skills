@@ -88,17 +88,20 @@ differently after import:
 
 Do not treat a successful DTD validation as proof of runtime acceptance.
 The local DTD declares UUID attributes as character data, so it does not
-enforce their uniqueness. To check for duplicate identifiers in defining
-elements, use:
+enforce their uniqueness. With `SKILLSET` and `CATALOG` set as above, check
+for duplicate identifiers in defining elements:
 
 ```sh
-grep -oE '<(base|table|field|index|relation) [^>]*uuid="[^"]*"' Project/Sources/catalog.4DCatalog \
-  | grep -oE ' uuid="[^"]*"' | sort | uniq -d
+python3 "$SKILLSET/skills/4dcatalog/scripts/check_catalog_uuids.py" "$CATALOG"
 ```
 
-(no output = no duplicate identifiers in the matched defining elements).
-References such as `field_ref`, `table_ref`, and `field_uuid` are not
-definitions and are not included by this check.
+Exit `0` means no duplicate definitions were found, `1` means duplicates,
+and `2` means the file could not be checked. The parser does not fetch
+external DTDs and rejects internal DTD subsets. It checks case-insensitive
+UUID text on `base`, `table`, `field`, `index` and `relation` elements;
+references such as `field_ref`, `table_ref` and `field_uuid` are excluded.
+It does not validate UUID format, references, historical IDs or runtime
+behavior; perform DTD and applicable 4D validation separately.
 
 When a port must preserve external UUID strings (e.g. FileMaker 主キー),
 use a longint autosequence primary key plus a plain Text column holding

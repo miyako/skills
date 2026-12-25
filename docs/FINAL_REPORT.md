@@ -88,6 +88,10 @@ adjacent file; the diagram binary was not run for this documentation change.
 The deterministic catalog UUID example is scoped to isolated fixtures and
 does not claim global uniqueness or historical ID tracking; the reserved-name
 examples are explicitly non-exhaustive.
+The former line-oriented duplicate-UUID grep was replaced by a deterministic
+XML parser that checks definition elements without fetching external DTDs.
+It rejects internal DTD subsets and does not validate UUID format, references,
+historical IDs or runtime behavior.
 Catalog and form validation examples now resolve schemas from the skillset
 root while invoking tools from the consumer repository. Their path wiring
 was tested in a disposable consumer with mock tools; system `xmllint`
@@ -143,7 +147,7 @@ The ledger is **not** an exhaustive ledger of original substantive rules. No exi
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-135 unchanged canonical files, 45 changed files, 26 added files and
+135 unchanged canonical files, 45 changed files, 27 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -184,7 +188,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 140 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 143 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 157 Markdown files |

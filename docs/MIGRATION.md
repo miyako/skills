@@ -64,3 +64,8 @@ never downloads a model. Run `python3 .github/scripts/measure_skill_tokens.py
 The output hashes recognized tokenizer configuration and vocabulary files;
 it does not assert that every tokenizer input or the claimed model,
 tokenizer identifier or revision was verified.
+
+The catalog skill's `scripts/check_catalog_uuids.py` reports duplicate UUID
+definitions using exit codes 0 (none), 1 (duplicates), and 2 (unable to
+check). It does not replace DTD or runtime validation and rejects internal
+DTD subsets rather than resolving external resources.

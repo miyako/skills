@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 373,
-    "tracked_bytes": 3996419,
-    "tracked_markdown_bytes": 1959863,
+    "tracked_regular_files": 375,
+    "tracked_bytes": 4001569,
+    "tracked_markdown_bytes": 1960688,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -137,13 +137,19 @@
       "group": "language and database development",
       "purpose": "Work with 4D Catalog source files (.4DCatalog), including understanding, modifying, and validating their XML structure against the 4D Catalog DTD, and visualizing the schema they describe as a diagram.",
       "description": "Work with 4D Catalog source files (.4DCatalog), including understanding, modifying, and validating their XML structure against the 4D Catalog DTD, and visualizing the schema they describe as a diagram.",
-      "bytes": 30092,
-      "lines": 745,
-      "words": 3834,
-      "sha256": "0fe4f356322851e4b41bab14b1222bdd8637379af15e2ff3612c6e00bcd07e6a",
+      "bytes": 30372,
+      "lines": 748,
+      "words": 3871,
+      "sha256": "b1352f23229a28c2e9c5b3a59a648872730dd81d39cde7448b71ed164aa6d27a",
       "tokens": null,
       "references": [],
-      "resources": [],
+      "resources": [
+        {
+          "path": "4d-skills/skills/4dcatalog/scripts/check_catalog_uuids.py",
+          "bytes": 1951,
+          "sha256": "7e79b8a6059d7bf133e5f3e176b38f9f02b1f53c84bcba7e669ae0d012c4def2"
+        }
+      ],
       "schemas_mentioned": [
         "schemas/4dcatalog/base.dtd"
       ],
@@ -2486,6 +2492,15 @@
       "executable": true
     },
     {
+      "path": ".github/scripts/test_catalog_uuid_check.py",
+      "index_mode": "100644",
+      "index_object": "349248cd52a113886be8afcfbe7dd562dc90feac",
+      "kind": "file",
+      "bytes": 1863,
+      "sha256": "3ec6b620e1b9ba729e672b1d04f8b9133253cd28c3b11337e824e42eafa89e86",
+      "executable": false
+    },
+    {
       "path": ".github/scripts/test_inventory_summary.py",
       "index_mode": "100644",
       "index_object": "adca6595eeb4abcd05f45a9d72cda68f254f6e60",
@@ -2569,10 +2584,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "053a1a3f38a4a7dad0c17145987d2d98ace2b5a1",
+      "index_object": "55c31bf2ad8c0e8c2dd7da9ebaf745af9da0547c",
       "kind": "file",
-      "bytes": 24714,
-      "sha256": "887a1d910c40bef8c5a2567164f4edeb901d06086b824ae1e451fdca35303f02",
+      "bytes": 24865,
+      "sha256": "a01957bc2931d93ce38729dc0d8aa9a1552ab519713bbde7e7d840c559997418",
       "executable": false
     },
     {
@@ -3010,10 +3025,19 @@
     {
       "path": "4d-skills/skills/4dcatalog/SKILL.md",
       "index_mode": "100644",
-      "index_object": "5a610123604cefa0f4dc7ccccfa1ba6b28280411",
+      "index_object": "caf8dca67849efa223c67b93c4bd92c14fa1538f",
       "kind": "file",
-      "bytes": 30092,
-      "sha256": "0fe4f356322851e4b41bab14b1222bdd8637379af15e2ff3612c6e00bcd07e6a",
+      "bytes": 30372,
+      "sha256": "b1352f23229a28c2e9c5b3a59a648872730dd81d39cde7448b71ed164aa6d27a",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcatalog/scripts/check_catalog_uuids.py",
+      "index_mode": "100644",
+      "index_object": "fd68ab7d5f8ed7cf5305d257b659c96890bf7caa",
+      "kind": "file",
+      "bytes": 1951,
+      "sha256": "7e79b8a6059d7bf133e5f3e176b38f9f02b1f53c84bcba7e669ae0d012c4def2",
       "executable": false
     },
     {
@@ -4810,10 +4834,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "c2befe2d43e01bfa66f7b751cca9b591a1c26880",
+      "index_object": "e44cdb28d019e383d9134337d7e5fef34b3f9bfd",
       "kind": "file",
-      "bytes": 22152,
-      "sha256": "7cd6d7e6dc36fd540c477fbb92b8187559b6adf594dd56798b473dece5520703",
+      "bytes": 22419,
+      "sha256": "2a359af0b487bd0e6baec16f60fc663a1d30f4329fd1c1e07601c755d8eb2c31",
       "executable": false
     },
     {
@@ -4824,19 +4848,19 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "1a4b1cf0aae38a30ca7fb04eba121a465249d9e6",
+      "index_object": "6aa0a76a901d611dc010242a873ee08f452433b3",
       "kind": "file",
       "bytes": 6394,
-      "sha256": "f164b93619613be6267ccdafb1d1eecbd6c01716c17766cd3f5ca1ba4a00d079",
+      "sha256": "38f6184b6b91dd4aba6b502a85fd3fc11c882fc00f6ed52a140504aebd74d1f7",
       "executable": false
     },
     {
       "path": "docs/MIGRATION.md",
       "index_mode": "100644",
-      "index_object": "8887c341b1908b708d8e5553c26a761e67929fec",
+      "index_object": "68ab6c21fafd0299c2accc8b4ca783e329845531",
       "kind": "file",
-      "bytes": 3783,
-      "sha256": "2eb93ac623771e700d89d946033230791baa8cf8f601beb7c798abc82fa9ef4c",
+      "bytes": 4061,
+      "sha256": "5d21ce5951e83ef44c1bf28981f0adf6927a5522029baeb294c7fc2d7981fbe1",
       "executable": false
     },
     {
@@ -4851,10 +4875,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "cf19868cda4c3a06f95fa6b5d95faa7f10afe8fd",
+      "index_object": "2248ac7353575124ae52fc5e9221209404e7e22f",
       "kind": "file",
-      "bytes": 50299,
-      "sha256": "6e7b6d35f1e7f332ed4389b6c53055be861ce5cd62df0e8c11b0e5b87877874f",
+      "bytes": 50659,
+      "sha256": "7282adbfc45df28f0a3c399ae0596bab96049ff68091d63b7a9057537fab0768",
       "executable": false
     },
     {
