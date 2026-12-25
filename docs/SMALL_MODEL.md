@@ -17,7 +17,8 @@ as an additional always-loaded prompt. Load only relevant cards and use
 `small_model_read.py` to list headings or retrieve a section. `--start` and
 `--lines` page line ranges, or heading lists with `--list`; output exceeding
 8192 UTF-8 bytes fails instead of silently truncating. A single overlong line
-cannot be returned by this reader. Canonical scripts, schemas and all skills
+cannot be returned by this reader. `--section` accepts the exact heading text,
+optionally prefixed with its Markdown `#` markers. Canonical scripts, schemas and all skills
 are included for specialized tasks and tool provisioning, including 4dref;
 their presence does not mean they are loaded. Paths in the reader are relative
 to `canonical/`. Consumers must explicitly configure their host to load this
@@ -58,13 +59,76 @@ and the first 15 lines of the `4dform` Route Table, separated by one newline,
 measured **1,539 tokens** (payload SHA-256
 `cc95d942abda0f935e197da8e8ba3c64bbfeb7997548b19fef77da67fb46db59`).
 These counts apply only to those exact bytes and tokenizer, not other models
-or a complete prompt; no model inference was performed.
+or a complete prompt.
 
-The automated routing fixtures check static generated rows, not an agent's
-decisions. No repeatable target-model agent harness, pinned model/tokenizer,
-or supported durable session-state protocol has been established here, so
-repeated model trials and session-state features are not claimed. Follow
-`BENCHMARK.md` when those prerequisites are available.
+## Local tool-use experiment
+
+The generated router at source commit
+`7db183fbf2d2e0c84d6a5ffc8a81ffd51eb4199e` hashes to
+`69fc30effc2d9667727331b1f84bd1e4f71a28346b8d4bf60a47c929aef1402e`
+and measured **752 tokens** using the same GGUF tokenizer and settings above.
+The SHA-256 of its manifest is
+`e5461e0c1c6b52a0f126eb41434dc8232e49c930517fecf0aeee7b056deba590`.
+
+The loopback-only harness exercises 15 routing fixtures with seeds 41, 42,
+and 43 against that GGUF using `llama-server` 1.1.1 build 12977, commit
+`1579b0254`, 32,768 context, temperature 0.2, top-p 1, top-k 40, and at most
+256 generated tokens per initial request. Tool outputs are hash-checked and
+capped at 8192 bytes. A pass requires the correct owner or fallback, a
+successful card read, a heading listing and a section read from the same
+appropriate canonical file, and a successful follow-up replay.
+
+| Mode | Full passes | Correct final owner/fallback | Replay agrees with prior answer |
+|---|---:|---:|---:|
+| Voluntary tool choice | 0/45 | 36/45 | 39/45 |
+| Host-directed tool choice | 35/45 | 39/45 | 45/45 |
+
+In voluntary mode the model used no tools in any run. In host-directed mode
+four runs failed section retrieval and six selected an incorrect owner for
+localization or settings. Host-directed means the harness requests a specific
+tool per phase and rejects unexpected calls; it does not prove that the server
+always honors `tool_choice`. The longest initial conversation request was
+1,989 prompt tokens and the longest replay request was 2,062, as reported by
+the server with its actual chat template and tool schemas; output tokens are
+recorded separately. These are maximum individual request sizes, not sums of
+successive requests, and are not a full application-task context budget.
+
+The replay serializes the full conversation to a temporary file and reloads
+it for one follow-up; it tests this local harness, not durable restart,
+compaction, concurrent sessions, or support in another agent host. No 4D
+project was changed, compiled or executed. The CSS and methods fallback
+examples informed router changes, so these fixtures are not a held-out
+benchmark. A correct final answer or replay can still follow an incorrect
+route. The profile therefore needs host-controlled retrieval and further
+model and task evaluation before reliability can be claimed.
+
+Per-run evidence is preserved as
+[`small-model-auto.json`](evidence/small-model-auto.json) (SHA-256
+`a4826cdae5c4104b517b16d645b49214b7a1edb170b89f851619f1f04b4202e9`)
+and [`small-model-enforced.json`](evidence/small-model-enforced.json)
+(SHA-256 `26b0107ce760136154cb12d447e10d30df21076b50331bf35437c97a7043859b`).
+The reports identify the source, fixture, harness, manifest, model and router
+hashes, each tool event, request token usage and result. The harness verifies
+the local model hash and checks the server's self-reported model path and
+context; that report is not an independent attestation of what the server
+actually loaded.
+
+To repeat, use a checkout at the recorded source commit and build/unpack the
+profile as above. Start the server in a separate terminal with the same GGUF:
+
+```sh
+llama-server --offline --model /path/to/model.gguf --host 127.0.0.1 \
+  --port 18933 --ctx-size 32768 --parallel 1 --no-webui --reasoning off --seed 41
+python3 .github/scripts/small_model_harness.py --profile /tmp/4d-small-model \
+  --model /path/to/model.gguf --model-sha256 49008e7cc7edadf154c8748904a89ee86eb6905d220aac568f6b7b92ca6aa0c6 \
+  --mode enforced --output /tmp/enforced-results.json
+```
+
+Use `--mode auto` and a different output path for the voluntary run. The
+harness exits 1 if any trial fails, 2 for setup errors, and never overwrites a
+report. Repeated seeds are controlled runs, not evidence that sampling is
+statistically independent or that results generalize to other models.
+Follow `BENCHMARK.md` for eventual task-level evaluation.
 
 After explicit publication approval, publish a ZIP built from a reviewed
 main commit to a dedicated distribution branch or release, with its manifest;

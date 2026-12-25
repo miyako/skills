@@ -10,6 +10,8 @@ on:
       - ".github/scripts/skill_bundle.py"
       - ".github/scripts/test_small_model*.py"
       - ".github/tests/small-model-routing.json"
+      - "docs/SMALL_MODEL.md"
+      - "docs/evidence/small-model-*.json"
       - ".github/workflows/test-small-model.yml"
   push:
     branches: [main]
@@ -21,6 +23,8 @@ on:
       - ".github/scripts/skill_bundle.py"
       - ".github/scripts/test_small_model*.py"
       - ".github/tests/small-model-routing.json"
+      - "docs/SMALL_MODEL.md"
+      - "docs/evidence/small-model-*.json"
       - ".github/workflows/test-small-model.yml"
   workflow_dispatch:
 
@@ -32,4 +36,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: python3 -m unittest discover -s .github/scripts -p 'test_small_model*.py' -v
