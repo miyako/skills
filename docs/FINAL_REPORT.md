@@ -451,7 +451,7 @@ none lack one. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Its optional section queue compares baseline ATX headings with exact
-normalized ledger heading text: 338 of 1,835 headings match and 1,497
+normalized ledger heading text: 339 of 1,835 headings match and 1,496
 are unmatched candidates. These are not counts of audited or missing
 rules: grouped descriptions, duplicate names, preambles, Setext headings
 and non-Markdown content require separate review.
@@ -746,7 +746,10 @@ spatial semantic checks are explicit; these are migration safeguards, not
 validated target behavior.
 The dBase reader guidance now treats encodings as file-specific, distinguishes
 blank and overflow-derived nulls, and compares counts against the selected
-record population. No new dBase runtime check was performed for this review.
+record population. Its mapping reference retains datetime, OLE, compound-key,
+referential-integrity and record-pointer knowledge while requiring explicit
+review and preservation of source semantics. No new dBase runtime check
+was performed for this review.
 The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit
 replacement path and the skill requires the user's approval for it.

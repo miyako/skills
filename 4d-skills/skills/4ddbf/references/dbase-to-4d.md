@@ -24,9 +24,9 @@ and affected save paths on isolated copies.
 | `B` | Double (Visual FoxPro) | number | Real (`6`) |
 | `B` | Binary memo (dBase IV/V) | blob | BLOB (`18`) |
 | `D` | Date | `YYYY-MM-DD` | Date (`8`) |
-| `T` | DateTime | `YYYY-MM-DDTHH:MM:SS` | Date (`8`) + Time (`9`) pair, or one field if only one half is used -- check the data |
+| `T` | DateTime | `YYYY-MM-DDTHH:MM:SS` | Date (`8`) + Time (`9`) pair; omit a component only with explicit approval after checking data and consumers |
 | `L` | Logical | boolean | Boolean (`1`) |
-| `G` | General (OLE) | blob | BLOB (`18`) or omit; record the decision |
+| `G` | General (OLE) | blob | BLOB (`18`); omit only after impact review and explicit approval |
 | `P` | Picture | blob | Picture (`12`) after checking the bytes are a supported image format |
 | `W` | Blob | blob | BLOB (`18`) |
 | `Q` | Varbinary | blob | BLOB (`18`) |
@@ -51,10 +51,10 @@ Notes:
   lossy conversion. Overflow and invalid values need separate review.
 * **Logical `?`** (never set) exports as `null`; verify application
   semantics before mapping it to false.
-* **Leading spaces** in Character keys are significant (`SEEK` matched
-  `"  0042"`, not `"0042"`). Decide whether the port keeps the padded
-  form or normalises keys -- and normalise both sides of every relation
-  the same way.
+* **Leading spaces** in Character keys can be significant (for example
+  `"  0042"` versus `"0042"`). Verify source comparison and index
+  behavior before normalising keys; preserve the originals and apply any
+  approved transformation consistently to related values.
 * **Case.** xBase comparisons depend on `SET EXACT` and on index
   expressions such as `UPPER(NAME)`. Compare source and target collation,
   uniqueness and lookup results before choosing an index; a regular 4D
@@ -71,16 +71,17 @@ to a Visual FoxPro database:
   expression). Model each relation in the `.4DCatalog` (Many-to-one from
   child to parent) and port the `riinfo` rule: `R`estrict delete -> check
   in the delete path; `C`ascade delete -> 4D relation "delete related
-  records" or code; `I`gnore -> nothing.
+  records" or code; `I`gnore -> nothing. Verify the chosen enforcement
+  across all write paths and concurrent operations.
 * **Free tables** -- infer keys from the index expressions (`unique`
   tags, tags named like the table, single-field keys) and from the code:
   `SET RELATION TO <expr> INTO <alias>` names the child key expression
   and the parent's controlling index; `SEEK`/`LOOKUP()` calls show
   lookups. Confirm every inferred relation against the data (every
   child key value exists in the parent) before modelling it.
-* **Compound keys** such as `CUSTNO+DTOS(ORDDATE)` have no direct 4D
-  equivalent: add a single-field key (auto-sequence ID) and keep the
-  original columns as indexed fields.
+* **Compound keys** such as `CUSTNO+DTOS(ORDDATE)` need an explicit target
+  design. Consider a single-field surrogate key while preserving and
+  validating the original lookup and uniqueness semantics.
 * Where a new primary key is needed, assess an auto-sequence and its range
   and preserve the original keys and mappings; xBase record numbers are
   not stable identifiers. Schema changes require approval.
@@ -103,9 +104,9 @@ to a Visual FoxPro database:
 Porting notes:
 
 * xBase code works on *work areas* and a record pointer (`USE`,
-  `SELECT`, `GO TOP`, `SKIP`, `REPLACE`, `SCATTER`/`GATHER`). Port the
-  intent with ORDA entity selections and entities; do not emulate the
-  record pointer.
+  `SELECT`, `GO TOP`, `SKIP`, `REPLACE`, `SCATTER`/`GATHER`). ORDA
+  entity selections and entities are candidates, but preserve and test
+  the source's ordering, position and update semantics.
 * `SET FILTER`, `SET ORDER TO`, `INDEX ON ... FOR` define what a screen
   shows and in which order -- they become `query()`/`orderBy()` calls.
 * Date literals `{^2024-03-15}` (VFP) / `CTOD("03/15/24")` (dBase,
