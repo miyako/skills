@@ -121,8 +121,10 @@ four-character code `MMRL`:
 **Comparing versions.** Decode to the tuple `(major, R, L)` and compare
 tuples; do not compare the raw value as a number (`20A0` is not numeric) or
 as a string. Examples: `2009` = (20, 0, 9) < `2070` = (20, 7, 0) <
-`20A0` = (20, 10, 0) < `2100` = (21, 0, 0). A 21.x LTS includes every
-20 Rx feature.
+`20A0` = (20, 10, 0) < `2100` = (21, 0, 0). A 21.x LTS follows the
+20 Rx release line, but this ordering does not prove that every feature,
+behavior or bundled component remains unchanged.
+Check the target release notes and the project's actual dependencies.
 
 Feature gates used by other skills:
 
