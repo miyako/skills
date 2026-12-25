@@ -579,7 +579,7 @@ button {
 }
 ```
 
-Property names, syntax and specificity (a value in the form JSON beats CSS):
+Property names, syntax and specificity, including the `!important` exception:
 `skills/4dcss/SKILL.md`.
 
 ## Localization

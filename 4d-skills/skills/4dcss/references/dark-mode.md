@@ -231,7 +231,9 @@ contrast in both colour schemes.
 If you want a custom odd-row background (instead of fully automatic), do it via CSS classes and media queries:
 
 1. Assign a class to the listbox in `form.4DForm` (for example, `"class": "my-list"`).
-2. Remove JSON `fill` from the listbox and its columns so CSS can apply (JSON wins on specificity).
+2. After reviewing the affected objects, remove JSON `fill` from the listbox
+   and its columns so these normal CSS declarations can apply. JSON wins
+   over normal CSS; see `4dcss/SKILL.md` for the `!important` exception.
 3. Keep `alternateFill` as `"automaticAlternate"` for even rows.
 4. Define light/dark odd-row colours in `styleSheets.css`:
 

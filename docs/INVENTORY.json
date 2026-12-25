@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4130029,
-    "tracked_markdown_bytes": 1993912,
+    "tracked_bytes": 4131346,
+    "tracked_markdown_bytes": 1994111,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -550,8 +550,8 @@
       "references": [
         {
           "path": "4d-skills/skills/4dcss/references/dark-mode.md",
-          "bytes": 17639,
-          "sha256": "4d5bb03ec197030f3e34415911be53b37f20e8c16a9ebd16efe610eee2a49719"
+          "bytes": 17762,
+          "sha256": "157fd734ccf41bfafc94cf787186a0d83e47b52122304e2ba3383451e54acd61"
         },
         {
           "path": "4d-skills/skills/4dcss/references/form-themes.md",
@@ -771,8 +771,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/button.md",
-          "bytes": 27311,
-          "sha256": "85e03af21d59fc8b1bf5de2c21bd2562745ef655bf68c9e06bed12646c28029f"
+          "bytes": 27312,
+          "sha256": "c8a0151c2a2b530bd7e7a76e4fef15b172d220e73120bbe513e8511b9cbb48f7"
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/checkbox.md",
@@ -2635,10 +2635,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "3dcaf7e36aea28458c1631df8a5f9e6dffc83ae0",
+      "index_object": "1d8bfc0c3942a621def71b2f3e993d568460b0b3",
       "kind": "file",
-      "bytes": 31858,
-      "sha256": "5cd324a94939076504b835f049cf2df2519db0cbbc1d1fef0a22821e7e3a80dc",
+      "bytes": 32285,
+      "sha256": "fa81d615acc8dbeb0c141e9e0b4ea9fcd2717cde9ff26e0a90e4ecf2d8e949cf",
       "executable": false
     },
     {
@@ -3454,10 +3454,10 @@
     {
       "path": "4d-skills/skills/4dcss/references/dark-mode.md",
       "index_mode": "100644",
-      "index_object": "7e885e4f5f19d3b27e6ff8281f2396442a778122",
+      "index_object": "4ff2ca9a40a85394158044d3ea09909531a007cb",
       "kind": "file",
-      "bytes": 17639,
-      "sha256": "4d5bb03ec197030f3e34415911be53b37f20e8c16a9ebd16efe610eee2a49719",
+      "bytes": 17762,
+      "sha256": "157fd734ccf41bfafc94cf787186a0d83e47b52122304e2ba3383451e54acd61",
       "executable": false
     },
     {
@@ -3625,10 +3625,10 @@
     {
       "path": "4d-skills/skills/4dform/references/objects/button.md",
       "index_mode": "100644",
-      "index_object": "de4c5db4edd5cf4a31658dcf3419726dff9e1519",
+      "index_object": "1a6a66fb5b6fa39003cdbab0328231dccaf20427",
       "kind": "file",
-      "bytes": 27311,
-      "sha256": "85e03af21d59fc8b1bf5de2c21bd2562745ef655bf68c9e06bed12646c28029f",
+      "bytes": 27312,
+      "sha256": "c8a0151c2a2b530bd7e7a76e4fef15b172d220e73120bbe513e8511b9cbb48f7",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "69d3c94a035d5bfd9ae6a2d7d6ab07d2761e1f53",
+      "index_object": "7b11ba0b3d10e5b07ec0c7013d09dd2b32038b38",
       "kind": "file",
-      "bytes": 33444,
-      "sha256": "6aa2f64362477d121c6812417489189452ce9743ff91e0ce94bc5970b1d2e484",
+      "bytes": 33519,
+      "sha256": "78ea7b2e08d091a31df1aa9c6df4e0d24b028d25a492696c24beedbc03b40535",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "63a42f9261004d3bfb7a90087d6dfb8c7652e69b",
+      "index_object": "2ff3056a287902416c64d6b97f0b03528f04ec95",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "a16728d5be9f9b13e8835949b6782b1022bfd561ad224a6164b09d0b80edcf0b",
+      "sha256": "470c3ed8eb484f06a268633817457fe932e21355cf62da5e08493288c90f05c2",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "4990168932c73aefeda928cef972d732d23bbb7f",
+      "index_object": "4f57e624c2cdb17bd8f8f279344196404989b9dd",
       "kind": "file",
-      "bytes": 108359,
-      "sha256": "510f20df4c4afed2d7e359d31acea2e7550c4de46972ec16aa706bbce3c8318b",
+      "bytes": 109050,
+      "sha256": "92ed2e9f31d18319fc1ae1121c2e59578a5e704dc44fd98b310cb61bfce8facf",
       "executable": false
     },
     {

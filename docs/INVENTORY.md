@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 109 (1,570,008 bytes).
+Skills: 49. Skill reference files: 109 (1,570,132 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -17,12 +17,12 @@ Skills: 49. Skill reference files: 109 (1,570,008 bytes).
 | [4dcompile-errors](../4d-skills/skills/4dcompile-errors/SKILL.md) | tooling and development | 12,280 | 253 | 1,731 | 11 | 595,479 |
 | [4dcomponents](../4d-skills/skills/4dcomponents/SKILL.md) | project and artifact management | 4,249 | 90 | 536 | 0 | 0 |
 | [4dconversion](../4d-skills/skills/4dconversion/SKILL.md) | project and artifact management | 16,557 | 239 | 2,180 | 5 | 32,061 |
-| [4dcss](../4d-skills/skills/4dcss/SKILL.md) | forms and UI | 9,164 | 190 | 1,274 | 2 | 31,204 |
+| [4dcss](../4d-skills/skills/4dcss/SKILL.md) | forms and UI | 9,164 | 190 | 1,274 | 2 | 31,327 |
 | [4ddbf](../4d-skills/skills/4ddbf/SKILL.md) | tooling and development | 12,186 | 253 | 1,771 | 1 | 7,060 |
 | [4dembeddings](../4d-skills/skills/4dembeddings/SKILL.md) | tooling and development | 6,441 | 134 | 911 | 0 | 0 |
 | [4denablebutton](../4d-skills/skills/4denablebutton/SKILL.md) | tooling and development | 4,945 | 97 | 648 | 0 | 0 |
 | [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 19,532 | 355 | 2,843 | 1 | 7,900 |
-| [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 22,281 | 470 | 3,066 | 38 | 466,136 |
+| [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 22,281 | 470 | 3,066 | 38 | 466,137 |
 | [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,478 | 280 | 2,129 | 1 | 6,973 |
 | [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 9,916 | 211 | 1,405 | 1 | 5,354 |
 | [4dlang](../4d-skills/skills/4dlang/SKILL.md) | language and database development | 15,557 | 313 | 2,067 | 2 | 107,921 |

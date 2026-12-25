@@ -77,6 +77,7 @@ licenses and platform signatures must be preserved.
 
 The CSS audit clarified that JSON wins over ordinary stylesheet declarations,
 while `!important` can override it according to the 4D 21 R5 beta reference.
+The button and dark-mode references now use the same qualified precedence.
 Theme migration now separates inspecting shared-rule effects from authorized
 edits, retains the CSS-managed geometry pattern, and does not infer general
 clickable-picture impossibility or sufficient contrast from isolated examples.
@@ -366,7 +367,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 177 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 178 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 158 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 158 Markdown files |

@@ -175,6 +175,13 @@ class InventoryTests(unittest.TestCase):
         self.assertNotIn("when `DIALOG` gets\n  an object", skill)
         self.assertIn("targets for the agreed languages", skill)
 
+    def test_css_cross_references_include_important_exception(self):
+        skillset = inventory_module.SKILLS
+        button = (skillset / "4dform/references/objects/button.md").read_text(encoding="utf-8")
+        dark = (skillset / "4dcss/references/dark-mode.md").read_text(encoding="utf-8")
+        self.assertIn("specificity, including the `!important` exception", button)
+        self.assertIn("over normal CSS", dark)
+
     @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
     def test_glossary_search_treats_term_as_literal(self):
         skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")
