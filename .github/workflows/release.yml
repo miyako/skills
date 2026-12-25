@@ -334,6 +334,8 @@ jobs:
         shell: msys2 {0}
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Prepare git config
         shell: bash
         run: |
@@ -753,6 +755,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -1090,6 +1094,8 @@ jobs:
       TARGET_DIR: ${{ github.workspace }}/vendor/boon-target
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -1408,6 +1414,8 @@ jobs:
       TARGET_DIR: ${{ github.workspace }}/vendor/4d-language-classic-target
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -1698,6 +1706,8 @@ jobs:
       TARGET_DIR: ${{ github.workspace }}/vendor/4d-language-oop-target
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -1913,6 +1923,8 @@ jobs:
       TARGET_DIR: ${{ github.workspace }}/vendor/tool4d-lsp-stdio-target
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -2306,6 +2318,8 @@ jobs:
       RUSTFLAGS: -C target-feature=+crt-static
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -2539,6 +2553,8 @@ jobs:
       ARTIFACT: fourdform-windows-${{ matrix.arch }}
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -2938,6 +2954,8 @@ jobs:
         shell: msys2 {0}
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -3258,6 +3276,8 @@ jobs:
     runs-on: windows-2022
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -3504,6 +3524,8 @@ jobs:
     runs-on: windows-2022
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -3743,6 +3765,8 @@ jobs:
     runs-on: windows-2022
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -3984,6 +4008,8 @@ jobs:
     runs-on: windows-2022
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -4224,6 +4250,8 @@ jobs:
     runs-on: windows-2022
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -4463,6 +4491,8 @@ jobs:
     runs-on: windows-2022
 
     steps:
+      - name: Reference Windows signing helper
+        run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
 

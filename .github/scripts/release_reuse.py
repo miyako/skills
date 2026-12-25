@@ -154,7 +154,6 @@ def make_manifest(root=ROOT, workflow=None):
         "schema": SCHEMA,
         "planner": digest(Path(__file__)),
         "submodules": digest(root / ".gitmodules"),
-        "windows_signing": digest(root / ".github/scripts/windows_signing.py"),
         "env": workflow.get("env", {}),
         "defaults": workflow.get("defaults", {}),
     }
