@@ -182,8 +182,7 @@ def apply(downloads):
         for tool, entry in manifest.get("tools", {}).items():
             if name in entry.get("archives", []):
                 plan["build"][tool] = True
-                for archive_name in entry["archives"]:
-                    plan["reused"].pop(archive_name, None)
+                plan["reused"].pop(name, None)
                 break
 
     plan_path.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")

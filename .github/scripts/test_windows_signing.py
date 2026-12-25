@@ -44,12 +44,13 @@ class SigningTests(unittest.TestCase):
         plan_dir.mkdir()
         (plan_dir / "plan.json").write_text(json.dumps({
             "manifest": {"tools": {
-                "tool": {"archives": ["tool-windows-x64.tar.xz"]},
+                "tool": {"archives": ["tool-windows-x64.tar.xz", "tool-linux-x64.tar.xz"]},
                 "gui": {"archives": ["gui-windows-arm64.zip"]},
             }},
             "build": {"tool": False, "gui": False},
             "reused": {
                 "tool-windows-x64.tar.xz": "old-tool",
+                "tool-linux-x64.tar.xz": "old-linux",
                 "gui-windows-arm64.zip": "old-gui",
             },
         }))
@@ -80,7 +81,7 @@ class SigningTests(unittest.TestCase):
             self.assertEqual(archive.read("runtime.dll"), b"runtime")
         plan = json.loads((self.downloads / "release-plan/plan.json").read_text())
         self.assertEqual(plan["build"], {"tool": True, "gui": True})
-        self.assertEqual(plan["reused"], {})
+        self.assertEqual(plan["reused"], {"tool-linux-x64.tar.xz": "old-linux"})
 
     def test_apply_moves_repacked_reused_archive_out_of_plan(self):
         source = self.downloads / "tool-windows-x64.tar.xz"
