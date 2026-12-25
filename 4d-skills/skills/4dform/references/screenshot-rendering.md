@@ -101,9 +101,9 @@ that drive these captures, see the `4dcli` skill
 
 ## The Two Capture Commands
 
-### Screenshot -- `FORM SCREENSHOT`, no CSS applied
-
 Use a new private output path and review any output before sharing.
+
+### Screenshot -- `FORM SCREENSHOT`, no CSS applied
 
 ```bash
 /Applications/4D\ 21\ R3/tool4d.app/Contents/MacOS/tool4d \
@@ -132,19 +132,20 @@ CSS height of a button styled under `@media (form-theme: liquid-glass)` and
 `FORM theme` returned `"LiquidGlass"`. The off-screen picture still drew
 the Liquid Glass button bodies **without their labels**, while a full-GUI
 capture (`DIALOG` + `FORM SCREENSHOT` in the form context) showed every
-label. A headless capture verifies stylesheet geometry only; check Liquid
-Glass labels in a full-GUI capture.
+label. In this observation the headless capture supported a stylesheet
+geometry check, not a label-rendering claim; check Liquid Glass labels in a
+full-GUI capture.
 
-`FORM SCREENSHOT` returns a picture with a real alpha channel when the
-window renders in **dark appearance**: the form background comes back
-only ~9 % opaque, so opening the raw PNG over white looks washed out and
-the header can read as mid-grey. Composite over the colour you want to
+In one **dark appearance** capture, `FORM SCREENSHOT` returned a picture
+with a real alpha channel and a form background only ~9 % opaque; opening
+the raw PNG over white looked washed out and the header read as mid-grey.
+Inspect the capture's alpha and composite over the colour you want to
 present (`#1E1E1E` reproduces what the dark window actually looks like)
 before committing a capture to a README
-(`skills/4dcli/scripts/flatten_screenshot.py`). There is no per-form switch:
-`FORM theme` is a getter, so the capture inherits the machine's colour
-scheme. Set `FORM SCREENSHOT` expectations, or compare two runs, on the
-same appearance setting -- and say which appearance a published image
+(`skills/4dcli/scripts/flatten_screenshot.py`). `FORM theme` is a getter;
+the form's `colorScheme`, system appearance and runtime can affect the
+result. Do not change an existing form solely for a capture. Compare runs
+under the same documented appearance and say which appearance an image
 came from.
 
 Text inside an input whose border is `Border System Rounded` (set with
