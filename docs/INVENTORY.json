@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 388,
-    "tracked_bytes": 4210617,
-    "tracked_markdown_bytes": 2019929,
+    "tracked_bytes": 4211242,
+    "tracked_markdown_bytes": 2020156,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -801,8 +801,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/input.md",
-          "bytes": 51421,
-          "sha256": "b4b29640abcc77528f8a8a1cf39a2e3400c665de8274a624542db97ace699a70"
+          "bytes": 51648,
+          "sha256": "a5ca7b4be9d33a1ddc03cb6d1f1bfe291d8510e5b73744fcf39844993421ac7f"
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/line.md",
@@ -999,6 +999,7 @@
         "tools/4dlsp/tool4d-lsp-stdio"
       ],
       "version_mentions": [
+        "4D 20 R2",
         "4D 20 R8",
         "4D 21 R3",
         "4D 21 R5",
@@ -3718,10 +3719,10 @@
     {
       "path": "4d-skills/skills/4dform/references/objects/input.md",
       "index_mode": "100644",
-      "index_object": "49beee862800ab92fd1ac39c7b0db54922c39d16",
+      "index_object": "2c702a4eaada3ed127b13d04fc21f34b88d1aaf9",
       "kind": "file",
-      "bytes": 51421,
-      "sha256": "b4b29640abcc77528f8a8a1cf39a2e3400c665de8274a624542db97ace699a70",
+      "bytes": 51648,
+      "sha256": "a5ca7b4be9d33a1ddc03cb6d1f1bfe291d8510e5b73744fcf39844993421ac7f",
       "executable": false
     },
     {
@@ -5001,10 +5002,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "dcbbc4cae70e18e25efcd714349a024da96024c9",
+      "index_object": "f39e1f93e6a514dd1ecbaf9eff6b66a270cac8df",
       "kind": "file",
       "bytes": 6408,
-      "sha256": "f87e29de76aeb7a93d0a7c988fc9fd2f340383177872a4e2445b8ce21baff1f5",
+      "sha256": "6418b2cfefc6c03522e32391aa01c2baf870243839089b79ce643a260c2fb05c",
       "executable": false
     },
     {
@@ -5028,10 +5029,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "94e155cfe0611d4fa9f49511bc9d5e7c2a4247aa",
+      "index_object": "4587e6be7a648929b6a21ad9210e56b5a28d3a48",
       "kind": "file",
-      "bytes": 158546,
-      "sha256": "4b98d3f24e8314aca6cec5c7803bd7a09562d230676a2ad7dc14fbdad1f65496",
+      "bytes": 158944,
+      "sha256": "1bf497174001c333b2b7842422c5293be64592c0cd32a521432b4006572b6400",
       "executable": false
     },
     {

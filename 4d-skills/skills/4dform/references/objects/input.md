@@ -98,10 +98,15 @@ If ($valid)
   $entity.weight:=Form.edit.weight
   $result:=$entity.save()
   If (Not($result.success))
-    // Report the error and retain the edit buffer for recovery.
+    throw(1001; "Entity save failed: "+$result.statusText)
   End if
 End if
 ```
+
+The example's `throw` requires 4D 20 R2; use the application's supported
+error-handling pattern on older targets. Keep the edit buffer available for
+recovery when handling the error and choose an application-appropriate
+error code.
 
 This has a second benefit: half-typed values stay out of the entity until
 validation passes, so a cancelled edit cannot leak into another form that
