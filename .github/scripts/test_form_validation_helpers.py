@@ -23,7 +23,7 @@ class FormValidationHelpersTest(unittest.TestCase):
         self.forms = self.root / "Project/Sources/Forms"
         self.form = self.forms / "Example"
         self.form.mkdir(parents=True)
-        self.write_form({"menuBar": "Main", "pages": []})
+        self.write_form({"menuBar": "Main", "pages": [{"objects": {}}, {"objects": {}}]})
 
     def write_form(self, content):
         (self.form / "form.4DForm").write_text(json.dumps(content), encoding="utf-8")
@@ -63,6 +63,23 @@ class FormValidationHelpersTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 2)
                 self.assertIn("ERROR:", result.stderr)
                 self.assertNotIn("0 form(s) audited", result.stdout)
+
+    def test_layout_calculator_rejects_missing_and_negative_pages(self):
+        form_file = self.form / "form.4DForm"
+        for page in ("-1", "2"):
+            with self.subTest(page=page):
+                result = self.run_helper("form_layout_calc.py", "--form", form_file,
+                                         "--page", page)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("does not exist", result.stderr)
+        self.write_form({"pages": []})
+        result = self.run_helper("form_layout_calc.py", "--form", form_file)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("does not exist", result.stderr)
+        self.write_form({"pages": [None, {"objects": {}}]})
+        result = self.run_helper("form_layout_calc.py", "--form", form_file)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("must be objects", result.stderr)
 
     @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
     def test_documented_commands_run_from_consumer_root(self):

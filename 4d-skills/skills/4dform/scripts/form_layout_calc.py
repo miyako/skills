@@ -287,7 +287,11 @@ def run_form_check(form_path, page=1, live=False, css_border=False, css_radius=0
     import json
     with open(form_path, encoding="utf-8") as f:
         form = json.load(f)
-    pages = form.get("pages") or []
+    pages = form.get("pages")
+    if not isinstance(pages, list) or not 0 <= page < len(pages):
+        raise ValueError(f"{form_path}: page {page} does not exist")
+    if not isinstance(pages[0], dict) or not isinstance(pages[page], dict):
+        raise ValueError(f"{form_path}: page 0 and page {page} must be objects")
     rows = []
     for index in sorted({0, page}):
         if index >= len(pages) or not isinstance(pages[index], dict):
@@ -385,8 +389,11 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     if args.form:
-        found = run_form_check(args.form, page=args.page, live=args.live,
-                               css_border=args.css_border, css_radius=args.css_radius)
+        try:
+            found = run_form_check(args.form, page=args.page, live=args.live,
+                                   css_border=args.css_border, css_radius=args.css_radius)
+        except ValueError as error:
+            parser.error(str(error))
         raise SystemExit(1 if found else 0)
 
     run_validation()
