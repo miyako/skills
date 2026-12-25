@@ -1,0 +1,504 @@
+{
+  "profile_manifest_sha256": "61ab6771f44c31407531c45fc85d0aa0f3aec58f91166041e38c21ad0f6aa0b4",
+  "source_revision": "8b83fd777e3304de2de0f207739511fd2c0a117a",
+  "router_sha256": "55d5eb9d3fea6847a3c462ef05c9e6d422f7f9bd00e0683e7bd07f1486444785",
+  "fixture_sha256": "ad7baad80f457b996768cfbc772fdce16326bf56594dc69b82539b1119d51cf7",
+  "fixture_path": ".github/tests/small-model-routing.json",
+  "fixture_revision": "884b3db05e7c5d8ea5294ddb71ec2041bdb6a6e2",
+  "case_filter": "fallback-plugin",
+  "harness_sha256": "a1e609cf00dd6fb9b66caaf1fd9c7e32b5cb22f07ae996754b3b4b50d7fc2943",
+  "harness_revision": "884b3db05e7c5d8ea5294ddb71ec2041bdb6a6e2",
+  "model_sha256": "49008e7cc7edadf154c8748904a89ee86eb6905d220aac568f6b7b92ca6aa0c6",
+  "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+  "server_model_meta": {
+    "vocab_type": 2,
+    "n_vocab": 262144,
+    "n_ctx": 32768,
+    "n_ctx_train": 131072,
+    "n_embd": 2560,
+    "n_params": 7518069290,
+    "size": 8015415464,
+    "ftype": "Q8_0"
+  },
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "top_k": 40,
+    "max_tokens": 256,
+    "context": 32768,
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "mode": "enforced"
+  },
+  "limits": "Model identity is server-reported; this tests routing/tools, not task correctness.",
+  "results": [
+    {
+      "case": "fallback-plugin",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/AGENTS.md\",\"start\":131}",
+          "ok": false,
+          "error": "start exceeds available 20 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/AGENTS.md\",\"start\":153}",
+          "ok": false,
+          "error": "start exceeds available 20 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/AGENTS.md\",\"start\":172}",
+          "ok": false,
+          "error": "start exceeds available 20 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/AGENTS.md\",\"start\":246}",
+          "ok": false,
+          "error": "start exceeds available 20 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/AGENTS.md\",\"start\":294}",
+          "ok": false,
+          "error": "start exceeds available 20 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/AGENTS.md\",\"start\":323}",
+          "ok": false,
+          "error": "start exceeds available 20 lines"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 987,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1416,
+          "total_tokens": 1438,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1630,
+          "total_tokens": 1658,
+          "prompt_tokens_details": {
+            "cached_tokens": 1437
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1677,
+          "total_tokens": 1705,
+          "prompt_tokens_details": {
+            "cached_tokens": 1657
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1724,
+          "total_tokens": 1752,
+          "prompt_tokens_details": {
+            "cached_tokens": 1704
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1771,
+          "total_tokens": 1799,
+          "prompt_tokens_details": {
+            "cached_tokens": 1751
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1818,
+          "total_tokens": 1846,
+          "prompt_tokens_details": {
+            "cached_tokens": 1798
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1865,
+          "total_tokens": 1893,
+          "prompt_tokens_details": {
+            "cached_tokens": 1845
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "fallback-plugin",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"UI polish\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"Application challenges\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"4D development topics\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"4D artifacts and tooling\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"Skill Selection\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"Cross-skill task routes\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 987,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1416,
+          "total_tokens": 1438,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 29,
+          "prompt_tokens": 1630,
+          "total_tokens": 1659,
+          "prompt_tokens_details": {
+            "cached_tokens": 1437
+          }
+        },
+        {
+          "completion_tokens": 29,
+          "prompt_tokens": 1685,
+          "total_tokens": 1714,
+          "prompt_tokens_details": {
+            "cached_tokens": 1658
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1740,
+          "total_tokens": 1771,
+          "prompt_tokens_details": {
+            "cached_tokens": 1713
+          }
+        },
+        {
+          "completion_tokens": 32,
+          "prompt_tokens": 1797,
+          "total_tokens": 1829,
+          "prompt_tokens_details": {
+            "cached_tokens": 1770
+          }
+        },
+        {
+          "completion_tokens": 29,
+          "prompt_tokens": 1855,
+          "total_tokens": 1884,
+          "prompt_tokens_details": {
+            "cached_tokens": 1828
+          }
+        },
+        {
+          "completion_tokens": 32,
+          "prompt_tokens": 1910,
+          "total_tokens": 1942,
+          "prompt_tokens_details": {
+            "cached_tokens": 1883
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "fallback-plugin",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"UI polish\",\"start\":172}",
+          "ok": false,
+          "error": "start exceeds available 9 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"Application challenges\",\"start\":125}",
+          "ok": false,
+          "error": "start exceeds available 6 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"4D artifacts and tooling\",\"start\":131}",
+          "ok": false,
+          "error": "start exceeds available 22 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"4D development topics\",\"start\":153}",
+          "ok": false,
+          "error": "start exceeds available 19 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"Cross-skill task routes\",\"start\":99}",
+          "ok": false,
+          "error": "start exceeds available 26 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/AGENTS.md\",\"section\":\"General Principle\",\"start\":386}",
+          "ok": false,
+          "error": "start exceeds available 23 lines"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 987,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1416,
+          "total_tokens": 1438,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1630,
+          "total_tokens": 1661,
+          "prompt_tokens_details": {
+            "cached_tokens": 1437
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1679,
+          "total_tokens": 1710,
+          "prompt_tokens_details": {
+            "cached_tokens": 1660
+          }
+        },
+        {
+          "completion_tokens": 34,
+          "prompt_tokens": 1728,
+          "total_tokens": 1762,
+          "prompt_tokens_details": {
+            "cached_tokens": 1709
+          }
+        },
+        {
+          "completion_tokens": 33,
+          "prompt_tokens": 1781,
+          "total_tokens": 1814,
+          "prompt_tokens_details": {
+            "cached_tokens": 1761
+          }
+        },
+        {
+          "completion_tokens": 33,
+          "prompt_tokens": 1833,
+          "total_tokens": 1866,
+          "prompt_tokens_details": {
+            "cached_tokens": 1813
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1885,
+          "total_tokens": 1916,
+          "prompt_tokens_details": {
+            "cached_tokens": 1865
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    }
+  ]
+}

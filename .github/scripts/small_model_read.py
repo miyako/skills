@@ -70,7 +70,8 @@ def main():
     parser.add_argument("path", help="Markdown path relative to canonical/")
     parser.add_argument("--list", action="store_true", help="list section headings")
     parser.add_argument("--section", help="exact heading text")
-    parser.add_argument("--start", type=int, default=1, help="1-based line or heading within selection")
+    parser.add_argument("--start", type=int, default=1,
+                        help="1-based offset within the section or heading list, not a source line number")
     parser.add_argument("--lines", type=int, default=40)
     args = parser.parse_args()
     if args.list and args.section:

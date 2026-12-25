@@ -283,6 +283,8 @@ class HarnessTests(unittest.TestCase):
                   for mode in ("auto", "enforced")]
         names += [f"small-model-heldout-{model}-{mode}"
                   for model in ("gemma", "qwen25") for mode in ("auto", "enforced")]
+        names += [f"small-model-feedback-{case}-gemma-enforced"
+                  for case in ("plugin", "settings")]
         for name in names:
             path = harness.ROOT / "docs" / "evidence" / f"{name}.json"
             report = json.loads(path.read_bytes())
@@ -303,6 +305,9 @@ class HarnessTests(unittest.TestCase):
             fixtures = json.loads(subprocess.check_output(
                 ["git", "-C", str(harness.ROOT), "show",
                  f"{fixture_revision}:{fixture_path}"]))
+            if report.get("case_filter"):
+                fixtures = [case for case in fixtures if case["id"] == report["case_filter"]]
+                self.assertEqual(len(fixtures), 1)
             self.assertEqual(
                 {(result["case"], result["seed"]) for result in report["results"]},
                 {(case["id"], seed) for case in fixtures

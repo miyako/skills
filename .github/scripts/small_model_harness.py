@@ -37,7 +37,7 @@ TOOLS = [
             "path": {"type": "string", "description": "Markdown path relative to canonical"},
             "section": {"type": "string", "description": "Exact heading; omit when listing"},
             "list": {"type": "boolean", "description": "List headings rather than read text"},
-            "start": {"type": "integer", "description": "1-based page start"},
+            "start": {"type": "integer", "description": "1-based offset within the section or heading list, not a source line number"},
             "lines": {"type": "integer", "description": "Number of lines; set to at most 15 for a section"}},
             "required": ["path"]}}},
 ]

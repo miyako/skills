@@ -57,6 +57,7 @@ class SmallModelTests(unittest.TestCase):
         self.assertIn("(4dlocalise)", router)
         self.assertIn(".4DSettings", router)
         self.assertIn("(4dsettings)", router)
+        self.assertIn("not by the source line numbers shown in a listing", router)
 
     def test_section_retrieval_and_cap(self):
         with tempfile.TemporaryDirectory() as temp:
