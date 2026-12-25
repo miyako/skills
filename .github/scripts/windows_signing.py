@@ -163,7 +163,7 @@ def apply(downloads):
     manifest = plan.get("manifest", {})
     require(isinstance(manifest, dict), "Release plan manifest is invalid")
 
-    repacked = downloads / "windows-signed-archives"
+    repacked = downloads / "repacked-windows-archives"
     for name, path in sorted(archives.items()):
         replacements = {}
         for exe in ARCHIVE_EXES[name]:
