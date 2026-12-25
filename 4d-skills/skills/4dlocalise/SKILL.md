@@ -52,6 +52,7 @@ description: >
 | Names/labels stored per language in the data | `references/language-attributes.md` |
 | Status/category values stored as text and shown in lists, drop-downs, searches | `references/stored-enumerations.md` |
 | UI text (descriptions, help, styled text) read from a table instead of the project | `references/data-text-migration.md` |
+| Migrating legacy `tips.json` tooltip references | `references/tips-migration.md` |
 | An HTML page served by the project (`WEB FOLDER`, `/RESOURCES/`) that the demo opens in a browser | `references/web-pages.md` |
 | Writing or reviewing Japanese strings | `references/japanese.md` |
 | XLIFF files, IDs, groups, Common IDs, line breaks, runtime language switch, generating XLIFF | this file |
@@ -385,22 +386,10 @@ If an apply fails after writing some files, the command lists them; compare
 and recover from backups as needed. Table forms (`Project/Sources/TableForms/`)
 take the same path. Validate the result with `4dform`.
 
-**Converting `tips.json` tooltips.** Older projects localise tooltips through
-`Project/Sources/tips.json`: a form object carries
-`"tooltip": {"$ref": "/SOURCES/tips.json#/<key>"}` and 4D resolves the key at
-runtime. If conversion is requested, replace approved references with plain
-`":xliff:<ID>"` strings in the form JSON and consider retiring `tips.json`
-only if explicitly approved. Before converting,
-audit the file and all consumers, including possible dynamic references:
-`$ref` keys that name nothing in `tips.json` or keys with no known form
-reference need investigation, not automatic deletion. Map resolvable
-references and preserve their translations in the string table. Retain
-`tips.json` until all needed references have been migrated and verified;
-keep an independent backup before an approved removal. Prefer a JSON-aware
-edit: a regex that replaces the `$ref`
-object with a string can consume the preceding `"tooltip":` key and produce
-invalid JSON. Run `jq empty` on every touched form, then validate with
-`4dform`.
+**Converting `tips.json` tooltips.** If conversion is requested, audit all
+consumers and preserve the existing file until its removal is approved and
+the migration verified. Load `references/tips-migration.md` for the
+reference shape and safe conversion checks.
 
 ## Verification
 
