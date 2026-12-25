@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 386,
-    "tracked_bytes": 4204944,
-    "tracked_markdown_bytes": 2017056,
+    "tracked_regular_files": 387,
+    "tracked_bytes": 4205954,
+    "tracked_markdown_bytes": 2017711,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1331,12 +1331,18 @@
       "group": "language and database development",
       "purpose": "4D project method attributes and visibility: the //%attributes = {...} first line of .4dm method files (invisible, preemptive, shared, publishedWeb/Soap/Wsdl/Sql, executedOnServer), METHOD GET/SET ATTRIBUTES, and when to hide subroutines, Form-dependent and callback methods from the Run Method dialog. Use when creating project methods or auditing which methods should be invisible. For form and object method wiring use 4dform.",
       "description": "4D project method attributes and visibility: the //%attributes = {...} first line of .4dm method files (invisible, preemptive, shared, publishedWeb/Soap/Wsdl/Sql, executedOnServer), METHOD GET/SET ATTRIBUTES, and when to hide subroutines, Form-dependent and callback methods from the Run Method dialog. Use when creating project methods or auditing which methods should be invisible. For form and object method wiring use 4dform.",
-      "bytes": 14765,
-      "lines": 393,
-      "words": 2192,
-      "sha256": "009ee84439a795e94f11eccae4e091709887eec740932068ad1a604946cdbecb",
+      "bytes": 14214,
+      "lines": 372,
+      "words": 2097,
+      "sha256": "ac324483e19baca02427f693ddaa7fd9d447e321780752d37ef25cf9aa215dcf",
       "tokens": null,
-      "references": [],
+      "references": [
+        {
+          "path": "4d-skills/skills/4dmethods/references/batch-attributes.md",
+          "bytes": 1042,
+          "sha256": "6abd7e86f7c188c1c9fb50eb8cd63ccc485fbe7af232740fe5120995eeda2d6d"
+        }
+      ],
       "resources": [],
       "schemas_mentioned": [],
       "skills_linked_to": [
@@ -4193,10 +4199,19 @@
     {
       "path": "4d-skills/skills/4dmethods/SKILL.md",
       "index_mode": "100644",
-      "index_object": "3b66a5f9be704405ded686b5516e05e3dcfa6aec",
+      "index_object": "fcf1544477a3e589a3201943f040e76ab1445fb3",
       "kind": "file",
-      "bytes": 14765,
-      "sha256": "009ee84439a795e94f11eccae4e091709887eec740932068ad1a604946cdbecb",
+      "bytes": 14214,
+      "sha256": "ac324483e19baca02427f693ddaa7fd9d447e321780752d37ef25cf9aa215dcf",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dmethods/references/batch-attributes.md",
+      "index_mode": "100644",
+      "index_object": "c4e95a7a33fbbbdd649ca1dd0982ffa66faa815f",
+      "kind": "file",
+      "bytes": 1042,
+      "sha256": "6abd7e86f7c188c1c9fb50eb8cd63ccc485fbe7af232740fe5120995eeda2d6d",
       "executable": false
     },
     {
@@ -4958,10 +4973,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9d40ff5fcee29d15844d2420a86f7daf2a4ba2ea",
+      "index_object": "7e223c4048aa30c626e4e544639c2af39e26c548",
       "kind": "file",
-      "bytes": 39285,
-      "sha256": "1b02d38f5a8233c67f98839053eefdc049f379ac9d5f1767e70ed9916504dc4e",
+      "bytes": 39445,
+      "sha256": "6617772f39309193d3cf82ba4d13a0e8f0679336b34f35edf2afad553ceab81f",
       "executable": false
     },
     {
@@ -4972,10 +4987,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "15d5d96e260131d6b2bcf1e5e97353c7360a384d",
+      "index_object": "99e821bffb36d28dd50c34fd7582a7d1250f64ab",
       "kind": "file",
-      "bytes": 6404,
-      "sha256": "264dc7cc886eb339696ceb0f655254b7f7bc0c8986412b2887156f057d10865e",
+      "bytes": 6408,
+      "sha256": "586a255d8853e711bea22f6a58df5bf5ede555544d581fe92b30a0941d02e049",
       "executable": false
     },
     {
@@ -4999,10 +5014,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "83ab656b2081183c5d572e993eefd8ac9b294d08",
+      "index_object": "490ed1b64c478eb1cd19b204372879d564d0ceff",
       "kind": "file",
-      "bytes": 155746,
-      "sha256": "877f71c650fb61daaf9a0c51e727dc384ec66241c0bac6f64f4dfc78ca5d4d20",
+      "bytes": 156101,
+      "sha256": "a36ec310e9b07bf9518a8ee1221f3c838797a9004f8ad3b04ee68730b9a5312b",
       "executable": false
     },
     {

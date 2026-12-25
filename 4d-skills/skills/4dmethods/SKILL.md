@@ -15,6 +15,9 @@ description: >
 
 Attributes of **project methods** (`Project/Sources/Methods/*.4dm`) and the
 rule for which methods appear in the **Run > Method...** dialog.
+For IDE or programmatic batch updates, load
+`references/batch-attributes.md` after reviewing the targets and approval
+requirements below.
 
 Every project method is visible in that dialog by default. Many methods are
 not designed for standalone execution -- subroutines, form-dependent helpers,
@@ -349,34 +352,10 @@ The `shared` attribute controls whether a method is accessible across the host/c
 
 ## Batch Operations
 
-### In the 4D IDE
-
-Use **Explorer > Methods > Options > Batch setting of attributes…** to modify attributes for groups of methods matching a wildcard pattern (using `@`):
-
-- `helper@` — methods starting with "helper"
-- `@_internal` — methods ending with "_internal"
-- `@util@` — methods containing "util"
-
-### Programmatically
-
-Use arrays with `METHOD SET ATTRIBUTES`:
-
-```4d
-ARRAY TEXT($paths; 0)
-ARRAY OBJECT($attrs; 0)
-
-// Collect method paths and build attribute objects
-// ...
-
-METHOD SET ATTRIBUTES($paths; $attrs)
-```
-
 Before a batch change, inspect every target and preserve its other
-attributes; require approval for the complete affected set.
-
-### In Source Control (Project Mode)
-
-Since attributes are stored in the first line of `.4dm` files, they can be audited and modified using standard text processing tools (grep, sed, scripting) as part of a CI/CD pipeline or code review process.
+attributes; require approval for the complete affected set. Load
+`references/batch-attributes.md` for the IDE, programmatic and
+source-control options.
 
 
 ## Checklist

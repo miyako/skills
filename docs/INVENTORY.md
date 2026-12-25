@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 112 (1,577,970 bytes).
+Skills: 49. Skill reference files: 113 (1,579,012 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ Skills: 49. Skill reference files: 112 (1,577,970 bytes).
 | [4dlocalise](../4d-skills/skills/4dlocalise/SKILL.md) | tooling and development | 24,777 | 482 | 3,439 | 7 | 17,646 |
 | [4dlsp](../4d-skills/skills/4dlsp/SKILL.md) | tooling and development | 37,699 | 813 | 5,239 | 2 | 7,793 |
 | [4dmandatory](../4d-skills/skills/4dmandatory/SKILL.md) | tooling and development | 9,095 | 144 | 1,243 | 1 | 4,081 |
-| [4dmethods](../4d-skills/skills/4dmethods/SKILL.md) | language and database development | 14,765 | 393 | 2,192 | 0 | 0 |
+| [4dmethods](../4d-skills/skills/4dmethods/SKILL.md) | language and database development | 14,214 | 372 | 2,097 | 1 | 1,042 |
 | [4dmissingpicture](../4d-skills/skills/4dmissingpicture/SKILL.md) | tooling and development | 5,805 | 101 | 800 | 0 | 0 |
 | [4dmodernise](../4d-skills/skills/4dmodernise/SKILL.md) | language and database development | 2,544 | 58 | 358 | 2 | 26,218 |
 | [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 19,566 | 373 | 2,714 | 2 | 11,817 |
