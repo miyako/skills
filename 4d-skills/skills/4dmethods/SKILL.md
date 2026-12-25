@@ -31,10 +31,10 @@ visibility at the same time, and vice versa.
 |---|---|
 | Form methods, object method bindings and events | [4dform](../4dform/SKILL.md#starting-skeleton) |
 | `C_*` → `#DECLARE` | `4dmodernise` |
-| `menus.json` method vs standard action | `4dproject` (`references/menus.md`) |
+| `menus.json` method vs standard action | [`4dproject` menus](../4dproject/references/menus.md) |
 | Checking `.4dm` syntax | `4dlsp` |
 | Class functions (`Function`, `shared`/`singleton` keywords) | `4dlang` |
-| Language pitfalls (e.g. operator precedence) | `4dlang` (`references/pitfalls.md`) |
+| Language pitfalls (e.g. operator precedence) | [`4dlang` pitfalls](../4dlang/references/pitfalls.md) |
 
 References:
 - Project method properties: https://developer.4d.com/docs/Project/project-method-properties

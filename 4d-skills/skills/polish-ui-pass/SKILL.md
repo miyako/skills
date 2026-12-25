@@ -24,12 +24,12 @@ change behaviour in the same commit.
 | 2 | Localise first (strings to XLIFF), so later layout is checked with real label lengths | `4dlocalise` |
 | 2a | Real controls: fake buttons (hidden button over a rectangle and a label) become real buttons; remove per-object `fontFamily` (no Lucida Grande, no CJK glyphs) | `4dform` (`scripts/fake_buttons.py`), `4dcss` ("Fonts") |
 | 3 | Stylesheet split: brand and typography in `styleSheets.css`; control heights per theme in `styleSheets_mac.css` / `styleSheets_windows.css` | `4dcss` |
-| 4 | Header band and background: full-bleed, `rightMargin: 0` when a band spans the form | `4dform` (`references/form-concepts.md`) |
-| 5 | Dark mode: every custom colour has a `prefers-color-scheme: dark` pair, unless every form pins `colorScheme` (demos: `demo-presentation`, "Appearance"); remove JSON `fill`/`stroke` that override the classes; strip colours from styled-text spans | `4dcss` (`references/dark-mode.md`) |
-| 6 | Control heights: buttons and dropdowns ≥ 27 px under Liquid Glass; Fluent UI opt-in (`"fluentUI": true` on shared forms) and not verified (say so). Heights set in code must hold after every theme switch (best-size inputs shrank to ~18 px) | `4dcss` (`references/form-themes.md`) |
-| 7 | Layout: alignment grid, spacing, no overlaps | `4dform` (`references/layout.md`) |
-| 8 | List boxes: defaults, or the fitted exception for a fixed window | `4dform` (`references/objects/listbox.md`) |
-| 9 | Status and feedback: callback-fed status lines, disabled actions until ready | `4dform` (`references/async-ui.md`) |
+| 4 | Header band and background: full-bleed, `rightMargin: 0` when a band spans the form | [`4dform` concepts](../4dform/references/form-concepts.md) |
+| 5 | Dark mode: every custom colour has a `prefers-color-scheme: dark` pair, unless every form pins `colorScheme` (demos: `demo-presentation`, "Appearance"); remove JSON `fill`/`stroke` that override the classes; strip colours from styled-text spans | [`4dcss` dark mode](../4dcss/references/dark-mode.md) |
+| 6 | Control heights: buttons and dropdowns ≥ 27 px under Liquid Glass; Fluent UI opt-in (`"fluentUI": true` on shared forms) and not verified (say so). Heights set in code must hold after every theme switch (best-size inputs shrank to ~18 px) | [`4dcss` form themes](../4dcss/references/form-themes.md) |
+| 7 | Layout: alignment grid, spacing, no overlaps | [`4dform` layout](../4dform/references/layout.md) |
+| 8 | List boxes: defaults, or the fitted exception for a fixed window | [`4dform` list boxes](../4dform/references/objects/listbox.md) |
+| 9 | Status and feedback: callback-fed status lines, disabled actions until ready | [`4dform` async UI](../4dform/references/async-ui.md) |
 | 10 | Verify: render every form in every UI language, light and dark | below |
 
 ## Values That Worked (demo, 4D 21)
@@ -42,7 +42,7 @@ change behaviour in the same commit.
   `prefers-color-scheme` blocks.
 * List box class: `alternateFill: automaticAlternate`, transparent grid
   lines, `verticalAlign: middle`.
-* Button heights per theme: `4dcss` (`references/form-themes.md`); the
+* Button heights per theme: [`4dcss` form themes](../4dcss/references/form-themes.md); the
   Windows values there are unverified.
 * Semantic colour classes in `styleSheets.css` with dark overrides
   (`brand`, `muted`, `panel`); platform sheets hold only fonts and
@@ -51,7 +51,7 @@ change behaviour in the same commit.
 * Theme swatch buttons (a button that switches to a theme) mirror that
   theme: same fill, border and corner radius (e.g. 8 / 4 / 14 px), so the
   button previews the result. Coloured buttons need `style` and
-  `borderStyle` both `custom` (`4dform`, `references/objects/button.md`).
+  `borderStyle` both `custom` ([`4dform` buttons](../4dform/references/objects/button.md)).
 
 ## Japanese Label Fit
 
@@ -72,7 +72,7 @@ form JSON and code, and move only the surrounding chrome to CSS.
 1. `fourdform` quick preview and the 4dform done-gate for structure.
 2. Real rendering with 4D in the background, captured by window ID with
    no clicks or keystrokes, selecting only the PID you started
-   (`4dcli`, `references/shared-desktop.md`). Never quit 4D by app name
+   ([`4dcli` shared desktop](../4dcli/references/shared-desktop.md)). Never quit 4D by app name
    or path: the user may have their own 4D open.
 3. For each UI language (en, ja): no truncated labels, no clipped
    buttons, no horizontal list-box scroll bar.

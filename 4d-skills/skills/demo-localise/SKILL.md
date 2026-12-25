@@ -35,12 +35,12 @@ Typical defaults for an en/ja demo presented in Japan:
 |---|---|---|
 | 1 | Survey: forms, methods, menus, alerts, served pages, and text stored in the data file; which strings are the demo's subject | `4dlocalise`, `4dproject` |
 | 2 | Form and code strings to XLIFF (`:xliff:` IDs, `Localized string`) | `4dlocalise` |
-| 3 | Text kept in the data file (help pages, tab titles) to XLIFF | `4dlocalise` (`references/data-text-migration.md`) |
+| 3 | Text kept in the data file (help pages, tab titles) to XLIFF | [`4dlocalise` data-text migration](../4dlocalise/references/data-text-migration.md) |
 | 4 | Language switch on the start screen; next form opened without breaking its `formClass` | `4dlocalise`, `4dstartup`; HDI splash: `demo-hdi` |
-| 5 | Decide whether companion browser pages follow the native UI language or use the browser language and a persistent selector | `references/browser-localisation.md`; implementation details: `4dlocalise` (`references/web-pages.md`) |
-| 6 | Japanese review: typography, wording, button names quoted exactly | `4dlocalise` (`references/japanese.md`), `demo-presentation` |
+| 5 | Decide whether companion browser pages follow the native UI language or use the browser language and a persistent selector | `references/browser-localisation.md`; implementation details: [`4dlocalise` web pages](../4dlocalise/references/web-pages.md) |
+| 6 | Japanese review: typography, wording, button names quoted exactly | [`4dlocalise` Japanese](../4dlocalise/references/japanese.md), `demo-presentation` |
 | 7 | Verify: `xliff_check.py`, runtime test per language, renders per language (light and dark once polished) | `4dlocalise` ("Verification"), `4dform` |
-| 8 | Bilingual README (日本語 first, then English) | `demo-shareable-repo` (`references/readme.md`) |
+| 8 | Bilingual README (日本語 first, then English) | [`demo-shareable-repo` README](../demo-shareable-repo/references/readme.md) |
 
 ## Chokepoints seen
 

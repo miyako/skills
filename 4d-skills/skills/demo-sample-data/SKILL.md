@@ -23,8 +23,8 @@ description: >
 | Topic | Skill |
 |---|---|
 | XLIFF, `Localized string`, `Localized document path` details | `4dlocalise` |
-| Values stored as keys and shown as labels (status, category) | `4dlocalise` (`references/stored-enumerations.md`) |
-| Free text stored per language in the catalog (`nameEN`/`nameJA`) | `4dlocalise` (`references/language-attributes.md`) |
+| Values stored as keys and shown as labels (status, category) | [`4dlocalise` stored enumerations](../4dlocalise/references/stored-enumerations.md) |
+| Free text stored per language in the catalog (`nameEN`/`nameJA`) | [`4dlocalise` language attributes](../4dlocalise/references/language-attributes.md) |
 | ORDA create/drop/save | `4dorda` |
 | `.gitignore` for `Data/` | `4dproject` |
 | Replacing a technote's data set and the examples in its text | `technote-localise-demo-data` |

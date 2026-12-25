@@ -39,7 +39,7 @@ description: >
 | Topic | Skill |
 |---|---|
 | Version detection (`Localized string` needs 20 R7+), token suffixes, `.gitignore` | `4dproject` |
-| `menus.json` structure and standard actions | `4dproject` (`references/menus.md`) |
+| `menus.json` structure and standard actions | [`4dproject` menus](../4dproject/references/menus.md) |
 | Form JSON, list box headers, tab controls | `4dform` |
 | Startup window that shows a localised title | `4dstartup` |
 | Checking changed `.4dm` | `4dlsp` |
@@ -337,17 +337,18 @@ names), generate the table with small helpers (`b(t)`, `api(t)` returning
 `<span style="font-weight:bold">t</span>`, ...) instead of typing spans:
 hand-escaped `&lt;span ...&gt;` in XLIFF was the error-prone step in one
 demo. Do not put `color:#000000` in spans: it stays black in dark mode
-(`4dcss`, `references/dark-mode.md`). Show it in an input with
+([`4dcss` dark mode](../4dcss/references/dark-mode.md)). Show it in an input with
 `"styledText": true`.
 
 **Byte order mark.** 4D writes some JSON files (`menus.json`, `tips.json`,
-some forms) with a UTF-8 BOM (`4dproject`, `references/menus.md`). Read
+some forms) with a UTF-8 BOM ([`4dproject` menus](../4dproject/references/menus.md)). Read
 with `utf-8-sig`, or strip and restore it: `localise_form_json.py` keeps
 it and `xliff_check.py` reads through it.
 
-**Converting form literals.** 4D-written `.4DForm` files round-trip
-byte-exactly through Python (`4dform`, "Modification"; all 15 forms of one
-demo had no trailing newline). Prove it per file before a scripted edit:
+**Converting form literals.** In one demo, all 15 4D-written `.4DForm`
+files round-tripped byte-exactly through Python and had no trailing newline.
+That observation is not a guarantee for other files. Prove it per file
+before a scripted edit (`4dform`, "Modification"):
 
 ```sh
 python3 skills/4dlocalise/scripts/localise_form_json.py mapping.json Project/Sources/Forms/*/form.4DForm --dry-run
@@ -425,7 +426,7 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
   need no one at the screen: full 4D (tool4d cannot show forms) with
   `4dcli`'s `dialog_screenshot_with_data`, which sets the UI language
   before opening the form, or the real-window capture in its
-  `references/shared-desktop.md` for review images. Capture each form in
+  [shared-desktop reference](../4dcli/references/shared-desktop.md) for review images. Capture each form in
   each language: Japanese is wider at the same font size, and two
   truncations in one demo (a tile subtitle, list box names) showed only in
   `ja` runtime captures. Static previews do not show strings built in

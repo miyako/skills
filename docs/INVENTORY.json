@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 360,
-    "tracked_bytes": 3898908,
-    "tracked_markdown_bytes": 1918291,
+    "tracked_bytes": 3902126,
+    "tracked_markdown_bytes": 1919244,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -272,6 +272,7 @@
         "4dembeddings",
         "4dform",
         "4dlang",
+        "4dlocalise",
         "4dlsp",
         "4dmandatory",
         "4dmissingpicture",
@@ -281,6 +282,7 @@
         "create-new-application-from-brief",
         "demo-feature-comparison",
         "demo-shareable-repo",
+        "polish-ui-pass",
         "technote-localise-screenshots"
       ],
       "missing_explicit_skill_links": [],
@@ -533,7 +535,9 @@
       "skills_linking_to": [
         "4dform",
         "4dlang",
-        "create-new-application-from-brief"
+        "4dlocalise",
+        "create-new-application-from-brief",
+        "polish-ui-pass"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -937,13 +941,16 @@
         "4dembeddings",
         "4dfmp12",
         "4dlang",
+        "4dlocalise",
         "4dlsp",
         "4dmandatory",
         "4dmethods",
+        "4dorda",
         "4dproject",
         "4dtools",
         "create-new-application-from-brief",
-        "demo-feature-comparison"
+        "demo-feature-comparison",
+        "polish-ui-pass"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [
@@ -1061,6 +1068,7 @@
         "4dform",
         "4dlsp",
         "4dmandatory",
+        "4dmethods",
         "4dmissingpicture",
         "4dorda",
         "4dtools",
@@ -1086,10 +1094,10 @@
       "group": "tooling and development",
       "purpose": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
       "description": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
-      "bytes": 22444,
-      "lines": 449,
-      "words": 3131,
-      "sha256": "f6cc858db822dedf520f46fbab918492e56e8ea0f477732157fbbd319357a94d",
+      "bytes": 22589,
+      "lines": 450,
+      "words": 3142,
+      "sha256": "971c4da8dab42638b59434dd3c40698ade715ccccbd683247b5bdbdb8fcc5c0e",
       "tokens": null,
       "references": [
         {
@@ -1099,8 +1107,8 @@
         },
         {
           "path": "4d-skills/skills/4dlocalise/references/japanese.md",
-          "bytes": 2078,
-          "sha256": "9a9f60ea05495a27cbb0c1054e6276893438bf566e3f08b9bf573b0e0f138ab9"
+          "bytes": 2098,
+          "sha256": "7430f405359f70f01c0399b6f864e44c2161a8a7029ec20cc78082098a9e8ea7"
         },
         {
           "path": "4d-skills/skills/4dlocalise/references/language-attributes.md",
@@ -1114,8 +1122,8 @@
         },
         {
           "path": "4d-skills/skills/4dlocalise/references/web-pages.md",
-          "bytes": 3176,
-          "sha256": "8450c208a9d79e1c25d89e3970c80249bf99047d6b76e0676e8bc225a4c23c45"
+          "bytes": 3221,
+          "sha256": "5ff8431794f1ca8107964e48942eaaf03951b1782163175729ecde75a6a06c8f"
         },
         {
           "path": "4d-skills/skills/4dlocalise/references/what-to-localise.md",
@@ -1142,12 +1150,19 @@
       ],
       "schemas_mentioned": [],
       "skills_linked_to": [
-        "4dproject"
+        "4dcli",
+        "4dcss",
+        "4dform",
+        "4dproject",
+        "demo-localise"
       ],
       "skills_linking_to": [
         "4dform",
+        "4dorda",
         "create-new-application-from-brief",
+        "demo-localise",
         "demo-presentation",
+        "demo-sample-data",
         "demo-shareable-repo",
         "technote-localise-4d-project",
         "technote-localise-screenshots"
@@ -1257,16 +1272,17 @@
       "group": "language and database development",
       "purpose": "4D project method attributes and visibility: the //%attributes = {...} first line of .4dm method files (invisible, preemptive, shared, publishedWeb/Soap/Wsdl/Sql, executedOnServer), METHOD GET/SET ATTRIBUTES, and when to hide subroutines, Form-dependent and callback methods from the Run Method dialog. Use when creating project methods or auditing which methods should be invisible. For form and object method wiring use 4dform.",
       "description": "4D project method attributes and visibility: the //%attributes = {...} first line of .4dm method files (invisible, preemptive, shared, publishedWeb/Soap/Wsdl/Sql, executedOnServer), METHOD GET/SET ATTRIBUTES, and when to hide subroutines, Form-dependent and callback methods from the Run Method dialog. Use when creating project methods or auditing which methods should be invisible. For form and object method wiring use 4dform.",
-      "bytes": 13818,
+      "bytes": 13854,
       "lines": 376,
       "words": 2067,
-      "sha256": "5bd0ea6be63ca0a33cee708a1105d7f319d04c4c00093a614895fb5d0f421983",
+      "sha256": "c3ddca349e19b21880247675dfd808d1616abacf6972d193729269f12644294f",
       "tokens": null,
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
       "skills_linked_to": [
         "4dform",
+        "4dlang",
         "4dproject"
       ],
       "skills_linking_to": [
@@ -1353,10 +1369,10 @@
       "group": "language and database development",
       "purpose": "Write 4D ORDA code: ds dataclasses, entities and entity selections, query() strings with indexed and named placeholders, null queries, the # comparator and null values, order by inside the query, formula queries and allowFormulas, linked collection criteria, vector similarity queries, relation traversal, null-safe use of attribute values, save() status, optimistic locking with dk auto merge, lock()/unlock(), bulk import with fromCollection(), and computed attributes in entity classes. Use when writing or reviewing .4dm code that reads or writes data through ds.",
       "description": "Write 4D ORDA code: ds dataclasses, entities and entity selections, query() strings with indexed and named placeholders, null queries, the # comparator and null values, order by inside the query, formula queries and allowFormulas, linked collection criteria, vector similarity queries, relation traversal, null-safe use of attribute values, save() status, optimistic locking with dk auto merge, lock()/unlock(), bulk import with fromCollection(), and computed attributes in entity classes. Use when writing or reviewing .4dm code that reads or writes data through ds.",
-      "bytes": 18556,
+      "bytes": 18627,
       "lines": 378,
-      "words": 2584,
-      "sha256": "df5410da5f1651dbef8de6815c03d316fbf739f842eade9ce8999a4cbd090342",
+      "words": 2586,
+      "sha256": "4395f3fc143c8e8ee1c7776f8f1fc690e04dc008819e71a93bca7a783a2c46c2",
       "tokens": null,
       "references": [
         {
@@ -1371,7 +1387,9 @@
         "4daikit",
         "4dcatalog",
         "4dembeddings",
+        "4dform",
         "4dlang",
+        "4dlocalise",
         "demo-vector-search"
       ],
       "skills_linking_to": [
@@ -1883,10 +1901,10 @@
       "group": "demonstrations",
       "purpose": "Conventions for 4D \"How do I\" (HDI) example repositories: the HDI splash form (options object with title, info, blog, minimum version and license; title-less card window; Demo / Close button and version or license error state; splash XLIFF keys), chaining to the demo form, an optional \"English | 日本語\" switch on the splash, and the HDI README intro and modernisation-branches table. Use when converting, modernising, localising or documenting an HDI repository (topic 4d-hdi, a form named HDI).",
       "description": "Conventions for 4D \"How do I\" (HDI) example repositories: the HDI splash form (options object with title, info, blog, minimum version and license; title-less card window; Demo / Close button and version or license error state; splash XLIFF keys), chaining to the demo form, an optional \"English | 日本語\" switch on the splash, and the HDI README intro and modernisation-branches table. Use when converting, modernising, localising or documenting an HDI repository (topic 4d-hdi, a form named HDI).",
-      "bytes": 8439,
+      "bytes": 8468,
       "lines": 176,
       "words": 1257,
-      "sha256": "b2a94af152baaf3c06ea8d4aba01b88bbc29b7c8571fa9290131b519dd701843",
+      "sha256": "cff701a7b58e73f6818208dd2052a40e736c2d269390ef335b53189ba5ee8115",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -1931,10 +1949,10 @@
       "group": "demonstrations",
       "purpose": "Ordered route for localising an attendee-shared 4D demo end to end (for example English source plus Japanese): the decisions to ask first, strings out of forms, code and the data file into XLIFF, the language switch, companion browser pages with their own language selection, Japanese review, per-language verification and the bilingual README. Routes each step to the owning skill. Use when asked to localise a demo, webinar or seminar project.",
       "description": "Ordered route for localising an attendee-shared 4D demo end to end (for example English source plus Japanese): the decisions to ask first, strings out of forms, code and the data file into XLIFF, the language switch, companion browser pages with their own language selection, Japanese review, per-language verification and the bilingual README. Routes each step to the owning skill. Use when asked to localise a demo, webinar or seminar project.",
-      "bytes": 3618,
+      "bytes": 3725,
       "lines": 67,
-      "words": 570,
-      "sha256": "42fbaed3834c5990694d28b0d99a3abf37ae1038cbc3d6c85546465591420cd6",
+      "words": 572,
+      "sha256": "01fbea073c5fe051c09070e97c47ce4bebe9f2dca273e773efadb41903ed8421",
       "tokens": null,
       "references": [
         {
@@ -1946,9 +1964,12 @@
       "resources": [],
       "schemas_mentioned": [],
       "skills_linked_to": [
+        "4dlocalise",
         "demo-shareable-repo"
       ],
-      "skills_linking_to": [],
+      "skills_linking_to": [
+        "4dlocalise"
+      ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
       "version_mentions": [],
@@ -1983,15 +2004,17 @@
       "group": "demonstrations",
       "purpose": "Sample data for a 4D demo that is presented and shared: per-language Resources/<lang>.lproj/sampleData.json loaded with Localized document path, a generator method and a \"regenerate data\" button, realistic names per audience (e.g. Japanese person and project names), stored keys rather than labels, unique values, a sentence separator per language, and whether to commit Data/. Use when a demo's data must match the presentation language or look plausible to a local audience.",
       "description": "Sample data for a 4D demo that is presented and shared: per-language Resources/<lang>.lproj/sampleData.json loaded with Localized document path, a generator method and a \"regenerate data\" button, realistic names per audience (e.g. Japanese person and project names), stored keys rather than labels, unique values, a sentence separator per language, and whether to commit Data/. Use when a demo's data must match the presentation language or look plausible to a local audience.",
-      "bytes": 4945,
+      "bytes": 5011,
       "lines": 121,
-      "words": 710,
-      "sha256": "9ae4b9496434c5ddcff8f0fab0f3a8241947889e85ec663358db0b00a74671c2",
+      "words": 712,
+      "sha256": "781f0e1389c31c7307d40f03e6e874b87954bb7353ac1736bfbc35b076c1dd36",
       "tokens": null,
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dlocalise"
+      ],
       "skills_linking_to": [
         "create-new-application-from-brief"
       ],
@@ -2081,15 +2104,19 @@
       "group": "forms and UI",
       "purpose": "Ordered checklist for a visual polish pass on an existing 4D project: stylesheet split per platform, brand header band, typography classes, dark mode, Liquid Glass / Fluent UI control heights, fitted list boxes, callback-driven status lines, label fit in every UI language, and verification captures that do not disturb the user's desktop. Routes each step to the skill that owns it. Use when asked to polish, modernise the look of, or \"make presentable\" a 4D form or demo.",
       "description": "Ordered checklist for a visual polish pass on an existing 4D project: stylesheet split per platform, brand header band, typography classes, dark mode, Liquid Glass / Fluent UI control heights, fitted list boxes, callback-driven status lines, label fit in every UI language, and verification captures that do not disturb the user's desktop. Routes each step to the skill that owns it. Use when asked to polish, modernise the look of, or \"make presentable\" a 4D form or demo.",
-      "bytes": 5825,
+      "bytes": 5997,
       "lines": 97,
-      "words": 912,
-      "sha256": "61430635763c586d1101be66b3a57723b1f7d33d2a44914f3b2844d84bbadfc1",
+      "words": 918,
+      "sha256": "4c6a63bfae5b967bfe3c7cb06cb35d5ab1a4d9f672089a2c7d0c14efdfc01d64",
       "tokens": null,
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dcli",
+        "4dcss",
+        "4dform"
+      ],
       "skills_linking_to": [
         "create-new-application-from-brief"
       ],
@@ -3748,10 +3775,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "268094e13575fde4e03ac88ddeddc9a7c6c20d6b",
+      "index_object": "9dfddd462d03345af3805ba53c3e41feb6570fc7",
       "kind": "file",
-      "bytes": 22444,
-      "sha256": "f6cc858db822dedf520f46fbab918492e56e8ea0f477732157fbbd319357a94d",
+      "bytes": 22589,
+      "sha256": "971c4da8dab42638b59434dd3c40698ade715ccccbd683247b5bdbdb8fcc5c0e",
       "executable": false
     },
     {
@@ -3766,10 +3793,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/references/japanese.md",
       "index_mode": "100644",
-      "index_object": "26d0c2fd6ee99eddbf2263e36ead81e59ed22fb6",
+      "index_object": "a3f8ec32703cd11acc2a7a7b2ff1bc9739744834",
       "kind": "file",
-      "bytes": 2078,
-      "sha256": "9a9f60ea05495a27cbb0c1054e6276893438bf566e3f08b9bf573b0e0f138ab9",
+      "bytes": 2098,
+      "sha256": "7430f405359f70f01c0399b6f864e44c2161a8a7029ec20cc78082098a9e8ea7",
       "executable": false
     },
     {
@@ -3793,10 +3820,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/references/web-pages.md",
       "index_mode": "100644",
-      "index_object": "fab164bad8aa91cfa066b33c092e35ba1ca5a312",
+      "index_object": "4a074575573722dffd7178d36765e5777c917da2",
       "kind": "file",
-      "bytes": 3176,
-      "sha256": "8450c208a9d79e1c25d89e3970c80249bf99047d6b76e0676e8bc225a4c23c45",
+      "bytes": 3221,
+      "sha256": "5ff8431794f1ca8107964e48942eaaf03951b1782163175729ecde75a6a06c8f",
       "executable": false
     },
     {
@@ -3874,10 +3901,10 @@
     {
       "path": "4d-skills/skills/4dmethods/SKILL.md",
       "index_mode": "100644",
-      "index_object": "bbe41e893c397e2a7b05bba30d1ac3f06132cfdb",
+      "index_object": "c9d8a8d58b4914ab7593906930ebbc08245be3d5",
       "kind": "file",
-      "bytes": 13818,
-      "sha256": "5bd0ea6be63ca0a33cee708a1105d7f319d04c4c00093a614895fb5d0f421983",
+      "bytes": 13854,
+      "sha256": "c3ddca349e19b21880247675dfd808d1616abacf6972d193729269f12644294f",
       "executable": false
     },
     {
@@ -3919,10 +3946,10 @@
     {
       "path": "4d-skills/skills/4dorda/SKILL.md",
       "index_mode": "100644",
-      "index_object": "46c07cc71d69f7d4426b9d6c21a2b7b4814517f0",
+      "index_object": "0c3430544757ff01498476d2f2b079a6c930cb47",
       "kind": "file",
-      "bytes": 18556,
-      "sha256": "df5410da5f1651dbef8de6815c03d316fbf739f842eade9ce8999a4cbd090342",
+      "bytes": 18627,
+      "sha256": "4395f3fc143c8e8ee1c7776f8f1fc690e04dc008819e71a93bca7a783a2c46c2",
       "executable": false
     },
     {
@@ -4252,10 +4279,10 @@
     {
       "path": "4d-skills/skills/demo-hdi/SKILL.md",
       "index_mode": "100644",
-      "index_object": "e0ee4ceb196742bc04e63935e5e28c6a22261009",
+      "index_object": "2cd36ea37fc67592c69af26be27b9c6eb37ef4da",
       "kind": "file",
-      "bytes": 8439,
-      "sha256": "b2a94af152baaf3c06ea8d4aba01b88bbc29b7c8571fa9290131b519dd701843",
+      "bytes": 8468,
+      "sha256": "cff701a7b58e73f6818208dd2052a40e736c2d269390ef335b53189ba5ee8115",
       "executable": false
     },
     {
@@ -4270,10 +4297,10 @@
     {
       "path": "4d-skills/skills/demo-localise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "6bda898ed9a3e021ad6cf07c3f01cf54ea71055f",
+      "index_object": "0d94689f7569d73d2ba68855509a857d46ca3491",
       "kind": "file",
-      "bytes": 3618,
-      "sha256": "42fbaed3834c5990694d28b0d99a3abf37ae1038cbc3d6c85546465591420cd6",
+      "bytes": 3725,
+      "sha256": "01fbea073c5fe051c09070e97c47ce4bebe9f2dca273e773efadb41903ed8421",
       "executable": false
     },
     {
@@ -4297,10 +4324,10 @@
     {
       "path": "4d-skills/skills/demo-sample-data/SKILL.md",
       "index_mode": "100644",
-      "index_object": "7532562b7e4d576ca7e88b16c56dfdcc17249261",
+      "index_object": "4d5a0e2fe0985eeacf03e3078255074a63759f13",
       "kind": "file",
-      "bytes": 4945,
-      "sha256": "9ae4b9496434c5ddcff8f0fab0f3a8241947889e85ec663358db0b00a74671c2",
+      "bytes": 5011,
+      "sha256": "781f0e1389c31c7307d40f03e6e874b87954bb7353ac1736bfbc35b076c1dd36",
       "executable": false
     },
     {
@@ -4360,10 +4387,10 @@
     {
       "path": "4d-skills/skills/polish-ui-pass/SKILL.md",
       "index_mode": "100644",
-      "index_object": "51f607c1a9f567f2446f146453e75983e818f50e",
+      "index_object": "ba8395ad115ea7d543c5449de81ed84ac36e4e99",
       "kind": "file",
-      "bytes": 5825,
-      "sha256": "61430635763c586d1101be66b3a57723b1f7d33d2a44914f3b2844d84bbadfc1",
+      "bytes": 5997,
+      "sha256": "4c6a63bfae5b967bfe3c7cb06cb35d5ab1a4d9f672089a2c7d0c14efdfc01d64",
       "executable": false
     },
     {
@@ -4567,10 +4594,10 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "index_mode": "100644",
-      "index_object": "883cea1ab2e0997a5a17de9d967d3c72f565e396",
+      "index_object": "cea8d45471b0548079b573f2e088a00fb0ee6dbd",
       "kind": "file",
-      "bytes": 3611,
-      "sha256": "1b3180a3746e25c396bff4d4a5efdf3d5aa6afe840f13bdbc252b8b9c642b19c",
+      "bytes": 3770,
+      "sha256": "85d9a76c34feeb2f2daa30ede42aa26c1dbdaa9f3385771b688ae23d19cdd849",
       "executable": false
     },
     {
@@ -4594,10 +4621,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9a7db5711019d28da87ef09a2b60851f61a74cd1",
+      "index_object": "a16a30310f720ee1e40cc3c46e34e6864e810a68",
       "kind": "file",
-      "bytes": 14828,
-      "sha256": "1f488231d4e4237fe9682645fe52af81862d9cc8f3dd4b31b256f5e19c5582c4",
+      "bytes": 14931,
+      "sha256": "246d9f7a86f8c2d5281ba149dd48f1f65d9993b22ed1d91ae6b4c241e85e7258",
       "executable": false
     },
     {
@@ -4608,10 +4635,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "acc8e9c22a3d541377d982ab8c3b1f628fb02e46",
+      "index_object": "0023aab5930da94631142250f7cc77dc2f5a5cbb",
       "kind": "file",
       "bytes": 6388,
-      "sha256": "38599886af6f782bea51820a531b02e346c870a23a994e1c206110023e6780e6",
+      "sha256": "93a11e3755651f53b5f8e8cfe007f85c46d8f51c6f2eb557fcdfd4e9b459fd9b",
       "executable": false
     },
     {
@@ -4635,10 +4662,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "dde340782ccfc131c4ed76de27ce90713ffa2b8a",
+      "index_object": "ce553904aa6037c7c3600c99cecb6e1bef52fb87",
       "kind": "file",
-      "bytes": 27135,
-      "sha256": "708e1506c61605c70a30b3fab50574709428af07ba28403f5ac77e261e75ec7e",
+      "bytes": 29400,
+      "sha256": "b6e9e6eb03eb76b19d7c4dc4033c3edc9fbadc78bd8b3a8edd079c9b728042a1",
       "executable": false
     },
     {

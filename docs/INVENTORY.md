@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 98 (1,482,907 bytes).
+Skills: 49. Skill reference files: 98 (1,482,972 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -26,13 +26,13 @@ Skills: 49. Skill reference files: 98 (1,482,907 bytes).
 | [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,064 | 274 | 2,096 | 1 | 6,733 |
 | [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 9,564 | 205 | 1,384 | 1 | 4,854 |
 | [4dlang](../4d-skills/skills/4dlang/SKILL.md) | language and database development | 25,240 | 519 | 3,378 | 1 | 96,136 |
-| [4dlocalise](../4d-skills/skills/4dlocalise/SKILL.md) | tooling and development | 22,444 | 449 | 3,131 | 6 | 14,972 |
+| [4dlocalise](../4d-skills/skills/4dlocalise/SKILL.md) | tooling and development | 22,589 | 450 | 3,142 | 6 | 15,037 |
 | [4dlsp](../4d-skills/skills/4dlsp/SKILL.md) | tooling and development | 42,249 | 935 | 5,963 | 1 | 1,058 |
 | [4dmandatory](../4d-skills/skills/4dmandatory/SKILL.md) | tooling and development | 8,801 | 140 | 1,208 | 1 | 4,081 |
-| [4dmethods](../4d-skills/skills/4dmethods/SKILL.md) | language and database development | 13,818 | 376 | 2,067 | 0 | 0 |
+| [4dmethods](../4d-skills/skills/4dmethods/SKILL.md) | language and database development | 13,854 | 376 | 2,067 | 0 | 0 |
 | [4dmissingpicture](../4d-skills/skills/4dmissingpicture/SKILL.md) | tooling and development | 5,805 | 101 | 800 | 0 | 0 |
 | [4dmodernise](../4d-skills/skills/4dmodernise/SKILL.md) | language and database development | 2,499 | 58 | 353 | 2 | 26,218 |
-| [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 18,556 | 378 | 2,584 | 1 | 8,610 |
+| [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 18,627 | 378 | 2,586 | 1 | 8,610 |
 | [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,025 | 269 | 2,145 | 1 | 6,409 |
 | [4dplugin](../4d-skills/skills/4dplugin/SKILL.md) | plugin development | 9,240 | 155 | 1,246 | 0 | 0 |
 | [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 16,132 | 340 | 2,357 | 5 | 36,511 |
@@ -45,14 +45,14 @@ Skills: 49. Skill reference files: 98 (1,482,907 bytes).
 | [create-new-application-from-brief](../4d-skills/skills/create-new-application-from-brief/SKILL.md) | application challenges | 7,026 | 109 | 917 | 9 | 55,019 |
 | [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 3,113 | 83 | 544 | 0 | 0 |
 | [demo-feature-comparison](../4d-skills/skills/demo-feature-comparison/SKILL.md) | demonstrations | 4,904 | 100 | 757 | 0 | 0 |
-| [demo-hdi](../4d-skills/skills/demo-hdi/SKILL.md) | demonstrations | 8,439 | 176 | 1,257 | 0 | 0 |
+| [demo-hdi](../4d-skills/skills/demo-hdi/SKILL.md) | demonstrations | 8,468 | 176 | 1,257 | 0 | 0 |
 | [demo-launcher](../4d-skills/skills/demo-launcher/SKILL.md) | demonstrations | 5,847 | 131 | 905 | 0 | 0 |
-| [demo-localise](../4d-skills/skills/demo-localise/SKILL.md) | demonstrations | 3,618 | 67 | 570 | 1 | 2,729 |
+| [demo-localise](../4d-skills/skills/demo-localise/SKILL.md) | demonstrations | 3,725 | 67 | 572 | 1 | 2,729 |
 | [demo-presentation](../4d-skills/skills/demo-presentation/SKILL.md) | demonstrations | 4,138 | 90 | 677 | 0 | 0 |
-| [demo-sample-data](../4d-skills/skills/demo-sample-data/SKILL.md) | demonstrations | 4,945 | 121 | 710 | 0 | 0 |
+| [demo-sample-data](../4d-skills/skills/demo-sample-data/SKILL.md) | demonstrations | 5,011 | 121 | 712 | 0 | 0 |
 | [demo-shareable-repo](../4d-skills/skills/demo-shareable-repo/SKILL.md) | demonstrations | 8,411 | 142 | 1,233 | 4 | 11,364 |
 | [demo-vector-search](../4d-skills/skills/demo-vector-search/SKILL.md) | demonstrations | 3,498 | 86 | 556 | 0 | 0 |
-| [polish-ui-pass](../4d-skills/skills/polish-ui-pass/SKILL.md) | forms and UI | 5,825 | 97 | 912 | 0 | 0 |
+| [polish-ui-pass](../4d-skills/skills/polish-ui-pass/SKILL.md) | forms and UI | 5,997 | 97 | 918 | 0 | 0 |
 | [technote-apply-glossary](../4d-skills/skills/technote-apply-glossary/SKILL.md) | technical-note localisation | 1,510 | 30 | 236 | 0 | 0 |
 | [technote-localise-4d-project](../4d-skills/skills/technote-localise-4d-project/SKILL.md) | technical-note localisation | 3,599 | 78 | 525 | 0 | 0 |
 | [technote-localise-demo-data](../4d-skills/skills/technote-localise-demo-data/SKILL.md) | technical-note localisation | 4,444 | 80 | 705 | 0 | 0 |

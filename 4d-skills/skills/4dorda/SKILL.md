@@ -31,9 +31,9 @@ Data access through ORDA in `.4dm` code:
 |---|---|
 | Tables, fields, relation names, indexes in `catalog.4DCatalog` | `4dcatalog` |
 | Exact signature of a class member (`EntitySelection.orderBy`, ...) | `4dlang` |
-| Language pitfalls (precedence, `Formula` and `This`, Null vs undefined) | `4dlang` (`references/pitfalls.md`) |
-| Per-language attributes (`nameEN` / `nameJA` → computed `name`) | `4dlocalise` (`references/language-attributes.md`) |
-| Binding entity selections to list boxes | `4dform` (`references/objects/listbox.md`) |
+| Language pitfalls (precedence, `Formula` and `This`, Null vs undefined) | [`4dlang` pitfalls](../4dlang/references/pitfalls.md) |
+| Per-language attributes (`nameEN` / `nameJA` → computed `name`) | [`4dlocalise` language attributes](../4dlocalise/references/language-attributes.md) |
+| Binding entity selections to list boxes | [`4dform` list boxes](../4dform/references/objects/listbox.md) |
 | Validating `.4dm` | `4dlsp` |
 
 ## Route Table

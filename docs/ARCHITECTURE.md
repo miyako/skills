@@ -22,8 +22,10 @@ Some cross-links have been reviewed in context:
   `technote-localise-screenshots`, which points back for contact sheets,
   diagram overlays and PDF review. The handoff depends on the artifact.
 
-The conversion routes now form part of the larger mutually reachable group,
-which has not been semantically audited as a whole.
+The conversion routes now form part of a 25-skill mutually reachable group
+in the lexical graph, which has not been semantically audited as a whole.
+Conservative transitive closure can therefore include many conditional
+handoffs; a task bundle is not necessarily a small context window.
 
 The inventory and bundle generator use the same explicit skill-path matching
 rule; neither interprets every mention as a mandatory dependency. Missing-skill

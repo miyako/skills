@@ -25,7 +25,7 @@ against the current project and its documentation.
 |---|---|
 | Startup worker, window reuse loop, `DIALOG(*)`, chaining forms, `formClass` forms | `4dstartup` |
 | Attendee-shareable repository, survey, clean-up, `.agents` | `demo-shareable-repo` |
-| README structure and rules | `demo-shareable-repo` (`references/readme.md`) |
+| README structure and rules | [`demo-shareable-repo` README](../demo-shareable-repo/references/readme.md) |
 | XLIFF, language switch, data text to XLIFF, served pages | `4dlocalise` |
 | Theme, dark mode, real buttons | `polish-ui-pass` |
 | Localising the whole demo | `demo-localise` |

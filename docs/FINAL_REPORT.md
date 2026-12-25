@@ -41,7 +41,7 @@ ledger is **not** an exhaustive ledger of original substantive rules. No existin
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-158 unchanged canonical files, 22 changed files, 16 added files and
+149 unchanged canonical files, 31 changed files, 16 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -54,12 +54,15 @@ per-skill and reference sizes without treating them as token counts.
 The reference reachability scanner finds no unreached Markdown references
 among the 96 tracked Markdown references by its literal-path rules; this
 does not prove an agent will select them appropriately. It reports no
-unresolved local-path candidates and 25 possible cross-skill-owner
-references requiring contextual review. `skill_links.py`
+unresolved local-path candidates or possible cross-skill-owner references
+under its literal-path rules. This does not establish semantic ownership.
+`skill_links.py`
 now uses the same skill-path detection as the bundle generator; the
 previous narrower inventory missed paths for 15 skills. It reports explicit
 link cycles rather than
-claiming these are hard dependencies. `skill_bundle.py` packages a committed
+claiming these are hard dependencies; its largest mutually reachable group
+now has 25 skills, so conservative bundle closure can be large.
+`skill_bundle.py` packages a committed
 canonical snapshot reproducibly with a manifest. Optional token measurement
 reports unavailable implementations rather than estimating. Six derived
 task profiles conservatively include their explicit-link closure and
@@ -83,8 +86,8 @@ are tested; its cases have not been evaluated by a model.
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 147 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 147 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
-| `python3 .github/scripts/reference_reachability.py` | 96 Markdown references reached; no unresolved local-path candidates; 25 possible cross-skill-owner references need review; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 158 unchanged, 22 changed, 16 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/reference_reachability.py` | 96 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 149 unchanged, 31 changed, 16 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
