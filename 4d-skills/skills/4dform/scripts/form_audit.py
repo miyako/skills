@@ -26,7 +26,7 @@ Checks, each tied to an observed live failure:
 Usage:
     python3 form_audit.py <form.4DForm> [more.4DForm ...] [--project DIR]
 
-Exit code 1 when any finding is reported, 0 otherwise. stdlib only.
+Exit code 1 for findings, 2 for invalid input, 0 otherwise. stdlib only.
 """
 
 import json
@@ -149,9 +149,22 @@ def main(argv):
     project = None
     if "--project" in argv:
         i = argv.index("--project")
+        if i + 1 == len(argv) or argv[i + 1].startswith("--"):
+            print("ERROR: --project requires a directory", file=sys.stderr)
+            return 2
         project = Path(argv[i + 1])
         del argv[i : i + 2]
     args = argv
+    if not args:
+        print("ERROR: provide at least one form.4DForm", file=sys.stderr)
+        return 2
+    if project is not None and not project.is_dir():
+        print(f"ERROR: project is not a directory: {project}", file=sys.stderr)
+        return 2
+    for path in args:
+        if not Path(path).is_file():
+            print(f"ERROR: form is not a file: {path}", file=sys.stderr)
+            return 2
     notes = []
     project_menus = None
     if project is not None:

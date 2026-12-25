@@ -343,6 +343,8 @@ The form done-gate now resolves its bundled helpers from the skillset root.
 The object-method and documented-rule helpers reject missing or empty inputs
 instead of reporting success; the latter also checks an explicitly supplied
 form directory. Synthetic consumer-root subprocess tests cover these paths.
+The form layout/property audit also rejects an empty form list or invalid
+project path rather than returning a successful zero-form result.
 Other localization, embedding, validation-harness, screenshot and button
 examples now resolve helper paths from the skillset root; help invocations
 were checked from a temporary consumer root. Screenshot flattening guidance
@@ -485,13 +487,13 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 195 passed, including mocked release/provisioning and token-budget tests, helper-path and form-helper regressions, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 196 passed, including mocked release/provisioning and token-budget tests, helper-path and form-helper regressions, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 165 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 165 Markdown files |
 | `python3 .github/scripts/skill_links.py --check` | No missing explicit `SKILL.md` targets detected; the larger mutually reachable group still requires semantic review |
 | `python3 .github/scripts/reference_reachability.py --check` | 114 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 62 unchanged, 118 changed, 36 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 61 unchanged, 119 changed, 36 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |

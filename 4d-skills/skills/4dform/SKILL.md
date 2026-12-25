@@ -270,7 +270,7 @@ script.
 **A fifth gate catches the recurring silent layout/property mistakes** --
 the ones whose rules are already documented but that keep being re-authored
 anyway because nothing fails at write time. `form_audit.py` reads the form
-JSON only (stdlib, exit `1` on a finding) and reports:
+JSON only (stdlib; exit `1` on a finding, `2` for invalid input) and reports:
 
 * single-line inputs without an explicit `"multiline": "no"` (the
   `"automatic"` default accepts Return and wraps -- `objects/input.md`);

@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 393,
-    "tracked_bytes": 4268580,
-    "tracked_markdown_bytes": 2036495,
+    "tracked_bytes": 4270205,
+    "tracked_markdown_bytes": 2036658,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -738,10 +738,10 @@
       "group": "forms and UI",
       "purpose": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
       "description": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
-      "bytes": 22557,
+      "bytes": 22580,
       "lines": 477,
-      "words": 3098,
-      "sha256": "d36f8e2625c6c844e2e7bf18b367d6c2b34f3f5ed543bf329072f647dd49bfe4",
+      "words": 3102,
+      "sha256": "a1d28114c7691fe29478f1a4dc019db9129bfd159a8d9d3c2aa4c61397a2f055",
       "tokens": null,
       "references": [
         {
@@ -953,8 +953,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/scripts/form_audit.py",
-          "bytes": 7228,
-          "sha256": "45a793e9e6ef78ad7a58a849c3ca41922d693cb520a122524ca7667eebfee6b2"
+          "bytes": 7804,
+          "sha256": "cd3a3c6bb6b43514ba2693a720b76ad171431d6a9827e35ff149f3fd909a656d"
         },
         {
           "path": "4d-skills/skills/4dform/scripts/form_layout_calc.py",
@@ -2600,10 +2600,10 @@
     {
       "path": ".github/scripts/test_form_validation_helpers.py",
       "index_mode": "100644",
-      "index_object": "ad8970ad59ef1ef50f7d823d3ec0791986fedbf0",
+      "index_object": "57851483902743d4416cdff766732f92bbd65fba",
       "kind": "file",
-      "bytes": 5227,
-      "sha256": "1d12c35e92d51a338acde054383547a035d3f273395404a92240f47ee31a4d39",
+      "bytes": 5767,
+      "sha256": "2c7af729593619921b3a2221589c95d5b07fc8e19d58d2a4840c41a0bf5a5f53",
       "executable": false
     },
     {
@@ -3644,10 +3644,10 @@
     {
       "path": "4d-skills/skills/4dform/SKILL.md",
       "index_mode": "100644",
-      "index_object": "780613f2f0efad5d85cf9677cb9a8213ff9877bd",
+      "index_object": "9928c613ff3a42ec6f7ca2d1d66b629cf8e5bc46",
       "kind": "file",
-      "bytes": 22557,
-      "sha256": "d36f8e2625c6c844e2e7bf18b367d6c2b34f3f5ed543bf329072f647dd49bfe4",
+      "bytes": 22580,
+      "sha256": "a1d28114c7691fe29478f1a4dc019db9129bfd159a8d9d3c2aa4c61397a2f055",
       "executable": false
     },
     {
@@ -4022,10 +4022,10 @@
     {
       "path": "4d-skills/skills/4dform/scripts/form_audit.py",
       "index_mode": "100644",
-      "index_object": "f8dca2c04afc9c038420985cd3b409c794ac16fb",
+      "index_object": "47c903f438af75f19dc050fe2c8191ba80f69b93",
       "kind": "file",
-      "bytes": 7228,
-      "sha256": "45a793e9e6ef78ad7a58a849c3ca41922d693cb520a122524ca7667eebfee6b2",
+      "bytes": 7804,
+      "sha256": "cd3a3c6bb6b43514ba2693a720b76ad171431d6a9827e35ff149f3fd909a656d",
       "executable": false
     },
     {
@@ -5048,10 +5048,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "69e52393121cc6b6dc2bbac88a2e5edf80f29a67",
+      "index_object": "a3a236258cb550ce4513c5900ebb823ff45f54aa",
       "kind": "file",
-      "bytes": 48818,
-      "sha256": "994031b144321351be2d39fb70e3af046696f3337a2e2535d611430f8e80fc6f",
+      "bytes": 48958,
+      "sha256": "dfec771558fa5cba2de6d97fef01b48c67dd937f03b115b64fc21f30b87bcdbd",
       "executable": false
     },
     {
@@ -5062,10 +5062,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "cf3d8df4146765bbcf421bb1df6d742f319081d7",
+      "index_object": "bb3ee4be1af621c62acf55c30b345aa262aeb6b5",
       "kind": "file",
       "bytes": 6409,
-      "sha256": "89fef3cc36a6a093026716e31fedf3d3ebd1ab52aad35d138b35be8711705504",
+      "sha256": "c1d337400fe7985c7df1fbe0ec3cab9700facabc740c9be14ec02650bfbb021e",
       "executable": false
     },
     {
@@ -5080,19 +5080,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "aba808c598489a5c2358bc9eeae731bf3ac99e6b",
+      "index_object": "c2241bf5f36373cc2871d725d7cfa5e7fa977395",
       "kind": "file",
       "bytes": 4340,
-      "sha256": "a895e365a6ebe7716d0fa28c2f4999d2501bf81536a163c0f3f26fa9b7752da3",
+      "sha256": "edbf912a7bd251dfbc4fa72aecfae497be0fa94678a86149ee9b8af826839f76",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "6d0a37c09cd875843d20bb1db1c56069b7114310",
+      "index_object": "fe582bd9cbeacdda19ee63b97ab2bb893c974733",
       "kind": "file",
-      "bytes": 183601,
-      "sha256": "8d044d3f833a796f09cf63568cc31fbc0c88de0118e4c2e3374016ebb8408502",
+      "bytes": 183947,
+      "sha256": "bb1d40f4585ff9a13ee3f6fddac632809d0395a249a9108d7e2fecb562f0f76e",
       "executable": false
     },
     {

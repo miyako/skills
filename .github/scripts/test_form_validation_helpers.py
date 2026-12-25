@@ -54,6 +54,16 @@ class FormValidationHelpersTest(unittest.TestCase):
                     self.assertEqual(result.returncode, 2, result.stderr)
                     self.assertIn("ERROR:", result.stderr)
 
+    def test_form_audit_rejects_missing_inputs(self):
+        form_file = self.form / "form.4DForm"
+        for args in ((), ("--project",), (str(self.root / "missing"),),
+                     (str(form_file), "--project", str(self.root / "missing"))):
+            with self.subTest(args=args):
+                result = self.run_helper("form_audit.py", *args)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("ERROR:", result.stderr)
+                self.assertNotIn("0 form(s) audited", result.stdout)
+
     @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
     def test_documented_commands_run_from_consumer_root(self):
         (self.root / ".agents").symlink_to(ROOT / "4d-skills", target_is_directory=True)
