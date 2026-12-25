@@ -120,7 +120,7 @@
           "top": 280,
           "width": 400,
           "height": 80,
-          "text": "• Object-based: Recommended modern approach using Form.xxx with values, index, and currentValue.\n• Array-based: Traditional approach using 4D arrays (deprecated but still supported).\n• Choice list: Simple approach for static lists with fixed values.",
+          "text": "• Object-based: Modern approach using Form.xxx with values, index, and currentValue.\n• Array-based: Traditional approach using 4D arrays.\n• Choice list: Simple approach for static lists with fixed values.",
           "fontSize": 11
         },
         "resetButton": {

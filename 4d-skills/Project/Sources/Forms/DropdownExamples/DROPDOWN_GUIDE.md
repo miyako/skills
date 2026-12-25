@@ -19,7 +19,9 @@ Each dropdown is populated with five items and displays the user's selection bel
 The **recommended** modern approach using 4D objects with these properties:
 - `values`: Collection of items (0-based indexing)
 - `index`: Selected index (-1 = no selection)
-- `currentValue`: The actual value of the selected item (or placeholder when no selection)
+- `currentValue`: Documented selected value or placeholder; some builds have
+  been observed to retain the placeholder after selection. Resolve the
+  selection using `index` and `values`.
 
 **Form Data Source:**
 ```
@@ -40,7 +42,7 @@ Form.dropObject.currentValue:="Please select an option…"
 If (Form.dropObject.index=-1)
     // No selection
 Else
-    $value:=Form.dropObject.currentValue
+    $value:=Form.dropObject.values[Form.dropObject.index]
 End if
 ```
 
@@ -49,7 +51,7 @@ End if
 ### 2. Array-based Dropdown
 **Reference:** https://developer.4d.com/docs/FormObjects/dropdownListOverview
 
-Traditional approach using 4D arrays (still supported but superseded by object-based).
+Traditional approach using 4D arrays; choose it when it suits the existing form.
 - 1-based indexing (elements start at index 1)
 - Element 0 is reserved for the "no selection" placeholder
 - The array variable itself holds the current selection index
@@ -120,8 +122,8 @@ End if
 ## Form Events
 
 All three dropdowns listen to:
-- `onClick`: Fires when the dropdown is clicked
-- `onDataChange`: Fires when the user selects an item
+- `onClick`: The 21 R5 beta event reference says this fires when another value is selected.
+- `onDataChange`: Reacts to a changed selection; verify target-build behavior.
 
 The form's object methods update the result labels when `onDataChange` fires, providing instant feedback.
 
@@ -161,5 +163,6 @@ Forms/DropdownExamples/
    - Array: Check if array variable `= 0`
    - Choice list: Check if variable matches placeholder
 4. **Use `onDataChange`** event to react to user selections
-5. **Avoid array-based** in new code (deprecated but still functional)
+5. **Use array-based** bindings when they suit the form; the cited 21 R5
+   documentation still describes them and does not mark them deprecated.
 

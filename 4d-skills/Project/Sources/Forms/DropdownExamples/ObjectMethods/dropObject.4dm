@@ -10,7 +10,7 @@ Case of
 			Else
 				// Display the selected fruit
 				var $selectedValue : Text
-				$selectedValue:=Form.dropObject.currentValue
+				$selectedValue:=Form.dropObject.values[Form.dropObject.index]
 				OBJECT SET TEXT("objectResultLabel"; "Selected: "+$selectedValue)
 			End if
 		End if

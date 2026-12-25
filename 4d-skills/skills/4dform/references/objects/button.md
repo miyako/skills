@@ -323,9 +323,10 @@ Reference: https://developer.4d.com/docs/FormObjects/propertiesDisplay#not-rende
 
 Older forms draw a "button" as three objects: a rectangle (the face), a
 text label, and a `display: false` button on top that takes the clicks.
-These do not follow the theme (Liquid Glass, Fluent UI, dark mode), have
-no focus or keyboard behaviour, and the label is a separate object to
-localise. Replace each trio with one real button:
+These may not follow the theme (Liquid Glass, Fluent UI, dark mode), and
+the label is a separate object to localise. A hidden overlay may also lack
+the desired focus or keyboard behavior. If replacement is authorized,
+review each trio's behavior and dependencies before converting it:
 
 * the button keeps its name, method, events and action; it takes the
   label's `text` (keep the `:xliff:` reference) and loses `display`,
@@ -335,11 +336,16 @@ localise. Replace each trio with one real button:
   (`skills/4dcss/references/form-themes.md`), and `top` is moved so the
   button stays centred on the old face.
 
-`skills/4dform/scripts/fake_buttons.py form.4DForm --dry-run` lists the trios it found
-(button bounds within `--tolerance` px of a rectangle, label top-left
-inside the button) and writes nothing; without `--dry-run` it rewrites
-the file, keeping a BOM if present. Check the result in the Form Editor
-and a capture: a label that was not inside its button is left alone.
+`skills/4dform/scripts/fake_buttons.py form.4DForm --dry-run` lists candidate
+matches (button bounds within `--tolerance` px of a rectangle, label
+top-left inside the button) and writes nothing. These geometric matches are
+not proof that an object is disposable: the script can remove multiple
+matching rectangles or a label with its own references or behavior, and it
+can convert a button without a matching rectangle. Before any non-dry run,
+save an independent backup and explicitly approve every removal; run on a
+copy and review the diff. Without `--dry-run` the script rewrites the file,
+keeping a BOM if present. Verify the approved result in the Form Editor and
+on the target runtime; a static capture alone is not interaction evidence.
 
 ## Positioning and Sizing
 
