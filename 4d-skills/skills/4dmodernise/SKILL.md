@@ -50,9 +50,9 @@ section lists the feature gates).
 1. Detect the project version (`4dproject`).
 2. Grep for the legacy patterns listed in the reference file for the task.
 3. Replace the **command name and call pattern**, never only the token.
-   Write replacement commands without token suffixes unless the exact
-   `Name:Cnnn` string already exists in the project (token rules in
-   `skills/4dproject/SKILL.md`).
+   Write replacement commands without token suffixes; if considering an
+   existing `Name:Cnnn`, follow `skills/4dproject/SKILL.md` for project
+   settings and mapping verification. An occurrence alone is not proof.
 4. Validate every changed `.4dm` file with `4dlsp`.
 5. Run the project's own tests or compile step if it has one (see "Syntax
    checking vs running code" in `skills/4dlsp/SKILL.md`).

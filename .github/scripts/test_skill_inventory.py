@@ -188,6 +188,13 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("Do not\n  terminate a pre-existing or shared service", skill)
         self.assertNotIn(".terminate()` if ready", skill)
 
+    def test_token_consumers_require_mapping_verification(self):
+        for name in ("4daikit", "4dmodernise", "4dlocalise"):
+            with self.subTest(skill=name):
+                text = (inventory_module.SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+                self.assertIn("mapping verification", " ".join(text.split()))
+                self.assertNotIn("unless the exact token already", text)
+
     @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
     def test_glossary_search_treats_term_as_literal(self):
         skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")

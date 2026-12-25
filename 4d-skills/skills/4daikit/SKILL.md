@@ -80,8 +80,9 @@ References:
    provider names and model aliases are an alternative. Local embeddings
    with a local inference component: `skills/4dembeddings/SKILL.md`.
 9. Call providers through AI Kit, not raw `4D.HTTPRequest`.
-10. Write commands without token suffixes unless the exact token already
-    exists in the project (token rules in `skills/4dproject/SKILL.md`).
+10. Write commands without token suffixes; if considering an existing token,
+    follow `skills/4dproject/SKILL.md` for project settings and mapping
+    verification. An existing occurrence alone is not proof it is correct.
 
 ## Callback Model
 

@@ -154,8 +154,9 @@ silently overrides the English strings.
 Decide by `compatibilityVersion` ("4D Version Detection" in
 `skills/4dproject/SKILL.md`). In a 20 R7+ project, replace
 `Get localized string` with `Localized string` (same command, simplified
-name). Write either without a token suffix unless the exact token already
-appears in the project (token rules in `skills/4dproject/SKILL.md`).
+name). Write either without a token suffix; if considering an existing token,
+follow `skills/4dproject/SKILL.md` for project settings and mapping
+verification. An existing occurrence alone is not proof it is correct.
 
 **Counts and word order** -- never concatenate translated fragments; use a
 template with a placeholder:
