@@ -45,7 +45,11 @@ References:
 
 ## When to Make a Method Invisible
 
-A project method **must** be marked invisible if any of the following apply:
+The following are candidates for invisibility when they are not intended
+as standalone entry points. Check actual call sites and intended use before
+changing an existing method. If indicators conflict with a startup, menu or
+other intended entry point, preserve the current setting until its purpose
+is resolved; do not classify by syntax alone.
 
 ### 1. It references `Form`
 
@@ -87,11 +91,12 @@ Methods designed to be invoked via `CALL WORKER` or `CALL FORM` with specific pa
 
 ## When to Keep a Method Visible
 
-A method should remain visible (the default) if:
+Consider keeping a method visible when it is intended for manual execution,
+including:
 
 - It is a **tool** or **utility** designed to be run from the Run Method dialog
-- It is a **startup method** (e.g., `00_Start`) that serves as an entry point
-- It is a **menu method** referenced in `menus.json`
+- It is a **startup method** (e.g., `00_Start`) used as a manual entry point
+- It is a **menu method** referenced in `menus.json` that is also run manually
 - It is a **standalone test** or **demo** method
 
 
@@ -216,11 +221,14 @@ Check whether the method is referenced as:
 - A startup method (`onStartup.4dm` calls it)
 - A button/object method via `form.4DForm`
 
-Methods that are **only** called from other methods or forms (never as a top-level entry point) should be invisible.
+Methods that are **only** called from other methods or forms and are not
+intended as standalone entry points are candidates for invisibility. Static
+search alone may miss dynamic calls or intended developer use.
 
 ### Step 5: Update attributes
 
-For methods that should be invisible, modify the first line:
+For reviewed methods selected for invisibility, modify the first line while
+preserving all other attributes:
 
 **If the method already has an attributes line:**
 ```4d
@@ -256,7 +264,9 @@ Insert as the new first line:
 //%attributes = {"invisible":true}
 ```
 
-**Why:** Startup methods and menu methods are designed to be run manually during development. Hiding them makes debugging harder.
+**Why:** Some startup and menu methods are run manually during development.
+Hiding an intended manual entry point can make debugging harder; review its
+actual role and existing visibility rather than changing it automatically.
 
 ### ❌ Leaving subroutines visible
 
@@ -267,7 +277,8 @@ Insert as the new first line:
 Form.result:=$options.value
 ```
 
-**Why:** A developer selecting this from Run > Method… will get an error. Mark it invisible.
+**Why:** A developer selecting this from Run > Method… may get an error.
+Consider making it invisible after checking its intended use.
 
 ### ❌ Forgetting the attributes line entirely
 
@@ -362,15 +373,11 @@ Since attributes are stored in the first line of `.4dm` files, they can be audit
 
 When auditing method visibility in a 4D project:
 
-- [ ] All methods referencing `Form` are marked invisible
-- [ ] All methods referencing `FORM Event` are marked invisible
-- [ ] All methods using `OBJECT` commands with `*` named references are marked invisible
-- [ ] All subroutines with required `#DECLARE` parameters are marked invisible
+- [ ] Form-dependent methods and subroutines with required parameters reviewed for visibility
 - [ ] Every changed `.4dm` still parses (`4dlsp`)
-- [ ] All callback/worker handler methods are marked invisible
-- [ ] Startup methods (`00_Start`, etc.) remain visible
-- [ ] Menu methods referenced in `menus.json` remain visible
-- [ ] Standalone tools and utilities remain visible
+- [ ] Callback and worker handlers reviewed for visibility
+- [ ] Startup and menu methods reviewed for intended manual entry points
+- [ ] Intended standalone tools and utilities remain visible
 - [ ] The `//%attributes = ` format is syntactically correct on every modified method
 - [ ] Existing attributes (e.g., `preemptive`, `lang`) are preserved when adding `invisible`
 - [ ] No `published*` attributes were accidentally changed
