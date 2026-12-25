@@ -257,10 +257,10 @@ Insert as the new first line:
 
 ## Anti-Patterns to Avoid
 
-### ❌ Making startup or menu methods invisible
+### ❌ Hiding an intended manual entry point
 
 ```4d
-// WRONG — 00_Start is a top-level entry point, keep it visible
+// Avoid hiding 00_Start if it is intended for manual execution
 //%attributes = {"invisible":true}
 ```
 
@@ -268,10 +268,10 @@ Insert as the new first line:
 Hiding an intended manual entry point can make debugging harder; review its
 actual role and existing visibility rather than changing it automatically.
 
-### ❌ Leaving subroutines visible
+### ❌ Leaving context-dependent helpers visible without review
 
 ```4d
-// WRONG — this method uses Form and will crash if run standalone
+// Review visibility: this method requires a form and an options argument
 //%attributes = {}
 #DECLARE($options : Object)
 Form.result:=$options.value
