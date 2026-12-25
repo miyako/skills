@@ -11,8 +11,8 @@
   ],
   "totals": {
     "tracked_regular_files": 358,
-    "tracked_bytes": 3882480,
-    "tracked_markdown_bytes": 1913765,
+    "tracked_bytes": 3886902,
+    "tracked_markdown_bytes": 1914119,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -2239,10 +2239,10 @@
     {
       "path": ".github/scripts/reference_reachability.py",
       "index_mode": "100644",
-      "index_object": "027e2ea3b62b7dbe88bdfbe464deb9d4e4d4e335",
+      "index_object": "1226f0326916134466c1354863e2bc2991438965",
       "kind": "file",
-      "bytes": 3537,
-      "sha256": "442b372d163e72e2eba78a6492961d86394182f2a84b6897a3edac954165bfda",
+      "bytes": 5538,
+      "sha256": "49c475da54b66f13729c39d96baf7345f7b811560b15ec6dddfc657f2b48f00f",
       "executable": false
     },
     {
@@ -2365,10 +2365,10 @@
     {
       "path": ".github/scripts/test_reference_reachability.py",
       "index_mode": "100644",
-      "index_object": "c2a459c3aad1e32400d09e1ed4b19a7b87c3821f",
+      "index_object": "91012a385cafd3412c850e2a55452662df259937",
       "kind": "file",
-      "bytes": 2182,
-      "sha256": "74dd5f1ce0bb66792ccebe1797898884d1f24b20a385d44d93d5c2e2c1d8638d",
+      "bytes": 4249,
+      "sha256": "70569d37fcf6a6d2decee7cb8e79d63e3bed7715f7f3d6f2cb13abc38a0564f5",
       "executable": false
     },
     {
@@ -4480,10 +4480,10 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "index_mode": "100644",
-      "index_object": "bdbfbbff0034ebd9f2be862202944a7c688bafc7",
+      "index_object": "ef3c49e93d38e1627b2c86464585da597d2149cb",
       "kind": "file",
-      "bytes": 3287,
-      "sha256": "0675db04fb4a89ef7eac87eceeb85b9f3cf77584980259ade3abc0be9090b570",
+      "bytes": 3387,
+      "sha256": "1f53caaa7d227027dfeeced680a2c83f1a75eabab8985b4cf4cdd05ebbaa5658",
       "executable": false
     },
     {
@@ -4507,10 +4507,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "aeb62a2e6249794d9868ffd86ff49793c65c12d7",
+      "index_object": "d29c94d1eeaf028c0c7e6f05bbe80a9037e8cf8a",
       "kind": "file",
-      "bytes": 13551,
-      "sha256": "f60b027bf6232f91269ee00ef696559262bb4904edb4e1b257b1913fcb03c0bf",
+      "bytes": 13732,
+      "sha256": "6521c98bf3176afddfbcc87c164e42464ebb01923e2746b1f43333dbf8b3627d",
       "executable": false
     },
     {
@@ -4530,10 +4530,10 @@
     {
       "path": "docs/MIGRATION.md",
       "index_mode": "100644",
-      "index_object": "6291b467c8ca541e969cdaae6122b897d66ed04a",
+      "index_object": "718fe8c7c6dba0e33a7215b3e34eb0aa9c87f127",
       "kind": "file",
-      "bytes": 3091,
-      "sha256": "95b881e96371ede89ddeaa9035be4e48aecb50e4211e3c03eafa2c66a56bd0db",
+      "bytes": 3164,
+      "sha256": "7078d96ffedfe7d19ac38cf8e8306a720116f6d9a87e62d5d44707953fb38c91",
       "executable": false
     },
     {

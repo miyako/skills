@@ -23,8 +23,10 @@ def targets(text):
             elif fence == match.group(1):
                 fence = None
         elif fence is None:
-            yield from LINK.findall(line)
-            yield from CODE_PATH.findall(line)
+            for value in LINK.findall(line):
+                yield "link", value
+            for value in CODE_PATH.findall(line):
+                yield "code", value
 
 
 def local_target(source, target, skill_root, available):
@@ -39,7 +41,28 @@ def local_target(source, target, skill_root, available):
     return sorted(path for path in candidates if path.startswith(prefix) and path in available)
 
 
+def is_local_reference(source, kind, target, skill_root):
+    target = unquote(target.split("#", 1)[0].split("?", 1)[0])
+    if (not target.lower().endswith(".md") or any(c in target for c in "<>{}*?$|")
+            or target.startswith("/") or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target)):
+        return False
+    if kind == "code":
+        if not target.startswith("references/"):
+            return False
+        path = posixpath.normpath(posixpath.join(skill_root, target))
+    else:
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(source), target))
+    return path.startswith(skill_root + "/")
+
+
 def report(root, inventory):
+    cross_lookup = {}
+    for skill in inventory["skills"]:
+        prefix = f"4d-skills/skills/{skill['name']}/"
+        for item in skill["references"]:
+            path = item["path"]
+            if path.startswith(prefix + "references/") and path.lower().endswith(".md"):
+                cross_lookup.setdefault(path[len(prefix):], set()).add(skill["name"])
     skills = []
     for skill in sorted(inventory["skills"], key=lambda item: item["name"]):
         entry = skill["path"]
@@ -56,6 +79,8 @@ def report(root, inventory):
                 raise ValueError(f"invalid reference path: {path}")
         available = references | {entry}
         visited = set()
+        unresolved = set()
+        cross_owner = set()
         pending = [entry]
         while pending:
             path = pending.pop()
@@ -68,16 +93,32 @@ def report(root, inventory):
                 if current.is_symlink():
                     raise ValueError(f"reference path contains a symlink: {path}")
             text = current.read_text(encoding="utf-8")
-            for target in targets(text):
-                pending.extend(local_target(path, target, skill_root, available))
+            for kind, target in targets(text):
+                found = local_target(path, target, skill_root, available)
+                pending.extend(found)
+                if not found and is_local_reference(path, kind, target, skill_root):
+                    key = target.split("#", 1)[0].split("?", 1)[0]
+                    owners = sorted(cross_lookup.get(key, set()) - {skill["name"]})
+                    if kind == "code" and owners:
+                        cross_owner.add((path, target, tuple(owners)))
+                    else:
+                        unresolved.add((path, target))
         skills.append({
             "skill": skill["name"],
             "reference_markdown_count": len(references),
             "reachable": sorted(references & visited),
             "unreached_candidates": sorted(references - visited),
+            "unresolved_candidates": [
+                {"source": source, "target": target}
+                for source, target in sorted(unresolved)
+            ],
+            "cross_owner_candidates": [
+                {"source": source, "target": target, "possible_owners": list(owners)}
+                for source, target, owners in sorted(cross_owner)
+            ],
         })
     return {
-        "interpretation": "Literal local Markdown links and backticked paths outside fenced code; candidates require manual review and are not proof of orphaned content.",
+        "interpretation": "Literal Markdown links and backticked paths outside fenced code; candidates and possible cross-skill owners require manual review and are not proof of missing or orphaned content.",
         "skills": skills,
     }
 

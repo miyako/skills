@@ -41,7 +41,8 @@ final version before regenerating `docs/INVENTORY.json`, so the JSON records
 the summary's current hash; rerendering from that JSON must leave it unchanged.
 The reference reachability report uses that inventory and follows literal
 Markdown links and backticked paths outside fenced code. Unreached Markdown
-references are review candidates, not proof that they are unused.
+references, unresolved paths and possible cross-skill owners are review
+candidates, not proof that content is unused or a path is missing.
 
 Choose a new bundle output path: the generator refuses to overwrite an
 existing file. The ZIP is built from committed content, not the working
