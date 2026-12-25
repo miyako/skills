@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4163414,
-    "tracked_markdown_bytes": 2003010,
+    "tracked_bytes": 4163862,
+    "tracked_markdown_bytes": 2003130,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1469,10 +1469,10 @@
       "group": "tooling and development",
       "purpose": "Read Borland Paradox tables (.DB with .MB memo/BLOB files; Paradox 3.0 to 7, Database Desktop, Delphi / C++Builder / BDE applications) with the px2json CLI: header and schema (field types, primary key, code page, encryption), rows as JSON, NDJSON, CSV or SQL, memos and BLOBs (images, OLE, binary), encrypted tables, directory batches and read-only integrity checks. Use when porting a Paradox or Delphi/BDE application to 4D, surveying an inherited project that ships .DB/.PX/.MB files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read Borland Paradox tables (.DB with .MB memo/BLOB files; Paradox 3.0 to 7, Database Desktop, Delphi / C++Builder / BDE applications) with the px2json CLI: header and schema (field types, primary key, code page, encryption), rows as JSON, NDJSON, CSV or SQL, memos and BLOBs (images, OLE, binary), encrypted tables, directory batches and read-only integrity checks. Use when porting a Paradox or Delphi/BDE application to 4D, surveying an inherited project that ships .DB/.PX/.MB files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 14551,
-      "lines": 277,
-      "words": 2190,
-      "sha256": "a3ea10aa7de221111c0e3b64fa669e8027ade3dce4ba494be05d2df37a081d11",
+      "bytes": 14671,
+      "lines": 278,
+      "words": 2206,
+      "sha256": "70480b320e949866d372b46ea7bcce8bab7511ecd93414f623b7b9449a6cce8b",
       "tokens": null,
       "references": [
         {
@@ -4222,10 +4222,10 @@
     {
       "path": "4d-skills/skills/4dparadox/SKILL.md",
       "index_mode": "100644",
-      "index_object": "2b1df75ea1381d8e0412849aa2e57c8271654b7f",
+      "index_object": "45fffb647209ce1a83a64911f9e85207781ce42d",
       "kind": "file",
-      "bytes": 14551,
-      "sha256": "a3ea10aa7de221111c0e3b64fa669e8027ade3dce4ba494be05d2df37a081d11",
+      "bytes": 14671,
+      "sha256": "70480b320e949866d372b46ea7bcce8bab7511ecd93414f623b7b9449a6cce8b",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "a8ca89218553afe2e0f74545022d6013ea4f583a",
+      "index_object": "106c13d258eddb6f8200503d5288455b474a5ac0",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "2e87761b60bd79ce5666543e6a9ea394ea6946e0ec5633d1a83d00c82f83ab24",
+      "sha256": "79258da2f9aad8aacee3c2918a3ad139d841e38372a5ee76346d80467d355512",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "ddf9434dfdb8711aa0bc9e8d90fed329a3cf7a04",
+      "index_object": "4263c3463f6c46c34efd0e19a3f34114d805b013",
       "kind": "file",
-      "bytes": 130007,
-      "sha256": "a88f7a70417b69cb68051b6ddb4821736f90c094987be5ae80f76ca9674f53ee",
+      "bytes": 130335,
+      "sha256": "a9d567beacbdce5d108198f263b65cab8ffd2eed3baac3d43f45a13e5b4d3a7f",
       "executable": false
     },
     {

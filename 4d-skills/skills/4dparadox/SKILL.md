@@ -218,8 +218,9 @@ File names may contain spaces and non-ASCII characters; quote them. The
   moved ones. Use them for forensics only, never as port data.
 * **Lock files** (`PDOXUSRS.LCK`, `PARADOX.LCK`, `PDOXUSRS.NET`, `*.LCK`)
   mean the table may be open in the original application; the export
-  may then not be a consistent snapshot. Copy the directory and read the
-  copy.
+  may then not be a consistent snapshot. Coordinate with the application or
+  use a supported snapshot procedure before reading a copy; copying a live
+  directory alone does not establish consistency.
 
 ## Damaged tables
 
