@@ -80,7 +80,8 @@ observations remain documented; these corrections are not a new 4D runtime
 test.
 
 The catalog guide now treats destructive and type-changing changes as data
-migrations requiring approval and a recoverable backup. Removing a table no
+migrations requiring approval and an independent recoverable backup outside
+disposable worktrees. Removing a table no
 longer implies deleting foreign-key fields in other tables. Diagram examples
 write to a fresh scratch path rather than potentially overwriting an
 adjacent file; the diagram binary was not run for this documentation change.

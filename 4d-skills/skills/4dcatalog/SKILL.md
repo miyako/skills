@@ -531,9 +531,10 @@ When modifying a `.4DCatalog`:
 
 Catalog changes can affect existing data and application behavior. Before
 destructive or type-changing work, identify affected data, code, indexes and
-relations; obtain explicit approval for the intended migration and verify a
-recoverable backup before applying it. Do not assume that DTD validation
-proves data migration or application compatibility.
+relations; obtain explicit approval for the intended migration and verify an
+independent recoverable backup outside disposable worktrees before applying
+it. Do not assume that DTD validation proves data migration or application
+compatibility.
 
 ### UUIDs are immutable
 

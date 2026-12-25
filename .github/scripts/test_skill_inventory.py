@@ -162,7 +162,7 @@ class InventoryTests(unittest.TestCase):
         catalog = (inventory_module.SKILLS / "4dcatalog" / "SKILL.md").read_text(encoding="utf-8")
         deletion = catalog.split("### Deleting a table", 1)[1].split("### Deleting a field", 1)[0]
         self.assertIn("do not delete those fields or their data", deletion)
-        self.assertIn("recoverable backup before applying", catalog)
+        self.assertIn("independent recoverable backup outside disposable worktrees", catalog)
         self.assertIn('-o "$DIAGRAM_DIR/catalog.html"', catalog)
 
     def test_existing_files_and_tool_installation_have_safety_gates(self):
