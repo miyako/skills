@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 386,
-    "tracked_bytes": 4201630,
-    "tracked_markdown_bytes": 2015496,
+    "tracked_bytes": 4201749,
+    "tracked_markdown_bytes": 2015615,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1535,10 +1535,10 @@
       "group": "project and artifact management",
       "purpose": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
       "description": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
-      "bytes": 16657,
-      "lines": 345,
-      "words": 2399,
-      "sha256": "42f7cf90f7bbd40d58fd5e43754d2b47394a994f0c35ac1d76becbc92e5ff148",
+      "bytes": 16776,
+      "lines": 346,
+      "words": 2406,
+      "sha256": "176589d420a6837212c999154328f6256c636fd208c9f93c6f9de2690ed0e73c",
       "tokens": null,
       "references": [
         {
@@ -1605,6 +1605,7 @@
       "version_mentions": [
         "4D 20 R3",
         "4D 20.2",
+        "4D 21",
         "tool4d 21 R3",
         "tool4d 21 R4"
       ],
@@ -4291,10 +4292,10 @@
     {
       "path": "4d-skills/skills/4dproject/SKILL.md",
       "index_mode": "100644",
-      "index_object": "30a67f5a8cc067be1c12cf13c1b6e2f5958d3841",
+      "index_object": "ba706b4fd684069739b78d94ce86b19fc05b8cb6",
       "kind": "file",
-      "bytes": 16657,
-      "sha256": "42f7cf90f7bbd40d58fd5e43754d2b47394a994f0c35ac1d76becbc92e5ff148",
+      "bytes": 16776,
+      "sha256": "176589d420a6837212c999154328f6256c636fd208c9f93c6f9de2690ed0e73c",
       "executable": false
     },
     {
@@ -4971,10 +4972,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "f2f0f758289c3a56191146a93d3d45a82662fde8",
+      "index_object": "98d46dd65c1fdfc42d289669569c7f841aa1f546",
       "kind": "file",
       "bytes": 6404,
-      "sha256": "4264a79fffddee41b1bb3b3ed83115432e252e58dd4e5ea58a77f97daf51da55",
+      "sha256": "c21fedfaf06fc7398027758dd6201c16ef2c8f4af12d30ba6326488648a15a45",
       "executable": false
     },
     {

@@ -124,7 +124,8 @@ as a string. Examples: `2009` = (20, 0, 9) < `2070` = (20, 7, 0) <
 `20A0` = (20, 10, 0) < `2100` = (21, 0, 0). A 21.x LTS follows the
 20 Rx release line, but this ordering does not prove that every feature,
 behavior or bundled component remains unchanged.
-Check the target release notes and the project's actual dependencies.
+Check the target release notes and the project's actual dependencies. For
+example, [4D 21 changed standard-component packaging](https://blog.4d.com/en-whats-new-in-4d-21-since-4d-20-r10/).
 
 Feature gates used by other skills:
 
