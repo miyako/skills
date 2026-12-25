@@ -96,6 +96,53 @@ success or deleting anything to suppress a message.
 
 ## Version routing and revisits
 
+- **Primary-key opening errors:** distinguish intercepted
+  `PRIMARY_KEYS_ERRORS` and `-10509` engine opening errors from exporter
+  diagnostics. Preserve the full dialog, affected table names, stdout/stderr,
+  engine build, termination reason and result; an empty intercepted payload
+  does not identify a table or establish the cause. Index-progress messages
+  alone do not identify invalid keys. A crash or generic open error alone
+  does not prove a primary-key problem.
+- Starting with v14, journaled tables need valid primary keys; see the
+  [v14 conversion documentation](https://library.4d-japan.com/REFERENCE/v14/4D%20v14%20html%20doc/4D/14.3/Converting-databases-from-previous-versions.300-1705617.en.html)
+  and [migration guidance](https://kb.4d-japan.com/blog/preparing-for-v14.html).
+  Key validation occurs on data opening; do not seek a setting to bypass
+  the check or try unrelated engines instead of addressing the listed tables.
+  For confirmed journaled tables without keys, prefer adding a **new
+  auto-generated UUID primary-key field per table** over repurposing an
+  existing unique field. The latter must be checked for NULLs and duplicates.
+  The migration guidance describes existing records initially having NULL for
+  a newly added automatic key in v13 and receiving values on first v14 data
+  opening. This changes data: key preparation and population are schema/data
+  migration, **not** project export. Obtain explicit authorization and use
+  verified isolated complete-package copies; do not make changes during a
+  structure-only task. Sequence counters can be reset and are not guaranteed
+  unique; [4D recommends UUIDs](https://developer.4d.com/docs/21-R4/Develop/records).
+  The [v14 key manager](https://library.4d-japan.com/REFERENCE/v14/4D%20v14%20html%20doc/4D/14.3/Primary-key-manager.300-1705581.en.html)
+  also documents a v13 component; [4D 13.4 SQL](https://library.4d-japan.com/doc/4Dv13/4D/13.4/ALTER-TABLE.300-1225629.en.html)
+  documents adding a key and enabling UUID generation. Assess the licensed
+  full application's Design-mode key assistant before assuming an older engine
+  is required. If a primary-key opening block cannot be resolved with available
+  safe unattended interaction, stop and require **a human with Design access**
+  to use the Primary Key Assistant on a fresh complete-package copy. The human
+  must confirm the listed tables and add the UUID keys; then verify population
+  on the disposable data copy, export, and disposition every diagnostic. This
+  human requirement applies to this blocked route, not every 4DB conversion.
+  Preserve exact commands,
+  original and copied structure/data, resulting hashes, dialogs and outputs.
+  Verify on the specific sample before claiming a successful route.
+  **The UUID-key route is not yet verified on Info Report v12 holdout sample
+  6**: 19.8, 21.2 and 21.3 headless opens failed. Safe unattended GUI
+  interaction was unavailable, so the assistant action, repair and subsequent
+  export were not performed; skill verification remains blocked until
+  human-assisted repair and subsequent verification.
+- Disabling the default use-log setting affects newly created data files, not
+  necessarily an existing journaled file; do not equate this with stopping an
+  existing log. Per-table exclusion in a project requires a project catalog
+  edit and removes those tables from recovery logging. A compatible historical
+  binary engine may instead expose its own per-table option. These are owner
+  decisions, not silent fixes; consult [4dcatalog](../4dcatalog/SKILL.md#journaling-and-disposable-probes)
+  and the [4D log documentation](https://developer.4d.com/docs/21-R4/Backup/log).
 - Record the source provenance, exact 4D version/build, launch arguments,
   copied data and journal, and whether data was newly created. A newly
   created empty data file permits a structural probe, not validation of
