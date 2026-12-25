@@ -44,7 +44,7 @@ A combo box shares its three data source shapes (object, array, choice list) wit
 | Standard action | Supported (`gotoPage`, submenu actions) | **Not supported** -- not listed as a combo box feature at all |
 | `Required List` (`requiredList`) | N/A (drop-down is already a closed list) | Documented as **not available** for combo boxes in the Combo Box overview page, and interactively confirmed: setting `requiredList` on a combo box has **no effect** -- keyboard entry of arbitrary text remains fully possible and `On Validate` raises no error, even though the generic Range of Values property page's "Objects Supported" line for `requiredList` lists Combo Box. To force a finite, keyboard-entry-free list of required values, use a drop-down list instead. |
 | `Focusable` | Explicit `focusable` property (like a button) | Not a listed property -- a combo box is an ordinary enterable field and is always part of the tab order the same way an input is |
-| `On Clicked` | Fires on mouse-down | **Fires only for a popup selection** -- clicking the chevron opens the popup, and choosing an item from it fires `On Clicked` (a click-driven data change), the same way it does for a drop-down list. Clicking directly into the text-entry part of a combo does **not** fire `On Clicked` -- that's ordinary text editing, tracked with `On Data Change`/`On After Edit` like a normal input. Clicking the chevron and then clicking elsewhere to dismiss the popup **without** selecting anything does not fire `On Clicked` either (confirmed interactively) |
+| `On Clicked` | Selection-dependent; verify the target build | Observed for a popup selection, not ordinary typing or dismissal without selection. Same-value selection conflicts with the official event description; see Supported Events below and test the target build |
 | Combo-specific options | -- | `automaticInsertion` (add typed-but-unlisted values to the in-memory list) and `excludedList` (reject specific values from being typed/selected), neither of which exists for drop-down lists |
 
 ## Object-based
@@ -139,7 +139,14 @@ On Getting focus, On Load, On Losing focus, On Mouse Enter, On Mouse Leave, On M
 
 Notably absent compared to the drop-down list's event set: **On After Edit**, **On After/Before Keystroke**, **On Begin Drag Over**, **On Data Change**, **On Drag Over**, **On Drop**, **On Header**. Use `On Data Change` (https://developer.4d.com/docs/Events/onDataChange) to react to entries as with any ordinary input area -- despite `On Data Change` being present in the descriptive text of the official Combo Box overview page, it is **not** listed in that same page's own "Supported Events" enumeration, an inconsistency in the source documentation worth noting; behavior should be confirmed interactively if this event is depended upon.
 
-`On Clicked` is likewise absent from this official list, yet **confirmed interactively to actually fire** -- but only for a popup-driven selection (click the chevron, then choose an item from the popup), the same click-is-a-data-change semantics as a drop-down list's `On Clicked`. It does not fire for ordinary typing in the text-entry part of the combo (that's `On Data Change`/`On After Edit` territory, same as any input), nor does it fire if the popup is opened and then dismissed without a selection (clicking outside it to cancel). As with `On Data Change`, it does not matter whether the newly selected value equals the value that was already there -- a click-driven selection fires `On Clicked` regardless.
+`On Clicked` is likewise absent from this overview's event list, yet was
+observed interactively for a popup-driven selection, not ordinary typing or
+dismissal without selection. The observation also reported the event when
+reselecting the same value; the 21 R5 beta
+[On Clicked documentation](https://developer.4d.com/docs/Events/onClicked)
+says it occurs only when another value is selected. Preserve this
+discrepancy and test both cases in the target build; do not rely on either
+as universal behavior.
 
 ## CLI Verification Caveat
 
