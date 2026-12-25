@@ -23,6 +23,11 @@ reviewed run; follow the backup and metadata precautions in `4dlocalise`.
 The XLIFF generator no longer replaces differing existing files; generate
 into a new directory and review replacements.
 
+`4dform/scripts/fake_buttons.py` no longer modifies one or more forms in
+place. Run it on one form to preview candidates, then use `--output` with a
+new path to create a review copy. Inspect and approve each removal before
+adopting it; geometric matching cannot establish that an object is unused.
+
 The new source-repository utilities are optional and require Python 3 and
 PyYAML, already required by the existing skill validator:
 

@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 381,
-    "tracked_bytes": 4102933,
-    "tracked_markdown_bytes": 1985875,
+    "tracked_bytes": 4103232,
+    "tracked_markdown_bytes": 1986174,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -4911,10 +4911,10 @@
     {
       "path": "docs/MIGRATION.md",
       "index_mode": "100644",
-      "index_object": "e4eb2e6ee829eb2366b8a37834e5f046dc36ac4c",
+      "index_object": "57ba6f68dbda68afa598c8be42ac38679cbe7713",
       "kind": "file",
-      "bytes": 4312,
-      "sha256": "1cd4416e83edc16f899d8214171e2585f403292417f33a30f525808043e2c743",
+      "bytes": 4611,
+      "sha256": "707557a788e7fbfa0cd46e855e28409dc060b9cd6421d293c8911ca779c272ab",
       "executable": false
     },
     {
