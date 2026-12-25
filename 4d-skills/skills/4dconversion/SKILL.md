@@ -18,11 +18,8 @@ folder; the timestamp identifies when it was generated.
 ## Binary conversion and 4D Write
 
 For a binary database that contains legacy 4D Write plugin calls, convert the
-database structure to a project **before replacing or removing** the old
-plugin. This is a sequencing constraint, not a preference: project export
-captures the plugin-dependent structure and method text first; installing a
-replacement in the binary copy before export can add token or syntax diagnostics
-that obscure the conversion state.
+database structure to a project **before replacing** the old plugin. Preserve
+the original and review the export diagnostics before migrating plugin calls.
 
 4D Write commands and constants in interpreted structure can appear as numeric
 tokens after legacy plugin parsing, for example:
@@ -37,7 +34,9 @@ and compare the exported methods and forms against the original binary
 behavior. The replacement repository must be named explicitly and its version
 and manifest provenance retained. `miyako/4d-plugin-4D-Write` is the
 compatibility replacement for 4D 21 or later; it also ships `WriteKit.4dbase`
-for optional class support.
+for optional class support. Its migration guide states that old Write documents
+cannot be opened directly and need separate conversion; preserve the old data
+and check converted documents and templates for fidelity.
 
 When a GUI opening reaches startup code or a modal application screen before
 Design mode, use the supported full-4D `--skip-onstartup` launch flag on a fresh
@@ -49,17 +48,22 @@ succeeded.
 For legacy structures that open in application mode, a local `.4DLink` can
 request a standard opening that still bypasses startup. Set
 `open_in_custom_mode="false"` explicitly; do not rely on omission or on a
-previous custom-mode link. The 4D 21 application DTD also defines
+previous custom-mode link. This does **not** guarantee Design mode: a structure
+configured to start in Application mode may still open there. On macOS,
+Option-context-click and select **Go to Design Mode**, as documented in
+[4D's knowledge base](https://kb.4d.com/assetid=79609). Verify the mode before
+exporting. The 4D 21 application DTD also defines
 `structure_opening_mode="1"` for interpreted mode,
-`skip_onstartup_method="true"`, `reopen_design_windows="true"`, and
-`structure_conversion_mode="2"` for an unattended structure conversion
-selection. Supply the actual system path in `structure_file`.
+`skip_onstartup_method="true"`, and `reopen_design_windows="true"`. Supply the
+actual system path in `structure_file`.
 
-If no current data file exists, preselect a disposable working-copy data file
-with `data_opening_mode="2"` and `data_file="..."`; do not copy or alter
-production data merely to run structure export. A missing data file must not
-be confused with an export result, and an opened 4D window in application mode
-is not evidence that Design-mode export controls are available.
+Preselect a matching working-copy data file with `data_opening_mode="2"` and
+`data_file="..."`, or create a new data file for the isolated structure using
+4D. Never assume a valid-looking 4DD belongs to the structure: a mismatch
+dialog can indicate that their UUIDs differ. Preserve original data and never
+alter it merely to run structure export. A missing or mismatched data file must
+not be confused with an export result, and an opened 4D window in Application
+mode is not evidence that Design-mode export controls are available.
 
 ## QuickDraw PICT assets
 
