@@ -1,0 +1,10 @@
+[
+  {"id":"heldout-plugin-transfer","prompt":"Check when PA_SetStringInArray takes ownership of an allocated Unicode string in a native 4D plugin.","expected":"canonical-router","owner":"4dplugin"},
+  {"id":"heldout-plugin-borrow","prompt":"Review whether a plugin may dispose the string returned by PA_GetStringInArray.","expected":"canonical-router","owner":"4dplugin"},
+  {"id":"heldout-settings-validation","prompt":"Can XML well-formedness establish that a database's .4DSettings file is valid for 4D?","expected":"canonical-router","owner":"4dsettings"},
+  {"id":"heldout-settings-edit","prompt":"Preserve unknown attributes while changing an existing .4DSettings document.","expected":"canonical-router","owner":"4dsettings"},
+  {"id":"heldout-form","prompt":"Inspect object geometry in a project form definition with a .4DForm extension.","expected":"4dform"},
+  {"id":"heldout-catalog","prompt":"Add a field to the project's catalog.4DCatalog database definition.","expected":"4dcatalog"},
+  {"id":"heldout-components","prompt":"Before launching tool4d, stage the components declared in Project/Sources/dependencies.json.","expected":"canonical-router","owner":"4dcomponents"},
+  {"id":"heldout-methods","prompt":"Set a project method's invisible attribute so it is absent from the Run Method menu.","expected":"canonical-router","owner":"4dmethods"}
+]
