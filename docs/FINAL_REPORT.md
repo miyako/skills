@@ -451,7 +451,7 @@ none lack one. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Its optional section queue compares baseline ATX headings with exact
-normalized ledger heading text: 331 of 1,835 headings match and 1,504
+normalized ledger heading text: 332 of 1,835 headings match and 1,503
 are unmatched candidates. These are not counts of audited or missing
 rules: grouped descriptions, duplicate names, preambles, Setext headings
 and non-Markdown content require separate review.
@@ -735,7 +735,8 @@ The SQLite reader's summary now distinguishes read-only database contents
 from separately written exports and the optional `--in-place` shared-memory
 sidecar, consistent with its detailed guidance. Its usage examples no longer
 promise row order or representative samples: the engine's query has no
-`ORDER BY`.
+`ORDER BY`. The raw WAL parser and in-place SQLite engine are distinguished
+when describing use of the shared-memory index.
 The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit
 replacement path and the skill requires the user's approval for it.

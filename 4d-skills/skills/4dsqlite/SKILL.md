@@ -26,8 +26,9 @@ or a source application:
   (`.anki2`, `.mbtiles`, `.gpkg`, browser and messaging profiles, iOS /
   Android app containers, Core Data stores)
 * their sidecars: `-wal` (write-ahead log; committed transactions are
-  included), `-shm` (reported only), `-journal` (rollback journal; a hot
-  one is detected and, by default, not applied)
+  included), `-shm` (reported by the reader; SQLite may use or create it
+  with `--in-place`), `-journal` (rollback journal; a hot one is detected
+  and, by default, not applied)
 
 Files are recognised by their 16-byte header (`SQLite format 3\0`), never
 by extension: a Paradox, dBase or Access `.db`/`.dbf` is reported as "not
@@ -345,8 +346,9 @@ backups before making changes.
   exported with `--include-internal`). The raw backend never reads
   virtual tables and exports VIRTUAL generated columns as NULL (with a
   warning); use the engine for both.
-* The `-shm` file is not read (it only indexes the WAL, which is
-  scanned directly).
+* The raw parser scans the WAL directly without reading `-shm`. With
+  `--in-place`, the SQLite engine may use or create the shared-memory
+  index beside the database.
 * Deleted rows in free pages or freeblocks are not recovered.
 * Custom collations, functions and extensions loaded by the application
   are not available: views, triggers and indexes that need them are
