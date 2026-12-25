@@ -17,7 +17,7 @@ description: >
 |---|---|
 | Embedding model choice and acceptance test | `4dembeddings` |
 | Vector field and index in the catalog | `4dcatalog` |
-| Vector query syntax | `4dorda` (`references/queries.md`) |
+| Vector query syntax | [`4dorda` queries](../4dorda/references/queries.md) |
 | Shipping the data | `demo-data-distribution` |
 
 ## Data
@@ -32,6 +32,10 @@ description: >
   inherited demo had `type="3"` on both fields, so it compared two scans.
 
 ## Build (headless)
+
+Build only with authorized, disposable data. Before changing an existing
+project or data file, preserve verified independent backups outside disposable
+worktrees and work on isolated copies; do not drop an index from user data.
 
 `BuildDemoData` started with tool4d `--startup-method` and
 `--user-param '{"quit":true}'`:
@@ -62,7 +66,7 @@ scan ≈ 4 s when most rows match).
 ## Sanity Check
 
 When results look wrong, separate "index wrong" from "embeddings wrong"
-with the brute-force comparison in `4dorda` (`references/queries.md`).
+with the brute-force comparison in [`4dorda` queries](../4dorda/references/queries.md).
 Identical order = the index is fine; look at the model (`4dembeddings`).
 
 ## Present

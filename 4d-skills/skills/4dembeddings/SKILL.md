@@ -24,17 +24,17 @@ description: >
 |---|---|
 | AI Kit calls, async callbacks | `4daikit` |
 | Vector fields and the vector index in the catalog | `4dcatalog` |
-| Vector queries, thresholds, sanity check | `4dorda` (`references/queries.md`) |
+| Vector queries, thresholds, sanity check | [`4dorda` queries](../4dorda/references/queries.md) |
 | Calibrating a demo threshold, timing indexed vs scan | `demo-vector-search` |
-| Declaring components, `Components/` staging | `4dproject` (`references/dependencies.md`) |
-| Process hygiene on a shared desktop | `4dcli` (`references/shared-desktop.md`) |
+| Declaring components, `Components/` staging | [`4dproject` dependencies](../4dproject/references/dependencies.md) |
+| Process hygiene on a shared desktop | [`4dcli` shared desktop](../4dcli/references/shared-desktop.md) |
 
 ## Setup
 
 `Project/Sources/dependencies.json` declares 4D AI Kit and the `llama-cpp`
 component, with its `event`, `workers`, `tcp`, and `hash` dependencies.
 Use repository coordinates and versions from the selected component
-releases (`4dproject`, `references/component-releases.md`).
+releases ([`4dproject` component releases](../4dproject/references/component-releases.md)).
 
 Wrap the model in one class (`cs.EmbeddingModel`) holding: port,
 Hugging Face repository and file, local folder (`~/.GGUF/<repo>`), model
@@ -50,7 +50,7 @@ name, and the query/document prefixes. Its functions:
 Server options that worked for a 768-dim model: `embeddings: True`,
 `pooling: "mean"`, `ctx_size`/`batch_size`/`ubatch_size` 8192,
 `n_gpu_layers: -1`. Callbacks run in other processes: forward status to
-the form with `CALL FORM` (`4dform`, `references/async-ui.md`).
+the form with `CALL FORM` ([`4dform` async UI](../4dform/references/async-ui.md)).
 
 Check the model card for **prefixes**: ruri-v3 expects `検索クエリ: ` on
 queries and `検索文書: ` on documents; e5 uses `query: ` / `passage: `.
@@ -100,7 +100,9 @@ Observed:
 The component bundles a platform llama-server
 (`Components/llama-cpp.4dbase/Resources/bin/macOS/llama-server`), which runs
 standalone as an OpenAI-compatible `/v1/embeddings` endpoint. A demo whose
-provider is OpenAI can be exercised end to end with zero API cost: point the
+provider is OpenAI can be exercised end to end with zero API cost on an
+isolated copy with independently verified backups of any existing
+configuration and data outside disposable worktrees. Point its
 provider `baseURL` in `AIProviders.json` at
 `http://127.0.0.1:<port>/v1/` and the model at the GGUF file stem, run the
 demo's real generate/search code, then **restore the config and the data
@@ -118,7 +120,7 @@ quote the corpus text.
   form; disable search until ready.
 * Stop in `On Exit`.
 * Headless builds: stop only a server **this run** started, before
-  `QUIT 4D` (`4dcli`, `references/shared-desktop.md`).
+  `QUIT 4D` ([`4dcli` shared desktop](../4dcli/references/shared-desktop.md)).
 
 Throughput observed on Apple Silicon (q8, batch 128): 100k Japanese
 tickets in ≈ 8 min; vector index build 100k × 768 ≈ 19 s.

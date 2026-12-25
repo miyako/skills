@@ -19,7 +19,7 @@ an application-wide process or window-management architecture.
 |---|---|
 | Form JSON, object methods, events, and standard actions | `4dform` |
 | Localised window titles and labels | `4dlocalise` |
-| Menu definitions | `4dproject` (`references/menus.md`) |
+| Menu definitions | [`4dproject` menus](../4dproject/references/menus.md) |
 | Running 4D from the command line | `4dcli` |
 
 References:

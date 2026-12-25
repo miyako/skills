@@ -54,7 +54,7 @@ Not all deprecated commands use the `_o_`/`_O_` prefix. Also watch for:
 | `Get localized string` | `Localized string` | 20 R7+. See the `4dlocalise` skill. |
 | `C_LONGINT`, `C_TEXT`, ... `C_COLLECTION` | `var` / `#DECLARE` | 20 R7+. See `declarations.md`. |
 | `New process` used only to get an event cycle for a dialog | `CALL WORKER(1; ...)` + `DIALOG(...; *)` | An obsolete pattern rather than a renamed command. See the `4dstartup` skill. |
-| Menu methods that wrap one command (`m_Quit` → `QUIT 4D`) | `"action"` in `menus.json` | See `references/menus.md` in the `4dproject` skill. |
+| Menu methods that wrap one command (`m_Quit` → `QUIT 4D`) | `"action"` in `menus.json` | See [`4dproject` menus](../../4dproject/references/menus.md). |
 
 > This table is **not exhaustive**. Check the command's page on
 > `https://developer.4d.com/docs/commands/` for a "Deprecated" notice (or

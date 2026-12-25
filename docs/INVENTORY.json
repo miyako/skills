@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 360,
-    "tracked_bytes": 3896403,
-    "tracked_markdown_bytes": 1917504,
+    "tracked_bytes": 3898908,
+    "tracked_markdown_bytes": 1918291,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -269,6 +269,7 @@
         "4dcompile-errors",
         "4dcomponents",
         "4dconversion",
+        "4dembeddings",
         "4dform",
         "4dlang",
         "4dlsp",
@@ -506,10 +507,10 @@
       "group": "forms and UI",
       "purpose": "4D form stylesheets: styleSheets.css / styleSheets_mac.css / styleSheets_windows.css and the form \"css\" property, 4D CSS syntax and specificity (form JSON beats CSS), class assignment, dark mode with prefers-color-scheme and the \"automatic\" / \"automaticAlternate\" colour values, resolving theme colours at runtime with hidden reference objects, and macOS Tahoe Liquid Glass / Fluent UI form themes (form-theme media queries, theme-specific sizing, FORM theme).",
       "description": "4D form stylesheets: styleSheets.css / styleSheets_mac.css / styleSheets_windows.css and the form \"css\" property, 4D CSS syntax and specificity (form JSON beats CSS), class assignment, dark mode with prefers-color-scheme and the \"automatic\" / \"automaticAlternate\" colour values, resolving theme colours at runtime with hidden reference objects, and macOS Tahoe Liquid Glass / Fluent UI form themes (form-theme media queries, theme-specific sizing, FORM theme).",
-      "bytes": 8652,
+      "bytes": 8711,
       "lines": 185,
-      "words": 1221,
-      "sha256": "5750f89db9c47ce64e21241056be3af6b84bc412f09f3918e62c089474083793",
+      "words": 1222,
+      "sha256": "7f009b41ad2c1d9c26006d2829ce354f55c9f503b11da37bb26064069fba3206",
       "tokens": null,
       "references": [
         {
@@ -580,10 +581,10 @@
       "group": "tooling and development",
       "purpose": "Local text embeddings for 4D vector search: running a GGUF model with the llama-cpp component and calling it through 4D AI Kit (no API key, no AIProviders.json), downloading models from Hugging Face, model prefixes, server lifecycle in GUI and headless runs, and the acceptance test every embedding model must pass before data is built (GGUF tokenizer metadata, <unk> pieces from /tokenize, precision@10 on the real corpus). Use when choosing, adding or debugging an embedding model.",
       "description": "Local text embeddings for 4D vector search: running a GGUF model with the llama-cpp component and calling it through 4D AI Kit (no API key, no AIProviders.json), downloading models from Hugging Face, model prefixes, server lifecycle in GUI and headless runs, and the acceptance test every embedding model must pass before data is built (GGUF tokenizer metadata, <unk> pieces from /tokenize, precision@10 on the real corpus). Use when choosing, adding or debugging an embedding model.",
-      "bytes": 6177,
-      "lines": 132,
-      "words": 890,
-      "sha256": "98b8a119f27cc37f3cab68dcb2de08641d8b57c29c941f0e445e99d56e542081",
+      "bytes": 6441,
+      "lines": 134,
+      "words": 911,
+      "sha256": "1dfca089e1f365fabb05a00dad279e9c562fcfc51ceb290c1adb3220cc345e95",
       "tokens": null,
       "references": [],
       "resources": [
@@ -594,7 +595,12 @@
         }
       ],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dcli",
+        "4dform",
+        "4dorda",
+        "4dproject"
+      ],
       "skills_linking_to": [
         "4daikit",
         "4dorda"
@@ -928,6 +934,7 @@
         "4dcli",
         "4dcompile-errors",
         "4dcss",
+        "4dembeddings",
         "4dfmp12",
         "4dlang",
         "4dlsp",
@@ -1306,10 +1313,10 @@
       "group": "language and database development",
       "purpose": "Modernise legacy 4D code: replace C_* declarations (C_LONGINT, C_TEXT, C_OBJECT...) with var and #DECLARE, clean Compiler_Methods / Compiler_Variables, and replace deprecated or compatibility-layer commands (_o_ / _O_ prefixes, _O_PLATFORM PROPERTIES, OBJECT SET ACTION with _o_Object Accept action) with their modern equivalents. Use when upgrading or auditing an older 4D project.",
       "description": "Modernise legacy 4D code: replace C_* declarations (C_LONGINT, C_TEXT, C_OBJECT...) with var and #DECLARE, clean Compiler_Methods / Compiler_Variables, and replace deprecated or compatibility-layer commands (_o_ / _O_ prefixes, _O_PLATFORM PROPERTIES, OBJECT SET ACTION with _o_Object Accept action) with their modern equivalents. Use when upgrading or auditing an older 4D project.",
-      "bytes": 2481,
+      "bytes": 2499,
       "lines": 58,
       "words": 353,
-      "sha256": "c7bad2990d8f044f0ed9151cc277b561d0c35774a8e94b9877e90c32f0e67a50",
+      "sha256": "fb3ac1a4c60ce67e8127409b7fa9645fddb7cfa837e3a4530ff779a38e235561",
       "tokens": null,
       "references": [
         {
@@ -1319,8 +1326,8 @@
         },
         {
           "path": "4d-skills/skills/4dmodernise/references/deprecated-commands.md",
-          "bytes": 9210,
-          "sha256": "5a96b714bcb162df6570976b836ca59563360f73da9f4d817f05f782a41df9c8"
+          "bytes": 9220,
+          "sha256": "c63d94c9a70ed768e058c9a6cc34b9a4e5693f5423ca77b16f0ab4c45b1c2dfa"
         }
       ],
       "resources": [],
@@ -1369,8 +1376,10 @@
       ],
       "skills_linking_to": [
         "4dcatalog",
+        "4dembeddings",
         "4dlang",
-        "create-new-application-from-brief"
+        "create-new-application-from-brief",
+        "demo-vector-search"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -1487,11 +1496,13 @@
         "4dcompile-errors",
         "4dcomponents",
         "4dcss",
+        "4dembeddings",
         "4dform",
         "4dlang",
         "4dlocalise",
         "4dmethods",
         "4dmodernise",
+        "4dstartup",
         "4dtools",
         "create-new-application-from-brief",
         "demo-shareable-repo",
@@ -1604,15 +1615,17 @@
       "group": "forms and UI",
       "purpose": "Open and sequence 4D form windows from startup methods, menus, or other forms. Covers the documented blocking and non-blocking DIALOG patterns, form data, window creation, and standard accept/cancel behavior.",
       "description": "Open and sequence 4D form windows from startup methods, menus, or other forms. Covers the documented blocking and non-blocking DIALOG patterns, form data, window creation, and standard accept/cancel behavior.",
-      "bytes": 3813,
+      "bytes": 3831,
       "lines": 101,
       "words": 570,
-      "sha256": "dc3f83792932a94976a0a19fc5ef644dbbc4bc067a130be94be1d713dc755004",
+      "sha256": "6eee371ef6936dea3cffb428aada75e85f2b25fcbabf04ee892e71867e0b32ff",
       "tokens": null,
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dproject"
+      ],
       "skills_linking_to": [
         "4daikit",
         "4dfmp12",
@@ -2043,15 +2056,17 @@
       "group": "demonstrations",
       "purpose": "Build and present a 4D vector-search demo: realistic corpus scale, a real vector index (not a B-tree on a vector field), headless data build in batches, per-model threshold calibration on the real corpus, timing indexed vs full-scan queries side by side, a brute-force sanity check, and README numbers. Use when creating, fixing or presenting a demo of 4D.Vector fields, vector indexes or semantic search.",
       "description": "Build and present a 4D vector-search demo: realistic corpus scale, a real vector index (not a B-tree on a vector field), headless data build in batches, per-model threshold calibration on the real corpus, timing indexed vs full-scan queries side by side, a brute-force sanity check, and README numbers. Use when creating, fixing or presenting a demo of 4D.Vector fields, vector indexes or semantic search.",
-      "bytes": 3235,
-      "lines": 82,
-      "words": 522,
-      "sha256": "805404c99deef89969414a36f0ac9fc218354f56d38bb7ea92011dcd601aca72",
+      "bytes": 3498,
+      "lines": 86,
+      "words": 556,
+      "sha256": "4e245839f33ac10b82fe1a7c91e1209df64a2380e588c3d4afe890d0f7235c83",
       "tokens": null,
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dorda"
+      ],
       "skills_linking_to": [
         "4dorda"
       ],
@@ -3175,10 +3190,10 @@
     {
       "path": "4d-skills/skills/4dcss/SKILL.md",
       "index_mode": "100644",
-      "index_object": "f1e40ed43a0ac24a12053c41c970b9a6c19d1aa2",
+      "index_object": "23d382650a1a75a8e10580af4dd3ca10a3d5b69c",
       "kind": "file",
-      "bytes": 8652,
-      "sha256": "5750f89db9c47ce64e21241056be3af6b84bc412f09f3918e62c089474083793",
+      "bytes": 8711,
+      "sha256": "7f009b41ad2c1d9c26006d2829ce354f55c9f503b11da37bb26064069fba3206",
       "executable": false
     },
     {
@@ -3220,10 +3235,10 @@
     {
       "path": "4d-skills/skills/4dembeddings/SKILL.md",
       "index_mode": "100644",
-      "index_object": "75df45a50a3ebc955c33ef56d39335026094f7eb",
+      "index_object": "686cc0380ef145f7c496cd2596c4ae9da8a87d79",
       "kind": "file",
-      "bytes": 6177,
-      "sha256": "98b8a119f27cc37f3cab68dcb2de08641d8b57c29c941f0e445e99d56e542081",
+      "bytes": 6441,
+      "sha256": "1dfca089e1f365fabb05a00dad279e9c562fcfc51ceb290c1adb3220cc345e95",
       "executable": false
     },
     {
@@ -3877,10 +3892,10 @@
     {
       "path": "4d-skills/skills/4dmodernise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "a2d05ca04bae6451d19de4409719430bbfebee80",
+      "index_object": "9a0db45aecc7fbd4227d3a3ae7929397d2107e0e",
       "kind": "file",
-      "bytes": 2481,
-      "sha256": "c7bad2990d8f044f0ed9151cc277b561d0c35774a8e94b9877e90c32f0e67a50",
+      "bytes": 2499,
+      "sha256": "fb3ac1a4c60ce67e8127409b7fa9645fddb7cfa837e3a4530ff779a38e235561",
       "executable": false
     },
     {
@@ -3895,10 +3910,10 @@
     {
       "path": "4d-skills/skills/4dmodernise/references/deprecated-commands.md",
       "index_mode": "100644",
-      "index_object": "8ddd49cbba46841902403f1b7fdf6ba853904dff",
+      "index_object": "b6d3039f4bad65e5861e1e12abb4fabeea413a58",
       "kind": "file",
-      "bytes": 9210,
-      "sha256": "5a96b714bcb162df6570976b836ca59563360f73da9f4d817f05f782a41df9c8",
+      "bytes": 9220,
+      "sha256": "c63d94c9a70ed768e058c9a6cc34b9a4e5693f5423ca77b16f0ab4c45b1c2dfa",
       "executable": false
     },
     {
@@ -4066,10 +4081,10 @@
     {
       "path": "4d-skills/skills/4dstartup/SKILL.md",
       "index_mode": "100644",
-      "index_object": "0bce0b0961a783d4a13811db07ac0a1832fab0af",
+      "index_object": "9d0193182d3a7f0eaaa18e6fe12b40131d34c349",
       "kind": "file",
-      "bytes": 3813,
-      "sha256": "dc3f83792932a94976a0a19fc5ef644dbbc4bc067a130be94be1d713dc755004",
+      "bytes": 3831,
+      "sha256": "6eee371ef6936dea3cffb428aada75e85f2b25fcbabf04ee892e71867e0b32ff",
       "executable": false
     },
     {
@@ -4336,10 +4351,10 @@
     {
       "path": "4d-skills/skills/demo-vector-search/SKILL.md",
       "index_mode": "100644",
-      "index_object": "d92166a7f8c5e71d223dc36f2358bc3c03eb7f97",
+      "index_object": "27ee33f6e084ac82c47dd6e92aacd50484c7351c",
       "kind": "file",
-      "bytes": 3235,
-      "sha256": "805404c99deef89969414a36f0ac9fc218354f56d38bb7ea92011dcd601aca72",
+      "bytes": 3498,
+      "sha256": "4e245839f33ac10b82fe1a7c91e1209df64a2380e588c3d4afe890d0f7235c83",
       "executable": false
     },
     {
@@ -4579,10 +4594,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9f7aae21e5ed4b727645aaac126a2a7dce2886ba",
+      "index_object": "9a7db5711019d28da87ef09a2b60851f61a74cd1",
       "kind": "file",
-      "bytes": 14673,
-      "sha256": "e7b46fa8580304ad16fb3ef9a8ab9ae0bc10c264a6c4312e71286eb3f3a62cb9",
+      "bytes": 14828,
+      "sha256": "1f488231d4e4237fe9682645fe52af81862d9cc8f3dd4b31b256f5e19c5582c4",
       "executable": false
     },
     {
@@ -4593,10 +4608,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "ed1d6aa7041216d3f4056e081ceed004d50f0607",
+      "index_object": "acc8e9c22a3d541377d982ab8c3b1f628fb02e46",
       "kind": "file",
       "bytes": 6388,
-      "sha256": "39937e76fe0ef8b554db92735d5e427e8e38f4be41e42e38989a2d1acad778d0",
+      "sha256": "38599886af6f782bea51820a531b02e346c870a23a994e1c206110023e6780e6",
       "executable": false
     },
     {
@@ -4620,10 +4635,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "86c08a253957f744149cc176b549509be355a76f",
+      "index_object": "dde340782ccfc131c4ed76de27ce90713ffa2b8a",
       "kind": "file",
-      "bytes": 25417,
-      "sha256": "f2946c5334d98a6c71ed24d3ec6bb1464bbac30347e6f935a6dfd01a3f647b43",
+      "bytes": 27135,
+      "sha256": "708e1506c61605c70a30b3fab50574709428af07ba28403f5ac77e261e75ec7e",
       "executable": false
     },
     {

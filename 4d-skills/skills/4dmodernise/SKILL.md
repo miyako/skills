@@ -33,7 +33,7 @@ section lists the feature gates).
 | Version detection, token suffix rules | `4dproject` |
 | `Get localized string` → `Localized string`, XLIFF | `4dlocalise` |
 | `New process` + blocking `DIALOG` startup patterns | `4dstartup` |
-| Method wrappers in `menus.json` → standard actions | `4dproject` (`references/menus.md`) |
+| Method wrappers in `menus.json` → standard actions | [`4dproject` menus](../4dproject/references/menus.md) |
 | Method attributes (`invisible`, `shared`, ...) | `4dmethods` |
 | Checking that rewritten `.4dm` is valid | `4dlsp` |
 | Looking up a command's current signature | `4dlang` |
