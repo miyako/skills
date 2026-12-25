@@ -314,7 +314,9 @@ records, and verify the outcome. The return-type observation was measured on
   scope are unresolved; verify the exact target build and entity lifecycle
   on disposable data before relying on auto-merge, and check persisted
   values as well as status. Preserve and reconcile unexpected results rather
-  than retrying against user data.
+  than retrying against user data. In a separate 21.3 LTS synthetic test,
+  independently loaded entities changing the same longint returned
+  `dk status automerge failed` and kept the first saved value.
 * **Pessimistic locking:** `$e.lock()` fails with `dk status locked` when
   another process holds the lock. Call `.unlock()` as many times as
   `.lock()`; a lock is also released when no reference to the entity remains

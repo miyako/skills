@@ -489,6 +489,7 @@ are tested; its cases have not been evaluated by a model.
 | ORDA indexed and null queries | 21 R5 build 100233: fresh synthetic longint records produced two range matches and one literal-null match; binding `Null` produced zero matches. |
 | ORDA selection copy | 21 R5 build 100233: adding to a query selection raised 1637; adding to its copy succeeded. No list-box interaction tested. |
 | ORDA auto-merge | 21.3 LTS build 100719: a newly saved entity clone produced a successful auto-merge status with a changed longint stored as Null; a related run exited on signal 11. Loaded-entity controls preserved both changes. Scope and cause are unresolved. |
+| ORDA same-field merge conflict | 21.3 LTS build 100719: independently loaded entities changed the same synthetic longint; the second save returned `dk status automerge failed`, preserving the first value. |
 | Isolated 4D language and LSP tools | Release v0.1.12 macOS arm64 lookup binaries returned the expected JSON Parse and Entity.save results. LSP 0.3.0 with tool4d 21 R5 build 100233 reported zero diagnostics for the synthetic query method and a syntax error for a deliberately broken control. |
 | Isolated `project_form_to_image` capture | The bundled method produced a valid 700×381 PNG of the copied root form; static template only |
 | Six-model evaluation | Not run |
@@ -547,6 +548,9 @@ or a clone of an entity freshly loaded with `get()`, stored both changed
 values. Two 21 R5 build 100233 attempts also exited on signal 11 without a
 final result. The cause and generality are unknown; this does not establish
 behavior for other entity lifecycles or field types. No user data was used.
+A separate fresh-data 21.3 test loaded two entities with `get()`, changed
+the same longint to 2 and 3, then auto-merged the second. It returned
+`success: false` and `dk status automerge failed`; the stored value remained 2.
 
 For the language and LSP checks, the three v0.1.12 macOS arm64 release
 archives were downloaded with `SHA256SUMS` to a new private scratch
