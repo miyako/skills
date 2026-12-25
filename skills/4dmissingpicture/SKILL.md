@@ -79,6 +79,12 @@ total, including Statistics, reported the same diagnostic; the Statistics
 assessment does not establish completeness for the others or make their
 errors automatically dismissible.
 
+A separate campaign recorded `?2052` alongside Mandatory errors in four
+distinct structures, and `?10056` in a different menu in another structure.
+Those cases were not resolved by the campaign. Triage each picture and
+other diagnostic independently; fixing or accepting one does not resolve
+the others.
+
 References: [4D project conversion and picture export](https://blog.4d.com/convert-an-existing-database-into-a-project/),
 [PICTURE LIBRARY LIST](https://developer.4d.com/docs/21/commands/picture-library-list),
 [GET MENU ITEM ICON](https://developer.4d.com/docs/21/commands/get-menu-item-icon).

@@ -36,9 +36,9 @@ have the same contextual fields or that this catalogue is complete.
 ## Safe workflow
 
 1. Make and verify independent backups of the interpreted `.4DB`, data,
-   resources, settings, web files, existing project, and log before any
-   conversion, repair, or test. Work on an isolated copy with a separate
-   copy of the data and resources. A 4D version upgrade may itself modify
+   its required journal, resources, settings, web files, existing project,
+   and log before any conversion, repair, or test. Work on an isolated copy
+   with a separate copy of the data and resources. A 4D version upgrade may itself modify
    structure or data; distinguish it from export to project.
 2. The documented export creates/replaces `Project` next to the binary
    database and may use shared Resources, Logs, Web and data. A retry can
@@ -58,7 +58,8 @@ have the same contextual fields or that this catalogue is complete.
    and version; require the result and expected artifacts, not just exit 0.
    A headless invocation that works in one version or application is not
    proof that another supports the same path. Preserve the output before
-   testing or retrying.
+   testing or retrying. Follow the version-routing and retry guidance below
+   if the binary cannot be opened or the exporter returns no usable result.
 4. Check `success`, then group and count exact message texts by severity to
    size the work. Filter warnings or a repeated message as needed, but retain
    and inspect every occurrence and its optional table/form/object context.
@@ -92,3 +93,50 @@ outcomes remain unverified. For unknown messages, including form-helper
 diagnostics, inspect the actual log and compare the affected binary and
 converted artifacts; report uncertainty rather than guessing, inferring
 success or deleting anything to suppress a message.
+
+## Version routing and revisits
+
+- Record the source provenance, exact 4D version/build, launch arguments,
+  copied data and journal, and whether data was newly created. A newly
+  created empty data file permits a structural probe, not validation of
+  the original records. Investigate missing or mismatched journals using
+  [4dcatalog](../4dcatalog/SKILL.md#journaling-and-disposable-probes);
+  do not delete journals or disable production journaling to make a run open.
+- An explicit `-10537` / “not using object notation” opening error calls
+  for a compatible older 4D version and an appropriate staged upgrade on
+  fresh copies, followed by verification in the intended target version.
+  An intercepted dialog, timeout, crash, or “invalid structure” message
+  alone does **not** establish that cause. Inspect full output and the source
+  format, version compatibility and dependencies before selecting a route.
+  Enabling object notation can change language interpretation: inspect
+  upgrade warnings, compile and test affected identifiers and methods.
+  Use documented version-specific opening and conversion options; suppressing
+  a prompt is not itself proof that an upgrade or export succeeded.
+- Keep each attempt's exit status, timeout, stdout/stderr, structured result,
+  logs and generated files separately. If no valid exporter result is
+  available, classify export as **unknown**, even if the process exits zero.
+  A timeout does not establish whether export began or completed; inspect
+  startup dialogs, journal/data errors, method execution and artifacts.
+  Revisit with a fresh isolated copy, a justified compatible engine and
+  bounded run; preserve the prior attempt. A crash or failed opening before
+  export is an opening/upgrade failure, not an export failure. Do not retry
+  indefinitely or touch an unrelated 4D process.
+- For batches, retain each source occurrence and its archive path, hashes,
+  companion resources/data, attempt and outcome. Identical structure hashes
+  may share a structural test, but do not prove that different packaged
+  resources, data or settings will behave identically; record which
+  occurrences were actually tested and revisit differing companions.
+  Track unresolved and unknown cases explicitly rather than counting them as
+  successful or discarding duplicates.
+
+In one campaign, 4D 21.3 build 100719 opening failures included explicit
+object-notation errors, intercepted dialogs and process crashes. A separate
+4D 19.8 build 19.292264 experiment used an unpublished startup plugin: 145
+unique runs timed out after an intercepted “invalid structure” dialog, and
+two 21.3 runs exited zero without an exporter result while reporting data
+or journal errors. These observations do not prove a common cause or a
+safe universal fallback. The campaign's successful exports were reopened
+and table names recorded, but record contents and behavior were not checked.
+Different 4D versions can report different results for the same legacy
+feature; an older successful export may retain attributes that a newer
+export rejects. Inspect the output and validate the actual target version.
