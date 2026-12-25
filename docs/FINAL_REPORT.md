@@ -132,6 +132,8 @@ not proof of one cause. The demo guide now also treats matching vector
 results as query-specific evidence rather than proof of index correctness.
 Embedding guidance now limits server termination to verified run-owned
 processes and avoids attributing ranking differences to a single cause.
+Its baseline model acceptance rules and observations remain recorded but
+have not been independently established as universal.
 These changes are static guidance; no new
 data-backed 4D execution was performed.
 
