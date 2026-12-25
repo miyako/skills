@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4163862,
-    "tracked_markdown_bytes": 2003130,
+    "tracked_bytes": 4164379,
+    "tracked_markdown_bytes": 2003290,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1660,10 +1660,10 @@
       "group": "tooling and development",
       "purpose": "Read SQLite 3 database files (.db, .sqlite, .sqlite3, .db3 and application files of any extension, with their -wal and -journal sidecars) with the sqlite2json CLI: header, schema (tables, columns, declared types and affinity, keys, indexes, foreign keys, views, triggers, original SQL), rows as JSON, NDJSON, CSV or SQL, BLOBs, per-column storage profiles for choosing 4D field types, read-only integrity checks, and an independent raw parser for damaged files. Use when porting an application built on SQLite (desktop, mobile, Electron, Python, PHP, embedded) to 4D, surveying an inherited project that ships SQLite files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read SQLite 3 database files (.db, .sqlite, .sqlite3, .db3 and application files of any extension, with their -wal and -journal sidecars) with the sqlite2json CLI: header, schema (tables, columns, declared types and affinity, keys, indexes, foreign keys, views, triggers, original SQL), rows as JSON, NDJSON, CSV or SQL, BLOBs, per-column storage profiles for choosing 4D field types, read-only integrity checks, and an independent raw parser for damaged files. Use when porting an application built on SQLite (desktop, mobile, Electron, Python, PHP, embedded) to 4D, surveying an inherited project that ships SQLite files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 18212,
-      "lines": 344,
-      "words": 2610,
-      "sha256": "ebfb9c00703c583206dda9ca239da1a06d0c5ee1d11582038986d4f797722c5b",
+      "bytes": 18372,
+      "lines": 346,
+      "words": 2630,
+      "sha256": "c69b6041f67e9a2792695bebf52681a8b724ac2d55e36998a67c648a0948ba29",
       "tokens": null,
       "references": [
         {
@@ -4348,10 +4348,10 @@
     {
       "path": "4d-skills/skills/4dsqlite/SKILL.md",
       "index_mode": "100644",
-      "index_object": "401873116c0aa7893649ddc0f283dd4365d03fc2",
+      "index_object": "088b1283fc24f393f8816954b932455532719adf",
       "kind": "file",
-      "bytes": 18212,
-      "sha256": "ebfb9c00703c583206dda9ca239da1a06d0c5ee1d11582038986d4f797722c5b",
+      "bytes": 18372,
+      "sha256": "c69b6041f67e9a2792695bebf52681a8b724ac2d55e36998a67c648a0948ba29",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "106c13d258eddb6f8200503d5288455b474a5ac0",
+      "index_object": "864502fa85c0cf4465ec7f773c9dc4ee7a7bdc87",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "79258da2f9aad8aacee3c2918a3ad139d841e38372a5ee76346d80467d355512",
+      "sha256": "48c2e3a451d5feba153d957d58ace0bad532236b656dc1b559ea72274d871b45",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "4263c3463f6c46c34efd0e19a3f34114d805b013",
+      "index_object": "675a9b2f72458cfc8a2add8d98a157b03a06b968",
       "kind": "file",
-      "bytes": 130335,
-      "sha256": "a9d567beacbdce5d108198f263b65cab8ffd2eed3baac3d43f45a13e5b4d3a7f",
+      "bytes": 130692,
+      "sha256": "acd4c947ed912572fe558ce73ac937ef527d9508f61796a634b99aee1bf76fd0",
       "executable": false
     },
     {

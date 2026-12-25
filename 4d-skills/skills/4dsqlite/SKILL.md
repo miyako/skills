@@ -263,16 +263,18 @@ sidecars.
   raw parser's own WAL reader; uncommitted frames are ignored.
   `info.sidecars.wal` reports frames, commits and why the valid log ends
   early, if it does. Copying only the main file of a WAL database loses
-  those transactions: always copy `-wal` with it.
+  those transactions. A consistent snapshot must account for the WAL;
+  copying the main file and WAL separately while writes continue is not
+  enough to guarantee consistency.
 * A **hot rollback journal** (`-journal` with content,
   `info.sidecars.journal.state: "possibly hot"`) means a transaction was interrupted: the main file may
   be half-written. It is not applied by default (a warning says so);
   `--recover-journal` rolls the transaction back on a private copy, which
   is what SQLite would do on the next open. Compare both readings.
-* sqlite2json never creates, deletes or changes files beside the
-  database (except `-shm` with `--in-place`), so it is safe to run on a
-  live application's files -- but a database being written while it is
-  read may give an inconsistent snapshot. Prefer a copy.
+* sqlite2json does not create, delete or change files beside the database
+  except `-shm` with `--in-place`; use that option only with approval.
+  A database being written during a read may yield an inconsistent result.
+  Use the supported snapshot procedure above, not an ordinary live-file copy.
 
 ## Damaged databases
 
