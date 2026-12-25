@@ -199,12 +199,27 @@ class InventoryTests(unittest.TestCase):
         skill = (inventory_module.SKILLS / "4dlsp" / "SKILL.md").read_text(encoding="utf-8")
         reference = (inventory_module.SKILLS / "4dlsp" / "references"
                      / "host-mcp.md").read_text(encoding="utf-8")
+        managed = (inventory_module.SKILLS / "4dlsp" / "references"
+                   / "self-managed-lsp.md").read_text(encoding="utf-8")
         self.assertIn("skills/4dlsp/references/host-mcp.md", router)
         self.assertIn("references/host-mcp.md", skill)
         self.assertIn("Never suggest", reference)
         self.assertIn("independently requests", reference)
         self.assertIn("Never suggest host registration", router)
         self.assertIn("--foreground", reference)
+        self.assertIn("never suggest host registration", managed)
+        self.assertIn("never stop a server started by\nanother session", managed)
+
+    def test_lsp_documented_offset_counts_utf16_units(self):
+        skill = (inventory_module.SKILLS / "4dlsp" / "SKILL.md").read_text(encoding="utf-8")
+        command = re.search(r'^python3 -c "(.+)"$', skill, re.MULTILINE).group(1)
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "method.4dm"
+            source.write_text("😀Count tables\n", encoding="utf-8")
+            command = command.replace("Sources/Methods/myMethod.4dm", str(source)).replace("[LINE]", "[0]")
+            result = subprocess.run([sys.executable, "-c", command], check=True,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.stdout.strip(), "2")
 
     def test_language_pitfalls_guard_destructive_cleanup(self):
         reference = (inventory_module.SKILLS / "4dlang" / "references"
