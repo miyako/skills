@@ -1,6 +1,9 @@
 """Static routing-table regressions; these do not evaluate an agent's choices."""
 import unittest
 from pathlib import Path
+from collections import Counter
+
+import routing_fixture
 
 ROUTER = Path(__file__).resolve().parents[2] / "4d-skills" / "AGENTS.md"
 
@@ -23,6 +26,26 @@ CASES = [
 
 
 class RoutingTableTests(unittest.TestCase):
+    def test_scenario_fixture_covers_every_skill(self):
+        skill_root = ROUTER.parent / "skills"
+        skills = {path.parent.name for path in skill_root.glob("*/SKILL.md")}
+        cases = routing_fixture.cases()
+        coverage = Counter((case["coverage_for"], case["kind"])
+                           for case in cases if "coverage_for" in case)
+        prompts = [case["prompt"] for case in cases]
+        self.assertEqual(len(prompts), len(set(prompts)))
+        for skill in skills:
+            self.assertGreaterEqual(coverage[skill, "positive"], 2, skill)
+            self.assertGreaterEqual(coverage[skill, "negative"], 1, skill)
+        self.assertEqual({owner for owner, _kind in coverage}, skills)
+        for case in cases:
+            with self.subTest(prompt=case["prompt"]):
+                self.assertIn(case["expected_primary"], skills)
+                self.assertTrue(set(case["supporting"]) <= skills)
+                self.assertTrue(set(case["must_not_load"]) <= skills)
+                self.assertNotIn(case["expected_primary"], case["must_not_load"])
+                self.assertFalse(set(case["supporting"]) & set(case["must_not_load"]))
+
     def test_representative_routes(self):
         rows = [line for line in ROUTER.read_text(encoding="utf-8").splitlines()
                 if line.startswith("|")]

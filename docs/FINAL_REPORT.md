@@ -3,8 +3,8 @@
 **Status: partial; acceptance criteria are not yet met.** Baseline metrics,
 an initial inventory, pilot safety corrections and several reproducible
 utilities are implemented. The complete semantic inventory, substantive-rule
-audit, systematic skill refinement, task bundles, routing evaluation and
-six-model bake-off remain unfinished.
+audit, systematic skill refinement, task bundles, model-based routing
+evaluation and six-model bake-off remain unfinished.
 
 ## Architecture and changes
 
@@ -29,18 +29,21 @@ these detections. `skill_links.py` reports explicit link cycles rather than
 claiming these are hard dependencies. `skill_bundle.py` packages a committed
 canonical snapshot reproducibly with a manifest. Optional token measurement
 reports unavailable implementations rather than estimating. Task-specific
-bundles, complete dependency resolution, full routing fixtures and broader
-regression coverage are not implemented.
+bundles, complete dependency resolution and broader technical regression
+coverage are not implemented.
 
 ## Evidence
 
 `test_skill_routing.py` checks 13 representative router rows for expected
 owners, supporting skills and unrelated skills. These static assertions do
-not demonstrate actual model selection and do not cover every skill.
+not demonstrate actual model selection. The separate hand-authored fixture
+expands to 145 cases: two positive and one negative case for each of the 47
+skills, plus four multi-skill cases. The fixture's integrity and coverage
+are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 89 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 90 passed, including mocked release/provisioning tests and new tooling regressions |
 | `python3 .github/scripts/validate_skills.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; three mutually reachable groups require semantic review |
@@ -87,8 +90,8 @@ These are route and prerequisite checks, not completed development tasks:
 Audit every original skill and substantive rule, resolve any verified
 contradictions without losing knowledge, validate the pilot, and perform
 systematic refinement. Implement complete dependency and reference checks,
-reproducible task bundles, non-tautological routing cases for every skill,
-technical regressions and functional dry runs. Complete the controlled
+reproducible task bundles, execute and independently assess the routing
+cases, and expand technical regressions and functional dry runs. Complete the controlled
 benchmark only with the required local models, tokenizers and consistent
 runtime available. Update this report with actual outcomes before claiming
 the mission complete.
