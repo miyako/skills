@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 359,
-    "tracked_bytes": 3890183,
-    "tracked_markdown_bytes": 1916220,
+    "tracked_bytes": 3893178,
+    "tracked_markdown_bytes": 1916750,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -394,10 +394,10 @@
       "group": "project and artifact management",
       "purpose": "Resolve and stage 4D project dependencies for tool4d using dependencies-cli. Use before tool4d runtime, compilation or LSP work on a project with dependencies.json, or when diagnosing missing component classes.",
       "description": "Resolve and stage 4D project dependencies for tool4d using dependencies-cli. Use before tool4d runtime, compilation or LSP work on a project with dependencies.json, or when diagnosing missing component classes.",
-      "bytes": 3978,
-      "lines": 79,
-      "words": 491,
-      "sha256": "60c769fb5bed89152bb661df35c56452deaccb7c3a3d86915b441fe32982b415",
+      "bytes": 4249,
+      "lines": 90,
+      "words": 536,
+      "sha256": "72b138256879be1cc50bcd46f3e7e76a5dcadfe895cad67d860ed6504d327917",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -3089,10 +3089,10 @@
     {
       "path": "4d-skills/skills/4dcomponents/SKILL.md",
       "index_mode": "100644",
-      "index_object": "a2359bc32d5bdec9e0bf01e713ecc562b46f638a",
+      "index_object": "4e537c2dce59e536890a8e3152bb2045a6aeb4f2",
       "kind": "file",
-      "bytes": 3978,
-      "sha256": "60c769fb5bed89152bb661df35c56452deaccb7c3a3d86915b441fe32982b415",
+      "bytes": 4249,
+      "sha256": "72b138256879be1cc50bcd46f3e7e76a5dcadfe895cad67d860ed6504d327917",
       "executable": false
     },
     {
@@ -4565,10 +4565,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "e7ec7164e2451898b6b5d9609f297243403dd000",
+      "index_object": "36515dd5686b86a84064427e2ba6bcdcd513e6d9",
       "kind": "file",
-      "bytes": 14232,
-      "sha256": "fafbc3db9515edf5aa867ca07650ca9d0e32c9cad7c3fe9584231910b2c50c0c",
+      "bytes": 14491,
+      "sha256": "fe9467877aff436591a9c3f023ce477105a264519aeb6ff40f975abc0ce7522e",
       "executable": false
     },
     {
@@ -4579,10 +4579,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "c5f29b7ced63cf2b235a1746bd336f630c79f360",
+      "index_object": "7ea4aaa23242364111c325251b5af75942b54e60",
       "kind": "file",
       "bytes": 6388,
-      "sha256": "c3c7f157303c37e76bad0bfe428fd7ccdb847024fcb9e62286587bffe4fa0378",
+      "sha256": "9a1612bc7f625f552713ea364546ae87198022b089c73de3a5c6787f2c3ff33f",
       "executable": false
     },
     {
@@ -4606,10 +4606,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "edd648dc87be78790f125054a153b089de2a9a57",
+      "index_object": "a5c248d460f0ef56f58d2916d1e252ef086f51b9",
       "kind": "file",
-      "bytes": 20481,
-      "sha256": "9553f44dcfeab3becab8de8f67eb4eb36e3339406ec090244fc5ca9916437333",
+      "bytes": 22946,
+      "sha256": "e5f9d5474ea0cf4cbe2285022b96e661c7ba6824be9b0f061febbe52d1e919ed",
       "executable": false
     },
     {
