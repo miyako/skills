@@ -65,6 +65,18 @@ class KnowledgeGuardTests(unittest.TestCase):
         ])
         self.assertIn("not rule coverage", report["limitations"])
 
+    def test_heading_candidates_keep_literal_hash_and_strip_closing_marker(self):
+        baseline = {"4d-skills/a.md": (b"## C#\n## Topic ###\n", False)}
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "ledger.csv"
+            ledger.write_text("original source,original heading\n"
+                              "4d-skills/a.md,Topic\n", encoding="utf-8")
+            report = knowledge_guard.section_candidates(baseline, ledger)
+        self.assertEqual(report["headings_with_matching_ledger_text"], 1)
+        self.assertEqual(report["unmatched_candidates"], [
+            {"path": "4d-skills/a.md", "line": 1, "heading": "C#"},
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()

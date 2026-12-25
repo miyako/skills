@@ -125,7 +125,7 @@ def section_candidates(baseline, ledger):
         documented = {(row["original source"], heading_key(row["original heading"]))
                       for row in reader}
     fence_re = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
-    heading_re = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*?)[ \t]*#*[ \t]*$")
+    heading_re = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$")
     candidates = []
     total = matched = 0
     for path, (data, _) in sorted(baseline.items()):

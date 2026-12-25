@@ -472,7 +472,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 190 passed, including mocked release/provisioning and token-budget tests, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 191 passed, including mocked release/provisioning and token-budget tests, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 165 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 165 Markdown files |
