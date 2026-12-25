@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4124536,
-    "tracked_markdown_bytes": 1992124,
+    "tracked_bytes": 4125741,
+    "tracked_markdown_bytes": 1992449,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2010,10 +2010,10 @@
       "group": "demonstrations",
       "purpose": "A launcher form for a 4D demo that shows several forms or variants: one button per demo form, a \"side by side\" button that places windows from Screen width, an in-app language toggle that closes and reopens every demo window at the same place in the new language (SET DATABASE LOCALIZATION, SET MENU BAR rebuild), a single launcher window even when the start method runs twice, a pinned colorScheme, and a CALL FORM smoke test. Use when a webinar or seminar demo needs a start screen, a language switch for the presenter, or two forms compared on one screen.",
       "description": "A launcher form for a 4D demo that shows several forms or variants: one button per demo form, a \"side by side\" button that places windows from Screen width, an in-app language toggle that closes and reopens every demo window at the same place in the new language (SET DATABASE LOCALIZATION, SET MENU BAR rebuild), a single launcher window even when the start method runs twice, a pinned colorScheme, and a CALL FORM smoke test. Use when a webinar or seminar demo needs a start screen, a language switch for the presenter, or two forms compared on one screen.",
-      "bytes": 6013,
-      "lines": 132,
-      "words": 921,
-      "sha256": "c1ce2a36e87fab9334d46f36bc6a4d2aa0a9e789fde89afad60e52fc1e8232bb",
+      "bytes": 6195,
+      "lines": 135,
+      "words": 952,
+      "sha256": "9de2471770add794f2d613aae4d55d44a1250640abfada6e9ac5fa4dd814be39",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -4570,10 +4570,10 @@
     {
       "path": "4d-skills/skills/demo-launcher/SKILL.md",
       "index_mode": "100644",
-      "index_object": "263d32c87282be259d4233285134032d78de16d3",
+      "index_object": "10198c3b0cb5540f1013dcf05c63e7a86ce79856",
       "kind": "file",
-      "bytes": 6013,
-      "sha256": "c1ce2a36e87fab9334d46f36bc6a4d2aa0a9e789fde89afad60e52fc1e8232bb",
+      "bytes": 6195,
+      "sha256": "9de2471770add794f2d613aae4d55d44a1250640abfada6e9ac5fa4dd814be39",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "ff8f89d8b53f1b8aa7eb02070c9762a60c7dd723",
+      "index_object": "f34b326fdea8e9324925fb50390a77fbb306172a",
       "kind": "file",
-      "bytes": 32882,
-      "sha256": "abe7d81da592bcd8fc65553d4902c83d374c777d6ecec42d4849d95a50ebd82e",
+      "bytes": 33025,
+      "sha256": "8bbf8fb0b6ca95ccedf4317ac0c511149eed975db5c0a0640289969320ab3404",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "8db9cb77b13251312d56c47f6926989b34544ed5",
+      "index_object": "d3092877146045dbd2b37b9f33c103bb9b10c522",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "82be135c50a407e13f73cf0f52322defed5ed5d937e753d46efb3b55828703bc",
+      "sha256": "79a72ca8fbb9d5a4b440b81058c342a6589729530686c34439cae30ce0508ba0",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "5882bf0e53d45294b9284b4f8e1a1951bee54cbf",
+      "index_object": "f3abafa2e8f1f55f2ec0f4917b99f2af07cdfb37",
       "kind": "file",
-      "bytes": 105388,
-      "sha256": "d28b21965855aa9d7c00460f40c9fa196eb3bb8603b9f9bd168d26d679320942",
+      "bytes": 106268,
+      "sha256": "0be0a7b4de4f306e640d756152dc73872486eaea68a4b839676bceae50724c4b",
       "executable": false
     },
     {

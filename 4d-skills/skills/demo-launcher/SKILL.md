@@ -42,7 +42,8 @@ appearance (`demo-presentation`, "Appearance").
 
 ## Methods
 
-All windows live in **worker 1**: the start method hops there
+In this example, the launcher and its demo windows live in **worker 1**:
+the start method hops there
 (`4dstartup`), and the launcher's buttons run in its form method, so the
 demo windows open in the same process with `DIALOG(...; *)`.
 
@@ -77,6 +78,8 @@ Demo_openForm("FormB"; {left: $left2; top: $top+24})
 Parenthesise every sub-expression: 4D has no operator precedence
 (`skills/4dlang/references/pitfalls.md`). Check the result at the actual
 projector's resolution; 1280×800 is an example, not a guaranteed size.
+The positions above assume both forms have the width measured for `FormA`;
+measure each form and adapt the layout when their sizes differ.
 
 ### Language switch
 
@@ -104,7 +107,7 @@ the switch (`4dlocalise`).
 
 ### Only one launcher
 
-`--startup-method` does not replace `On Startup`, and a presenter may
+`--startup-method` does not itself skip `On Startup`, and a presenter may
 press the menu shortcut twice. The start method must check for an open
 launcher **inside worker 1**, after its `CALL WORKER` hop, or two
 launchers open. A

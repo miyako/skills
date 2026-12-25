@@ -90,7 +90,9 @@ staging tree, and protects independent backups. Synthetic macOS fixtures
 exercise the documented `ditto` example; they are not a 4D data-integrity
 test. Demo captures and language switching now protect existing outputs,
 unsaved edits and unrelated windows. Theme changes require shared-rule
-impact review, and warmup downloads require authorization.
+impact review, and warmup downloads require authorization. The launcher
+example now states its equal-width assumption and limits worker ownership to
+its demo windows; no new GUI behavior was validated.
 
 Shareable-demo guidance now treats scheduled direct pushes as a separate
 owner choice and protects legitimate close and cleanup behavior. Its
