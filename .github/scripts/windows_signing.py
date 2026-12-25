@@ -163,6 +163,7 @@ def apply(downloads):
     manifest = plan.get("manifest", {})
     require(isinstance(manifest, dict), "Release plan manifest is invalid")
 
+    repacked = downloads / "windows-signed-archives"
     for name, path in sorted(archives.items()):
         replacements = {}
         for exe in ARCHIVE_EXES[name]:
@@ -173,6 +174,11 @@ def apply(downloads):
             write_tar(path, replacements)
         else:
             write_zip(path, replacements)
+        if path.parent == plan_path.parent:
+            repacked.mkdir(parents=True, exist_ok=True)
+            target = repacked / name
+            path.replace(target)
+            path = target
         for tool, entry in manifest.get("tools", {}).items():
             if name in entry.get("archives", []):
                 plan["build"][tool] = True
