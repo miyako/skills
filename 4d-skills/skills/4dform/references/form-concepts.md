@@ -661,6 +661,9 @@ consequences for buttons whose enabled state follows the list selection
    update in both branches (`(FORM Event.code=On Selection Change) | (FORM
    Event.code=On Clicked)`). Check the binding and event sequence on the
    target runtime; do not make a click perform non-idempotent work twice.
+   Earlier guidance described `currentItemSource` as applied before the
+   `On Clicked` object method; that timing is not established here as a
+   general contract.
 2. **Programmatic list reloads are event-silent too.** After
    `LoadXxx(...)` replaces the collection behind the list box, the selection
    resets without any event, so the buttons would stay enabled with a Null

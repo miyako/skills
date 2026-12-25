@@ -264,7 +264,8 @@ now proposes candidates read-only instead of rewriting every existing form
 before review. Its documented snippet accepts UTF-8 BOMs and schema-valid
 null pages and rejects invalid containers in isolated regression fixtures. The hierarchical
 list guide retains its earlier downward-offset suggestion as unverified, not
-as a production move implementation. The screenshot reference scopes its reproducible-hash
+as a production move implementation. A prior list-selection timing claim is
+also retained as unverified rather than generalized. The screenshot reference scopes its reproducible-hash
 observation and distinguishes visual checks from source and runtime
 validation; no new renderer or live 4D run was performed.
 
