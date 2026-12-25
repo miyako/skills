@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import tarfile
@@ -158,7 +159,8 @@ class Provision4drefTests(unittest.TestCase):
     def test_installs_verified_payload_and_provenance(self):
         destination = self.provision()
         self.assertEqual((destination / "4dref").read_bytes(), b"verified fixture executable")
-        self.assertTrue((destination / "4dref").stat().st_mode & 0o111)
+        if os.name != "nt":
+            self.assertTrue((destination / "4dref").stat().st_mode & 0o111)
         provenance = json.loads((destination / "release-provenance.json").read_text())
         self.assertEqual(provenance["tag"], "v1.0.0")
         self.assertEqual(
@@ -226,7 +228,9 @@ class Provision4drefTests(unittest.TestCase):
             output.addfile(member, io.BytesIO(payload))
         target = self.root / "payload"
         target.mkdir()
-        selected = provisioner.check_platform(self.manifest)
+        with patch.object(provisioner.platform, "system", return_value="Darwin"), \
+                patch.object(provisioner.platform, "machine", return_value="arm64"):
+            selected = provisioner.check_platform(self.manifest)
         with self.assertRaisesRegex(provisioner.ProvisionError, "unsafe archive"):
             provisioner.extract_archive(archive, target, selected)
         self.assertFalse((self.root / "outside").exists())

@@ -4,7 +4,7 @@ Generated from [INVENTORY.json](INVENTORY.json); regenerate rather than edit.
 Sizes are bytes, not tokens. Reference totals exclude shared schemas and
 do not establish semantic completeness or ownership.
 
-Recorded base revision: `b69bca32deb6c1470f6521958d9df5d8c78d92b8`
+Recorded base revision: `08eb2efd869d3553fb6e5c526fb79f7fd00b47b9`
 
 Skills: 49. Skill reference files: 116 (1,595,182 bytes).
 

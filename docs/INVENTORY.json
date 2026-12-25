@@ -1,7 +1,7 @@
 {
   "format": 1,
   "scope": "Tracked entries and working-tree file contents; submodule contents and generated inventory content excluded.",
-  "base_revision": "b69bca32deb6c1470f6521958d9df5d8c78d92b8",
+  "base_revision": "08eb2efd869d3553fb6e5c526fb79f7fd00b47b9",
   "limitations": [
     "Token counts are not measured.",
     "Links use the bundle generator's explicit skill-path mentions, not declared or required dependencies.",
@@ -12,7 +12,7 @@
   ],
   "totals": {
     "tracked_regular_files": 397,
-    "tracked_bytes": 4348002,
+    "tracked_bytes": 4348217,
     "tracked_markdown_bytes": 2050050,
     "skill_count": 49,
     "router": {
@@ -2672,10 +2672,10 @@
     {
       "path": ".github/scripts/test_provision_4dref.py",
       "index_mode": "100644",
-      "index_object": "095c4d0f4e0cdb0ab3051bae4da227fd97cd3eb7",
+      "index_object": "63c208c0d433694730e0b9ff91ab03c50ec6dfa9",
       "kind": "file",
-      "bytes": 10421,
-      "sha256": "41bb85672deb194e1344a4ab4025b8aaa4a3a6f88107372c455aefffb9aa6c5d",
+      "bytes": 10636,
+      "sha256": "7f7623de382e37b5d4bb3fbf1426c7dee774cd2ceb249eaff2195b776f729ef6",
       "executable": false
     },
     {
