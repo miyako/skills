@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4125741,
-    "tracked_markdown_bytes": 1992449,
+    "tracked_bytes": 4126744,
+    "tracked_markdown_bytes": 1992788,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1961,10 +1961,10 @@
       "group": "demonstrations",
       "purpose": "Build a 4D demo that compares an old technique with a new release's feature (for example rectangles behind borderless inputs vs 21 R5 padding, verticalAlign and borderRadius on the input itself): one shared form class driving two forms so only the technique differs, version gates, keeping compatibilityVersion, honest before/after runtime captures per language for the README, and why static previews cannot show the feature. Use when a webinar, blog or seminar demo shows \"before / after\" or \"R-x vs R-y\" forms.",
       "description": "Build a 4D demo that compares an old technique with a new release's feature (for example rectangles behind borderless inputs vs 21 R5 padding, verticalAlign and borderRadius on the input itself): one shared form class driving two forms so only the technique differs, version gates, keeping compatibilityVersion, honest before/after runtime captures per language for the README, and why static previews cannot show the feature. Use when a webinar, blog or seminar demo shows \"before / after\" or \"R-x vs R-y\" forms.",
-      "bytes": 5033,
-      "lines": 101,
-      "words": 772,
-      "sha256": "b2a77e96d11928f6ef89bba8cf6cd24e1f03b1261b34e4341aca6ee8967e1917",
+      "bytes": 5214,
+      "lines": 103,
+      "words": 800,
+      "sha256": "89c53000a5e6b854229ad5cb0f81dfbed4c6b89a104e00016e14f4f51c2b34ca",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -4552,10 +4552,10 @@
     {
       "path": "4d-skills/skills/demo-feature-comparison/SKILL.md",
       "index_mode": "100644",
-      "index_object": "4be0c32a0548e35d04c11f384150bb1ad486d75d",
+      "index_object": "a693f894c4a2d5e7c6f5b2bb6479c8e0711cf8c5",
       "kind": "file",
-      "bytes": 5033,
-      "sha256": "b2a77e96d11928f6ef89bba8cf6cd24e1f03b1261b34e4341aca6ee8967e1917",
+      "bytes": 5214,
+      "sha256": "89c53000a5e6b854229ad5cb0f81dfbed4c6b89a104e00016e14f4f51c2b34ca",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "f34b326fdea8e9324925fb50390a77fbb306172a",
+      "index_object": "71fd9ca64fb128ebbaa9205309670113cc830f97",
       "kind": "file",
-      "bytes": 33025,
-      "sha256": "8bbf8fb0b6ca95ccedf4317ac0c511149eed975db5c0a0640289969320ab3404",
+      "bytes": 33183,
+      "sha256": "fbd3af338726c0befa23682ac178966ab4df06a57a37bed3e7b412e429eb2b83",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "d3092877146045dbd2b37b9f33c103bb9b10c522",
+      "index_object": "da8b6612068e999deb8fab5d1e46315a7bf7bab3",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "79a72ca8fbb9d5a4b440b81058c342a6589729530686c34439cae30ce0508ba0",
+      "sha256": "794609e735c8edd16bc85dd5a45f8c115ea6d9bf278d15dce601866673f2a62d",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "f3abafa2e8f1f55f2ec0f4917b99f2af07cdfb37",
+      "index_object": "5c739d210693f9014832d215c7ced0a4ab3b6803",
       "kind": "file",
-      "bytes": 106268,
-      "sha256": "0be0a7b4de4f306e640d756152dc73872486eaea68a4b839676bceae50724c4b",
+      "bytes": 106932,
+      "sha256": "ce0f6a6bccb9ff96f3b16ee0e45ac9d5dd9b07bb2c96b287c34cd18e7e69c979",
       "executable": false
     },
     {
