@@ -34,6 +34,11 @@ If runtime execution changes files, distinguish those changes from the tested
 source commit. Preserve evidence for the exact submission. An interrupted run
 retains its original outcome even if a later revision succeeds.
 
+If the harness forces context exhaustion, record the exhausted attempt and its
+last commit. A fresh-context continuation remains part of the same trial: the
+trial ID, deadline, repository and durable notes stay unchanged, the clock is
+not reset, and the earlier attempt is not overwritten or reclassified.
+
 ## Lesson entry
 
 Keep one entry per meaningful observation:

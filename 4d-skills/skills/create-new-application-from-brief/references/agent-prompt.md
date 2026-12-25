@@ -80,10 +80,13 @@ unlicensed assets.
 
 There is a hard four-hour elapsed limit: **240 minutes / 14,400 seconds**.
 All setup, research, downloads, image calls, debugging, waits, documentation
-and handoff count. No overnight continuation, hidden background work, new
-session or reset clock. The external controller owns enforcement. If it or
-the required runtime is missing, record a blocked result rather than starting
-an unenforceable run.
+and handoff count. No overnight continuation, hidden background work, reset
+clock or substitution of a later trial. If the harness forces context
+exhaustion, the organizer may resume the same trial in a fresh context
+provided the trial ID, deadline, repository and committed checkpoints stay
+unchanged; record both the exhausted attempt and the continuation. The
+external controller owns enforcement. If it or the required runtime is
+missing, record a blocked result rather than starting an unenforceable run.
 
 Use these checkpoints as a working budget, not permission to extend the run:
 
@@ -217,9 +220,11 @@ Then exercise a clean first launch, second launch, tutorial skip/replay,
 the chosen acceptance scenario, invalid input, save/reopen persistence,
 and the operational summary/report against known sample values. Run in
 compiled mode where supported, and distinguish it from interpreted tests.
-Capture the real running desktop UI and inspect its key states. Label
-static form previews as previews, never runtime screenshots. Verify the
-application still works with the image credential absent.
+Capture the real running desktop UI and inspect its key states, including
+the default first window: verify that it renders the intended page and
+content, not merely that a process launched or that engine-level tests pass.
+Label static form previews as previews, never runtime screenshots. Verify
+the application still works with the image credential absent.
 
 Record commands/harness, build, timestamps, exit status, full sanitized
 diagnostics, expected/actual results and evidence paths. Review warnings,

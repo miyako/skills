@@ -56,6 +56,11 @@ first and non-destructive startup seeding.
    all design and coding. No coding delegation or external reasoning/code
    generation is allowed. Documentation, deterministic tooling and the
    specifically authorized image-only endpoint remain available.
+   A challenge is one trial but not necessarily one model context. If the
+   harness exhausts the agent's context, the organizer may resume the same
+   trial in a fresh context under the unchanged trial ID, deadline,
+   repository and committed checkpoints. Record the exhausted attempt and
+   the continuation; never reset the clock or replace earlier evidence.
 3. Build one valuable end-to-end workflow rather than an unfinished suite.
    Keep Git checkpoints, runnable sample data, a tutorial and trial notes.
    Record real syntax, compile and runtime evidence separately.
@@ -79,8 +84,9 @@ The trial is complete only when the submitted Git commit, source, sample
 fixtures, tutorial, documentation, validation evidence and lessons are
 preserved and accessible to reviewers. Report `complete`, `incomplete` or
 `blocked` with the exact unmet gates, never infer success from elapsed time,
-a screenshot, valid JSON or a process exit alone. An MVP is not production
-certification.
+a screenshot, valid JSON or a process exit alone. A successful compile or
+runtime suite does not replace inspecting the application's default first
+window and key rendered states. An MVP is not production certification.
 
 Updating this skill is a separate evidence gate: no invented trial findings,
 no business-specific rules promoted into general guidance, and no changes
