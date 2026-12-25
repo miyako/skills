@@ -49,8 +49,9 @@ tools/4djetdb/jetdb --version    # jetdb 0.4.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from the vendored submodule only after the [4dtools](../4dtools/SKILL.md)
-provenance and collision checks. The historical commands below can overwrite
+from the vendored submodule only with explicit user authorization and after
+the [4dtools](../4dtools/SKILL.md) provenance and collision checks.
+The historical commands below can overwrite
 a binary; do not execute them as written. Use an isolated build and preserve
 existing files.
 

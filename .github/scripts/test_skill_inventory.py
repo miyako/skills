@@ -120,6 +120,21 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("approval before untracking", project)
         self.assertIn("must not be executed as written", tools)
 
+    def test_tool_provisioning_keeps_release_and_source_build_gates(self):
+        skill = inventory_module.SKILLS / "4dtools"
+        tools = (skill / "SKILL.md").read_text(encoding="utf-8")
+        security = tools.split("## Security", 1)[1]
+        for separate_release in ("dependencies-cli", "4dcompile-errors", "fixerupper"):
+            self.assertIn(separate_release, security)
+        self.assertIn("Unsupported Windows architecture", tools)
+        for anchor in ("fourdform", "4dcompile-errors", "dependencies-cli"):
+            self.assertIn(f"references/tool-provisioning.md#{anchor}", tools)
+        history = (skill / "references" / "historical-recipes.md").read_text(encoding="utf-8")
+        self.assertIn("do not execute them as written", history)
+        for reader in ("4ddbf", "4dparadox", "4dtps", "4dixf", "4dsqlite", "4djetdb"):
+            content = (inventory_module.SKILLS / reader / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("explicit user authorization", content)
+
     def test_aikit_streaming_examples_flag_untrusted_html(self):
         reference = (inventory_module.SKILLS / "4daikit" / "references"
                      / "async-streaming.md").read_text(encoding="utf-8")

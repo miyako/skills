@@ -43,7 +43,8 @@ This skillset provisions `fmp2json` and `fmp2sqlite` (the formats agents
 consume); `fmp2excel` is not built. Provision both through `4dtools`
 (destination `tools/4dfmp12/`; Windows builds are x64-only). The upstream
 releases do not ship a binary for every platform -- if `4dtools` reports no
-artifact for this machine, a source build may be considered; fmptools is an
+artifact for this machine, a source build may be considered only when the
+user explicitly authorizes it; fmptools is an
 autotools (C/Gettext) project, not Rust, so there is no `cargo` step. The
 historical commands below do **not** prevent directory or binary collisions;
 do not execute them as written. Obtain trusted source, use a fresh isolated

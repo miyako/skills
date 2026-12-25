@@ -81,11 +81,19 @@ Historical build examples are gated against overwriting installed binaries.
 Live SQLite and Paradox sources require consistent snapshots rather than an
 assumption that independently copying active files is safe.
 
+The tool-provisioning entry point links to preserved per-tool details and
+historical recipes instead of embedding them. It now consistently identifies
+the separately released tools, stops on unsupported Windows architectures,
+and aligns source builds with explicit user authorization and the existing
+installation gate. The moved recipe bodies were compared to the prior
+revision. The entry point fell from 35,960 to 24,386 bytes; this is not a
+token measurement. PowerShell execution was unavailable locally.
+
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-136 unchanged canonical files, 44 changed files, 18 added files and
+136 unchanged canonical files, 44 changed files, 20 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -96,7 +104,7 @@ its own self-hash; semantic completeness and ownership are not established by
 these detections. The generated [Markdown summary](INVENTORY.md) reports
 per-skill and reference sizes without treating them as token counts.
 The reference reachability scanner finds no unreached Markdown references
-among the 98 tracked Markdown references by its literal-path rules; this
+among the 100 tracked Markdown references by its literal-path rules; this
 does not prove an agent will select them appropriately. It reports no
 unresolved local-path candidates or possible cross-skill-owner references
 under its literal-path rules. This does not establish semantic ownership.

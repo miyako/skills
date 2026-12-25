@@ -20,7 +20,7 @@ directory. Do not follow archive links outside that directory or overwrite
 a differing existing file without the user's explicit approval. If safe
 verification or collision-free installation is unavailable, stop and report
 the limitation. The historical
-generic shell and PowerShell recipes below do not implement these safeguards
+generic shell and PowerShell recipes in the linked reference do not implement these safeguards
 and must not be executed as written; prefer the verified per-tool installers
 where available only after confirming they meet the same gate. The
 `fourdform` installer refuses differing companion files by default.
@@ -305,7 +305,11 @@ Map to asset name components:
 On Windows (PowerShell):
 
 ```powershell
-$arch = if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq 'Arm64') { 'arm64' } else { 'x64' }
+$arch = switch ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()) {
+  'Arm64' { 'arm64' }
+  'X64' { 'x64' }
+  default { throw "Unsupported Windows architecture" }
+}
 ```
 
 | Architecture | Asset pattern |
@@ -325,288 +329,23 @@ the generic `tar.xz` recipes.
 
 ### fourdform -- skills release, macOS and Windows arm64/x64
 
-The new archives and `SHA256SUMS` are available only after the updated
-skills build-and-release workflow publishes a release. Updating the
-skillset alone does not create those assets. Until that release exists,
-the installer reports missing assets; it does not silently fall back to
-the older upstream universal release. Older skillset revisions can
-continue using their original upstream installer.
-
-Use Python 3.9+. macOS also needs Apple's `lipo` (provided by the Command
-Line Tools); Windows needs the Evergreen Microsoft Edge WebView2 Runtime.
-Run the bundled script from the skillset, passing the **consumer**
-repository root, not the `.agents` directory:
-
-```sh
-python3 .agents/skills/4dtools/scripts/provision_fourdform.py \
-  --repo-root "$PWD"
-```
-
-On Windows (PowerShell):
-
-```powershell
-python .agents/skills/4dtools/scripts/provision_fourdform.py `
-  --repo-root (Get-Location).Path
-```
-
-If the skillset is mounted elsewhere, resolve its actual path first.
-The script and `release.json` live together under
-`skills/4dtools/scripts/` relative to the skillset root.
-In a checkout of this skills source repository, the script is at
-`4d-skills/skills/4dtools/scripts/provision_fourdform.py`; pass the actual
-4D project repository path as `--repo-root`, not the skills checkout.
-The source repository does not have an `.agents` submodule.
-
-The source pin is the merged Windows-support revision from
-[the upstream change](https://github.com/miyako/4d-form/pull/2).
-The CLI version remains `fourdform 0.1.0`.
-Supported hosts are macOS **12.0+** and Windows **10+**, arm64 or x64.
-The installer selects the matching architecture archive from
-the latest stable skills release. macOS archives contain the root
-executable `fourdform`; Windows ZIPs contain `fourdform.exe`, companion
-Swift/MSVC DLLs, and the WebView2 license notice. Each archive's SHA-256
-is read from that release's
-`SHA256SUMS`; the installer also checks GitHub asset digests when provided.
-The bundled `release.json` records the expected CLI version and platform
-mapping, not a separate upstream release. No checksum is guessed or
-embedded in these instructions.
-
-The executable embeds the product and shared-library MIT notices.
-Run `tools/4dform/fourdform --license` (or
-`tools\4dform\fourdform.exe --license` on Windows) to display them.
-Windows additionally installs the packaged WebView2 license notice
-beside the executable and DLLs; do not copy only the `.exe`.
-
-The script rejects unsupported platforms before any download, selects
-the manifest-mapped asset, verifies checksums before extracting the
-executable and required companion files, checks the host architecture,
-`--version` and the required `--help` options, then installs
-the staged, verified payload into `tools/4dform/` (including all Windows companion
-files side by side with `tools/4dform/fourdform.exe`).
-Files are replaced individually with `os.replace`, executable last,
-with rollback on write failure. The whole multi-file set is not
-concurrently atomic; `boon` and user files are preserved.
-It appends only `/tools/4dform/` to the consumer
-`.gitignore` if needed, after existing rules so a later negation cannot
-accidentally expose the binary to Git. It does not alter PATH or install inside `.agents`.
-A compatible existing installation is reused without downloading; an
-incompatible one is retained and reported, and requires `--replace`.
-Use `--replace` to reprovision only after the user explicitly approves
-replacement of the binary and any differing companion files; the old
-installation is retained if verification fails.
-A previously installed compatible universal binary can also be reused;
-use `--replace` to migrate it to the skills-built release only with that approval.
-
-The skills release workflow **Developer ID signs and notarizes** the
-macOS executables, like the other macOS tools. The installer does not strip quarantine, disable
-Gatekeeper, re-sign the executable, or silently bypass macOS security.
-If macOS blocks execution, report the error and stop; do not claim that
-installation succeeded or prescribe an automatic bypass.
-
-Windows ZIPs are **unsigned**; macOS signing and notarization do not
-apply to them. Windows requires the Evergreen Microsoft Edge WebView2
-Runtime in addition to the packaged DLLs. Report a missing runtime or
-launch error rather than claiming successful installation.
-Linux is unavailable. Do not select a different platform, compile
-automatically, or substitute an HTML output for the requested PNG.
-
-After installation, follow `skills/4dform/SKILL.md` to render a `.4DForm`
-path and verify that the output really is PNG. No 4D/tool4d runtime or
-startup method is needed.
+Follow [fourdform provisioning](references/tool-provisioning.md#fourdform) for its dedicated installer, platform prerequisites and replacement gate.
 
 ### 4dcompile-errors provisioning
 
-This tool is published separately from the skills releases by
-[`miyako/4d-compile-errors-cli`](https://github.com/miyako/4d-compile-errors-cli).
-First reuse a compatible `tools/4dcompile-errors/4dcompile-errors` (or
-`.exe`) if it runs. Otherwise inspect the latest release with
-`gh release view -R miyako/4d-compile-errors-cli`, select its exact tag,
-and download `SHA256SUMS` plus exactly one archive into a new temporary
-directory:
-
-```sh
-gh release download -R miyako/4d-compile-errors-cli <tag> \
-  -p SHA256SUMS -p <archive> -D <temp-dir>
-```
-
-The release assets are:
-
-| Platform | Archive | Binary inside |
-|---|---|---|
-| macOS (Apple silicon or Intel) | `4dcompile-errors-macos-universal.tar.xz` | `4dcompile-errors` (Developer ID signed and notarized) |
-| Linux x64 | `4dcompile-errors-linux-x64.tar.gz` | `4dcompile-errors` (unsigned) |
-| Linux arm64 | `4dcompile-errors-linux-arm64.tar.gz` | `4dcompile-errors` (unsigned) |
-| Windows x64 | `4dcompile-errors-windows-x64.zip` | `4dcompile-errors.exe` (Authenticode signed) |
-
-Verify the archive against the matching line in `SHA256SUMS` **before**
-extracting. Compare the complete digest and exact filename. Extract only
-the executable into `tools/4dcompile-errors/`, preserve executable
-permissions on macOS and Linux, and verify `--version` and `--help`. On
-macOS do not strip, alter, or bypass the signature; on Windows do not
-replace the signed executable with a local build. Do not install the
-Windows x64 asset on Windows arm64, and do not use the x64 Linux archive on
-arm64. Do not build the CLI automatically; if no suitable release asset
-exists, report the missing asset and stop.
-
-The CLI is read-only and embeds the compiler catalogue. The Rust source,
-catalogue updates and release/signing tooling are maintained in
-`miyako/4d-compile-errors-cli`; the skills repository does not build or
-re-sign it.
+Follow [4dcompile-errors provisioning](references/tool-provisioning.md#4dcompile-errors) for its separately published assets and verification.
 
 ### dependencies-cli provisioning
 
-This tool is published separately from the skills releases. First reuse a
-compatible `tools/4dcomponents/dependencies-cli` (or `.exe`) if it runs.
-Otherwise inspect the latest stable release with
-`gh release view -R miyako/dependencies-cli` and select its exact tag and
-version. Download that release's `SHA256SUMS` and exactly one archive into
-a new temporary directory with `gh release download -R
-miyako/dependencies-cli <tag> -p SHA256SUMS -p <archive> -D <temp-dir>`.
-Do not install when a release, matching asset, or checksum is missing.
-
-The upstream release workflow names archives as follows (`VERSION` is the
-release's Cargo version, without a leading `v`):
-
-| Platform | Archive |
-|---|---|
-| macOS arm64 or x64 | `dependencies-cli_VERSION_macos_universal.zip` |
-| Windows x64 or arm64 | `dependencies-cli_VERSION_windows_x64.zip` or `dependencies-cli_VERSION_windows_arm64.zip` |
-| Linux x64 or arm64 | `dependencies-cli_VERSION_linux_x64.tar.gz` or `dependencies-cli_VERSION_linux_arm64.tar.gz` |
-
-Verify the archive against the matching line in `SHA256SUMS` **before**
-extracting (for example `shasum -a 256 <archive>` on macOS, `sha256sum
-<archive>` on Linux, or `Get-FileHash <archive> -Algorithm SHA256` on
-Windows). Compare the complete digest and exact filename, not just a
-prefix. Extract only the executable into `tools/4dcomponents/`: the macOS
-ZIP contains `package/dependencies-cli`; the Windows ZIP contains
-`dependencies-cli.exe` at its root, and the Linux tarball contains
-`dependencies-cli` at its root. Preserve executable permissions on Unix;
-do not overwrite a working installation. Verify
-`--version` and `--help` before use. On macOS do not alter the signed
-binary or bypass Gatekeeper.
-
-If there is no suitable release asset, follow the normal failure policy:
-report the missing asset and stop; never build automatically. If the user
-explicitly requests or approves a source build, clone the upstream repository
-to a temporary directory, check out a specific reviewed commit, and run
-`cargo build --release --locked` there. Copy the resulting
-`target/release/dependencies-cli` (or `.exe`) to the ignored destination
-and verify it as above. A local macOS build is not the notarized upstream
-release. Do not silently use it as a substitute for a signed distribution.
-
-The upstream project currently describes the CLI as experimental and warns
-against production use. Follow [4dcomponents](../4dcomponents/SKILL.md)
-for staging, platform limits, and verification.
+Follow [dependencies-cli provisioning](references/tool-provisioning.md#dependencies-cli) for its separately published assets and experimental-use constraints.
 
 ### macOS and Linux
 
-Historical asset-selection example (not a safe installation recipe): the
-tool is `xmllint` for `4dcatalog`; other tools use the destinations in the
-table above.
-
-```sh
-TOOL=xmllint
-DEST_DIR=tools/4dcatalog
-OS=$(uname -s)
-ARCH=$(uname -m)
-
-# Map to asset naming convention
-case "$OS" in
-  Darwin) PLATFORM=macos ;;
-  Linux)  PLATFORM=linux ;;
-  *)      echo "Unsupported OS: $OS" >&2; exit 1 ;;
-esac
-
-case "$ARCH" in
-  arm64|aarch64) ASSET_ARCH=arm64 ;;
-  x86_64)        ASSET_ARCH=x64 ;;
-  *)             echo "Unsupported arch: $ARCH" >&2; exit 1 ;;
-esac
-
-ASSET_PATTERN="${TOOL}-${PLATFORM}-${ASSET_ARCH}"
-
-# Query the GitHub Releases API for the latest release
-DOWNLOAD_URL=$(curl -sL \
-  "https://api.github.com/repos/miyako/skills/releases/latest" |
-  grep -o "\"browser_download_url\": *\"[^\"]*${ASSET_PATTERN}[^\"]*\"" |
-  head -1 |
-  sed 's/.*": *"\(.*\)"/\1/')
-
-if [ -z "$DOWNLOAD_URL" ]; then
-  echo "No asset matching ${ASSET_PATTERN} found" >&2
-  exit 1
-fi
-
-# Download and extract
-mkdir -p "$DEST_DIR"
-TMP_FILE=$(mktemp)
-curl -sL "$DOWNLOAD_URL" -o "$TMP_FILE"
-tar -xJf "$TMP_FILE" -C "$DEST_DIR/"
-rm -f "$TMP_FILE"
-
-# tar.xz preserves Unix permissions including the execute bit,
-# so chmod is not needed.
-
-# On macOS, do NOT modify the binary after extraction --
-# it is code-signed and notarized; any modification invalidates
-# the signature.
-
-# Verify
-"$DEST_DIR/${TOOL}" --version
-```
-
-For example, the asset variables for `boon` are `TOOL=boon` and
-`DEST_DIR=tools/4dform`; the destination for `tool4d-lsp-stdio` is
-`DEST_DIR=tools/4dlsp`, and for `4d-language-classic` or
-`4d-language-oop` it is
-`DEST_DIR=tools/4dlang`. `4d-catalog-diagram` shares `4dcatalog`'s
-directory with `xmllint`, so it uses `DEST_DIR=tools/4dcatalog` as
-well. `fmp2json` and `fmp2sqlite` both use `DEST_DIR=tools/4dfmp12`.
-`jetdb` uses `DEST_DIR=tools/4djetdb`. `dbf2json` uses
-`DEST_DIR=tools/4ddbf`. `px2json` uses `DEST_DIR=tools/4dparadox`.
-`tps2json` uses `DEST_DIR=tools/4dtps`. `ixf2json` uses
-`DEST_DIR=tools/4dixf`. `sqlite2json` uses `DEST_DIR=tools/4dsqlite`.
+The [historical Unix recipe](references/historical-recipes.md#macos-and-linux) illustrates asset naming only and must not be executed as written.
 
 ### Windows (PowerShell)
 
-Historical asset-selection example only; do not execute it as written.
-
-```powershell
-$tool = "xmllint"
-$destDir = "tools/4dcatalog"
-$arch = if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq 'Arm64') { 'arm64' } else { 'x64' }
-$pattern = "${tool}-windows-${arch}"
-
-$release = Invoke-RestMethod "https://api.github.com/repos/miyako/skills/releases/latest"
-$asset = $release.assets | Where-Object { $_.name -like "*$pattern*" } | Select-Object -First 1
-
-if (-not $asset) {
-    Write-Error "No asset matching $pattern found"
-    exit 1
-}
-
-New-Item -ItemType Directory -Force -Path $destDir | Out-Null
-$tmp = [System.IO.Path]::GetTempFileName()
-Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $tmp
-tar -xJf $tmp -C "$destDir/"
-Remove-Item $tmp
-
-# Verify
-& "$destDir/${tool}.exe" --version
-```
-
-As above, set `$destDir = "tools/4dform"` for `boon`,
-`$destDir = "tools/4dlsp"` for `tool4d-lsp-stdio`,
-`$destDir = "tools/4dcatalog"` for `4d-catalog-diagram`,
-`$destDir = "tools/4dlang"` for `4d-language-classic`/`4d-language-oop`,
-or `$destDir = "tools/4dfmp12"` for `fmp2json`/`fmp2sqlite`,
-`$destDir = "tools/4djetdb"` for `jetdb`,
-`$destDir = "tools/4ddbf"` for `dbf2json`,
-`$destDir = "tools/4dparadox"` for `px2json`,
-`$destDir = "tools/4dtps"` for `tps2json`, or
-`$destDir = "tools/4dixf"` for `ixf2json`, or
-`$destDir = "tools/4dsqlite"` for `sqlite2json`. These are destination
-examples, not authorization to run the historical recipe.
+The [historical Windows recipe](references/historical-recipes.md#windows-powershell) illustrates asset naming only and must not be executed as written.
 
 ## Provisioning Multiple Tools
 
@@ -734,8 +473,10 @@ If no release asset matches the current platform and architecture:
 * report the available matching information when possible;
 * stop with a clear error.
 
-The explicit upstream source-build option for `dependencies-cli` is the
-exception described above; it requires user authorization.
+An explicitly user-authorized source build may follow the applicable
+per-tool guidance with reviewed source, an isolated build and the same
+installation safety gate. Never silently substitute a local build for a
+signed or notarized release. The `dependencies-cli` option is described above.
 
 If `curl` is unavailable, report the problem rather than silently switching
 to an unrelated package manager.
@@ -745,10 +486,11 @@ report the tool as installed.
 
 ## Security
 
-Only download tool assets from the selected skills release, including
-`fourdform`, except for `dependencies-cli`, which comes from its own
-upstream release as described above. The `fourdform` upstream source
-repository is not an alternative download source for this procedure.
+Download assets only from the selected skills release, including
+`fourdform`, or from the documented separate releases for
+`dependencies-cli`, `4dcompile-errors` and `fixerupper`. The `fourdform`
+upstream source repository is not an alternative download source for this
+procedure.
 
 Do not execute arbitrary files downloaded from other URLs.
 

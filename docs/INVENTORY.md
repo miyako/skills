@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 100 (1,499,876 bytes).
+Skills: 49. Skill reference files: 102 (1,512,785 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -18,13 +18,13 @@ Skills: 49. Skill reference files: 100 (1,499,876 bytes).
 | [4dcomponents](../4d-skills/skills/4dcomponents/SKILL.md) | project and artifact management | 4,249 | 90 | 536 | 0 | 0 |
 | [4dconversion](../4d-skills/skills/4dconversion/SKILL.md) | project and artifact management | 16,557 | 239 | 2,180 | 5 | 32,061 |
 | [4dcss](../4d-skills/skills/4dcss/SKILL.md) | forms and UI | 9,164 | 190 | 1,274 | 2 | 31,204 |
-| [4ddbf](../4d-skills/skills/4ddbf/SKILL.md) | tooling and development | 12,149 | 252 | 1,766 | 1 | 6,717 |
+| [4ddbf](../4d-skills/skills/4ddbf/SKILL.md) | tooling and development | 12,186 | 253 | 1,771 | 1 | 6,717 |
 | [4dembeddings](../4d-skills/skills/4dembeddings/SKILL.md) | tooling and development | 6,441 | 134 | 911 | 0 | 0 |
 | [4denablebutton](../4d-skills/skills/4denablebutton/SKILL.md) | tooling and development | 4,945 | 97 | 648 | 0 | 0 |
-| [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 19,488 | 354 | 2,836 | 1 | 7,900 |
+| [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 19,532 | 355 | 2,843 | 1 | 7,900 |
 | [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 27,114 | 605 | 3,838 | 37 | 455,426 |
-| [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,441 | 279 | 2,124 | 1 | 6,733 |
-| [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 9,879 | 210 | 1,400 | 1 | 4,854 |
+| [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,478 | 280 | 2,129 | 1 | 6,733 |
+| [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 9,916 | 211 | 1,405 | 1 | 4,854 |
 | [4dlang](../4d-skills/skills/4dlang/SKILL.md) | language and database development | 25,240 | 519 | 3,378 | 1 | 96,136 |
 | [4dlocalise](../4d-skills/skills/4dlocalise/SKILL.md) | tooling and development | 23,844 | 471 | 3,324 | 6 | 15,037 |
 | [4dlsp](../4d-skills/skills/4dlsp/SKILL.md) | tooling and development | 42,249 | 935 | 5,963 | 1 | 1,058 |
@@ -33,15 +33,15 @@ Skills: 49. Skill reference files: 100 (1,499,876 bytes).
 | [4dmissingpicture](../4d-skills/skills/4dmissingpicture/SKILL.md) | tooling and development | 5,805 | 101 | 800 | 0 | 0 |
 | [4dmodernise](../4d-skills/skills/4dmodernise/SKILL.md) | language and database development | 2,499 | 58 | 353 | 2 | 26,218 |
 | [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 20,834 | 404 | 2,901 | 1 | 8,610 |
-| [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,473 | 275 | 2,182 | 1 | 6,409 |
+| [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,510 | 276 | 2,187 | 1 | 6,409 |
 | [4dplugin](../4d-skills/skills/4dplugin/SKILL.md) | plugin development | 9,240 | 155 | 1,246 | 0 | 0 |
 | [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 16,141 | 341 | 2,357 | 5 | 36,511 |
 | [4dscrollablearea](../4d-skills/skills/4dscrollablearea/SKILL.md) | tooling and development | 4,795 | 94 | 639 | 0 | 0 |
 | [4dsettings](../4d-skills/skills/4dsettings/SKILL.md) | project and artifact management | 1,161 | 42 | 172 | 0 | 0 |
-| [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 18,094 | 342 | 2,594 | 1 | 8,166 |
+| [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 18,131 | 343 | 2,599 | 1 | 8,166 |
 | [4dstartup](../4d-skills/skills/4dstartup/SKILL.md) | forms and UI | 3,831 | 101 | 570 | 0 | 0 |
-| [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 35,960 | 787 | 4,511 | 0 | 0 |
-| [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,601 | 261 | 1,825 | 1 | 7,479 |
+| [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 24,386 | 529 | 2,989 | 2 | 12,909 |
+| [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,638 | 262 | 1,830 | 1 | 7,479 |
 | [create-new-application-from-brief](../4d-skills/skills/create-new-application-from-brief/SKILL.md) | application challenges | 7,026 | 109 | 917 | 9 | 55,019 |
 | [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 3,113 | 83 | 544 | 0 | 0 |
 | [demo-feature-comparison](../4d-skills/skills/demo-feature-comparison/SKILL.md) | demonstrations | 4,904 | 100 | 757 | 0 | 0 |

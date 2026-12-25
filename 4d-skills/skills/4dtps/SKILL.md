@@ -61,8 +61,9 @@ tools/4dtps/tps2json --version    # tps2json 0.1.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from source only after the [4dtools](../4dtools/SKILL.md) provenance and
-collision checks. The historical commands below can overwrite a binary;
+from source only with explicit user authorization and after the
+[4dtools](../4dtools/SKILL.md) provenance and collision checks.
+The historical commands below can overwrite a binary;
 do not execute them as written. Use an isolated build and preserve existing
 files.
 
