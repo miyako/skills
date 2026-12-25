@@ -14,16 +14,19 @@ References:
 - Resizing options: https://developer.4d.com/docs/FormObjects/propertiesResizingOptions
 - `LISTBOX SET PROPERTY`: https://developer.4d.com/docs/commands/listbox-set-property
 
-This file covers the two display defaults that apply to **every** list box
-written or audited with this skillset. Colours (`alternateFill`, odd-row
+This file covers preferred display settings for list boxes written with this
+skillset, subject to the documented exception and the task's design
+requirements. Preserve intentional existing settings unless the user
+authorizes changing them. Colours (`alternateFill`, odd-row
 fill, meta-source colours) are in `skills/4dcss/references/dark-mode.md`.
 
 | Where | Property | Value |
 |---|---|---|
-| every column (`columns[]`) and every footer | `truncateMode` | `"none"` |
-| the list box object itself | `resizingMode` | `"legacy"` |
+| each column (`columns[]`) and footer, unless intentionally excepted | `truncateMode` | `"none"` |
+| the list box object itself, unless intentionally excepted | `resizingMode` | `"legacy"` |
 
-Set both explicitly; do not rely on defaults.
+Set both explicitly for new designs when applicable; do not silently replace
+existing settings or documented exceptions.
 
 ## Structure
 
@@ -151,38 +154,51 @@ the only tab stop and the arrow keys drove row selection.
 1. Find every form: `Project/Sources/Forms/*/form.4DForm` and
    `Project/Sources/TableForms/*/*/form.4DForm`.
 2. In every page, find objects with `"type": "listbox"`.
-3. Set `resizingMode` on each list box, and `truncateMode` on each column
-   and each column footer.
+3. Review `resizingMode` on each list box and `truncateMode` on each column
+   and footer against the intended design. Propose changes individually;
+   preserve intentional exceptions.
 
-Scripted fix (stdlib Python; preserves tab indentation used by 4D):
+Read-only candidate scan (stdlib Python; reports differences without editing
+the form or assuming that a candidate is incorrect):
 
 ```python
 import json, pathlib
 
-def fix_listboxes(form_path):
+def review_listboxes(form_path):
     path = pathlib.Path(form_path)
     data = json.loads(path.read_text(encoding="utf-8"))
-    changed = 0
-    for page in data.get("pages") or []:
+    candidates = []
+    for page_index, page in enumerate(data.get("pages") or []):
         if not isinstance(page, dict):
-            continue
-        for obj in (page.get("objects") or {}).values():
-            if not isinstance(obj, dict) or obj.get("type") != "listbox":
+            raise ValueError(f"{path}: invalid page {page_index}")
+        objects = page.get("objects") or {}
+        if not isinstance(objects, dict):
+            raise ValueError(f"{path}: invalid objects on page {page_index}")
+        for name, obj in objects.items():
+            if not isinstance(obj, dict):
+                raise ValueError(f"{path}: invalid object {name}")
+            if obj.get("type") != "listbox":
                 continue
             if obj.get("resizingMode") != "legacy":
-                obj["resizingMode"] = "legacy"; changed += 1
-            for col in obj.get("columns") or []:
-                for target in (col, col.get("footer")):
+                candidates.append((page_index, name, "resizingMode", obj.get("resizingMode"), "legacy"))
+            columns = obj.get("columns") or []
+            if not isinstance(columns, list):
+                raise ValueError(f"{path}: invalid columns in {name}")
+            for index, col in enumerate(columns):
+                if not isinstance(col, dict):
+                    raise ValueError(f"{path}: invalid column {index} in {name}")
+                if col.get("footer") is not None and not isinstance(col["footer"], dict):
+                    raise ValueError(f"{path}: invalid footer {index} in {name}")
+                for label, target in (("column", col), ("footer", col.get("footer"))):
                     if isinstance(target, dict) and target.get("truncateMode") != "none":
-                        target["truncateMode"] = "none"; changed += 1
-    if changed:
-        path.write_text(json.dumps(data, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
-    return changed
+                        candidates.append((page_index, name, f"{label}[{index}].truncateMode",
+                                           target.get("truncateMode"), "none"))
+    return candidates
 ```
 
-The script re-serialises the whole file. Review the diff: if it changes
-more than the added properties (line endings, number formatting, key
-spacing), make the edits by hand instead.
+Review each candidate against the task's design and make only authorized changes. Preserve
+unrelated formatting and intentional settings; a whole-file JSON reserialization
+may also change line endings, numeric formatting or spacing.
 
 Validate changed forms against the schema as described in
 `skills/4dform/SKILL.md`.
@@ -191,5 +207,5 @@ Validate changed forms against the schema as described in
 
 - [ ] Every form scanned, page 0 and numbered pages
 - [ ] Every list box has `"resizingMode": "legacy"` (or a documented reason for `"rightToLeft"`)
-- [ ] Every column and every footer has `"truncateMode": "none"`
+- [ ] Columns and footers use `"truncateMode": "none"` or a documented exception
 - [ ] Column `minWidth` values reviewed so content stays visible

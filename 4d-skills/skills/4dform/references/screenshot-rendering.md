@@ -8,9 +8,9 @@ summary: "Standalone PNG previews with fourdform versus actual 4D runtime captur
 # Rendering a Form for Verification
 
 A rendered preview or capture lets you see a `.4DForm` without opening the
-IDE. It is a useful sanity check, but it is **not** validation -- schema
-validation is the done-gate (see `skills/4dform/SKILL.md`). Use a capture to confirm
-layout and styling, not correctness.
+IDE. It is a useful visual check, but does not replace schema, source or
+runtime validation (see `skills/4dform/SKILL.md`). Use a capture to inspect
+layout and styling, not prove correctness.
 
 ## Recommended Assessment Order
 
@@ -83,14 +83,13 @@ verify SVG behavior in the target runtime.
 
 ## Deterministic Output
 
-For a pinned `fourdform` build and theme, the same `.4DForm` renders to a
-**byte-identical** PNG on every run (three separate invocations hashed the same
-image; a preview committed a day earlier matched a fresh render too). That makes
-a committed preview a usable regression fixture: re-render it in CI and compare
-hashes instead of eyeballing the image. A mismatch then means either the form changed
-(recommit the preview) or the renderer, theme or version changed (pin those
-before concluding anything). Determinism is per platform, theme and tool
-version; a different renderer is expected to produce different pixels.
+With a pinned `fourdform` build and theme, three observed invocations of the
+same `.4DForm` produced byte-identical PNGs; a preview committed a day earlier
+also matched. This is not a guarantee for every platform or environment.
+A committed preview can serve as a regression fixture, but investigate a
+hash mismatch before updating it: form, renderer, theme, platform, fonts or
+other environment inputs may differ. Pin and record relevant inputs, and
+review the visual change rather than assuming its cause.
 
 Use actual 4D runtime captures below when their behavior is needed. The
 static-template observations in the following sections describe
@@ -103,6 +102,8 @@ that drive these captures, see the `4dcli` skill
 ## The Two Capture Commands
 
 ### Screenshot -- `FORM SCREENSHOT`, no CSS applied
+
+Use a new private output path and review any output before sharing.
 
 ```bash
 /Applications/4D\ 21\ R3/tool4d.app/Contents/MacOS/tool4d \
@@ -170,7 +171,10 @@ This is the single most common source of false alarms: an object that
 "shows the wrong text" in a screenshot is usually rendering correctly --
 the static template is showing the data-source expression itself.
 
-### What the Static Template Renders per Object Type
+### Observed Static Template Output per Object Type
+
+These are observations, not a guarantee of runtime equivalence; check the
+target 4D version and the specific properties being assessed.
 
 | Object type | Static template shows |
 |-------------|----------------------|
@@ -185,9 +189,9 @@ the static template is showing the data-source expression itself.
 | **Group box** | True runtime appearance (static by nature) |
 | **Button / Checkbox / Radio** | True runtime appearance (label, style) |
 
-### Properties Fully Rendered in the Static Template
+### Inline Properties Observed in the Static Template
 
-- All **visual styling**: `borderStyle`, `borderRadius`, `fill`, `stroke`,
+- Visual styling including `borderStyle`, `borderRadius`, `fill`, `stroke`,
   `fontFamily`, `fontSize`, `fontWeight`, `fontStyle`, `textDecoration`,
   `textAlign`
 - Hex colors, named colors, and `"transparent"` all honored
