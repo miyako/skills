@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 108 (1,562,388 bytes).
+Skills: 49. Skill reference files: 108 (1,564,009 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -26,13 +26,13 @@ Skills: 49. Skill reference files: 108 (1,562,388 bytes).
 | [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,478 | 280 | 2,129 | 1 | 6,733 |
 | [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 9,916 | 211 | 1,405 | 1 | 4,854 |
 | [4dlang](../4d-skills/skills/4dlang/SKILL.md) | language and database development | 15,557 | 313 | 2,067 | 2 | 107,921 |
-| [4dlocalise](../4d-skills/skills/4dlocalise/SKILL.md) | tooling and development | 23,844 | 471 | 3,324 | 6 | 15,037 |
+| [4dlocalise](../4d-skills/skills/4dlocalise/SKILL.md) | tooling and development | 23,926 | 471 | 3,333 | 6 | 16,254 |
 | [4dlsp](../4d-skills/skills/4dlsp/SKILL.md) | tooling and development | 37,520 | 811 | 5,211 | 2 | 7,793 |
 | [4dmandatory](../4d-skills/skills/4dmandatory/SKILL.md) | tooling and development | 9,095 | 144 | 1,243 | 1 | 4,081 |
 | [4dmethods](../4d-skills/skills/4dmethods/SKILL.md) | language and database development | 13,854 | 376 | 2,067 | 0 | 0 |
 | [4dmissingpicture](../4d-skills/skills/4dmissingpicture/SKILL.md) | tooling and development | 5,805 | 101 | 800 | 0 | 0 |
 | [4dmodernise](../4d-skills/skills/4dmodernise/SKILL.md) | language and database development | 2,499 | 58 | 353 | 2 | 26,218 |
-| [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 20,834 | 404 | 2,901 | 1 | 8,610 |
+| [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 20,834 | 404 | 2,901 | 1 | 9,014 |
 | [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,510 | 276 | 2,187 | 1 | 6,409 |
 | [4dplugin](../4d-skills/skills/4dplugin/SKILL.md) | plugin development | 9,240 | 155 | 1,246 | 0 | 0 |
 | [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 16,217 | 342 | 2,360 | 5 | 37,303 |

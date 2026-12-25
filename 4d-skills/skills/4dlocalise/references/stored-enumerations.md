@@ -16,7 +16,7 @@ per language (`nameEN` / `nameJA`).
 | XLIFF | `Status_ToDo`, `Status_Pending`, `Status_InProgress`, `Status_Completed` in every `.lproj` |
 | ORDA list boxes | entity class: `Function get statusLabel` → `StatusLabel(This.status)` and `Function orderBy statusLabel` → sorts by `status` (by key, so the label order differs per language; document it or sort by a key index) |
 | Classic table forms (input/output/print) | the field object becomes an expression `StatusLabel([Task]status)` with `enterable: false` |
-| Editable drop-downs | `StatusDropdown($key) : Object` returns `{values: labels; index; currentValue}` built from `StatusKeys()` + `StatusLabel`; on `On Data Change`, write `StatusKeys()[$dropdown.index]` back to the entity or field |
+| Editable drop-downs | `StatusDropdown($key) : Object` returns `{values: labels; index; currentValue}` built from `StatusKeys()` + `StatusLabel`; on `On Data Change`, validate the index and write the corresponding key back to the entity or field |
 | Search | match the typed text against the *labels*, collect the matching keys, then `query("status in :1"; $keys)` |
 | Sample-data generation | keeps writing keys |
 
@@ -26,6 +26,10 @@ per language (`nameEN` / `nameJA`).
 - [ ] `choiceList` / static `values` on status inputs removed (they would show and write labels)
 - [ ] Search by label works in each language
 - [ ] Rebuild drop-down `values` after a language switch (SKILL.md, "Switching Language at Runtime")
+
+Handle placeholders, unknown existing keys and out-of-range or unset
+indices without silently replacing stored values. Preserve the existing
+save and cancellation behavior.
 
 ## Variant: a numeric key whose label lives only in the data
 

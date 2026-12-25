@@ -464,7 +464,7 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
 - [ ] Multi-line strings keep CR line breaks (`&#13;`)
 - [ ] IDs match `^[A-Za-z][A-Za-z0-9_]*$`
 - [ ] `xliff_check.py` reports no `MISSING` / `PARTIAL`; `UNUSED` reviewed
-- [ ] No user-visible text left in the data file or in served HTML (`references/data-text-migration.md`, `references/web-pages.md`)
+- [ ] Reviewed application UI text stored in data files and served HTML; preserved intended user data and documented any remaining localization gaps (`references/data-text-migration.md`, `references/web-pages.md`)
 - [ ] Stored enumerations displayed through labels, never the stored key
 - [ ] Every form captured at runtime in every language; no truncation
 - [ ] Property-name terms match the installed 4D app's `Resources/<lang>.lproj/PropertiesList*.xlf` (JA: `縦揃え`/`横揃え`, not `垂直揃え`/`水平揃え`)

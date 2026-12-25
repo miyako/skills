@@ -18,7 +18,7 @@ Function get name() : Text
 	var $lang : Text
 	$lang:=Get database localization(Current localization)
 	Case of
-		: ($lang="ja")
+		: ($lang="ja@")
 			return This.nameJA
 		Else
 			return This.nameEN
@@ -28,21 +28,24 @@ Function orderBy name($event : Object) : Text
 	var $lang : Text
 	$lang:=Get database localization(Current localization)
 	Case of
-		: ($lang="ja")
+		: ($lang="ja@")
 			return "nameJA "+$event.operator
 		Else
 			return "nameEN "+$event.operator
 	End case
 ```
 
-* **Always add `orderBy`.** Without it, sorting on `name` runs the getter on
-  every entity (sequential sort); with it, the sort runs on the stored,
-  indexed attribute.
+* Add `orderBy` when sorting is required. Without it, sorting on `name` runs
+  the getter on every entity (sequential sort); this example delegates to
+  the stored attribute. Index availability and use depend on the catalog
+  and query plan; verify rather than assuming an indexed sort.
 * **Querying** a computed attribute without a `query` function is
   sequential too (`4dorda`, "Entity Classes and Computed Attributes"): add
   one, or keep queries on the stored attributes (`query("nameJA = :1"; ...)`).
 * If the dataclass already has a stored `name` attribute, ask the user
   before introducing a computed one.
+* The example uses 4D's `@` wildcard to match Japanese locale variants;
+  adapt its English fallback and supported languages to the actual data.
 * Then replace `nameEN` (and similar) with `name` in list box columns, sorts
   and display code where the UI should follow the language.
 * Adding a new language attribute (e.g. `nameJA`) changes the catalog -- see
