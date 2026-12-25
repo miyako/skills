@@ -50,6 +50,16 @@ class ButtonReplacementTests(unittest.TestCase):
         self.assertEqual(len(skipped), 6)
         self.assertEqual(skipped[2]["reason"], "command name and numeric identifier disagree")
 
+    def test_reports_unterminated_strings_and_comments(self):
+        for text, reason in [
+            ('"unfinished', "unterminated string"),
+            ('/* unfinished', "unterminated block comment"),
+            ('_O_DISABLE BUTTON(*; "unfinished', "unterminated or commented argument"),
+        ]:
+            candidates, skipped = module.scan_text(text, "method.4dm")
+            self.assertEqual(candidates, [])
+            self.assertEqual(skipped[0]["reason"], reason)
+
     def test_only_approved_occurrences_change_and_stale_plan_fails(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "Sources"

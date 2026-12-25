@@ -34,7 +34,7 @@ def quoted_end(text, start):
                 return i + 1
         else:
             i += 1
-    return len(text)
+    return None
 
 
 def scan_text(text, relative):
@@ -48,10 +48,17 @@ def scan_text(text, relative):
             continue
         if text.startswith("/*", i):
             end = text.find("*/", i + 2)
-            i = len(text) if end < 0 else end + 2
+            if end < 0:
+                skipped.append({"file": relative, "line": text.count("\n", 0, i) + 1, "reason": "unterminated block comment"})
+                break
+            i = end + 2
             continue
         if text[i] == '"':
-            i = quoted_end(text, i)
+            end = quoted_end(text, i)
+            if end is None:
+                skipped.append({"file": relative, "line": text.count("\n", 0, i) + 1, "reason": "unterminated string"})
+                break
+            i = end
             continue
         match = COMMAND.match(text, i)
         if not match:
@@ -78,7 +85,10 @@ def scan_text(text, relative):
         depth = 1
         while i < len(text) and depth:
             if text[i] == '"':
-                i = quoted_end(text, i)
+                end = quoted_end(text, i)
+                if end is None:
+                    break
+                i = end
             elif text.startswith("//", i) or text.startswith("/*", i):
                 break
             elif text[i] == "(":

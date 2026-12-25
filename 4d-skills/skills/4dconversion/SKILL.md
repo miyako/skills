@@ -138,6 +138,7 @@ have the same contextual fields or that this catalogue is complete.
 | Missing library picture or menu picture | [4dmissingpicture](../4dmissingpicture/SKILL.md) |
 | Unsupported legacy Mandatory field attribute | [4dmandatory](../4dmandatory/SKILL.md) |
 | Obsolete enable/disable button calls, including runtime error 33 on them | [4denablebutton](../4denablebutton/SKILL.md) |
+| Unsupported scrollable-area/list-box grouping | [4dscrollablearea](../4dscrollablearea/SKILL.md) |
 
 ## Safe workflow
 
@@ -189,8 +190,8 @@ have the same contextual fields or that this catalogue is complete.
    an entire object was dropped; a `warning` can describe an automatic change
    with behavioral impact; `info` can record an automatic action. Actual
    severity and wording can differ by version.
-5. Dispatch missing-picture, Mandatory and obsolete-button issues to their
-   focused sub-skills.
+5. Dispatch missing-picture, Mandatory, scrollable-area and obsolete-button
+   issues to their focused sub-skills.
    Each returns an itemized decision, evidence, changes and outstanding
    tests; investigate every other warning and error too, including runtime
    warnings, without assuming they caused the export or opening failure.
