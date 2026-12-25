@@ -93,7 +93,7 @@ class SigningTests(unittest.TestCase):
         (signed / "tool-windows-x64/tool.exe").write_bytes(b"signed tool")
         (signed / "gui-windows-arm64/gui.exe").write_bytes(b"signed gui")
         signing.apply(self.downloads)
-        moved = self.downloads / "windows-signed-archives" / source.name
+        moved = self.downloads / "repacked-windows-archives" / source.name
         self.assertFalse(target.exists())
         self.assertEqual(moved.read_bytes()[:4], b"\xfd7zX")
         with tarfile.open(moved, "r:xz") as archive:
