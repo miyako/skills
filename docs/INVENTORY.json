@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 377,
-    "tracked_bytes": 4045643,
-    "tracked_markdown_bytes": 1971845,
+    "tracked_bytes": 4047952,
+    "tracked_markdown_bytes": 1972364,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2035,8 +2035,8 @@
       "references": [
         {
           "path": "4d-skills/skills/demo-localise/references/browser-localisation.md",
-          "bytes": 2729,
-          "sha256": "aaf45c919483bfc34a0a96516dacce99aa516cfb8554f22710754d2867faaeb4"
+          "bytes": 2794,
+          "sha256": "fdd1ce2f0bc9a2814de7be21f034ebe93eb872c882f58f5ad7bc1e3af3b23988"
         }
       ],
       "resources": [],
@@ -2282,10 +2282,10 @@
       "group": "technical-note localisation",
       "purpose": "Mechanically localise screenshot text using authoritative 4D or demo XLIFF strings and context-correct fonts, preserving nontext pixels. Distinguish 4D UI, demo UI, browser content/chrome and native OS dialogs; use full GUI 4D capture when rendering is uncertain. Use for screenshot figures, not diagram overlays. Only applies in a 4D technote-localisation repository (with `technote.json` at the root); do not use elsewhere.",
       "description": "Mechanically localise screenshot text using authoritative 4D or demo XLIFF strings and context-correct fonts, preserving nontext pixels. Distinguish 4D UI, demo UI, browser content/chrome and native OS dialogs; use full GUI 4D capture when rendering is uncertain. Use for screenshot figures, not diagram overlays. Only applies in a 4D technote-localisation repository (with `technote.json` at the root); do not use elsewhere.",
-      "bytes": 12915,
-      "lines": 241,
-      "words": 1785,
-      "sha256": "e7d1cae5bed769a52e26ce6303bf286214011f0bdf00cf9f4bcd1c8f625c6e50",
+      "bytes": 13128,
+      "lines": 244,
+      "words": 1815,
+      "sha256": "feca4e4a21d4dec873b8c9f2204cb4217ceb9bd28ef0675fec7da6c7eec2aea6",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -2335,10 +2335,10 @@
       "group": "technical-note localisation",
       "purpose": "Visually review and fix localised figures using contact sheets and per-label diagram layout overrides; route screenshots to technote-localise-screenshots. Use after translating figures/fig-NN.<tgt>.txt, when the user reports a figure problem, or before release. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
       "description": "Visually review and fix localised figures using contact sheets and per-label diagram layout overrides; route screenshots to technote-localise-screenshots. Use after translating figures/fig-NN.<tgt>.txt, when the user reports a figure problem, or before release. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
-      "bytes": 3200,
-      "lines": 46,
-      "words": 437,
-      "sha256": "5855e85e695ecb9fd72435f9a185c0198711bc582e18847168f468d67d8bd8c8",
+      "bytes": 3272,
+      "lines": 49,
+      "words": 445,
+      "sha256": "cbcaa0f1e5e65573c831b3ff723f28405ff3ca684944775518d15b2d8600c2c4",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -4537,10 +4537,10 @@
     {
       "path": "4d-skills/skills/demo-localise/references/browser-localisation.md",
       "index_mode": "100644",
-      "index_object": "9fc104ac0b0a969dc1d8e4a1519a6e3c228ad432",
+      "index_object": "3ead451e72cc2503567c6d33e99ce2b933ad4472",
       "kind": "file",
-      "bytes": 2729,
-      "sha256": "aaf45c919483bfc34a0a96516dacce99aa516cfb8554f22710754d2867faaeb4",
+      "bytes": 2794,
+      "sha256": "fdd1ce2f0bc9a2814de7be21f034ebe93eb872c882f58f5ad7bc1e3af3b23988",
       "executable": false
     },
     {
@@ -4654,10 +4654,10 @@
     {
       "path": "4d-skills/skills/technote-localise-screenshots/SKILL.md",
       "index_mode": "100644",
-      "index_object": "cf0a47fb87deca6bb02c0f59930f8650ad07f1c4",
+      "index_object": "8af5a5dc8e4f19d6863ab7a3fc4b52b366b7cf20",
       "kind": "file",
-      "bytes": 12915,
-      "sha256": "e7d1cae5bed769a52e26ce6303bf286214011f0bdf00cf9f4bcd1c8f625c6e50",
+      "bytes": 13128,
+      "sha256": "feca4e4a21d4dec873b8c9f2204cb4217ceb9bd28ef0675fec7da6c7eec2aea6",
       "executable": false
     },
     {
@@ -4672,10 +4672,10 @@
     {
       "path": "4d-skills/skills/technote-review-figures/SKILL.md",
       "index_mode": "100644",
-      "index_object": "872922d868aedfa3d90e7399c9e375db424e3773",
+      "index_object": "74215e08bcfbe11342cc7eca3a16f8161f8d09a4",
       "kind": "file",
-      "bytes": 3200,
-      "sha256": "5855e85e695ecb9fd72435f9a185c0198711bc582e18847168f468d67d8bd8c8",
+      "bytes": 3272,
+      "sha256": "cbcaa0f1e5e65573c831b3ff723f28405ff3ca684944775518d15b2d8600c2c4",
       "executable": false
     },
     {
@@ -4852,10 +4852,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "344ec94474b527277761503d811ae59e049342e5",
+      "index_object": "0e7a37c86a2a13b7088ab5bd850ecff90182d1a4",
       "kind": "file",
-      "bytes": 26187,
-      "sha256": "8b65c15f0a63cb9990e3817b96e7a9a3a3edaac434b20fe5c534fb0511905a48",
+      "bytes": 26356,
+      "sha256": "d1c834a4d3400b23792626a2e9736c038b8729c778c7ad33049a793b4535a544",
       "executable": false
     },
     {
@@ -4866,10 +4866,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "13098ea9a2aa366090b6495e65b6ca29b5bc0406",
+      "index_object": "04ffc9bb46b1ceb3d63b93783b1bad1a16bee340",
       "kind": "file",
       "bytes": 6395,
-      "sha256": "8321d9ae819e37be36653f9acb0a5cb3bcf1c994909c67e1057f803128a7749c",
+      "sha256": "3af59c2fe65af6a6edf4ad1e4a1e26942836ac865ea37e639383c9e4364404c1",
       "executable": false
     },
     {
@@ -4893,10 +4893,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "5493d95b6af1690f397a5e1373836c42e08d19aa",
+      "index_object": "8aefc93bba613ea8732f4e91dd547e7e640496de",
       "kind": "file",
-      "bytes": 70110,
-      "sha256": "8301487c7dac01c833876491e40dd5c61cdd4e0e6c5eb3f2e3ef67c30b39c4aa",
+      "bytes": 71900,
+      "sha256": "414948802e5cd5c7cd674681e3f877e9bf4793594433ca793ae4c1088cc5873f",
       "executable": false
     },
     {

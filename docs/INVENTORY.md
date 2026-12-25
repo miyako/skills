@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 108 (1,561,135 bytes).
+Skills: 49. Skill reference files: 108 (1,561,200 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -47,7 +47,7 @@ Skills: 49. Skill reference files: 108 (1,561,135 bytes).
 | [demo-feature-comparison](../4d-skills/skills/demo-feature-comparison/SKILL.md) | demonstrations | 4,904 | 100 | 757 | 0 | 0 |
 | [demo-hdi](../4d-skills/skills/demo-hdi/SKILL.md) | demonstrations | 8,468 | 176 | 1,257 | 0 | 0 |
 | [demo-launcher](../4d-skills/skills/demo-launcher/SKILL.md) | demonstrations | 5,847 | 131 | 905 | 0 | 0 |
-| [demo-localise](../4d-skills/skills/demo-localise/SKILL.md) | demonstrations | 3,725 | 67 | 572 | 1 | 2,729 |
+| [demo-localise](../4d-skills/skills/demo-localise/SKILL.md) | demonstrations | 3,725 | 67 | 572 | 1 | 2,794 |
 | [demo-presentation](../4d-skills/skills/demo-presentation/SKILL.md) | demonstrations | 4,138 | 90 | 677 | 0 | 0 |
 | [demo-sample-data](../4d-skills/skills/demo-sample-data/SKILL.md) | demonstrations | 5,011 | 121 | 712 | 0 | 0 |
 | [demo-shareable-repo](../4d-skills/skills/demo-shareable-repo/SKILL.md) | demonstrations | 8,411 | 142 | 1,233 | 4 | 11,364 |
@@ -56,6 +56,6 @@ Skills: 49. Skill reference files: 108 (1,561,135 bytes).
 | [technote-apply-glossary](../4d-skills/skills/technote-apply-glossary/SKILL.md) | technical-note localisation | 1,674 | 32 | 259 | 0 | 0 |
 | [technote-localise-4d-project](../4d-skills/skills/technote-localise-4d-project/SKILL.md) | technical-note localisation | 3,830 | 81 | 560 | 0 | 0 |
 | [technote-localise-demo-data](../4d-skills/skills/technote-localise-demo-data/SKILL.md) | technical-note localisation | 4,625 | 83 | 729 | 0 | 0 |
-| [technote-localise-screenshots](../4d-skills/skills/technote-localise-screenshots/SKILL.md) | technical-note localisation | 12,915 | 241 | 1,785 | 0 | 0 |
+| [technote-localise-screenshots](../4d-skills/skills/technote-localise-screenshots/SKILL.md) | technical-note localisation | 13,128 | 244 | 1,815 | 0 | 0 |
 | [technote-release](../4d-skills/skills/technote-release/SKILL.md) | technical-note localisation | 3,848 | 67 | 545 | 0 | 0 |
-| [technote-review-figures](../4d-skills/skills/technote-review-figures/SKILL.md) | technical-note localisation | 3,200 | 46 | 437 | 0 | 0 |
+| [technote-review-figures](../4d-skills/skills/technote-review-figures/SKILL.md) | technical-note localisation | 3,272 | 49 | 445 | 0 | 0 |

@@ -16,8 +16,10 @@ description: >
 > `tools/` paths below belong to that template. In any other repository,
 > do not use this skill.
 
-1. `make review` (or `make review FIGS="03 07"`) builds `build/contact-N.png`, with the original above the localised
-   version, three figures per sheet. Look at each sheet: the image viewer shows one image per call.
+1. Inspect target output paths and preserve existing artifacts before
+   `make review` (or `make review FIGS="03 07"`). It builds
+   `build/contact-N.png`, with the original above the localised version,
+   three figures per sheet. Look at each sheet.
 2. For diagram overlays, check the following. For screenshots, use step 4
    instead of the diagram-only shortening, scaling and background fixes.
    - **leftovers:** fragments of the English text not erased (the OCR box is too small, so enlarge `box` or `erase_pad`)
@@ -43,4 +45,5 @@ description: >
    overlays, and set `"replace": "fig-NN-<tgt>.png"` only after review.
 5. Finally, run `make` and spot-check the PDF pages with the changed figures: render them with pymupdf
    `page.get_pixmap(dpi=80)` and view.
-6. Commit with a message listing the figures that were changed.
+6. If a commit is requested, include only approved outputs and list the
+   figures that were changed.

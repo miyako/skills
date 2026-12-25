@@ -169,7 +169,9 @@ text and boxes against the original.
   geometry. Keep original scale, appearance, colour profile and nontext
   pixels. Record any unavoidable encoding/profile change explicitly;
   do not silently flatten or rescale.
-* Save the deterministic replacement as `figures/fig-NN-<tgt>.png`.
+* First create the deterministic replacement at a new private path. Save
+  it as `figures/fig-NN-<tgt>.png` only after review and authorization;
+  preserve a differing existing replacement rather than overwriting it.
   Keep the masks, label mapping, replay command/script and font evidence
   in the consumer's approved figure-artifact location, scoped to these
   figures (not generic app/font dumps).
@@ -233,7 +235,8 @@ Before enabling `replace`, verify:
   fonts and parameters reproduces the output (compare decoded pixels;
   compare file hashes too when the encoder is deterministic).
 
-Then set `replace`, run `make figures` and `make review FIGS="NN"`,
+Then set `replace`, inspect output paths and preserve existing artifacts
+before running `make figures` and `make review FIGS="NN"`,
 and follow `technote-review-figures` for contact-sheet/PDF review with
 `make`. Report which figures passed mechanical checks, which have actual
 runtime evidence, and which remain blocked/manual-only. Commit only
