@@ -342,10 +342,21 @@ environment of the process that called `create()`:
   context becomes visible to the caller **only after the calling worker
   exits** — interprocess variables cross the host/component boundary
   unreliably and there is no good reason to use them.
-* In this observed version the chunk payload field was
-  `choice.delta.content`, not `delta.text`. The entry point also records
-  guidance using `delta.text`; behavior may differ by version, so inspect
-  actual results rather than assuming either field.
+* The earlier 4D 21.2 / AI Kit 21R4.2 observation recorded
+  `choice.delta.content` and cautioned against `delta.text`. The distinction
+  is the shape being read: the stream's JSON has `choices[].delta.content`;
+  in the inspected AI Kit source, `choice.delta` is an `OpenAIMessage`
+  whose computed `.text` accessor reads its content. `text` is not a JSON
+  field and is excluded from the generated request body. Check the installed
+  version and result shape; this does not establish a version split.
+  A 21.2 local invocation timed out, so that version was not independently
+  runtime-verified. The inspected 21.2 source has both the `content`
+  property and computed `text`; the three relevant class files are
+  identical between AI Kit tags 21R4.2 and 21R5.2.
+
+Source: [OpenAIChoice](https://github.com/4d/4D-AIKit/blob/fb00c367aa014b297979a59117795e2f22ec7282/Project/Sources/Classes/OpenAIChoice.4dm),
+[OpenAIMessage](https://github.com/4d/4D-AIKit/blob/fb00c367aa014b297979a59117795e2f22ec7282/Project/Sources/Classes/OpenAIMessage.4dm),
+and [stream result](https://github.com/4d/4D-AIKit/blob/fb00c367aa014b297979a59117795e2f22ec7282/Project/Sources/Classes/OpenAIChatCompletionsStreamResult.4dm).
 
 Headless harness that works:
 

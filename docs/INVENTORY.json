@@ -10,8 +10,8 @@
   ],
   "totals": {
     "tracked_regular_files": 340,
-    "tracked_bytes": 3778091,
-    "tracked_markdown_bytes": 1878397,
+    "tracked_bytes": 3780146,
+    "tracked_markdown_bytes": 1880397,
     "skill_count": 47,
     "router": {
       "bytes": 25862,
@@ -26,16 +26,16 @@
       "group": "tooling and development",
       "purpose": "Use 4D AI Kit (cs.AIKit.OpenAI) from 4D code: chat completions and vision with OpenAIChatCompletionsParameters, asynchronous callbacks and streaming (formula / onData / onTerminate, stream, extraHeaders), exact parameter names (max_completion_tokens, not max_tokens), vision fromFile() + prompt(), showing streamed tokens in web areas (WA EXECUTE JAVASCRIPT FUNCTION, never WA SET PAGE CONTENT after WA OPEN URL) and text inputs (HIGHLIGHT TEXT). Use when adding AI features or converting blocking AI Kit calls to streaming.",
       "description": "Use 4D AI Kit (cs.AIKit.OpenAI) from 4D code: chat completions and vision with OpenAIChatCompletionsParameters, asynchronous callbacks and streaming (formula / onData / onTerminate, stream, extraHeaders), exact parameter names (max_completion_tokens, not max_tokens), vision fromFile() + prompt(), showing streamed tokens in web areas (WA EXECUTE JAVASCRIPT FUNCTION, never WA SET PAGE CONTENT after WA OPEN URL) and text inputs (HIGHLIGHT TEXT). Use when adding AI features or converting blocking AI Kit calls to streaming.",
-      "bytes": 7915,
-      "lines": 161,
-      "words": 1005,
-      "sha256": "e6698dd9bb45fa790fa7e86445bf3b2443d88fd51e2a7df98794ece5ab8ca991",
+      "bytes": 7999,
+      "lines": 162,
+      "words": 1017,
+      "sha256": "81e720508bbe5cb69d63242e35ca0487dd6ee1f126626e783f5eacc16c2559b9",
       "tokens": null,
       "references": [
         {
           "path": "4d-skills/skills/4daikit/references/async-streaming.md",
-          "bytes": 15826,
-          "sha256": "de517554333f39dd465c1437c3261679f4cd87e0e6e52db1ab83e6507d3546e9"
+          "bytes": 16779,
+          "sha256": "4d60dea114a90e906b7e97f1b341f0aa010eaf13b8fd24ccff79bd21349412a0"
         }
       ],
       "resources": [],

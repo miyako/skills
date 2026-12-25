@@ -159,12 +159,32 @@ The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit
 replacement path and the skill requires the user's approval for it.
 
-AI Kit streaming guidance preserves both `choice.delta.text` and the
-`choice.delta.content` observation for 4D 21.2 / AI Kit 21R4.2, with
-explicit version-dependent qualification as directed by the user. Current
-21 R5 beta documentation does not establish 21.2 behavior; the observation
-was not reverified. The reference's HTML examples insert user and model content through
+AI Kit streaming guidance distinguishes wire `choices[].delta.content`
+from the wrapped `OpenAIMessage` computed `.text` accessor. It preserves
+the earlier 21.2 / AI Kit 21R4.2 observation without claiming a version
+split; a 21.2 local invocation timed out and is not a pass. The reference's
+HTML examples insert user and model content through
 `innerHTML`; a warning prohibits using them as written with untrusted input.
+
+The inspected `4d/4D-AIKit` source includes the accessor in tag `21.2`
+(`fe3e95b162bae77bc2e5a0f10f0704c0e7227f4b`); the three streaming classes
+are identical between tags `21R4.2` (`3423c208a2ee8f8e1da16ec99a3519b92d0c4130`)
+and `21R5.2` (`20f74c9ed6485aed88c7e647458252b3985c6a8a`).
+Another research session ran the repository's `test_openai_stream_sse`
+startup method with tool4d 21 R5 build 100233 on temporary data and obtained
+exit code 0. Its intentional malformed-JSON fixtures produced stderr;
+this startup invocation was not the suite result harness and does not
+independently prove all assertions passed. The 21.2 build 100711 invocation
+produced no output and timed out after 90 seconds.
+
+The reported 21 R5 invocation used this argument shape, with the AI Kit
+project and a new temporary data file:
+
+```sh
+"$TOOL4D" --project="$AIKIT_COPY/Project/4D AIKit.4DProject" \
+  --data="$TEMP_DATA/stream-test.4DD" --create-data --headless \
+  --startup-method=test_openai_stream_sse
+```
 The host MCP eligibility contradiction was resolved by user direction:
 prefer one-shot or self-managed LSP and never suggest host registration.
 Setup details remain available only when the user independently requests it.

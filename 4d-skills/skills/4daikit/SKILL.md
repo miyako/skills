@@ -64,12 +64,13 @@ References:
    touching `Form` or form objects.
 5. **Reset accumulators** (`This._chatResult:=""`, ...) before each call.
 6. **Results are objects.** `$result.choice` is an object: the text is
-   `$result.choice.message.content`. Streaming guidance also uses
-   `$result.choice.delta.text`; an observation for 4D 21.2 / AI Kit 21R4.2
-   instead found `$result.choice.delta.content`. Treat the field as
-   version-dependent and verify the actual result for the installed version;
-   see `references/async-streaming.md`. Check `$result.success`; errors are
-   in `$result.errors`.
+   `$result.choice.message.content`. Streaming JSON carries
+   `choices[].delta.content`; AI Kit's wrapped `OpenAIMessage` also offers
+   `.choice.delta.text` as a computed text accessor, not a wire field.
+   `.content` may contain text or structured content, whereas `.text`
+   returns text. Check the installed AI Kit version and result shape; see
+   `references/async-streaming.md`. Check `$result.success`; errors are in
+   `$result.errors`.
 7. **The models resource is plural:** `$client.models.list()` returns
    `.models`. Some documentation examples write `$client.model`, which is
    Undefined.
@@ -106,8 +107,8 @@ This.client.chat.completions.create($messages; $params)
 ```
 
 * `formula` (alias `onTerminate`) receives every event; test `.success`
-  and `.terminated` and inspect the version-appropriate `.choice.delta`
-  field for partial chunks as described above. The
+  and `.terminated` and inspect `.choice.delta.content` or, for a wrapped
+  `OpenAIMessage`, its computed `.text` accessor as described above. The
   documented alternatives are `onData` for chunks, or `onResponse` /
   `onError` for non-streamed calls. The callback receives the same result
   class the synchronous call would return. `throw` and `maxRetries` only

@@ -61,7 +61,7 @@ class InventoryTests(unittest.TestCase):
                      / "async-streaming.md").read_text(encoding="utf-8")
         self.assertIn("Do not treat model output as trusted HTML", reference)
 
-    def test_aikit_streaming_fields_keep_version_specific_accounts(self):
+    def test_aikit_distinguishes_wire_content_and_text_accessor(self):
         skill = (inventory_module.SKILLS / "4daikit" / "SKILL.md").read_text(encoding="utf-8")
         reference = (inventory_module.SKILLS / "4daikit" / "references"
                      / "async-streaming.md").read_text(encoding="utf-8")
@@ -69,6 +69,8 @@ class InventoryTests(unittest.TestCase):
             self.assertIn("delta.text", content)
             self.assertIn("delta.content", content)
             self.assertIn("version", content.lower())
+        self.assertIn("computed", skill)
+        self.assertIn("not a JSON", reference)
 
     def test_host_mcp_routing_requires_user_request(self):
         router = (inventory_module.SKILLSET / "AGENTS.md").read_text(encoding="utf-8")
