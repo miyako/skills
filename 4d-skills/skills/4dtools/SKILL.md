@@ -271,6 +271,17 @@ the downloaded artifact's signature and applicable notarization status.
 For supported operations and review gates, see
 [4dconversion's fixerupper reference](../4dconversion/references/fixerupper-cli.md).
 
+## Safe data-reader exports
+
+Reader examples can write or truncate files through `-o`, directory exports
+or shell redirection. Preserve the authorized source and prior outputs. Run
+write examples in a new private scratch directory with absent output paths;
+do not overwrite existing files or publish sensitive data without permission.
+Set `PROJECT_ROOT` to the absolute consumer repository path and use absolute
+paths for installed tools and authorized inputs when working from scratch.
+Replace relative example input paths with actual authorized paths. Stop on
+failures and inspect outputs before treating them as complete.
+
 ## Platform Detection
 
 Detect the operating system and CPU architecture before downloading.

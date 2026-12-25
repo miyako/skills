@@ -61,7 +61,10 @@ tools/4dtps/tps2json --version    # tps2json 0.1.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from source:
+from source only after the [4dtools](../4dtools/SKILL.md) provenance and
+collision checks. The historical commands below can overwrite a binary;
+do not execute them as written. Use an isolated build and preserve existing
+files.
 
 ```sh
 cd vendor/tps2json   # in a clone of the skills repository
@@ -72,55 +75,58 @@ cp target/release/tps2json <project>/tools/4dtps/
 Requires a Rust toolchain (1.85 or later).
 
 The surveyed `.tps` files usually belong to the upstream author or the
-client. Keep them out of the published repository -- add their directory
-to the consumer's `.gitignore` and `git rm --cached` them if they were
-committed -- and attribute the original author in the port's README or
-About screen without implying endorsement.
+client. Establish permission before publication; `.gitignore` does not
+untrack committed files. Inspect tracked paths and obtain explicit approval
+before untracking. Attribute the original author where appropriate without
+implying endorsement.
 
 ## Usage
 
+Use a private scratch directory and follow
+[safe data-reader exports](../4dtools/SKILL.md#safe-data-reader-exports).
+
 ```sh
-TPS=tools/4dtps/tps2json
+TPS="$PROJECT_ROOT/tools/4dtps/tps2json"
 
 # File summary: encryption, page tree, every table with row counts and
 # key entry counts, warnings
-$TPS info "$FILE"
-$TPS tables "$FILE"                          # short list
+"$TPS" info "$FILE"
+"$TPS" tables "$FILE"                          # short list
 
 # Definitions: fields (type, offset, length, dim, places, picture, group),
 # MEMO/BLOB columns, keys (unique/optional/nocase/primary, fields, order)
-$TPS schema "$FILE"                          # every table
-$TPS schema "$FILE" -t ORDERS                # one table
-$TPS schema "$FILE" --ddl sqlite             # CREATE TABLE + CREATE INDEX
+"$TPS" schema "$FILE"                          # every table
+"$TPS" schema "$FILE" -t ORDERS                # one table
+"$TPS" schema "$FILE" --ddl sqlite             # CREATE TABLE + CREATE INDEX
 
 # Rows (one table; --table/-t is required when the file holds several)
-$TPS export "$FILE"                          # JSON array of objects
-$TPS export "$FILE" -f ndjson                # one object per line
-$TPS export "$FILE" -f csv -o table.csv      # RFC 4180, header row
-$TPS export "$FILE" -f sql                   # INSERT statements
-$TPS export "$FILE" --recno                  # adds _recno (record number)
-$TPS export "$FILE" --nested                 # GROUPs as objects
-$TPS export "$FILE" --blobs ./blobs          # BLOBs to files + manifest.json
-$TPS export "$FILE" --no-memos --limit 20    # quick look
+"$TPS" export "$FILE"                          # JSON array of objects
+"$TPS" export "$FILE" -f ndjson                # one object per line
+"$TPS" export "$FILE" -f csv -o table.csv      # RFC 4180, header row
+"$TPS" export "$FILE" -f sql                   # INSERT statements
+"$TPS" export "$FILE" --recno                  # adds _recno (record number)
+"$TPS" export "$FILE" --nested                 # GROUPs as objects
+"$TPS" export "$FILE" --blobs ./blobs          # BLOBs to files + manifest.json
+"$TPS" export "$FILE" --no-memos --limit 20    # quick look
 
 # LONG fields the dictionary declares as dates/times (never automatic)
-$TPS export "$FILE" --clarion-date ORDDATE,SHIPDATE --clarion-time ORDTIME
+"$TPS" export "$FILE" --clarion-date ORDDATE,SHIPDATE --clarion-time ORDTIME
 
 # A whole application directory (every *.tps, -r for subfolders) as one
 # JSON document: {"tables": [{"table", "file", "number", "schema", "rows"}]}
-$TPS dump ./data -o dump.json
-$TPS dump ./data --no-rows                   # schemas and counts only
+"$TPS" dump ./data -o dump.json
+"$TPS" dump ./data --no-rows                   # schemas and counts only
 
 # Structure check: pages, tree order, key entries vs rows, MEMO/BLOB
 # completeness, value decoding. Exit status 3 when it finds errors
-$TPS verify "$FILE"
+"$TPS" verify "$FILE"
 
 # Low level: one page, or one row with its raw bytes
-$TPS inspect "$FILE" --page 0
-$TPS inspect "$FILE" -t ORDERS --record 42
+"$TPS" inspect "$FILE" --page 0
+"$TPS" inspect "$FILE" -t ORDERS --record 42
 
 # SQLite for ad-hoc queries
-$TPS schema "$FILE" --ddl sqlite > t.sql && $TPS export "$FILE" -f sql >> t.sql
+"$TPS" schema "$FILE" --ddl sqlite > t.sql && "$TPS" export "$FILE" -f sql >> t.sql
 sqlite3 t.sqlite < t.sql
 ```
 

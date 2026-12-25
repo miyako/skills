@@ -65,7 +65,10 @@ tools/4dsqlite/sqlite2json --version    # sqlite2json 0.1.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from source:
+from source only after the [4dtools](../4dtools/SKILL.md) provenance and
+collision checks. The historical commands below can overwrite a binary;
+do not execute them as written. Use an isolated build and preserve existing
+files.
 
 ```sh
 cd vendor/sqlite2json   # in a clone of the skills repository
@@ -77,59 +80,67 @@ Requires a Rust toolchain (1.85 or later) and a C compiler (the SQLite
 amalgamation is compiled by the build).
 
 The surveyed database usually belongs to the upstream author or the
-client and may hold personal data. Keep it out of the published
-repository -- add its directory to the consumer's `.gitignore` and
-`git rm --cached` it if it was committed -- and attribute the original
-author in the port's README or About screen without implying endorsement.
-If the original application may be running, copy the database **with its
-`-wal` file** (and `-journal`, if any) and read the copy.
+client and may hold personal data. Establish permission before publication;
+`.gitignore` does not untrack committed files. Inspect tracked paths and
+obtain explicit approval before untracking. Attribute the original author
+where appropriate without implying endorsement.
+If the original application may be running, coordinate a consistent
+snapshot using a supported procedure such as SQLite's online backup API,
+or stop the application safely first. Copying a live database and its
+`-wal` or `-journal` independently is not necessarily consistent. Preserve
+the source and relevant sidecars and verify the resulting copy before use.
+The [online backup API](https://www.sqlite.org/backup.html) replaces the
+destination's contents; use a new destination, never an existing backup.
 
 ## Usage
 
+Use a private scratch directory and follow
+[safe data-reader exports](../4dtools/SKILL.md#safe-data-reader-exports).
+
 ```sh
-SQ=tools/4dsqlite/sqlite2json
+SQ="$PROJECT_ROOT/tools/4dsqlite/sqlite2json"
 
 # Header (page size, encoding, journal mode, user_version, application
 # id), sidecars, how it was read, object counts, tables with row counts
-$SQ info "$DB"
-$SQ info "$DB" --no-count                    # skip row counts (large files)
+"$SQ" info "$DB"
+"$SQ" info "$DB" --no-count                    # skip row counts (large files)
 
 # Schema: tables (columns, declared type, affinity, NOT NULL, DEFAULT,
 # collation, primary key, rowid alias, AUTOINCREMENT and its sequence,
 # WITHOUT ROWID, STRICT, generated columns), indexes, foreign keys,
 # views, triggers, each with its original SQL
-$SQ schema "$DB"
-$SQ schema "$DB" --ddl sqlite                # the original CREATE statements
+"$SQ" schema "$DB"
+"$SQ" schema "$DB" --ddl sqlite                # the original CREATE statements
 
 # What the columns really hold (storage classes, ranges, text lengths,
 # date-like text, BLOB formats) -- read this before choosing 4D types
-$SQ profile "$DB"
-$SQ profile "$DB" -t orders --limit 100000   # one table, sampled
+"$SQ" profile "$DB"
+"$SQ" profile "$DB" -t orders --limit 100000   # one table, sampled
 
 # Rows, in rowid order (primary key order for WITHOUT ROWID tables)
-$SQ export "$DB" -t customer                 # JSON array of objects
-$SQ export "$DB" -t customer -f ndjson       # one object per line (alias: jsonl)
-$SQ export "$DB" -t customer -f csv -o customer.csv
-$SQ export "$DB" -t customer -f csv --delimiter ';' --null NULL
-$SQ export "$DB" -t customer -f sql          # INSERT statements
-$SQ export "$DB" -t customer --rowid         # adds _rowid
-$SQ export "$DB" -t photo --blobs ./blobs    # BLOBs to files, referenced by path
-$SQ export "$DB" -t photo --blobs base64     # or inline (hex|base64)
-$SQ export "$DB" -t customer --limit 20      # first rows only
+"$SQ" export "$DB" -t customer                 # JSON array of objects
+"$SQ" export "$DB" -t customer -f ndjson       # one object per line (alias: jsonl)
+"$SQ" export "$DB" -t customer -f csv -o customer.csv
+"$SQ" export "$DB" -t customer -f csv --delimiter ';' --null NULL
+"$SQ" export "$DB" -t customer -f sql          # INSERT statements
+"$SQ" export "$DB" -t customer --rowid         # adds _rowid
+"$SQ" export "$DB" -t photo --blobs ./blobs    # BLOBs to files, referenced by path
+"$SQ" export "$DB" -t photo --blobs base64     # or inline (hex|base64)
+"$SQ" export "$DB" -t customer --limit 20      # first rows only
 
 # Every table (-t/-x select; --include-internal adds sqlite_sequence,
 # sqlite_stat* and virtual-table shadow tables)
-$SQ export "$DB" -f ndjson -o ./export       # one file per table + JSON report on stdout
-$SQ export "$DB" -o ./export --report report.json
-$SQ dump "$DB" -o dump.json                  # one JSON document, rows included
-$SQ dump "$DB" --no-rows                     # schema and counts only
-$SQ dump "$DB" -f sql -o dump.sql            # SQL script that recreates the database
+"$SQ" export "$DB" -f ndjson -o ./export       # one file per table + JSON report on stdout
+"$SQ" export "$DB" -o ./export --report report.json
+"$SQ" dump "$DB" -o dump.json                  # one JSON document, rows included
+"$SQ" dump "$DB" --no-rows                     # schema and counts only
+"$SQ" dump "$DB" -f sql -o dump.sql            # SQL script that recreates the database
 
 # Find databases in an application folder, whatever their extension
-$SQ scan ./app -r
+"$SQ" scan ./app -r
 
 # Integrity check (read-only); exit code 2 when a check fails
-$SQ verify "$DB"
+"$SQ" verify "$DB"
 ```
 
 Global options, before or after the subcommand:

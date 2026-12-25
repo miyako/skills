@@ -49,7 +49,10 @@ tools/4djetdb/jetdb --version    # jetdb 0.4.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from the vendored submodule instead:
+from the vendored submodule only after the [4dtools](../4dtools/SKILL.md)
+provenance and collision checks. The historical commands below can overwrite
+a binary; do not execute them as written. Use an isolated build and preserve
+existing files.
 
 ```sh
 cd vendor/jetdb   # or a clone of https://github.com/dominion525/jetdb
@@ -62,58 +65,60 @@ Requires a Rust toolchain (MSRV 1.87). jetdb is a single `jetdb` binary
 covering every subcommand; there is no separate sqlite/json dumper.
 
 The surveyed `.mdb`/`.accdb` usually belongs to the upstream author or
-the client. Keep it out of the published repository -- add its directory
-to the consumer's `.gitignore` and `git rm --cached` it if it was
-committed -- and attribute the original author in the port's README or
-About screen without implying endorsement. Committing the source file
-itself redistributes work you do not own.
+the client. Establish permission before publication; `.gitignore` does not
+untrack committed files. Inspect tracked paths and obtain explicit approval
+before untracking. Attribute the original author where appropriate without
+implying endorsement.
 
 ## Usage
 
+Use a private scratch directory and follow
+[safe data-reader exports](../4dtools/SKILL.md#safe-data-reader-exports).
+
 ```sh
-JETDB=tools/4djetdb/jetdb
+JETDB="$PROJECT_ROOT/tools/4djetdb/jetdb"
 
 # Engine version: JET3, JET4, ACE12 ... ACE17
-$JETDB ver "$FILE" -l
+"$JETDB" ver "$FILE" -l
 
 # Tables (user tables only by default; -s adds MSys* system tables)
-$JETDB tables "$FILE"
-$JETDB tables -s -T "$FILE"        # with type names: table / systable / ...
+"$JETDB" tables "$FILE"
+"$JETDB" tables -s -T "$FILE"        # with type names: table / systable / ...
 
 # Schema: columns (with sizes, NOT NULL, AUTO), indexes, relationships
-$JETDB schema "$FILE"
-$JETDB schema "$FILE" -T Orders
-$JETDB schema "$FILE" --ddl sqlite          # CREATE TABLE / INDEX / FK DDL
-$JETDB schema "$FILE" --ddl postgres        # also: mysql, access
+"$JETDB" schema "$FILE"
+"$JETDB" schema "$FILE" -T Orders
+"$JETDB" schema "$FILE" --ddl sqlite          # CREATE TABLE / INDEX / FK DDL
+"$JETDB" schema "$FILE" --ddl postgres        # also: mysql, access
 
 # Rows as RFC 4180 CSV (hidden Access-maintained columns excluded by default)
-$JETDB export "$FILE" Orders > orders.csv
-$JETDB export "$FILE" Orders -s             # include system columns
-$JETDB export "$FILE" Orders --attachments ./att   # write attachment files to disk
+"$JETDB" export "$FILE" Orders > orders.csv
+"$JETDB" export "$FILE" Orders -s             # include system columns
+"$JETDB" export "$FILE" Orders --attachments ./att   # write attachment files to disk
 
 # Saved queries: list names, recover SQL
-$JETDB queries list "$FILE"
-$JETDB queries show "$FILE" "Total By Customer"
+"$JETDB" queries list "$FILE"
+"$JETDB" queries show "$FILE" "Total By Customer"
 
 # VBA modules: list names, extract source
-$JETDB vba list "$FILE"
-$JETDB vba show "$FILE" Module1 > Module1.bas
+"$JETDB" vba list "$FILE"
+"$JETDB" vba show "$FILE" Module1 > Module1.bas
 
 # Forms and reports: names, control tree, design properties, raw blob
-$JETDB form list "$FILE" [--forms-only|--reports-only]
-$JETDB form controls "$FILE" "Order Entry"
-$JETDB form props "$FILE" "Order Entry"
-$JETDB form dump "$FILE" "Order Entry" > form_blob.bin   # raw design stream
+"$JETDB" form list "$FILE" [--forms-only|--reports-only]
+"$JETDB" form controls "$FILE" "Order Entry"
+"$JETDB" form props "$FILE" "Order Entry"
+"$JETDB" form dump "$FILE" "Order Entry" > form_blob.bin   # raw design stream
 
 # Macros: named macros, embedded (form/report event) macros, data macros
-$JETDB macro list "$FILE"
-$JETDB macro show "$FILE" AutoExec               # SaveAsText text; --xml for XML
-$JETDB macro embedded "$FILE" "Order Entry"      # per-event OnXxxEmMacro blocks
-$JETDB macro data "$FILE" Orders                 # table data macros (AfterInsert ...)
+"$JETDB" macro list "$FILE"
+"$JETDB" macro show "$FILE" AutoExec               # SaveAsText text; --xml for XML
+"$JETDB" macro embedded "$FILE" "Order Entry"      # per-event OnXxxEmMacro blocks
+"$JETDB" macro data "$FILE" Orders                 # table data macros (AfterInsert ...)
 
 # Object properties (LvProp): table/query/form/report/macro/module/... values
-$JETDB prop "$FILE" Orders
-$JETDB prop --type form "$FILE" Customers   # disambiguate shared names
+"$JETDB" prop "$FILE" Orders
+"$JETDB" prop --type form "$FILE" Customers   # disambiguate shared names
 ```
 
 Global option: `--password <PASSWORD>` before the subcommand opens
