@@ -123,9 +123,12 @@ class InventoryTests(unittest.TestCase):
     def test_pilot_reading_guidance_allows_rechecking(self):
         cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
         form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
+        router = (inventory_module.SKILLSET / "AGENTS.md").read_text(encoding="utf-8")
         self.assertNotIn("no task\nneeds more than three", cli)
         self.assertNotIn("Read each selected file **exactly once**", form)
         self.assertIn("Revisit", form)
+        self.assertIn("reference needed for the task", router)
+        self.assertNotIn("how many of its files a task may open", router)
 
     def test_language_lookup_routes_to_result_details(self):
         skill = inventory_module.SKILLS / "4dlang"

@@ -214,8 +214,8 @@ proprietary 4D artifact.
 
 Several skills carry longer material under `references/` (and some
 skills, e.g. `4dform`, `4dlocalise` and `4dcli`, scripts under `scripts/`). Do not read those files directly -- route
-to them through the route table in the owning `SKILL.md`; `4dform`'s table
-also states how many of its files a task may open.
+to them through the route table in the owning `SKILL.md`; open every
+reference needed for the task, and revisit it when verification requires it.
 
 `4dcli` is the only skill that runs the 4D or `tool4d` binary itself. It
 is separate from `4dtools`, which provisions this skillset's own helper

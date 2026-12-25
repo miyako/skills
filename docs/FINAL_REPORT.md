@@ -113,7 +113,9 @@ live LSP server.
 The router now points to the tool owner's capability catalog rather than
 embedding it, requires verified ownership before stopping a server, and
 limits reference-clone cleanup to this task's own scratch paths. It no
-longer states that topic ownership has already been fully established.
+longer states that topic ownership has already been fully established,
+and its reference-reading guidance matches the form pilot's task-based
+selection rather than implying a fixed file limit.
 
 The optional token-measurement utility records hashes of recognized local
 tokenizer configuration and vocabulary files without loading model weights.
