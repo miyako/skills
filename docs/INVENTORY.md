@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 97 (1,470,395 bytes).
+Skills: 49. Skill reference files: 97 (1,470,527 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -31,7 +31,7 @@ Skills: 49. Skill reference files: 97 (1,470,395 bytes).
 | [4dmandatory](../4d-skills/skills/4dmandatory/SKILL.md) | tooling and development | 8,801 | 140 | 1,208 | 1 | 4,081 |
 | [4dmethods](../4d-skills/skills/4dmethods/SKILL.md) | language and database development | 13,818 | 376 | 2,067 | 0 | 0 |
 | [4dmissingpicture](../4d-skills/skills/4dmissingpicture/SKILL.md) | tooling and development | 5,805 | 101 | 800 | 0 | 0 |
-| [4dmodernise](../4d-skills/skills/4dmodernise/SKILL.md) | language and database development | 2,481 | 58 | 353 | 2 | 26,076 |
+| [4dmodernise](../4d-skills/skills/4dmodernise/SKILL.md) | language and database development | 2,481 | 58 | 353 | 2 | 26,208 |
 | [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 18,556 | 378 | 2,584 | 1 | 8,610 |
 | [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,025 | 269 | 2,145 | 1 | 6,409 |
 | [4dplugin](../4d-skills/skills/4dplugin/SKILL.md) | plugin development | 9,240 | 155 | 1,246 | 0 | 0 |

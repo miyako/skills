@@ -30,14 +30,15 @@ router into a `4dlsp` reference, with a pointer retained in the router.
 The [ledger](rule-ledger.csv) records changed rules and selected reviewed
 AI Kit and 4D language rules, including safer cleanup guidance. The
 `4dsettings`, `4dstartup`, `4dcomponents` and `4dmodernise` entry points
-have also been reviewed against the baseline; the modernisation references
-have not. Component staging now places explicit stop gates between its
-check, install and verify commands.
+and the modernisation references have also been reviewed against the baseline.
+Component staging now places explicit stop gates between its check, install
+and verify commands. The modernisation example preserves the unmatched
+platform case and does not equate version availability with behavior.
 It is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-164 unchanged canonical files, 16 changed files, 15 added files and
+163 unchanged canonical files, 17 changed files, 15 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -80,7 +81,7 @@ are tested; its cases have not been evaluated by a model.
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 146 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
 | `python3 .github/scripts/reference_reachability.py` | 95 Markdown references reached; no unresolved local-path candidates; 37 possible cross-skill-owner references need review; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 164 unchanged, 16 changed, 15 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 163 unchanged, 17 changed, 15 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |

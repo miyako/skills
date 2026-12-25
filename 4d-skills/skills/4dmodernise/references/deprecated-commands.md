@@ -10,10 +10,11 @@ References:
 4D keeps old commands available under "compatibility" names long after a
 modern replacement exists. Any project in `.4DProject` form runs on **4D v17
 or later** (binary-to-project conversion does not exist for earlier
-versions), so **any command whose replacement shipped in v17 or earlier can
-be migrated unconditionally**. Replacements introduced later (e.g. 20 R7)
-depend on the project version -- see "4D Version Detection" in
-`skills/4dproject/SKILL.md`.
+versions), so a replacement shipped in v17 or earlier meets that version
+floor. Availability alone does not establish behavioral equivalence: check
+the call's context and validate each migration. Replacements introduced
+later (e.g. 20 R7) depend on the project version -- see "4D Version
+Detection" in `skills/4dproject/SKILL.md`.
 
 ## Recognising Deprecated Commands
 
@@ -79,20 +80,21 @@ End case
 
 **After:**
 ```4d
-If (Is macOS)
-	// mac-specific code
-Else 
-	// windows-specific code
-End if 
+Case of
+	: (Is macOS)
+		// mac-specific code
+	: (Is Windows)
+		// windows-specific code
+End case
 ```
 
 **Key points:**
-- `Is macOS` and `Is Windows` are plain boolean commands — no output parameter, no
-  constant comparison, no `Case of` needed for a two-platform branch.
+- `Is macOS` and `Is Windows` are plain boolean commands — no output parameter or
+  constant comparison is needed.
 - Drop the now-unused `$platform` variable declaration entirely; do not leave an unused
   `var` line behind.
-- If the code only ever branched on two platforms (mac/Windows), an `If`/`Else` is
-  clearer than a `Case of`. Keep `Case of` only when there are more than two branches.
+- Preserve the behavior when neither condition matches. Use `If`/`Else` only
+  when the supported runtime and original logic make those two branches exhaustive.
 
 ### Rule 2: Prefer declarative `"action"` in form JSON over `OBJECT SET ACTION` with `_o_` constants
 
@@ -202,8 +204,8 @@ command-for-declarative-property — before editing.
 **Why:** Deprecated commands may be removed in a future 4D version, and they are
 excluded from new documentation and examples, making the code harder to maintain. If a
 project's `compatibilityVersion` already implies a modern floor (v17+, or 20 R7+ for
-`C_*`/`Get localized string`), there is no compatibility reason left to keep the legacy
-form.
+`C_*`/`Get localized string`), that floor does not by itself prevent migration.
+Still verify behavior and report any reason a particular replacement was deferred.
 
 ---
 
