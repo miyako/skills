@@ -64,9 +64,12 @@ References:
    touching `Form` or form objects.
 5. **Reset accumulators** (`This._chatResult:=""`, ...) before each call.
 6. **Results are objects.** `$result.choice` is an object: the text is
-   `$result.choice.message.content` (streamed chunks:
-   `$result.choice.delta.text`). Check `$result.success`; errors are in
-   `$result.errors`.
+   `$result.choice.message.content`. Streaming guidance also uses
+   `$result.choice.delta.text`; an observation for 4D 21.2 / AI Kit 21R4.2
+   instead found `$result.choice.delta.content`. Treat the field as
+   version-dependent and verify the actual result for the installed version;
+   see `references/async-streaming.md`. Check `$result.success`; errors are
+   in `$result.errors`.
 7. **The models resource is plural:** `$client.models.list()` returns
    `.models`. Some documentation examples write `$client.model`, which is
    Undefined.
@@ -103,7 +106,8 @@ This.client.chat.completions.create($messages; $params)
 ```
 
 * `formula` (alias `onTerminate`) receives every event; test `.success`
-  and `.terminated` and read `.choice.delta.text` for partial chunks. The
+  and `.terminated` and inspect the version-appropriate `.choice.delta`
+  field for partial chunks as described above. The
   documented alternatives are `onData` for chunks, or `onResponse` /
   `onError` for non-streamed calls. The callback receives the same result
   class the synchronous call would return. `throw` and `maxRetries` only

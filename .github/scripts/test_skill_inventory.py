@@ -61,6 +61,15 @@ class InventoryTests(unittest.TestCase):
                      / "async-streaming.md").read_text(encoding="utf-8")
         self.assertIn("Do not treat model output as trusted HTML", reference)
 
+    def test_aikit_streaming_fields_keep_version_specific_accounts(self):
+        skill = (inventory_module.SKILLS / "4daikit" / "SKILL.md").read_text(encoding="utf-8")
+        reference = (inventory_module.SKILLS / "4daikit" / "references"
+                     / "async-streaming.md").read_text(encoding="utf-8")
+        for content in (skill, reference):
+            self.assertIn("delta.text", content)
+            self.assertIn("delta.content", content)
+            self.assertIn("version", content.lower())
+
     def test_link_cycles_and_missing_targets_are_distinct(self):
         data = {"skills": [
             {"name": "a", "skills_linked_to": ["b"]},

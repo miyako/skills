@@ -342,7 +342,10 @@ environment of the process that called `create()`:
   context becomes visible to the caller **only after the calling worker
   exits** — interprocess variables cross the host/component boundary
   unreliably and there is no good reason to use them.
-* The chunk payload field is `choice.delta.content` (not `delta.text`).
+* In this observed version the chunk payload field was
+  `choice.delta.content`, not `delta.text`. The entry point also records
+  guidance using `delta.text`; behavior may differ by version, so inspect
+  actual results rather than assuming either field.
 
 Headless harness that works:
 
