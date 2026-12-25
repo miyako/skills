@@ -83,6 +83,10 @@ runtime works with a newer project; no older-runtime test was run. The
 XLIFF generator rejects differing existing outputs and unsafe output paths,
 and reuses identical files without writing them. Form localization defaults
 to a dry run and requires reviewed input digests before an explicit apply.
+Existing localization IDs, sources and `tips.json` are preserved until an
+approved migration and consumer review. Runtime verification now requires
+private non-colliding outputs and watched shared-desktop safeguards; no new
+GUI verification was performed.
 The separately released fixerupper CLI v0.1.0 is an optional migration helper:
 reviewed native plans supplement rather than replace the existing Python
 helpers. Its bulk Mandatory operation is restricted to cases where every
