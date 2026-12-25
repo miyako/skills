@@ -60,7 +60,7 @@ are tested; its cases have not been evaluated by a model.
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
-| 4D compilation / runtime | Not run |
+| Isolated `tool4d` compilation | 21.3 LTS build 100719: copied root `DropdownExamples` project compiled with `success: true` and no errors; no GUI behavior exercised |
 | Six-model evaluation | Not run |
 
 The original metrics and baseline integrity results are in
@@ -73,8 +73,8 @@ The bundled form example was inspected by `check_object_methods.py` (one
 form, no unwired object methods), `check_documented_rules.py` (one menu bar
 review notice), and `form_audit.py` (zero findings, menu check skipped
 because `menus.json` was absent). These are static checks, not 4D runtime
-validation. An installed tool4d reports 21.3 build 21.100719;
-the example was not compiled or executed with it.
+validation. An isolated copy of the root `Project/DropdownExamples.4DProject`
+was opened with tool4d 21.3 LTS build 100719 and compiled as described below.
 
 The bundled bug-reproduction catalog passed `xmllint --noout --nonet
 --dtdvalid` against the local DTD with the system `xmllint`; the expected
@@ -88,18 +88,46 @@ environment:
 python -c 'import json; from pathlib import Path; from jsonschema import Draft4Validator; s=json.loads(Path("4d-skills/schemas/4dform/formsSchema.json").read_text()); Draft4Validator.check_schema(s); v=Draft4Validator(s); [v.validate(json.loads(Path(p).read_text())) for p in ("Project/Sources/Forms/DropdownExamples/form.4DForm", "4d-skills/Project/Sources/Forms/DropdownExamples/form.4DForm")]'
 ```
 
+For the runtime check, an isolated copy of the root `Project/` was given
+a disposable startup method using `Compile project` with targets
+`arm64_macOS_lib` and `x86_64_generic`, writing its result under `/PACKAGE`
+and then calling `QUIT 4D`. Tool4d ran with `--dataless`,
+`--skip-onstartup`, and that startup method. It returned exit code 0 and
+`{"success": true, "errors": []}`. The source project was not modified.
+This does not demonstrate GUI behavior, event dispatch, or complete
+form-method coverage.
+
+The temporary method was:
+
+```4d
+MESSAGES OFF
+var $r : Object:=Compile project({targets: ["arm64_macOS_lib"; "x86_64_generic"]})
+File("/PACKAGE/compile.json").setText(JSON Stringify($r; *))
+QUIT 4D
+```
+
+To reproduce, copy `Project/` to a new disposable directory, add that
+method as `Project/Sources/Methods/copilot_compile_check.4dm`, and set
+`SCRATCH` to that directory and `TOOL4D` to the compatible executable:
+
+```sh
+"$TOOL4D" --project="$SCRATCH/Project/DropdownExamples.4DProject" \
+  --dataless --skip-onstartup --startup-method=copilot_compile_check
+cat "$SCRATCH/compile.json"
+```
+
 ## Static workflow walkthroughs
 
 These are route and prerequisite checks, not completed development tasks:
 
 | Workflow | Route and remaining uncertainty |
 |---|---|
-| 4dproject | Detect `.4DProject` and compatibility before choosing code conventions; the bundled form example has no project anchor. |
+| 4dproject | The root form example has a `.4DProject` with compatibility version 2130; the separate `4d-skills/Project` example has no project anchor. |
 | 4dcatalog | The repro template passed the local DTD check above; runtime acceptance remains unknown. |
 | 4dform | Both bundled examples passed the Draft 4 schema; wiring at runtime and visual behavior were not verified. |
 | 4dlang | Both local lookup binaries are required for an unfamiliar API; they were not present in the workspace. |
 | 4dlsp | Check dependencies and pin a suitable tool4d; the LSP executable was not available on PATH or in this workspace. |
-| 4dcli | tool4d is installed; executing a project requires a compatible disposable project, staged dependencies and task-specific output checks. No runtime was launched. |
+| 4dcli | The copied root example compiled headlessly as described above; task-specific behavior and GUI execution remain untested. |
 | 4dorda | Query and entity guidance routes through the owning skill; data-backed runtime behavior remains untested. |
 | create-new-application-from-brief | A real run requires an explicit challenge, isolated project, durable evidence and external deadline controller; none was started. |
 
