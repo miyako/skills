@@ -14,8 +14,8 @@ integer properties at the form root (pixel offsets from the top; the schema
 also accepts arrays of offsets for repeated markers). They define the
 header/detail/footer areas that the print engine and list display use.
 
-**A printer form without markers prints blank pages.** The detail area of a
-`detailPrinter` table form defaults to zero height when no `markerBody` is
+**A `detailPrinter` form without markers produced blank pages in the
+observed tests.** Its detail area had zero height when no `markerBody` was
 declared: `Print form([Table]; "Form")` then returns 0, and both
 `PRINT SELECTION` and the bundled `print_form_to_file` asset emit pages whose
 content stream is just `q Q` -- valid page geometry (`MediaBox`, page count,

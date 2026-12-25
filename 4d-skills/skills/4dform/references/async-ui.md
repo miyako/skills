@@ -50,7 +50,10 @@ End if
 ```
 
 Keep each tick short (a fixed count or a time budget); the form redraws
-between ticks. `SET TIMER(0)` stops the timer.
+between ticks. `SET TIMER(0)` stops the timer. `shift()` removes items from
+the supplied collection, so use an independent queue if callers must retain
+it. Handle errors, cancellation and form closure by stopping the timer and
+preserving any unprocessed work. Authorize data-changing imports separately.
 
 ## Worker + `CALL FORM`
 
@@ -92,5 +95,6 @@ A status text that callbacks update (model download, loading, ready,
 * Disable the action that depends on the state (`OBJECT SET ENABLED`)
   until the status is "ready", and re-enable it in the completion callback.
 * Store the window number for callbacks that run in other processes
-  (`Storage.<feature>.window`), and check it is non-zero before
-  `CALL FORM`.
+  (`Storage.<feature>.window`), and verify the intended form is still open
+  before `CALL FORM`; a non-zero number alone does not establish that it is
+  still the intended window.
