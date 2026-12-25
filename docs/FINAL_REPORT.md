@@ -301,6 +301,8 @@ than proof of a complete extraction. Archive and output collision gates are
 explicit; a safe general extractor remains unavailable. Its container-picture
 reference also marks the incomplete decompression sketch as non-executable and
 requires ambiguous segments and recovery limitations to remain visible.
+The project router now repeats that an extraction dump alone does not prove
+completeness.
 
 The DBF, Paradox, TPS, IXF, SQLite and Jet reader guides now route through
 shared private-output safeguards and require approval before untracking.

@@ -332,7 +332,8 @@ check these; each was found in a real demo:
   ported project is authoritative for schema and sample data -- extract it
   instead of reconstructing from screenshots. The `4dfmp12` skill owns
   this: provision `fmp2json`/`fmp2sqlite` via `4dtools` and verify the
-  port against the dump.
+  extraction and port against the source where feasible. A dump alone does
+  not establish complete extraction; retain unresolved limitations.
 * **Large tracked files.** GitHub warns at 50 MB and rejects at 100 MB;
   check generated data files before committing.
 
