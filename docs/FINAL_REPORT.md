@@ -308,6 +308,8 @@ among the 106 tracked Markdown references by its literal-path rules; this
 does not prove an agent will select them appropriately. It reports no
 unresolved local-path candidates or possible cross-skill-owner references
 under its literal-path rules. This does not establish semantic ownership.
+The scanner reads current tracked files by default; `--inventory` selects
+a saved inventory and `--check` returns nonzero for review candidates.
 `skill_links.py`
 now uses the same skill-path detection as the bundle generator; the
 previous narrower inventory missed paths for 15 skills. It reports explicit
@@ -337,12 +339,12 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 167 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 168 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/skill_links.py --check` | No missing explicit `SKILL.md` targets detected; the larger mutually reachable group still requires semantic review |
-| `python3 .github/scripts/reference_reachability.py` | 106 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
+| `python3 .github/scripts/reference_reachability.py --check` | 106 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
 | `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 64 unchanged, 116 changed, 27 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |

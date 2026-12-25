@@ -64,6 +64,9 @@ and backticked paths from each skill entry point. Its unreached Markdown
 references are candidates for review, not proof of orphaned knowledge; it
 also reports unresolved paths and possible cross-skill owners without
 claiming a semantic match. It does not analyze non-Markdown resources or
-dynamically constructed paths. The separate integrity checker approximates
+dynamically constructed paths. It inspects the current tracked files by default;
+`--inventory` selects paths from a saved inventory but still reads current
+working-tree contents; `--check` exits nonzero for any review candidate, not
+just confirmed broken links. The separate integrity checker approximates
 ATX heading fragments, including literal underscores in code spans, but does
 not implement the complete GitHub Markdown renderer or all HTML anchors.

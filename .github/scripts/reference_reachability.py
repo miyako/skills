@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Report reference Markdown files not lexically reachable from their skill."""
+import argparse
 import json
 import posixpath
 import re
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
+
+from skill_inventory import inventory
 
 ROOT = Path(__file__).resolve().parents[2]
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)")
@@ -123,6 +126,22 @@ def report(root, inventory):
     }
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", type=Path,
+                        help="read a saved inventory instead of inspecting the current tracked files")
+    parser.add_argument("--check", action="store_true",
+                        help="exit nonzero if any reference requires review")
+    args = parser.parse_args()
+    data = (json.loads(args.inventory.read_text(encoding="utf-8"))
+            if args.inventory else inventory())
+    result = report(ROOT, data)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    needs_review = any(skill[key] for skill in result["skills"]
+                       for key in ("unreached_candidates", "unresolved_candidates",
+                                   "cross_owner_candidates"))
+    return int(args.check and needs_review)
+
+
 if __name__ == "__main__":
-    inventory = json.loads((ROOT / "docs" / "INVENTORY.json").read_text(encoding="utf-8"))
-    print(json.dumps(report(ROOT, inventory), indent=2, ensure_ascii=False))
+    raise SystemExit(main())

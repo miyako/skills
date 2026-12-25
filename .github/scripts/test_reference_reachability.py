@@ -1,6 +1,9 @@
+import io
 from pathlib import Path
+import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import reference_reachability
 
@@ -81,6 +84,18 @@ class ReferenceReachabilityTests(unittest.TestCase):
         }]}
         with self.assertRaisesRegex(ValueError, "invalid reference path"):
             reference_reachability.report(Path("."), inventory)
+
+    def test_check_uses_fresh_inventory_and_flags_review_candidates(self):
+        data = {"skills": []}
+        result = {"skills": [{"unreached_candidates": ["candidate.md"],
+                              "unresolved_candidates": [], "cross_owner_candidates": []}]}
+        with mock.patch.object(reference_reachability, "inventory", return_value=data) as current, \
+                mock.patch.object(reference_reachability, "report", return_value=result) as scan, \
+                mock.patch.object(sys, "argv", ["reference_reachability.py", "--check"]), \
+                mock.patch("sys.stdout", new_callable=io.StringIO):
+            self.assertEqual(reference_reachability.main(), 1)
+            current.assert_called_once_with()
+            scan.assert_called_once_with(reference_reachability.ROOT, data)
 
 
 if __name__ == "__main__":

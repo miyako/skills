@@ -35,7 +35,7 @@ PyYAML, already required by the existing skill validator:
 python3 .github/scripts/skill_inventory.py > inventory.json
 python3 .github/scripts/inventory_summary.py inventory.json > inventory.md
 python3 .github/scripts/skill_links.py --check
-python3 .github/scripts/reference_reachability.py
+python3 .github/scripts/reference_reachability.py --check
 python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv
 python3 .github/scripts/routing_fixture.py
 python3 .github/scripts/skill_bundle.py --revision HEAD --output /tmp/skills-snapshot.zip
@@ -52,10 +52,14 @@ submodules without following them.
 `docs/INVENTORY.md` is a generated skill and reference size summary. Stage its
 final version before regenerating `docs/INVENTORY.json`, so the JSON records
 the summary's current hash; rerendering from that JSON must leave it unchanged.
-The reference reachability report uses that inventory and follows literal
-Markdown links and backticked paths outside fenced code. Unreached Markdown
-references, unresolved paths and possible cross-skill owners are review
-candidates, not proof that content is unused or a path is missing.
+The reference reachability report inspects current tracked files by default;
+pass `--inventory docs/INVENTORY.json` to select the saved inventory instead.
+It still reads the selected paths from the current working tree, not from a
+historical snapshot. It follows literal Markdown links and backticked paths
+outside fenced code.
+Unreached Markdown references, unresolved paths and possible cross-skill
+owners are review candidates, not proof that content is unused or a path is
+missing. `--check` returns nonzero when any candidate needs review.
 
 The knowledge guard's ledger output also lists baseline Markdown paths
 without any source entry. This is an audit queue, not a semantic coverage
