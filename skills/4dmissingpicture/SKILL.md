@@ -31,11 +31,14 @@ that a reference is harmless.
    code references, resources, backups and generated project bindings.
    Use [4dlang](../4dlang/SKILL.md) for documented commands such as
    `PICTURE LIBRARY LIST` and `GET MENU ITEM ICON`; use
-   [4dcli](../4dcli/SKILL.md) for isolated runtime probes. Commands may
-   return resolved runtime values rather than the stored design-time
-   reference; a blank runtime icon or an empty library alone does not
-   identify the cause. Check dynamically selected icons, menus and assets,
-   localized variants, case-sensitive paths and all relevant use sites.
+   [4dcli](../4dcli/SKILL.md) for isolated runtime probes. `PICTURE LIBRARY LIST`
+   is binary-only and fills an integer reference array and a text name array;
+   it cannot be called in a converted project. Commands may return resolved
+   runtime values rather than the stored design-time reference; a blank
+   runtime icon or an empty library alone does not identify the cause or
+   establish that a reported menu picture is absent or harmless. Check
+   dynamically selected icons, menus and assets, localized variants,
+   case-sensitive paths and all relevant use sites.
 4. If an intended picture or binding is missing, recover the verified
    original asset and mapping where possible, or make a separately approved
    replacement. Correct only the affected item on a copy, safely re-export
@@ -84,6 +87,14 @@ distinct structures, and `?10056` in a different menu in another structure.
 Those cases were not resolved by the campaign. Triage each picture and
 other diagnostic independently; fixing or accepting one does not resolve
 the others.
+
+In the 2026-12-25 holdout, four HDI structures each returned
+`success:false` with `?2052` in `:xliff:CommonMenuEdit`; their generated
+`menus.json` contained no icon property or `2052` reference. A binary probe
+on each upgraded copy returned an empty picture library, but the same
+probe also found an empty library in a successful structure that exported
+seven pictures referenced by forms. These observations do not establish the
+source of the missing menu picture, and the four cases remain unresolved.
 
 References: [4D project conversion and picture export](https://blog.4d.com/convert-an-existing-database-into-a-project/),
 [PICTURE LIBRARY LIST](https://developer.4d.com/docs/21/commands/picture-library-list),
