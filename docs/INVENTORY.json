@@ -9,14 +9,14 @@
     "Status 'not assessed' does not mean complete; orphan and ownership analysis requires review."
   ],
   "totals": {
-    "tracked_regular_files": 339,
-    "tracked_bytes": 3768323,
-    "tracked_markdown_bytes": 1876913,
+    "tracked_regular_files": 340,
+    "tracked_bytes": 3768422,
+    "tracked_markdown_bytes": 1875497,
     "skill_count": 47,
     "router": {
-      "bytes": 29220,
-      "lines": 501,
-      "words": 3958
+      "bytes": 25862,
+      "lines": 441,
+      "words": 3447
     }
   },
   "skills": [
@@ -1061,12 +1061,18 @@
       "group": "tooling and development",
       "purpose": "Validate and explore 4D source code (.4dm files) using tool4d-lsp-stdio. One-shot validation via CLI, or persistent MCP server for completions, hover, goto-definition, and more. Look up correct 4D command and OOP class member syntax via the 4dlang skill before writing code.",
       "description": "Validate and explore 4D source code (.4dm files) using tool4d-lsp-stdio. One-shot validation via CLI, or persistent MCP server for completions, hover, goto-definition, and more. Look up correct 4D command and OOP class member syntax via the 4dlang skill before writing code.",
-      "bytes": 42079,
-      "lines": 931,
-      "words": 5942,
-      "sha256": "998bf3fc70af4a420b0c9898707ac4f9349d72bef23e86f3b0d5cf098d2887f5",
+      "bytes": 42249,
+      "lines": 935,
+      "words": 5963,
+      "sha256": "bb5a3fd793e29a087e215a9a95720a21411a11105a746434e08be437bf9ae971",
       "tokens": null,
-      "references": [],
+      "references": [
+        {
+          "path": "4d-skills/skills/4dlsp/references/host-mcp.md",
+          "bytes": 1058,
+          "sha256": "23e8bd7d919e4f359843f61f4c28582bcb6230688e63add7ffad53dcf828c77c"
+        }
+      ],
       "resources": [],
       "schemas_mentioned": [],
       "skills_linked_to": [

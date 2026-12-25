@@ -20,6 +20,9 @@ the cost of a combined chat prompt; separators and the chat template matter.
 The router's 1,000-token and typical-task 6,000-token figures are design
 targets, not measured outcomes or deletion thresholds.
 
+The router is now 25,862 bytes, compared with 28,640 bytes at baseline.
+This byte reduction is not a measured token or model-performance gain.
+
 For source revision `6ffdea8`, the ZIP generator and the six profile
 configurations produced the following **byte counts**, not context costs.
 File bytes exclude `MANIFEST.json`; ZIP bytes include it. Archives are

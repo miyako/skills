@@ -696,6 +696,10 @@ cannot see across methods.
 
 ## MCP server
 
+Prefer one-shot commands or a self-managed server; never suggest host
+registration. If the user independently requests it, see
+[host MCP setup](references/host-mcp.md).
+
 The `mcp` subcommand starts a persistent server that keeps a tool4d LSP
 session alive so agents can make repeated calls without the ~8-second
 startup cost each time. It also exposes the LSP capabilities directly as

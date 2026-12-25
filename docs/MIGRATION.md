@@ -6,6 +6,10 @@ The pilot clarifies routing and avoids unsafe process cleanup; it does not
 change 4D version assumptions. The existing `4d-skills/MIGRATION.json`
 continues to describe legacy instruction migrations.
 
+Host MCP setup details now live in `4dlsp/references/host-mcp.md`. The
+router and skill prefer one-shot or self-managed LSP and no longer suggest
+host registration; setup details are for user-initiated requests.
+
 The new source-repository utilities are optional and require Python 3 and
 PyYAML, already required by the existing skill validator:
 

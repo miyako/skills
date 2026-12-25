@@ -70,6 +70,18 @@ class InventoryTests(unittest.TestCase):
             self.assertIn("delta.content", content)
             self.assertIn("version", content.lower())
 
+    def test_host_mcp_routing_requires_user_request(self):
+        router = (inventory_module.SKILLSET / "AGENTS.md").read_text(encoding="utf-8")
+        skill = (inventory_module.SKILLS / "4dlsp" / "SKILL.md").read_text(encoding="utf-8")
+        reference = (inventory_module.SKILLS / "4dlsp" / "references"
+                     / "host-mcp.md").read_text(encoding="utf-8")
+        self.assertIn("skills/4dlsp/references/host-mcp.md", router)
+        self.assertIn("references/host-mcp.md", skill)
+        self.assertIn("Never suggest", reference)
+        self.assertIn("independently requests", reference)
+        self.assertIn("Never suggest host registration", router)
+        self.assertIn("--foreground", reference)
+
     def test_link_cycles_and_missing_targets_are_distinct(self):
         data = {"skills": [
             {"name": "a", "skills_linked_to": ["b"]},
