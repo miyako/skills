@@ -82,6 +82,12 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("Never suggest host registration", router)
         self.assertIn("--foreground", reference)
 
+    def test_language_pitfalls_guard_destructive_cleanup(self):
+        reference = (inventory_module.SKILLS / "4dlang" / "references"
+                     / "pitfalls.md").read_text(encoding="utf-8")
+        self.assertIn("Stop only a process started by this run", reference)
+        self.assertIn("disposable scratch directory owned by this run", reference)
+
     def test_link_cycles_and_missing_targets_are_distinct(self):
         data = {"skills": [
             {"name": "a", "skills_linked_to": ["b"]},

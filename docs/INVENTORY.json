@@ -10,8 +10,8 @@
   ],
   "totals": {
     "tracked_regular_files": 340,
-    "tracked_bytes": 3768422,
-    "tracked_markdown_bytes": 1875497,
+    "tracked_bytes": 3769643,
+    "tracked_markdown_bytes": 1875782,
     "skill_count": 47,
     "router": {
       "bytes": 25862,
@@ -938,8 +938,8 @@
       "references": [
         {
           "path": "4d-skills/skills/4dlang/references/pitfalls.md",
-          "bytes": 95819,
-          "sha256": "427673d52dfb825e74c4c13a19a86b6fb02ffbb61d30d7a08966db046ee85d45"
+          "bytes": 96104,
+          "sha256": "ff32269a09e955829f69968861ea59598e11d450e7967bdcfc1859a801ad99e1"
         }
       ],
       "resources": [],

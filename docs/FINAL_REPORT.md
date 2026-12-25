@@ -26,7 +26,7 @@ It is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-169 unchanged canonical files, eleven changed files, one added reference and
+168 unchanged canonical files, twelve changed files, one added reference and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -52,11 +52,11 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 101 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 102 passed, including mocked release/provisioning tests and new tooling regressions |
 | `python3 .github/scripts/validate_skills.py` | Passed: 47 skills, 140 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 140 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; two smaller mutually reachable groups reviewed as conditional handoffs, larger group still requires semantic review |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 169 unchanged, eleven changed, one added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 168 unchanged, twelve changed, one added, none removed; all changed files have ledger entries, not necessarily every rule |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
 | 4D compilation / runtime | Not run |
