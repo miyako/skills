@@ -36,9 +36,10 @@ quickly -- the rule above does not. (Later, `21 R5` also 404ed while
 `/Applications/4D 21 R5 (100189)/` already held both `4D.app` and
 `tool4d.app`: the local probe is what found it.)
 
-Among local builds, pick one **at least as new as** the project's
-`compatibilityVersion`: an older build still runs the code but reports
-false errors on newer syntax (`skills/4dlsp/SKILL.md`, "Pin the build").
+Among local builds, select one compatible with the project's
+`compatibilityVersion` and required features. An older build may fail to
+open the project or lack its syntax and commands; verify the target build
+(`skills/4dlsp/SKILL.md`, "Pin the build").
 
 ### Step 2: Download
 
@@ -74,9 +75,10 @@ https://resources-download.4d.com/release/21.x/21.1/latest/mac/tool4d_arm64.tar.
 https://resources-download.4d.com/release/21%20Rx/21%20R3/latest/mac/tool4d_arm64.tar.xz
 ```
 
-The `FORM SCREENSHOT` requirement under [Version Requirements](../SKILL.md#version-requirements) is
-**21 R3**, an R-release. Use the `21%20Rx` / `21%20R3` pair for it, not
-the `21.x` LTS branch.
+For the 21 R3 feature-release example in
+[Version Requirements](../SKILL.md#version-requirements), use the
+`21%20Rx` / `21%20R3` pair, not the LTS branch. Compatible LTS builds
+follow their own train; verify the specific build and capture type.
 
 `20.x` / `20 Rx` is the **oldest train served**. There is no `19.x` at
 this endpoint; a reader targeting 4D 19 or earlier must obtain it
