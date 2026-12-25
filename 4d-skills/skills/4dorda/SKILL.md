@@ -235,10 +235,11 @@ End if
 ```
 
 `status` and `statusText` exist **only in case of error**
-([entity.save()](https://developer.4d.com/docs/API/EntityClass#save)): on
-success they are Null, and a log line such as `"saved: "+$status.statusText`
-raises error 15 on the success path. Read them only inside the
-`If (Not($status.success))` branch.
+([entity.save()](https://developer.4d.com/docs/API/EntityClass#save)).
+Earlier guidance reported that a log line such as
+`"saved: "+$status.statusText` raised error 15 on the success path. Do not
+rely on these properties being present after success; read them only inside
+the `If (Not($status.success))` branch.
 
 Only the **entity** methods return a status. `EntitySelection.drop()`
 returns the entity selection (`JSON Stringify($sel.drop())` is
@@ -288,7 +289,10 @@ records, and verify the outcome. The return-type observation was measured on
   it was loaded.
 * `$e.save(dk auto merge)` merges concurrent changes made to **different**
   attributes; it fails with `dk status automerge failed` when both changed
-  the same attribute. `$status.autoMerged` tells whether a merge happened.
+  the same attribute. The 21 R5 beta reference excludes Picture, Object and
+  Text attributes stored outside the record from auto merge; concurrent
+  changes there can return `dk status stamp has changed`.
+  `$status.autoMerged` tells whether a merge happened when the option is used.
 * **Pessimistic locking:** `$e.lock()` fails with `dk status locked` when
   another process holds the lock. Call `.unlock()` as many times as
   `.lock()`; a lock is also released when no reference to the entity remains

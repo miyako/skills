@@ -58,6 +58,9 @@ the entry point. The 21 R5 beta API documentation warns that attributes not
 defined in the collection are Null; the guidance now explicitly cautions
 against assuming omitted properties preserve existing values. This is a
 documentation review, not a runtime test or token measurement.
+The ORDA auto-merge guidance also records the 21 R5 beta API's exception
+for Picture, Object and Text attributes stored outside records; that
+exception was not separately runtime-tested.
 Detailed host MCP setup guidance moved from the
 router into a `4dlsp` reference, with a pointer retained in the router.
 
