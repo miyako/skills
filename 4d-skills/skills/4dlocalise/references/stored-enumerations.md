@@ -22,8 +22,8 @@ per language (`nameEN` / `nameJA`).
 
 ## Checklist
 
-- [ ] No displayed status reads the stored value directly (grep the field name in forms and `.4dm`)
-- [ ] `choiceList` / static `values` on status inputs removed (they would show and write labels)
+- [ ] Reviewed intended status displays and fallback behavior, including dynamically referenced code
+- [ ] Reviewed `choiceList` / static `values` before any approved conversion; verified selection and stored-value semantics
 - [ ] Search by label works in each language
 - [ ] Rebuild drop-down `values` after a language switch (SKILL.md, "Switching Language at Runtime")
 
@@ -35,8 +35,8 @@ save and cancellation behavior.
 
 When the stored key is a number and the shipped data already carries a
 label (e.g. a page table with a page number and a stored tab title), keep
-the column as the **fallback** and prefer the XLIFF lookup, so the data
-file stays language-free:
+the column as the **fallback** and prefer the XLIFF lookup. This preserves
+the existing stored label; it does not make that fallback language-free:
 
 ```4d
 $id:="Page_Tab"+String($page)
