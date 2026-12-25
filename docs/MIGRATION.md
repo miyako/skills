@@ -29,7 +29,10 @@ python3 .github/scripts/skill_bundle.py --revision HEAD --profile language --out
 
 For repeatable inventory provenance after making a commit, pass
 `--base-revision <recorded-base>`; content is still read from the working
-tree and its hashes must be checked against the intended source.
+tree and its hashes must be checked against the intended source. Stage new
+tracked files first. The tracked-entry list includes index object IDs, except
+for the inventory's own entry, and distinguishes missing files, symlinks and
+submodules without following them.
 
 Choose a new bundle output path: the generator refuses to overwrite an
 existing file. The ZIP is built from committed content, not the working

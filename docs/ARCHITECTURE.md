@@ -43,6 +43,9 @@ Optional links are included in the conservative closure, which may package
 many skills; inclusion does not mean they should all be loaded into context.
 Explicit dependency declarations have not been implemented.
 
-The inventory and link report are lexical, not proof of ownership,
-completeness or technical correctness. In particular, textual backreferences
-and runtime requirements may not appear in the graph.
+The inventory records tracked repository entries, working-tree file hashes
+and executable bits, submodule commit IDs, and missing or symlinked entries;
+it excludes untracked files, submodule contents and its own content hash.
+Its skill and link analysis is lexical, not proof of ownership, completeness
+or technical correctness. In particular, textual backreferences and runtime
+requirements may not appear in the graph.

@@ -1,17 +1,18 @@
 {
   "format": 1,
-  "scope": "Working-tree content of tracked regular files; submodule contents and generated inventory excluded.",
+  "scope": "Tracked entries and working-tree file contents; submodule contents and generated inventory content excluded.",
   "base_revision": "7a890d6b3f1586d1a20276c3953273bffbdcec41",
   "limitations": [
     "Token counts are not measured.",
     "Links are explicit path mentions in skill Markdown, not declared or required dependencies.",
     "Tool paths and version mentions are lexical matches, not a complete requirements audit.",
-    "Status 'not assessed' does not mean complete; orphan and ownership analysis requires review."
+    "Status 'not assessed' does not mean complete; orphan and ownership analysis requires review.",
+    "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
     "tracked_regular_files": 352,
-    "tracked_bytes": 3855737,
-    "tracked_markdown_bytes": 1902781,
+    "tracked_bytes": 3860434,
+    "tracked_markdown_bytes": 1903358,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -450,6 +451,11 @@
           "path": "4d-skills/skills/4dconversion/scripts/export_component.py",
           "bytes": 6372,
           "sha256": "a70efbb641befe7c094b9aacbeec6f8a042d8309c2b4493d09fa09634a65045a"
+        },
+        {
+          "path": "4d-skills/skills/4dconversion/tests/test_export_component.py",
+          "bytes": 4227,
+          "sha256": "b165066aaa09cecd6962fc1bea8adbb058b051ca8b677e9f29055c50c7e3dda6"
         }
       ],
       "schemas_mentioned": [],
@@ -599,6 +605,11 @@
           "path": "4d-skills/skills/4denablebutton/scripts/replace_enable_button.py",
           "bytes": 9376,
           "sha256": "66482db874e17ac17dd27fb4f28a290faf0661dbc72125d23655c96efefd1947"
+        },
+        {
+          "path": "4d-skills/skills/4denablebutton/tests/test_replace_enable_button.py",
+          "bytes": 4869,
+          "sha256": "f6e9afc1dd51d97c5f43a4ff364c1fefc38802895bd190ab5060db482894fcd5"
         }
       ],
       "schemas_mentioned": [],
@@ -1472,6 +1483,11 @@
           "path": "4d-skills/skills/4dscrollablearea/scripts/merge_scrollable_area.py",
           "bytes": 14156,
           "sha256": "3a822fa215917ab5168c575df362b3b8789816a3fbfe2065c482b79fd352c4f5"
+        },
+        {
+          "path": "4d-skills/skills/4dscrollablearea/tests/test_merge_scrollable_area.py",
+          "bytes": 8725,
+          "sha256": "db3d08cc4f92f7c0a5b6313786abf6bcc6396b5a7dc8caa718a9dd43b2b503e2"
         }
       ],
       "schemas_mentioned": [],
@@ -2158,6 +2174,3265 @@
       "tool_paths_mentioned": [],
       "version_mentions": [],
       "status": "specially scoped"
+    }
+  ],
+  "tracked_entries": [
+    {
+      "path": ".github/scripts/build_dist.sh",
+      "index_mode": "100755",
+      "index_object": "f730768a67ff9992abf0d16032f7ce224277a7e5",
+      "kind": "file",
+      "bytes": 1027,
+      "sha256": "57226d6ff7d2d91a40013327a889d1389097f36ac439e1cab4af04f9982d44f8",
+      "executable": true
+    },
+    {
+      "path": ".github/scripts/check_skill_integrity.py",
+      "index_mode": "100644",
+      "index_object": "b89d5f26d4b628dadf80003c9ccf4cd0c5a1ff1e",
+      "kind": "file",
+      "bytes": 11284,
+      "sha256": "1f1fdf2a7180432b52a0ac4f93a60356f6b4f6037658ff783826400b4d7e6260",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/knowledge_guard.py",
+      "index_mode": "100644",
+      "index_object": "687ec3fc2a79f82b8c785d2bfd72aacd54f4aa2e",
+      "kind": "file",
+      "bytes": 4401,
+      "sha256": "08c338841207d9599c4ebf96335c59bf4a0b9977d2ed2a77519a1d4ff88deb84",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/measure_skill_tokens.py",
+      "index_mode": "100644",
+      "index_object": "b69e566faa64f77763945a4e697cc67c5ba0d050",
+      "kind": "file",
+      "bytes": 2240,
+      "sha256": "c15319fd9a41e90f7a9558da76f5dadc5dfa7d237b670c75e03d0c3044299bab",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/notarize.py",
+      "index_mode": "100644",
+      "index_object": "6355176b9ca80dd765e6ba6fc74b6f21090259ec",
+      "kind": "file",
+      "bytes": 5265,
+      "sha256": "7c4fa8833b76d23f4e6bad5961dfa6426ddf555fa5561633ac3b31f8831412bb",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/release_reuse.py",
+      "index_mode": "100644",
+      "index_object": "1add4cd4bf9de573afece228546a1b3cecb6dc2e",
+      "kind": "file",
+      "bytes": 16771,
+      "sha256": "8f09ef0a3c90d8e22e7b5f7788e29fdc68faca1d008e91e8d43b222dd50b8c77",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/report_windows_signing_identity.py",
+      "index_mode": "100644",
+      "index_object": "95edca89cc4600477f6156e223824ead1d35ccb6",
+      "kind": "file",
+      "bytes": 3741,
+      "sha256": "667fda6c02e17994bfb77c527fed9b307c3e5d31339491d3fadea0c378274206",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/routing_fixture.py",
+      "index_mode": "100644",
+      "index_object": "e2b71879649ab5874244a4f4e615c7d6a22075cc",
+      "kind": "file",
+      "bytes": 1930,
+      "sha256": "99112935a8326d4f5b62e3ccd065bc911e082f34fae6353fbb70e4400f4268be",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/skill_bundle.py",
+      "index_mode": "100644",
+      "index_object": "d8359e60d6546ee1001096f315a50a479ee49773",
+      "kind": "file",
+      "bytes": 6032,
+      "sha256": "aa0bea26b40abeb346c35b850e7c73171c7bfaee9d745f210b1cc455c6f434ec",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/skill_inventory.py",
+      "index_mode": "100644",
+      "index_object": "b2cf296040956ccf6584c925ffe06a48b85fb7f5",
+      "kind": "file",
+      "bytes": 7487,
+      "sha256": "d91fe76df5516ff2c0d36fe25c8387af7235a79f321293779b1112fc0f9f9bfb",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/skill_links.py",
+      "index_mode": "100644",
+      "index_object": "91af824382bd8a5b48bb57427cbbac7ccbecbbd3",
+      "kind": "file",
+      "bytes": 1523,
+      "sha256": "d62b32f8324936b4a223e81a0494985614ba3511729b2f8e9e0940a825fcccc6",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/smoke_fourdform_release.py",
+      "index_mode": "100644",
+      "index_object": "e0f41649b31ff77b6c58caa7622bd3675fb62698",
+      "kind": "file",
+      "bytes": 10367,
+      "sha256": "e70b22aee7e92fdc1801e7661684c547b154fbb129671ac5a4e73365e454fc7e",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/stage_licenses.sh",
+      "index_mode": "100755",
+      "index_object": "fe604a59f4570be3282f3757bd4bf541db9199a3",
+      "kind": "file",
+      "bytes": 1705,
+      "sha256": "a99cf4b66538649b13b29463b81a4a45f4906e129e54772620ead492323d1fba",
+      "executable": true
+    },
+    {
+      "path": ".github/scripts/test_knowledge_guard.py",
+      "index_mode": "100644",
+      "index_object": "a02c51d12f6e847fcfd7c0aa8ed910d92ceee8f9",
+      "kind": "file",
+      "bytes": 1759,
+      "sha256": "39e20a26f114e248dcb056661120ca9e217531ecd66a75be6dcc8c058f7c877e",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_measure_skill_tokens.py",
+      "index_mode": "100644",
+      "index_object": "eb9bb7e65ef89c0c0c1637aa91729f683864954b",
+      "kind": "file",
+      "bytes": 1859,
+      "sha256": "21a91cc8c5615201cab7f82790cf7aa0bba1ede01e8aaecefb35ac39a867ef92",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_notarize.py",
+      "index_mode": "100644",
+      "index_object": "a2fe984c71ed031f4844fd904054e76f0d80ddab",
+      "kind": "file",
+      "bytes": 10699,
+      "sha256": "630245e6b5a68d147e95afd8dd2b1fa74083342fc60ce66d7d2ed49a37af3e10",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_provision_fourdform.py",
+      "index_mode": "100644",
+      "index_object": "35b51ac6436f90a1bfb3563f2d70af3ee9fdfd42",
+      "kind": "file",
+      "bytes": 31932,
+      "sha256": "6060476aac9bc58df4dc7e9ca61d963e441709949d4825a0bf429f62b49b2c7f",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_release_reuse.py",
+      "index_mode": "100644",
+      "index_object": "38cf93b0497661f3ab4899b3ff1f0cd961a26cc2",
+      "kind": "file",
+      "bytes": 18851,
+      "sha256": "1a95d2d8ad1f636c473ea66bf5b371825bc4c3ae7c1402c1d3c23d334c594369",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_report_windows_signing_identity.py",
+      "index_mode": "100644",
+      "index_object": "c1ae1820d26aff849964cd8348ac4bce1e1bbb18",
+      "kind": "file",
+      "bytes": 3055,
+      "sha256": "d9b556070fc42eeb79df2bb205ae5ba917dc4775b4ffbea1e88966f879b3dcdb",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_skill_inventory.py",
+      "index_mode": "100644",
+      "index_object": "efa5ffbccb8b9f0949e854bee71754ca08f65c19",
+      "kind": "file",
+      "bytes": 11771,
+      "sha256": "b089e4167fe566e4b7e55e99986e22ffa6ac47383dbb83da7db723a183a1a5fa",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_skill_routing.py",
+      "index_mode": "100644",
+      "index_object": "de5d4872da0638b8bf49508c3e628296eb2e8f6a",
+      "kind": "file",
+      "bytes": 3560,
+      "sha256": "03145e7faf6808d61f4b8aeaae59fc4fd4a039ba2ac10f67e006d06fe68f1d0d",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_windows_signing.py",
+      "index_mode": "100644",
+      "index_object": "9466a67b5f532b2310bb963903f650e4c4611626",
+      "kind": "file",
+      "bytes": 4655,
+      "sha256": "8cb6da0c6f9d555f9cb295814ca35c5c873b45ffa9dd4787a304a2cb6c46fb0b",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/validate_skills.py",
+      "index_mode": "100755",
+      "index_object": "7ffe5b9a64232887b791811cdc195963f33f1ff3",
+      "kind": "file",
+      "bytes": 5376,
+      "sha256": "6b58316b39cbe6484cb48643f17d23b80321bcc3198e401fe408656da194f015",
+      "executable": true
+    },
+    {
+      "path": ".github/scripts/windows_signing.py",
+      "index_mode": "100644",
+      "index_object": "99aeb45de2d2b69a402ef67304a883cd0c1cd5ea",
+      "kind": "file",
+      "bytes": 8423,
+      "sha256": "eadcf9a48416c0647cd0185f20c17bd8266d59b7cae002a29ef1f9486cbe58a0",
+      "executable": false
+    },
+    {
+      "path": ".github/skills/bundles.json",
+      "index_mode": "100644",
+      "index_object": "fba7849601004f79498a942a55ab42283a6c1864",
+      "kind": "file",
+      "bytes": 261,
+      "sha256": "16b85ff5ebfd9c5075bcc14c832dd9a1b1935b54f4b9eda88436652c58669378",
+      "executable": false
+    },
+    {
+      "path": ".github/tests/routing-cases.json",
+      "index_mode": "100644",
+      "index_object": "919ff0575265e1cb6c062659bc90bdcb4438cb35",
+      "kind": "file",
+      "bytes": 11611,
+      "sha256": "38abc44b3dd054db929148b2358505d90513678da24e962abbf53b3d3973077c",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/bump-version.yml",
+      "index_mode": "100644",
+      "index_object": "ec2c416f02514da07baff57cd35570ff06f92aa1",
+      "kind": "file",
+      "bytes": 1605,
+      "sha256": "059ae0fe11c0a73eb504b57f0f258d29e0501e75cede037a3532f4eb5095235b",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/publish-dist.yml",
+      "index_mode": "100644",
+      "index_object": "a242d174f123c4581d73b51b73d9ca4ea72d9b5d",
+      "kind": "file",
+      "bytes": 2450,
+      "sha256": "667d6e2fd8a53947c6096e98f984ea7056ca280e1d55bfb7fb13da6e4ac03de1",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "index_mode": "100644",
+      "index_object": "65e9b85f988d83002ab975ea908d43041c0b253a",
+      "kind": "file",
+      "bytes": 145769,
+      "sha256": "e7906b3ee8e18c23237fd906262b3855ce47417a82da5698bc8a103799097a41",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/skills-integrity.yml",
+      "index_mode": "100644",
+      "index_object": "b8de5f4fa6a0b75a6ab6bf5e453e8614b3f939e4",
+      "kind": "file",
+      "bytes": 1377,
+      "sha256": "9bfa3866043eceffafa5dfc70f64980b3e9d34f03b815bafbb35a8e1b02c63b8",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/test-dbf2json.yml",
+      "index_mode": "100644",
+      "index_object": "69781e4852994336453dc3263dc82d1f1e69929c",
+      "kind": "file",
+      "bytes": 1093,
+      "sha256": "886baed154b7ab2c0f44ed1de0dfe4bde660bb24369462404926e6f30a9d938e",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/test-form-provisioning.yml",
+      "index_mode": "100644",
+      "index_object": "7fed54f8e856b0cfb709db2b4b9ceebe6a5ff781",
+      "kind": "file",
+      "bytes": 3428,
+      "sha256": "cf689d3535c9e597c79aa8abf1c5a9eb414691558aebbf7d340ecf1c05976ad8",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/test-ixf2json.yml",
+      "index_mode": "100644",
+      "index_object": "bfb3b16d2a7a11a47127126be39ddba38b4c3f4c",
+      "kind": "file",
+      "bytes": 1093,
+      "sha256": "060570712162707e14275f8dda048d0df4f953153ef23f78a05698762101ccf5",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/test-notarization.yml",
+      "index_mode": "100644",
+      "index_object": "3bc7f1f472372ad115b0d66a5d31072952f86e9b",
+      "kind": "file",
+      "bytes": 886,
+      "sha256": "e21617d1706bbb1163ceff53aab73b529f5b084d2d2dfbb44bf10ac91dbed7a1",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/test-px2json.yml",
+      "index_mode": "100644",
+      "index_object": "502e78487f78ef825b6bbb1a5aa57a49fc26bff6",
+      "kind": "file",
+      "bytes": 1083,
+      "sha256": "82baef103a7f57aab48470b575d451696001bc5f2bd357362a0ebf8fa1a53bb0",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/test-release-reuse.yml",
+      "index_mode": "100644",
+      "index_object": "f2c12521da3aa73cac103185c6802b08772bfb69",
+      "kind": "file",
+      "bytes": 1541,
+      "sha256": "94e94734e5bcc882569df81809601300f0a949b84101d0b6b0987984ee816708",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/test-sqlite2json.yml",
+      "index_mode": "100644",
+      "index_object": "2c838b324fb51480c9fad9e05910e4a78130a41c",
+      "kind": "file",
+      "bytes": 1123,
+      "sha256": "c59b58f0665363de98e867a7ade4b942a81fe255e253831c64cb71fc5a74c83a",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/test-tps2json.yml",
+      "index_mode": "100644",
+      "index_object": "ef54b465bcaee26d8f23539b95c9b66e52d37c19",
+      "kind": "file",
+      "bytes": 1093,
+      "sha256": "3513deac5055050eb6af39255a032be0234cfd1ef42eeb74f264a66f72e1bbbb",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/windows-signing-identity.yml",
+      "index_mode": "100644",
+      "index_object": "a311a1448c4a0600e505ce8e06d5f9d75d62e6af",
+      "kind": "file",
+      "bytes": 688,
+      "sha256": "e97a66607f59211888378c873ce30ec92e9f44c461f2b8c404db3743c276b0d0",
+      "executable": false
+    },
+    {
+      "path": ".gitignore",
+      "index_mode": "100644",
+      "index_object": "a6135e65aabfaeda248a24a43f3b92ce33800736",
+      "kind": "file",
+      "bytes": 315,
+      "sha256": "91ae294bb580c10b5754f430b76fc8765795baece715f6eaab902cbe369023f2",
+      "executable": false
+    },
+    {
+      "path": ".gitmodules",
+      "index_mode": "100644",
+      "index_object": "100ef4b9603c1e6c246244ac534b51bc9d348a3e",
+      "kind": "file",
+      "bytes": 1282,
+      "sha256": "51e2ce38aff7ff4c405096bb4a0e4f9dbdc3ec160952fe040874acdf8bfa5735",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/AGENTS.md",
+      "index_mode": "100644",
+      "index_object": "cd516896a9838fa18ff2b7140a3fe8e4efbbbfb9",
+      "kind": "file",
+      "bytes": 26418,
+      "sha256": "a8cd04d96f654cf69e298de170179d911d58a31a40cf8f4689620bf75e82b609",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/MIGRATION.json",
+      "index_mode": "100644",
+      "index_object": "2f0e8145b243e7500791f9d473de25bcd2eae37f",
+      "kind": "file",
+      "bytes": 15055,
+      "sha256": "1e4714c96d618b80d8c7953d3c86fc26f269b6401cf2778bcede97233284e395",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/Project/Sources/Forms/DropdownExamples/DROPDOWN_GUIDE.md",
+      "index_mode": "100644",
+      "index_object": "a0f18fba7fcd444a346af2014637cea7b66ade19",
+      "kind": "file",
+      "bytes": 4778,
+      "sha256": "f974345f028f9a56780cc2006260d2a9507e6f509f07f14b45eb79f62a30cdd6",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/Project/Sources/Forms/DropdownExamples/ObjectMethods/dropArray.4dm",
+      "index_mode": "100644",
+      "index_object": "b502e86790ff9d970fc95e10dfc9a3382356000c",
+      "kind": "file",
+      "bytes": 517,
+      "sha256": "bd4bf8229a6d4631babf3b968d58b797e0e85cb55fefb6259a9c8e4f3ab144fc",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/Project/Sources/Forms/DropdownExamples/ObjectMethods/dropChoice.4dm",
+      "index_mode": "100644",
+      "index_object": "c380a5a5d66d8dc4c99a0e16775b02f3236edde9",
+      "kind": "file",
+      "bytes": 454,
+      "sha256": "b911e3d44795f1c0d8f007c0d8d62cf1f9a6f096d0a9fdf1cdff715f5477dcfa",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/Project/Sources/Forms/DropdownExamples/ObjectMethods/dropObject.4dm",
+      "index_mode": "100644",
+      "index_object": "3888eb523a39dde39549b8b18bcaa7d141a956e5",
+      "kind": "file",
+      "bytes": 502,
+      "sha256": "cc77e7998d74e64caa5d1ba142fe14fcfa283fd43d8bd7426e616a1b7cbb7c3e",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/Project/Sources/Forms/DropdownExamples/ObjectMethods/resetButton.4dm",
+      "index_mode": "100644",
+      "index_object": "42b719061115ded0ea284214f250850a7c670899",
+      "kind": "file",
+      "bytes": 521,
+      "sha256": "1f0cd6f023e89cc1be177466df60648646941fb912580db1bbc602cf68d83747",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/Project/Sources/Forms/DropdownExamples/form.4DForm",
+      "index_mode": "100644",
+      "index_object": "a29fcde676c05f50d9448864d785bc6a910d555d",
+      "kind": "file",
+      "bytes": 3773,
+      "sha256": "97702299e52bc4e23a98d63da411e84860ab9325ac4fb2e47cc7d7411a738fbf",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/Project/Sources/Forms/DropdownExamples/method.4dm",
+      "index_mode": "100644",
+      "index_object": "a4e9dda6bf74ed4bab88b57533d87cc1919561f7",
+      "kind": "file",
+      "bytes": 953,
+      "sha256": "6162e5297434c5da503990993420cdfd3b573f2e12ba54953b5fea6ab4d36cf9",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/schemas/4dcatalog/base.dtd",
+      "index_mode": "100755",
+      "index_object": "d37fd7bb222e3a8ed0777ebb1b4708c78c90c98f",
+      "kind": "file",
+      "bytes": 186,
+      "sha256": "32c158e1706c6bc59847ba7198fd480e080e40d1808c69c5d16159954d08f2aa",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/schemas/4dcatalog/base_core.dtd",
+      "index_mode": "100755",
+      "index_object": "1103bed8a93780123cbd6700177ee4054376b26b",
+      "kind": "file",
+      "bytes": 7724,
+      "sha256": "39eafde17b88a631c4b3c00d4062019f51505e91f9733c83aa251a07ac690859",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/schemas/4dcatalog/common.dtd",
+      "index_mode": "100755",
+      "index_object": "4d9f40e9b93d621e02a542d14d4a71c1d64b6004",
+      "kind": "file",
+      "bytes": 1243,
+      "sha256": "c097dfde3ac1d2362222003cfec6be1ae5237ddc11f28bbe483836976bda890f",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/schemas/4dform/formsSchema.json",
+      "index_mode": "100755",
+      "index_object": "1d0cbebd8ee82eb3d1e590ead9da7e586c969961",
+      "kind": "file",
+      "bytes": 59905,
+      "sha256": "224245452f73194e786419e3efe48c1712d8ac555d55d582ad64bbc64163d608",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/skills/4daikit/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "101e992c4ff118fc9929ff61eac092f89ca26865",
+      "kind": "file",
+      "bytes": 7999,
+      "sha256": "81e720508bbe5cb69d63242e35ca0487dd6ee1f126626e783f5eacc16c2559b9",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4daikit/references/async-streaming.md",
+      "index_mode": "100644",
+      "index_object": "23abfd6b2099d288eefeaa1a4a483d4ddd4d7929",
+      "kind": "file",
+      "bytes": 16779,
+      "sha256": "4d60dea114a90e906b7e97f1b341f0aa010eaf13b8fd24ccff79bd21349412a0",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "a5165b9d9b709988879a8609fb7565fcc22db40a",
+      "kind": "file",
+      "bytes": 9077,
+      "sha256": "3eb01755ee1df04f35c958ef0c3c0a3c7ab73b18c30acbe41fdad21c8dd2f5b3",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/assets/repro-template/Project/Repro.4DProject",
+      "index_mode": "100644",
+      "index_object": "b8af56c1d50cc0d14c9e6088c7ca229d3ae8b265",
+      "kind": "file",
+      "bytes": 130,
+      "sha256": "c6a270c26aeff5425f13f125aef894631a2cc6e7f015dee41e849c38474108a2",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/assets/repro-template/Project/Sources/Methods/Repro.4dm",
+      "index_mode": "100644",
+      "index_object": "61a3d0e7a0457b8a638cd9b00d693b019e84572b",
+      "kind": "file",
+      "bytes": 2122,
+      "sha256": "edef6ae92a1d2dca35b8c836d45c5a7f1fd2314363d4a7061c8b1c13e9e7caf5",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/assets/repro-template/Project/Sources/Methods/Repro_classic_count.4dm",
+      "index_mode": "100644",
+      "index_object": "f2e0d03ee259c62c4bf703e92c394ce29b3baf8c",
+      "kind": "file",
+      "bytes": 221,
+      "sha256": "0cc7bb556eeb83bc65b4917e0782a792e5c7a69c2219b52c10d1152b2a4c522b",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/assets/repro-template/Project/Sources/Methods/Repro_seed.4dm",
+      "index_mode": "100644",
+      "index_object": "19e61350703eb1db7e611e0e68a5c10430c2c6b1",
+      "kind": "file",
+      "bytes": 244,
+      "sha256": "5084d153f0d6ab2b6afa989cf7d0eb067a488c3991d16517f90b7584405b9700",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/assets/repro-template/Project/Sources/catalog.4DCatalog",
+      "index_mode": "100644",
+      "index_object": "a49417159d673bb73bbb9c77d01ccf3f00cf1dd7",
+      "kind": "file",
+      "bytes": 917,
+      "sha256": "dd306f07add3980875d6dc9b43740fd145da6181cc172a2b57a6027a8dd4aa35",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/assets/repro-template/Project/Sources/dependencies.json",
+      "index_mode": "100644",
+      "index_object": "1c52af0393f1434adea8d0ec9bdc38135175bba9",
+      "kind": "file",
+      "bytes": 35,
+      "sha256": "7436285f5693ecea8468aafcf8855562c67deba1e91beb57f51016bc9ae64b02",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/references/example-cluster-index-in-subquery.md",
+      "index_mode": "100644",
+      "index_object": "d22befb27f096ff21f70b11788b318bdf47583cc",
+      "kind": "file",
+      "bytes": 6317,
+      "sha256": "42e68119de84c693e19e743108a554c869943d2378e6a221b9e4ea2242a90390",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/references/report-template.md",
+      "index_mode": "100644",
+      "index_object": "e004206cf63811466eef2d8dc571b3e07d8f0f98",
+      "kind": "file",
+      "bytes": 2389,
+      "sha256": "4cc820467a07e63f49d9e9c8fe1a07fbed242e4e310f3d0aa49a34f383ec4ae9",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dbugreport/scripts/run_repro.py",
+      "index_mode": "100644",
+      "index_object": "03b397f3738f481680d3ae290b6c4f53de272d1e",
+      "kind": "file",
+      "bytes": 7799,
+      "sha256": "ead9713fb85b721557f7b2e63d66407bd0b09e2943f7099da9ebdd56d0748a26",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcatalog/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "e522b8dd00be8cc7b1a2dc9c39c6ec53f0e4cbe1",
+      "kind": "file",
+      "bytes": 28576,
+      "sha256": "78c4c3164635900cbfa82809b880e0514bcc9431809295b8f9f11ec1650f8b8b",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "d8a157a7e27b44587eafaa1d18d8932910de35be",
+      "kind": "file",
+      "bytes": 115646,
+      "sha256": "87039c89d131f5a5339cf15169dd4a867be580a3afb002f2f313d836ea6f1064",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/assets/dialog_screenshot.4dm",
+      "index_mode": "100644",
+      "index_object": "6d3f82acfef29e0925ca4154eabc7ae10997e934",
+      "kind": "file",
+      "bytes": 1043,
+      "sha256": "cd8a3822027baa4bc47965377eb2fcc700245d8c2f54c9057c74cf0f267dac74",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/assets/dialog_screenshot_with_data.4dm",
+      "index_mode": "100644",
+      "index_object": "04b08f63603898ebb4a7517b2b6dc18de216d7ed",
+      "kind": "file",
+      "bytes": 1450,
+      "sha256": "4a63b5500b98da070c733278243ad8e2712f5f1a5d7f480902dc9788659a175f",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/assets/goto_page_then_screenshot.4dm",
+      "index_mode": "100644",
+      "index_object": "0d69e808bd7920278bbbc54160b05427db15f072",
+      "kind": "file",
+      "bytes": 954,
+      "sha256": "a4bccfae86a595740ff5c1d674c62b780388b3eb776f21e78ab608677f3853f1",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/assets/print_form_to_file.4dm",
+      "index_mode": "100644",
+      "index_object": "19edb55b0ab3631c817509d3482aa6a62e37af4a",
+      "kind": "file",
+      "bytes": 1020,
+      "sha256": "358bc5acd2315f1f268000f4fdcd384694ae4a8e759fc89a9ba11e66cd2ed250",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/assets/project_form_to_image.4dm",
+      "index_mode": "100644",
+      "index_object": "e5f421271e02dae67c44ea2a5aa93056218cc4c3",
+      "kind": "file",
+      "bytes": 1150,
+      "sha256": "6cc29a77b09b75cd227541eac7314a32b90cf99ace64bf1f54a7aab4824ce571",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/assets/run_project_form.4dm",
+      "index_mode": "100644",
+      "index_object": "ff641b7b93e39175ac96adcc3c2ccbe5a71c2cf0",
+      "kind": "file",
+      "bytes": 1076,
+      "sha256": "202df9d8e4434f03b08d0e70efbdd99f59835b074278d441ee10bcb67d3f9190",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/assets/screenshot_and_accept.4dm",
+      "index_mode": "100644",
+      "index_object": "13af02cdeb57d29a272e4ed643786d165e0c305a",
+      "kind": "file",
+      "bytes": 448,
+      "sha256": "babe36dcb747da576b51bf9258c1d1cde3483f3752cdc4e4ec9f7789a09f6e1b",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/assets/screenshot_in_form.4dm",
+      "index_mode": "100644",
+      "index_object": "9c8e07477eefd7dde783408875d5ddaefab75465",
+      "kind": "file",
+      "bytes": 805,
+      "sha256": "8e011e35c16ae3c979a30666e927813e0c9026fcad17e89d4f8b95990fc75635",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/references/shared-desktop.md",
+      "index_mode": "100644",
+      "index_object": "3145a5268c214a77e55cd498a5fc620535dd5c18",
+      "kind": "file",
+      "bytes": 7896,
+      "sha256": "54c2315af49b17f148cc77a7d857c932784eed61d33d792927365f9318f22839",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/scripts/flatten_screenshot.py",
+      "index_mode": "100755",
+      "index_object": "0bb360e2bab242996839e2dac3da0b1f1b6dbf39",
+      "kind": "file",
+      "bytes": 1125,
+      "sha256": "c639e5b109d27ce4d0321d5a7518c309558e722c06034709bb9b97f7b253fe84",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "d4f7cae1db38d1be40e0d129ce98943809fd4555",
+      "kind": "file",
+      "bytes": 12079,
+      "sha256": "7b888de4d22a5a1872d1a92a0abf41ea7e35356a079a2af26d22b6b922558748",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/families.json",
+      "index_mode": "100644",
+      "index_object": "3ec422534f937d4d65fada5884f3c2d2acc93391",
+      "kind": "file",
+      "bytes": 41538,
+      "sha256": "3c0837dac2f5847b79e1f6c7ea4a6b64334b19c7daca36c8e7159c5131eab320",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/fix-guides.md",
+      "index_mode": "100644",
+      "index_object": "869b523b3460eb18d2717c933e010ecf1b5c1457",
+      "kind": "file",
+      "bytes": 38759,
+      "sha256": "752f4ef707db5fdc554ca97222046755a21dabd2999f1425f14e3d691c809433",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/message-index-cs.md",
+      "index_mode": "100644",
+      "index_object": "d668af7ae0f28596c6d1dc3f4847b16ee02c672c",
+      "kind": "file",
+      "bytes": 36134,
+      "sha256": "bbd40fe4d6e3704bfe6bff7eaca8befbad99d88ad1fe0a1399f07f6c7b908f77",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/message-index-de.md",
+      "index_mode": "100644",
+      "index_object": "45d5f9c2792f2cf19ed669672822fe10dafde50c",
+      "kind": "file",
+      "bytes": 38381,
+      "sha256": "abfe84507563539074b9daecb7a0ac42d0171f39bdb7086d173fd4a0d84e6a18",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/message-index-es.md",
+      "index_mode": "100644",
+      "index_object": "3916218505ab3e3fc0d9f55c2b97b4ba10af441f",
+      "kind": "file",
+      "bytes": 37705,
+      "sha256": "1fc9355702667dfd784046a408ab33ddd509fb8a58e8abd0801d4a27db9b4e36",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/message-index-fr.md",
+      "index_mode": "100644",
+      "index_object": "2d5df0e94ad2c1580d1fa4e71eb5ff6f39c4d07d",
+      "kind": "file",
+      "bytes": 38186,
+      "sha256": "b199176b1e7af79dbdefc88b8b65fa13b6f97f30966cbdf2dd1d36b2f55e83f1",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/message-index-ja.md",
+      "index_mode": "100644",
+      "index_object": "11ab13d1243f941de62f4316affad01c3f830fdd",
+      "kind": "file",
+      "bytes": 42210,
+      "sha256": "40cc48873b5edae32c1fe8a5ee77d92a4ac7b4f30a6310d97febfbc894a6741b",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/message-index-pt.md",
+      "index_mode": "100644",
+      "index_object": "f40dff9af36d132ec0fea9d17488d50a788a75d8",
+      "kind": "file",
+      "bytes": 37589,
+      "sha256": "ebde7f617417d8d2b913e57fb3018e76d97ed00038aec5ec86f09899d541ca17",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/message-index.md",
+      "index_mode": "100644",
+      "index_object": "d967534dec34662558d98fcd99011fd8d6ce3870",
+      "kind": "file",
+      "bytes": 21614,
+      "sha256": "4447826c031ffd1d4585f76b4552cd958b2c63330ae593f2c714bbfa58e64f70",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/messages.json",
+      "index_mode": "100644",
+      "index_object": "d53fe59ccb2024e91e31a72ee400a7b0fd4e5c75",
+      "kind": "file",
+      "bytes": 257579,
+      "sha256": "aa237a108386dd9e667610beac936cc09f536be9d1f1003d3f6aa4bcc5e3244d",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcompile-errors/references/workflow.md",
+      "index_mode": "100644",
+      "index_object": "4aebc49de9ac2aa6c0501567a5c4b404c655d17a",
+      "kind": "file",
+      "bytes": 5278,
+      "sha256": "1c46df28c8dc38e9774be5b3f1eb498b24b0d2e94e117744e55281c4a42815e4",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcomponents/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "a2359bc32d5bdec9e0bf01e713ecc562b46f638a",
+      "kind": "file",
+      "bytes": 3978,
+      "sha256": "60c769fb5bed89152bb661df35c56452deaccb7c3a3d86915b441fe32982b415",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dconversion/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "95146819132a43541c897a29d3aee5b337cc8723",
+      "kind": "file",
+      "bytes": 16451,
+      "sha256": "1c1cfb685753d5619b34d91e17a1531d8b3054f46ec1f7b07ae5afb126d6ae15",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dconversion/references/binary-write-pict.md",
+      "index_mode": "100644",
+      "index_object": "35b6a1165f5b521703d0f2bd80d920405b9c4395",
+      "kind": "file",
+      "bytes": 7368,
+      "sha256": "c4c5501fea8de2f0218a3608604b51a854954660e46e4315d39ea0cd1b3eb701",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dconversion/references/compatibility.md",
+      "index_mode": "100644",
+      "index_object": "d7ff1e81f86105306633bfb784ce3f768980b15b",
+      "kind": "file",
+      "bytes": 8861,
+      "sha256": "5a5abbe479910cb86f090336d224f84093f5690d9c9d435ea2a017e66178b22c",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dconversion/references/messages.md",
+      "index_mode": "100644",
+      "index_object": "f71972edae7a8e45ad50825daab21f0be997bf7e",
+      "kind": "file",
+      "bytes": 9297,
+      "sha256": "608e6ce264616841b2cd09437f66d6d69b7d6935fe2bb2576f10635342deefa9",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dconversion/references/unattended-export.md",
+      "index_mode": "100644",
+      "index_object": "2eeda827bc0dcb61b34614d7699fe6cbc0bee377",
+      "kind": "file",
+      "bytes": 2538,
+      "sha256": "92296b1cf365692a241c02c3d4a6250067142bed9b454ad1158d5b94da9ad1d8",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dconversion/scripts/export_component.py",
+      "index_mode": "100644",
+      "index_object": "0641effe9617910bc67fba05663ab3614f7e6a25",
+      "kind": "file",
+      "bytes": 6372,
+      "sha256": "a70efbb641befe7c094b9aacbeec6f8a042d8309c2b4493d09fa09634a65045a",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dconversion/tests/test_export_component.py",
+      "index_mode": "100644",
+      "index_object": "383a9636be42252a4129521858de1f233e184c42",
+      "kind": "file",
+      "bytes": 4227,
+      "sha256": "b165066aaa09cecd6962fc1bea8adbb058b051ca8b677e9f29055c50c7e3dda6",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcss/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "f1e40ed43a0ac24a12053c41c970b9a6c19d1aa2",
+      "kind": "file",
+      "bytes": 8652,
+      "sha256": "5750f89db9c47ce64e21241056be3af6b84bc412f09f3918e62c089474083793",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcss/references/dark-mode.md",
+      "index_mode": "100644",
+      "index_object": "4dfc25e361b8fa7027f9a3f1b62890fd19f51827",
+      "kind": "file",
+      "bytes": 16992,
+      "sha256": "8d8a4ff62fc1cf316fd2798648409c3341b37ccb807627567433452be552a33d",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcss/references/form-themes.md",
+      "index_mode": "100644",
+      "index_object": "a73b843300fd771e8ffe082e2b2fa92c694d5739",
+      "kind": "file",
+      "bytes": 13337,
+      "sha256": "9bee98a3a79a16b37397607154e0bdcc96ad46a0650086e3b8f73f6b4d8f6990",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4ddbf/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "f6c875b9583c942868cae56ea5cf90cfb9dc46f7",
+      "kind": "file",
+      "bytes": 11780,
+      "sha256": "f8b711737d68cb5e9d7de50a75c3cab378a585e5b3fec7703c33783dd62bfe99",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4ddbf/references/dbase-to-4d.md",
+      "index_mode": "100644",
+      "index_object": "3a81e9f30449ddc8aa0f99438c80656a31f57579",
+      "kind": "file",
+      "bytes": 6717,
+      "sha256": "180dab3b63d0fcafa4765c2e5ed76e6783e39d839d9feb1fb875141661931ae1",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dembeddings/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "75df45a50a3ebc955c33ef56d39335026094f7eb",
+      "kind": "file",
+      "bytes": 6177,
+      "sha256": "98b8a119f27cc37f3cab68dcb2de08641d8b57c29c941f0e445e99d56e542081",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dembeddings/scripts/check_gguf.py",
+      "index_mode": "100755",
+      "index_object": "35282de17a73b8524d52a531fd75624ce0d82b1f",
+      "kind": "file",
+      "bytes": 3593,
+      "sha256": "51d046c2d4be5e45c8908f3826eb356c96659b896673daa7e4aef058269b1c9c",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/skills/4denablebutton/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "96da24b9e7de3d30448d9e7a51886240ea770182",
+      "kind": "file",
+      "bytes": 4723,
+      "sha256": "2c6e682de1fb4f86f6e5dc91f6223f30189c472ee0eceb884f26c01f77978886",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4denablebutton/THIRD_PARTY_LICENSE",
+      "index_mode": "100644",
+      "index_object": "c31c0a685bf059f89aeb7615951ec750e6b87d94",
+      "kind": "file",
+      "bytes": 1071,
+      "sha256": "43e08c95cb29e37aa36a0952bc7b2220f6bd47f649673f83375ab6b7b53b4583",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4denablebutton/scripts/replace_enable_button.py",
+      "index_mode": "100644",
+      "index_object": "183893cc0caebf5c0aa12d9e4dcc137f18e47acd",
+      "kind": "file",
+      "bytes": 9376,
+      "sha256": "66482db874e17ac17dd27fb4f28a290faf0661dbc72125d23655c96efefd1947",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4denablebutton/tests/test_replace_enable_button.py",
+      "index_mode": "100644",
+      "index_object": "47c9ecfc0db316b5f292c7f2797193f3d5ac5f63",
+      "kind": "file",
+      "bytes": 4869,
+      "sha256": "f6e9afc1dd51d97c5f43a4ff364c1fefc38802895bd190ab5060db482894fcd5",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dfmp12/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "f6975d4d64c96e612576d676aba462d26343d759",
+      "kind": "file",
+      "bytes": 17765,
+      "sha256": "3f960ed5b1c8a4b7bdd3a4a95c2f330aa93621bbe680235dd771a95cb14ccec8",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dfmp12/references/container-pictures.md",
+      "index_mode": "100644",
+      "index_object": "4f0114f08dc183375776b051a4fb7151edaef13e",
+      "kind": "file",
+      "bytes": 6746,
+      "sha256": "0249404a8e94f2a85a0a38226fe427b3c7ae0865d6be869b793b29e53dd78a3a",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "07e186668870663715014064116dc4334a8a6e7c",
+      "kind": "file",
+      "bytes": 26813,
+      "sha256": "0e786bd3f96d008d668cd56d6993ba8709c3d896713cc8e83a7f34d85e07dca6",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/async-ui.md",
+      "index_mode": "100644",
+      "index_object": "3ca1e1a5992013cdcd43bec11eb261dce485a91b",
+      "kind": "file",
+      "bytes": 3608,
+      "sha256": "ca6f7ad7b954cdab35bff0e9f8b8a2c994afdac235410d4d119caf3dd693ef84",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/docs-index.md",
+      "index_mode": "100644",
+      "index_object": "fcb839db2b4db2a25a7d5f58836f617184df4a4b",
+      "kind": "file",
+      "bytes": 4255,
+      "sha256": "c86cb6439e57071975ea3676ea0c67b129921cb626977b7cc577449d5055568c",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/form-concepts.md",
+      "index_mode": "100644",
+      "index_object": "e7f07d7f659fa1c7a13636e2ea982aba0341bc13",
+      "kind": "file",
+      "bytes": 29865,
+      "sha256": "035fccce0919b4ae214620a953a811017489ec462b3d516190a8c85ace636a55",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/form-icons.md",
+      "index_mode": "100644",
+      "index_object": "ae96d09dabaafd349fd9bd9537b3a8ed120c6ed9",
+      "kind": "file",
+      "bytes": 4944,
+      "sha256": "420133c1cac065857ce0c647dbb25d7e4856fba803ec8147481c21c924c01b26",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/layout.md",
+      "index_mode": "100644",
+      "index_object": "2863ca2e5081061fe33048725f708ec5592cc262",
+      "kind": "file",
+      "bytes": 7819,
+      "sha256": "bff90c7310b2a547bfcf299e77b27d8158eecbc0fc92d98def5645ced3202bb0",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/button-grid.md",
+      "index_mode": "100644",
+      "index_object": "bb87a00e337befac9bf01018514eeb73fa17d169",
+      "kind": "file",
+      "bytes": 6957,
+      "sha256": "f4b08f5061da475c7a09ab1dfa38548da8ace3ae3dab5bbd2ff43a852d7287bf",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/button.md",
+      "index_mode": "100644",
+      "index_object": "df5575145fd275e6d2451d5453e1df73d12aab52",
+      "kind": "file",
+      "bytes": 26744,
+      "sha256": "f82044a69ddb48050bbfff22e292680d8eaca91bb00cc7c619ef52f572ff1237",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/checkbox.md",
+      "index_mode": "100644",
+      "index_object": "dc8ad057b6de0ab4f174c3c4a845dbcf2b002938",
+      "kind": "file",
+      "bytes": 11902,
+      "sha256": "fcdb25d5c9a5e3520812ef3dca22f59392cfa71c49d6b920f2a72c8519850fbe",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/combo.md",
+      "index_mode": "100644",
+      "index_object": "c8bee25e42808d43566db735f00164a888f83fa2",
+      "kind": "file",
+      "bytes": 12541,
+      "sha256": "c7b5f92e2659d5749eac427dff4e57f524645aee715592d18f8096201481c380",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/dropdown.md",
+      "index_mode": "100644",
+      "index_object": "71f3fa768e14eeeb54d3bbe775850c61883acf8a",
+      "kind": "file",
+      "bytes": 21356,
+      "sha256": "d2566a8d2412e9883e52dedbf849473fd860d233fcf32bb49f6fe121a4ead4df",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/group-box.md",
+      "index_mode": "100644",
+      "index_object": "a994a986d7b060ba5fcb52790c37e23448470335",
+      "kind": "file",
+      "bytes": 5447,
+      "sha256": "d63ed9cd812eda375c65db3d06778fb51fefe6bca74e3f2d03a828457e663f18",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/input-interaction.md",
+      "index_mode": "100644",
+      "index_object": "f0c81e6e67a401893e1a2f12e79fe9839c34aa2f",
+      "kind": "file",
+      "bytes": 23303,
+      "sha256": "83a4727366eefdd113509eb3d31fabe42217c3086825d71de5bef5aae15339b0",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/input.md",
+      "index_mode": "100644",
+      "index_object": "239bd96baba0144a3e0dc67821f38dedf843e588",
+      "kind": "file",
+      "bytes": 51375,
+      "sha256": "0ae0d54fe11cb5110c8a623433f7be63d66d67648d2207ba8332896f70bdb94e",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/line.md",
+      "index_mode": "100644",
+      "index_object": "c56f47e3a975a9fab870f2f72bf57d64c83463c8",
+      "kind": "file",
+      "bytes": 2089,
+      "sha256": "25fcb035426c584468c5d631901b7d945464a4cb85a918caf5cbccac39fa2621",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/list.md",
+      "index_mode": "100644",
+      "index_object": "f6f9c859e9035b534e0a31a96ee621c130d202c6",
+      "kind": "file",
+      "bytes": 26836,
+      "sha256": "b3538e03ca2496ef4a17f8e10ccca262aad70ea1d47b684194b3790e43258162",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/listbox.md",
+      "index_mode": "100644",
+      "index_object": "fe47605db1ec0859789ee07888ffd29203dc439e",
+      "kind": "file",
+      "bytes": 13064,
+      "sha256": "a52a653270754cadb398e11e56fcce5977549cc7e6cb7e42249d89b3564bbe2e",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/oval.md",
+      "index_mode": "100644",
+      "index_object": "1569169846147aca42d5908409cfcf2dde212a65",
+      "kind": "file",
+      "bytes": 1997,
+      "sha256": "9a75981c34e80afaa094c2e0fa39db515ad105f01d04cf69c4a3182d19c7de66",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/picture-button.md",
+      "index_mode": "100644",
+      "index_object": "9c7d9644438b085958ea92901fdf90418455c1ef",
+      "kind": "file",
+      "bytes": 10137,
+      "sha256": "9ac15c1a24b9465da373c2b69fd192508e5d40f9456ebb9e6af945b697e2efa2",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/picture-input.md",
+      "index_mode": "100644",
+      "index_object": "936f31a6d1fd803f8016c505c49aad58c6897415",
+      "kind": "file",
+      "bytes": 10709,
+      "sha256": "0da0f0e9d8b44fd8fa7fece4ce92dff96c7dfb51af5c2cc881356c5d0169f10b",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/picture-popup.md",
+      "index_mode": "100644",
+      "index_object": "5a57d7133416e4e921a9f21b2579b4bb55495c00",
+      "kind": "file",
+      "bytes": 11435,
+      "sha256": "d1867ba76af815e0d6ff4602f466756565a30b87193ff31518fa5845bd7fffe4",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/picture.md",
+      "index_mode": "100644",
+      "index_object": "9a3da936f9aab86445b141cc8ad93e5f31d3ded6",
+      "kind": "file",
+      "bytes": 8926,
+      "sha256": "eed06eb21c0afdd548ae911ac3555594c13b3a66715e739b6402e5f5480f6d91",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/progress-indicator.md",
+      "index_mode": "100644",
+      "index_object": "22abd9c1b5678f160842eb5b5f6ae68461f0bdeb",
+      "kind": "file",
+      "bytes": 5239,
+      "sha256": "5570907bcffbf3809a925de9c83be64a3891b10fb302a15702309da53bfae41b",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/radio-button.md",
+      "index_mode": "100644",
+      "index_object": "13b1b28d8e97346685554a7541f550d0125e472d",
+      "kind": "file",
+      "bytes": 10890,
+      "sha256": "0af4e6688c2fbe271545b3291459e0e5393e70f5fc8b04d604ae37ddea9341e1",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/rectangle.md",
+      "index_mode": "100644",
+      "index_object": "be66ec1b25258f1af2fed05c92d97c66d44fc87e",
+      "kind": "file",
+      "bytes": 2319,
+      "sha256": "1154679878a41fe20d3447f9d4ef7c869851cec431b8f62f4dbae6085ef91e66",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/ruler.md",
+      "index_mode": "100644",
+      "index_object": "862a2b488d81697517a3e9240f11a16d010566d4",
+      "kind": "file",
+      "bytes": 8023,
+      "sha256": "129d8c409db36f7ab6e9c5c8c897cb1be97d6392704651079324a4b986039504",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/spinner.md",
+      "index_mode": "100644",
+      "index_object": "77d6b76b6c80740a98e62d9babebdcd7a1b0bb8c",
+      "kind": "file",
+      "bytes": 3045,
+      "sha256": "06d1cd95fa95ab52548057402b1ed0095000409a6ae9f6024fff5e55c198c242",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/splitter.md",
+      "index_mode": "100644",
+      "index_object": "2f834580d681cbbec9284cd2d95dafd6cc10b754",
+      "kind": "file",
+      "bytes": 9953,
+      "sha256": "bce84f6014bbd5244301b7d6b51b3bfba990cf53125216aedba9718aee8a4b3e",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/stepper.md",
+      "index_mode": "100644",
+      "index_object": "5af5c12482eb19d8173ee508fa036043f51c3eae",
+      "kind": "file",
+      "bytes": 4024,
+      "sha256": "db1ae143aa0d02e0926a9c230f24f19e578ae66c3922835706df2e7ccace8c83",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/subform.md",
+      "index_mode": "100644",
+      "index_object": "1e9e266f543a95600d227419431d29f38b15dc1a",
+      "kind": "file",
+      "bytes": 3455,
+      "sha256": "4d6c23cc3ada7f94f6e547bced7290caba3324ec25dbb949ac8d3afece027004",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/svg-rendering.md",
+      "index_mode": "100644",
+      "index_object": "4c574f4098f9a93ef5790a40c172e694566aee23",
+      "kind": "file",
+      "bytes": 10493,
+      "sha256": "d446fa13d712694b2dcf3911d505aaaa742e19f25063f332c0a5311fed3da2f9",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/tab.md",
+      "index_mode": "100644",
+      "index_object": "10005d30c6dbf673678573268eaef56d6ec48c54",
+      "kind": "file",
+      "bytes": 23064,
+      "sha256": "bda560a998138bcbeda551e90828ba2f749203c99802606655b1be402c6f8aec",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/text.md",
+      "index_mode": "100644",
+      "index_object": "9e4b1fcdb02f4ba592fb19b13858e656f99b8d37",
+      "kind": "file",
+      "bytes": 15373,
+      "sha256": "3e2de7199bb90beb19108a6eecd9e6963d5ba58b724ab7a2a90dfa032e78f905",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/objects/webArea.md",
+      "index_mode": "100644",
+      "index_object": "1c7cebfcf1c5d496b52c7253738881b32d6b5e40",
+      "kind": "file",
+      "bytes": 7901,
+      "sha256": "12e8455b34ff4efc0b131daa30055ee17d43051f71228bf794ace877e8ea26b1",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/printing.md",
+      "index_mode": "100644",
+      "index_object": "2cd6a0d321319a1e819965b69a706ecbbba06687",
+      "kind": "file",
+      "bytes": 4484,
+      "sha256": "56a0d74ccedd5401bacf45ad25496906a630a494eec1f81df115187f5fb75666",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/property-reference.md",
+      "index_mode": "100644",
+      "index_object": "3127a9764309266e5bb19b48584c763a691c24b4",
+      "kind": "file",
+      "bytes": 24543,
+      "sha256": "e9cf4efe816a69dd45e2fd2fe299fc25ec8ef836fd0ceed6e1ab3ad2894aa3f6",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/screenshot-rendering.md",
+      "index_mode": "100644",
+      "index_object": "4a85b2bd2dd9609c9e4443aa31ab015f45038ef1",
+      "kind": "file",
+      "bytes": 13887,
+      "sha256": "c678ab81b63f82f1dfa7fb9b649df45961c226f75c4aebba3e56fe3ea5ffe4a5",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/visual-assessment.md",
+      "index_mode": "100644",
+      "index_object": "6db04cda33f21aa0a9360d5902e47d99085061dc",
+      "kind": "file",
+      "bytes": 13424,
+      "sha256": "cd1b384e69b04d0a8d3acc26105cecc9822b43e5d14fcbfd7c03c0adc3532a47",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/scripts/check_documented_rules.py",
+      "index_mode": "100644",
+      "index_object": "2a84c0ec5e9131c346a2c15c760260c56e91b516",
+      "kind": "file",
+      "bytes": 4117,
+      "sha256": "3c176cecb49ecaefddbd1c205b58c178029f19c4983cb5755619579a889e8ef3",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/scripts/check_object_methods.py",
+      "index_mode": "100755",
+      "index_object": "16ed0003ce341f11c80ab795bc576baadd17b042",
+      "kind": "file",
+      "bytes": 2175,
+      "sha256": "a309672fd55983ab72292994a9028b740f57a0a19b9169d006eb3a5095f816ce",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/skills/4dform/scripts/fake_buttons.py",
+      "index_mode": "100644",
+      "index_object": "561c6e42f16bd3b2f7321acac0ecb9afb1f21658",
+      "kind": "file",
+      "bytes": 4468,
+      "sha256": "2aa528133f676d004885762d28fa4aaa174dec590c5941810e9a47c210cf0c17",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/scripts/form_audit.py",
+      "index_mode": "100644",
+      "index_object": "f8dca2c04afc9c038420985cd3b409c794ac16fb",
+      "kind": "file",
+      "bytes": 7228,
+      "sha256": "45a793e9e6ef78ad7a58a849c3ca41922d693cb520a122524ca7667eebfee6b2",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/scripts/form_layout_calc.py",
+      "index_mode": "100755",
+      "index_object": "669985b1d8415a4084d6a7e8383625257a5fce2f",
+      "kind": "file",
+      "bytes": 19277,
+      "sha256": "ab3e9560b980c6e00521264aac670e403c47e1cc906900b6abe897fa3dc7e0f9",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/skills/4dixf/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "5e954454b6f0b1f4f36a01ce57bcf57667094c32",
+      "kind": "file",
+      "bytes": 14064,
+      "sha256": "70be5c72a39855895a1fa50fd680d8110458e7e78f530ba4d62fd0526b5aae78",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dixf/references/ixf-to-4d.md",
+      "index_mode": "100644",
+      "index_object": "41b25daad2857a6458eb0e5f6239f02009bd630b",
+      "kind": "file",
+      "bytes": 6733,
+      "sha256": "cb73c9feb9976321278b64d42086022c880e34ff5a7e0e2c49b95ca6ee8dc3c8",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4djetdb/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "0c9661c7d9a9f6b60480f45fe485ec87ca0d0761",
+      "kind": "file",
+      "bytes": 9564,
+      "sha256": "dfc811a2e171d761c645ef6f5d5600378450b30378caea001c55c0814893c4ff",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4djetdb/references/access-to-4d.md",
+      "index_mode": "100644",
+      "index_object": "5fdeb9dba6d3a73ae691319b91010122c85190b0",
+      "kind": "file",
+      "bytes": 4854,
+      "sha256": "7e1d602427c47c4fc14925b309cfd257f9de69745aac0bb33ef3293a92f160dc",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlang/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "8896e26f99132529f3875a92fea6cb91fbd00819",
+      "kind": "file",
+      "bytes": 24992,
+      "sha256": "6c6f5b01f8faa1360c7e8076bfc231c6ed6629d572e231e4ca1434f624d4db9c",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlang/references/pitfalls.md",
+      "index_mode": "100644",
+      "index_object": "1c800987d7d633d13181bd39dbc7fabd14420db9",
+      "kind": "file",
+      "bytes": 96136,
+      "sha256": "07b2d6fb24f9f08c49df3f12715cabfbabf554bae10148fa677605330e056dbc",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "268094e13575fde4e03ac88ddeddc9a7c6c20d6b",
+      "kind": "file",
+      "bytes": 22444,
+      "sha256": "f6cc858db822dedf520f46fbab918492e56e8ea0f477732157fbbd319357a94d",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/references/data-text-migration.md",
+      "index_mode": "100644",
+      "index_object": "09d83ce7b27a94ed0250bed338a7bae8adbc2dd5",
+      "kind": "file",
+      "bytes": 2235,
+      "sha256": "6e3723b77275580f0ff20193e8085b7f0cc98decd2032a0d8324a1bf79dd005f",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/references/japanese.md",
+      "index_mode": "100644",
+      "index_object": "26d0c2fd6ee99eddbf2263e36ead81e59ed22fb6",
+      "kind": "file",
+      "bytes": 2078,
+      "sha256": "9a9f60ea05495a27cbb0c1054e6276893438bf566e3f08b9bf573b0e0f138ab9",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/references/language-attributes.md",
+      "index_mode": "100644",
+      "index_object": "7ac990b53bd9842d0cfcf4d87d92c794de5db669",
+      "kind": "file",
+      "bytes": 2195,
+      "sha256": "2203a282dd09ba2db809eb8097c840b81407e236f1828ec2838474d6a8fdfe74",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/references/stored-enumerations.md",
+      "index_mode": "100644",
+      "index_object": "31f875693b6a65d653aa43efa3b78c560961fb37",
+      "kind": "file",
+      "bytes": 2929,
+      "sha256": "8fd9c88088b724777566e355d307ad559c13d25c917e5b705b4b2c86dbce33b4",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/references/web-pages.md",
+      "index_mode": "100644",
+      "index_object": "fab164bad8aa91cfa066b33c092e35ba1ca5a312",
+      "kind": "file",
+      "bytes": 3176,
+      "sha256": "8450c208a9d79e1c25d89e3970c80249bf99047d6b76e0676e8bc225a4c23c45",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/references/what-to-localise.md",
+      "index_mode": "100644",
+      "index_object": "78c9861a05e8335d31ae0043d2cc03ed6ff34824",
+      "kind": "file",
+      "bytes": 2359,
+      "sha256": "760039be74c5640065f527f59192008f07ddb1331be8f4c8eecf96c8b77270ca",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/scripts/localise_form_json.py",
+      "index_mode": "100755",
+      "index_object": "d67948a40ebfe19f8083b9685daec069056a075e",
+      "kind": "file",
+      "bytes": 3235,
+      "sha256": "f1f8bd318b2e0c0f4f138d7327d1931d3fa65b04a07738cedd947c4d08711f6c",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/scripts/xliff_check.py",
+      "index_mode": "100644",
+      "index_object": "4ab3f3f783d585bb938bd2c1bdd4e46e95756da6",
+      "kind": "file",
+      "bytes": 4858,
+      "sha256": "950dedc026086a25c1f60972d903d300fe9bf54bee860704fa5884ca3c96a8d9",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlocalise/scripts/xliff_pair.py",
+      "index_mode": "100755",
+      "index_object": "4722ac89ce06dea81f02806346676dea630e5a11",
+      "kind": "file",
+      "bytes": 3307,
+      "sha256": "827190a6f64fd2053161a2b4cc8a8b96d1230a9583772a49ac7be7130d364577",
+      "executable": true
+    },
+    {
+      "path": "4d-skills/skills/4dlsp/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "75df7cd7b61c2450753502cc7b12f8c2773ad073",
+      "kind": "file",
+      "bytes": 42249,
+      "sha256": "bb5a3fd793e29a087e215a9a95720a21411a11105a746434e08be437bf9ae971",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlsp/references/host-mcp.md",
+      "index_mode": "100644",
+      "index_object": "6d05bdbfae7819b3fefa5529b3dff400380cb65a",
+      "kind": "file",
+      "bytes": 1058,
+      "sha256": "23e8bd7d919e4f359843f61f4c28582bcb6230688e63add7ffad53dcf828c77c",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dmandatory/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "7d37f835aa6aa4dbf693eac7df267e6b0778b3ab",
+      "kind": "file",
+      "bytes": 12641,
+      "sha256": "ea10151555a5ce89f01cd12aa70c3f2bb56d13ebb75c2117a886298d9946115f",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dmethods/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "bbe41e893c397e2a7b05bba30d1ac3f06132cfdb",
+      "kind": "file",
+      "bytes": 13818,
+      "sha256": "5bd0ea6be63ca0a33cee708a1105d7f319d04c4c00093a614895fb5d0f421983",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dmissingpicture/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "dfb2420996333464f0216e1f06d0817e671eef9a",
+      "kind": "file",
+      "bytes": 5805,
+      "sha256": "6966102f3bd272df9ee7ab091c217fdf1c1b6a1c95b4d7e723a2039666549be9",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dmodernise/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "a2d05ca04bae6451d19de4409719430bbfebee80",
+      "kind": "file",
+      "bytes": 2481,
+      "sha256": "c7bad2990d8f044f0ed9151cc277b561d0c35774a8e94b9877e90c32f0e67a50",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dmodernise/references/declarations.md",
+      "index_mode": "100644",
+      "index_object": "4a9a41414af31a59a78042e5950779efe05ae6b7",
+      "kind": "file",
+      "bytes": 16998,
+      "sha256": "def1f194fce930612e5d67cd85da463eeda37ac000d97cc7579dd0c48092f14b",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dmodernise/references/deprecated-commands.md",
+      "index_mode": "100644",
+      "index_object": "d4ac78de7b25ee147776623ca3cddb55bde1d168",
+      "kind": "file",
+      "bytes": 9078,
+      "sha256": "bef75569c91bf13a456540c0f045806c2fd3a83d589601f2527110ab9e3bfab3",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dorda/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "46c07cc71d69f7d4426b9d6c21a2b7b4814517f0",
+      "kind": "file",
+      "bytes": 18556,
+      "sha256": "df5410da5f1651dbef8de6815c03d316fbf739f842eade9ce8999a4cbd090342",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dorda/references/queries.md",
+      "index_mode": "100644",
+      "index_object": "ea3ea4d7199a53d56e6eb9b1f12865f4c52551e2",
+      "kind": "file",
+      "bytes": 8610,
+      "sha256": "d9e4228c63d757912bc111839b677538b0acbbf309fa3c83d0946aea1b101a9c",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dparadox/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "6dee49ce6ae45c31b22754a58c776571df467382",
+      "kind": "file",
+      "bytes": 14025,
+      "sha256": "63a3f64d718be0276fec9575bd39551587d81e4d25b6d3b2fc528a688e0e1043",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dparadox/references/paradox-to-4d.md",
+      "index_mode": "100644",
+      "index_object": "bc9d44cbc1d1cd76e2fd4f25c3e3768db344d5cd",
+      "kind": "file",
+      "bytes": 6409,
+      "sha256": "3f0a05bad70383c8344046f79583d3c336371caa4670f418c70b2720cdd9ab06",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dplugin/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "2324e6a20e02d2739b54194e92d00245cd37e641",
+      "kind": "file",
+      "bytes": 9240,
+      "sha256": "91eeff631770640ce109a62bd0e349f1c45b0ce73aaa5b160e9f9cb4cf6de230",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dproject/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "9de28890a44748472b1900a914336b71a0daa7ef",
+      "kind": "file",
+      "bytes": 16132,
+      "sha256": "e6aff529ad2f2bdae87bf43d633916b7d015e95bb091bad25faaf8d99adda539",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dproject/references/component-releases.md",
+      "index_mode": "100644",
+      "index_object": "25d391316056b5e6aaea3e1d0e17c2947b24ec3b",
+      "kind": "file",
+      "bytes": 6087,
+      "sha256": "4c68f2f1d1c932b6180410a410bd5ed94636f47c855b614277925ef656149c93",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dproject/references/dependencies.md",
+      "index_mode": "100644",
+      "index_object": "801359f9b0bb447b4462064611fcb59698f256a5",
+      "kind": "file",
+      "bytes": 2938,
+      "sha256": "ecd88c3c964ba85dacda1115c09cd0ddf54ddffbb38992517cc263a5ec35a3e3",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dproject/references/hosted-ci-failures.md",
+      "index_mode": "100644",
+      "index_object": "46c0a86d7c9d4507d64959978223d421972cdac2",
+      "kind": "file",
+      "bytes": 12967,
+      "sha256": "f4825238229a4adffdd31884dd3306392e8010b88d8d0a0fb18c83e717e4b55a",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dproject/references/layout.md",
+      "index_mode": "100644",
+      "index_object": "fb8bcca8108d4571ec0427d43c730c98621aa495",
+      "kind": "file",
+      "bytes": 7410,
+      "sha256": "7f7e0dcb10588b8f2db4738a45d0239ea09c2811754d4e7e6748d7a0c75470ac",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dproject/references/menus.md",
+      "index_mode": "100644",
+      "index_object": "881a7fcc11393bb36a81c72291fa8dcf3532d10f",
+      "kind": "file",
+      "bytes": 7109,
+      "sha256": "d5c921fe8be2223d60712cec93c987dc23eb990a02b792c3b869fb4eb264a7bd",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dscrollablearea/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "6b6d8a6f5e6047033d322662a447e9e0f6737994",
+      "kind": "file",
+      "bytes": 4573,
+      "sha256": "c7c680671612184e317c17273b8b77c1bbaf8c4e87135c7be895b3810fdd49ce",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dscrollablearea/THIRD_PARTY_LICENSE",
+      "index_mode": "100644",
+      "index_object": "c31c0a685bf059f89aeb7615951ec750e6b87d94",
+      "kind": "file",
+      "bytes": 1071,
+      "sha256": "43e08c95cb29e37aa36a0952bc7b2220f6bd47f649673f83375ab6b7b53b4583",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dscrollablearea/scripts/merge_scrollable_area.py",
+      "index_mode": "100644",
+      "index_object": "54db744aaf1b4c08c443a5edfa9dbef540a40e1f",
+      "kind": "file",
+      "bytes": 14156,
+      "sha256": "3a822fa215917ab5168c575df362b3b8789816a3fbfe2065c482b79fd352c4f5",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dscrollablearea/tests/test_merge_scrollable_area.py",
+      "index_mode": "100644",
+      "index_object": "f308d36a749942d6400279e8ce18a233d4c0bc50",
+      "kind": "file",
+      "bytes": 8725,
+      "sha256": "db3d08cc4f92f7c0a5b6313786abf6bcc6396b5a7dc8caa718a9dd43b2b503e2",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dsettings/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "96b16bec45fec5e3e7dc2aa16f6191a6faaeb5cf",
+      "kind": "file",
+      "bytes": 1161,
+      "sha256": "926acbf15753ba7acecff3ffdd312687ab45f4f5e3e8ac8bb9c4c59c3391c516",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dsqlite/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "dbc1a23bc8d4e789f449a0da4b58375219c379f3",
+      "kind": "file",
+      "bytes": 17330,
+      "sha256": "0e5feeceb4f2eec52fd60716a323369357018302422ab3ff6e31215125bfe7e0",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dsqlite/references/sqlite-to-4d.md",
+      "index_mode": "100644",
+      "index_object": "f48fa1c877611d57807b44acd9f1098b1f868e3b",
+      "kind": "file",
+      "bytes": 8166,
+      "sha256": "eeb5dec384b28036449d2cc7ac97c31a9c1a2f227368bb04cb40e4b4c424f424",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dstartup/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "0bce0b0961a783d4a13811db07ac0a1832fab0af",
+      "kind": "file",
+      "bytes": 3813,
+      "sha256": "dc3f83792932a94976a0a19fc5ef644dbbc4bc067a130be94be1d713dc755004",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dtools/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "2b7806da3c465933eb265289d047b71b389d2643",
+      "kind": "file",
+      "bytes": 33013,
+      "sha256": "91dcf901f0429d544c599cb409eec5d7b8f645e7ba517d2c041593081a7aee5c",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dtools/scripts/provision_fourdform.py",
+      "index_mode": "100644",
+      "index_object": "c903f3412530ea71957e06bc7224f4616b84a2cf",
+      "kind": "file",
+      "bytes": 14210,
+      "sha256": "d6061d617545f7c85cf2b9e8173cc0b485e6fde0030214ac37c33d14da849b3a",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dtools/scripts/release.json",
+      "index_mode": "100644",
+      "index_object": "ea6101869b4302e31398268b06ac7b5aad76e74d",
+      "kind": "file",
+      "bytes": 997,
+      "sha256": "a9f36b434b2dec9eac6858db5fce7a7be83385d5e5951965069841dfda31846b",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dtps/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "8a27f673eab8b8c8eb9637f6612c82e533252437",
+      "kind": "file",
+      "bytes": 12224,
+      "sha256": "86a4aed1eff2d76dff4beb0b21d2eab810e4936ef788186a3bd3d462dd653d9c",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dtps/references/clarion-to-4d.md",
+      "index_mode": "100644",
+      "index_object": "e1b315352f5fca081b29a0ede8245183fb59a656",
+      "kind": "file",
+      "bytes": 7479,
+      "sha256": "83ebb9313fa429557479e2932daa92171674db03337748da2640e5fdd86eb739",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "b0f4a5ad0af91d75e30c6a1612800c107132bceb",
+      "kind": "file",
+      "bytes": 7026,
+      "sha256": "027d6f10ece8f9150f06a1701a96bf93b29fddbb395a6da20ab9208b01a68863",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/references/agent-prompt.md",
+      "index_mode": "100644",
+      "index_object": "8ed42991f22e34bc80bfef0ded6a21a50b48b7db",
+      "kind": "file",
+      "bytes": 17128,
+      "sha256": "bb195d205c3c608cdac2b67ceacd10b51d5b5a58389a602a14109f412656c660",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/references/business-briefs.md",
+      "index_mode": "100644",
+      "index_object": "2788e7bd9809deea8ebaf17ee9f3d40ffb1937c8",
+      "kind": "file",
+      "bytes": 9053,
+      "sha256": "ea0daa800d354cb30a680883751ea766d96443ed620fb7b957580deab9b8885a",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/references/command-cookbook.md",
+      "index_mode": "100644",
+      "index_object": "5d401c05b53a4eb988040511bc0a99178ec865fe",
+      "kind": "file",
+      "bytes": 2370,
+      "sha256": "cd9681577d1dc043bad0c850ad2105d1590d64b1bc81079bbf1c031c56fde11a",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/references/evidence-naming.md",
+      "index_mode": "100644",
+      "index_object": "1ab5e1fe5c3fb8600cf503e13d656f405842f912",
+      "kind": "file",
+      "bytes": 1988,
+      "sha256": "c6b7c4e9f38d05921676836c13394daf5c5f41070802704622cb2c1889839fae",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/references/execution-checklist.md",
+      "index_mode": "100644",
+      "index_object": "8c5e0c9f978c2288197f74c85542b190abfc91c2",
+      "kind": "file",
+      "bytes": 4678,
+      "sha256": "c0cd4d50bea78c7e4774a2ee2a44b6e67e3eaf2eb30e4510ba5e0b867942c3aa",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/references/learning-and-feedback.md",
+      "index_mode": "100644",
+      "index_object": "ca0faa48f127e56e6cf3dd96fd1dad61ed24e801",
+      "kind": "file",
+      "bytes": 8381,
+      "sha256": "b126127e3539f4549790e9ef5fff3921a48262277c498285971249419b4497fc",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/references/organizer-playbook.md",
+      "index_mode": "100644",
+      "index_object": "d7feb6fc0d59eb45b0ece0f6a92451bba68cad36",
+      "kind": "file",
+      "bytes": 5421,
+      "sha256": "6af39d75b65783f3184f881cf6bdc85f5442ec18ae7b8ecbfe884dc9b4ea9671",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/references/validation-harness.md",
+      "index_mode": "100644",
+      "index_object": "5b6c62c3a07fc07d5a7caecaafbde4f77fdb0d29",
+      "kind": "file",
+      "bytes": 3312,
+      "sha256": "799b76dfc085e574e3443b3f0cc90e2cace459925294bff0e38d9dbb6d2e5f73",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/references/worked-example.md",
+      "index_mode": "100644",
+      "index_object": "79b5446774de894e5b55ac17dcc04d155053f5ce",
+      "kind": "file",
+      "bytes": 2688,
+      "sha256": "d0bed15dfcae3354b095f56117c426b736508f295033332e7984b01c390f902a",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/create-new-application-from-brief/scripts/validation_harness.py",
+      "index_mode": "100644",
+      "index_object": "995bbc856e81a2d4a296156e01686d7f017fe06e",
+      "kind": "file",
+      "bytes": 7772,
+      "sha256": "0c1da268e783f75a4d5bbdca54cf41efd7919f3732473daf8aebb43f3fb38eb7",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-data-distribution/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "6fccbff60efe63bffe2ddba2affdc02171f90d43",
+      "kind": "file",
+      "bytes": 3113,
+      "sha256": "5861b7869b5bbe458677f6b8469889fdcba1c436dfef5f24e65541ec52d80393",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-feature-comparison/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "cb902361e9420668059fba839da7332a1c01bc21",
+      "kind": "file",
+      "bytes": 4904,
+      "sha256": "8b903dc0b25e656da6253c0486bc97a1f61e4e9c3081176dcd106d7b4f0847d1",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-hdi/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "e0ee4ceb196742bc04e63935e5e28c6a22261009",
+      "kind": "file",
+      "bytes": 8439,
+      "sha256": "b2a94af152baaf3c06ea8d4aba01b88bbc29b7c8571fa9290131b519dd701843",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-launcher/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "5a22c8da4ae06c0a15ad2b91ff5ff1ef0c9bbdb9",
+      "kind": "file",
+      "bytes": 5847,
+      "sha256": "16c6b58b672aaeb53a47ec0216e0e6d001521fa21d3934f72d4a73c08de1af84",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-localise/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "6bda898ed9a3e021ad6cf07c3f01cf54ea71055f",
+      "kind": "file",
+      "bytes": 3618,
+      "sha256": "42fbaed3834c5990694d28b0d99a3abf37ae1038cbc3d6c85546465591420cd6",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-localise/references/browser-localisation.md",
+      "index_mode": "100644",
+      "index_object": "9fc104ac0b0a969dc1d8e4a1519a6e3c228ad432",
+      "kind": "file",
+      "bytes": 2729,
+      "sha256": "aaf45c919483bfc34a0a96516dacce99aa516cfb8554f22710754d2867faaeb4",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-presentation/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "175cce81908121c7902f82e60b7caec0467aac50",
+      "kind": "file",
+      "bytes": 4138,
+      "sha256": "79dae10581945ae5a0b2ee5b6bb246829ac32c6e865a5cf9f547601b0f4422fc",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-sample-data/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "7532562b7e4d576ca7e88b16c56dfdcc17249261",
+      "kind": "file",
+      "bytes": 4945,
+      "sha256": "9ae4b9496434c5ddcff8f0fab0f3a8241947889e85ec663358db0b00a74671c2",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-shareable-repo/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "b1ac021f1b7b644554b6aa3fa6eea6b666720209",
+      "kind": "file",
+      "bytes": 8411,
+      "sha256": "c5a93d90d182b8bdd24a4dfb0359bc607488c9cc1ab2a375f31abcb3b5def5fa",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-shareable-repo/references/readme.md",
+      "index_mode": "100644",
+      "index_object": "5bf473e3b551c9100e753a0ad4252ba624e21636",
+      "kind": "file",
+      "bytes": 3770,
+      "sha256": "cf04bf1896cb5470e584c462a231e0bd8154084cd14211c2a4212fce77e2bb52",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-shareable-repo/references/template-baseline.md",
+      "index_mode": "100644",
+      "index_object": "e4c003ef9a41dbd7ab7ba806dc153ed5830b7638",
+      "kind": "file",
+      "bytes": 827,
+      "sha256": "ebaad63dffa2789fff196c75ed190ab34b23db3e61425033746e6ab90ab3672e",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-shareable-repo/references/web-companions.md",
+      "index_mode": "100644",
+      "index_object": "ef6bd43c2e1bc0cddeb5c2f855124ac7f5b5f31c",
+      "kind": "file",
+      "bytes": 3758,
+      "sha256": "ddece30e7e564449eac49e441da1c2006cee09a26084a51780afcb6064d0233d",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-shareable-repo/references/workflows.md",
+      "index_mode": "100644",
+      "index_object": "27e7237e621d79ac63db1cd12eb47c8d07521da8",
+      "kind": "file",
+      "bytes": 3009,
+      "sha256": "ee7d28c5fc0bf5f7affbd2a9e4d35cd79d91d5d8850f8605ffb5cf641429dbef",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/demo-vector-search/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "d92166a7f8c5e71d223dc36f2358bc3c03eb7f97",
+      "kind": "file",
+      "bytes": 3235,
+      "sha256": "805404c99deef89969414a36f0ac9fc218354f56d38bb7ea92011dcd601aca72",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/polish-ui-pass/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "51f607c1a9f567f2446f146453e75983e818f50e",
+      "kind": "file",
+      "bytes": 5825,
+      "sha256": "61430635763c586d1101be66b3a57723b1f7d33d2a44914f3b2844d84bbadfc1",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/technote-apply-glossary/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "d83a6314c84585e91fc7f8fb60f697bfc7d53a8d",
+      "kind": "file",
+      "bytes": 1510,
+      "sha256": "3928819db00aeaf8a86094ede032f4ebc82eb53b612da87d5e4e6b4cbea344c5",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/technote-localise-4d-project/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "20b7f0ab23746851903ee1a2d64d88c1505da8d1",
+      "kind": "file",
+      "bytes": 3599,
+      "sha256": "d3be2280f8fa47b8297958670633dc40620abe69686e27105ea05048953ff123",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/technote-localise-demo-data/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "8c2238c40c7be300ad52e373bd2a646860dbd143",
+      "kind": "file",
+      "bytes": 4444,
+      "sha256": "4e0ecfb32dd31a7497af7406ca6fe723d1701db50ed4e0d93e2922a0bae873aa",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/technote-localise-screenshots/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "cf0a47fb87deca6bb02c0f59930f8650ad07f1c4",
+      "kind": "file",
+      "bytes": 12915,
+      "sha256": "e7d1cae5bed769a52e26ce6303bf286214011f0bdf00cf9f4bcd1c8f625c6e50",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/technote-release/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "3594f894f2191df4ba9d8e2c3f46f6f92b3a3cb9",
+      "kind": "file",
+      "bytes": 3382,
+      "sha256": "e5194b124e9ee0c366988e58ffcf672a307df98981320e11657d79ac9c39bbc5",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/technote-review-figures/SKILL.md",
+      "index_mode": "100644",
+      "index_object": "872922d868aedfa3d90e7399c9e375db424e3773",
+      "kind": "file",
+      "bytes": 3200,
+      "sha256": "5855e85e695ecb9fd72435f9a185c0198711bc582e18847168f468d67d8bd8c8",
+      "executable": false
+    },
+    {
+      "path": "LICENSE",
+      "index_mode": "100644",
+      "index_object": "7b5d002e3feecf3b0adcd0ff0fdfbffb13f88255",
+      "kind": "file",
+      "bytes": 1071,
+      "sha256": "74110a72fb9d7bb20f4520b106efc35842d75ab5c6d6c1d73574e55790547245",
+      "executable": false
+    },
+    {
+      "path": "Project/DropdownExamples.4DProject",
+      "index_mode": "100644",
+      "index_object": "8095053bdecbc0368797e8f0dc341574483544a6",
+      "kind": "file",
+      "bytes": 61,
+      "sha256": "a230966327bcb634e8ceac78ea7bf1dcef06a8b787b313dde83ee8e8a336d79f",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/Forms/DropdownExamples/ObjectMethods/btnGetArray.4dm",
+      "index_mode": "100644",
+      "index_object": "f25568814842c5980a27bb3284eb7b70af97e156",
+      "kind": "file",
+      "bytes": 405,
+      "sha256": "8fda4bc0e5858a5f6b81acb17934414567ed25fe0fe2f1260725ae2de9825f50",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/Forms/DropdownExamples/ObjectMethods/btnGetList.4dm",
+      "index_mode": "100644",
+      "index_object": "0c3ab46f0c45fe9ae990883036ccd0ba3bec2e4a",
+      "kind": "file",
+      "bytes": 349,
+      "sha256": "40ae576c95886bd21d77ff3702cfdd3879661c9b12e8c77babdff0364025d806",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/Forms/DropdownExamples/ObjectMethods/btnGetObject.4dm",
+      "index_mode": "100644",
+      "index_object": "799a5889eac99823930443673d2d021cf338d394",
+      "kind": "file",
+      "bytes": 426,
+      "sha256": "08fcf6d99997958b62a96bae41341d6e37e3ec56125f0709460f65fe756d17c6",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/Forms/DropdownExamples/ObjectMethods/dropArray.4dm",
+      "index_mode": "100644",
+      "index_object": "e21eb319f3238a077bea8cfa40ee55b7f4a73983",
+      "kind": "file",
+      "bytes": 473,
+      "sha256": "1517fdd1ba1299d913126966f7aea1fd909eaafae5949db3cec12fff2a0bdca8",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/Forms/DropdownExamples/ObjectMethods/dropList.4dm",
+      "index_mode": "100644",
+      "index_object": "141b866eebfc81eb3a0b245d460d700716baa1f7",
+      "kind": "file",
+      "bytes": 418,
+      "sha256": "2c2f52050dcb93a3498eeb6d5c95012f677e526932ed18c018bd11e141c618b8",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/Forms/DropdownExamples/ObjectMethods/dropObject.4dm",
+      "index_mode": "100644",
+      "index_object": "08cb55d012010de9f7fd6750863dd8b0d24fa8f6",
+      "kind": "file",
+      "bytes": 487,
+      "sha256": "5a52a298f37199eba48676506a0d84db40c2fc07ecaee3a08c02da3604be3737",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/Forms/DropdownExamples/form.4DForm",
+      "index_mode": "100644",
+      "index_object": "1cfd6035d25aaf210213b20e89dc0ffabf2f40c8",
+      "kind": "file",
+      "bytes": 6157,
+      "sha256": "5310023e277ddb4ba79f5bdeb2d9dd659d34aa2dcd46f9ff062dff65fd6b8b7a",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/Forms/DropdownExamples/method.4dm",
+      "index_mode": "100644",
+      "index_object": "8b64688a6e33b6da3f275e2d3980d7ce21a2bdda",
+      "kind": "file",
+      "bytes": 2075,
+      "sha256": "60dc0c4cf6ec8c0067274b7d8777211b2b24fd7f13dfb9eead9d22cec15fe1a5",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/Methods/SHOW_DROPDOWN_EXAMPLES.4dm",
+      "index_mode": "100644",
+      "index_object": "907d7af7e93e9934e649b961f4e8097cd5f6b715",
+      "kind": "file",
+      "bytes": 223,
+      "sha256": "00d3f459c8d62dcbba678170e11571d5286466c5b082987c8e839ac6c8565221",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/folders.json",
+      "index_mode": "100644",
+      "index_object": "ac09dfbab756e5c0a88c245e7e3364dce342c9b3",
+      "kind": "file",
+      "bytes": 276,
+      "sha256": "581fad3a10557655b5cc2a6c03402735737c8d1870bc7f862d85e28e316f82f7",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/menus.json",
+      "index_mode": "100644",
+      "index_object": "bd25da5531e8f5f91c5317543089fcac50914124",
+      "kind": "file",
+      "bytes": 1489,
+      "sha256": "fff3853d4442c4e01cf8257f531d06daf5cd7ae744844339d2ed7726c08e86a4",
+      "executable": false
+    },
+    {
+      "path": "Project/Sources/roles.json",
+      "index_mode": "100644",
+      "index_object": "1184701b4e75fedb60532e45e9b038b1b9620596",
+      "kind": "file",
+      "bytes": 339,
+      "sha256": "9e47c860e5e714742a273735fe1f3e396b7e0bdae50660e15dd37f738bebb79f",
+      "executable": false
+    },
+    {
+      "path": "README.md",
+      "index_mode": "100644",
+      "index_object": "0646fa779f6f82e4407959cec82e7a21a726f10c",
+      "kind": "file",
+      "bytes": 25663,
+      "sha256": "96dd5a8bbed1c100b081f48c1510538796c1c8ae0f8df22b579d34a9c737a38d",
+      "executable": false
+    },
+    {
+      "path": "VERSION",
+      "index_mode": "100644",
+      "index_object": "0e24a92ffa1ffd7aafabe715b03c964cb7661632",
+      "kind": "file",
+      "bytes": 7,
+      "sha256": "0a6c8dc4148eed841498d2c2be544947a62f8f50c381b2e64bcd7ce40461cf34",
+      "executable": false
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "index_mode": "100644",
+      "index_object": "17046237fad31da10a6e1c394389306f6a54cbee",
+      "kind": "file",
+      "bytes": 2990,
+      "sha256": "7552929e9045f94634ef1d10152f812e500b153bcfb974ef8c52a49e204995ce",
+      "executable": false
+    },
+    {
+      "path": "docs/BASELINE.md",
+      "index_mode": "100644",
+      "index_object": "e4ca903a72bbcb86193ee0bd62ecda8f16b5bd44",
+      "kind": "file",
+      "bytes": 1759,
+      "sha256": "05731dc21018b04033ab6248b5970dfe1cbf141513948215aa8539f7ab24cb14",
+      "executable": false
+    },
+    {
+      "path": "docs/BENCHMARK.md",
+      "index_mode": "100644",
+      "index_object": "8edce9f45c9616c92fb6b64cd735944c036b7c0b",
+      "kind": "file",
+      "bytes": 2002,
+      "sha256": "65474a482da873c049226aa453fcd4cb969a8cb4b528a40e472c90e699cccf6e",
+      "executable": false
+    },
+    {
+      "path": "docs/FINAL_REPORT.md",
+      "index_mode": "100644",
+      "index_object": "8631d141f4d7af7e2d31b31ddbe459c06c633c2d",
+      "kind": "file",
+      "bytes": 12282,
+      "sha256": "e63d7cbed84bf01abb31878659e781c8a779d0b8dc47ef049a7ee90b43bba133",
+      "executable": false
+    },
+    {
+      "path": "docs/INVENTORY.json",
+      "index_mode": "100644",
+      "kind": "generated-inventory"
+    },
+    {
+      "path": "docs/MIGRATION.md",
+      "index_mode": "100644",
+      "index_object": "520343f826c58c2ba36dcb9c026f35f5d77964f4",
+      "kind": "file",
+      "bytes": 2513,
+      "sha256": "251859c49683b576b6d76c1fb2e08a654545863aaabbf5168f2b40d1f1523e0b",
+      "executable": false
+    },
+    {
+      "path": "docs/TOKEN_REPORT.md",
+      "index_mode": "100644",
+      "index_object": "351167f6689d492eba3b05bd416183fa6d62dd16",
+      "kind": "file",
+      "bytes": 2360,
+      "sha256": "b7dec4cdfc8edb31bcadee5157d6b9ba6dfc8860106b4eb607bedf791377af0c",
+      "executable": false
+    },
+    {
+      "path": "docs/rule-ledger.csv",
+      "index_mode": "100644",
+      "index_object": "c896fac0e9af3f086bae415be8dafb1907e2146c",
+      "kind": "file",
+      "bytes": 17977,
+      "sha256": "c55e3acee79badd1d548ca62211c9a1c47ffcd14c6e0d9a1fd78bcd6aec4984a",
+      "executable": false
+    },
+    {
+      "path": "vendor/4d-catalog-diagram",
+      "index_mode": "160000",
+      "index_object": "048ee741dd81a064d5ffd1f5abbdd0d4f877b39a",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/4d-form",
+      "index_mode": "160000",
+      "index_object": "ba7ac4f9b98977ff37693ae01385b75ca93ebdd7",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/4d-language-classic",
+      "index_mode": "160000",
+      "index_object": "f938e64321c3b12eb5d5a6a3d30be313c4b22e1f",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/4d-language-oop",
+      "index_mode": "160000",
+      "index_object": "5debdb009bb43ffd520ad1b7f81201ab86056e18",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/boon",
+      "index_mode": "160000",
+      "index_object": "b487e6a75097d8719b185486269c8723f0176ed7",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/dbf2json/.gitignore",
+      "index_mode": "100644",
+      "index_object": "b83d22266ac8aa2f8df2edef68082c789727841d",
+      "kind": "file",
+      "bytes": 9,
+      "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/Cargo.lock",
+      "index_mode": "100644",
+      "index_object": "0e78df22c335b52120688afa2ae8e0a89bf1d758",
+      "kind": "file",
+      "bytes": 9916,
+      "sha256": "62ea1a91207f7c4c53b2a5a07ecdee181e92accf85a117814ebc949060bf9fac",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/Cargo.toml",
+      "index_mode": "100644",
+      "index_object": "f980dabc70d1f766e0aecdd4b5cfd4aebe8b3f13",
+      "kind": "file",
+      "bytes": 665,
+      "sha256": "7571bf936d6a8be37e54d71fbd263489e77690295b5770299792c5107b4ca8d6",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/LICENSE",
+      "index_mode": "100644",
+      "index_object": "7b5d002e3feecf3b0adcd0ff0fdfbffb13f88255",
+      "kind": "file",
+      "bytes": 1071,
+      "sha256": "74110a72fb9d7bb20f4520b106efc35842d75ab5c6d6c1d73574e55790547245",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/README.md",
+      "index_mode": "100644",
+      "index_object": "27505177c6e09185c504225f0c3ac2ce31e0c3e3",
+      "kind": "file",
+      "bytes": 2744,
+      "sha256": "6ea546f49e9722cb48fc18162fc0217eaa77fc274a1c66d75d67c3d4debef59b",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/src/dbc.rs",
+      "index_mode": "100644",
+      "index_object": "13925f3b7a45c467ecab8de0503d63a0c9f30c86",
+      "kind": "file",
+      "bytes": 13740,
+      "sha256": "a11b1e1bce41ac3576d437890eaceb1648e61c510540e25dcc986268597f371d",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/src/encoding.rs",
+      "index_mode": "100644",
+      "index_object": "bead6c9c22fe74c53a79013142f6fa0c25e8435c",
+      "kind": "file",
+      "bytes": 6526,
+      "sha256": "7c5f25a5adb1b916829e346ff979d0f05c44e1778dc0662b50f56168340eb22e",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/src/header.rs",
+      "index_mode": "100644",
+      "index_object": "ad1facd1c8f58463a96df649f054db7405e6e712",
+      "kind": "file",
+      "bytes": 13095,
+      "sha256": "d6a17ba852a83d7b3988b329d2a35a6c90db6f6e1bbf0ed438fc409eb3eff1c6",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/src/index.rs",
+      "index_mode": "100644",
+      "index_object": "2a776d7538da6e55b761114826e4a6d2828e3f93",
+      "kind": "file",
+      "bytes": 11126,
+      "sha256": "dda42025f790ab0b938b8e350fb3abe731dd702319f01593900b37f70b1a7cc1",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/src/main.rs",
+      "index_mode": "100644",
+      "index_object": "cf6697ddd2ca589d8f71e59e10bc762fbea32f72",
+      "kind": "file",
+      "bytes": 10438,
+      "sha256": "60315ae9fdf2d4f4d08aa8bc0e15f99ad6676deb20900d5b8d2798a3241cfc48",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/src/memo.rs",
+      "index_mode": "100644",
+      "index_object": "7216065f7ac60e2d3aa12863092703487e1ca72b",
+      "kind": "file",
+      "bytes": 5640,
+      "sha256": "78f47c84c3088041e0d681b3c0307adc94ee903fda9b1178c06705f53776b99c",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/src/output.rs",
+      "index_mode": "100644",
+      "index_object": "6cc88698a8c68c96ceddf3f979c26cc5282458cc",
+      "kind": "file",
+      "bytes": 14260,
+      "sha256": "c82ff1807e0839a075ab5c4bc3e7f2657e2d6573bccc81cf072618af4ecfaad7",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/src/table.rs",
+      "index_mode": "100644",
+      "index_object": "f351ebe8ef94b53dad379f64b1e9268b4e2f50ac",
+      "kind": "file",
+      "bytes": 26148,
+      "sha256": "610c9b14f45bc02dd877522c0f309672e91ceddb750f1ed2ee3dd741fdb3b9e9",
+      "executable": false
+    },
+    {
+      "path": "vendor/dbf2json/tests/cli.rs",
+      "index_mode": "100644",
+      "index_object": "5b0226b858e14d32e238122c0bdba18e0569194d",
+      "kind": "file",
+      "bytes": 27625,
+      "sha256": "24ee921a7b4548c8fd70cc243686c0ed13e4c7c864c6606aa89bac85a7d42d14",
+      "executable": false
+    },
+    {
+      "path": "vendor/fmptools",
+      "index_mode": "160000",
+      "index_object": "fd32a6c4f425a377f27efd558cf9bc7cc09985a6",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/ixf2json/.gitignore",
+      "index_mode": "100644",
+      "index_object": "b83d22266ac8aa2f8df2edef68082c789727841d",
+      "kind": "file",
+      "bytes": 9,
+      "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/Cargo.lock",
+      "index_mode": "100644",
+      "index_object": "b6ad21bb5088ba84993153d8b3983b438addaab3",
+      "kind": "file",
+      "bytes": 7941,
+      "sha256": "aded5ec12c5c7f1eef6840a32b079d697232828f8628bcc9fd189dbc7caa4545",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/Cargo.toml",
+      "index_mode": "100644",
+      "index_object": "e0b53566e2c11039994e5e32e5effb391d1550d9",
+      "kind": "file",
+      "bytes": 539,
+      "sha256": "e43279f562409065ae0cf952ded4a0b5b1b88c5b1093a249dcd688aa0145edba",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/FORMAT.md",
+      "index_mode": "100644",
+      "index_object": "c3cc6569dd0eef3d5a5d5f2ca3ff9014ab1e9a66",
+      "kind": "file",
+      "bytes": 11506,
+      "sha256": "9992dbaa153ce264968afffc370a9b1654e890d4587a3579a7b6d0856c4507c7",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/LICENSE",
+      "index_mode": "100644",
+      "index_object": "7b5d002e3feecf3b0adcd0ff0fdfbffb13f88255",
+      "kind": "file",
+      "bytes": 1071,
+      "sha256": "74110a72fb9d7bb20f4520b106efc35842d75ab5c6d6c1d73574e55790547245",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/README.md",
+      "index_mode": "100644",
+      "index_object": "c8c2a7f92f53b746485e37d3846d980f1d6f9652",
+      "kind": "file",
+      "bytes": 6500,
+      "sha256": "00c82a1d99d6c303c2c92ecdd90ddf5c3cb2cd52c4c64aef6a300cccdd9bbc4e",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/application.rs",
+      "index_mode": "100644",
+      "index_object": "f7a508df0d5e914814a0c4be67fbbbe6ee227c0c",
+      "kind": "file",
+      "bytes": 6269,
+      "sha256": "cdf786d3803cd6a352e88d78212724503a1cc553db0039549b46370ef4f58e0a",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/decfloat.rs",
+      "index_mode": "100644",
+      "index_object": "61a2d024ad236804a3a56bd69a3622b085cdb800",
+      "kind": "file",
+      "bytes": 6109,
+      "sha256": "5fd124d2bef08a46ecfc070f50f4865372c9d81403e1e1d40188d7168391afcd",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/encoding.rs",
+      "index_mode": "100644",
+      "index_object": "e2ae15a85df14e7bb955e71a966b20f51f868c86",
+      "kind": "file",
+      "bytes": 11175,
+      "sha256": "a6f5f30bc3b131e5fc493df662165d90a75e0f415f0408f1f810ee0f8fc9080d",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/ixf.rs",
+      "index_mode": "100644",
+      "index_object": "e4db4ff8f86c485af401604b43ac9201bae2f47f",
+      "kind": "file",
+      "bytes": 49708,
+      "sha256": "1d5f31ae54113bb47003fce4668ef3e732138e985e3bc801032645f2d2845799",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/lob.rs",
+      "index_mode": "100644",
+      "index_object": "c7cb8103aa6ca4db80a9ea8e5ba1324a3c6f09c6",
+      "kind": "file",
+      "bytes": 11683,
+      "sha256": "b82c683902fa531af460558979bc3fb634e969a6d9125b38e5ecc5c1c567d4bc",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/main.rs",
+      "index_mode": "100644",
+      "index_object": "79459b82be6f95b67bfdc6923dd72d4d71bdf740",
+      "kind": "file",
+      "bytes": 29724,
+      "sha256": "d47cbd10a7e80b0322ecc09f9ca49b25425d19cd795ac89aaca1d66ee41cd630",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/output.rs",
+      "index_mode": "100644",
+      "index_object": "2e3993343fc8f56227f965e345ff36e50ccd8f9e",
+      "kind": "file",
+      "bytes": 26132,
+      "sha256": "c1ed34d58952de6315436d37ed86456462f88bb7c86063706de34a44c5712481",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/record.rs",
+      "index_mode": "100644",
+      "index_object": "68fb14cc9da3de2baeb2d8d0e0fe5a4dc92c9e1c",
+      "kind": "file",
+      "bytes": 6556,
+      "sha256": "956458d8e67377752ac6b6a2060cd434cb4345fb70ee2e66e0699a8d602516eb",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/types.rs",
+      "index_mode": "100644",
+      "index_object": "1617e2b770d26b3cda88c20ae039201bcf8c3ce0",
+      "kind": "file",
+      "bytes": 4557,
+      "sha256": "1c3d17043d223e8c997a64040e378b7d36d78f6c75ef384a140084959f3b5172",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/src/value.rs",
+      "index_mode": "100644",
+      "index_object": "dc969830f2035d4e72dacceaa388860b018b7e8a",
+      "kind": "file",
+      "bytes": 13605,
+      "sha256": "4fe9964a33275c5e4a4cb19937742f548cbbca5a88837beea0dce428b8adc5fb",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/tests/cli.rs",
+      "index_mode": "100644",
+      "index_object": "d11708b86d744f2196880c7470c0e20cdfd2a829",
+      "kind": "file",
+      "bytes": 25917,
+      "sha256": "eb7f718445a6334e39d8d3303a142ae53f555ea1ef4cc9e01d0c63071aa89f94",
+      "executable": false
+    },
+    {
+      "path": "vendor/ixf2json/tests/fixture/mod.rs",
+      "index_mode": "100644",
+      "index_object": "893048971ca8301d5d231229832b30bd2f6d16bd",
+      "kind": "file",
+      "bytes": 9039,
+      "sha256": "4f8f215a67ea0181d1966e8a6db4c05bd88fe03ae569b7e9628643a0fd0b9a7a",
+      "executable": false
+    },
+    {
+      "path": "vendor/jetdb",
+      "index_mode": "160000",
+      "index_object": "9f949b64fc3b1f31cc6702556d6fff8ba9ae077d",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/jq",
+      "index_mode": "160000",
+      "index_object": "41b8edfe5437fcd25a072081c05f9f770f9e9b85",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/language-4dm-nova",
+      "index_mode": "160000",
+      "index_object": "63052fea3a2eb9583a9cbdc1c3ffaebc7bd19a43",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/libxml2",
+      "index_mode": "160000",
+      "index_object": "c63248941708bc1d2e3a4292954593312212f6ca",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/libxslt",
+      "index_mode": "160000",
+      "index_object": "ec95343e75c503523b91495f021d109173e169c4",
+      "kind": "submodule",
+      "worktree_present": true
+    },
+    {
+      "path": "vendor/px2json/.gitignore",
+      "index_mode": "100644",
+      "index_object": "b83d22266ac8aa2f8df2edef68082c789727841d",
+      "kind": "file",
+      "bytes": 9,
+      "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/Cargo.lock",
+      "index_mode": "100644",
+      "index_object": "0592fc38822e7ed1bf0ee829ce4ae19f5d813158",
+      "kind": "file",
+      "bytes": 7940,
+      "sha256": "60d9c64ec011665cb0c6ec497dcb731d72e452a9105c91970c14cd7248f45e81",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/Cargo.toml",
+      "index_mode": "100644",
+      "index_object": "795cb9b87e66b1c7f6a42a8eae1e208edcdb5d05",
+      "kind": "file",
+      "bytes": 541,
+      "sha256": "bf36e94d793e46577b46883f57d56ae8b5a5f63adc5e0f60d689ea91c6629eed",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/LICENSE",
+      "index_mode": "100644",
+      "index_object": "7b5d002e3feecf3b0adcd0ff0fdfbffb13f88255",
+      "kind": "file",
+      "bytes": 1071,
+      "sha256": "74110a72fb9d7bb20f4520b106efc35842d75ab5c6d6c1d73574e55790547245",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/README.md",
+      "index_mode": "100644",
+      "index_object": "5babbfe935363a0a7ab73518736e084dd22f4bfe",
+      "kind": "file",
+      "bytes": 7177,
+      "sha256": "58988ecb66dce7e1ec5902fee1ab01d243990fb206fd9cc6849e46c7d45205ac",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/src/blob.rs",
+      "index_mode": "100644",
+      "index_object": "6dc3ec8e7ce6a28d95b951dd17d86c862c9326e4",
+      "kind": "file",
+      "bytes": 8657,
+      "sha256": "4ab51ab51df9d458b2fc8991c69e7357baef03a653a00beda785aa86c286f9c9",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/src/crypt.rs",
+      "index_mode": "100644",
+      "index_object": "63cbdb776cc170d0c447efe37b7303e7e19c5e84",
+      "kind": "file",
+      "bytes": 8212,
+      "sha256": "bf2cf27278e6e82dacdc67c0517096f052c003e5df75dd910962a331adcde70e",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/src/encoding.rs",
+      "index_mode": "100644",
+      "index_object": "fe8d05105f718c658d1883695325f8151ae8b135",
+      "kind": "file",
+      "bytes": 6848,
+      "sha256": "34e1a2ad3d201950de1abc04f0103188cc7e37921f33adf4f11d19d896e75543",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/src/header.rs",
+      "index_mode": "100644",
+      "index_object": "a0715fb0020deda0614e10ca87a4212751b9ee3d",
+      "kind": "file",
+      "bytes": 18927,
+      "sha256": "d3eb761a039d3e20bd49930faac7a127271b9a1e085fd1218f1d94feaa393f1a",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/src/main.rs",
+      "index_mode": "100644",
+      "index_object": "4ade10cc60d134e8ca67b2f700eea9bfdf767a28",
+      "kind": "file",
+      "bytes": 16608,
+      "sha256": "0a8c02c15223423ce64724e9494fe25a3da9760c45e0845e59f76887029a956a",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/src/output.rs",
+      "index_mode": "100644",
+      "index_object": "0df456292583331bbdc7dbb904767756c4d73975",
+      "kind": "file",
+      "bytes": 21457,
+      "sha256": "0a56533f868ed44bcdc5b0c6644a018a9b9bcb055ac0b43f62c5c9c631197d77",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/src/table.rs",
+      "index_mode": "100644",
+      "index_object": "e86c4778b56cb7441c6762d055685d9faf17fe46",
+      "kind": "file",
+      "bytes": 25706,
+      "sha256": "a782387fb43ec8a45acdc0e4626c19f0cdb36cc48acbc61cebc9daa6873b61ff",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/src/value.rs",
+      "index_mode": "100644",
+      "index_object": "047f2099f1c0b8cc85c8aa00b7fde40287dfe329",
+      "kind": "file",
+      "bytes": 11547,
+      "sha256": "7b031c289dde41319cd4565d97dada54b9b41d8680b364ef522039cc5b9a1e73",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/tests/cli.rs",
+      "index_mode": "100644",
+      "index_object": "d860e8016485072bdd4274b1d50ddad06f8948a7",
+      "kind": "file",
+      "bytes": 19455,
+      "sha256": "bced9e6335095ea768973b86551128d104e4d9041ce473ec4f0ebabaa71843b6",
+      "executable": false
+    },
+    {
+      "path": "vendor/px2json/tests/fixture/mod.rs",
+      "index_mode": "100644",
+      "index_object": "b1b99aec28800063831b6565233a5e7c8f3b0b85",
+      "kind": "file",
+      "bytes": 12668,
+      "sha256": "acf3e059543ac87f605da2ce390c622c883f65325c2b36a516eb1cb2e5d87e8c",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/.gitignore",
+      "index_mode": "100644",
+      "index_object": "b83d22266ac8aa2f8df2edef68082c789727841d",
+      "kind": "file",
+      "bytes": 9,
+      "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/Cargo.lock",
+      "index_mode": "100644",
+      "index_object": "b901855de89ef3063c9a8bcf5b328216d1c269ca",
+      "kind": "file",
+      "bytes": 10129,
+      "sha256": "38702e4de62630b5753b376b2e937f71ab541826a3ab328cfbbcda575927cc4b",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/Cargo.toml",
+      "index_mode": "100644",
+      "index_object": "54ffa5de3e04ddd948f3ee8f62d5dd5349c760b6",
+      "kind": "file",
+      "bytes": 961,
+      "sha256": "fc863fb33952f14222e4c46c27ab860cf6bdfda25c53d88c21cb24a3a22ee1f4",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/LICENSE",
+      "index_mode": "100644",
+      "index_object": "7b5d002e3feecf3b0adcd0ff0fdfbffb13f88255",
+      "kind": "file",
+      "bytes": 1071,
+      "sha256": "74110a72fb9d7bb20f4520b106efc35842d75ab5c6d6c1d73574e55790547245",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/README.md",
+      "index_mode": "100644",
+      "index_object": "5e1e5f8cc6edf8b7a1acce6529a8e7ebba7dc516",
+      "kind": "file",
+      "bytes": 11195,
+      "sha256": "cfab2313cb7c0def2a35029598128e7f9e9774241fbafae8415a0dfd4e6864a3",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/backend.rs",
+      "index_mode": "100644",
+      "index_object": "d0fa18308c309579a90840be9284fbe5fb21d4a6",
+      "kind": "file",
+      "bytes": 9257,
+      "sha256": "e7d50280915b9e089b9e37ba3d3dbe0b439f189cdbcfed215376f119b86e44d0",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/detect.rs",
+      "index_mode": "100644",
+      "index_object": "92acc18522abba0f2de8d4c0d61ea5268ad2fae7",
+      "kind": "file",
+      "bytes": 14593,
+      "sha256": "3d322cd9539f290b6d2280e0033e372d6476d7c0d0415448e03bd3bf2e705251",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/engine.rs",
+      "index_mode": "100644",
+      "index_object": "2eaedcee0cd7c1d9c4e91577416ff2d396318b9b",
+      "kind": "file",
+      "bytes": 26411,
+      "sha256": "e8ff24df2d8e80b15e952dac9b4036db578be9e51037376f52e743a6cbf8dd9e",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/lib.rs",
+      "index_mode": "100644",
+      "index_object": "ea09662673b4044466f5d15c47379158734bf91b",
+      "kind": "file",
+      "bytes": 548,
+      "sha256": "727500cc980e76954c24fa14e6eb8bf38a24ec9ff68d792792694f61896444e5",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/main.rs",
+      "index_mode": "100644",
+      "index_object": "0754ce1f431f6a1062ceee363791fa931e70a9e0",
+      "kind": "file",
+      "bytes": 37366,
+      "sha256": "3df185d0c0fac889856e1bf26a323f70227ca70d706d2bf1d9f0c34dcc4a7bea",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/model.rs",
+      "index_mode": "100644",
+      "index_object": "bfd7cd757a2bb400936f7ceaee7b8adbc1575c19",
+      "kind": "file",
+      "bytes": 9084,
+      "sha256": "84fa8f0da3d7f9ca487be6d812eb2099b81039f4efbfdb9d1b9d0340079434f9",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/output.rs",
+      "index_mode": "100644",
+      "index_object": "8fcea7a79d45cb0d6bfe34000b08db55b2c056a8",
+      "kind": "file",
+      "bytes": 30962,
+      "sha256": "4c3f28663a0a2d36fcf5f41f129ab531277aa3d7cc06cc5717cb766635ab8654",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/profile.rs",
+      "index_mode": "100644",
+      "index_object": "c0f4059cd843580dc55b139ad440d5d419adca55",
+      "kind": "file",
+      "bytes": 8251,
+      "sha256": "53e343b6a4cf446cd67c06def1e96e1b36807b43053d59f9544d9dd2ff972e92",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/raw/btree.rs",
+      "index_mode": "100644",
+      "index_object": "37df619e2243981310e6fb0fe9b059dd84b2cf56",
+      "kind": "file",
+      "bytes": 17074,
+      "sha256": "9f10257b4a07a33be5970556f15432b0aea88fff5badc9e4449590560cf71f65",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/raw/error.rs",
+      "index_mode": "100644",
+      "index_object": "833650af052d486bac0f93c839041cc248ad2367",
+      "kind": "file",
+      "bytes": 2465,
+      "sha256": "b43eea73acbabc733fd33f3ba454698dcc22f15f9e7122a667411bcbb3f4714e",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/raw/mod.rs",
+      "index_mode": "100644",
+      "index_object": "876b9e966ee9253b7f542081074fcec97792d19a",
+      "kind": "file",
+      "bytes": 18143,
+      "sha256": "415cece0e562fbb8ba3863d01314fa9f8aea1619aded8b215f29ad70cd19700b",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/raw/pager.rs",
+      "index_mode": "100644",
+      "index_object": "dd43d2252e903712e03eb51fe9c64aa5675654d5",
+      "kind": "file",
+      "bytes": 3498,
+      "sha256": "d87c725bc190d7a9b03958973bff6b9461cc4f53ca9f5f5225c391234ed94a72",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/raw/record.rs",
+      "index_mode": "100644",
+      "index_object": "649145286303a58184ec3b480e88c57ffb7ca58d",
+      "kind": "file",
+      "bytes": 5366,
+      "sha256": "87a47d074aa1dcfc3b85903d506bd7c45c9268c0f24833dca53f8de98cf9d0c0",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/raw/schema.rs",
+      "index_mode": "100644",
+      "index_object": "23194176143a3113249765a21226d92363751380",
+      "kind": "file",
+      "bytes": 9541,
+      "sha256": "b84d226ea761126b1bcb084d85967744a890499f7fbd7312a4228f9b8c881dfa",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/raw/varint.rs",
+      "index_mode": "100644",
+      "index_object": "8e5c106627d5fd87f18d46a65519e7891500e466",
+      "kind": "file",
+      "bytes": 3642,
+      "sha256": "310bd9645811010e07592e3886a634988fc3b8863208e78fdc77e090326c7998",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/raw/verify.rs",
+      "index_mode": "100644",
+      "index_object": "af9b13a8b0750dbb585fbfd4733b8b6aba292902",
+      "kind": "file",
+      "bytes": 9149,
+      "sha256": "e8b1cb2c07a567d18edb36d633e9c8fd23bcc9061bf258e43c4d57303e8894f5",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/raw/wal.rs",
+      "index_mode": "100644",
+      "index_object": "6524ac327e6ee3e616cf7691f71800edaf71b3ef",
+      "kind": "file",
+      "bytes": 7232,
+      "sha256": "176b03119582ee33e811d6ba1ea7a8b5177030a375709f55338fb69ca3b5a326",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/sqlparse.rs",
+      "index_mode": "100644",
+      "index_object": "634151c0b90826750dbbd6ff3e98a5c9d82e8e61",
+      "kind": "file",
+      "bytes": 33411,
+      "sha256": "03b67a1052e5e8f27091a2f0ffc1cc944b75e07c8b214022d888452c72aa6f1a",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/src/text.rs",
+      "index_mode": "100644",
+      "index_object": "3ae72be1af927a3af28ba70d5f4ff05f0c12c325",
+      "kind": "file",
+      "bytes": 9049,
+      "sha256": "611ab2dd2c00bc24d225085375850183595c70dc2c82d9faf19cd2bc2477fc31",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/tests/cli.rs",
+      "index_mode": "100644",
+      "index_object": "e7fbb7ae3ab09f34541bc61bf2e0ebf2e9f0fefd",
+      "kind": "file",
+      "bytes": 13944,
+      "sha256": "639353b24111f3da9147673703ca3e27abb1dfa6bc804c0896432d5038ebe6d9",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/tests/common/mod.rs",
+      "index_mode": "100644",
+      "index_object": "9c7d2e960a8a0d199978dd27c5ef5b9e61851c1f",
+      "kind": "file",
+      "bytes": 9366,
+      "sha256": "d30e5bc449db563e7c34271022e70b96b1f2901fb9c885ea13516ddf4cb3cfc0",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/tests/corruption.rs",
+      "index_mode": "100644",
+      "index_object": "7389048c9aef413547a727a259bb7b4a871b3c41",
+      "kind": "file",
+      "bytes": 10789,
+      "sha256": "7331f7f64bdd45dc8ce90f8b8d1f3adc49cf93c83c757fc32fc5cb81bed2b6d9",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/tests/differential.rs",
+      "index_mode": "100644",
+      "index_object": "1449026fd729e10792c19f12a95f05d6aa49cc35",
+      "kind": "file",
+      "bytes": 13115,
+      "sha256": "8008ae7b5468d818d19a10d0f8c220968fcaaff9c1308518ec2a03f5db19ebda",
+      "executable": false
+    },
+    {
+      "path": "vendor/sqlite2json/tests/wal.rs",
+      "index_mode": "100644",
+      "index_object": "b9849879649b8dacdf99bf1781d5c1ff5e780ab1",
+      "kind": "file",
+      "bytes": 10259,
+      "sha256": "d0fb2874cdaeb6dc502ab48ef1153a0b79c729d38342072cb2fdb7d5cea7d25c",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/.gitignore",
+      "index_mode": "100644",
+      "index_object": "b83d22266ac8aa2f8df2edef68082c789727841d",
+      "kind": "file",
+      "bytes": 9,
+      "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/Cargo.lock",
+      "index_mode": "100644",
+      "index_object": "20edbe4da5889b33096f18884e11af08a9996e53",
+      "kind": "file",
+      "bytes": 7941,
+      "sha256": "0024654fe19bc84da87c02638deb42243e55ffd258128e77a990f548b643a98d",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/Cargo.toml",
+      "index_mode": "100644",
+      "index_object": "aa755572e209ecad5cd05c1555174adf4fd3ebf2",
+      "kind": "file",
+      "bytes": 541,
+      "sha256": "a5ace8e6c5b97530d9120d68d86e185651410da0047149025ba9bd6b0effec6e",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/LICENSE",
+      "index_mode": "100644",
+      "index_object": "7b5d002e3feecf3b0adcd0ff0fdfbffb13f88255",
+      "kind": "file",
+      "bytes": 1071,
+      "sha256": "74110a72fb9d7bb20f4520b106efc35842d75ab5c6d6c1d73574e55790547245",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/README.md",
+      "index_mode": "100644",
+      "index_object": "850187ac0577b8fa6445d97a0fc4c33d90e9fcea",
+      "kind": "file",
+      "bytes": 4444,
+      "sha256": "b63f584eb253d5812ae9fa487e616d98de6e830280c6399b479fba72785e4971",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/bytes.rs",
+      "index_mode": "100644",
+      "index_object": "95c0f118d8064091eb61edc7f79a82231a160460",
+      "kind": "file",
+      "bytes": 3263,
+      "sha256": "8a4445e726bc6c762bf96f3bd962bafdffe2a958cf0c347819d5919d003e830a",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/crypt.rs",
+      "index_mode": "100644",
+      "index_object": "533e51b5915df4d5521e866787a55cd26fbd7003",
+      "kind": "file",
+      "bytes": 3670,
+      "sha256": "c8de9d9756b1b6853568ea7ece249397e5fd36d5a0f440f24152d2e889bc3dac",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/encoding.rs",
+      "index_mode": "100644",
+      "index_object": "7e122dc6deefb7779821f501a4bffdf13f848b86",
+      "kind": "file",
+      "bytes": 5513,
+      "sha256": "53887c79d98b8ffd0bef0442a220bbeef3a740e74348940c7853a23ebe40f591",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/error.rs",
+      "index_mode": "100644",
+      "index_object": "ec0121b349d36c33574d5a7cc4e4221567269aef",
+      "kind": "file",
+      "bytes": 4110,
+      "sha256": "7f8d7830411349d0937c1c9cd990f0d539e50e612132ec5997ed30cbe998ece2",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/main.rs",
+      "index_mode": "100644",
+      "index_object": "a1053156896da77a939d07a9711a89c65824ece1",
+      "kind": "file",
+      "bytes": 20751,
+      "sha256": "1ef860d06b970dd22f6bf608532a34cc834171e4a6cad96bd63b733308939ae5",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/output.rs",
+      "index_mode": "100644",
+      "index_object": "6408a2c797e3b1ae534d54e21bacd82319eae923",
+      "kind": "file",
+      "bytes": 27398,
+      "sha256": "c1c9d97f3de9462ef3da7283265acd8992cdd77b4f8394d62effb5114fa5896d",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/page.rs",
+      "index_mode": "100644",
+      "index_object": "a35b7f7718e3868514c0147cc118174794dab4a9",
+      "kind": "file",
+      "bytes": 14449,
+      "sha256": "8887eb9ccad6253294ddf12ce1b0b6217f736ec12e8973a09a7a06cb9dd888dd",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/schema.rs",
+      "index_mode": "100644",
+      "index_object": "5a0a6bcb3dbb70c8dc85152706173a7051f438a2",
+      "kind": "file",
+      "bytes": 13258,
+      "sha256": "a3cf017614fedcd1842222462e39c52b4b5e3b5e697345db4972a5edfd5baaa1",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/sha256.rs",
+      "index_mode": "100644",
+      "index_object": "8037452b94ee4b1410fe3a15beb762133fc9f039",
+      "kind": "file",
+      "bytes": 3472,
+      "sha256": "675f68b43c0253846c58ebeb6d73a1c462d91131b2bdfc0098b80780f423cdbd",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/source.rs",
+      "index_mode": "100644",
+      "index_object": "fa08f591f2635eee7018e6ce6d3f89a84339b6f2",
+      "kind": "file",
+      "bytes": 6719,
+      "sha256": "5b14c9557216366d4bfa193b3e20fb4055003d77ff4b39d7b74e2640e21ac03e",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/tps.rs",
+      "index_mode": "100644",
+      "index_object": "4d53397102aeb3afa535aa135d2c686649079e4e",
+      "kind": "file",
+      "bytes": 29145,
+      "sha256": "037f89e5b324d9dbb01b077e99e22e36b50231ce875a46e84e3709866c3051a7",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/value.rs",
+      "index_mode": "100644",
+      "index_object": "3ecac7d2b25eb44105b90b791ee3027c44970d5d",
+      "kind": "file",
+      "bytes": 21725,
+      "sha256": "4b4da5b6b8382d25edd8155a695b20318197d9cc3894337bd2190ef3624925ee",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/src/verify.rs",
+      "index_mode": "100644",
+      "index_object": "99a9dbdc08ec6e62dd07801fa14a13edf0ad821c",
+      "kind": "file",
+      "bytes": 9811,
+      "sha256": "68772a2b290acfecce2555ad2dc3cc642bb45b05c3e2ef3f9e088078ac5787a2",
+      "executable": false
+    },
+    {
+      "path": "vendor/tps2json/tests/cli.rs",
+      "index_mode": "100644",
+      "index_object": "af5fa618aac35e2bf31245c527d8bba71cfe5c36",
+      "kind": "file",
+      "bytes": 29369,
+      "sha256": "eaf7fe754b8cb7c7dad29a63179f829b24768f6d55415e186f6c0f8a9cd6a9c5",
+      "executable": false
+    },
+    {
+      "path": "vendor/yajl",
+      "index_mode": "160000",
+      "index_object": "a0ecdde0c042b9256170f2f8890dd9451a4240aa",
+      "kind": "submodule",
+      "worktree_present": true
     }
   ]
 }

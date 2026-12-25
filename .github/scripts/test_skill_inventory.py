@@ -2,6 +2,8 @@ import importlib.util
 import unittest
 from pathlib import Path
 import sys
+import tempfile
+import subprocess
 
 SCRIPT = Path(__file__).with_name("skill_inventory.py")
 SPEC = importlib.util.spec_from_file_location("skill_inventory", SCRIPT)
@@ -34,6 +36,45 @@ class InventoryTests(unittest.TestCase):
 
     def test_inventory_is_stable_without_source_changes(self):
         self.assertEqual(inventory_module.inventory(), inventory_module.inventory())
+
+    def test_inventory_covers_tracked_files_and_generated_inventory(self):
+        data = inventory_module.inventory()
+        entries = {item["path"]: item for item in data["tracked_entries"]}
+        self.assertEqual(entries["README.md"]["kind"], "file")
+        self.assertEqual(entries["README.md"]["sha256"],
+                         hashlib.sha256((inventory_module.ROOT / "README.md").read_bytes()).hexdigest())
+        self.assertEqual(entries["docs/INVENTORY.json"]["kind"], "generated-inventory")
+        self.assertNotIn("sha256", entries["docs/INVENTORY.json"])
+        self.assertNotIn("index_object", entries["docs/INVENTORY.json"])
+        self.assertTrue(any(item["kind"] == "submodule" for item in entries.values()))
+        resources = next(skill["resources"] for skill in data["skills"]
+                         if skill["name"] == "4denablebutton")
+        self.assertTrue(any(item["path"].endswith("test_replace_enable_button.py")
+                            for item in resources))
+
+    @unittest.skipIf(sys.platform == "win32", "creating symlinks may require Windows privileges")
+    def test_tracked_file_info_does_not_follow_symlinks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "link").symlink_to("outside")
+            link = inventory_module.tracked_file_info(root, "link", "120000", "abc")
+            self.assertEqual((link["kind"], link["target"]), ("symlink", "outside"))
+            missing = inventory_module.tracked_file_info(root, "missing", "100644", "def")
+            self.assertEqual(missing["kind"], "missing")
+
+    def test_tracked_entries_exclude_untracked_and_report_missing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / "tracked").write_text("contents")
+            (root / "missing").write_text("removed later")
+            subprocess.run(["git", "-C", str(root), "add", "tracked", "missing"], check=True)
+            (root / "missing").unlink()
+            (root / "untracked").write_text("not in index")
+            entries = {item["path"]: item for item in inventory_module.tracked_entries(root)}
+            self.assertEqual(set(entries), {"tracked", "missing"})
+            self.assertEqual(entries["tracked"]["kind"], "file")
+            self.assertEqual(entries["missing"]["kind"], "missing")
 
     def test_cli_process_guidance_does_not_use_pattern_kills(self):
         cli = inventory_module.SKILLS / "4dcli" / "SKILL.md"
@@ -117,6 +158,7 @@ class InventoryTests(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(skill_bundle.build("HEAD"))) as full:
             canonical = {name: full.read(name) for name in full.namelist()
                          if name.startswith(("skills/", "schemas/"))}
+            total_skills = len(json.loads(full.read("MANIFEST.json"))["skills"])
         for profile in profiles:
             with self.subTest(profile=profile):
                 first = skill_bundle.build("HEAD", profile)
@@ -125,7 +167,7 @@ class InventoryTests(unittest.TestCase):
                     names = set(archive.namelist())
                     manifest = json.loads(archive.read("MANIFEST.json"))
                     self.assertTrue(set(profiles[profile]) <= set(manifest["skills"]))
-                    self.assertLess(len(manifest["skills"]), 47)
+                    self.assertLess(len(manifest["skills"]), total_skills)
                     for skill in manifest["skills"]:
                         self.assertTrue(set(manifest["explicit_skill_links"][skill])
                                         <= set(manifest["skills"]))

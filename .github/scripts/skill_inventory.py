@@ -7,6 +7,7 @@ Run from any directory: python3 .github/scripts/skill_inventory.py > inventory.j
 import argparse
 import json
 import hashlib
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -54,8 +55,50 @@ def file_info(path):
             "sha256": hashlib.sha256(data).hexdigest()}
 
 
+def tracked_file_info(root, name, mode, object_id):
+    """Describe the tracked entry without following symlinks or submodules."""
+    path = root / name
+    result = {"path": name, "index_mode": mode}
+    if name == "docs/INVENTORY.json":
+        result["kind"] = "generated-inventory"
+        return result
+    result["index_object"] = object_id
+    if mode == "160000":
+        result.update(kind="submodule", worktree_present=path.exists())
+    elif path.is_symlink():
+        result.update(kind="symlink", target=os.readlink(path))
+    elif path.is_file():
+        data = path.read_bytes()
+        result.update(kind="file", bytes=len(data),
+                      sha256=hashlib.sha256(data).hexdigest(),
+                      executable=bool(path.stat().st_mode & 0o111))
+    elif path.exists():
+        result["kind"] = "other"
+    else:
+        result["kind"] = "missing"
+    return result
+
+
+def tracked_entries(root):
+    raw = subprocess.check_output(
+        ["git", "-C", str(root), "ls-files", "--stage", "-z"])
+    result = []
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        metadata, name = entry.split(b"\t", 1)
+        mode, object_id, stage = metadata.decode("ascii").split()
+        if stage != "0":
+            raise ValueError(f"unmerged tracked entry: {os.fsdecode(name)}")
+        result.append(tracked_file_info(root, os.fsdecode(name), mode, object_id))
+    return result
+
+
 def inventory(base_revision="HEAD"):
-    directories = sorted(p for p in SKILLS.iterdir() if (p / "SKILL.md").is_file())
+    tracked = tracked_entries(ROOT)
+    tracked_files = [ROOT / item["path"] for item in tracked if item["kind"] == "file"]
+    directories = sorted(path.parent for path in tracked_files
+                         if path.name == "SKILL.md" and path.parent.parent == SKILLS)
     names = {p.name for p in directories}
     skills = []
     for directory in directories:
@@ -63,13 +106,13 @@ def inventory(base_revision="HEAD"):
         text = path.read_text(encoding="utf-8")
         header = text.split("\n---", 1)[0].removeprefix("---\n")
         metadata = yaml.safe_load(header)
-        files = sorted(p for p in directory.rglob("*") if p.is_file())
+        files = sorted(path for path in tracked_files if path.is_relative_to(directory))
         knowledge = "\n".join(p.read_text(encoding="utf-8") for p in files
                               if p.suffix.lower() == ".md")
         links = sorted(set(SKILL_PATH.findall(knowledge)) - {directory.name})
         references = [file_info(p) for p in files if "references" in p.relative_to(directory).parts]
         resources = [file_info(p) for p in files
-                     if any(part in {"scripts", "assets", "templates", "examples"}
+                     if any(part in {"scripts", "assets", "templates", "examples", "tests"}
                             for part in p.relative_to(directory).parts)]
         status = "placeholder" if "placeholder" in metadata["description"].lower() else (
             "specially scoped" if directory.name.startswith(("demo-", "technote-")) else "not assessed")
@@ -91,15 +134,10 @@ def inventory(base_revision="HEAD"):
         for target in skill["skills_linked_to"]:
             if target in by_name:
                 by_name[target]["skills_linking_to"].append(skill["name"])
-    tracked = subprocess.check_output(
-        ["git", "-C", str(ROOT), "ls-files", "-z"], text=True).split("\0")
-    tracked_files = [ROOT / p for p in tracked if p and p != "docs/INVENTORY.json"
-                     and (ROOT / p).is_file()
-                     and not (ROOT / p).is_symlink()]
     markdown = [p for p in tracked_files if p.suffix.lower() == ".md"]
     return {
         "format": 1,
-        "scope": "Working-tree content of tracked regular files; submodule contents and generated inventory excluded.",
+        "scope": "Tracked entries and working-tree file contents; submodule contents and generated inventory content excluded.",
         "base_revision": subprocess.check_output(
             ["git", "-C", str(ROOT), "rev-parse", "--verify",
              f"{base_revision}^{{commit}}"], text=True).strip(),
@@ -108,6 +146,7 @@ def inventory(base_revision="HEAD"):
             "Links are explicit path mentions in skill Markdown, not declared or required dependencies.",
             "Tool paths and version mentions are lexical matches, not a complete requirements audit.",
             "Status 'not assessed' does not mean complete; orphan and ownership analysis requires review.",
+            "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried.",
         ],
         "totals": {"tracked_regular_files": len(tracked_files),
                    "tracked_bytes": sum(p.stat().st_size for p in tracked_files),
@@ -115,6 +154,7 @@ def inventory(base_revision="HEAD"):
                    "skill_count": len(skills),
                    "router": metrics(SKILLSET / "AGENTS.md")},
         "skills": skills,
+        "tracked_entries": tracked,
     }
 
 
