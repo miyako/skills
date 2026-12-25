@@ -11,14 +11,14 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 372,
-    "tracked_bytes": 3982085,
-    "tracked_markdown_bytes": 1955101,
+    "tracked_regular_files": 373,
+    "tracked_bytes": 3984477,
+    "tracked_markdown_bytes": 1955854,
     "skill_count": 49,
     "router": {
-      "bytes": 26555,
-      "lines": 444,
-      "words": 3516
+      "bytes": 24630,
+      "lines": 408,
+      "words": 3276
     }
   },
   "skills": [
@@ -1708,16 +1708,21 @@
       "group": "tooling and development",
       "purpose": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
       "description": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
-      "bytes": 24386,
-      "lines": 529,
-      "words": 2989,
-      "sha256": "6b697f9fa9619c5d5b16e7bc82ad6bce67fb1f687d55f8f5a0414a5420d089bc",
+      "bytes": 24477,
+      "lines": 531,
+      "words": 2998,
+      "sha256": "3c82f30f185f56621e388720dd7456b554c5e70ab10e237f6dcf3e6f7327d9f0",
       "tokens": null,
       "references": [
         {
           "path": "4d-skills/skills/4dtools/references/historical-recipes.md",
           "bytes": 3777,
           "sha256": "33d928c3ed3f9f206f65a8dc83ae3076fbe3646a1c8ef6967f0bba14e6c1a425"
+        },
+        {
+          "path": "4d-skills/skills/4dtools/references/tool-catalog.md",
+          "bytes": 2236,
+          "sha256": "956679d00c082b47167774f656414adeca2f08f021a5f84757030f0827b074c3"
         },
         {
           "path": "4d-skills/skills/4dtools/references/tool-provisioning.md",
@@ -2564,10 +2569,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "72fc0647165c9770427e32ddea4e9f7fff06df59",
+      "index_object": "80b6252d5f939e572bbcf0bc9b87cb5b78feac3f",
       "kind": "file",
-      "bytes": 20792,
-      "sha256": "ee3b6392e72d2068fd609482d5f64db6a00610e83b718a2718dc04872de7732e",
+      "bytes": 21426,
+      "sha256": "f826fad31b8881c7084fa7e735e039f9b948857976761c063955f6d881bb526e",
       "executable": false
     },
     {
@@ -2780,10 +2785,10 @@
     {
       "path": "4d-skills/AGENTS.md",
       "index_mode": "100644",
-      "index_object": "c5e1a64a6f793a6d94c67a4c9f6597bb504ab7c2",
+      "index_object": "f8a7cae9a816d54b8a1e96a2c01c250d5de40429",
       "kind": "file",
-      "bytes": 26555,
-      "sha256": "c196995e8ebdcd8d5932c69e51705e707211441d343d4f4aa4e2dd00268c1d3a",
+      "bytes": 24630,
+      "sha256": "fabd1230b2e7e8d02fd2ccb150f3a519a5d8878cbeb8ab9e3dd7cc069aeb3e5a",
       "executable": false
     },
     {
@@ -4274,10 +4279,10 @@
     {
       "path": "4d-skills/skills/4dtools/SKILL.md",
       "index_mode": "100644",
-      "index_object": "28919334871eff767b7aa95ba42238a505901f76",
+      "index_object": "412a2cf71ab938d60935f262c1566791fc86097f",
       "kind": "file",
-      "bytes": 24386,
-      "sha256": "6b697f9fa9619c5d5b16e7bc82ad6bce67fb1f687d55f8f5a0414a5420d089bc",
+      "bytes": 24477,
+      "sha256": "3c82f30f185f56621e388720dd7456b554c5e70ab10e237f6dcf3e6f7327d9f0",
       "executable": false
     },
     {
@@ -4287,6 +4292,15 @@
       "kind": "file",
       "bytes": 3777,
       "sha256": "33d928c3ed3f9f206f65a8dc83ae3076fbe3646a1c8ef6967f0bba14e6c1a425",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dtools/references/tool-catalog.md",
+      "index_mode": "100644",
+      "index_object": "8b496226295c6e556991fdf9f0da22627788e2f3",
+      "kind": "file",
+      "bytes": 2236,
+      "sha256": "956679d00c082b47167774f656414adeca2f08f021a5f84757030f0827b074c3",
       "executable": false
     },
     {
@@ -4796,10 +4810,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "d9f64a43efecaa1eae2fdf41676c187713dc9ca4",
+      "index_object": "7e818ab8e16958256b2708de5361f01d21c39b0f",
       "kind": "file",
-      "bytes": 20288,
-      "sha256": "1c1f11ed7f514fc7902aede63f6a60430a6ef3cfeb6a7cfdf55373de4448e741",
+      "bytes": 20639,
+      "sha256": "96bd9b2fe47cbcb16264580bd35c20ebcc12e82a2d5b4eb3c6f1ce80db1aaa83",
       "executable": false
     },
     {
@@ -4810,10 +4824,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "2e189fe38ef09d5e9f1aa2f869c663db1d4304c2",
+      "index_object": "365a0ae9bc6e9e7c1241913f052c4c9a5ec5a1e4",
       "kind": "file",
       "bytes": 6394,
-      "sha256": "669237715c47d599c018f708be17c301924f5ecf13161ffbb67b61aa943f611d",
+      "sha256": "29839495733b9d9fc62dc542fa5d7e9bc93e4535a8006069a824c5a1a3e52ba0",
       "executable": false
     },
     {
@@ -4828,19 +4842,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "6f2dd3dd21f470e5c16ad10483df06e54250b7b0",
+      "index_object": "af97af02f4cdf5d340b279be866d593c1b0a699c",
       "kind": "file",
       "bytes": 3011,
-      "sha256": "5ef170a05af60c725e40d126d18d0f772f6ed44c2f1a10aa870003b4ebba8e34",
+      "sha256": "e4dc1eb98c8c831ed212aa32d3268ff9d29021802d9018da01212efff408e788",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "42dc1a250a157eab530f184d371bde79f0fdf6bf",
+      "index_object": "ec0fe254283b1dde6c8cdae9b78d418cf195a89a",
       "kind": "file",
-      "bytes": 46599,
-      "sha256": "463bd7efdac41805fd8b8d5bb5a514f2b836ea1e4cc28f12bb83e55dac1d8696",
+      "bytes": 47604,
+      "sha256": "e87f020176433aef019017d255789ce487dbde8cb60d9b9dee09a9ab8173cf24",
       "executable": false
     },
     {

@@ -178,6 +178,16 @@ class InventoryTests(unittest.TestCase):
             content = (inventory_module.SKILLS / reader / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("explicit user authorization", content)
 
+    def test_router_preserves_scratch_and_server_ownership(self):
+        router = (inventory_module.SKILLSET / "AGENTS.md").read_text(encoding="utf-8")
+        catalog = (inventory_module.SKILLS / "4dtools" / "references"
+                   / "tool-catalog.md").read_text(encoding="utf-8")
+        self.assertIn("skills/4dtools/references/tool-catalog.md", router)
+        self.assertIn("never stop another session's server", router)
+        self.assertIn("clean up only paths created for this task", router)
+        for tool in ("dependencies-cli", "fourdform", "fmp2json", "sqlite2json"):
+            self.assertIn(tool, catalog)
+
     def test_aikit_streaming_examples_flag_untrusted_html(self):
         reference = (inventory_module.SKILLS / "4daikit" / "references"
                      / "async-streaming.md").read_text(encoding="utf-8")

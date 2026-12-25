@@ -66,53 +66,16 @@ Before every tool4d or LSP start, check the target project's
 inside the repository. If declared dependencies need staging, follow
 [4dcomponents](skills/4dcomponents/SKILL.md) before starting.
 
-The `4dtools` skill currently provisions tools such as:
-
-- `xmllint`
-- `boon` (JSON Schema validator)
-- `tool4d-lsp-stdio` (4D LSP bridge for validation and code intelligence)
-- `dependencies-cli` (experimental component staging for tool4d; its
-  releases are published separately in `miyako/dependencies-cli`)
-- `4d-language-classic` (natural-language lookup service for 4D
-  classic-language commands)
-- `4d-language-oop` (natural-language lookup service for the 4D object
-  (OOP) language class reference)
-- `4d-catalog-diagram` (renders a `.4DCatalog` as an HTML diagram, SVG or
-  PNG)
-- `fourdform` (static `.4DForm` to PNG reference previews, macOS/Windows
-  arm64/x64; not real 4D runtime captures or native screenshots)
-- `fmp2json` / `fmp2sqlite` (FileMaker `.fmp12` table/record dumps for
-  ports and surveys; macOS/Linux arm64/x64, Windows x64)
-- `jetdb` (Microsoft Access `.mdb`/`.accdb` reader: tables, schema, CSV
-  export, queries, VBA, forms/reports, macros; macOS/Linux arm64/x64,
-  Windows x64)
-- `dbf2json` (dBase / Clipper / FoxPro / Visual FoxPro `.dbf` reader:
-  schema, JSON/CSV/SQL export, `.dbc` containers, index expressions;
-  macOS/Linux arm64/x64, Windows x64)
-- `px2json` (Borland Paradox `.DB`/`.MB` reader: schema, primary keys,
-  JSON/CSV/SQL export, memos and BLOBs, encrypted tables, integrity
-  checks; macOS/Linux arm64/x64, Windows x64)
-- `tps2json` (Clarion TopSpeed `.tps` reader: every table in a file,
-  schema with keys, JSON/CSV/SQL export, MEMO/BLOB extraction, OWNER
-  passwords; macOS/Linux arm64/x64, Windows x64)
-- `ixf2json` (IBM PC/IXF `.ixf` reader for Db2 exports: columns, primary
-  key, Db2 indexes, JSON/CSV/SQL export, LOB and XML files, consistency
-  checks; macOS/Linux arm64/x64, Windows x64)
-- `sqlite2json` (SQLite 3 database reader: schema, keys, indexes, foreign
-  keys, views and triggers, JSON/CSV/SQL export, column storage profiles,
-  WAL and journal handling, integrity checks with an independent raw
-  parser; macOS/Linux arm64/x64, Windows x64)
-- `4dcompile-errors` (4D compiler diagnostic lookup and statement context;
-  macOS universal, Linux x64/arm64 and Windows x64 releases from the
-  separate `miyako/4d-compile-errors-cli` repository)
+The [4dtools tool catalog](skills/4dtools/references/tool-catalog.md) describes supported tools and platform scope.
 
 Individual skills specify which tools they require.
 
 ## Skill Selection
 
 Use the most specific applicable skill. Each skill is a `SKILL.md` file
-in the `skills/` directory relative to this file. Every topic has exactly
-one owning skill; other skills link to it instead of restating it.
+in the `skills/` directory relative to this file. Prefer the designated
+owner for each topic; when ownership or guidance is unclear, surface the
+conflict rather than inventing a resolution.
 
 Inspect the repository and its artifacts before selecting a primary skill.
 Start with that skill alone; add another when the work crosses an ownership
@@ -317,9 +280,10 @@ For multi-step 4D coding sessions (writing, validating, fixing, exploring
 code), use the one-shot subcommands (`hover`, `completion`,
 `goto-definition`, `document-symbols`) for a handful of calls, or start a
 self-managed persistent server (`tool4d-lsp-stdio mcp --project ...`,
-which prints a PID and returns) and reuse it across many calls, stopping
-it (`mcp --stop`) at the end of the task -- no host configuration
-required. See `skills/4dlsp/SKILL.md` for details; older provisioned
+which prints a PID and returns) and reuse it across many calls. Record its
+PID and stop it at the end only after verifying that this task started it;
+never stop another session's server. No host configuration is required.
+See `skills/4dlsp/SKILL.md` for details; older provisioned
 builds may lack these one-shot subcommands, in which case fall back to
 its "No MCP client available" section.
 
@@ -351,10 +315,10 @@ When a tool may not be available on the host, follow the fallback mechanism
 defined by the applicable skill.
 
 For reference repositories (other demos, templates, the skills source),
-`git clone` them into a dot-folder inside the workspace (e.g.
-`.ref/<name>`) and add it to `.git/info/exclude`. This works when web
-fetches or paths outside the workspace are denied, and keeps the clones
-out of commits. Delete them when done.
+clone into a new private scratch directory when needed. Never overwrite or
+delete an existing path, and clean up only paths created for this task after
+preserving any results that must survive it. If scratch space must be inside
+the workspace, check existing ignore rules before changing them.
 
 ## Schemas
 

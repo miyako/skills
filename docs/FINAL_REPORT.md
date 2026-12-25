@@ -99,7 +99,8 @@ the separately released tools, stops on unsupported Windows architectures,
 and aligns source builds with explicit user authorization and the existing
 installation gate. The moved recipe bodies were compared to the prior
 revision. The entry point fell from 35,960 to 24,386 bytes; this is not a
-token measurement. PowerShell execution was unavailable locally.
+token measurement. The subsequently added catalog link brings it to 24,477
+bytes. PowerShell execution was unavailable locally.
 
 The LSP guide retains the user-directed one-shot/self-managed preference and
 never suggests host registration. Its self-managed protocol details now live
@@ -109,11 +110,16 @@ encoding and notes that a negotiated alternative must be respected. The
 example was tested with a supplementary Unicode character, not against a
 live LSP server.
 
+The router now points to the tool owner's capability catalog rather than
+embedding it, requires verified ownership before stopping a server, and
+limits reference-clone cleanup to this task's own scratch paths. It no
+longer states that topic ownership has already been fully established.
+
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-136 unchanged canonical files, 44 changed files, 25 added files and
+136 unchanged canonical files, 44 changed files, 26 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -124,7 +130,7 @@ its own self-hash; semantic completeness and ownership are not established by
 these detections. The generated [Markdown summary](INVENTORY.md) reports
 per-skill and reference sizes without treating them as token counts.
 The reference reachability scanner finds no unreached Markdown references
-among the 105 tracked Markdown references by its literal-path rules; this
+among the 106 tracked Markdown references by its literal-path rules; this
 does not prove an agent will select them appropriately. It reports no
 unresolved local-path candidates or possible cross-skill-owner references
 under its literal-path rules. This does not establish semantic ownership.
@@ -154,10 +160,10 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 136 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 137 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
-| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 156 Markdown files |
-| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 156 Markdown files |
+| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 157 Markdown files |
+| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
 | `python3 .github/scripts/reference_reachability.py` | 98 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
 | `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 136 unchanged, 44 changed, 18 added, none removed; all changed files have ledger entries, not necessarily every rule |

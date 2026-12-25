@@ -20,7 +20,7 @@ the cost of a combined chat prompt; separators and the chat template matter.
 The router's 1,000-token and typical-task 6,000-token figures are design
 targets, not measured outcomes or deletion thresholds.
 
-The router is now 26,555 bytes, compared with 28,640 bytes at baseline.
+The router is now 24,630 bytes, compared with 28,640 bytes at baseline.
 This byte reduction is not a measured token or model-performance gain.
 The `4dcli` entry point is now 58,354 bytes versus 115,799 at baseline;
 startup-method contracts and specialized testing details were moved to

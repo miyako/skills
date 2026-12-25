@@ -43,6 +43,8 @@ not the skills release.
 [`miyako/fixerupper-cli`](https://github.com/miyako/fixerupper-cli/releases),
 not the skills release. See [fixerupper provisioning](#fixerupper-provisioning).
 
+See the [tool catalog](references/tool-catalog.md) for capability and platform summaries.
+
 Currently the release provides platform-specific builds of:
 
 * `xmllint`
