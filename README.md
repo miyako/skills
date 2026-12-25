@@ -17,6 +17,12 @@ attendee-shared demos, `technote-*` technote localisation only.
 
 ## Skills
 
+### Application challenges
+
+| Skill | Scope |
+|---|---|
+| [`create-new-application-from-brief`](4d-skills/skills/create-new-application-from-brief/SKILL.md) | Creative 4D back-office MVP from a business brief: [reusable agent prompt](4d-skills/skills/create-new-application-from-brief/references/agent-prompt.md), [12 business briefs](4d-skills/skills/create-new-application-from-brief/references/business-briefs.md), supervised four-hour limit and [evidence-based learning/feedback loop](4d-skills/skills/create-new-application-from-brief/references/learning-and-feedback.md) |
+
 ### 4D artifacts and tooling
 
 | Skill | Scope |
