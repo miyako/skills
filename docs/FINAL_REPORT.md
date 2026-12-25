@@ -486,6 +486,7 @@ are tested; its cases have not been evaluated by a model.
 | ORDA save-failure handling | 21 R5 build 100233: isolated synthetic data produced a returned stamp-conflict status and the example raised error 1001; a separate duplicate-primary-key attempt entered `Catch` before `save()` returned. No form interaction tested. |
 | ORDA indexed and null queries | 21 R5 build 100233: fresh synthetic longint records produced two range matches and one literal-null match; binding `Null` produced zero matches. |
 | ORDA selection copy | 21 R5 build 100233: adding to a query selection raised 1637; adding to its copy succeeded. No list-box interaction tested. |
+| Isolated 4D language and LSP tools | Release v0.1.12 macOS arm64 lookup binaries returned the expected JSON Parse and Entity.save results. LSP 0.3.0 with tool4d 21 R5 build 100233 reported zero diagnostics for the synthetic query method and a syntax error for a deliberately broken control. |
 | Isolated `project_form_to_image` capture | The bundled method produced a valid 700×381 PNG of the copied root form; static template only |
 | Six-model evaluation | Not run |
 
@@ -514,6 +515,29 @@ first raised error 1637; adding it to `.copy()` succeeded, leaving the
 original length at one and the copy at two. Tool4d used
 `--create-data --headless --skip-onstartup --startup-method=SelectionCheck`.
 This does not test list-box rendering or relation selections.
+
+For the language and LSP checks, the three v0.1.12 macOS arm64 release
+archives were downloaded with `SHA256SUMS` to a new private scratch
+directory, checked against that manifest, inspected for safe members and
+staged without overwriting existing files. `codesign --verify --strict`
+passed for all three binaries; notarization was not independently checked.
+The archive SHA-256 values were:
+
+| Asset | SHA-256 |
+|---|---|
+| `tool4d-lsp-stdio-macos-arm64.tar.xz` | `1a85109566035ff3ec025400b9b1e8b23b9de2bd7edf58eed2930bc38ede4b33` |
+| `4d-language-classic-macos-arm64.tar.xz` | `52e227897f10af069cfb53c15a8eeee7476f8d12748ada79a2149904a7f1e067` |
+| `4d-language-oop-macos-arm64.tar.xz` | `9f24f92906a84f84d1842472769bfb4f9dae84fc00de03b6341d7b50dd95921b` |
+
+The classic `query 'read a json file' --limit 3 --json` included
+`JSON Parse`; `member Entity.save --json` returned a member with an Object
+return type. The OOP snapshot reports compiler build 21R5.100156. For the
+LSP, a disposable project contained the previously executed `QueryCheck`
+and a separate method with invalid syntax. `validate --json --tool
+<21R5.100233 executable> --workspace <copied Project>` returned zero
+diagnostics for the former and one severity-1 syntax error for the latter;
+the process exited 1. This validates the control and those two files, not
+full compiled-mode checking or other projects.
 
 For the sample-data lookup, a temporary copy of `Project/` had an
 `Resources/en.lproj/sampleData.json` fixture beside it. The first 4D block
@@ -601,8 +625,8 @@ These are route and prerequisite checks, not completed development tasks:
 | 4dproject | The root form example has a `.4DProject` with compatibility version 2130; the separate `4d-skills/Project` example has no project anchor. |
 | 4dcatalog | The repro template passed the local DTD check above; runtime acceptance remains unknown. |
 | 4dform | Both bundled examples passed the Draft 4 schema; the copied root form produced a static 4D screenshot. Runtime wiring and event behavior remain unverified. |
-| 4dlang | Both local lookup binaries are required for an unfamiliar API; they were not present in the workspace. |
-| 4dlsp | Check dependencies and pin a suitable tool4d; the LSP executable was not available on PATH or in this workspace. |
+| 4dlang | The isolated release lookup tests above returned expected classic and OOP results; they do not prove every lookup or target version. |
+| 4dlsp | The isolated release validation and negative control above exercised the pinned 21 R5 tool4d; compiled-mode and other-project coverage remain separate. |
 | 4dcli | The copied root example compiled headlessly as described above; task-specific behavior and GUI execution remain untested. |
 | 4dorda | Synthetic tests exercised save conflicts, duplicate keys, indexed and null queries, and query-selection copies. The form edit-buffer path and list-box behavior remain untested. |
 | create-new-application-from-brief | A real run requires an explicit challenge, isolated project, durable evidence and external deadline controller; none was started. |
