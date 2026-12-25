@@ -298,20 +298,23 @@ records, and verify the outcome. The return-type observation was measured on
 * **Optimistic locking** (default): `save()` fails with
   `dk status stamp has changed` when another process saved the entity after
   it was loaded.
-* `$e.save(dk auto merge)` merges concurrent changes made to **different**
-  attributes; it fails with `dk status automerge failed` when both changed
-  the same attribute. The 21 R5 beta reference excludes Picture, Object and
+* The documented `$e.save(dk auto merge)` behavior merges concurrent changes
+  by another process or user to **different** attributes; it fails with
+  `dk status automerge failed` when both changed the same attribute. The
+  21 R5 beta reference excludes Picture, Object and
   Text attributes stored outside the record from auto merge; concurrent
   changes there can return `dk status stamp has changed`.
   `$status.autoMerged` tells whether a merge happened when the option is used.
-  **Observed conflict with that contract:** on 21.3 LTS build 100719, an
-  isolated test cloned an entity immediately after its first save, changed
+  **Single-process observation:** on 21.3 LTS build 100719, an isolated
+  sequential test cloned an entity immediately after its first save, changed
   different longint fields through the original and clone, and received
   `success: true` and `autoMerged: true` while the clone's changed field was
   stored as Null. A related run terminated tool4d with signal 11 before
   producing a result. Controls using independently loaded entities or a
-  clone of a freshly loaded entity retained both changes. The cause and
-  scope are unresolved; verify the exact target build and entity lifecycle
+  clone of a freshly loaded entity retained both changes. These tests did
+  not exercise another process or user, so do not establish a conflict with
+  the documented multi-process contract. The cause and scope are unresolved;
+  verify the exact target build and entity lifecycle
   on disposable data before relying on auto-merge, and check persisted
   values as well as status. Preserve and reconcile unexpected results rather
   than retrying against user data. In a separate 21.3 LTS synthetic test,
