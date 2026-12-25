@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 365,
-    "tracked_bytes": 3948931,
-    "tracked_markdown_bytes": 1936213,
+    "tracked_bytes": 3953078,
+    "tracked_markdown_bytes": 1938291,
     "skill_count": 49,
     "router": {
       "bytes": 26555,
@@ -156,7 +156,6 @@
         "4dcli",
         "4dconversion",
         "4ddbf",
-        "4dfmp12",
         "4dform",
         "4dixf",
         "4dmandatory",
@@ -673,10 +672,10 @@
       "group": "tooling and development",
       "purpose": "Read FileMaker Pro source files (.fmp12, and legacy .fp3/.fp5/.fp7) with the fmptools CLI: dump every table's columns and records as JSON or SQLite to recover the real schema, sample data and foreign keys of a FileMaker solution. Use when porting a FileMaker project to 4D, surveying an inherited project that ships a FileMaker source file, or verifying that a port's schema and seeded data match the original.",
       "description": "Read FileMaker Pro source files (.fmp12, and legacy .fp3/.fp5/.fp7) with the fmptools CLI: dump every table's columns and records as JSON or SQLite to recover the real schema, sample data and foreign keys of a FileMaker solution. Use when porting a FileMaker project to 4D, surveying an inherited project that ships a FileMaker source file, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 17765,
-      "lines": 334,
-      "words": 2607,
-      "sha256": "3f960ed5b1c8a4b7bdd3a4a95c2f330aa93621bbe680235dd771a95cb14ccec8",
+      "bytes": 19488,
+      "lines": 354,
+      "words": 2836,
+      "sha256": "d0722b87c569b86d3c589c741a2f5157b9e5572033e051ee44a525066da4dc12",
       "tokens": null,
       "references": [
         {
@@ -688,10 +687,11 @@
       "resources": [],
       "schemas_mentioned": [],
       "skills_linked_to": [
-        "4dcatalog",
         "4dform",
         "4dlang",
-        "4dstartup"
+        "4dorda",
+        "4dstartup",
+        "4dtools"
       ],
       "skills_linking_to": [
         "4dlang"
@@ -1409,6 +1409,7 @@
       "skills_linking_to": [
         "4dcatalog",
         "4dembeddings",
+        "4dfmp12",
         "4dlang",
         "create-new-application-from-brief",
         "demo-vector-search"
@@ -1709,6 +1710,7 @@
         "4dcompile-errors",
         "4dcomponents",
         "4dconversion",
+        "4dfmp12",
         "4dform",
         "4dlang",
         "4dlsp",
@@ -3377,10 +3379,10 @@
     {
       "path": "4d-skills/skills/4dfmp12/SKILL.md",
       "index_mode": "100644",
-      "index_object": "f6975d4d64c96e612576d676aba462d26343d759",
+      "index_object": "44a80cd2270309d1db63d5b63ae036cdb3cda2ef",
       "kind": "file",
-      "bytes": 17765,
-      "sha256": "3f960ed5b1c8a4b7bdd3a4a95c2f330aa93621bbe680235dd771a95cb14ccec8",
+      "bytes": 19488,
+      "sha256": "d0722b87c569b86d3c589c741a2f5157b9e5572033e051ee44a525066da4dc12",
       "executable": false
     },
     {
@@ -4682,10 +4684,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "07bf621c1d1e85e81da54065df48faf21d69d636",
+      "index_object": "69e54dc592e9d09598ca4debdce88924db911953",
       "kind": "file",
-      "bytes": 17576,
-      "sha256": "cd5a1af49063317d8589e6519ba2614c3635ea04482ab49e087c43e2ce79844b",
+      "bytes": 17931,
+      "sha256": "325762d399617c98ca6ad7e29b176eeddbdebdc520c40c172a40868a4305825f",
       "executable": false
     },
     {
@@ -4696,10 +4698,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "4e75cbc733d4d17cc9ed6f6dd74805923d61e831",
+      "index_object": "f967302064d5ff5956453bc5bf9cd73ad16a0cc2",
       "kind": "file",
       "bytes": 6389,
-      "sha256": "1f5ccf776cf04cece487df7ab1826f2bda975fc98e8c1edcf9f3339ceed9d1eb",
+      "sha256": "b2b75167cea3a1658fb8fec3c168778addef0b93a1d8848f1f306917de354e27",
       "executable": false
     },
     {
@@ -4723,10 +4725,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "e0bee77ad740a973a803d2cb176ead1f60d8cd28",
+      "index_object": "7d71c14e0488276809ad9151d2e49b69717826e4",
       "kind": "file",
-      "bytes": 36995,
-      "sha256": "a928b1dabb3687c6a38030bcde700de586139fadb3065a7b2a0c6494e691b662",
+      "bytes": 39064,
+      "sha256": "2b5e50db902fa9b840ca8b26e5bd121dc1bcb75b0712e85fe543d343ce3a999d",
       "executable": false
     },
     {

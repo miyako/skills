@@ -25,11 +25,11 @@ relationships are **not** extracted -- only tables, columns and records.
 
 ## Why
 
-When a FileMaker source file is available, it is authoritative. Do not
-reconstruct its schema or sample data from screenshots, string dumps or
-guesswork: extract it, then verify any port against the extraction. A
-reconstruction can silently diverge (missing rows, invented field types,
-misread free-text vs. fixed-value fields); a dump cannot.
+When an authorized FileMaker source file is available, use it as the source
+of truth rather than reconstructing schema or data from screenshots or
+guesswork. An extraction can also be partial or misinterpreted: preserve
+the source, inspect errors and omissions, and verify any port against
+available source evidence.
 
 ## Tool
 
@@ -43,8 +43,13 @@ This skillset provisions `fmp2json` and `fmp2sqlite` (the formats agents
 consume); `fmp2excel` is not built. Provision both through `4dtools`
 (destination `tools/4dfmp12/`; Windows builds are x64-only). The upstream
 releases do not ship a binary for every platform -- if `4dtools` reports no
-artifact for this machine, build from source; fmptools is an autotools
-(C/Gettext) project, not Rust, so there is no `cargo` step:
+artifact for this machine, a source build may be considered; fmptools is an
+autotools (C/Gettext) project, not Rust, so there is no `cargo` step. The
+historical commands below do **not** prevent directory or binary collisions;
+do not execute them as written. Obtain trusted source, use a fresh isolated
+build directory, check dependencies, and install only after the checksum,
+path, license and collision gates in [4dtools](../4dtools/SKILL.md) are met.
+Do not modify the user's global PATH or overwrite an existing binary.
 
 ```sh
 git clone https://github.com/evanmiller/fmptools && cd fmptools
@@ -64,34 +69,34 @@ supported CLI for it -- see
 worked reassembly recipe).
 
 The surveyed `.fmp12` usually belongs to the upstream author or the client.
-Keep it out of the published repository -- add its directory to the
-consumer's `.gitignore` and `git rm --cached` it if it was committed -- and
-attribute the original author in the port's README or About screen without
-implying endorsement. Committing the source file itself redistributes work
-you do not own.
+Before publishing it, establish permission; a `.gitignore` does not untrack
+already committed files. Inspect tracked paths and obtain explicit approval
+before untracking anything. Attribute the original author in the port's
+README or About screen where appropriate without implying endorsement.
 
 Dumped text values can carry trailing **FileMaker Private Use Area
 characters** (U+E000–U+F8FF), e.g. a value that displays as `01` dumps as
 `"01\ue000"` -- FileMaker uses the PUA to mark formatting/value-list state,
-and it survives into the JSON and SQLite dumps. When porting the data,
-strip the range (keep only code points outside U+E000–U+F8FF) or seeded
-records will not string-compare equal to the literals you see on screen.
-Observed with app0138 (簡易プロジェクト管理) on 21.2-era fmptools.
+and it survives into the JSON and SQLite dumps. In one app0138
+(簡易プロジェクト管理) extraction with 21.2-era fmptools, these markers
+affected comparisons to screen literals. Preserve the original dump:
+private-use characters can also carry meaningful data. Investigate their
+use in the source and, only with approval, produce a separately identified
+normalized copy with the transformation and affected values recorded.
 
 When a download is a **zip archive** (check with `file`), member-name
 encoding varies by sample: some zips are **UTF-8 flagged** (app0125 製品管理
-was), others store **Shift-JIS names**. macOS BSD `unzip` fails on both
-kinds of non-ASCII names (`Illegal byte sequence`). Extract with Python's
-`zipfile` — it decodes UTF-8-flagged names automatically — and only apply
-the cp437→shift-jis re-decode below when the names come out wrong:
+was), others store **Shift-JIS names**. macOS BSD `unzip` failed on both
+observed non-ASCII cases (`Illegal byte sequence`). Python's `zipfile`
+decodes UTF-8-flagged names automatically; a cp437→shift-jis re-decode may
+be appropriate only when the decoded names are wrong and the encoding is
+verified.
 
-```python
-import zipfile
-with zipfile.ZipFile("download.zip") as z:
-    for info in z.infolist():
-        name = info.filename  # already correct for UTF-8-flagged zips
-        z.extract(info, "extracted")  # write under your own ASCII-safe name
-```
+Before any extraction, inspect the archive and decoded destination names:
+reject escaping or absolute paths, links, special entries, duplicates,
+platform-colliding names and unsafe Windows paths. Use a new isolated
+directory, never overwrite existing files, and stop if those checks cannot
+be performed. Do not blindly call `extract` on untrusted members.
 
 Do **not** re-decode every name unconditionally with
 `errors='replace'`: on a UTF-8-flagged zip that corrupts the Japanese
@@ -99,10 +104,10 @@ names instead of fixing them (measured with app0125).
 
 The Claris sample applications this skillset ports live under
 `https://content.claris.com/jpapps/<NNNN>` (e.g. app0126 at
-`https://content.claris.com/jpapps/0126`); the download delivers the source
-as `app<NNNN>.bin`; when `file` does not report it as a zip archive, it is
-the `.fmp12` itself under a generic name -- copy it to a `.fmp12` name
-before dumping.
+`https://content.claris.com/jpapps/0126`); a download can deliver the source
+as `app<NNNN>.bin`. When it is not an archive, identify its format before
+assuming it is `.fmp12`; if a renamed copy is needed, create it in a new
+scratch location without overwriting existing files.
 
 ## Files saved by FileMaker Pro 21.0.1 (chunk code 0x25)
 
@@ -126,31 +131,40 @@ around the failing offset (patch `src/block.c`'s unknown-code branch to
 `fprintf` the context to stderr) -- this confirms the position pattern
 before changing anything.
 
-Workaround: patch the unknown-code branch in `src/block.c` to skip the
-single byte and continue (`p++; continue;`) instead of erroring out, then
-rebuild (`touch src/block.c` first -- an unchanged timestamp makes
-`make` report "Nothing to be done" and the old binary stays in place).
-The dump that results is complete and valid: verify by checking FK
-integrity, per-table row counts and timestamps against the app's
-published screenshots, and by confirming no PUA characters survive (see
-above). fmptools' pops on an empty path are guarded no-ops, so treating
-0x25 as a POP is equally safe.
+An experimental patch skipped the byte (`p++; continue;`) in that sample;
+an unchanged timestamp also required touching `src/block.c` to force a
+rebuild. Row counts, timestamps and foreign keys were compared with the
+available sample evidence. This does **not** establish completeness or that
+skipping arbitrary unknown codes is safe; treating 0x25 as POP is likewise
+an unverified interpretation outside that observation. Do not apply a
+general unknown-code skip. Preserve the error, source and partial output,
+and use a supported parser or investigate a separately reviewed, isolated
+fix with source-specific validation. If completeness cannot be established,
+report the extraction as incomplete.
 
 ## Usage
+
+Use a new private scratch directory as `OUTPUT_DIR` and confirm both output
+paths are absent before running; preserve independently verified source and
+any previous dumps. These tools write data files and are not a preview.
+Use only authorized data and keep dumps private. Stop on extraction failure;
+`sqlite3` can create an empty database when its input is missing, so do not
+run the inspection commands until extraction succeeds and the output exists.
 
 ```sh
 # JSON: a list of tables, each {name, columns: [{name}, ...], values: [...]}
 # where each row of `values` is a keyed object {column: value} -- iterate
 # the object's keys, never assume positional arrays aligned with `columns`.
-tools/4dfmp12/fmp2json "Source/HACCP管理.fmp12" /tmp/fmp.json
+tools/4dfmp12/fmp2json "$SOURCE_FMP12" "$OUTPUT_DIR/fmp.json"
 
 # SQLite: queryable with the sqlite3 CLI
-tools/4dfmp12/fmp2sqlite "Source/HACCP管理.fmp12" /tmp/fmp.sqlite
-sqlite3 /tmp/fmp.sqlite ".tables"
-sqlite3 /tmp/fmp.sqlite "SELECT * FROM mHACCP;"
+tools/4dfmp12/fmp2sqlite "$SOURCE_FMP12" "$OUTPUT_DIR/fmp.sqlite"
+# Inspect only after successful extraction and confirming the file exists.
+sqlite3 "$OUTPUT_DIR/fmp.sqlite" ".tables"
+sqlite3 "$OUTPUT_DIR/fmp.sqlite" "SELECT * FROM mHACCP;"
 
 # "-" writes JSON to stdout
-tools/4dfmp12/fmp2json "Source/HACCP管理.fmp12" -
+tools/4dfmp12/fmp2json "$SOURCE_FMP12" -
 ```
 
 File names may contain spaces and non-ASCII characters; quote them.
@@ -198,15 +212,20 @@ When porting a FileMaker solution to 4D:
    numeric components; see `skills/4dlang/references/pitfalls.md`), and pass
    `Is null` through as `Null` instead of calling `Date(Null)` (21.2 LTS
    100695).
-   Generated catalogs also need `never_null` on their fields, or blank seeded
-   text reads back as Null (`skills/4dcatalog/SKILL.md`).
+   In one 21.2 LTS test a blank seeded text field read back as Null; guard
+   nullable values and verify the actual round trip. Do not add `never_null`
+   to every generated field: mapping changes NULL semantics. Follow
+   [4dorda](../4dorda/SKILL.md) and obtain explicit approval for each
+   separately justified field policy.
 5. Check the dump's dates against the port's "today-relative" screens. A
    sample authored years earlier seeds today-based screens (a day-detail
    view that opens on the current date, a month calendar) empty and makes
-   overdue lists either empty or all-inclusive. Shift every seeded date by
-   one offset — `Current date - SeedAnchorDate()`, the anchor being a
-   meaningful source date — so the demo is live on first launch, and assert
-   the shifted counterpart in the port's seed test.
+   overdue lists either empty or all-inclusive. If the owner explicitly
+   approves synthetic demo-date shifting, create a separate derived dataset
+   using one offset — `Current date - SeedAnchorDate()`, the anchor being a
+   meaningful source date — record the transformation, preserve the original
+   dates and assert the shifted counterpart in the seed test. Do not shift
+   real source records as a default.
 6. When the source stores **Web Viewer content in a field**, the field
    value is usually the *whole* `data:` URL, prefix included
    (`data:text/html,…<!DOCTYPE html>…`), not the page source. Keep the
@@ -221,10 +240,11 @@ When porting a FileMaker solution to 4D:
    Distributed samples accumulate *orphaned join rows* — rows whose
    `_kf_*ID` no longer matches any `_kp_ID` (app0125 製品管理: 2 of 6
    製品»»部品 rows and 2 of 4 部品»»仕入先 rows pointed at deleted parents).
-   Resolve every join row against the parent maps built from the dump,
-   port only the rows that resolve on both sides, and document the dropped
-   ones in the port's notes; the 4D side should re-assert resolution at
-   seed time instead of trusting the seed file.
+   Resolve every join row against the parent maps built from the dump and
+   preserve and report all unresolved rows. Excluding or repairing a row is
+   a substantive data decision: obtain explicit approval and record the
+   disposition and count before producing a derived seed. The 4D side
+   should re-assert resolution at seed time instead of trusting the seed file.
  8. **Turn every defect found in review into an automated gate, in the
     same commit as the fix.** A documented pitfall without a gate recurs —
     on app0125 the dead-button bug (async `DIALOG` without a window,
