@@ -379,6 +379,7 @@ def main():
                   "fixture_sha256": digest(fixture_path.read_bytes()),
                   "fixture_path": fixture_path.relative_to(ROOT).as_posix(),
                   "fixture_revision": committed_revision(fixture_path),
+                  "case_filter": args.case,
                   "harness_sha256": file_hash(Path(__file__)),
                   "harness_revision": committed_revision(Path(__file__).resolve()),
                   "model_sha256": args.model_sha256, "model_file": Path(model).name,
