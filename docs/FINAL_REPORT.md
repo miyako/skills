@@ -446,7 +446,7 @@ none lack one. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Its optional section queue compares baseline ATX headings with exact
-normalized ledger heading text: 326 of 1,835 headings match and 1,509
+normalized ledger heading text: 330 of 1,835 headings match and 1,505
 are unmatched candidates. These are not counts of audited or missing
 rules: grouped descriptions, duplicate names, preambles, Setext headings
 and non-Markdown content require separate review.
