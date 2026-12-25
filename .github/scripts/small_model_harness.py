@@ -38,7 +38,7 @@ TOOLS = [
             "section": {"type": "string", "description": "Exact heading; omit when listing"},
             "list": {"type": "boolean", "description": "List headings rather than read text"},
             "start": {"type": "integer", "description": "1-based page start"},
-            "lines": {"type": "integer", "description": "Number of lines, at most 100"}},
+            "lines": {"type": "integer", "description": "Number of lines; set to at most 15 for a section"}},
             "required": ["path"]}}},
 ]
 FINISH = {"type": "function", "function": {
@@ -243,9 +243,10 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
                 if mode == "enforced" and phase == 2:
                     path = args["path"].removeprefix("canonical/")
                     section = re.sub(r"^#{1,6}\s+", "", args.get("section", ""))
-                    if (args.get("lines", 40) > 15 or
-                            section not in listed_headings(profile, manifest, events).get(path, set())):
-                        raise ValueError("read at most 15 lines of a previously listed heading from the same file")
+                    if args.get("lines", 40) > 15:
+                        raise ValueError("set the lines argument to 15 or less when reading a section")
+                    if section not in listed_headings(profile, manifest, events).get(path, set()):
+                        raise ValueError("read a previously listed heading from the same file")
                 event = {"name": function["name"], "arguments": args, "ok": True,
                          "output_bytes": len(output.encode()), "output_sha256": digest(output.encode())}
             except (ValueError, KeyError, TypeError, OSError) as error:

@@ -218,6 +218,32 @@ class HarnessTests(unittest.TestCase):
         self.assertFalse(result["tool_events"][1]["ok"])
         self.assertIn("list headings", result["tool_events"][1]["error"])
 
+    def test_enforced_explains_missing_section_limit(self):
+        messages = [
+            {"tool_calls": [{"id": "a", "function": {"name": "read_card",
+                            "arguments": '{"skill":"4dsettings"}'}}]},
+            {"tool_calls": [{"id": "b", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dsettings/SKILL.md","list":true}'}}]},
+            {"tool_calls": [{"id": "c", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dsettings/SKILL.md","section":"Scope"}'}}]},
+            {"tool_calls": [{"id": "d", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dsettings/SKILL.md","section":"Scope","lines":15}'}}]},
+            {"tool_calls": [{"id": "e", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dsettings"}'}}]},
+            {"tool_calls": [{"id": "f", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dsettings"}'}}]},
+        ]
+        def fake_request(_base, _path, _body):
+            return {"choices": [{"message": messages.pop(0), "finish_reason": "tool_calls"}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+        case = {"id": "settings", "prompt": "settings", "expected": "canonical-router",
+                "owner": "4dsettings"}
+        with patch.object(harness, "request", side_effect=fake_request):
+            result = harness.run_case("unused", "model", self.profile, self.manifest,
+                                      "router", case, 41, "enforced")
+        self.assertTrue(result["recovered_pass"])
+        self.assertIn("lines argument", result["tool_events"][2]["error"])
+
     def test_bad_heading_returns_candidates_and_retries(self):
         messages = [
             {"tool_calls": [{"id": "a", "function": {"name": "read_card",
@@ -255,8 +281,8 @@ class HarnessTests(unittest.TestCase):
                   for profile, model in (("candidate", "gemma"), ("baseline", "qwen"),
                                          ("candidate", "qwen"), ("candidate", "qwen25"))
                   for mode in ("auto", "enforced")]
-        names += [f"small-model-heldout-{model}-{mode}" for model, mode in (
-            ("gemma", "auto"), ("qwen25", "auto"), ("qwen25", "enforced"))]
+        names += [f"small-model-heldout-{model}-{mode}"
+                  for model in ("gemma", "qwen25") for mode in ("auto", "enforced")]
         for name in names:
             path = harness.ROOT / "docs" / "evidence" / f"{name}.json"
             report = json.loads(path.read_bytes())
