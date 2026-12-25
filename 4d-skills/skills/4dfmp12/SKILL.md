@@ -277,9 +277,10 @@ When porting a FileMaker solution to 4D:
     silently rewrote `Project/Sources/catalog.4DCatalog`: the header
     comment block was stripped and `collation_locale` `ja-jp` was
     normalised to `ja` (app0125, 21.2 LTS 100695; the rewritten file was
-    caught in `git diff` and restored). `git diff --stat` before every
-    commit and restore rewritten structure files from git unless the
-    change is intended.
+    caught in `git diff` and restored). Run against an isolated copy where
+    possible. Record and back up pre-existing changes before execution, then
+    review the resulting structure diff; do not blindly restore from git
+    and discard user work.
 
 ## Legacy fixed-width text exports (Zengin, JIS)
 
@@ -290,7 +291,9 @@ the bank rejects it even though the character counts look correct. Verify the
 exported **file size** (e.g. 1,332 bytes for header + 8 data rows + trailer +
 end + blank line), not just `Length($text)`.
 
-Use the string API with the ICU charset name; no Blob conversion is needed:
+Use the string API with the ICU charset name; no Blob conversion is needed.
+Write only to an authorized new output path after checking for collisions:
+`setText` overwrites existing files.
 
 ```4d
 $file.setText($text; "Windows-31J"; 0)
@@ -306,12 +309,17 @@ one byte; `2`, `3` and `4` force CRLF, CR and LF. Windows-31J has no BOM, and
 
 - 4D prefers the name **`Windows-31J`**, not `Shift_JIS`: it selects the
   Microsoft CP932 repertoire that the bank actually uses.
-- Sanitize to ASCII plus half-width katakana before writing. Replace a
-  full-width space with an ASCII space and any other unsupported character
-  with `?`, so a record can never grow past 120 bytes.
-- Detect the import encoding from the first line: a Windows-31J record is
-  exactly 120 bytes (121 with CRLF), UTF-8 is longer and contains `0xE0-0xEF`
-  bytes. Only call `getText()` (UTF-8) after that check fails.
+- A prior example replaced full-width spaces with ASCII spaces and other
+  unsupported characters with `?`. This loses information: reject and report
+  unsupported characters by default, or apply a documented substitution only
+  when the recipient's specification and owner explicitly approve it. Verify
+  each encoded record's byte length.
+- Do not infer the encoding solely from line length or particular byte
+  ranges: ASCII is valid in both UTF-8 and Windows-31J, and neither a
+  120-byte record nor bytes `0xE0-0xEF` uniquely identifies an encoding.
+  Obtain the encoding from the source specification or verify it against
+  known source values; report ambiguity. Count the record separately from
+  its line terminator (CRLF adds two bytes).
 - `File.setText` with no charset uses UTF-8 even when the text looks like
   half-width katakana; the bug is invisible until the file is measured.
 - `Character code` takes one argument; use

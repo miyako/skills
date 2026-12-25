@@ -87,6 +87,9 @@ Existing localization IDs, sources and `tips.json` are preserved until an
 approved migration and consumer review. Runtime verification now requires
 private non-colliding outputs and watched shared-desktop safeguards; no new
 GUI verification was performed.
+FileMaker fixed-width guidance no longer treats ambiguous byte patterns as
+encoding detection or silently substitutes unsupported characters. It also
+preserves pre-existing catalog edits when investigating 4D rewrites.
 The separately released fixerupper CLI v0.1.0 is an optional migration helper:
 reviewed native plans supplement rather than replace the existing Python
 helpers. Its bulk Mandatory operation is restricted to cases where every
