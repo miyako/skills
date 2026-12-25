@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--tokenizer", type=Path, required=True,
                         help="local tokenizer directory; remote model IDs are not accepted")
     parser.add_argument("--model", required=True, help="model identifier supplied by operator")
+    parser.add_argument("--tokenizer-id", required=True, help="tokenizer identifier supplied by operator")
     parser.add_argument("--revision", required=True, help="tokenizer revision supplied by operator")
     parser.add_argument("--special-tokens", choices=("include", "exclude"), required=True)
     parser.add_argument("files", nargs="+", type=Path)
@@ -60,7 +61,8 @@ def main():
                       "tokens": len(tokenizer.encode(
                           text, add_special_tokens=args.special_tokens == "include"))})
     print(json.dumps({
-        "model_claimed": args.model, "tokenizer_directory": str(args.tokenizer.resolve()),
+        "model_claimed": args.model, "tokenizer_id_claimed": args.tokenizer_id,
+        "tokenizer_directory": str(args.tokenizer.resolve()),
         "revision_claimed": args.revision, "revision_verified": False,
         "implementation": type(tokenizer).__name__,
         "transformers_version": transformers.__version__,

@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 373,
-    "tracked_bytes": 3994636,
-    "tracked_markdown_bytes": 1959088,
+    "tracked_bytes": 3995098,
+    "tracked_markdown_bytes": 1959259,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2389,10 +2389,10 @@
     {
       "path": ".github/scripts/measure_skill_tokens.py",
       "index_mode": "100644",
-      "index_object": "5e3040b4d870d08664172f09b7983569b91ac88a",
+      "index_object": "06be06b32f78c974d5b8785073836e0812712b03",
       "kind": "file",
-      "bytes": 3393,
-      "sha256": "0a003412d513d38644b6b83349177eb46d647b20d040778b1b6d5443a5ed929b",
+      "bytes": 3551,
+      "sha256": "62a1147dd46aa0a8151139a5f71d17fedddc4a106ff9403af6a8074d3e7b1ea9",
       "executable": false
     },
     {
@@ -2515,10 +2515,10 @@
     {
       "path": ".github/scripts/test_measure_skill_tokens.py",
       "index_mode": "100644",
-      "index_object": "bb021ca88ddd223be10febc4719d7a3bef9e28c5",
+      "index_object": "6dbaffcb6fb39170c88cf7ad54371bb85106496c",
       "kind": "file",
-      "bytes": 2365,
-      "sha256": "4564cf48e8f4eba6f14087ed7f3385146b11d6dee96166318ac1c92e6eca6936",
+      "bytes": 2498,
+      "sha256": "02159c5411a40f3a3fe74e1d56d6df8a97b5062abc59708618e259ed03e19675",
       "executable": false
     },
     {
@@ -4810,10 +4810,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "c37ec3c12135b396ce39076304bad6d194e06c5d",
+      "index_object": "e08fdfafba30428e699d663781a2311e5ca176f8",
       "kind": "file",
-      "bytes": 21866,
-      "sha256": "d893e2b46e896524fd70e8955b8e6fba78e4afb6b2bcd411ae2c0b9051ff2bf2",
+      "bytes": 21960,
+      "sha256": "fd66bb40f04ab9955673974753cc6d0364719c12cef8bbfc4704298bbe35c0ea",
       "executable": false
     },
     {
@@ -4833,19 +4833,19 @@
     {
       "path": "docs/MIGRATION.md",
       "index_mode": "100644",
-      "index_object": "a8795369e97de6ca44c9b0f79eb802950a690f92",
+      "index_object": "8887c341b1908b708d8e5553c26a761e67929fec",
       "kind": "file",
-      "bytes": 3752,
-      "sha256": "cad3cd9a08705adcc2840d3b2d7f93a0682d9a52f1a2518b3e51b2b9c176ec34",
+      "bytes": 3783,
+      "sha256": "2eb93ac623771e700d89d946033230791baa8cf8f601beb7c798abc82fa9ef4c",
       "executable": false
     },
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "49b149e46c2fafa99f206a10f7e319ad28d7fec5",
+      "index_object": "e4107c7b3154fa5f80fb75efe470ed3a17b7b2b3",
       "kind": "file",
-      "bytes": 3173,
-      "sha256": "8fb53575bec411db5be25891a3d4ec2324d11108f885f1d9e269d0222dc07e47",
+      "bytes": 3219,
+      "sha256": "810d5cc978cf3367ae2a97c0a212fbc65fd582b3c5240dfaac64361a09afc876",
       "executable": false
     },
     {

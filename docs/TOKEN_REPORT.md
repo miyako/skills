@@ -12,11 +12,12 @@ revision and content hashes because the working tree may differ from that
 revision. Its tracked-file totals exclude the generated inventory itself.
 
 For an actual measurement, provide locally available tokenizer files, model
-and revision labels, and an explicit special-token choice. The utility
+and tokenizer identifiers, a revision label, and an explicit special-token
+choice. The utility
 records the implementation, library version, file hashes, and per-file
 counts. It also hashes recognized local tokenizer configuration and vocabulary
 files, without reading model weights. This list may omit other tokenizer
-inputs; the supplied model and revision remain operator claims and are not
+inputs; the supplied model, tokenizer identifier and revision remain operator claims and are not
 verified against the local files. Per-file counts cannot simply be summed to assert
 the cost of a combined chat prompt; separators and the chat template matter.
 The router's 1,000-token and typical-task 6,000-token figures are design

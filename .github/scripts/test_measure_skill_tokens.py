@@ -41,6 +41,7 @@ class TokenMeasurementTests(unittest.TestCase):
             (Path(directory) / "vocab.txt").write_bytes(b"vocabulary")
             (Path(directory) / "model.safetensors").write_bytes(b"weights")
             args = ["measure", "--tokenizer", directory, "--model", "local-model",
+                    "--tokenizer-id", "local-tokenizer",
                     "--revision", "local-revision", "--special-tokens", "exclude", str(source)]
             output = io.StringIO()
             with patch.dict(sys.modules, {"transformers": fake}), patch.object(sys, "argv", args):
@@ -49,6 +50,7 @@ class TokenMeasurementTests(unittest.TestCase):
             result = json.loads(output.getvalue())
         self.assertEqual(seen, [("a\r\nb\n", False)])
         self.assertEqual(result["files"][0]["tokens"], 3)
+        self.assertEqual(result["tokenizer_id_claimed"], "local-tokenizer")
         self.assertFalse(result["revision_verified"])
         self.assertEqual(result["tokenizer_files"], [{
             "path": "vocab.txt", "bytes": 10,

@@ -132,8 +132,9 @@ selection rather than implying a fixed file limit.
 
 The optional token-measurement utility records hashes of recognized local
 tokenizer configuration and vocabulary files without loading model weights.
-Those hashes are partial provenance, not proof of the claimed revision or
-an exhaustive list of tokenizer inputs.
+It records separate operator-supplied model and tokenizer identifiers.
+Those hashes are partial provenance, not proof of those identifiers or the
+claimed revision, nor an exhaustive list of tokenizer inputs.
 
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
