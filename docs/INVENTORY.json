@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 361,
-    "tracked_bytes": 3909360,
-    "tracked_markdown_bytes": 1919554,
+    "tracked_regular_files": 362,
+    "tracked_bytes": 3921328,
+    "tracked_markdown_bytes": 1921081,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -1094,10 +1094,10 @@
       "group": "tooling and development",
       "purpose": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
       "description": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
-      "bytes": 22770,
-      "lines": 452,
-      "words": 3169,
-      "sha256": "28d8940bf1e0afef212ebb3b601476d8182bcdbd24096e25126fe9415f915bb6",
+      "bytes": 23767,
+      "lines": 470,
+      "words": 3312,
+      "sha256": "2ab51038615e9ff22a1f080425264f2e425fee9fd5eeb9c485c8e525807b7d79",
       "tokens": null,
       "references": [
         {
@@ -1134,8 +1134,8 @@
       "resources": [
         {
           "path": "4d-skills/skills/4dlocalise/scripts/localise_form_json.py",
-          "bytes": 3235,
-          "sha256": "f1f8bd318b2e0c0f4f138d7327d1931d3fa65b04a07738cedd947c4d08711f6c"
+          "bytes": 6954,
+          "sha256": "4ff48baa8c2e5a7c3a8325095bf0ebf582efd1e536bf220f7f4b33eac3949e46"
         },
         {
           "path": "4d-skills/skills/4dlocalise/scripts/xliff_check.py",
@@ -2429,6 +2429,15 @@
       "kind": "file",
       "bytes": 1759,
       "sha256": "39e20a26f114e248dcb056661120ca9e217531ecd66a75be6dcc8c058f7c877e",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_localise_form_json.py",
+      "index_mode": "100644",
+      "index_object": "1064751ed9a2a4e6559b04ca463ea41ac612399c",
+      "kind": "file",
+      "bytes": 6405,
+      "sha256": "6151b790a436ac415403e778a709facbfec417ecd540727fe9597c6008689f6c",
       "executable": false
     },
     {
@@ -3784,10 +3793,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "2dfa32e7114b3a92343c2479f11655ad67e4c642",
+      "index_object": "3a374cb57505bb92767cbfd2c551cc7436f81399",
       "kind": "file",
-      "bytes": 22770,
-      "sha256": "28d8940bf1e0afef212ebb3b601476d8182bcdbd24096e25126fe9415f915bb6",
+      "bytes": 23767,
+      "sha256": "2ab51038615e9ff22a1f080425264f2e425fee9fd5eeb9c485c8e525807b7d79",
       "executable": false
     },
     {
@@ -3847,10 +3856,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/scripts/localise_form_json.py",
       "index_mode": "100755",
-      "index_object": "d67948a40ebfe19f8083b9685daec069056a075e",
+      "index_object": "03ad79f451a5495fb8b5bd8aa0822727adc94d71",
       "kind": "file",
-      "bytes": 3235,
-      "sha256": "f1f8bd318b2e0c0f4f138d7327d1931d3fa65b04a07738cedd947c4d08711f6c",
+      "bytes": 6954,
+      "sha256": "4ff48baa8c2e5a7c3a8325095bf0ebf582efd1e536bf220f7f4b33eac3949e46",
       "executable": true
     },
     {
@@ -4630,10 +4639,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "a60caee003509e19dabac999b98a4df21ee092e9",
+      "index_object": "5c9fb2e7f24ac98a7072156676c17517c5c1d17f",
       "kind": "file",
-      "bytes": 15060,
-      "sha256": "6d6fad1d5ff1c76a882e6f96451ac6eb9ae66b3abb60711ce63af452f73381d8",
+      "bytes": 15162,
+      "sha256": "bb9909efe77b70e8586d48c7675aff911a33696e9a8a7af125d0fbf7f5494a8e",
       "executable": false
     },
     {
@@ -4644,19 +4653,19 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "8cbb7b9f75d274c8efe60ffd995b9fbb31fb3133",
+      "index_object": "2c807e6e57f62462e194e653fc4ed9e200ac767a",
       "kind": "file",
       "bytes": 6388,
-      "sha256": "91081728b6cb0b90014d192714f2d95d636e9b288c6c9a8fa4bcd6df4bd2921b",
+      "sha256": "1a00c467e8da23032ef3bf713c925bf68cdd76a095fd595af3839b9f879754d2",
       "executable": false
     },
     {
       "path": "docs/MIGRATION.md",
       "index_mode": "100644",
-      "index_object": "718fe8c7c6dba0e33a7215b3e34eb0aa9c87f127",
+      "index_object": "0a154a0be6eff0fd986f9bce024533bb080b9c8d",
       "kind": "file",
-      "bytes": 3164,
-      "sha256": "7078d96ffedfe7d19ac38cf8e8306a720116f6d9a87e62d5d44707953fb38c91",
+      "bytes": 3592,
+      "sha256": "debd23bb85e4dff2a072f787a84509ef5d356d434ac286df8116dbec52a56649",
       "executable": false
     },
     {
@@ -4671,10 +4680,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "5fe1c2f3d47e8c9854c40c5b518f1efb6a37cb41",
+      "index_object": "e1e66acff47f594df6744755523eabd0353a7058",
       "kind": "file",
-      "bytes": 29934,
-      "sha256": "e62746b85bbfa6f072fa8323186c3ef63315a951fa7b66ba5527df75ad0ff7e8",
+      "bytes": 30251,
+      "sha256": "b6f79c280320705f48494e29b090a632f4f2cd62ebdf281729a8ad3455bda477",
       "executable": false
     },
     {

@@ -1,7 +1,9 @@
 # Migration
 
-No skill identifier, path, schema, release workflow or published distribution
-has changed. Existing consumers can continue to mount the `dist` branch.
+No existing skill identifier or schema has been removed. Some detailed
+sections moved to linked references; release workflows and the published
+distribution are unchanged. Existing consumers can continue to mount the
+`dist` branch.
 The pilot clarifies routing and avoids unsafe process cleanup; it does not
 change 4D version assumptions. The existing `4d-skills/MIGRATION.json`
 continues to describe legacy instruction migrations.
@@ -14,6 +16,12 @@ by explicit approval of every affected field; it is not a universal baseline.
 Host MCP setup details now live in `4dlsp/references/host-mcp.md`. The
 router and skill prefer one-shot or self-managed LSP and no longer suggest
 host registration; setup details are for user-initiated requests.
+
+The localization form converter now defaults to a dry run. Applying changes
+requires explicit approval and the mapping and form digests printed by that
+reviewed run; follow the backup and metadata precautions in `4dlocalise`.
+The XLIFF generator no longer replaces differing existing files; generate
+into a new directory and review replacements.
 
 The new source-repository utilities are optional and require Python 3 and
 PyYAML, already required by the existing skill validator:

@@ -359,7 +359,25 @@ python3 skills/4dlocalise/scripts/localise_form_json.py mapping.json Project/Sou
 `mapping.json` maps exact literals to IDs. The script skips any file that
 does not round-trip, replaces whole-value `text`, `windowTitle`,
 `tooltip`, `placeholder` and `labels` items with `:xliff:` IDs, and lists
-the literals it did not map. Table forms (`Project/Sources/TableForms/`)
+the literals it did not map. A skipped form makes the command fail without
+writing any forms. Dry run is the default. Review the matches and unmatched
+values, obtain approval, and preserve verified independent backups outside
+disposable worktrees. Retain the printed SHA-256 values and, for one form,
+apply the reviewed inputs with:
+
+```sh
+python3 skills/4dlocalise/scripts/localise_form_json.py mapping.json path/to/form.4DForm \
+  --apply --expect-mapping-sha256 <mapping-sha256> --expect-sha256 <form-sha256>
+```
+
+For multiple forms, repeat `--expect-sha256` in the same order as the form
+paths. A changed mapping or form requires a new dry run and review. Use
+isolated copies and avoid concurrent edits: byte checks are not a lock.
+Atomic replacement preserves ordinary permission bits but may change
+ownership or omit special mode bits, ACLs or extended attributes; do not use
+it when those must be retained.
+If an apply fails after writing some files, the command lists them; compare
+and recover from backups as needed. Table forms (`Project/Sources/TableForms/`)
 take the same path. Validate the result with `4dform`.
 
 **Converting `tips.json` tooltips.** Older projects localise tooltips through
