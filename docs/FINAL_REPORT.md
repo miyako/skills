@@ -89,6 +89,8 @@ Catalog and form validation examples now resolve schemas from the skillset
 root while invoking tools from the consumer repository. Their path wiring
 was tested in a disposable consumer with mock tools; system `xmllint`
 also validated the bundled sample catalog against the local DTD.
+The form done-gate also requires inspecting LSP diagnostics rather than
+treating a zero exit status as proof that no errors were reported.
 
 The FileMaker migration guide now preserves original dumps and unresolved
 rows, requires authorization for NULL mapping and derived data changes,

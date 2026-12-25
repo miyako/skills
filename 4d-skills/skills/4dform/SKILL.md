@@ -218,7 +218,9 @@ each explicitly; the sixth is an additional runtime check when available.
    ```
 
 2. **`.4dm` validation reports no errors** for every form method and
-   object method written or modified (exit code `0`):
+   object method written or modified. Inspect the diagnostics and command
+   outcome: an exit code of `0` alone can still accompany errors. Follow
+   [4dlsp](../4dlsp/SKILL.md#exit-codes) for interpretation:
 
    ```sh
    tools/4dlsp/tool4d-lsp-stdio validate --workspace Project/ <each .4dm>

@@ -147,6 +147,7 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("if it differs, do not\nsilently rewrite the file", form)
         self.assertIn("five required checks", form)
         self.assertIn("Correct a\nverified schema gap separately", form)
+        self.assertIn("an exit code of `0` alone can still accompany errors", form)
 
     def test_validation_commands_resolve_schemas_from_skillset(self):
         catalog = (inventory_module.SKILLS / "4dcatalog" / "SKILL.md").read_text(encoding="utf-8")
