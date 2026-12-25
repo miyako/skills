@@ -119,6 +119,8 @@ selection indices. The glossary workflow now stops after a commit-only
 request, checks the index for unrelated work and searches terms literally.
 Demo localization now distinguishes plain form data from an instance of
 the expected form class and validates the agreed target languages.
+Figure review now protects build outputs and later indexed label mappings
+when splitting OCR lines.
 The technical-note release workflow runs preflight in an isolated copy and
 uses separately authorized operations and explicit reviewed asset paths;
 no release was published.

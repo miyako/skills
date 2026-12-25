@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4132134,
-    "tracked_markdown_bytes": 1994614,
+    "tracked_bytes": 4132971,
+    "tracked_markdown_bytes": 1995069,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2341,10 +2341,10 @@
       "group": "technical-note localisation",
       "purpose": "Visually review and fix localised figures using contact sheets and per-label diagram layout overrides; route screenshots to technote-localise-screenshots. Use after translating figures/fig-NN.<tgt>.txt, when the user reports a figure problem, or before release. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
       "description": "Visually review and fix localised figures using contact sheets and per-label diagram layout overrides; route screenshots to technote-localise-screenshots. Use after translating figures/fig-NN.<tgt>.txt, when the user reports a figure problem, or before release. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
-      "bytes": 3272,
-      "lines": 49,
-      "words": 445,
-      "sha256": "cbcaa0f1e5e65573c831b3ff723f28405ff3ca684944775518d15b2d8600c2c4",
+      "bytes": 3627,
+      "lines": 53,
+      "words": 491,
+      "sha256": "a17b2e4ab1093fa571ba67730cd1973973c689eea5357444d57102d3b744fd76",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -4723,10 +4723,10 @@
     {
       "path": "4d-skills/skills/technote-review-figures/SKILL.md",
       "index_mode": "100644",
-      "index_object": "74215e08bcfbe11342cc7eca3a16f8161f8d09a4",
+      "index_object": "7f613284db2ee34df40a72b36fe02efe53b3a209",
       "kind": "file",
-      "bytes": 3272,
-      "sha256": "cbcaa0f1e5e65573c831b3ff723f28405ff3ca684944775518d15b2d8600c2c4",
+      "bytes": 3627,
+      "sha256": "a17b2e4ab1093fa571ba67730cd1973973c689eea5357444d57102d3b744fd76",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "7b11ba0b3d10e5b07ec0c7013d09dd2b32038b38",
+      "index_object": "d0aca03886d3ecac8aa5735d5d9421e139e43664",
       "kind": "file",
-      "bytes": 33519,
-      "sha256": "78ea7b2e08d091a31df1aa9c6df4e0d24b028d25a492696c24beedbc03b40535",
+      "bytes": 33619,
+      "sha256": "274254896a1d541cdd8099eaa0ec0d5373d177a6faff14b749f09dff94c173f8",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "f5ff9d277ef2ef6ce3dca44ee8331d512720b175",
+      "index_object": "f6ad6cb94bd8396f4a45f4e3e6eba42236daaa4d",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "46a124ce4091f7878c43963f2a9b544a147a6d646ddda81f8e6a46b9b1479c44",
+      "sha256": "0cb8f10c08eaa291ab20f3adb6fd7ad28e9b539e2bc57555e1bd57b3d013a5c0",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "2cc0f13081430622dad4a6065fd9dce3c1eea7b2",
+      "index_object": "a03d77ef8b75aed29e03e98e3c174119f356c556",
       "kind": "file",
-      "bytes": 109335,
-      "sha256": "b7e6b986d61f46f1f357c55db36a1790608d06db765ac47ff09eb9e56b0b7641",
+      "bytes": 109717,
+      "sha256": "df100a29ab5a20d68ee504520318b34791122038e2103e6eb38a4e05778d423d",
       "executable": false
     },
     {

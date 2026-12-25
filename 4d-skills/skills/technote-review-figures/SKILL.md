@@ -17,7 +17,9 @@ description: >
 > do not use this skill.
 
 1. Inspect target output paths and preserve existing artifacts before
-   `make review` (or `make review FIGS="03 07"`). It builds
+   any build or review target, including `make figures`, `make review` and
+   `make`; keep independent backups of irreplaceable results outside
+   disposable worktrees. `make review` (or `make review FIGS="03 07"`) builds
    `build/contact-N.png`, with the original above the localised version,
    three figures per sheet. Look at each sheet.
 2. For diagram overlays, check the following. For screenshots, use step 4
@@ -34,7 +36,9 @@ description: >
    - Overrides: `scale`, `size` (px), `weight` (`light`/`regular`/`bold`), `align` (`left`/`center`), `dx`, `dy`,
      `box` `[x,y,w,h]` in image pixels, `bg`/`fg` `[r,g,b,a]`, `erase_pad`.
    - If OCR merged two labels into one line: split the line in `fig-NN.<src>.txt` and `fig-NN.<tgt>.txt`, and give
-     each new item an explicit `box`. Measure the boxes on the original image, e.g. crop it with PIL and view it.
+     each new item an explicit `box`. Before changing line counts, review and
+     update affected later `items[N]` mappings and other language files so
+     labels stay aligned. Measure the boxes on the original image, e.g. crop it with PIL and view it.
    - To merge two lines into one label: put the full text on the first line, leave the second empty, and enlarge
      the first `box` if needed.
 4. For screenshots (4D/demo UI, browser content/chrome or native OS dialogs),
@@ -45,5 +49,5 @@ description: >
    overlays, and set `"replace": "fig-NN-<tgt>.png"` only after review.
 5. Finally, run `make` and spot-check the PDF pages with the changed figures: render them with pymupdf
    `page.get_pixmap(dpi=80)` and view.
-6. If a commit is requested, include only approved outputs and list the
-   figures that were changed.
+6. If a commit is requested, review the index, include only approved outputs
+   without unrelated staged changes, and list the figures that were changed.
