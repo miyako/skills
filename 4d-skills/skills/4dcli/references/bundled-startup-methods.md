@@ -262,7 +262,7 @@ runtime appearance.
 ### The dialog screenshot chain
 
 `dialog_screenshot` is one CLI entry point implemented as three methods,
-because of the rendering-cycle rule described under Pattern 4 below.
+because of the [Pattern 4 rendering-cycle rule](startup-method-patterns.md#form-rendering-cycle).
 Installing it means installing all three.
 
 State is handed between them on the form object:

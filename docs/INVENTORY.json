@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 362,
-    "tracked_bytes": 3921328,
-    "tracked_markdown_bytes": 1921081,
+    "tracked_regular_files": 363,
+    "tracked_bytes": 3923765,
+    "tracked_markdown_bytes": 1922838,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -185,16 +185,16 @@
       "group": "tooling and development",
       "purpose": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
       "description": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
-      "bytes": 81308,
-      "lines": 1576,
-      "words": 12204,
-      "sha256": "1219d91fa3579afe31463b676ac87f5d70e140b339e0fd9d01ce63b5e2c6ff70",
+      "bytes": 72072,
+      "lines": 1352,
+      "words": 10824,
+      "sha256": "bbdbbbd76324171fd9ff225270c69923eb05d40aa1889c56db5121e892b41b86",
       "tokens": null,
       "references": [
         {
           "path": "4d-skills/skills/4dcli/references/bundled-startup-methods.md",
-          "bytes": 24562,
-          "sha256": "2bb6fe129b3f8aac63d242b08296324b5c9fc6a03879848c0a5ff08352c2ca8b"
+          "bytes": 24591,
+          "sha256": "b0ab1fb5fd673be5123325c8c53790a0ae0399c7027d4e74b48f55bcd3f8a570"
         },
         {
           "path": "4d-skills/skills/4dcli/references/obtaining-tool4d.md",
@@ -205,6 +205,11 @@
           "path": "4d-skills/skills/4dcli/references/shared-desktop.md",
           "bytes": 7896,
           "sha256": "54c2315af49b17f148cc77a7d857c932784eed61d33d792927365f9318f22839"
+        },
+        {
+          "path": "4d-skills/skills/4dcli/references/startup-method-patterns.md",
+          "bytes": 10849,
+          "sha256": "a5a5e75771de1cec1185173cc324463251e03d3e5aa4e19dab22429684efed01"
         }
       ],
       "resources": [
@@ -2938,10 +2943,10 @@
     {
       "path": "4d-skills/skills/4dcli/SKILL.md",
       "index_mode": "100644",
-      "index_object": "64f8f1996eaeb3d50060b58ce82469eb10a92138",
+      "index_object": "71d829f81311b604a0bd25d9e0e195ecf9c5b676",
       "kind": "file",
-      "bytes": 81308,
-      "sha256": "1219d91fa3579afe31463b676ac87f5d70e140b339e0fd9d01ce63b5e2c6ff70",
+      "bytes": 72072,
+      "sha256": "bbdbbbd76324171fd9ff225270c69923eb05d40aa1889c56db5121e892b41b86",
       "executable": false
     },
     {
@@ -3019,10 +3024,10 @@
     {
       "path": "4d-skills/skills/4dcli/references/bundled-startup-methods.md",
       "index_mode": "100644",
-      "index_object": "d502e981b053b74e4ddaeddef38901e4e9e01f81",
+      "index_object": "1d6c75e97ded084547648f4a388e0ca151b12adb",
       "kind": "file",
-      "bytes": 24562,
-      "sha256": "2bb6fe129b3f8aac63d242b08296324b5c9fc6a03879848c0a5ff08352c2ca8b",
+      "bytes": 24591,
+      "sha256": "b0ab1fb5fd673be5123325c8c53790a0ae0399c7027d4e74b48f55bcd3f8a570",
       "executable": false
     },
     {
@@ -3041,6 +3046,15 @@
       "kind": "file",
       "bytes": 7896,
       "sha256": "54c2315af49b17f148cc77a7d857c932784eed61d33d792927365f9318f22839",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/references/startup-method-patterns.md",
+      "index_mode": "100644",
+      "index_object": "b06b5d9d0de8b6be99f942f87040cd9bfb9d903a",
+      "kind": "file",
+      "bytes": 10849,
+      "sha256": "a5a5e75771de1cec1185173cc324463251e03d3e5aa4e19dab22429684efed01",
       "executable": false
     },
     {
@@ -4639,10 +4653,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "5c9fb2e7f24ac98a7072156676c17517c5c1d17f",
+      "index_object": "4fc90e43f013d9209cb2dc58b99addaa6b19c5c4",
       "kind": "file",
-      "bytes": 15162,
-      "sha256": "bb9909efe77b70e8586d48c7675aff911a33696e9a8a7af125d0fbf7f5494a8e",
+      "bytes": 15277,
+      "sha256": "3ee175847a6401c7fd73c254225513cc19f124d381bb28a8d6373f5fe049f4b1",
       "executable": false
     },
     {
@@ -4653,10 +4667,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "2c807e6e57f62462e194e653fc4ed9e200ac767a",
+      "index_object": "2ed10031f4f2a4fc8ebbc9cf3b983b7178f69952",
       "kind": "file",
       "bytes": 6388,
-      "sha256": "1a00c467e8da23032ef3bf713c925bf68cdd76a095fd595af3839b9f879754d2",
+      "sha256": "4a43db0450fff71a35f53ccb255f3ab66ba83d0adaa71b65171ae798fd66ebb0",
       "executable": false
     },
     {
@@ -4671,19 +4685,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "bad9d38f9dbe5718206dedb7ac3e99a644521d83",
+      "index_object": "cfadb966d7317f73c3a0b07ca2e2a20d81d0be04",
       "kind": "file",
       "bytes": 2580,
-      "sha256": "f51d6cdf2da3e6776672934d4258d1f600a0d3b569759314450c3d973b8301d8",
+      "sha256": "b7c491472122a30bb8e5228dccf0d3891ab576e935d8c2332ccb67f8624ff58d",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "e1e66acff47f594df6744755523eabd0353a7058",
+      "index_object": "001aa0fd84c6134f1d049108e170d2b3f6bdde8d",
       "kind": "file",
-      "bytes": 30251,
-      "sha256": "b6f79c280320705f48494e29b090a632f4f2cd62ebdf281729a8ad3455bda477",
+      "bytes": 30931,
+      "sha256": "ae0b7de12c05aa3f8ef612a5db08312e257e96fed4b83f6a12c8f0ab162ff92f",
       "executable": false
     },
     {
