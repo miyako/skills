@@ -744,6 +744,9 @@ reviewed money conversion, key capacity, uniqueness across write paths and
 approval before cache regeneration. Timezone preservation and search and
 spatial semantic checks are explicit; these are migration safeguards, not
 validated target behavior.
+The dBase reader guidance now treats encodings as file-specific, distinguishes
+blank and overflow-derived nulls, and compares counts against the selected
+record population. No new dBase runtime check was performed for this review.
 The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit
 replacement path and the skill requires the user's approval for it.

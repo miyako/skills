@@ -31,8 +31,9 @@ It does **not** cover 4D artifacts; use the owning skill for those
 never writes to them.
 
 Application source code (`.prg`, `.fmt`, `.frg`, `.qpr`) is plain text in
-the table's code page; read it directly (convert with `iconv -f CP932` or
-the matching code page if it shows mojibake).
+an application-specific encoding, which may differ from a table's code
+page. Preserve the original bytes and verify the encoding before converting
+with `iconv` or another tool.
 
 ## Why
 
@@ -148,8 +149,9 @@ Memo and index files are found beside the table regardless of case
   dbf2json then decodes as cp1252 and warns. If names or memos show
   mojibake (`penedŠs` for `penedès`, `“ú–{` for `日本`), re-run with
   `--encoding` -- `cp437`/`cp850` for DOS Western European data, `cp932`
-  for Japanese, `cp936`/`cp950`/`cp949` for Chinese/Korean. Decide once
-  per application and record it.
+  for Japanese, `cp936`/`cp950`/`cp949` for Chinese/Korean. Verify and
+  record the encoding for each table and relevant memo; do not assume every
+  file in an application uses the same one.
 * **Character** values have trailing padding removed; **leading spaces
   are kept** (xBase code often right-aligns key fields, e.g. `"  0042"`,
   and `SEEK` depends on it). A blank Character value exports as `""`.
@@ -169,7 +171,8 @@ Memo and index files are found beside the table regardless of case
   the content.
 * **NULL** only exists in Visual FoxPro tables with nullable fields
   (`schema` shows `nullable: true`); those values export as `null`.
-  Elsewhere `null` means blank, not SQL NULL.
+  In other cases `null` can represent a blank or a decoding problem such
+  as numeric overflow; inspect warnings and the source before mapping it.
 * **Deleted records** are rows marked for deletion but not yet `PACK`ed.
   They are excluded by default; `info.records.deleted` counts them. Check
   whether the old application ran with `SET DELETED OFF` and decide with
@@ -229,8 +232,9 @@ backups before making changes.
 4. Application layer: port `.prg` code, screen (`.scx`/`.fmt`) and report
    logic deliberately; xBase work-area code (`SELECT`, `SCATTER`,
    `REPLACE`) maps to ORDA entities and selections, not line by line.
-5. Verify: compare record counts (active only) and spot-check values
-   per table against the port's seeded data.
+5. Verify: compare record counts for the selected population, including
+   any deliberately retained deleted records, and spot-check values per
+   table against the port's seeded data.
 6. Check dates against "today-relative" screens. Shift only an approved
    synthetic demo dataset in a separate derived copy, preserving the original
    extraction, as in `4dfmp12`.
