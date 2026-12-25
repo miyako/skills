@@ -13,6 +13,16 @@ description: >
 This skill provisions the external command-line tools used by the 4D
 development skills.
 
+**Installation safety:** reuse a compatible installation. Before installing,
+verify the selected release archive against its matching published checksum,
+inspect its member paths and types, and stage it in a new disposable
+directory. Do not follow archive links outside that directory or overwrite
+any differing existing file. If safe verification or collision-free
+installation is unavailable, stop and report the limitation. The historical
+generic shell and PowerShell recipes below do not implement these safeguards
+and must not be executed as written; prefer the verified per-tool installers
+where available.
+
 Most tools are distributed as GitHub Release assets from:
 
 `https://github.com/miyako/skills/releases/latest`
@@ -109,9 +119,10 @@ MinGW-w64 toolchain and are x64-only.
 > Unauthenticated `curl` to `api.github.com` rate-limits quickly (HTTP
 > 403) and `provision_fourdform.py` fails with `HTTP Error 403: rate
 > limit exceeded` before it downloads anything. When that happens,
-> download the asset with an authenticated client instead and extract it
-> manually (the archive contains the bare executable; with no tag,
-> `gh release download` fetches the latest release):
+> use an authenticated client to obtain the exact release archive and its
+> `SHA256SUMS`, then apply the installation safety gate above. The historical
+> example below illustrates asset naming only and must not be executed as
+> written (with no tag, `gh release download` fetches the latest release):
 >
 > ```sh
 > gh release download -R miyako/skills \
@@ -435,9 +446,9 @@ for staging, platform limits, and verification.
 
 ### macOS and Linux
 
-Complete recipe to provision a tool (e.g., `xmllint` for the `4dcatalog`
-skill; tools other than `fourdform` follow the same pattern with their own
-`DEST_DIR=tools/<skill>` -- see the destination table above):
+Historical asset-selection example (not a safe installation recipe): the
+tool is `xmllint` for `4dcatalog`; other tools use the destinations in the
+table above.
 
 ```sh
 TOOL=xmllint
@@ -490,10 +501,10 @@ rm -f "$TMP_FILE"
 "$DEST_DIR/${TOOL}" --version
 ```
 
-For example, to provision `boon` for the `4dform` skill, set
-`TOOL=boon` and `DEST_DIR=tools/4dform`; to provision
-`tool4d-lsp-stdio` for `4dlsp`, set `DEST_DIR=tools/4dlsp`; to provision
-`4d-language-classic` or `4d-language-oop` for `4dlang`, set
+For example, the asset variables for `boon` are `TOOL=boon` and
+`DEST_DIR=tools/4dform`; the destination for `tool4d-lsp-stdio` is
+`DEST_DIR=tools/4dlsp`, and for `4d-language-classic` or
+`4d-language-oop` it is
 `DEST_DIR=tools/4dlang`. `4d-catalog-diagram` shares `4dcatalog`'s
 directory with `xmllint`, so it uses `DEST_DIR=tools/4dcatalog` as
 well. `fmp2json` and `fmp2sqlite` both use `DEST_DIR=tools/4dfmp12`.
@@ -503,6 +514,8 @@ well. `fmp2json` and `fmp2sqlite` both use `DEST_DIR=tools/4dfmp12`.
 `DEST_DIR=tools/4dixf`. `sqlite2json` uses `DEST_DIR=tools/4dsqlite`.
 
 ### Windows (PowerShell)
+
+Historical asset-selection example only; do not execute it as written.
 
 ```powershell
 $tool = "xmllint"
@@ -538,12 +551,12 @@ or `$destDir = "tools/4dfmp12"` for `fmp2json`/`fmp2sqlite`,
 `$destDir = "tools/4dparadox"` for `px2json`,
 `$destDir = "tools/4dtps"` for `tps2json`, or
 `$destDir = "tools/4dixf"` for `ixf2json`, or
-`$destDir = "tools/4dsqlite"` for `sqlite2json` (run the
-recipe once per tool).
+`$destDir = "tools/4dsqlite"` for `sqlite2json`. These are destination
+examples, not authorization to run the historical recipe.
 
 ## Provisioning Multiple Tools
 
-Repeat the download recipe for each required tool. Do not batch-download
+Apply the installation safety gate to each required tool. Do not batch-download
 tools that are not needed by the current operation.
 
 Common sets:

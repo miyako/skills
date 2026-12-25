@@ -10,8 +10,8 @@
   ],
   "totals": {
     "tracked_regular_files": 339,
-    "tracked_bytes": 3755450,
-    "tracked_markdown_bytes": 1872872,
+    "tracked_bytes": 3758942,
+    "tracked_markdown_bytes": 1874999,
     "skill_count": 47,
     "router": {
       "bytes": 29220,
@@ -182,10 +182,10 @@
       "group": "tooling and development",
       "purpose": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
       "description": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
-      "bytes": 115593,
-      "lines": 2268,
-      "words": 17452,
-      "sha256": "24d1c052c0fadd00a8b5f1dc42d8af87c51fb6078e17886363beaf3481f48214",
+      "bytes": 115646,
+      "lines": 2269,
+      "words": 17460,
+      "sha256": "87039c89d131f5a5339cf15169dd4a867be580a3afb002f2f313d836ea6f1064",
       "tokens": null,
       "references": [
         {
@@ -1327,10 +1327,10 @@
       "group": "project and artifact management",
       "purpose": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
       "description": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
-      "bytes": 16095,
+      "bytes": 16132,
       "lines": 340,
-      "words": 2352,
-      "sha256": "a89b45fea0ad6aaf855d84e75d3cf188464ed0903e0cfb805e81c146014399f1",
+      "words": 2357,
+      "sha256": "e6aff529ad2f2bdae87bf43d633916b7d015e95bb091bad25faaf8d99adda539",
       "tokens": null,
       "references": [
         {
@@ -1478,10 +1478,10 @@
       "group": "tooling and development",
       "purpose": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
       "description": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
-      "bytes": 31888,
-      "lines": 720,
-      "words": 4023,
-      "sha256": "66638e2cafa0655b8610358f743f642e74f5d23173ebeeffc44a39aa048ccfb3",
+      "bytes": 32652,
+      "lines": 733,
+      "words": 4132,
+      "sha256": "3a972d4cb45c4dceb070fb8100c23aee4eddf1f754c27264667d8afc914fa98d",
       "tokens": null,
       "references": [],
       "resources": [

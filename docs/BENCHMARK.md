@@ -1,8 +1,11 @@
 # Benchmark protocol
 
-**Status: not executed.** A local `llama-server` executable was found,
-but availability of the six specified checkpoints, their exact
-quantizations, compatible tokenizers and a controlled runtime was not
+**Status: not executed.** Local `llama-server` reports version 1.1.1,
+build 12977, commit `1579b0254`. A bounded search of the standard
+Hugging Face, LM Studio and Ollama cache locations found only a Gemma 4
+E4B Q8 GGUF matching the model-family filenames, not one of the requested
+model/quantization configurations. Other storage locations were not
+searched, and compatible tokenizers and controlled settings were not
 established. Do not infer model performance from byte counts.
 
 Compare A: original canonical repository; B: refined canonical repository;

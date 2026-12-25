@@ -48,6 +48,14 @@ class InventoryTests(unittest.TestCase):
         self.assertNotIn("Read each selected file **exactly once**", form)
         self.assertIn("Revisit", form)
 
+    def test_existing_files_and_tool_installation_have_safety_gates(self):
+        cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
+        project = (inventory_module.SKILLS / "4dproject" / "SKILL.md").read_text(encoding="utf-8")
+        tools = (inventory_module.SKILLS / "4dtools" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("`git checkout` the data", cli)
+        self.assertIn("approval before untracking", project)
+        self.assertIn("must not be executed as written", tools)
+
     def test_link_cycles_and_missing_targets_are_distinct(self):
         data = {"skills": [
             {"name": "a", "skills_linked_to": ["b"]},

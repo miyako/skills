@@ -2127,9 +2127,10 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   file").
 * A run that opens the data file can rewrite it even when the method only
   reads: the engine builds indexes on first use (`IndexManager ... built
-  ...` in the log) and the bytes of a committed `Data.4DD` change. In a
-  repo where `Data/` is committed on purpose, `git checkout` the data
-  files before committing, or the verification run ships binary churn.
+  ...` in the log) and the bytes of a committed `Data.4DD` change. Run
+  verification against a disposable copy instead. If a user's data file
+  changed, report it and preserve the current file; do not restore or
+  overwrite it without the user's explicit decision.
 * Runtime error line numbers count from the start of the **method or
   function** (the `Function` line is line 1), not from the start of the
   class file.

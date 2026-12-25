@@ -252,11 +252,11 @@ Rules:
   whole `tools/` folder: some repositories commit their own scripts under
   `tools/` (the technote-localisation template does).
 * **Ignoring does not untrack.** A `.gitignore` entry has no effect on files
-  already committed. If a repository committed provisioned binaries before the
-  entries were added, run `git rm -r --cached tools/<skill>` for each per-skill
-  directory (the files stay on disk) and commit that removal with the
-  `.gitignore` change. Leave any tracked scripts of the repository's own
-  (e.g. `tools/assets/`) alone.
+  already committed. If a repository committed provisioned binaries before
+  the entries were added, inspect the tracked files and obtain explicit
+  approval before untracking them. With approval, run
+  `git rm -r --cached tools/<skill>`; it changes the index while leaving the files on disk. Leave
+  tracked scripts of the repository's own (e.g. `tools/assets/`) alone.
 * **`Documentation/` is source.** It holds developer-written `.md` files
   attached to methods, classes and forms -- track it.
 * **The compiler writes into the project.** A compile rewrites

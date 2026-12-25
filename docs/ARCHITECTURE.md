@@ -12,6 +12,18 @@ dependency: links may describe an exclusion, an optional operation, or a
 reverse relationship. Consequently the link report's cycles are evidence for
 review, not proof of dependency cycles.
 
+Two smaller link groups have been reviewed in context:
+
+* `4dconversion` routes specific diagnostics to `4dmandatory` or
+  `4dmissingpicture`; each focused skill points back to the conversion
+  backup and lifecycle workflow. These are conditional handoffs, not a
+  requirement to repeatedly load the skills.
+* `technote-review-figures` delegates screenshot localization to
+  `technote-localise-screenshots`, which points back for contact sheets,
+  diagram overlays and PDF review. The handoff depends on the artifact.
+
+The larger mutually reachable group has not been semantically audited.
+
 `skill_bundle.py` produces a complete canonical ZIP or a task-specific ZIP
 from a committed Git revision. Profiles and their root skills are defined in
 `.github/skills/bundles.json`. A task bundle includes the full resources of

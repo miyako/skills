@@ -14,8 +14,10 @@ directories; detailed references and schemas remain canonical in
 and conditional retrieval. The pilot clarifies `4dlang` ownership, allows
 `4dform` references to be revisited for verification, corrects the count of
 its required checks, and reconciles unsafe `4dcli` cleanup advice with
-PID-scoped shared-desktop guidance. Failure observations were retained.
-No other skills were systematically refined.
+PID-scoped shared-desktop guidance. Subsequent targeted safety changes cover
+data files, untracking provisioned binaries and historical tool-installation
+examples. Failure observations were retained. No other skills were
+systematically refined.
 
 The [ledger](rule-ledger.csv) records the pilot's changed rules, including
 the safer replacement of pattern-based cleanup and shared-cache deletion.
@@ -23,7 +25,7 @@ It is **not** an exhaustive ledger of original substantive rules. No skill,
 schema or reference was removed or moved. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-175 unchanged canonical files, five changed files and no additions or
+173 unchanged canonical files, seven changed files and no additions or
 removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -49,13 +51,13 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 93 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 94 passed, including mocked release/provisioning tests and new tooling regressions |
 | `python3 .github/scripts/validate_skills.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 139 Markdown files |
-| `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; three mutually reachable groups require semantic review |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 175 unchanged, five changed, none removed or added; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; two smaller mutually reachable groups reviewed as conditional handoffs, larger group still requires semantic review |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 173 unchanged, seven changed, none removed or added; all changed files have ledger entries, not necessarily every rule |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
-| PX and TPS converter suites | Not run |
+| `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
 | 4D compilation / runtime | Not run |
 | Six-model evaluation | Not run |
 
@@ -102,3 +104,7 @@ cases, and expand technical regressions and functional dry runs. Complete the co
 benchmark only with the required local models, tokenizers and consistent
 runtime available. Update this report with actual outcomes before claiming
 the mission complete.
+
+The generic historical `4dtools` download examples lack checksum,
+archive-path and collision protections. They are explicitly gated from
+execution; a safe general-purpose installer has not been implemented.
