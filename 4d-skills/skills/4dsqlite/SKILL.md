@@ -26,17 +26,17 @@ or a source application:
   (`.anki2`, `.mbtiles`, `.gpkg`, browser and messaging profiles, iOS /
   Android app containers, Core Data stores)
 * their sidecars: `-wal` (write-ahead log; committed transactions are
-  included), `-shm` (reported by the reader; SQLite may use or create it
-  with `--in-place`), `-journal` (rollback journal; a hot one is detected
-  and, by default, not applied)
+  included), `-shm` (reported by the reader; SQLite may use, create or
+  update it with `--in-place`), `-journal` (rollback journal; a hot one is
+  detected and, by default, not applied)
 
 Files are recognised by their 16-byte header (`SQLite format 3\0`), never
 by extension: a Paradox, dBase or Access `.db`/`.dbf` is reported as "not
 SQLite" (use `4dparadox`, `4ddbf`, `4djetdb`). It does **not** cover 4D's
 own data files (`.4DD`) or 4D artifacts. Encrypted databases (SQLCipher,
 SEE) and SQLite 2 files are detected and refused. Database contents are
-read-only; outputs are written separately, and `--in-place` may create a
-`-shm` sidecar.
+read-only; outputs are written separately, and `--in-place` may create or
+update a `-shm` sidecar.
 
 Application code (SQL strings, ORM models and migrations: Django,
 SQLAlchemy, Core Data `.xcdatamodeld`, Room, Entity Framework, Prisma,
@@ -156,8 +156,8 @@ Global options, before or after the subcommand:
 * `--wal auto|ignore|require`: apply the committed transactions of a
   `-wal` file (default), read the main file alone, or fail without a
   valid WAL. `--in-place` lets the engine read a WAL database beside the
-  original instead of from a private copy (SQLite may then create a
-  `-shm` file there).
+  original instead of from a private copy (SQLite may then create or
+  update a `-shm` file there).
 * `--recover-journal`: apply a hot rollback journal -- to a private copy,
   never to the original.
 * `--text lossy|strict|preserve` for TEXT bytes that are not valid in the
@@ -278,6 +278,8 @@ sidecars.
   is what SQLite would do on the next open. Compare both readings.
 * sqlite2json does not create, delete or change files beside the database
   except `-shm` with `--in-place`; use that option only with approval.
+  An in-place read transaction can also delay WAL checkpoint progress;
+  see [SQLite WAL concurrency](https://www.sqlite.org/wal.html#concurrency).
   A database being written during a read may yield an inconsistent result.
   Use the supported snapshot procedure above, not an ordinary live-file copy.
 
@@ -338,7 +340,7 @@ backups before making changes.
 
 * Database contents are read-only: sqlite2json does not repair, vacuum or
   checkpoint them. Outputs are written separately; `--in-place` may create
-  a `-shm` sidecar.
+  or update a `-shm` sidecar and delay checkpoint progress.
 * Encrypted databases (SQLCipher, SEE, wxSQLite3, ...) and SQLite 2
   files are detected but not read.
 * Virtual tables need their module: FTS3/4/5 and R*Tree are built in;
@@ -347,7 +349,7 @@ backups before making changes.
   virtual tables and exports VIRTUAL generated columns as NULL (with a
   warning); use the engine for both.
 * The raw parser scans the WAL directly without reading `-shm`. With
-  `--in-place`, the SQLite engine may use or create the shared-memory
+  `--in-place`, the SQLite engine may use, create or update the shared-memory
   index beside the database.
 * Deleted rows in free pages or freeblocks are not recovered.
 * Custom collations, functions and extensions loaded by the application

@@ -736,7 +736,8 @@ from separately written exports and the optional `--in-place` shared-memory
 sidecar, consistent with its detailed guidance. Its usage examples no longer
 promise row order or representative samples: the engine's query has no
 `ORDER BY`. The raw WAL parser and in-place SQLite engine are distinguished
-when describing use of the shared-memory index.
+when describing use of the shared-memory index; the guidance also notes that
+in-place reads can update it and delay checkpoint progress.
 The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit
 replacement path and the skill requires the user's approval for it.
