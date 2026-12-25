@@ -310,11 +310,8 @@ def assemble(downloads, destination):
     require(set(plan["build"]) == set(manifest["tools"]), "Incomplete build decisions")
     require(all(type(build) is bool for build in plan["build"].values()),
             "Build decisions must be booleans")
-    reused = {
-        name for tool, entry in manifest["tools"].items()
-        if plan["build"][tool] is False for name in entry["archives"]
-    }
-    require(set(plan["reused"]) == reused, "Incomplete reuse checksums")
+    reused = set(plan["reused"])
+    require(reused <= expected, "Unknown reused archives")
     files = {}
     for path in downloads.rglob("*"):
         if not path.is_file() or path == plan_path:
