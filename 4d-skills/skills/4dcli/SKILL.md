@@ -859,8 +859,11 @@ See [the quit placement rule](references/startup-method-patterns.md#where-to-pla
 
 ## Writing Output Files
 
-Write output next to the project with the filesystem objects, then read it
-back from the shell:
+On an isolated project copy, first choose a new private output directory
+and filename and confirm neither exists, including as a symlink.
+`setText` overwrites an existing file; never point this example at user data
+or a shared output. With authorized synthetic results, write using the
+filesystem objects, then read the output back from the shell:
 
 ```4d
 Folder("/PACKAGE/out").create()
@@ -910,8 +913,9 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   **buffered per process** and flushed when that process exits normally: a
   worker's lines can appear after the main task's, and a run killed with
   SIGKILL (or `QUIT 4D` while a worker is still writing) loses them. When a
-  run must prove a worker's progress, have the worker write to a file with
-  `File(...).setText(...)` instead of relying on stdout ordering. Neither
+  run must prove a worker's progress, have the worker write to a new private
+  file with `File(...).setText(...)` instead of relying on stdout ordering;
+  check for collisions because `setText` overwrites. Neither
   channel appends a line break: consecutive `LOG EVENT` messages
   **concatenate into one line** (seen with channel 6 on stderr, 21.2 LTS
   100695), which defeats line-oriented gates such as
