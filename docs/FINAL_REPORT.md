@@ -131,6 +131,8 @@ Demo localization now distinguishes plain form data from an instance of
 the expected form class and validates the agreed target languages.
 The presentation checklist now follows the chosen appearance policy rather
 than requiring every form to pin a color scheme.
+The UI polish router now preserves ambiguous or externally referenced form
+objects and intentional styling, and gates data-changing interaction checks.
 Figure review now protects build outputs and later indexed label mappings
 when splitting OCR lines.
 The technical-note release workflow runs preflight in an isolated copy and

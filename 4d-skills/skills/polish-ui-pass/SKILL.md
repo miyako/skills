@@ -22,10 +22,10 @@ change behaviour in the same commit.
 |---|---|---|
 | 1 | Survey: form list, existing stylesheets, hard-coded colours and heights, window sizing; which colours are the demo's subject (exempt) | `4dform`, `4dcss` |
 | 2 | Localise first (strings to XLIFF), so later layout is checked with real label lengths | `4dlocalise` |
-| 2a | Real controls: fake buttons (hidden button over a rectangle and a label) become real buttons; remove per-object `fontFamily` (no Lucida Grande, no CJK glyphs) | `4dform` (`scripts/fake_buttons.py`), `4dcss` ("Fonts") |
+| 2a | Review fake buttons (hidden button over a rectangle and a label) for safe conversion; preserve externally referenced objects and ambiguous matches. Review per-object fonts for missing glyphs (e.g. CJK in Lucida Grande) and change them only when their effects are understood | `4dform` (`scripts/fake_buttons.py`), `4dcss` ("Fonts") |
 | 3 | Stylesheet split: brand and typography in `styleSheets.css`; control heights per theme in `styleSheets_mac.css` / `styleSheets_windows.css` | `4dcss` |
 | 4 | Header band and background: full-bleed, `rightMargin: 0` when a band spans the form | [`4dform` concepts](../4dform/references/form-concepts.md) |
-| 5 | Dark mode: every custom colour has a `prefers-color-scheme: dark` pair, unless every form pins `colorScheme` (demos: `demo-presentation`, "Appearance"); remove JSON `fill`/`stroke` that override the classes; strip colours from styled-text spans | [`4dcss` dark mode](../4dcss/references/dark-mode.md) |
+| 5 | Dark mode: every custom colour has a `prefers-color-scheme: dark` pair, unless every form pins `colorScheme` (demos: `demo-presentation`, "Appearance"); review JSON `fill`/`stroke` and styled-text colours that override classes, preserving intentional or referenced values | [`4dcss` dark mode](../4dcss/references/dark-mode.md) |
 | 6 | Control heights: buttons and dropdowns ≥ 27 px under Liquid Glass; Fluent UI opt-in (`"fluentUI": true` on shared forms) and not verified (say so). Heights set in code must hold after every theme switch (best-size inputs shrank to ~18 px) | [`4dcss` form themes](../4dcss/references/form-themes.md) |
 | 7 | Layout: alignment grid, spacing, no overlaps | [`4dform` layout](../4dform/references/layout.md) |
 | 8 | List boxes: defaults, or the fitted exception for a fixed window | [`4dform` list boxes](../4dform/references/objects/listbox.md) |
@@ -74,24 +74,26 @@ form JSON and code, and move only the surrounding chrome to CSS.
    no clicks or keystrokes, selecting only the PID you started
    ([`4dcli` shared desktop](../4dcli/references/shared-desktop.md)). Never quit 4D by app name
    or path: the user may have their own 4D open.
-3. For each UI language (en, ja): no truncated labels, no clipped
+3. For each intended UI language (for example en and ja): no truncated labels, no clipped
    buttons, no horizontal list-box scroll bar.
 4. Light and dark appearance (only the pinned one when forms pin `colorScheme`).
 5. Exercise at least one interactive path per changed form -- a launcher
    button that opens a browser form, a save, a dropdown pick. A clean
    capture proves layout, not wiring: a button missing `"events"` in its
    form JSON renders identically and only fails on click (see `4dform`,
-   "Object Method Wiring").
+   "Object Method Wiring"). For actions that change data or trigger external
+   effects, use authorized disposable data and obtain approval first.
 6. Write down what you could not verify (Windows / Fluent UI; light mode
-   if the machine is dark; `Common*` strings on a Japanese OS) in the PR.
+   if the machine is dark; `Common*` strings on a Japanese OS) with the work
+   or in an existing PR.
    Do not claim it.
 
 ## Checklist
 
 - [ ] Behaviour unchanged; polish in separate commits
-- [ ] No hard-coded colours or button heights left in form JSON, except colours the demo is about
+- [ ] Hard-coded colours and button heights reviewed; intentional values preserved
 - [ ] Every custom colour has a dark-mode value, unless the forms pin `colorScheme`
-- [ ] No fake buttons, no Latin-only fonts on localised text
+- [ ] Fake buttons and localised-text fonts reviewed; ambiguous or externally referenced objects preserved
 - [ ] Every form captured in each UI language, light and dark (or the pinned scheme only)
 - [ ] At least one interactive path exercised per changed form (capture alone does not prove wiring)
-- [ ] Unverified platforms listed in the PR
+- [ ] Unverified platforms recorded with the work or in an existing PR
