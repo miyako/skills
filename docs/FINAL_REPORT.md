@@ -26,7 +26,7 @@ It is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-168 unchanged canonical files, twelve changed files, one added reference and
+165 unchanged canonical files, 15 changed files, 13 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -43,20 +43,21 @@ implemented.
 
 ## Evidence
 
-`test_skill_routing.py` checks 13 representative router rows for expected
+`test_skill_routing.py` checks 15 representative router rows for expected
 owners, supporting skills and unrelated skills. These static assertions do
 not demonstrate actual model selection. The separate hand-authored fixture
-expands to 145 cases: two positive and one negative case for each of the 47
+expands to 151 cases: two positive and one negative case for each of the 49
 skills, plus four multi-skill cases. The fixture's integrity and coverage
 are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
 | `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 102 passed, including mocked release/provisioning tests and new tooling regressions |
-| `python3 .github/scripts/validate_skills.py` | Passed: 47 skills, 140 Markdown files |
-| `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 140 Markdown files |
-| `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; two smaller mutually reachable groups reviewed as conditional handoffs, larger group still requires semantic review |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 168 unchanged, twelve changed, one added, none removed; all changed files have ledger entries, not necessarily every rule |
+| PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
+| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 144 Markdown files |
+| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 144 Markdown files |
+| `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 165 unchanged, 15 changed, 13 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
@@ -158,6 +159,13 @@ execution; a safe general-purpose installer has not been implemented.
 The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit
 replacement path and the skill requires the user's approval for it.
+
+PR #246's conversion references, exporter helper and two focused migration
+skills were integrated with review-first and isolated-copy safeguards. The
+user resolved its Mandatory conflict by retaining explicit per-field approval:
+the uniform `set_mandatory` macro is opt-in only after approval of every
+affected field, with existing NULL records and non-UI saves assessed. The
+helpers' fake-process and fixture tests do not establish GUI equivalence.
 
 AI Kit streaming guidance distinguishes wire `choices[].delta.content`
 from the wrapped `OpenAIMessage` computed `.text` accessor. It preserves

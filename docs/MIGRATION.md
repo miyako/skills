@@ -6,6 +6,11 @@ The pilot clarifies routing and avoids unsafe process cleanup; it does not
 change 4D version assumptions. The existing `4d-skills/MIGRATION.json`
 continues to describe legacy instruction migrations.
 
+Two additive conversion sub-skills, `4denablebutton` and `4dscrollablearea`,
+provide review-first, isolated-copy helpers. Existing conversion tasks route
+to them only when relevant. The optional `set_mandatory` macro remains gated
+by explicit approval of every affected field; it is not a universal baseline.
+
 Host MCP setup details now live in `4dlsp/references/host-mcp.md`. The
 router and skill prefer one-shot or self-managed LSP and no longer suggest
 host registration; setup details are for user-initiated requests.

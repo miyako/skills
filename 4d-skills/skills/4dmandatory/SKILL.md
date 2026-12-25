@@ -84,6 +84,17 @@ or a project opening with it, does not establish supported project behavior.
    so do not use that command alone as proof of physical stored values.
    Where a different per-field policy is intended, preserve the existing
    settings until the owner explicitly chooses and validates the change.
+
+   The MIT-licensed [fixerupper `set_mandatory` macro](https://github.com/miyako/fixerupper/blob/main/FixerUpper/Project/Sources/Methods/set_mandatory.4dm)
+   is an **opt-in** way to apply this policy to every catalog field marked
+   `mandatory="true"`: the documented macro sets `not_null="true"` and
+   `never_null="false"`, retains `mandatory`, exports the catalog and restarts
+   4D. Inspect the exact version before use. Run it only on an isolated
+   project copy after **explicit approval for every affected field**; if any
+   field is unapproved or needs a different policy, do not run the uniform
+   macro. Preserve a backup and inspect the resulting diff. It can affect
+   existing NULL records and non-UI saves, does not repair the binary or
+   establish behavioral equivalence, and cannot change the exporter result.
 5. **Resolve the unsupported metadata deliberately.** Prefer changing the
    field in a supported binary Structure editor on a working copy and
    re-exporting when a clean export is needed; preserve the first export

@@ -150,6 +150,8 @@ and reading budget.
 | Look up a 4D command, class member or language pitfall | [4dlang](skills/4dlang/SKILL.md#route-table), then [4dlsp](skills/4dlsp/SKILL.md#validate-command) for changed code. |
 | Fix a 4D compiler or Check Syntax diagnostic by message/id | [4dcompile-errors](skills/4dcompile-errors/SKILL.md) for the exact message and repair procedure; use [4dlang](skills/4dlang/SKILL.md) for the correct API and [4dlsp](skills/4dlsp/SKILL.md#validate-command) to revalidate. |
 | Convert a binary database to a project or interpret its conversion log | [4dconversion](skills/4dconversion/SKILL.md) coordinates safe export, focused remediation and verification. |
+| Migrate obsolete enable/disable button calls | [4denablebutton](skills/4denablebutton/SKILL.md) reviews scope and applies only approved replacements. |
+| Remediate an unsupported legacy scrollable area | [4dscrollablearea](skills/4dscrollablearea/SKILL.md) reviews grouped list boxes and applies only approved conversions. |
 | Investigate or dismiss a specific missing-picture conversion error | [4dmissingpicture](skills/4dmissingpicture/SKILL.md) for evidence, recovery and case-specific acceptance. |
 | Resolve unsupported legacy Mandatory fields in a project migration | [4dmandatory](skills/4dmandatory/SKILL.md) for per-field decisions, entry and NULL semantics, and parity checks. |
 | Validate code, compilation and runtime behavior | [4dlsp](skills/4dlsp/SKILL.md#validate-command) checks changed `.4dm` files; its [compiled-mode limitations](skills/4dlsp/SKILL.md#compiled-mode-errors-the-lsp-does-not-catch) route to a real compile. Use [4dcli](skills/4dcli/SKILL.md#task-router) for compilation, runtime tests or captures; syntax checks alone do not prove behavior. |
@@ -195,6 +197,8 @@ and reading budget.
 | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands | 4dmodernise | `skills/4dmodernise/SKILL.md` |
 | Compiler / Check Syntax diagnostics by exact message or id in any UI language, syntax/type repair, build errors | 4dcompile-errors | `skills/4dcompile-errors/SKILL.md` |
 | Binary-to-project conversion, logs, compatibility changes and remediation | 4dconversion | `skills/4dconversion/SKILL.md` |
+| Reviewed migration of obsolete enable/disable button calls | 4denablebutton | `skills/4denablebutton/SKILL.md` |
+| Reviewed migration of grouped legacy scrollable areas | 4dscrollablearea | `skills/4dscrollablearea/SKILL.md` |
 | Missing-picture conversion errors and case-specific acceptance | 4dmissingpicture | `skills/4dmissingpicture/SKILL.md` |
 | Unsupported legacy Mandatory fields in project conversion | 4dmandatory | `skills/4dmandatory/SKILL.md` |
 | XLIFF localisation and generation scripts, `Localized string`, stored enumerations (key stored, label shown), language-following attributes, following the OS language or an in-app language switch | 4dlocalise | `skills/4dlocalise/SKILL.md` |

@@ -9,14 +9,14 @@
     "Status 'not assessed' does not mean complete; orphan and ownership analysis requires review."
   ],
   "totals": {
-    "tracked_regular_files": 340,
-    "tracked_bytes": 3780146,
-    "tracked_markdown_bytes": 1880397,
-    "skill_count": 47,
+    "tracked_regular_files": 352,
+    "tracked_bytes": 3855737,
+    "tracked_markdown_bytes": 1902781,
+    "skill_count": 49,
     "router": {
-      "bytes": 25862,
-      "lines": 441,
-      "words": 3447
+      "bytes": 26418,
+      "lines": 445,
+      "words": 3508
     }
   },
   "skills": [
@@ -418,12 +418,17 @@
       "group": "project and artifact management",
       "purpose": "Convert an interpreted 4D binary database (.4DB) to a project, interpret conversion logs and coordinate focused remediation and verification. Use for safe migration, conversion errors and compatibility warnings.",
       "description": "Convert an interpreted 4D binary database (.4DB) to a project, interpret conversion logs and coordinate focused remediation and verification. Use for safe migration, conversion errors and compatibility warnings.",
-      "bytes": 15967,
-      "lines": 233,
-      "words": 2118,
-      "sha256": "ed2af6b268979bd97b0b2a15e5ef2855054a8eb415823b41703f034e2b0ec9b1",
+      "bytes": 16451,
+      "lines": 238,
+      "words": 2169,
+      "sha256": "1c1cfb685753d5619b34d91e17a1531d8b3054f46ec1f7b07ae5afb126d6ae15",
       "tokens": null,
       "references": [
+        {
+          "path": "4d-skills/skills/4dconversion/references/binary-write-pict.md",
+          "bytes": 7368,
+          "sha256": "c4c5501fea8de2f0218a3608604b51a854954660e46e4315d39ea0cd1b3eb701"
+        },
         {
           "path": "4d-skills/skills/4dconversion/references/compatibility.md",
           "bytes": 8861,
@@ -431,28 +436,45 @@
         },
         {
           "path": "4d-skills/skills/4dconversion/references/messages.md",
-          "bytes": 9242,
-          "sha256": "50ab7544f875760457ac7b415486dd6bb167c22609a5592ad28aaea80932b873"
+          "bytes": 9297,
+          "sha256": "608e6ce264616841b2cd09437f66d6d69b7d6935fe2bb2576f10635342deefa9"
+        },
+        {
+          "path": "4d-skills/skills/4dconversion/references/unattended-export.md",
+          "bytes": 2538,
+          "sha256": "92296b1cf365692a241c02c3d4a6250067142bed9b454ad1158d5b94da9ad1d8"
         }
       ],
-      "resources": [],
+      "resources": [
+        {
+          "path": "4d-skills/skills/4dconversion/scripts/export_component.py",
+          "bytes": 6372,
+          "sha256": "a70efbb641befe7c094b9aacbeec6f8a042d8309c2b4493d09fa09634a65045a"
+        }
+      ],
       "schemas_mentioned": [],
       "skills_linked_to": [
         "4dcatalog",
         "4dcli",
         "4dcomponents",
+        "4denablebutton",
         "4dmandatory",
-        "4dmissingpicture"
+        "4dmissingpicture",
+        "4dscrollablearea"
       ],
       "skills_linking_to": [
+        "4denablebutton",
         "4dmandatory",
-        "4dmissingpicture"
+        "4dmissingpicture",
+        "4dscrollablearea"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
       "version_mentions": [
+        "4D\n21.3",
         "4D 13.4",
         "4D 19.8",
+        "4D 21",
         "4D 21.3"
       ],
       "status": "not assessed"
@@ -558,6 +580,41 @@
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
       "version_mentions": [],
+      "status": "not assessed"
+    },
+    {
+      "name": "4denablebutton",
+      "path": "4d-skills/skills/4denablebutton/SKILL.md",
+      "group": "tooling and development",
+      "purpose": "Review and migrate obsolete 4D ENABLE BUTTON and DISABLE BUTTON calls during project conversion, without assuming current-form behavior matches their legacy all-instances scope.",
+      "description": "Review and migrate obsolete 4D ENABLE BUTTON and DISABLE BUTTON calls during project conversion, without assuming current-form behavior matches their legacy all-instances scope.",
+      "bytes": 4723,
+      "lines": 93,
+      "words": 625,
+      "sha256": "2c6e682de1fb4f86f6e5dc91f6223f30189c472ee0eceb884f26c01f77978886",
+      "tokens": null,
+      "references": [],
+      "resources": [
+        {
+          "path": "4d-skills/skills/4denablebutton/scripts/replace_enable_button.py",
+          "bytes": 9376,
+          "sha256": "66482db874e17ac17dd27fb4f28a290faf0661dbc72125d23655c96efefd1947"
+        }
+      ],
+      "schemas_mentioned": [],
+      "skills_linked_to": [
+        "4dconversion"
+      ],
+      "skills_linking_to": [
+        "4dconversion",
+        "4dlang"
+      ],
+      "missing_explicit_skill_links": [],
+      "tool_paths_mentioned": [],
+      "version_mentions": [
+        "4D 21.2",
+        "4D 21.3"
+      ],
       "status": "not assessed"
     },
     {
@@ -938,8 +995,8 @@
       "references": [
         {
           "path": "4d-skills/skills/4dlang/references/pitfalls.md",
-          "bytes": 96104,
-          "sha256": "ff32269a09e955829f69968861ea59598e11d450e7967bdcfc1859a801ad99e1"
+          "bytes": 96136,
+          "sha256": "07b2d6fb24f9f08c49df3f12715cabfbabf554bae10148fa677605330e056dbc"
         }
       ],
       "resources": [],
@@ -947,6 +1004,7 @@
       "skills_linked_to": [
         "4dcli",
         "4dcss",
+        "4denablebutton",
         "4dfmp12",
         "4dform",
         "4dlsp",
@@ -1114,10 +1172,10 @@
       "group": "tooling and development",
       "purpose": "Diagnose unsupported legacy Mandatory field attributes during 4DB-to-project conversion and plan, implement, and validate project-mode remediation without silently changing data-entry or NULL behavior.",
       "description": "Diagnose unsupported legacy Mandatory field attributes during 4DB-to-project conversion and plan, implement, and validate project-mode remediation without silently changing data-entry or NULL behavior.",
-      "bytes": 11812,
-      "lines": 188,
-      "words": 1669,
-      "sha256": "c8d2cd3a63fdbf6793c93d12884deca2568ea30147618db924c947b4682a16b0",
+      "bytes": 12641,
+      "lines": 199,
+      "words": 1772,
+      "sha256": "ea10151555a5ce89f01cd12aa70c3f2bb56d13ebb75c2117a886298d9946115f",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -1395,6 +1453,37 @@
         "tool4d 21 R3",
         "tool4d 21 R4"
       ],
+      "status": "not assessed"
+    },
+    {
+      "name": "4dscrollablearea",
+      "path": "4d-skills/skills/4dscrollablearea/SKILL.md",
+      "group": "tooling and development",
+      "purpose": "Review and migrate grouped single-column list boxes created from legacy scrollable areas during 4DB-to-project conversion. Preserve unrelated form content, report ambiguous cases and verify behavior in 4D.",
+      "description": "Review and migrate grouped single-column list boxes created from legacy scrollable areas during 4DB-to-project conversion. Preserve unrelated form content, report ambiguous cases and verify behavior in 4D.",
+      "bytes": 4573,
+      "lines": 90,
+      "words": 616,
+      "sha256": "c7c680671612184e317c17273b8b77c1bbaf8c4e87135c7be895b3810fdd49ce",
+      "tokens": null,
+      "references": [],
+      "resources": [
+        {
+          "path": "4d-skills/skills/4dscrollablearea/scripts/merge_scrollable_area.py",
+          "bytes": 14156,
+          "sha256": "3a822fa215917ab5168c575df362b3b8789816a3fbfe2065c482b79fd352c4f5"
+        }
+      ],
+      "schemas_mentioned": [],
+      "skills_linked_to": [
+        "4dconversion"
+      ],
+      "skills_linking_to": [
+        "4dconversion"
+      ],
+      "missing_explicit_skill_links": [],
+      "tool_paths_mentioned": [],
+      "version_mentions": [],
       "status": "not assessed"
     },
     {

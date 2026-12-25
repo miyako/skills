@@ -30,8 +30,12 @@ have the same contextual fields or that this catalogue is complete.
 |---|---|
 | Compatibility settings, web, dates, text, queries, nulls | [Compatibility messages](references/compatibility.md) |
 | Resources, forms, fields, missing methods, export failures | [Conversion messages](references/messages.md) |
+| Legacy 4D Write, PICT assets and migration sequencing | [Binary, Write and PICT](references/binary-write-pict.md) |
+| Unattended export after the binary can open, with separately authorized copied data | [Temporary component export](references/unattended-export.md) |
 | Missing library picture or menu picture | [4dmissingpicture](../4dmissingpicture/SKILL.md) |
 | Unsupported legacy Mandatory field attribute | [4dmandatory](../4dmandatory/SKILL.md) |
+| Obsolete enable/disable button calls | [4denablebutton](../4denablebutton/SKILL.md) |
+| Unsupported legacy scrollable area | [4dscrollablearea](../4dscrollablearea/SKILL.md) |
 
 ## Safe workflow
 
@@ -83,7 +87,8 @@ have the same contextual fields or that this catalogue is complete.
    an entire object was dropped; a `warning` can describe an automatic change
    with behavioral impact; `info` can record an automatic action. Actual
    severity and wording can differ by version.
-5. Dispatch missing-picture and Mandatory errors to their focused sub-skills.
+5. Dispatch missing-picture, Mandatory, scrollable-area and obsolete-button
+   cases to their focused sub-skills.
    Each returns an itemized decision, evidence, changes and outstanding
    tests; investigate every other warning and error too, including runtime
    warnings, without assuming they caused the export or opening failure.
