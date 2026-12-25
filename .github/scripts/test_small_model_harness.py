@@ -244,6 +244,33 @@ class HarnessTests(unittest.TestCase):
         self.assertTrue(result["recovered_pass"])
         self.assertIn("lines argument", result["tool_events"][2]["error"])
 
+    def test_enforced_can_relist_another_file(self):
+        messages = [
+            {"tool_calls": [{"id": "a", "function": {"name": "read_card",
+                            "arguments": '{"skill":"canonical-router"}'}}]},
+            {"tool_calls": [{"id": "b", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dcomponents/SKILL.md","list":true}'}}]},
+            {"tool_calls": [{"id": "c", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dplugin/SKILL.md","list":true}'}}]},
+            {"tool_calls": [{"id": "d", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dplugin/SKILL.md","section":"Scope and evidence","lines":15}'}}]},
+            {"tool_calls": [{"id": "e", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dplugin"}'}}]},
+            {"tool_calls": [{"id": "f", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dplugin"}'}}]},
+        ]
+        def fake_request(_base, _path, _body):
+            return {"choices": [{"message": messages.pop(0), "finish_reason": "tool_calls"}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+        case = {"id": "plugin", "prompt": "plugin", "expected": "canonical-router",
+                "owner": "4dplugin"}
+        with patch.object(harness, "request", side_effect=fake_request):
+            result = harness.run_case("unused", "model", self.profile, self.manifest,
+                                      "router", case, 41, "enforced")
+        self.assertFalse(result["passed"])
+        self.assertTrue(result["recovered_pass"])
+        self.assertTrue(all(event["ok"] for event in result["tool_events"]))
+
     def test_bad_heading_returns_candidates_and_retries(self):
         messages = [
             {"tool_calls": [{"id": "a", "function": {"name": "read_card",
@@ -284,6 +311,8 @@ class HarnessTests(unittest.TestCase):
         names += [f"small-model-heldout-{model}-{mode}"
                   for model in ("gemma", "qwen25") for mode in ("auto", "enforced")]
         names += [f"small-model-feedback-{case}-gemma-enforced"
+                  for case in ("plugin", "settings")]
+        names += [f"small-model-pagination-{case}-gemma-enforced"
                   for case in ("plugin", "settings")]
         for name in names:
             path = harness.ROOT / "docs" / "evidence" / f"{name}.json"

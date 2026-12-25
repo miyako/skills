@@ -239,8 +239,11 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
                 if (mode == "enforced" and phase == 1 and isinstance(args, dict)
                         and args.get("list") is not True):
                     raise ValueError("list headings before reading a section")
+                if (mode == "enforced" and phase == 2 and isinstance(args, dict)
+                        and not args.get("section") and args.get("list") is not True):
+                    raise ValueError("read a listed section or list headings in another file")
                 output = execute_tool(profile, manifest, function["name"], args)
-                if mode == "enforced" and phase == 2:
+                if mode == "enforced" and phase == 2 and args.get("list") is not True:
                     path = args["path"].removeprefix("canonical/")
                     section = re.sub(r"^#{1,6}\s+", "", args.get("section", ""))
                     if args.get("lines", 40) > 15:
@@ -255,7 +258,8 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
                          "ok": False, "error": str(error)}
             events.append(event)
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": output})
-        if mode == "enforced" and len(calls) == 1 and events[-1]["ok"] and phase < 3:
+        if (mode == "enforced" and len(calls) == 1 and events[-1]["ok"] and phase < 3
+                and not (phase == 2 and events[-1]["arguments"].get("list") is True)):
             phase += 1
     try:
         answer = json.loads(final) if final is not None else None
@@ -313,14 +317,16 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
                           "system_fingerprint": replay.get("system_fingerprint")}
     successful = [event["name"] for event in events if event["ok"]]
     recovered_pass = (selected in acceptable and card_ok and retrieval_ok
-                      and successful == ["read_card", "retrieve", "retrieve"]
+                      and len(successful) >= 3 and successful[0] == "read_card"
+                      and all(name == "retrieve" for name in successful[1:])
                       and state_test["status"] == "pass")
     outcome = {"case": case["id"], "seed": seed, "expected": case["expected"],
                "selected": selected, "final": final, "tool_events": events,
                "usage_per_request": usages, "system_fingerprints": fingerprints,
                "finish_reasons": finish_reasons,
                "replay": state_test, "recovered_pass": recovered_pass,
-               "passed": recovered_pass and all(event["ok"] for event in events)}
+               "passed": (recovered_pass and successful == ["read_card", "retrieve", "retrieve"]
+                          and all(event["ok"] for event in events))}
     if request_error:
         outcome["request_error"] = request_error
     return outcome

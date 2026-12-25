@@ -1,0 +1,451 @@
+{
+  "profile_manifest_sha256": "e8ace8967d5907879c94283919f9cbb372b41d450d6cef37a2535630768d5da3",
+  "source_revision": "844c0b58bc90425ef7eed222cf5ccca7b949dd4a",
+  "router_sha256": "81d73d2b0031caa33ce7d507121138a74f402613baa4a26debb1d5b6fee28c97",
+  "fixture_sha256": "ad7baad80f457b996768cfbc772fdce16326bf56594dc69b82539b1119d51cf7",
+  "fixture_path": ".github/tests/small-model-routing.json",
+  "fixture_revision": "844c0b58bc90425ef7eed222cf5ccca7b949dd4a",
+  "case_filter": "fallback-settings",
+  "harness_sha256": "d89492a9c8c8cd50c27ebdf307d6feec663692e66a19b29b1b31da33b86a3b77",
+  "harness_revision": "844c0b58bc90425ef7eed222cf5ccca7b949dd4a",
+  "model_sha256": "49008e7cc7edadf154c8748904a89ee86eb6905d220aac568f6b7b92ca6aa0c6",
+  "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+  "server_model_meta": {
+    "vocab_type": 2,
+    "n_vocab": 262144,
+    "n_ctx": 32768,
+    "n_ctx_train": 131072,
+    "n_embd": 2560,
+    "n_params": 7518069290,
+    "size": 8015415464,
+    "ftype": "Q8_0"
+  },
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "top_k": 40,
+    "max_tokens": 256,
+    "context": 32768,
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "mode": "enforced"
+  },
+  "limits": "Model identity is server-reported; this tests routing/tools, not task correctness.",
+  "results": [
+    {
+      "case": "fallback-settings",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": "4dsettings",
+      "final": "{\"primary\":\"4dsettings\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dsettings"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dsettings/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "section": "Scope"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 1004,
+          "total_tokens": 1021,
+          "prompt_tokens_details": {
+            "cached_tokens": 934
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1152,
+          "total_tokens": 1180,
+          "prompt_tokens_details": {
+            "cached_tokens": 935
+          }
+        },
+        {
+          "completion_tokens": 35,
+          "prompt_tokens": 1223,
+          "total_tokens": 1258,
+          "prompt_tokens_details": {
+            "cached_tokens": 1179
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1181,
+          "total_tokens": 1196,
+          "prompt_tokens_details": {
+            "cached_tokens": 935
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "510571bd1cccf5490a00ed641a4a63417f04030712ff1b0974ab4c206c835b78",
+        "selected": "4dsettings",
+        "final": "{\"primary\":\"4dsettings\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1254,
+          "total_tokens": 1269,
+          "prompt_tokens_details": {
+            "cached_tokens": 1195
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-settings",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dsettings"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\"}",
+          "ok": false,
+          "error": "list headings before reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dsettings/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\",\"start\":10}",
+          "ok": false,
+          "error": "start exceeds available 6 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 1004,
+          "total_tokens": 1021,
+          "prompt_tokens_details": {
+            "cached_tokens": 935
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1152,
+          "total_tokens": 1182,
+          "prompt_tokens_details": {
+            "cached_tokens": 935
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1200,
+          "total_tokens": 1228,
+          "prompt_tokens_details": {
+            "cached_tokens": 1181
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1271,
+          "total_tokens": 1301,
+          "prompt_tokens_details": {
+            "cached_tokens": 1227
+          }
+        },
+        {
+          "completion_tokens": 34,
+          "prompt_tokens": 1327,
+          "total_tokens": 1361,
+          "prompt_tokens_details": {
+            "cached_tokens": 1300
+          }
+        },
+        {
+          "completion_tokens": 35,
+          "prompt_tokens": 1387,
+          "total_tokens": 1422,
+          "prompt_tokens_details": {
+            "cached_tokens": 1360
+          }
+        },
+        {
+          "completion_tokens": 34,
+          "prompt_tokens": 1440,
+          "total_tokens": 1474,
+          "prompt_tokens_details": {
+            "cached_tokens": 1421
+          }
+        },
+        {
+          "completion_tokens": 34,
+          "prompt_tokens": 1500,
+          "total_tokens": 1534,
+          "prompt_tokens_details": {
+            "cached_tokens": 1473
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "fallback-settings",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dsettings"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\"}",
+          "ok": false,
+          "error": "list headings before reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dsettings/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\",\"start\":10}",
+          "ok": false,
+          "error": "start exceeds available 6 lines"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dsettings/SKILL.md\",\"section\":\"Scope\",\"start\":1}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 1004,
+          "total_tokens": 1021,
+          "prompt_tokens_details": {
+            "cached_tokens": 934
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1152,
+          "total_tokens": 1182,
+          "prompt_tokens_details": {
+            "cached_tokens": 935
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1200,
+          "total_tokens": 1228,
+          "prompt_tokens_details": {
+            "cached_tokens": 1181
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1271,
+          "total_tokens": 1301,
+          "prompt_tokens_details": {
+            "cached_tokens": 1227
+          }
+        },
+        {
+          "completion_tokens": 34,
+          "prompt_tokens": 1327,
+          "total_tokens": 1361,
+          "prompt_tokens_details": {
+            "cached_tokens": 1300
+          }
+        },
+        {
+          "completion_tokens": 35,
+          "prompt_tokens": 1387,
+          "total_tokens": 1422,
+          "prompt_tokens_details": {
+            "cached_tokens": 1360
+          }
+        },
+        {
+          "completion_tokens": 34,
+          "prompt_tokens": 1440,
+          "total_tokens": 1474,
+          "prompt_tokens_details": {
+            "cached_tokens": 1421
+          }
+        },
+        {
+          "completion_tokens": 34,
+          "prompt_tokens": 1500,
+          "total_tokens": 1534,
+          "prompt_tokens_details": {
+            "cached_tokens": 1473
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    }
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "profile_manifest_sha256": "e8ace8967d5907879c94283919f9cbb372b41d450d6cef37a2535630768d5da3",
+  "source_revision": "844c0b58bc90425ef7eed222cf5ccca7b949dd4a",
+  "router_sha256": "81d73d2b0031caa33ce7d507121138a74f402613baa4a26debb1d5b6fee28c97",
+  "fixture_sha256": "ad7baad80f457b996768cfbc772fdce16326bf56594dc69b82539b1119d51cf7",
+  "fixture_path": ".github/tests/small-model-routing.json",
+  "fixture_revision": "844c0b58bc90425ef7eed222cf5ccca7b949dd4a",
+  "case_filter": "fallback-plugin",
+  "harness_sha256": "d89492a9c8c8cd50c27ebdf307d6feec663692e66a19b29b1b31da33b86a3b77",
+  "harness_revision": "844c0b58bc90425ef7eed222cf5ccca7b949dd4a",
+  "model_sha256": "49008e7cc7edadf154c8748904a89ee86eb6905d220aac568f6b7b92ca6aa0c6",
+  "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+  "server_model_meta": {
+    "vocab_type": 2,
+    "n_vocab": 262144,
+    "n_ctx": 32768,
+    "n_ctx_train": 131072,
+    "n_embd": 2560,
+    "n_params": 7518069290,
+    "size": 8015415464,
+    "ftype": "Q8_0"
+  },
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "top_k": 40,
+    "max_tokens": 256,
+    "context": 32768,
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "mode": "enforced"
+  },
+  "limits": "Model identity is server-reported; this tests routing/tools, not task correctness.",
+  "results": [
+    {
+      "case": "fallback-plugin",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcomponents/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 76,
+          "output_sha256": "284d37e373e3002c0af7f660697737f615ef5e4cbf573ebfe680a1d4f13f7583"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 1003,
+          "total_tokens": 1020,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1443,
+          "total_tokens": 1471,
+          "prompt_tokens_details": {
+            "cached_tokens": 935
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1509,
+          "total_tokens": 1537,
+          "prompt_tokens_details": {
+            "cached_tokens": 1470
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1563,
+          "total_tokens": 1591,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1617,
+          "total_tokens": 1645,
+          "prompt_tokens_details": {
+            "cached_tokens": 1590
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1671,
+          "total_tokens": 1699,
+          "prompt_tokens_details": {
+            "cached_tokens": 1644
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1725,
+          "total_tokens": 1753,
+          "prompt_tokens_details": {
+            "cached_tokens": 1698
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1779,
+          "total_tokens": 1807,
+          "prompt_tokens_details": {
+            "cached_tokens": 1752
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "fallback-plugin",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcomponents/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 76,
+          "output_sha256": "284d37e373e3002c0af7f660697737f615ef5e4cbf573ebfe680a1d4f13f7583"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 1003,
+          "total_tokens": 1020,
+          "prompt_tokens_details": {
+            "cached_tokens": 934
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1443,
+          "total_tokens": 1471,
+          "prompt_tokens_details": {
+            "cached_tokens": 935
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1509,
+          "total_tokens": 1537,
+          "prompt_tokens_details": {
+            "cached_tokens": 1470
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1563,
+          "total_tokens": 1591,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1617,
+          "total_tokens": 1645,
+          "prompt_tokens_details": {
+            "cached_tokens": 1590
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1671,
+          "total_tokens": 1699,
+          "prompt_tokens_details": {
+            "cached_tokens": 1644
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1725,
+          "total_tokens": 1753,
+          "prompt_tokens_details": {
+            "cached_tokens": 1698
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1779,
+          "total_tokens": 1807,
+          "prompt_tokens_details": {
+            "cached_tokens": 1752
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "fallback-plugin",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": null,
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcomponents/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 76,
+          "output_sha256": "284d37e373e3002c0af7f660697737f615ef5e4cbf573ebfe680a1d4f13f7583"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"list\":true,\"path\":\"canonical/skills/4dplugin/SKILL.md\"}",
+          "ok": false,
+          "error": "set the lines argument to 15 or less when reading a section"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 1003,
+          "total_tokens": 1020,
+          "prompt_tokens_details": {
+            "cached_tokens": 934
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1443,
+          "total_tokens": 1471,
+          "prompt_tokens_details": {
+            "cached_tokens": 935
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1509,
+          "total_tokens": 1537,
+          "prompt_tokens_details": {
+            "cached_tokens": 1470
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1563,
+          "total_tokens": 1591,
+          "prompt_tokens_details": {
+            "cached_tokens": 1536
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1617,
+          "total_tokens": 1645,
+          "prompt_tokens_details": {
+            "cached_tokens": 1590
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1671,
+          "total_tokens": 1699,
+          "prompt_tokens_details": {
+            "cached_tokens": 1644
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1725,
+          "total_tokens": 1753,
+          "prompt_tokens_details": {
+            "cached_tokens": 1698
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1779,
+          "total_tokens": 1807,
+          "prompt_tokens_details": {
+            "cached_tokens": 1752
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "not_run"
+      },
+      "recovered_pass": false,
+      "passed": false
+    }
+  ]
+}
