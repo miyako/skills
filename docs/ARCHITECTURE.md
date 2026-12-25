@@ -29,6 +29,9 @@ Some cross-links have been reviewed in context:
   `4dcomponents`; after staging, `4dcomponents` routes validation back to
   `4dlsp`. This is a staged workflow with a clear order, not an instruction
   to repeat staging and validation indefinitely.
+* `4dform` delegates opening and sequencing windows to `4dstartup`, which
+  directs form JSON, object methods and events back to `4dform`. Load the
+  additional owner when the task crosses that boundary, not for every form.
 
 The conversion routes now form part of a 25-skill mutually reachable group
 in the lexical graph, which has not been semantically audited as a whole.
