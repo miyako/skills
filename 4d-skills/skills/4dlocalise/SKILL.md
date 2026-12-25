@@ -325,9 +325,11 @@ python3 skills/4dlocalise/scripts/xliff_pair.py strings.json Resources/
 key per file name, each a list of `[id, text per language...]` rows. The
 script fails on duplicate IDs, wrong column counts and redefined `Common*`
 IDs, writes ID-based units directly under `<body>`, and writes line breaks
-as `&#13;`. It overwrites the generated files: keep the table as the only
-source, outside `Project/` (commit it under a `tools/` subfolder the
-repository owns, or not at all).
+as `&#13;`. It reuses identical outputs and refuses differing existing files
+or output symlinks. Generate changes in a new directory, compare them, and
+apply approved replacements with backups; the script does not replace them.
+Keep the table as the only source, outside `Project/` (commit it under a
+`tools/` subfolder the repository owns, or not at all).
 
 **Styled text.** A multistyle string is stored as `<span style=...>`
 markup, which must be XML-escaped **once** inside `<source>`/`<target>`.

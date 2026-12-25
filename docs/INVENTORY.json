@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 360,
-    "tracked_bytes": 3902126,
-    "tracked_markdown_bytes": 1919244,
+    "tracked_regular_files": 361,
+    "tracked_bytes": 3909360,
+    "tracked_markdown_bytes": 1919554,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -1094,10 +1094,10 @@
       "group": "tooling and development",
       "purpose": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
       "description": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
-      "bytes": 22589,
-      "lines": 450,
-      "words": 3142,
-      "sha256": "971c4da8dab42638b59434dd3c40698ade715ccccbd683247b5bdbdb8fcc5c0e",
+      "bytes": 22770,
+      "lines": 452,
+      "words": 3169,
+      "sha256": "28d8940bf1e0afef212ebb3b601476d8182bcdbd24096e25126fe9415f915bb6",
       "tokens": null,
       "references": [
         {
@@ -1144,8 +1144,8 @@
         },
         {
           "path": "4d-skills/skills/4dlocalise/scripts/xliff_pair.py",
-          "bytes": 3307,
-          "sha256": "827190a6f64fd2053161a2b4cc8a8b96d1230a9583772a49ac7be7130d364577"
+          "bytes": 5319,
+          "sha256": "77be1473c312c6c3503257ab9a5513cd51e6e4548ebe9c4de909f191afa6e24e"
         }
       ],
       "schemas_mentioned": [],
@@ -2513,6 +2513,15 @@
       "executable": false
     },
     {
+      "path": ".github/scripts/test_xliff_pair.py",
+      "index_mode": "100644",
+      "index_object": "8693b644f498124212553c658697be33f1b57dec",
+      "kind": "file",
+      "bytes": 4378,
+      "sha256": "956ff7d6db21a242563fb7185f28dad594cb9bc83166650f1add4a0d45b51b93",
+      "executable": false
+    },
+    {
       "path": ".github/scripts/validate_skills.py",
       "index_mode": "100755",
       "index_object": "7ffe5b9a64232887b791811cdc195963f33f1ff3",
@@ -3775,10 +3784,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "9dfddd462d03345af3805ba53c3e41feb6570fc7",
+      "index_object": "2dfa32e7114b3a92343c2479f11655ad67e4c642",
       "kind": "file",
-      "bytes": 22589,
-      "sha256": "971c4da8dab42638b59434dd3c40698ade715ccccbd683247b5bdbdb8fcc5c0e",
+      "bytes": 22770,
+      "sha256": "28d8940bf1e0afef212ebb3b601476d8182bcdbd24096e25126fe9415f915bb6",
       "executable": false
     },
     {
@@ -3856,10 +3865,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/scripts/xliff_pair.py",
       "index_mode": "100755",
-      "index_object": "4722ac89ce06dea81f02806346676dea630e5a11",
+      "index_object": "74be4c88b245ce9f334933eb79fbd48c71c7b08c",
       "kind": "file",
-      "bytes": 3307,
-      "sha256": "827190a6f64fd2053161a2b4cc8a8b96d1230a9583772a49ac7be7130d364577",
+      "bytes": 5319,
+      "sha256": "77be1473c312c6c3503257ab9a5513cd51e6e4548ebe9c4de909f191afa6e24e",
       "executable": true
     },
     {
@@ -4621,10 +4630,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "a16a30310f720ee1e40cc3c46e34e6864e810a68",
+      "index_object": "a60caee003509e19dabac999b98a4df21ee092e9",
       "kind": "file",
-      "bytes": 14931,
-      "sha256": "246d9f7a86f8c2d5281ba149dd48f1f65d9993b22ed1d91ae6b4c241e85e7258",
+      "bytes": 15060,
+      "sha256": "6d6fad1d5ff1c76a882e6f96451ac6eb9ae66b3abb60711ce63af452f73381d8",
       "executable": false
     },
     {
@@ -4635,10 +4644,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "0023aab5930da94631142250f7cc77dc2f5a5cbb",
+      "index_object": "8cbb7b9f75d274c8efe60ffd995b9fbb31fb3133",
       "kind": "file",
       "bytes": 6388,
-      "sha256": "93a11e3755651f53b5f8e8cfe007f85c46d8f51c6f2eb557fcdfd4e9b459fd9b",
+      "sha256": "91081728b6cb0b90014d192714f2d95d636e9b288c6c9a8fa4bcd6df4bd2921b",
       "executable": false
     },
     {
@@ -4662,10 +4671,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "ce553904aa6037c7c3600c99cecb6e1bef52fb87",
+      "index_object": "5fe1c2f3d47e8c9854c40c5b518f1efb6a37cb41",
       "kind": "file",
-      "bytes": 29400,
-      "sha256": "b6e9e6eb03eb76b19d7c4dc4033c3edc9fbadc78bd8b3a8edd079c9b728042a1",
+      "bytes": 29934,
+      "sha256": "e62746b85bbfa6f072fa8323186c3ef63315a951fa7b66ba5527df75ad0ff7e8",
       "executable": false
     },
     {
