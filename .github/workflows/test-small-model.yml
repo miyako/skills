@@ -6,8 +6,10 @@ on:
       - "4d-skills/**"
       - ".github/scripts/build_small_model.py"
       - ".github/scripts/small_model_read.py"
+      - ".github/scripts/small_model_harness.py"
       - ".github/scripts/skill_bundle.py"
-      - ".github/scripts/test_small_model.py"
+      - ".github/scripts/test_small_model*.py"
+      - ".github/tests/small-model-routing.json"
       - ".github/workflows/test-small-model.yml"
   push:
     branches: [main]
@@ -15,8 +17,10 @@ on:
       - "4d-skills/**"
       - ".github/scripts/build_small_model.py"
       - ".github/scripts/small_model_read.py"
+      - ".github/scripts/small_model_harness.py"
       - ".github/scripts/skill_bundle.py"
-      - ".github/scripts/test_small_model.py"
+      - ".github/scripts/test_small_model*.py"
+      - ".github/tests/small-model-routing.json"
       - ".github/workflows/test-small-model.yml"
   workflow_dispatch:
 
@@ -28,4 +32,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s .github/scripts -p test_small_model.py -v
+      - run: python3 -m unittest discover -s .github/scripts -p 'test_small_model*.py' -v

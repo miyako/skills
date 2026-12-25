@@ -14,6 +14,7 @@ import skill_bundle
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ("4dproject", "4dcatalog", "4dorda", "4dform", "4dlang",
           "4dlsp", "4dcli", "4dcompile-errors", "4dmodernise")
+FALLBACKS = ("4dcss", "4dcomponents", "4dplugin")
 CHECKER = ROOT / ".github/scripts/small_model_read.py"
 GENERATOR = Path(__file__)
 
@@ -45,6 +46,13 @@ def build(revision):
         if len(candidates) != 1:
             raise ValueError(f"expected exactly one canonical router row for {skill}")
         rows.append(candidates[0].replace("`skills/", "`canonical/skills/"))
+    fallback_topics = []
+    for skill in FALLBACKS:
+        candidates = [line for line in router_source.splitlines()
+                      if re.search(rf"\|\s*{re.escape(skill)}\s*\|", line)]
+        if len(candidates) != 1:
+            raise ValueError(f"expected exactly one canonical router row for {skill}")
+        fallback_topics.append(f"{candidates[0].split('|')[1].strip()} ({skill})")
 
     router = (
         "# 4D small-model router\n\n"
@@ -54,6 +62,8 @@ def build(revision):
         "Do not guess APIs. Validate changes and distinguish syntax checks from runtime tests.\n\n"
         "| Task / artifact | Skill | Canonical path |\n|---|---|---|\n"
         + "\n".join(rows) + "\n\n"
+        "The following are outside the nine cards; select the canonical router: "
+        + "; ".join(fallback_topics) + ".\n\n"
         "Read `cards/<skill>.md` and `cards/pitfalls.md` only when relevant. "
         "Canonical material is under `canonical/`; provision tools in the consumer project, "
         "not inside the skillset. Before tool4d or LSP, check declared components and follow "

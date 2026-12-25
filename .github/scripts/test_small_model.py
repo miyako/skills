@@ -2,6 +2,8 @@
 import hashlib
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -74,6 +76,25 @@ class SmallModelTests(unittest.TestCase):
                     small_model_read.select("../test.md")
                 with self.assertRaises(ValueError):
                     small_model_read.select("test.md", "missing")
+
+    def test_cli_cap_is_exact_and_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "canonical").mkdir()
+            reader = root / "small_model_read.py"
+            reader.write_bytes(Path(small_model_read.__file__).read_bytes())
+            target = root / "canonical" / "test.md"
+            target.write_bytes(b"x" * 8192)
+            result = subprocess.run([sys.executable, str(reader), "test.md"],
+                                    capture_output=True)
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(len(result.stdout), 8192)
+            target.write_bytes(b"x" * 8193)
+            result = subprocess.run([sys.executable, str(reader), "test.md"],
+                                    capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, b"")
+            self.assertIn(b"exceeds 8192 bytes", result.stderr)
 
 
 if __name__ == "__main__":
