@@ -114,7 +114,10 @@ The `pages` array defines logical rendering layers.
 - **Index 0 = Page 0**: objects here are **always visible** regardless of which page is displayed.
 - **Index 1+ = Pages 1, 2, ...**: only the active page's objects are rendered.
 
-Each page contains an `objects` map (keyed by object name) and an optional `entryOrder` array.
+An object-valued page contains an `objects` map (keyed by object name) and
+an optional `entryOrder` array. The bundled schema also permits `null` page
+entries; the [4D form documentation](https://developer.4d.com/docs/FormEditor/forms)
+shows `null` for an empty page 0.
 
 ```json
 "pages": [

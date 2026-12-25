@@ -347,7 +347,9 @@ and check that missing files are not ignored during validation.
 The form layout/property audit also rejects an empty form list or invalid
 project path rather than returning a successful zero-form result. The layout
 calculator rejects missing, negative or malformed selected pages instead of
-reporting an empty overlap check.
+reporting an empty overlap check. Both the calculator and property audit
+accept `null` page entries, as shown in the 21 R5 beta form documentation
+and allowed by the bundled schema; no new runtime test was performed.
 When `boon` is unavailable, the form skill now documents an optional
 already-installed Draft 4 validator. Its example also rejects non-object
 roots, which the current schema alone permits. An isolated `jsonschema`
@@ -495,7 +497,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 198 passed and one skipped under the default interpreter; the optional Draft 4 fallback regression also passed separately in the isolated validator environment |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 199 passed and one skipped under the default interpreter; the optional Draft 4 fallback regression also passed separately in the isolated validator environment |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 165 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 165 Markdown files |

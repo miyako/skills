@@ -90,10 +90,24 @@ class FormValidationHelpersTest(unittest.TestCase):
         result = self.run_helper("form_layout_calc.py", "--form", form_file)
         self.assertEqual(result.returncode, 2)
         self.assertIn("does not exist", result.stderr)
-        self.write_form({"pages": [None, {"objects": {}}]})
+        self.write_form({"pages": [7, {"objects": {}}]})
         result = self.run_helper("form_layout_calc.py", "--form", form_file)
         self.assertEqual(result.returncode, 2)
-        self.assertIn("must be objects", result.stderr)
+        self.assertIn("must be objects or null", result.stderr)
+
+    def test_form_helpers_accept_null_page_entries(self):
+        self.write_form({"menuBar": "Main", "pages": [None, {"objects": {}}, None]})
+        form_file = self.form / "form.4DForm"
+        for page in ("1", "2"):
+            result = self.run_helper("form_layout_calc.py", "--form", form_file,
+                                     "--page", page)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        for name, path in (("form_audit.py", form_file),
+                           ("check_documented_rules.py", self.form),
+                           ("check_object_methods.py", self.form)):
+            with self.subTest(helper=name):
+                result = self.run_helper(name, path)
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
     def test_documented_commands_run_from_consumer_root(self):

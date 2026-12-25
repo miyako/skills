@@ -44,6 +44,8 @@ def load(path):
 def objects_on_all_pages(form):
     pages = form.get("pages") or []
     for i, page in enumerate(pages):
+        if page is None:
+            continue
         for name, obj in (page.get("objects") or {}).items():
             yield i, name, obj
 

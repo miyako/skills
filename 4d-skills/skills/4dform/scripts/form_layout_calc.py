@@ -290,10 +290,13 @@ def run_form_check(form_path, page=1, live=False, css_border=False, css_radius=0
     pages = form.get("pages")
     if not isinstance(pages, list) or not 0 <= page < len(pages):
         raise ValueError(f"{form_path}: page {page} does not exist")
-    if not isinstance(pages[0], dict) or not isinstance(pages[page], dict):
-        raise ValueError(f"{form_path}: page 0 and page {page} must be objects")
+    if any(pages[index] is not None and not isinstance(pages[index], dict)
+           for index in {0, page}):
+        raise ValueError(f"{form_path}: page 0 and page {page} must be objects or null")
     rows = []
     for index in sorted({0, page}):
+        if pages[index] is None:
+            continue
         for name, obj in (pages[index].get("objects") or {}).items():
             if not isinstance(obj, dict) or obj.get("type") == "line":
                 continue

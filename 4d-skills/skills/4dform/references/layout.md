@@ -93,7 +93,8 @@ The calculator defines these presets; adjust `radius` to the project's CSS.
 
    The report lists declared and visual boxes (page 0 is always included)
    and exits non-zero if the selected page is missing or two objects overlap
-   visually. Properties are read
+   visually. A `null` page is an empty page, as allowed by the form schema.
+   Properties are read
    from the JSON only; for objects styled by CSS add `--css-border` and/or
    `--css-radius N`. Add `--live` for running-form offsets.
 3. Compute new coordinates with the formulas below (or import the module).
