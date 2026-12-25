@@ -16,7 +16,9 @@ and conditional retrieval. The pilot clarifies `4dlang` ownership, allows
 its required checks, and reconciles unsafe `4dcli` cleanup advice with
 PID-scoped shared-desktop guidance. Subsequent targeted safety changes cover
 data files, untracking provisioned binaries and historical tool-installation
-examples. Failure observations were retained. No other skills were
+examples. The eight bundled 4dcli startup-method contracts and installation
+guidance were moved intact to a task-specific reference, with routes from the
+entry point. Failure observations were retained. No other skills were
 systematically refined. Detailed host MCP setup guidance moved from the
 router into a `4dlsp` reference, with a pointer retained in the router.
 
@@ -26,7 +28,7 @@ It is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-165 unchanged canonical files, 15 changed files, 13 added files and
+165 unchanged canonical files, 15 changed files, 14 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -54,12 +56,12 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 105 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 106 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
-| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 144 Markdown files |
-| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 144 Markdown files |
+| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 145 Markdown files |
+| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 145 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 165 unchanged, 15 changed, 13 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 165 unchanged, 15 changed, 14 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |

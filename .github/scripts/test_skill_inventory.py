@@ -77,10 +77,24 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(entries["missing"]["kind"], "missing")
 
     def test_cli_process_guidance_does_not_use_pattern_kills(self):
-        cli = inventory_module.SKILLS / "4dcli" / "SKILL.md"
-        text = cli.read_text(encoding="utf-8")
-        self.assertNotIn("pkill -9 -f", text)
-        self.assertIn("stop only verified processes started by this run", text)
+        skill = inventory_module.SKILLS / "4dcli"
+        texts = [(skill / "SKILL.md").read_text(encoding="utf-8"),
+                 (skill / "references" / "bundled-startup-methods.md").read_text(encoding="utf-8")]
+        for text in texts:
+            self.assertNotIn("pkill -9 -f", text)
+        self.assertIn("stop only verified processes started by this run", "\n".join(texts))
+
+    def test_cli_routes_to_all_bundled_method_contracts(self):
+        skill = inventory_module.SKILLS / "4dcli"
+        entry = (skill / "SKILL.md").read_text(encoding="utf-8")
+        reference = (skill / "references" / "bundled-startup-methods.md").read_text(encoding="utf-8")
+        self.assertIn("references/bundled-startup-methods.md#contracts", entry)
+        self.assertIn("references/bundled-startup-methods.md#installing-a-bundled-method", entry)
+        self.assertIn("**Stop. Never overwrite.**", reference)
+        assets = list((skill / "assets").glob("*.4dm"))
+        self.assertEqual(len(assets), 8)
+        for asset in assets:
+            self.assertIn(asset.name, reference)
 
     def test_pilot_reading_guidance_allows_rechecking(self):
         cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")

@@ -22,6 +22,9 @@ targets, not measured outcomes or deletion thresholds.
 
 The router is now 26,418 bytes, compared with 28,640 bytes at baseline.
 This byte reduction is not a measured token or model-performance gain.
+The `4dcli` entry point is now 92,105 bytes versus 115,799 at baseline;
+the complete startup-method contracts were moved to a separately loaded
+reference, not deleted. This is a byte comparison, not a token measurement.
 
 For source revision `6ffdea8`, the ZIP generator and the six profile
 configurations produced the following **byte counts**, not context costs.
