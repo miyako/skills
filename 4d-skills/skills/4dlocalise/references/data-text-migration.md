@@ -15,8 +15,10 @@ Different from `language-attributes.md`, which keeps per-language
    assigned to a form variable). The forms show only the variable.
 2. **Extract it with tool4d** (`4dcli`): preserve an independent backup,
    then use isolated copies of both the project and data. A throw-away
-   startup method writes the rows as JSON and quits. Ensure the output path
-   does not exist in the copy first, and review exported data before sharing:
+   startup method writes the rows as JSON and quits. Inspect the startup
+   path for side effects before running it. Use a new private output path,
+   check that it does not exist even as a symlink, and review exported data
+   before sharing; `setText` overwrites existing files:
 
    ```4d
    var $rows:=ds.INFO.all().orderBy("PageNumber").toCollection("PageNumber,TabTitle,Description")
