@@ -529,6 +529,12 @@ When modifying a `.4DCatalog`:
 - Preserve the existing document encoding and XML declaration.
 - Avoid unrelated formatting or whitespace changes.
 
+Catalog changes can affect existing data and application behavior. Before
+destructive or type-changing work, identify affected data, code, indexes and
+relations; obtain explicit approval for the intended migration and verify a
+recoverable backup before applying it. Do not assume that DTD validation
+proves data migration or application compatibility.
+
 ### UUIDs are immutable
 
 Never change an existing UUID. UUIDs are stable identifiers referenced by
@@ -537,21 +543,20 @@ those references silently.
 
 ### Deleting a table
 
-When removing a table, also remove:
-- All `<relation>` elements where the table appears as source or
-  destination (check both `<related_field kind="source">` and
-  `<related_field kind="destination">`)
-- All `<index>` elements that reference fields in the deleted table
-- Any foreign key fields in other tables that pointed to this table
-  (or ask the user what to do with them)
+When removal is authorized, identify all `<relation>` elements where the
+table is a source or destination and all `<index>` elements referencing its
+fields. Include necessary catalog changes in the approved migration.
+Independently assess foreign-key fields in other tables and the data they
+contain; do not delete those fields or their data without explicit approval.
+If the intended treatment is unclear, stop and ask.
 
 ### Deleting a field
 
-When removing a field, also remove:
-- Any `<index>` elements that reference the field (check `<field_ref uuid>`)
-- Any `<relation>` elements where the field is the source or destination
-- The `<primary_key>` element if the field was the primary key
-- If the field was a foreign key, remove the corresponding relation
+When removal is authorized, identify `<index>` elements that reference the
+field (check `<field_ref uuid>`), `<relation>` elements where it is a source
+or destination, and any `<primary_key>` declaration. Include necessary
+catalog changes in the approved migration; assess the stored values and
+application dependencies separately.
 
 ### Renaming a table or field
 
@@ -591,11 +596,16 @@ rather than edit it, use `4d-catalog-diagram`. It reads the same
 a PNG, or plain-text Mermaid/Graphviz source.
 
 ```sh
-tools/4dcatalog/4d-catalog-diagram Project/Sources/catalog.4DCatalog
+DIAGRAM_DIR=$(mktemp -d "${TMPDIR:-/tmp}/4d-catalog.XXXXXX") || exit 1
+tools/4dcatalog/4d-catalog-diagram Project/Sources/catalog.4DCatalog \
+  -o "$DIAGRAM_DIR/catalog.html"
 ```
 
-That writes `catalog.html` next to the input: one self-contained file with no
-external assets, so it opens straight from disk with no server.
+The output is one self-contained file with no external assets, so it opens
+straight from disk with no server. Without `-o`, the tool writes
+`catalog.html` next to the input; avoid that default when an existing file
+could be overwritten. Move the result to a requested destination only after
+checking for collisions and obtaining approval for any replacement.
 
 If `tools/4dcatalog/4d-catalog-diagram` does not exist, provision it first by
 reading `skills/4dtools/SKILL.md`. Do not fall back to XSLT, Graphviz,
@@ -641,7 +651,8 @@ In the HTML output, `file.html#TABLE` opens focused on one table and
 `file.html#TABLE.FIELD` also highlights one field, which makes a rendered
 diagram linkable from a review comment or an issue.
 
-The tool never modifies the catalog, so it is safe to run before validating.
+The tool reads the catalog without modifying it; output files still need
+the collision safeguards above. It can run before validating.
 Note that it is deliberately permissive — it will happily draw a file that
 fails DTD validation, so do not treat a successful render as evidence that the
 catalog is valid.

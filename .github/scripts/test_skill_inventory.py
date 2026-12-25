@@ -158,6 +158,13 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("user authorizes a watched live test", reference)
         self.assertIn("real-window resizing as unverified", reference)
 
+    def test_catalog_changes_and_visualization_preserve_existing_data(self):
+        catalog = (inventory_module.SKILLS / "4dcatalog" / "SKILL.md").read_text(encoding="utf-8")
+        deletion = catalog.split("### Deleting a table", 1)[1].split("### Deleting a field", 1)[0]
+        self.assertIn("do not delete those fields or their data", deletion)
+        self.assertIn("recoverable backup before applying", catalog)
+        self.assertIn('-o "$DIAGRAM_DIR/catalog.html"', catalog)
+
     def test_existing_files_and_tool_installation_have_safety_gates(self):
         cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
         project = (inventory_module.SKILLS / "4dproject" / "SKILL.md").read_text(encoding="utf-8")
