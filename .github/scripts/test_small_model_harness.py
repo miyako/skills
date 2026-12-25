@@ -33,6 +33,10 @@ class HarnessTests(unittest.TestCase):
         for path in ("../AGENTS.md", "/etc/passwd"):
             with self.assertRaises(ValueError):
                 harness.execute_tool(self.profile, self.manifest, "retrieve", {"path": path})
+        self.assertIn("styles", harness.execute_tool(self.profile, self.manifest, "read_card",
+                                                      {"skill": "4dcss"}).lower())
+        with self.assertRaises(ValueError):
+            harness.execute_tool(self.profile, self.manifest, "read_card", {"skill": "../4dcss"})
         (self.profile / "cards/4dform.md").write_text("tampered")
         with self.assertRaisesRegex(ValueError, "hash mismatch"):
             harness.execute_tool(self.profile, self.manifest, "read_card", {"skill": "4dform"})
@@ -87,6 +91,29 @@ class HarnessTests(unittest.TestCase):
             owner = case.get("owner", case["expected"])
             self.assertIn(case["expected"], harness.SKILLS)
             self.assertTrue((self.profile / "canonical" / "skills" / owner / "SKILL.md").is_file())
+
+    def test_enforced_rejects_unexpected_tool(self):
+        messages = [
+            {"tool_calls": [{"id": "a", "function": {"name": "read_card",
+                            "arguments": '{"skill":"4dform"}'}}]},
+            {"tool_calls": [{"id": "b", "function": {"name": "read_card",
+                            "arguments": '{"skill":"4dform"}'}}]},
+            {"tool_calls": [{"id": "c", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dform/SKILL.md","section":"Scope"}'}}]},
+            {"tool_calls": [{"id": "d", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dform"}'}}]},
+            {"tool_calls": [{"id": "e", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dform"}'}}]},
+        ]
+        def fake_request(_base, _path, _body):
+            return {"choices": [{"message": messages.pop(0), "finish_reason": "tool_calls"}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+        case = {"id": "form", "prompt": "Form", "expected": "4dform"}
+        with patch.object(harness, "request", side_effect=fake_request):
+            result = harness.run_case("unused", "model", self.profile, self.manifest,
+                                      "router", case, 41, "enforced")
+        self.assertFalse(result["passed"])
+        self.assertIn("expected retrieve", result["tool_events"][1]["error"])
 
 
 if __name__ == "__main__":

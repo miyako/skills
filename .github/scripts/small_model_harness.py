@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import tempfile
 import urllib.error
 import urllib.request
@@ -16,19 +17,19 @@ FIXTURES = ROOT / ".github/tests/small-model-routing.json"
 SKILLS = ("4dproject", "4dcatalog", "4dorda", "4dform", "4dlang",
           "4dlsp", "4dcli", "4dcompile-errors", "4dmodernise", "canonical-router")
 INSTRUCTIONS = (
-    "For the task, select the primary skill. Call read_card for the primary skill, "
-    "or canonical-router for tasks outside the nine cards. Then call retrieve "
+    "For the task, select the primary skill. Call read_card for the primary skill; "
+    "outside the nine cards, name the canonical skill or select canonical-router. Then call retrieve "
     "to list headings in the relevant canonical skill's SKILL.md, or AGENTS.md "
-    "for canonical-router. Then use retrieve to read one of those sections from "
+    "for canonical-router, or list the canonical skill. Then use retrieve to read one of those sections from "
     "the same file, with at most 15 lines. Finally respond with one JSON object with key primary "
     "and the selected card name. Start with { and end with }; do not use Markdown "
     "fences. Do not solve the task. Use tools instead of guessing."
 )
 TOOLS = [
     {"type": "function", "function": {
-        "name": "read_card", "description": "Read the primary skill card, or canonical-router.",
+        "name": "read_card", "description": "Read a primary card, canonical skill scope, or canonical-router.",
         "parameters": {"type": "object", "properties": {
-            "skill": {"type": "string", "enum": list(SKILLS)}}, "required": ["skill"]}}},
+            "skill": {"type": "string"}}, "required": ["skill"]}}},
     {"type": "function", "function": {
         "name": "retrieve", "description": "List headings or read a bounded canonical section.",
         "parameters": {"type": "object", "properties": {
@@ -42,7 +43,7 @@ TOOLS = [
 FINISH = {"type": "function", "function": {
     "name": "finish", "description": "Return the selected primary skill.",
     "parameters": {"type": "object", "properties": {
-        "primary": {"type": "string", "enum": list(SKILLS)}}, "required": ["primary"]}}}
+        "primary": {"type": "string"}}, "required": ["primary"]}}}
 
 
 def digest(data):
@@ -83,12 +84,17 @@ def execute_tool(profile, manifest, name, args):
     if not isinstance(args, dict):
         raise ValueError("tool arguments must be an object")
     if name == "read_card":
-        if set(args) != {"skill"} or args["skill"] not in SKILLS:
+        if (set(args) != {"skill"} or not isinstance(args["skill"], str)
+                or not re.fullmatch(r"[a-z0-9-]+", args["skill"])):
             raise ValueError("invalid card selection")
         skill = args["skill"]
         if skill == "canonical-router":
             checked_file(profile, manifest, "canonical/AGENTS.md")
             return small_model_read.select("AGENTS.md", count=30)
+        if skill not in SKILLS:
+            path = f"skills/{skill}/SKILL.md"
+            checked_file(profile, manifest, f"canonical/{path}")
+            return small_model_read.select(path, section="Scope", count=15)
         data = checked_file(profile, manifest, f"cards/{skill}.md")
         if len(data) > small_model_read.MAX_BYTES:
             raise ValueError("card exceeds output cap")
@@ -131,6 +137,7 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
         else:
             body["tools"] = TOOLS
             if mode == "enforced":
+                body["tools"] = [TOOLS[0] if turn == 0 else TOOLS[1]]
                 body["tool_choice"] = {"type": "function", "function": {
                     "name": ("read_card" if turn == 0 else "retrieve")}}
         result = request(base, "/v1/chat/completions", body)
@@ -154,6 +161,10 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
         for call in calls:
             function = call["function"]
             try:
+                if mode == "enforced":
+                    expected_tool = "read_card" if turn == 0 else "retrieve" if turn < 3 else "finish"
+                    if function["name"] != expected_tool:
+                        raise ValueError(f"expected {expected_tool}, got {function['name']}")
                 args = json.loads(function["arguments"])
                 output = execute_tool(profile, manifest, function["name"], args)
                 event = {"name": function["name"], "arguments": args, "ok": True,
@@ -172,8 +183,11 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
     expected_paths = ({"AGENTS.md", f"skills/{case['owner']}/SKILL.md"}
                       if case["expected"] == "canonical-router"
                       else {f"skills/{case['expected']}/SKILL.md"})
+    acceptable = {case["expected"]}
+    if "owner" in case:
+        acceptable.add(case["owner"])
     card_ok = any(e["ok"] and e["name"] == "read_card"
-                  and e["arguments"]["skill"] == case["expected"] for e in events)
+                  and e["arguments"]["skill"] in acceptable for e in events)
     listed = {e["arguments"]["path"].removeprefix("canonical/") for e in events
               if e["ok"] and e["name"] == "retrieve" and e["arguments"].get("list") is True}
     sections = {e["arguments"]["path"].removeprefix("canonical/") for e in events
@@ -222,7 +236,7 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
             "usage_per_request": usages, "system_fingerprints": fingerprints,
             "finish_reasons": finish_reasons,
             "replay": state_test, "passed": (
-                selected == case["expected"] and card_ok and retrieval_ok
+                selected in acceptable and card_ok and retrieval_ok
                 and [event["name"] for event in events] == ["read_card", "retrieve", "retrieve"]
                 and all(event["ok"] for event in events) and state_test["status"] == "pass")}
 
