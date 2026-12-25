@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 358,
-    "tracked_bytes": 3887472,
-    "tracked_markdown_bytes": 1914470,
+    "tracked_regular_files": 359,
+    "tracked_bytes": 3888276,
+    "tracked_markdown_bytes": 1914949,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -1206,12 +1206,18 @@
       "group": "tooling and development",
       "purpose": "Diagnose unsupported legacy Mandatory field attributes during 4DB-to-project conversion and plan, implement, and validate project-mode remediation without silently changing data-entry or NULL behavior.",
       "description": "Diagnose unsupported legacy Mandatory field attributes during 4DB-to-project conversion and plan, implement, and validate project-mode remediation without silently changing data-entry or NULL behavior.",
-      "bytes": 12641,
-      "lines": 199,
-      "words": 1772,
-      "sha256": "ea10151555a5ce89f01cd12aa70c3f2bb56d13ebb75c2117a886298d9946115f",
+      "bytes": 8801,
+      "lines": 140,
+      "words": 1208,
+      "sha256": "047fbc3fc3db36fb62c110af9906a2055ef73500c77b7588af9fd140db669b0d",
       "tokens": null,
-      "references": [],
+      "references": [
+        {
+          "path": "4d-skills/skills/4dmandatory/references/observed-limits.md",
+          "bytes": 4081,
+          "sha256": "c99a63b63db299ad48a877daf65ef944aa125fbfebe1f3aa3ff644fd6ebe35fa"
+        }
+      ],
       "resources": [],
       "schemas_mentioned": [],
       "skills_linked_to": [
@@ -3821,10 +3827,19 @@
     {
       "path": "4d-skills/skills/4dmandatory/SKILL.md",
       "index_mode": "100644",
-      "index_object": "7d37f835aa6aa4dbf693eac7df267e6b0778b3ab",
+      "index_object": "fe53994a66aead88470253b3064b9618b91b56a4",
       "kind": "file",
-      "bytes": 12641,
-      "sha256": "ea10151555a5ce89f01cd12aa70c3f2bb56d13ebb75c2117a886298d9946115f",
+      "bytes": 8801,
+      "sha256": "047fbc3fc3db36fb62c110af9906a2055ef73500c77b7588af9fd140db669b0d",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dmandatory/references/observed-limits.md",
+      "index_mode": "100644",
+      "index_object": "c3ba98a6133a470019c83662c810f03bbdfb1225",
+      "kind": "file",
+      "bytes": 4081,
+      "sha256": "c99a63b63db299ad48a877daf65ef944aa125fbfebe1f3aa3ff644fd6ebe35fa",
       "executable": false
     },
     {
@@ -4550,10 +4565,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "87d0735181d907f94fabc6674216cb6c1a9710a9",
+      "index_object": "2f01491d584ba8a0b0ef3a4ebeda4f57608f73ad",
       "kind": "file",
-      "bytes": 13859,
-      "sha256": "d6c3f00771a78914ea0a9e88af4a08f99723ce587c4770910c7363aff511875f",
+      "bytes": 14094,
+      "sha256": "0f21f657a2b7cecc33ffaaed29307034248a3bacabaa27d4460cab4502285ea1",
       "executable": false
     },
     {
@@ -4564,10 +4579,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "2327bd5e90d10bbb2c7cbd73434874b111281c17",
+      "index_object": "c660fde18873e1d396d13fc0d2d2ec33b250cd89",
       "kind": "file",
-      "bytes": 6385,
-      "sha256": "876b5c42e92def161a9f84f3d4bcf5666f11dcc607dd6a4e5c643ba4ff5087bd",
+      "bytes": 6388,
+      "sha256": "16256fc9710f2f997f36d730a53937f77fbf7bc962fc156cc445b7c98bf84a75",
       "executable": false
     },
     {
@@ -4591,10 +4606,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "8fa5ab340b858e697158f46a3d90abe8a00662fe",
+      "index_object": "1eff644cae12607ffa02fa77d144deb2b9142483",
       "kind": "file",
-      "bytes": 19520,
-      "sha256": "6d0288c45b15e2b9063e41c104e96517f654c1d3a4dffb218b529d26c7b9b739",
+      "bytes": 19845,
+      "sha256": "2ca0edf818a307e05ae070cf4ce3ef9d9760659333a68d07919ac118a40f81c0",
       "executable": false
     },
     {
