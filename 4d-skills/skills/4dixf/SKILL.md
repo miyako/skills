@@ -237,7 +237,9 @@ output (and `info`) when reporting a problem.
 
 ## Porting workflow
 
-When porting a Db2 database or application to 4D from IXF exports:
+When porting a Db2 database or application to 4D from IXF exports, rebuild
+data only in an approved isolated target. Preserve existing data and verified
+independent backups before making changes.
 
 1. Inventory: `dump <dir> --no-rows` for every table's columns, primary
    key, indexes, row counts and warnings; `verify` each file. Map

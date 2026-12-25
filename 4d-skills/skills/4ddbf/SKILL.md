@@ -210,7 +210,9 @@ ones are candidate keys (`unique`, or the DBC's primary key tag).
 
 ## Porting workflow
 
-When porting a dBase/FoxPro application to 4D:
+When porting a dBase/FoxPro application to 4D, rebuild data only in an
+approved isolated target. Preserve existing data and verified independent
+backups before making changes.
 
 1. Inventory: `dump <dir> --no-rows` for every table's schema, record
    counts and index expressions; `dbc` for each `.dbc`. Check every

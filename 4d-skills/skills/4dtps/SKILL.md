@@ -223,7 +223,9 @@ out-of-order records are errors or warnings there.
 
 ## Porting workflow
 
-When porting a Clarion application to 4D:
+When porting a Clarion application to 4D, rebuild data only in an approved
+isolated target. Preserve existing data and verified independent backups
+before making changes.
 
 1. Inventory: `dump <dir> --no-rows` for every table's schema, keys and
    row counts; `verify` each file. Collect the `.txd`/`.txa` exports and

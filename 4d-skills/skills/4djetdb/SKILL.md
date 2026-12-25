@@ -172,7 +172,9 @@ File names may contain spaces and non-ASCII characters; quote them.
 
 ## Porting workflow
 
-When porting an Access application to 4D:
+When porting an Access application to 4D, rebuild data only in an approved
+isolated target. Preserve existing data and verified independent backups
+before making changes.
 
 1. Identify the engine (`ver -l`) and inventory objects (`tables`,
    `queries list`, `vba list`, `form list`, `macro list`, `prop`).

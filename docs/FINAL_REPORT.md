@@ -312,7 +312,8 @@ assumption that independently copying active files is safe.
 The Jet guide now explicitly treats exports as potentially incomplete or
 lossy, protects original dates, and warns about command-line password exposure.
 All six reader guides now align with the FileMaker rule for approved synthetic
-demo-date shifts in a separate derived dataset.
+demo-date shifts in a separate derived dataset and require approved isolated
+targets for rebuilding port data.
 The dBase guide also calls for an owner decision about deleted records and
 capacity checks before loading large tables.
 

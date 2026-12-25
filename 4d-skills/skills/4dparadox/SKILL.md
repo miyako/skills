@@ -236,7 +236,9 @@ review them before use. Compare `info.records.declared` with
 
 ## Porting workflow
 
-When porting a Paradox / Delphi BDE application to 4D:
+When porting a Paradox / Delphi BDE application to 4D, rebuild data only in
+an approved isolated target. Preserve existing data and verified independent
+backups before making changes.
 
 1. Inventory: `dump <dir> --no-rows` for every table's schema, record
    counts, primary key, indexes and warnings; `verify` each table. Settle

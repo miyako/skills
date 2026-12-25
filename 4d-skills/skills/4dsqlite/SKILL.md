@@ -295,7 +295,9 @@ review them before seeding a port. Deleted rows are not recovered.
 
 ## Porting workflow
 
-When porting an application built on SQLite to 4D:
+When porting an application built on SQLite to 4D, rebuild data only in an
+approved isolated target. Preserve existing data and verified independent
+backups before making changes.
 
 1. Inventory: `scan` the application folder for every database; for
    each, `info`, `verify` and `dump --no-rows`. Note the encoding,

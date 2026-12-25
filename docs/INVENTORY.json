@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4164379,
-    "tracked_markdown_bytes": 2003290,
+    "tracked_bytes": 4166812,
+    "tracked_markdown_bytes": 2004127,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -587,10 +587,10 @@
       "group": "tooling and development",
       "purpose": "Read dBase, Clipper, FoxBASE, FoxPro and Visual FoxPro tables (.dbf with .dbt/.fpt memo files) with the dbf2json CLI: dump schemas, export rows as JSON, NDJSON, CSV or SQL, read Visual FoxPro database containers (.dbc: long names, captions, primary keys, relations, views, stored procedures) and index key expressions (.cdx/.idx/.ndx/.ntx). Use when porting an xBase application to 4D, surveying an inherited project that ships .dbf files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read dBase, Clipper, FoxBASE, FoxPro and Visual FoxPro tables (.dbf with .dbt/.fpt memo files) with the dbf2json CLI: dump schemas, export rows as JSON, NDJSON, CSV or SQL, read Visual FoxPro database containers (.dbc: long names, captions, primary keys, relations, views, stored procedures) and index key expressions (.cdx/.idx/.ndx/.ntx). Use when porting an xBase application to 4D, surveying an inherited project that ships .dbf files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 12307,
-      "lines": 255,
-      "words": 1778,
-      "sha256": "f0f7ef21ee69894ebfd9ec2bb4011a2967637d8cae648c299f256e824d67ef09",
+      "bytes": 12436,
+      "lines": 257,
+      "words": 1796,
+      "sha256": "be9bd432f7d063218b1debe43440876ae44ec92ceed52465cd5420b48b26c3fe",
       "tokens": null,
       "references": [
         {
@@ -1013,10 +1013,10 @@
       "group": "tooling and development",
       "purpose": "Read IBM PC/IXF files (.ixf, written by Db2 EXPORT ... OF IXF, Db2 Control Center / Data Studio exports and other IBM tools) with the ixf2json CLI, without Db2: table and column definitions (Db2 types, nullability, primary key, code pages), Db2 index records, rows as JSON, NDJSON, CSV or SQL, external LOB files (lobsinfile) and XML files, and read-only consistency checks. Use when porting a Db2 application or database to 4D from IXF exports, surveying an inherited project that ships .ixf files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read IBM PC/IXF files (.ixf, written by Db2 EXPORT ... OF IXF, Db2 Control Center / Data Studio exports and other IBM tools) with the ixf2json CLI, without Db2: table and column definitions (Db2 types, nullability, primary key, code pages), Db2 index records, rows as JSON, NDJSON, CSV or SQL, external LOB files (lobsinfile) and XML files, and read-only consistency checks. Use when porting a Db2 application or database to 4D from IXF exports, surveying an inherited project that ships .ixf files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 14519,
-      "lines": 281,
-      "words": 2132,
-      "sha256": "7d483de8715ab6851bba5caa849d0b413f210a949a4be2a83dec73c216f47f2d",
+      "bytes": 14648,
+      "lines": 283,
+      "words": 2150,
+      "sha256": "69cd2756fc7ca22ad7048a26faa5bdd6b3c86685df0d3890454c298c1db8a045",
       "tokens": null,
       "references": [
         {
@@ -1045,10 +1045,10 @@
       "group": "tooling and development",
       "purpose": "Read Microsoft Access database files (.mdb/.accdb, Access 97 through 2019) with the jetdb CLI: list tables, dump schemas as DDL, export rows as CSV, and extract saved queries, VBA modules, forms, reports, macros and object properties. Use when porting an Access application to 4D, surveying an inherited project that ships an Access database, or verifying that a port's schema and seeded data match the original.",
       "description": "Read Microsoft Access database files (.mdb/.accdb, Access 97 through 2019) with the jetdb CLI: list tables, dump schemas as DDL, export rows as CSV, and extract saved queries, VBA modules, forms, reports, macros and object properties. Use when porting an Access application to 4D, surveying an inherited project that ships an Access database, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 10369,
-      "lines": 218,
-      "words": 1475,
-      "sha256": "9be32bf4113fe911ff0407e14caea868ef0d3dac6e1c981cf845929c5c20589d",
+      "bytes": 10498,
+      "lines": 220,
+      "words": 1493,
+      "sha256": "4dbd698ff1022c8a135a18c84e8692b4ce27900e8a179f37ebac5965e53cdaed",
       "tokens": null,
       "references": [
         {
@@ -1469,10 +1469,10 @@
       "group": "tooling and development",
       "purpose": "Read Borland Paradox tables (.DB with .MB memo/BLOB files; Paradox 3.0 to 7, Database Desktop, Delphi / C++Builder / BDE applications) with the px2json CLI: header and schema (field types, primary key, code page, encryption), rows as JSON, NDJSON, CSV or SQL, memos and BLOBs (images, OLE, binary), encrypted tables, directory batches and read-only integrity checks. Use when porting a Paradox or Delphi/BDE application to 4D, surveying an inherited project that ships .DB/.PX/.MB files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read Borland Paradox tables (.DB with .MB memo/BLOB files; Paradox 3.0 to 7, Database Desktop, Delphi / C++Builder / BDE applications) with the px2json CLI: header and schema (field types, primary key, code page, encryption), rows as JSON, NDJSON, CSV or SQL, memos and BLOBs (images, OLE, binary), encrypted tables, directory batches and read-only integrity checks. Use when porting a Paradox or Delphi/BDE application to 4D, surveying an inherited project that ships .DB/.PX/.MB files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 14671,
-      "lines": 278,
-      "words": 2206,
-      "sha256": "70480b320e949866d372b46ea7bcce8bab7511ecd93414f623b7b9449a6cce8b",
+      "bytes": 14800,
+      "lines": 280,
+      "words": 2224,
+      "sha256": "fa83c0b696229f4603966b953b0134459974699507fb3bf09dfbc2cbdb28c19e",
       "tokens": null,
       "references": [
         {
@@ -1660,10 +1660,10 @@
       "group": "tooling and development",
       "purpose": "Read SQLite 3 database files (.db, .sqlite, .sqlite3, .db3 and application files of any extension, with their -wal and -journal sidecars) with the sqlite2json CLI: header, schema (tables, columns, declared types and affinity, keys, indexes, foreign keys, views, triggers, original SQL), rows as JSON, NDJSON, CSV or SQL, BLOBs, per-column storage profiles for choosing 4D field types, read-only integrity checks, and an independent raw parser for damaged files. Use when porting an application built on SQLite (desktop, mobile, Electron, Python, PHP, embedded) to 4D, surveying an inherited project that ships SQLite files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read SQLite 3 database files (.db, .sqlite, .sqlite3, .db3 and application files of any extension, with their -wal and -journal sidecars) with the sqlite2json CLI: header, schema (tables, columns, declared types and affinity, keys, indexes, foreign keys, views, triggers, original SQL), rows as JSON, NDJSON, CSV or SQL, BLOBs, per-column storage profiles for choosing 4D field types, read-only integrity checks, and an independent raw parser for damaged files. Use when porting an application built on SQLite (desktop, mobile, Electron, Python, PHP, embedded) to 4D, surveying an inherited project that ships SQLite files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 18372,
-      "lines": 346,
-      "words": 2630,
-      "sha256": "c69b6041f67e9a2792695bebf52681a8b724ac2d55e36998a67c648a0948ba29",
+      "bytes": 18501,
+      "lines": 348,
+      "words": 2648,
+      "sha256": "5a3c636022747041e3b9f29de77d8f94558ae8eb1dc1285322aa624e5d76b031",
       "tokens": null,
       "references": [
         {
@@ -1813,10 +1813,10 @@
       "group": "tooling and development",
       "purpose": "Read Clarion TopSpeed database files (.tps) with the tps2json CLI: list the tables a file holds, dump field, MEMO/BLOB and key definitions, export rows as JSON, NDJSON, CSV or SQL, extract MEMO text and BLOB files, open OWNER-password files, and verify or recover damaged files. Use when porting a Clarion application to 4D, surveying an inherited project that ships .tps files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read Clarion TopSpeed database files (.tps) with the tps2json CLI: list the tables a file holds, dump field, MEMO/BLOB and key definitions, export rows as JSON, NDJSON, CSV or SQL, extract MEMO text and BLOB files, open OWNER-password files, and verify or recover damaged files. Use when porting a Clarion application to 4D, surveying an inherited project that ships .tps files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 12679,
-      "lines": 263,
-      "words": 1833,
-      "sha256": "de492f42438f566da653730b44893a583acb8a241472a9639bb211816fb017b1",
+      "bytes": 12808,
+      "lines": 265,
+      "words": 1851,
+      "sha256": "4ea5f453d8c449f7270948db9960082983605d869cc4dbf2182cb3ab9463ac52",
       "tokens": null,
       "references": [
         {
@@ -3475,10 +3475,10 @@
     {
       "path": "4d-skills/skills/4ddbf/SKILL.md",
       "index_mode": "100644",
-      "index_object": "36c0d452b7931c0b76adb4fdec40102b0438dc2c",
+      "index_object": "4bf7744ca76ede4c366cf621a4dbe4b888a9ede1",
       "kind": "file",
-      "bytes": 12307,
-      "sha256": "f0f7ef21ee69894ebfd9ec2bb4011a2967637d8cae648c299f256e824d67ef09",
+      "bytes": 12436,
+      "sha256": "be9bd432f7d063218b1debe43440876ae44ec92ceed52465cd5420b48b26c3fe",
       "executable": false
     },
     {
@@ -3961,10 +3961,10 @@
     {
       "path": "4d-skills/skills/4dixf/SKILL.md",
       "index_mode": "100644",
-      "index_object": "306ea3294951853f7707b08bdbf84a274bb5d07b",
+      "index_object": "7ae499620a8804472c9a81c33b039c2f1cf77939",
       "kind": "file",
-      "bytes": 14519,
-      "sha256": "7d483de8715ab6851bba5caa849d0b413f210a949a4be2a83dec73c216f47f2d",
+      "bytes": 14648,
+      "sha256": "69cd2756fc7ca22ad7048a26faa5bdd6b3c86685df0d3890454c298c1db8a045",
       "executable": false
     },
     {
@@ -3979,10 +3979,10 @@
     {
       "path": "4d-skills/skills/4djetdb/SKILL.md",
       "index_mode": "100644",
-      "index_object": "0c4d4c867a6293933c9533a167ba0d6ae28423ff",
+      "index_object": "3349674633b378181982b27a0175f2f7438fd8e8",
       "kind": "file",
-      "bytes": 10369,
-      "sha256": "9be32bf4113fe911ff0407e14caea868ef0d3dac6e1c981cf845929c5c20589d",
+      "bytes": 10498,
+      "sha256": "4dbd698ff1022c8a135a18c84e8692b4ce27900e8a179f37ebac5965e53cdaed",
       "executable": false
     },
     {
@@ -4222,10 +4222,10 @@
     {
       "path": "4d-skills/skills/4dparadox/SKILL.md",
       "index_mode": "100644",
-      "index_object": "45fffb647209ce1a83a64911f9e85207781ce42d",
+      "index_object": "8ce4d62d3a00f7dfc56d4ec9dd938a08a5dbad1c",
       "kind": "file",
-      "bytes": 14671,
-      "sha256": "70480b320e949866d372b46ea7bcce8bab7511ecd93414f623b7b9449a6cce8b",
+      "bytes": 14800,
+      "sha256": "fa83c0b696229f4603966b953b0134459974699507fb3bf09dfbc2cbdb28c19e",
       "executable": false
     },
     {
@@ -4348,10 +4348,10 @@
     {
       "path": "4d-skills/skills/4dsqlite/SKILL.md",
       "index_mode": "100644",
-      "index_object": "088b1283fc24f393f8816954b932455532719adf",
+      "index_object": "80f1342f7cfff9787ca6b4e81e2a51da9e62b96b",
       "kind": "file",
-      "bytes": 18372,
-      "sha256": "c69b6041f67e9a2792695bebf52681a8b724ac2d55e36998a67c648a0948ba29",
+      "bytes": 18501,
+      "sha256": "5a3c636022747041e3b9f29de77d8f94558ae8eb1dc1285322aa624e5d76b031",
       "executable": false
     },
     {
@@ -4429,10 +4429,10 @@
     {
       "path": "4d-skills/skills/4dtps/SKILL.md",
       "index_mode": "100644",
-      "index_object": "6bfd677564032ee891d83a236d3cc0ef5e1cc0c5",
+      "index_object": "08cdeb212a46bac422e9f1abedca6bf1751d96ac",
       "kind": "file",
-      "bytes": 12679,
-      "sha256": "de492f42438f566da653730b44893a583acb8a241472a9639bb211816fb017b1",
+      "bytes": 12808,
+      "sha256": "4ea5f453d8c449f7270948db9960082983605d869cc4dbf2182cb3ab9463ac52",
       "executable": false
     },
     {
@@ -4906,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "6e0b2b55fca9b13ec7ade57c3225e8dd02714db5",
+      "index_object": "26f6d70830be391ae3a7162505f669197b9cd797",
       "kind": "file",
-      "bytes": 36610,
-      "sha256": "e5e8b55d6feb688c44111828af05027a71f8ad2b9d57f3a4f43ae7dc49e995cb",
+      "bytes": 36673,
+      "sha256": "a877e3035cc04bd7a6a6e47e2bbd38dcfb48e0fd76cc14ec14d458b8af126b2e",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "864502fa85c0cf4465ec7f773c9dc4ee7a7bdc87",
+      "index_object": "65ba01855586252ae1fccf10a77b57f8e8ffef41",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "48c2e3a451d5feba153d957d58ace0bad532236b656dc1b559ea72274d871b45",
+      "sha256": "a8d6de31eb8a8898509cf8b8628aa64fbe109aa12185634899ecb170a83fefec",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "675a9b2f72458cfc8a2add8d98a157b03a06b968",
+      "index_object": "9b388f9392a96981647703d3edce13bb58451814",
       "kind": "file",
-      "bytes": 130692,
-      "sha256": "acd4c947ed912572fe558ce73ac937ef527d9508f61796a634b99aee1bf76fd0",
+      "bytes": 132288,
+      "sha256": "c594c3e0217a7e504264e1b126617aecd1b90f44b87f74eb71e1b317685240c1",
       "executable": false
     },
     {
