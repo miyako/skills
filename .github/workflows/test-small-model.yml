@@ -1,0 +1,31 @@
+name: Small-model profile
+
+on:
+  pull_request:
+    paths:
+      - "4d-skills/**"
+      - ".github/scripts/build_small_model.py"
+      - ".github/scripts/small_model_read.py"
+      - ".github/scripts/skill_bundle.py"
+      - ".github/scripts/test_small_model.py"
+      - ".github/workflows/test-small-model.yml"
+  push:
+    branches: [main]
+    paths:
+      - "4d-skills/**"
+      - ".github/scripts/build_small_model.py"
+      - ".github/scripts/small_model_read.py"
+      - ".github/scripts/skill_bundle.py"
+      - ".github/scripts/test_small_model.py"
+      - ".github/workflows/test-small-model.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s .github/scripts -p test_small_model.py -v
