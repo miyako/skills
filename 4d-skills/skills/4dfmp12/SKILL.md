@@ -285,11 +285,13 @@ When porting a FileMaker solution to 4D:
 ## Legacy fixed-width text exports (Zengin, JIS)
 
 A FileMaker sample that exports Japanese bank/Zengin fixed-length text targets
-**Windows-31J (CP932)**, where half-width katakana is one byte. `File.setText()`
-with its default UTF-8 charset turns a 120-character record into ~150 bytes and
-the bank rejects it even though the character counts look correct. Verify the
-exported **file size** (e.g. 1,332 bytes for header + 8 data rows + trailer +
-end + blank line), not just `Length($text)`.
+**Windows-31J (CP932)**, where half-width katakana is one byte. In that case,
+`File.setText()` with its default UTF-8 charset turned a 120-character record
+into ~150 bytes and the bank rejected it even though the character count
+looked correct. Earlier guidance reported a 1,332-byte file for a header,
+8 data rows, trailer, end and blank line, without enough byte-level detail to
+reconcile that total. Verify encoded record sizes and the exported **file
+size** against the actual format and terminators, not just `Length($text)`.
 
 Use the string API with the ICU charset name; no Blob conversion is needed.
 Write only to an authorized new output path after checking for collisions:
@@ -301,11 +303,11 @@ $text:=$file.getText("Windows-31J"; 0)
 ```
 
 The third argument is the break mode: `0` (`Document unchanged`) writes the
-line breaks exactly as they are in the text, so CRLF records stay exactly 120
-bytes. `1` (`Document with native format`, the default) converts them to the
-platform's own ending -- LF on macOS, which silently shrinks each CRLF pair to
-one byte; `2`, `3` and `4` force CRLF, CR and LF. Windows-31J has no BOM, and
-`setText` adds no trailing NUL.
+line breaks exactly as they are in the text. A 120-byte record followed by
+CRLF occupies 122 bytes including the terminator. `1` (`Document with native
+format`, the default) converts line endings to the platform's own -- LF on
+macOS, which shrinks each CRLF pair to one byte; `2`, `3` and `4` force CRLF,
+CR and LF. Windows-31J has no BOM, and `setText` adds no trailing NUL.
 
 - 4D prefers the name **`Windows-31J`**, not `Shift_JIS`: it selects the
   Microsoft CP932 repertoire that the bank actually uses.

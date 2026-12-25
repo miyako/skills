@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 385,
-    "tracked_bytes": 4198057,
-    "tracked_markdown_bytes": 2013974,
+    "tracked_bytes": 4198562,
+    "tracked_markdown_bytes": 2014175,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -695,10 +695,10 @@
       "group": "tooling and development",
       "purpose": "Read FileMaker Pro source files (.fmp12, and legacy .fp3/.fp5/.fp7) with the fmptools CLI: dump every table's columns and records as JSON or SQLite to recover the real schema, sample data and foreign keys of a FileMaker solution. Use when porting a FileMaker project to 4D, surveying an inherited project that ships a FileMaker source file, or verifying that a port's schema and seeded data match the original.",
       "description": "Read FileMaker Pro source files (.fmp12, and legacy .fp3/.fp5/.fp7) with the fmptools CLI: dump every table's columns and records as JSON or SQLite to recover the real schema, sample data and foreign keys of a FileMaker solution. Use when porting a FileMaker project to 4D, surveying an inherited project that ships a FileMaker source file, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 20063,
-      "lines": 363,
-      "words": 2914,
-      "sha256": "72eef9206a3a3eff2d7a65b266e7042cbbdcd1e2f8564c91d66e6cacf64f36ac",
+      "bytes": 20264,
+      "lines": 365,
+      "words": 2940,
+      "sha256": "5b8a95e81f69784b6f0a542c8c6b116e5203f97fdbeaf65a9c6c970272efc08e",
       "tokens": null,
       "references": [
         {
@@ -3566,10 +3566,10 @@
     {
       "path": "4d-skills/skills/4dfmp12/SKILL.md",
       "index_mode": "100644",
-      "index_object": "9fd38afb7e422b04bcf5264238e2e4ab09779e64",
+      "index_object": "876958340013d744fbc3b97579af935d744293f2",
       "kind": "file",
-      "bytes": 20063,
-      "sha256": "72eef9206a3a3eff2d7a65b266e7042cbbdcd1e2f8564c91d66e6cacf64f36ac",
+      "bytes": 20264,
+      "sha256": "5b8a95e81f69784b6f0a542c8c6b116e5203f97fdbeaf65a9c6c970272efc08e",
       "executable": false
     },
     {
@@ -4957,10 +4957,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "112921bd2d7974d8ea04021a28d4c7086174ee62",
+      "index_object": "c00f35d37a09118d11efc64c4acf329d93d0ff0b",
       "kind": "file",
       "bytes": 6404,
-      "sha256": "b98fe600df28600f5061070d4dccfa8b3d13bdfb01c0222c37cbad4532f73b12",
+      "sha256": "965ca15fe44fa1c152516866c6c790520a8a109515a142a12c25d6717f8e2555",
       "executable": false
     },
     {
@@ -4984,10 +4984,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "c6e66370c41fe0a62026a9e11d4fa8d5e30ba82d",
+      "index_object": "5545f577a31ac8af2e2937343abacb153df90693",
       "kind": "file",
-      "bytes": 151941,
-      "sha256": "c2eb6c75f32524566307ae8b9f4eb24343c21a782f3a76633149654de0cb717b",
+      "bytes": 152245,
+      "sha256": "c0e7843fc20eee6cab43406b879c94ef2eb9ac2c93a6f151f21529d524a25efc",
       "executable": false
     },
     {
