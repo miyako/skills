@@ -122,6 +122,7 @@ the group is in the name:
 | Prefix | Group | Applies to |
 |---|---|---|
 | `4d*` | General 4D (artifacts, tooling, development topics) | any 4D project |
+| `github-*` | GitHub Actions release operations | repositories releasing through GitHub Actions |
 | `polish-*` (+ `4dcss`) | UI polish | improving the look of existing forms |
 | `demo-*` | Demo repositories | demos shared with attendees |
 | `technote-*` | Technote localisation | technote-localisation repositories only |
@@ -193,6 +194,12 @@ and reading budget.
 | 4D AI Kit, async callbacks and streaming | 4daikit | `skills/4daikit/SKILL.md` |
 | Local embedding models (llama.cpp component + AI Kit), Hugging Face GGUF download, embedding-model acceptance test | 4dembeddings | `skills/4dembeddings/SKILL.md` |
 | ORDA: queries, entity selections, null handling, saving and locking, `fromCollection`, vector queries | 4dorda | `skills/4dorda/SKILL.md` |
+
+### GitHub Actions release operations
+
+| Task | Skill | File path |
+|----------|-------|-----------|
+| Hosted macOS runner queued or cancelled; use a local Mac as a temporary self-hosted runner, skip queued hosted tests, replace an existing release, preserve keychains and remove the runner | github-actions-self-hosted-macos | `skills/github-actions-self-hosted-macos/SKILL.md` |
 
 ### UI polish
 
