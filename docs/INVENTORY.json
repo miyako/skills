@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 367,
-    "tracked_bytes": 3965397,
-    "tracked_markdown_bytes": 1945373,
+    "tracked_regular_files": 369,
+    "tracked_bytes": 3970609,
+    "tracked_markdown_bytes": 1948217,
     "skill_count": 49,
     "router": {
       "bytes": 26555,
@@ -184,10 +184,10 @@
       "group": "tooling and development",
       "purpose": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
       "description": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
-      "bytes": 72072,
-      "lines": 1352,
-      "words": 10824,
-      "sha256": "bbdbbbd76324171fd9ff225270c69923eb05d40aa1889c56db5121e892b41b86",
+      "bytes": 58354,
+      "lines": 1107,
+      "words": 8599,
+      "sha256": "8fd204c8dcb53d7a6c214fb6f4b653920c2644a09fd7d9e2fa2e7201d3b40af3",
       "tokens": null,
       "references": [
         {
@@ -209,6 +209,16 @@
           "path": "4d-skills/skills/4dcli/references/startup-method-patterns.md",
           "bytes": 10849,
           "sha256": "a5a5e75771de1cec1185173cc324463251e03d3e5aa4e19dab22429684efed01"
+        },
+        {
+          "path": "4d-skills/skills/4dcli/references/synthetic-clicks.md",
+          "bytes": 3598,
+          "sha256": "0dfbe6052a6e38a51c830b469e3ab3e6c5cf94079773e87e227f09c3ff09efe5"
+        },
+        {
+          "path": "4d-skills/skills/4dcli/references/testing-and-diagnostics.md",
+          "bytes": 12657,
+          "sha256": "6ce4f1c19653766c32527d1044a7a741719bdd3c8f83b32ff41c62ac648292e3"
         }
       ],
       "resources": [
@@ -2539,10 +2549,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "196b995282984df34237f8d4fa42bb74060fb868",
+      "index_object": "1ade736495cfa2d62a402ae92f0cfe0703d2741d",
       "kind": "file",
-      "bytes": 17148,
-      "sha256": "f7abe1c59aa43d8234b81f341b6a4c6f5427419edbac44a62f85664786bc87ef",
+      "bytes": 18457,
+      "sha256": "fe521865414b0a6f06b856c6d224d656a8053c0f8deaa6c18716de9a5fd40f15",
       "executable": false
     },
     {
@@ -2989,10 +2999,10 @@
     {
       "path": "4d-skills/skills/4dcli/SKILL.md",
       "index_mode": "100644",
-      "index_object": "71d829f81311b604a0bd25d9e0e195ecf9c5b676",
+      "index_object": "834506bc92a3c308418bc63c9178c2bb844b333f",
       "kind": "file",
-      "bytes": 72072,
-      "sha256": "bbdbbbd76324171fd9ff225270c69923eb05d40aa1889c56db5121e892b41b86",
+      "bytes": 58354,
+      "sha256": "8fd204c8dcb53d7a6c214fb6f4b653920c2644a09fd7d9e2fa2e7201d3b40af3",
       "executable": false
     },
     {
@@ -3101,6 +3111,24 @@
       "kind": "file",
       "bytes": 10849,
       "sha256": "a5a5e75771de1cec1185173cc324463251e03d3e5aa4e19dab22429684efed01",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/references/synthetic-clicks.md",
+      "index_mode": "100644",
+      "index_object": "e521c5ccd876ac88ab68f622721ffdf7240c768f",
+      "kind": "file",
+      "bytes": 3598,
+      "sha256": "0dfbe6052a6e38a51c830b469e3ab3e6c5cf94079773e87e227f09c3ff09efe5",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dcli/references/testing-and-diagnostics.md",
+      "index_mode": "100644",
+      "index_object": "bdf15d61bb49d9e444468ed638aa381122c96bf3",
+      "kind": "file",
+      "bytes": 12657,
+      "sha256": "6ce4f1c19653766c32527d1044a7a741719bdd3c8f83b32ff41c62ac648292e3",
       "executable": false
     },
     {
@@ -4726,10 +4754,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "37d6adb9c5cd598cd24033e76dc9c9e9aab47323",
+      "index_object": "7552779aba52e458abc9e3965722cebc18ef31f6",
       "kind": "file",
-      "bytes": 18977,
-      "sha256": "74d6d6e60a14e2e308b234bf076be9c503423a742027407d6d7024d322c90cce",
+      "bytes": 19267,
+      "sha256": "50b3d8c2e65a761a0233e240e8ec9020ff934eaf8ca756b91b960d1ac66fd68d",
       "executable": false
     },
     {
@@ -4740,10 +4768,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "f6581199dcb5f4640321caa5e856c57877d248de",
+      "index_object": "b1493034b582b4c4d3094f62fec0aeb71de34f30",
       "kind": "file",
-      "bytes": 6394,
-      "sha256": "7c8f1e405364a8ac7e136fc8006c4cdc1e076f43e045c1e0f3e4698e5ab2ab8e",
+      "bytes": 6393,
+      "sha256": "9011e7d4fc7833d2551b49c1e3d821beffe66b41aef140ad40347434f69f77a6",
       "executable": false
     },
     {
@@ -4758,19 +4786,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "cfadb966d7317f73c3a0b07ca2e2a20d81d0be04",
+      "index_object": "aed13e6e61376bf861ae6d6d5e6b6b7aee9b5c57",
       "kind": "file",
-      "bytes": 2580,
-      "sha256": "b7c491472122a30bb8e5228dccf0d3891ab576e935d8c2332ccb67f8624ff58d",
+      "bytes": 2598,
+      "sha256": "026e2ec6eed39b4b190e795f29682463fade0dbef1b070a940f82d9025829b89",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "caef904ab065f26fd9aeae3c7c1a33a99c73cfa8",
+      "index_object": "43697cf6f0b21e81a308008b2b4ebedc928825fb",
       "kind": "file",
-      "bytes": 43283,
-      "sha256": "4609c71eb4bba9368d94de094a926afd1429ba3db2851b25307a4aeb46c87c6c",
+      "bytes": 44342,
+      "sha256": "9eec4d69d842cc2ffcc866532999ec5943c8b39f5c7d29ece2f8cd1be24c4aa8",
       "executable": false
     },
     {

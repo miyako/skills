@@ -1,4 +1,5 @@
 import importlib.util
+import os
 import unittest
 from pathlib import Path
 import sys
@@ -97,6 +98,27 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(len(assets), 8)
         for asset in assets:
             self.assertIn(asset.name, reference)
+
+    @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
+    def test_cli_suite_example_rejects_partial_success(self):
+        skill = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
+        example = skill.split("LOG_DIR=$(mktemp -d", 1)[1].split("\n```", 1)[0]
+        example = "LOG_DIR=$(mktemp -d" + example
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "mock-tool4d"
+            binary.write_text('#!/bin/sh\nprintf "%s\\n" "$MOCK_OUTPUT"\nexit "$MOCK_STATUS"\n')
+            binary.chmod(0o755)
+            for output, status, expected in (
+                ("PASS first case", "0", 1),
+                ("TEST_ALL_PASSED", "1", 1),
+                ("TEST_ALL_PASSED", "0", 0),
+            ):
+                with self.subTest(output=output, status=status):
+                    environment = dict(os.environ, BIN=str(binary), TMPDIR=directory,
+                                       MOCK_OUTPUT=output, MOCK_STATUS=status)
+                    result = subprocess.run(["sh", "-c", example], env=environment,
+                                            capture_output=True, text=True)
+                    self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
 
     def test_pilot_reading_guidance_allows_rechecking(self):
         cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
