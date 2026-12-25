@@ -485,6 +485,7 @@ are tested; its cases have not been evaluated by a model.
 | Sample-data resource lookup | 21 R5 build 100233 compiled the documented lookup and read an English JSON fixture in an isolated project; forcing empty and nonexistent paths exercised the fallback. Destructive regeneration was not run. |
 | ORDA save-failure handling | 21 R5 build 100233: isolated synthetic data produced a returned stamp-conflict status and the example raised error 1001; a separate duplicate-primary-key attempt entered `Catch` before `save()` returned. No form interaction tested. |
 | ORDA indexed and null queries | 21 R5 build 100233: fresh synthetic longint records produced two range matches and one literal-null match; binding `Null` produced zero matches. |
+| ORDA selection copy | 21 R5 build 100233: adding to a query selection raised 1637; adding to its copy succeeded. No list-box interaction tested. |
 | Isolated `project_form_to_image` capture | The bundled method produced a valid 700×381 PNG of the copied root form; static template only |
 | Six-model evaluation | Not run |
 
@@ -506,6 +507,13 @@ returned two entities (first ID 2 ordered by ID). `value = null` returned
 one, while `value = :1` with `Null` returned zero. Tool4d used
 `--create-data --headless --skip-onstartup --startup-method=QueryCheck` on
 the disposable project. This tests that field and build only.
+
+For the selection check, two synthetic `Sample` entities were saved in a
+fresh data file. Adding the second to a query selection containing the
+first raised error 1637; adding it to `.copy()` succeeded, leaving the
+original length at one and the copy at two. Tool4d used
+`--create-data --headless --skip-onstartup --startup-method=SelectionCheck`.
+This does not test list-box rendering or relation selections.
 
 For the sample-data lookup, a temporary copy of `Project/` had an
 `Resources/en.lproj/sampleData.json` fixture beside it. The first 4D block
@@ -596,7 +604,7 @@ These are route and prerequisite checks, not completed development tasks:
 | 4dlang | Both local lookup binaries are required for an unfamiliar API; they were not present in the workspace. |
 | 4dlsp | Check dependencies and pin a suitable tool4d; the LSP executable was not available on PATH or in this workspace. |
 | 4dcli | The copied root example compiled headlessly as described above; task-specific behavior and GUI execution remain untested. |
-| 4dorda | Synthetic save-conflict and duplicate-key tests exercised entity save behavior. A separate nullable-longint test covered indexed query placeholders and null literal versus bound null; the form edit-buffer path remains untested. |
+| 4dorda | Synthetic tests exercised save conflicts, duplicate keys, indexed and null queries, and query-selection copies. The form edit-buffer path and list-box behavior remain untested. |
 | create-new-application-from-brief | A real run requires an explicit challenge, isolated project, durable evidence and external deadline controller; none was started. |
 
 ## Remaining work

@@ -273,7 +273,9 @@ records, and verify the outcome. The return-type observation was measured on
   process that owns the form; `.or(entity)` also works but returns a NEW
   selection, and assigning it back to the dataSource property re-renders
   the list and wipes the current-row highlight — prefer `.add()` on an
-  alterable selection. Measured on 21.2 LTS (100695).
+  alterable selection. Measured on 21.2 LTS (100695). An isolated 21 R5
+  build 100233 test also reproduced the error for a query selection and
+  successfully added to its copy; it did not test a list box.
 * **A stale long-held entity.** An entity loaded
   at startup and saved much later (or after other code saved the same
   record) fails with `dk status stamp has changed` even though nothing
