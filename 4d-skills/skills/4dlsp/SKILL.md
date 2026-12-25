@@ -401,17 +401,19 @@ of field access.
 On one 21.2 LTS (100695) project tool4d intercepted the compiler's progress
 `MESSAGE` and aborted the method even under `MESSAGES OFF`; there, drive it
 with the **full 4D binary** (`4D --headless`) instead. With the full
-binary, write the verdict to a file (`File(...).setText(JSON
-Stringify($status; *))`) — it does not reliably wire `LOG EVENT` to
-stdout — and kill the process by its project path afterwards: in that run
-`QUIT 4D` hung (unlike under tool4d) and the instance kept the data file
-locked, which then blocks every other headless run against that
-data file. A full pass takes a few minutes. The gate catches what
+binary, write the verdict to a new file in the private scratch copy
+(`File(...).setText(JSON Stringify($status; *))`) — it does not reliably
+wire `LOG EVENT` to stdout. In that run `QUIT 4D` hung (unlike under
+tool4d) and the instance kept the data file locked, blocking other runs
+against that file. Record and verify the PID started by this run; if it
+does not exit, follow `4dcli` shared-desktop safeguards and stop only that
+owned process, never by project-path or process-name matching. A full pass
+takes a few minutes. The gate can catch defects that
 `validate`/`check-syntax` pass: `throw("text")`, `CONFIRM(...)#1` and
 similar compiled-mode type errors all report 0 diagnostics from the LSP
 but fail `Compile project` with タイプが一致しません. Validate the gate
-itself with a negative control (reintroduce a known-bad line, expect
-`success: false`) before trusting clean results.
+itself with a negative control in a separate disposable copy (reintroduce a
+known-bad line, expect `success: false`) before trusting clean results.
 
 ## Diagnostics scope
 

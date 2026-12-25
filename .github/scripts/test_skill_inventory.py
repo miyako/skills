@@ -209,6 +209,13 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("`setText` overwrites it", compile_section)
         self.assertIn("inspect for a name collision", compile_section)
 
+    def test_lsp_compile_fallback_does_not_kill_by_project_path(self):
+        skill = (inventory_module.SKILLS / "4dlsp" / "SKILL.md").read_text(encoding="utf-8")
+        section = skill.split("### Compiling headless", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("stop only that\nowned process", section)
+        self.assertIn("never by project-path or process-name matching", section)
+        self.assertIn("negative control in a separate disposable copy", " ".join(section.split()))
+
     @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
     def test_glossary_search_treats_term_as_literal(self):
         skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")

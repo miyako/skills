@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4142366,
-    "tracked_markdown_bytes": 1997744,
+    "tracked_bytes": 4143574,
+    "tracked_markdown_bytes": 1998059,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1228,10 +1228,10 @@
       "group": "tooling and development",
       "purpose": "Validate and explore 4D source code (.4dm files) using tool4d-lsp-stdio. One-shot validation via CLI, or persistent MCP server for completions, hover, goto-definition, and more. Look up correct 4D command and OOP class member syntax via the 4dlang skill before writing code.",
       "description": "Validate and explore 4D source code (.4dm files) using tool4d-lsp-stdio. One-shot validation via CLI, or persistent MCP server for completions, hover, goto-definition, and more. Look up correct 4D command and OOP class member syntax via the 4dlang skill before writing code.",
-      "bytes": 37520,
-      "lines": 811,
-      "words": 5211,
-      "sha256": "24e99f9409bccc8d6209957b157028a533a8b2514ef138393c1ddca7c38a1355",
+      "bytes": 37699,
+      "lines": 813,
+      "words": 5239,
+      "sha256": "4163414de66b07c6758677a255f77d7798680b02a7d262c9607784e395bef664",
       "tokens": null,
       "references": [
         {
@@ -2635,10 +2635,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "3f14da0650bfd71e13f6decb1dbe05b0b34c5c85",
+      "index_object": "19098ed106ce2d66e2c3dc9dedf15be63abb0df3",
       "kind": "file",
-      "bytes": 34005,
-      "sha256": "64d39e1ec432e69ef92725f5cb504c548fc1be937d5c1d0c67fc7734874559b9",
+      "bytes": 34497,
+      "sha256": "b86869195a90adfcf66be6ea62525360643dd9aa8d0119036dbda3933d4d23fd",
       "executable": false
     },
     {
@@ -4111,10 +4111,10 @@
     {
       "path": "4d-skills/skills/4dlsp/SKILL.md",
       "index_mode": "100644",
-      "index_object": "ff3f3e5d42b7491e68dde9c03df8b5d8dc12a456",
+      "index_object": "1169f1206dd2fa3679cc2dfa89eb96e969c24673",
       "kind": "file",
-      "bytes": 37520,
-      "sha256": "24e99f9409bccc8d6209957b157028a533a8b2514ef138393c1ddca7c38a1355",
+      "bytes": 37699,
+      "sha256": "4163414de66b07c6758677a255f77d7798680b02a7d262c9607784e395bef664",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "7b9a7718fa58f3c23c462142f9d75340d748c50c",
+      "index_object": "77bbc3b25dff815b5d825d96c7afe0d91045a958",
       "kind": "file",
-      "bytes": 34418,
-      "sha256": "f615d67c87d68eec5cda5d98f22056a96b9abbf58c29f9830b495880bc31cd50",
+      "bytes": 34554,
+      "sha256": "a8436a85cdecf9446b4633ab5490e6fe927f9b468bce5cb790ebb70a1e3f5012",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "ae19b808a47a7ca390f9a756a83151e2f0f18ce8",
+      "index_object": "cc2b3fb5e266161fcee4d43f36ab5f173954c328",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "93e714980e0b742c62d3d2734b2b05d33b731e6a90da8ff0df57c52e1fc3d423",
+      "sha256": "b6e5e53775d71eac346e522e6e61261cf5df873e7adce5dbb513a11f10a30ac0",
       "executable": false
     },
     {
@@ -4935,19 +4935,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "84333d07f6e6ddc49c81f1c6117578d171a15387",
+      "index_object": "231a58db32a01e7621714a5b6be922b6846d3af4",
       "kind": "file",
       "bytes": 3368,
-      "sha256": "92a9fbdb5fa5bd2c8a4fef0b70c3adf770680424f20917f875e02b47885e8922",
+      "sha256": "9b6e259e167cc9311a6db8d209a82d82d30419f1d82a09f4943d3e2de57b5b2e",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "c4cb1f602580642e052e572da40187f0baa084d5",
+      "index_object": "baa876feec17953471e3da487efe86e0f59b0a10",
       "kind": "file",
-      "bytes": 114717,
-      "sha256": "ceec60358a73ed354c23d0ff5c10f070e92943003286abceea1987226f655319",
+      "bytes": 115118,
+      "sha256": "79fd60808b34baf1a9397dd669c2de6c46a11d6f72449fb1d9128875d34baf87",
       "executable": false
     },
     {
