@@ -88,5 +88,5 @@ Record what was not seen in a real Japanese environment:
 - [ ] Comparison values visible side by side
 - [ ] Demo warmed up before the session; any downloads authorized
 - [ ] UI / data / presentation language decisions recorded
-- [ ] `colorScheme` pinned on every demo form (or both schemes captured)
+- [ ] Appearance choice checked across demo forms; capture both schemes if required
 - [ ] Verification gaps recorded with the work or in an existing PR
