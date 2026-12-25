@@ -118,6 +118,15 @@ diagnostics. The v0.1.2 release notes describe added handling for legacy
 PixMap metadata and an opt-in QuickTime still-image mode; each actual output
 still requires PNG validation and a separate fidelity assessment.
 
+For a missing font binding, inspect the picture and provide a schema-1
+`--font-map` with the exact recorded ID, size and face. Follow the
+[font-map documentation](https://github.com/miyako/quickdraw-cli/blob/main/docs/cli.md#explicit-bitmap-fonts)
+and record font provenance; the tool does not discover a matching font.
+An explicitly chosen substitute or portable outline can make an approximate
+render possible without establishing original typography or fidelity. Review
+the whole output for artifacts, including fallback text over embedded images,
+before changing references.
+
 QuickDraw PICT support is deliberately bounded; unsupported operations must
 fail instead of silently disappearing. Updating a filename or reference is
 only complete after confirming the target asset exists and every relevant
