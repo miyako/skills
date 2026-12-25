@@ -335,6 +335,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Prepare git config
         shell: bash
@@ -756,6 +757,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -1095,6 +1097,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -1415,6 +1418,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -1707,6 +1711,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -1924,6 +1929,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -2319,6 +2325,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -2554,6 +2561,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -2955,6 +2963,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -3277,6 +3286,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -3525,6 +3535,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -3766,6 +3777,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -4009,6 +4021,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -4251,6 +4264,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
@@ -4492,6 +4506,7 @@ jobs:
 
     steps:
       - name: Reference Windows signing helper
+        shell: bash
         run: echo .github/scripts/windows_signing.py
       - name: Checkout
         uses: actions/checkout@v4
