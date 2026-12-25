@@ -3,6 +3,9 @@
 Reference for `4dtps`: how tps2json's view of a Clarion application maps
 onto 4D constructs when porting. Catalog type codes are those of
 `4dcatalog` (see "Field Types" in `skills/4dcatalog/SKILL.md`).
+These mappings are candidates for an approved migration, not automatic
+changes: preserve the source, review each field and constraint, and verify
+imports and save paths on isolated copies.
 
 ## Field types
 
@@ -17,8 +20,8 @@ strings `stringLength`/`picture`. Suggested 4D mappings:
 | `LONG` | integer | Longint (`4`); Date (`8`) / Time (`9`) when it holds Clarion standard dates/times (`--clarion-date`/`--clarion-time`) |
 | `ULONG` | integer | Longint (`4`) if the values stay below 2^31, else Real (`6`) or Integer 64-bit (`5`) |
 | `SREAL` / `REAL` | number | Real (`6`) |
-| `BFLOAT4` / `BFLOAT8` | number (unverified layout) | Real (`6`) |
-| `DECIMAL(d,p)` / `PDECIMAL(d,p)` | number with exact digits | Real (`6`) after checking magnitudes -- see the precision note; or integer cents |
+| `BFLOAT4` / `BFLOAT8` | number (unverified layout) | preserve source and verify decoding before mapping to Real |
+| `DECIMAL(d,p)` / `PDECIMAL(d,p)` | number with exact digits | assess exactness and range; use Text decimal or suitable integer minor units when needed |
 | `STRING(n)` | string, trailing spaces trimmed | Alpha (`type="10"`, `limiting_length` = n) up to 255; Text (`14`) above |
 | `CSTRING(n)` | string | Alpha, `limiting_length` = n - 1 (the NUL); Text above 255 |
 | `PSTRING(n)` | string | Alpha, `limiting_length` = n - 1 (the length byte) |
@@ -33,12 +36,11 @@ strings `stringLength`/`picture`. Suggested 4D mappings:
 
 Notes:
 
-* **Precision.** 4D Real is a binary double with about 15 significant
-  digits. `DECIMAL` money values that must add up to the cent, or with
-  more digits than that, do not survive a round trip through Real.
-  Keep them as Real only after checking the actual magnitudes in the
-  export; otherwise store integer cents (Integer 64-bit / Longint) or a
-  Text decimal and convert in code.
+* **Precision.** 4D Real is a binary double and cannot represent many
+  decimal fractions exactly, even with fewer than 15 significant digits.
+  Assess exactness, scale, range and arithmetic; use suitable integer
+  minor units or Text decimals when necessary. Conversion of Integer
+  64-bit into the 4D language can itself lose precision.
 * **Widths are not constraints.** A `STRING(30)` field always holds 30
   bytes in the file, but the trimmed values are what matters; check the
   longest exported value before shrinking or growing a 4D
@@ -47,8 +49,8 @@ Notes:
 * **Blank vs. NULL.** TopSpeed has no NULL. A zero `DATE`/`TIME` (and a
   zero LONG date converted with `--clarion-date`) exports as `null` but
   meant "empty" to the old application; strings are `""`, numbers `0`.
-  Seed 4D with `!00-00-00!`, `""`, `0` unless the port gives empty a
-  different meaning.
+  Decide each target representation from its application semantics; do
+  not collapse distinctions without explicit approval.
 * **Leading spaces** in STRING keys are significant (Clarion compares
   padded strings). Decide whether the port keeps the padded form or
   normalises keys -- and normalise both sides of every relation the same

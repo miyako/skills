@@ -103,6 +103,13 @@ authorization and treats vector comparison differences as an investigation,
 not proof of one cause. These changes are static guidance; no new
 data-backed 4D execution was performed.
 
+The dBase, Db2, Access, Paradox, SQLite and Clarion mapping references now
+require reviewed per-field conversion choices, preserve uncertain values,
+and distinguish decimal exactness from binary floating-point range. The
+Access reference also corrects the Date/Time and 64-bit catalog mappings.
+These are static mapping corrections, not executed imports or proof of
+runtime equivalence.
+
 Selected ORDA guidance now requires per-field decisions instead of blanket
 NULL mapping, preserves unsaved edits before a reload, checks the selection
 of entities that failed to drop, and treats bulk imports and deletions as
@@ -239,12 +246,12 @@ claimed revision, nor an exhaustive list of tokenizer inputs.
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
-Of 139 baseline Markdown files, 88 have at least one ledger source entry and
-51 have none. A source entry is not proof of inspection or complete rule
+Of 139 baseline Markdown files, 94 have at least one ledger source entry and
+45 have none. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Against the original baseline, the file-level preservation check reports
-96 unchanged canonical files, 84 changed files, 27 added files and
+90 unchanged canonical files, 90 changed files, 27 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -291,7 +298,7 @@ are tested; its cases have not been evaluated by a model.
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
 | `python3 .github/scripts/reference_reachability.py` | 106 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 96 unchanged, 84 changed, 27 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 90 unchanged, 90 changed, 27 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |

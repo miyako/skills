@@ -3,6 +3,9 @@
 Reference for `4dsqlite`: how sqlite2json's view of an SQLite database
 maps onto 4D constructs when porting. Catalog type codes are those of
 `4dcatalog` (see "Field Types" in `skills/4dcatalog/SKILL.md`).
+These mappings are candidates for an approved migration, not automatic
+changes: preserve the source, review each field and constraint, and verify
+imports and save paths on isolated copies.
 
 ## Choosing a field type
 
@@ -17,22 +20,22 @@ declared type as a hint for intent:
 |---|---|---|
 | `integer` | `integer.only0and1` | Boolean (`1`) when the column means yes/no (declared `BOOLEAN`, `BOOL`, names like `is_*`, `has_*`) |
 | `integer` | `integer.fits32bit` | Longint (`4`); Integer (`3`) only when the range is small and fixed |
-| `integer` | not `fits32bit` | Integer 64-bit (`5`); `beyond2pow53` > 0 means 4D language Real would lose digits -- keep as Integer 64-bit and handle in SQL/ORDA, or as Text |
+| `integer` | not `fits32bit` | Integer 64-bit (`5`) for verified SQL paths, or Text; 4D language conversion to Real can lose digits above 2^53 |
 | `integer` | a date convention (see below) | Date (`8`) / Time (`9`) after conversion |
 | `real` | `real.min/max`, `withFraction` | Real (`6`); `withFraction` = 0 on an integral range may be an integer column stored as REAL |
-| `text` | `text.maxChars`, `multiline` | Alpha (`10`, `limiting_length` ≥ `maxChars`) for short single-line values, Text (`14`) otherwise |
+| `text` | `text.maxChars`, `multiline` | Alpha (`10`, `limiting_length` ≥ `maxChars` and ≤ 255) for suitable short values, Text (`14`) otherwise |
 | `text` | `looksLike.date` / `datetime` / `time` = all non-null rows | Date (`8`), Date + Time (`8` + `9`), Time (`9`), or Text if offsets/zones matter |
 | `text` | `looksLike.integer` / `real` | numeric field after checking leading zeros and codes (`'007'`, ZIP codes, phone numbers stay text) |
 | `text` | JSON content (check samples) | Object (`21`) |
 | `blob` | `blob.formats`: jpg, png, gif, tif, bmp, webp, heic, pdf | Picture (`12`) for images 4D reads, BLOB (`18`) otherwise |
-| `blob` | 16-byte values | UUID primary/foreign key: Alpha 32 (hex) or 4D UUID primary key |
+| `blob` | 16-byte values | inspect the application encoding before deciding whether a value is a UUID or another binary value |
 | `blob` | plist, zip, gz, sqlite, ole, bin | BLOB (`18`), or decode and remodel |
 | `mixed` | `counts` per class | decide: the dominant class with the others converted (record each conversion), a Text field, or an Object field holding the original value |
-| `null` (`allNull`) | | probably unused: confirm in the code, then drop or keep as the declared type |
+| `null` (`allNull`) | | inspect the code and schema; retain the field unless removal is explicitly approved |
 
-`nullable: true` means at least one NULL. 4D fields default to empty/0;
-map NULL to empty unless the application distinguishes them (then keep
-NULL with "Map NULL values to blank values" off, or add a flag field).
+`nullable: true` means at least one NULL. Inspect each field's meaning and
+mapping; preserve NULL where it differs from empty/0, or use a flag. Map
+NULL to blank only with explicit per-field approval and assess non-UI saves.
 
 ## Dates and times
 
@@ -86,8 +89,9 @@ integer minor units in 4D (Integer 64-bit) and convert on import.
 * **UNIQUE constraints and indexes** (`indexes[]` with `unique: true`)
   become unique 4D indexes. Check case first: 4D string comparison is
   case-insensitive by default, SQLite's `BINARY` collation is not, so
-  values that differ only in case can collide in 4D. `COLLATE NOCASE`
-  columns already behave like 4D.
+  values that differ only in case can collide in 4D. SQLite's `NOCASE`
+  is ASCII-oriented; verify non-ASCII and locale-specific comparisons
+  before claiming equivalent behavior.
 * **Partial indexes** (`partial: true`) and **expression indexes**
   (`expression`) have no direct 4D equivalent: index the underlying
   column, and enforce partial uniqueness in trigger or entity code.
@@ -127,7 +131,7 @@ Porting notes:
 * Applications often keep several SQLite files (data, cache, settings,
   bundled reference data). Port the data; regenerate caches; import
   reference data as seed data.
-* ORM conventions (Django `*_id`, Rails `created_at`/`updated_at`, Core
-  Data `Z_PK`, `Z_ENT`, `Z_OPT` and `Z_PRIMARYKEY` tables) are framework
-  plumbing: map entity tables and relations, not the bookkeeping columns
-  and tables.
+* Inspect ORM conventions (Django `*_id`, Rails `created_at`/`updated_at`,
+  Core Data `Z_PK`, `Z_ENT`, `Z_OPT` and `Z_PRIMARYKEY`) for application,
+  synchronization and relation dependencies. Preserve or deliberately map
+  needed values; do not discard bookkeeping merely because it is generated.
