@@ -20,8 +20,8 @@ examples. Failure observations were retained. No other skills were
 systematically refined. Detailed host MCP setup guidance moved from the
 router into a `4dlsp` reference, with a pointer retained in the router.
 
-The [ledger](rule-ledger.csv) records the pilot's changed rules, including
-the safer replacement of pattern-based cleanup and shared-cache deletion.
+The [ledger](rule-ledger.csv) records changed rules and selected reviewed
+AI Kit and 4D language rules, including safer cleanup guidance.
 It is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
