@@ -36,6 +36,7 @@ have the same contextual fields or that this catalogue is complete.
 | Unsupported legacy Mandatory field attribute | [4dmandatory](../4dmandatory/SKILL.md) |
 | Obsolete enable/disable button calls | [4denablebutton](../4denablebutton/SKILL.md) |
 | Unsupported legacy scrollable area | [4dscrollablearea](../4dscrollablearea/SKILL.md) |
+| Optional separately released native migration helper | [fixerupper CLI](references/fixerupper-cli.md) |
 
 ## Safe workflow
 

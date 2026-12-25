@@ -95,6 +95,10 @@ or a project opening with it, does not establish supported project behavior.
    macro. Preserve a backup and inspect the resulting diff. It can affect
    existing NULL records and non-UI saves, does not repair the binary or
    establish behavioral equivalence, and cannot change the exporter result.
+   The optional [fixerupper CLI](../4dconversion/references/fixerupper-cli.md)
+   also has a `mandatory` operation. Its `--apply` applies all supported
+   candidates, not a per-field selection; the same explicit approval for
+   every affected field and the same NULL and non-UI cautions apply.
 5. **Resolve the unsupported metadata deliberately.** Prefer changing the
    field in a supported binary Structure editor on a working copy and
    re-exporting when a clean export is needed; preserve the first export

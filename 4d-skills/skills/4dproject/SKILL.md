@@ -226,6 +226,7 @@ Thumbs.db
 /tools/4dlang/
 /tools/4dcli/
 /tools/4dcomponents/
+/tools/fixerupper/
 /tools/4dfmp12/
 /tools/4djetdb/
 /tools/4ddbf/
@@ -248,7 +249,7 @@ anchored to the repository root, where the tools are provisioned.
 
 Rules:
 
-* **Ignore only the provisioned per-skill tool directories**, never the
+* **Ignore only the provisioned tool directories**, never the
   whole `tools/` folder: some repositories commit their own scripts under
   `tools/` (the technote-localisation template does).
 * **Ignoring does not untrack.** A `.gitignore` entry has no effect on files

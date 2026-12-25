@@ -32,6 +32,10 @@ explicit multi-form solution rather than approving a direct replacement.
 
 ## Plan, review, apply
 
+The separately released [fixerupper CLI](../4dconversion/references/fixerupper-cli.md)
+offers an optional native reviewed-plan workflow. The Python helper below
+remains available; do not assume plans are interchangeable.
+
 1. Preserve and verify the original, conversion log and project; work on an
    isolated project copy that is not open in 4D. Use Python 3.9 or later.
 2. Set `SKILL_DIR` to this skill's directory and create a fresh plan outside

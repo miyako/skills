@@ -15,6 +15,7 @@ CASES = [
     ("Design or change form JSON", "4dform", (), ("technote-release",)),
     ("Look up a 4D command", "4dlang", ("4dlsp",), ("4dform",)),
     ("Fix a 4D compiler", "4dcompile-errors", ("4dlang", "4dlsp"), ("technote-release",)),
+    ("Plan a fixerupper CLI migration", "4dconversion", ("4dtools", "4dmandatory"), ("technote-release",)),
     ("Migrate obsolete enable/disable button calls", "4denablebutton", (), ("4dscrollablearea",)),
     ("Remediate an unsupported legacy scrollable area", "4dscrollablearea", (), ("4denablebutton",)),
     ("`C_*` → `var`", "4dmodernise", (), ("4dconversion",)),

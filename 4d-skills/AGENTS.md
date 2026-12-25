@@ -43,14 +43,12 @@ Tools provisioned by `4dtools` are installed under `tools/` at the root of
 the repository being worked on -- never inside the skillset (e.g. not under
 `.agents/`).
 
-Every tool currently provisioned is used by exactly one 4D skill, so
-each is installed into a subdirectory named after that skill (e.g.
-`tools/4dcatalog/`, `tools/4dform/`, `tools/4dlsp/`, `tools/4dlang/`),
-keeping each skill's tooling isolated. A future tool genuinely needed by
-more than one skill would instead stay directly under `tools/`. See
-`skills/4dtools/SKILL.md` for the exact destination of each tool.
+Tools used by one skill are installed into a subdirectory named after that
+skill (e.g. `tools/4dcatalog/` or `tools/4dform/`). Shared tools use their own
+directory under `tools/`, such as `tools/fixerupper/`. See
+`skills/4dtools/SKILL.md` for each destination.
 
-Git-ignore only those per-skill directories, never the whole `tools/`
+Git-ignore only those provisioned directories, never the whole `tools/`
 folder: repositories may commit their own scripts there. The canonical
 `.gitignore` is in `skills/4dproject/SKILL.md`.
 
@@ -150,6 +148,7 @@ and reading budget.
 | Look up a 4D command, class member or language pitfall | [4dlang](skills/4dlang/SKILL.md#route-table), then [4dlsp](skills/4dlsp/SKILL.md#validate-command) for changed code. |
 | Fix a 4D compiler or Check Syntax diagnostic by message/id | [4dcompile-errors](skills/4dcompile-errors/SKILL.md) for the exact message and repair procedure; use [4dlang](skills/4dlang/SKILL.md) for the correct API and [4dlsp](skills/4dlsp/SKILL.md#validate-command) to revalidate. |
 | Convert a binary database to a project or interpret its conversion log | [4dconversion](skills/4dconversion/SKILL.md) coordinates safe export, focused remediation and verification. |
+| Plan a fixerupper CLI migration | [4dconversion](skills/4dconversion/SKILL.md) for review gates and the applicable focused skill; use [4dtools](skills/4dtools/SKILL.md) if provisioning is needed, and [4dmandatory](skills/4dmandatory/SKILL.md) for Mandatory fields. |
 | Migrate obsolete enable/disable button calls | [4denablebutton](skills/4denablebutton/SKILL.md) reviews scope and applies only approved replacements. |
 | Remediate an unsupported legacy scrollable area | [4dscrollablearea](skills/4dscrollablearea/SKILL.md) reviews grouped list boxes and applies only approved conversions. |
 | Investigate or dismiss a specific missing-picture conversion error | [4dmissingpicture](skills/4dmissingpicture/SKILL.md) for evidence, recovery and case-specific acceptance. |
@@ -410,7 +409,7 @@ Keep machine-readable schemas in `schemas/`.
 
 Keep small helper scripts that run in place inside the owning skill
 (`skills/<name>/scripts/`); executables provisioned by `4dtools` go to the
-consumer repository's `tools/<skill>/`.
+consumer repository's designated directory under `tools/`.
 
 Keep repository-specific rules (a template's README structure, branch
 conventions, a project's splash form) in that repository's own

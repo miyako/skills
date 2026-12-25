@@ -23,6 +23,10 @@ reviewed candidate, not an automatic equivalence proof.
 
 ## Plan, review, apply
 
+The separately released [fixerupper CLI](../4dconversion/references/fixerupper-cli.md)
+offers an optional native reviewed-plan workflow. The Python helper below
+remains available; do not assume plans are interchangeable.
+
 1. Back up the binary, project, log, resources and data. Work on an isolated
    project copy that is not open in 4D. Use Python 3.9 or later.
 2. Set `SKILL_DIR` to this skill's directory and write a fresh plan outside

@@ -135,8 +135,8 @@ Once mounted:
   `.agents/AGENTS.md` and the skills under `.agents/skills/`"), since a
   nested `AGENTS.md` is not read automatically;
 * tools provisioned by `4dtools` still go under the **consumer** repository's
-  `tools/<skill>/` (e.g. `tools/4dlsp/`), never inside `.agents/`. Git-ignore
-  only those directories, not the whole `tools/` folder -- see
+  `tools/` (e.g. `tools/4dlsp/` or shared `tools/fixerupper/`), never inside
+  `.agents/`. Git-ignore only those directories, not the whole `tools/` folder -- see
   [`4dproject`](4d-skills/skills/4dproject/SKILL.md) for the canonical
   `.gitignore`.
 

@@ -11,14 +11,14 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 364,
-    "tracked_bytes": 3926595,
-    "tracked_markdown_bytes": 1922915,
+    "tracked_regular_files": 365,
+    "tracked_bytes": 3936540,
+    "tracked_markdown_bytes": 1931491,
     "skill_count": 49,
     "router": {
-      "bytes": 26418,
-      "lines": 445,
-      "words": 3508
+      "bytes": 26555,
+      "lines": 444,
+      "words": 3516
     }
   },
   "skills": [
@@ -442,10 +442,10 @@
       "group": "project and artifact management",
       "purpose": "Convert an interpreted 4D binary database (.4DB) to a project, interpret conversion logs and coordinate focused remediation and verification. Use for safe migration, conversion errors and compatibility warnings.",
       "description": "Convert an interpreted 4D binary database (.4DB) to a project, interpret conversion logs and coordinate focused remediation and verification. Use for safe migration, conversion errors and compatibility warnings.",
-      "bytes": 16451,
-      "lines": 238,
-      "words": 2169,
-      "sha256": "1c1cfb685753d5619b34d91e17a1531d8b3054f46ec1f7b07ae5afb126d6ae15",
+      "bytes": 16557,
+      "lines": 239,
+      "words": 2180,
+      "sha256": "293e956e7fbb318e08314181a62cb5bb0d5c1712c9f00e02212394f87c7fb0bb",
       "tokens": null,
       "references": [
         {
@@ -457,6 +457,11 @@
           "path": "4d-skills/skills/4dconversion/references/compatibility.md",
           "bytes": 8861,
           "sha256": "5a5abbe479910cb86f090336d224f84093f5690d9c9d435ea2a017e66178b22c"
+        },
+        {
+          "path": "4d-skills/skills/4dconversion/references/fixerupper-cli.md",
+          "bytes": 3997,
+          "sha256": "09aa60d36c74548d9caf18b124e249e3613aac84948314b2a703b6334ac1a066"
         },
         {
           "path": "4d-skills/skills/4dconversion/references/messages.md",
@@ -489,13 +494,15 @@
         "4denablebutton",
         "4dmandatory",
         "4dmissingpicture",
-        "4dscrollablearea"
+        "4dscrollablearea",
+        "4dtools"
       ],
       "skills_linking_to": [
         "4denablebutton",
         "4dmandatory",
         "4dmissingpicture",
-        "4dscrollablearea"
+        "4dscrollablearea",
+        "4dtools"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -625,10 +632,10 @@
       "group": "tooling and development",
       "purpose": "Review and migrate obsolete 4D ENABLE BUTTON and DISABLE BUTTON calls during project conversion, without assuming current-form behavior matches their legacy all-instances scope.",
       "description": "Review and migrate obsolete 4D ENABLE BUTTON and DISABLE BUTTON calls during project conversion, without assuming current-form behavior matches their legacy all-instances scope.",
-      "bytes": 4723,
-      "lines": 93,
-      "words": 625,
-      "sha256": "2c6e682de1fb4f86f6e5dc91f6223f30189c472ee0eceb884f26c01f77978886",
+      "bytes": 4945,
+      "lines": 97,
+      "words": 648,
+      "sha256": "341f45df1ebb7c17c976a635bfe72637aee3d38eed6a9df4e24cd84e9ae9cd9a",
       "tokens": null,
       "references": [],
       "resources": [
@@ -1238,10 +1245,10 @@
       "group": "tooling and development",
       "purpose": "Diagnose unsupported legacy Mandatory field attributes during 4DB-to-project conversion and plan, implement, and validate project-mode remediation without silently changing data-entry or NULL behavior.",
       "description": "Diagnose unsupported legacy Mandatory field attributes during 4DB-to-project conversion and plan, implement, and validate project-mode remediation without silently changing data-entry or NULL behavior.",
-      "bytes": 8801,
-      "lines": 140,
-      "words": 1208,
-      "sha256": "047fbc3fc3db36fb62c110af9906a2055ef73500c77b7588af9fd140db669b0d",
+      "bytes": 9095,
+      "lines": 144,
+      "words": 1243,
+      "sha256": "31fa09a6d595b79c3a718bad3a53361e235f2d96c50e743cdb8ffb667c0d90b9",
       "tokens": null,
       "references": [
         {
@@ -1472,10 +1479,10 @@
       "group": "project and artifact management",
       "purpose": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
       "description": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
-      "bytes": 16132,
-      "lines": 340,
+      "bytes": 16141,
+      "lines": 341,
       "words": 2357,
-      "sha256": "e6aff529ad2f2bdae87bf43d633916b7d015e95bb091bad25faaf8d99adda539",
+      "sha256": "77e288ee788838f5e9932eb430f2804c94e1fecfd999724a4c462823db8af3b6",
       "tokens": null,
       "references": [
         {
@@ -1548,10 +1555,10 @@
       "group": "tooling and development",
       "purpose": "Review and migrate grouped single-column list boxes created from legacy scrollable areas during 4DB-to-project conversion. Preserve unrelated form content, report ambiguous cases and verify behavior in 4D.",
       "description": "Review and migrate grouped single-column list boxes created from legacy scrollable areas during 4DB-to-project conversion. Preserve unrelated form content, report ambiguous cases and verify behavior in 4D.",
-      "bytes": 4573,
-      "lines": 90,
-      "words": 616,
-      "sha256": "c7c680671612184e317c17273b8b77c1bbaf8c4e87135c7be895b3810fdd49ce",
+      "bytes": 4795,
+      "lines": 94,
+      "words": 639,
+      "sha256": "7f7085ee07ee92c5e3e4029fb4f20fa32b44921bd3aa29174a9c475b0d36ef80",
       "tokens": null,
       "references": [],
       "resources": [
@@ -1667,10 +1674,10 @@
       "group": "tooling and development",
       "purpose": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
       "description": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
-      "bytes": 33013,
-      "lines": 738,
-      "words": 4186,
-      "sha256": "91dcf901f0429d544c599cb409eec5d7b8f645e7ba517d2c041593081a7aee5c",
+      "bytes": 35334,
+      "lines": 776,
+      "words": 4420,
+      "sha256": "67a3404cf931ede0214279a62c50f6ca0c397ce468ac93b8e7c6f579502700ca",
       "tokens": null,
       "references": [],
       "resources": [
@@ -1689,6 +1696,7 @@
       "skills_linked_to": [
         "4dcli",
         "4dcomponents",
+        "4dconversion",
         "4dform",
         "4dlang",
         "4dproject"
@@ -1698,6 +1706,7 @@
         "4dcli",
         "4dcompile-errors",
         "4dcomponents",
+        "4dconversion",
         "4dform",
         "4dlang",
         "4dlsp",
@@ -2511,10 +2520,10 @@
     {
       "path": ".github/scripts/test_skill_routing.py",
       "index_mode": "100644",
-      "index_object": "de5d4872da0638b8bf49508c3e628296eb2e8f6a",
+      "index_object": "2bd1c2444080a6cdefa2975154f2aeb58eaec776",
       "kind": "file",
-      "bytes": 3560,
-      "sha256": "03145e7faf6808d61f4b8aeaae59fc4fd4a039ba2ac10f67e006d06fe68f1d0d",
+      "bytes": 3668,
+      "sha256": "a5c247e340d72ca08345fe3d1de32412787e21c03b6ca66833fbb22232c77a0e",
       "executable": false
     },
     {
@@ -2700,10 +2709,10 @@
     {
       "path": ".gitignore",
       "index_mode": "100644",
-      "index_object": "a6135e65aabfaeda248a24a43f3b92ce33800736",
+      "index_object": "3361060576e6ce917cbfba1af52b3c5bf2164a40",
       "kind": "file",
-      "bytes": 315,
-      "sha256": "91ae294bb580c10b5754f430b76fc8765795baece715f6eaab902cbe369023f2",
+      "bytes": 334,
+      "sha256": "d24b1a336b197295e0229c21d12b9a9b59e7d795fdb8d7b81bac4a7425863a5b",
       "executable": false
     },
     {
@@ -2718,10 +2727,10 @@
     {
       "path": "4d-skills/AGENTS.md",
       "index_mode": "100644",
-      "index_object": "cd516896a9838fa18ff2b7140a3fe8e4efbbbfb9",
+      "index_object": "c5e1a64a6f793a6d94c67a4c9f6597bb504ab7c2",
       "kind": "file",
-      "bytes": 26418,
-      "sha256": "a8cd04d96f654cf69e298de170179d911d58a31a40cf8f4689620bf75e82b609",
+      "bytes": 26555,
+      "sha256": "c196995e8ebdcd8d5932c69e51705e707211441d343d4f4aa4e2dd00268c1d3a",
       "executable": false
     },
     {
@@ -3195,10 +3204,10 @@
     {
       "path": "4d-skills/skills/4dconversion/SKILL.md",
       "index_mode": "100644",
-      "index_object": "95146819132a43541c897a29d3aee5b337cc8723",
+      "index_object": "3fd2458f52be8a5ee3fcb62732fc6df49daa3fa0",
       "kind": "file",
-      "bytes": 16451,
-      "sha256": "1c1cfb685753d5619b34d91e17a1531d8b3054f46ec1f7b07ae5afb126d6ae15",
+      "bytes": 16557,
+      "sha256": "293e956e7fbb318e08314181a62cb5bb0d5c1712c9f00e02212394f87c7fb0bb",
       "executable": false
     },
     {
@@ -3217,6 +3226,15 @@
       "kind": "file",
       "bytes": 8861,
       "sha256": "5a5abbe479910cb86f090336d224f84093f5690d9c9d435ea2a017e66178b22c",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dconversion/references/fixerupper-cli.md",
+      "index_mode": "100644",
+      "index_object": "c1543af80d736666197b0de513f7155bbb7052aa",
+      "kind": "file",
+      "bytes": 3997,
+      "sha256": "09aa60d36c74548d9caf18b124e249e3613aac84948314b2a703b6334ac1a066",
       "executable": false
     },
     {
@@ -3321,10 +3339,10 @@
     {
       "path": "4d-skills/skills/4denablebutton/SKILL.md",
       "index_mode": "100644",
-      "index_object": "96da24b9e7de3d30448d9e7a51886240ea770182",
+      "index_object": "de146bf527b18ffbacc16f21db6ea385eb6f2c0b",
       "kind": "file",
-      "bytes": 4723,
-      "sha256": "2c6e682de1fb4f86f6e5dc91f6223f30189c472ee0eceb884f26c01f77978886",
+      "bytes": 4945,
+      "sha256": "341f45df1ebb7c17c976a635bfe72637aee3d38eed6a9df4e24cd84e9ae9cd9a",
       "executable": false
     },
     {
@@ -3924,10 +3942,10 @@
     {
       "path": "4d-skills/skills/4dmandatory/SKILL.md",
       "index_mode": "100644",
-      "index_object": "fe53994a66aead88470253b3064b9618b91b56a4",
+      "index_object": "10857c2393e8b0103a9443d21ac205a0355465a6",
       "kind": "file",
-      "bytes": 8801,
-      "sha256": "047fbc3fc3db36fb62c110af9906a2055ef73500c77b7588af9fd140db669b0d",
+      "bytes": 9095,
+      "sha256": "31fa09a6d595b79c3a718bad3a53361e235f2d96c50e743cdb8ffb667c0d90b9",
       "executable": false
     },
     {
@@ -4032,10 +4050,10 @@
     {
       "path": "4d-skills/skills/4dproject/SKILL.md",
       "index_mode": "100644",
-      "index_object": "9de28890a44748472b1900a914336b71a0daa7ef",
+      "index_object": "1f9d5c935e154affeeed2c66ed37ddccc5812fc4",
       "kind": "file",
-      "bytes": 16132,
-      "sha256": "e6aff529ad2f2bdae87bf43d633916b7d015e95bb091bad25faaf8d99adda539",
+      "bytes": 16141,
+      "sha256": "77e288ee788838f5e9932eb430f2804c94e1fecfd999724a4c462823db8af3b6",
       "executable": false
     },
     {
@@ -4086,10 +4104,10 @@
     {
       "path": "4d-skills/skills/4dscrollablearea/SKILL.md",
       "index_mode": "100644",
-      "index_object": "6b6d8a6f5e6047033d322662a447e9e0f6737994",
+      "index_object": "94b6a85a68ac1cea31c002428129ed2fad2db3ef",
       "kind": "file",
-      "bytes": 4573,
-      "sha256": "c7c680671612184e317c17273b8b77c1bbaf8c4e87135c7be895b3810fdd49ce",
+      "bytes": 4795,
+      "sha256": "7f7085ee07ee92c5e3e4029fb4f20fa32b44921bd3aa29174a9c475b0d36ef80",
       "executable": false
     },
     {
@@ -4158,10 +4176,10 @@
     {
       "path": "4d-skills/skills/4dtools/SKILL.md",
       "index_mode": "100644",
-      "index_object": "2b7806da3c465933eb265289d047b71b389d2643",
+      "index_object": "5bc61e6e15db9b17148724eaf7815cfdfff24b62",
       "kind": "file",
-      "bytes": 33013,
-      "sha256": "91dcf901f0429d544c599cb409eec5d7b8f645e7ba517d2c041593081a7aee5c",
+      "bytes": 35334,
+      "sha256": "67a3404cf931ede0214279a62c50f6ca0c397ce468ac93b8e7c6f579502700ca",
       "executable": false
     },
     {
@@ -4617,10 +4635,10 @@
     {
       "path": "README.md",
       "index_mode": "100644",
-      "index_object": "64cf0eb2baa8cdb8553db7ba78d11a655712620b",
+      "index_object": "6a2f9340a4d9951de72a9d01239e6962db31549e",
       "kind": "file",
-      "bytes": 25751,
-      "sha256": "09377bea86c6204b20c659751916bf27c2dbf64da37fda4a6eff59ab4587026c",
+      "bytes": 25773,
+      "sha256": "ef7947986fcf4e8b8c6fa373942c326e7eeeef3db84fe416ca72486877e47bd1",
       "executable": false
     },
     {
@@ -4662,10 +4680,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "e877768d1bfaa7b82b9fe3678daf3cc30e362a17",
+      "index_object": "b057ecc6d4af0ec97acc5a9be39cf81f70528725",
       "kind": "file",
-      "bytes": 15277,
-      "sha256": "917e5ab2d0a8ad34db86303cc50fe7d68403b6d9fc3b0a66b7eb78a3643cb867",
+      "bytes": 16522,
+      "sha256": "336bceb636bb1ee6368d169f02a189232bc9fdb340ef68e0e43ad602a7297c3e",
       "executable": false
     },
     {
@@ -4676,10 +4694,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "a4b7e1250a9e9235afb3f01d78a7a43c124c7cb4",
+      "index_object": "ae73bd54ebabbed69c75d81ed8398cc6a7a122f0",
       "kind": "file",
-      "bytes": 6388,
-      "sha256": "0ab88f4e87414bb82e6496133d9869b4f271b6435b7c242c1fe8589a9a22cf19",
+      "bytes": 6389,
+      "sha256": "41a3b7152144a751bf16c6563d5c689994b2f44c8e30622a759a31ad0fc7b755",
       "executable": false
     },
     {
@@ -4703,10 +4721,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "d37365232ab43bec841fea6e5468165bc705cca3",
+      "index_object": "858390d7e37561888846cc175ba595a483d74cbf",
       "kind": "file",
-      "bytes": 31232,
-      "sha256": "a28185d17ea61f46157a81dbc41b9661931724b6a5408a37d87a9d6378c061e3",
+      "bytes": 32474,
+      "sha256": "ef74d982b53d21dafa1692074ae72157566b3f02a8ae8c5d11e0763cb57825e6",
       "executable": false
     },
     {

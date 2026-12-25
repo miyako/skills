@@ -39,6 +39,10 @@ not the skills release.
 [`miyako/4d-compile-errors-cli`](https://github.com/miyako/4d-compile-errors-cli/releases),
 not the skills release.
 
+`fixerupper` is an optional shared migration tool from
+[`miyako/fixerupper-cli`](https://github.com/miyako/fixerupper-cli/releases),
+not the skills release. See [fixerupper provisioning](#fixerupper-provisioning).
+
 Currently the release provides platform-specific builds of:
 
 * `xmllint`
@@ -148,12 +152,9 @@ Downloaded tools must be placed under the `tools/` directory at the root
 of the repository being worked on (the repo that contains the 4D
 project), not inside the skills repository itself.
 
-Every tool currently provisioned here is used by exactly one 4D skill,
-so each is installed into a subdirectory named after that skill, keeping
-each skill's tooling isolated -- it can be added, removed, or
-reprovisioned without touching what other skills use. If a future tool
-is genuinely needed by more than one skill, install it directly under
-`tools/` instead of duplicating it per consumer.
+Tools used by one skill are installed into a subdirectory named after that
+skill. A tool genuinely shared by multiple skills is installed under its own
+directory directly under `tools/`, instead of duplicating it per consumer.
 
 | Tool | Destination | Used by |
 |------|-------------|---------|
@@ -174,6 +175,7 @@ is genuinely needed by more than one skill, install it directly under
 | `sqlite2json` | `tools/4dsqlite/` | `4dsqlite` only; macOS/Linux arm64+x64, Windows x64 |
 | `dependencies-cli` | `tools/4dcomponents/` | `4dcomponents`; macOS/Windows, Linux layout experimental |
 | `4dcompile-errors` | `tools/4dcompile-errors/` | `4dcompile-errors` only; macOS universal, Linux x64/arm64, Windows x64 |
+| `fixerupper` | `tools/fixerupper/` | conversion and related migration skills; macOS universal, Linux x64, Windows x64 |
 
 `4d-language-classic` and `4d-language-oop` are natural-language lookup
 tools for the two 4D language subsets and are consumed together by the
@@ -215,6 +217,10 @@ into `tools/4dlsp/`; reprovision it into `tools/4dlang/`.
     4dcompile-errors/
       4dcompile-errors         (macOS universal or Linux x64/arm64)
       4dcompile-errors.exe     (Windows x64)
+    fixerupper/
+      bin/fixerupper           (macOS universal or Linux x64)
+      bin/fixerupper.exe       (Windows x64)
+      LICENSE, THIRD_PARTY_LICENSE, licenses/
   Project/
     ...
 ```
@@ -224,7 +230,7 @@ Do not install them globally and do not modify the user's PATH.
 Before downloading, confirm the working repo's `.gitignore` ignores the
 destination directory of each tool you provision (`/tools/4dcatalog/`,
 `/tools/4dform/`, `/tools/4dlsp/`, `/tools/4dlang/`,
-`/tools/4dcompile-errors/`), and append any
+`/tools/4dcompile-errors/`, `/tools/fixerupper/`), and append any
 missing entry without disturbing existing ones. (`/tools/4dcli/` holds
 tool4d, which this skill does not provision; `4dcli` installs it there --
 see "Obtaining tool4d" in `skills/4dcli/SKILL.md`.) The canonical list is in the ".gitignore" section of
@@ -232,6 +238,38 @@ see "Obtaining tool4d" in `skills/4dcli/SKILL.md`.) The canonical list is in the
 some repositories commit their own scripts there. A provisioned binary
 that slips under GitHub's 100 MB per-file limit is accepted and
 permanently bloats the repository rather than being rejected.
+
+## fixerupper provisioning
+
+The separately published [v0.1.0 release](https://github.com/miyako/fixerupper-cli/releases/tag/v0.1.0)
+contains the following ZIPs and `SHA256SUMS`. Select an exact matching
+platform; no Linux ARM64 or Windows ARM64 asset is supplied for this version.
+
+| Asset | SHA-256 |
+|---|---|
+| `fixerupper-v0.1.0-universal-apple-darwin.zip` | `26168bf14c1c30d03abdb35b8f9c0ae29b2985531a8588ad87729f7bfce257f6` |
+| `fixerupper-v0.1.0-x86_64-pc-windows-msvc.zip` | `92293beffc4ccbc3222fc875ef166feea9d11f23085fbbe1b48ff01ad08e4437` |
+| `fixerupper-v0.1.0-x86_64-unknown-linux-gnu.zip` | `85933cfabbdf1ac3a9030b6a77bef1a9a77f02cd6a8fc59378eed1e48e54ef3f` |
+
+Reuse a compatible existing executable; installation is optional. Otherwise
+apply the installation safety gate above, including the matching manifest and
+the expected digest in this table. A matching checksum identifies bytes, not
+the publisher: verify applicable platform signatures against the expected
+publisher as well. Do not bypass platform security checks.
+Reject absolute or escaping paths, links, special files, duplicate or
+platform-colliding names and unsafe Windows paths before extraction. Preserve
+the archive's executable and accompanying license notices, including
+`LICENSE`, `THIRD_PARTY_LICENSE` and `licenses/`, together under
+`tools/fixerupper/`. Do not re-sign or strip the binary, overwrite an
+existing installation, install globally or modify PATH. Confirm the
+executable's `--version` after a safe installation. No general installer in
+this skill implements all these checks; stop if they cannot be performed.
+
+The release workflow reported signed macOS and Windows builds and an
+accepted macOS notarization submission. This is not a substitute for checking
+the downloaded artifact's signature and applicable notarization status.
+For supported operations and review gates, see
+[4dconversion's fixerupper reference](../4dconversion/references/fixerupper-cli.md).
 
 ## Platform Detection
 

@@ -41,12 +41,21 @@ Selected cross-skill references now identify their owning paths, and vector
 demo guidance protects existing data with isolated copies and backups. The
 XLIFF generator rejects differing existing outputs and unsafe output paths,
 and reuses identical files without writing them. Form localization defaults
-to a dry run and requires reviewed input digests before an explicit apply. The
-ledger is **not** an exhaustive ledger of original substantive rules. No existing
+to a dry run and requires reviewed input digests before an explicit apply.
+The separately released fixerupper CLI v0.1.0 is an optional migration helper:
+reviewed native plans supplement rather than replace the existing Python
+helpers. Its bulk Mandatory operation is restricted to cases where every
+affected field was explicitly approved; it can affect existing NULL records
+and non-UI saves. Its other bulk operations likewise require approval for all
+affected changes. Safe release extraction and collision-free installation
+are required, but no general installer implements those checks. The release's
+licenses and platform signatures must be preserved.
+
+The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-146 unchanged canonical files, 34 changed files, 17 added files and
+146 unchanged canonical files, 34 changed files, 18 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -57,7 +66,7 @@ its own self-hash; semantic completeness and ownership are not established by
 these detections. The generated [Markdown summary](INVENTORY.md) reports
 per-skill and reference sizes without treating them as token counts.
 The reference reachability scanner finds no unreached Markdown references
-among the 97 tracked Markdown references by its literal-path rules; this
+among the 98 tracked Markdown references by its literal-path rules; this
 does not prove an agent will select them appropriately. It reports no
 unresolved local-path candidates or possible cross-skill-owner references
 under its literal-path rules. This does not establish semantic ownership.
@@ -77,7 +86,7 @@ implemented.
 
 ## Evidence
 
-`test_skill_routing.py` checks 15 representative router rows for expected
+`test_skill_routing.py` checks 16 representative router rows for expected
 owners, supporting skills and unrelated skills. These static assertions do
 not demonstrate actual model selection. The separate hand-authored fixture
 expands to 151 cases: two positive and one negative case for each of the 49
@@ -88,11 +97,12 @@ are tested; its cases have not been evaluated by a model.
 |---|---|
 | `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 130 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
-| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 148 Markdown files |
-| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 148 Markdown files |
+| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 149 Markdown files |
+| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 149 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
-| `python3 .github/scripts/reference_reachability.py` | 97 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 146 unchanged, 34 changed, 17 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/reference_reachability.py` | 98 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 146 unchanged, 34 changed, 18 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
@@ -105,6 +115,11 @@ The original metrics and baseline integrity results are in
 [TOKEN_REPORT.md](TOKEN_REPORT.md). The benchmark was not run; see
 [BENCHMARK.md](BENCHMARK.md). No inference outcome or token-efficiency gain
 is claimed.
+
+The fixerupper release's macOS executable passed `codesign --verify --strict
+--all-architectures`. The release workflow reported accepted notarization, but
+local `spctl --assess --type execute` rejected the standalone executable as
+not an app; this is **not** an independent notarization verification.
 
 The bundled form example was inspected by `check_object_methods.py` (one
 form, no unwired object methods), `check_documented_rules.py` (one menu bar
