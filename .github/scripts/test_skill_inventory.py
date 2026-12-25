@@ -127,6 +127,17 @@ class InventoryTests(unittest.TestCase):
         self.assertNotIn("Read each selected file **exactly once**", form)
         self.assertIn("Revisit", form)
 
+    def test_language_lookup_routes_to_result_details(self):
+        skill = inventory_module.SKILLS / "4dlang"
+        entry = (skill / "SKILL.md").read_text(encoding="utf-8")
+        reference = (skill / "references" / "lookup-result-details.md").read_text(encoding="utf-8")
+        self.assertIn("`resultType`", entry)
+        self.assertIn("explicit approval before replacing existing binaries", entry)
+        self.assertIn("references/lookup-result-details.md#", entry)
+        for detail in ("class-flooding cap", "instantiation.recipes[]",
+                       "Dynamic pseudo-members", "Inherited member resolution"):
+            self.assertIn(detail, reference)
+
     def test_form_round_trip_requires_preservation_check(self):
         form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("This is not a\nguarantee for other forms", form)

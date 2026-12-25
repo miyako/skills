@@ -26,6 +26,8 @@ The `4dcli` entry point is now 58,354 bytes versus 115,799 at baseline;
 startup-method contracts and specialized testing details were moved to
 separately loaded references, not deleted. This is a byte comparison, not
 a token measurement.
+The `4dlang` entry point is 15,557 bytes, down from 25,240 bytes before
+moving lookup-result examples and the class taxonomy to a reference.
 
 For source revision `6ffdea8`, the ZIP generator and the six profile
 configurations produced the following **byte counts**, not context costs.

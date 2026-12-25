@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 369,
-    "tracked_bytes": 3970609,
-    "tracked_markdown_bytes": 1948217,
+    "tracked_regular_files": 370,
+    "tracked_bytes": 3974421,
+    "tracked_markdown_bytes": 1950732,
     "skill_count": 49,
     "router": {
       "bytes": 26555,
@@ -1059,12 +1059,17 @@
       "group": "language and database development",
       "purpose": "Look up correct 4D syntax before writing code, across both the classic 4D language and the 4D object (OOP) language, via 4d-language-classic and 4d-language-oop. The two corpora overlap (classic `File` vs OOP `4D.File`), so query both and compare rather than picking one language up front. Also covers language pitfalls that compile but misbehave: left-to-right operator evaluation, case-insensitive text comparison and the @ wildcard, object literal keys and computed-key assignments, Value type / Is number guards and Null, File / Folder path types (platform versus POSIX and 4D filesystem paths), number formatting (`String` with a format pattern or a locale decimal separator), `4D.File` / `4D.Folder` behaviour, `var` inside blocks, Formula and This capture, .call() arguments, 4D.HTTPRequest body types and callbacks, stretched timers in background windows, commonly mis-guessed signatures.",
       "description": "Look up correct 4D syntax before writing code, across both the classic 4D language and the 4D object (OOP) language, via 4d-language-classic and 4d-language-oop. The two corpora overlap (classic `File` vs OOP `4D.File`), so query both and compare rather than picking one language up front. Also covers language pitfalls that compile but misbehave: left-to-right operator evaluation, case-insensitive text comparison and the @ wildcard, object literal keys and computed-key assignments, Value type / Is number guards and Null, File / Folder path types (platform versus POSIX and 4D filesystem paths), number formatting (`String` with a format pattern or a locale decimal separator), `4D.File` / `4D.Folder` behaviour, `var` inside blocks, Formula and This capture, .call() arguments, 4D.HTTPRequest body types and callbacks, stretched timers in background windows, commonly mis-guessed signatures.",
-      "bytes": 25240,
-      "lines": 519,
-      "words": 3378,
-      "sha256": "c9728caef9ff423181d21367224008e8d816422a278641bbb6efe78b387ecd10",
+      "bytes": 15557,
+      "lines": 313,
+      "words": 2067,
+      "sha256": "1dc483417c745f7d28e35d41715576573139a582a29c7e8c3564afbd1f3d322b",
       "tokens": null,
       "references": [
+        {
+          "path": "4d-skills/skills/4dlang/references/lookup-result-details.md",
+          "bytes": 11785,
+          "sha256": "b8f9fc21cafe178be0bce438990d8c7d7cada86bc18920d8eb4152247805ed68"
+        },
         {
           "path": "4d-skills/skills/4dlang/references/pitfalls.md",
           "bytes": 96136,
@@ -2549,10 +2554,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "1ade736495cfa2d62a402ae92f0cfe0703d2741d",
+      "index_object": "cf4d95b950ccec9511b235c53668fcf8b60520b1",
       "kind": "file",
-      "bytes": 18457,
-      "sha256": "fe521865414b0a6f06b856c6d224d656a8053c0f8deaa6c18716de9a5fd40f15",
+      "bytes": 19132,
+      "sha256": "7e3d8de7ec4e04c0865f0ad1edf446a5a94407a09078ae28081b8e99bbf597d4",
       "executable": false
     },
     {
@@ -3872,10 +3877,19 @@
     {
       "path": "4d-skills/skills/4dlang/SKILL.md",
       "index_mode": "100644",
-      "index_object": "e7cecdf3cc182ac1e77d6f9d2b77cd58730dd330",
+      "index_object": "548f824598ea14151975ce8ec8f8263fc07ff30e",
       "kind": "file",
-      "bytes": 25240,
-      "sha256": "c9728caef9ff423181d21367224008e8d816422a278641bbb6efe78b387ecd10",
+      "bytes": 15557,
+      "sha256": "1dc483417c745f7d28e35d41715576573139a582a29c7e8c3564afbd1f3d322b",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dlang/references/lookup-result-details.md",
+      "index_mode": "100644",
+      "index_object": "5c3abaa3348a12d6ff786171c8ac9313827b852b",
+      "kind": "file",
+      "bytes": 11785,
+      "sha256": "b8f9fc21cafe178be0bce438990d8c7d7cada86bc18920d8eb4152247805ed68",
       "executable": false
     },
     {
@@ -4754,10 +4768,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "7552779aba52e458abc9e3965722cebc18ef31f6",
+      "index_object": "a977906bc5bb683f20295c4ab1a2d5248c4822a3",
       "kind": "file",
-      "bytes": 19267,
-      "sha256": "50b3d8c2e65a761a0233e240e8ec9020ff934eaf8ca756b91b960d1ac66fd68d",
+      "bytes": 19538,
+      "sha256": "58af414cbc2b018e14eaf188eaf072afdded76b2bfeb0120441af7c6554c7fc9",
       "executable": false
     },
     {
@@ -4768,10 +4782,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "b1493034b582b4c4d3094f62fec0aeb71de34f30",
+      "index_object": "358ebcd21b98c63d3fc26e50a5dff77f86df68d6",
       "kind": "file",
-      "bytes": 6393,
-      "sha256": "9011e7d4fc7833d2551b49c1e3d821beffe66b41aef140ad40347434f69f77a6",
+      "bytes": 6394,
+      "sha256": "06116ca64f5ac1bf4c799158efd3163a828a3c490fc1d950e5d3ea459d863f01",
       "executable": false
     },
     {
@@ -4786,19 +4800,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "aed13e6e61376bf861ae6d6d5e6b6b7aee9b5c57",
+      "index_object": "1784a05cab92f69bfaf86369165270cc6431b9cd",
       "kind": "file",
-      "bytes": 2598,
-      "sha256": "026e2ec6eed39b4b190e795f29682463fade0dbef1b070a940f82d9025829b89",
+      "bytes": 2739,
+      "sha256": "9efaab596001001ab37cd697d8478ca5ffd0ba0f53f85898f382036377b7d74f",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "43697cf6f0b21e81a308008b2b4ebedc928825fb",
+      "index_object": "f84bb32cdc653b839006677e2f8a8c8e4ff99627",
       "kind": "file",
-      "bytes": 44342,
-      "sha256": "9eec4d69d842cc2ffcc866532999ec5943c8b39f5c7d29ece2f8cd1be24c4aa8",
+      "bytes": 44964,
+      "sha256": "48def347857e9e026e1aeb84d3544f4fd8d12bb3be1c37a2a3b677745940b8b9",
       "executable": false
     },
     {
