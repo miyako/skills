@@ -1,5 +1,6 @@
 """Offline tests for host protocol, scoring and fail-closed retrieval."""
 import io
+import copy
 import json
 import hashlib
 import subprocess
@@ -103,6 +104,8 @@ class HarnessTests(unittest.TestCase):
             {"tool_calls": [{"id": "b", "function": {"name": "read_card",
                             "arguments": '{"skill":"4dform"}'}}]},
             {"tool_calls": [{"id": "c", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dform/SKILL.md","list":true}'}}]},
+            {"tool_calls": [{"id": "f", "function": {"name": "retrieve",
                             "arguments": '{"path":"skills/4dform/SKILL.md","section":"Scope"}'}}]},
             {"tool_calls": [{"id": "d", "function": {"name": "finish",
                             "arguments": '{"primary":"4dform"}'}}]},
@@ -118,6 +121,35 @@ class HarnessTests(unittest.TestCase):
                                       "router", case, 41, "enforced")
         self.assertFalse(result["passed"])
         self.assertIn("expected retrieve", result["tool_events"][1]["error"])
+        self.assertTrue(result["recovered_pass"])
+
+    def test_bad_heading_returns_candidates_and_retries(self):
+        messages = [
+            {"tool_calls": [{"id": "a", "function": {"name": "read_card",
+                            "arguments": '{"skill":"4dform"}'}}]},
+            {"tool_calls": [{"id": "b", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dform/SKILL.md","list":true}'}}]},
+            {"tool_calls": [{"id": "c", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dform/SKILL.md","section":"bad"}'}}]},
+            {"tool_calls": [{"id": "d", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dform/SKILL.md","section":"Scope"}'}}]},
+            {"tool_calls": [{"id": "e", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dform"}'}}]},
+            {"tool_calls": [{"id": "f", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dform"}'}}]},
+        ]
+        bodies = []
+        def fake_request(_base, _path, body):
+            bodies.append(copy.deepcopy(body))
+            return {"choices": [{"message": messages.pop(0), "finish_reason": "tool_calls"}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+        case = {"id": "form", "prompt": "Form", "expected": "4dform"}
+        with patch.object(harness, "request", side_effect=fake_request):
+            result = harness.run_case("unused", "model", self.profile, self.manifest,
+                                      "router", case, 41, "enforced")
+        self.assertFalse(result["passed"])
+        self.assertTrue(result["recovered_pass"])
+        self.assertIn("Available headings:", bodies[3]["messages"][-1]["content"])
 
     def test_recorded_evidence_provenance_and_output_limits(self):
         for mode in ("auto", "enforced"):

@@ -119,7 +119,13 @@ def execute_tool(profile, manifest, name, args):
         if type(start) is not int or type(lines) is not int or (listing and section):
             raise ValueError("invalid page or section selection")
         checked_file(profile, manifest, f"canonical/{path}")
-        return small_model_read.select(path, section, start, lines, listing)
+        try:
+            return small_model_read.select(path, section, start, lines, listing)
+        except ValueError as error:
+            if section and str(error).startswith("section must match"):
+                candidates = small_model_read.select(path, start=1, count=15, listing=True)
+                raise ValueError(f"{error}\nAvailable headings:\n{candidates}") from error
+            raise
     raise ValueError(f"unknown tool: {name}")
 
 
@@ -131,20 +137,21 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
     fingerprints = []
     finish_reasons = []
     final = None
+    phase = 0
     for turn in range(8):
         body = {
             "model": model, "messages": messages,
             "temperature": 0.2, "top_p": 1.0, "top_k": 40,
             "seed": seed, "max_tokens": 256, "stream": False}
-        if mode == "enforced" and turn >= 3:
+        if mode == "enforced" and phase >= 3:
             body["tools"] = [FINISH]
             body["tool_choice"] = {"type": "function", "function": {"name": "finish"}}
         else:
             body["tools"] = TOOLS
             if mode == "enforced":
-                body["tools"] = [TOOLS[0] if turn == 0 else TOOLS[1]]
+                body["tools"] = [TOOLS[0] if phase == 0 else TOOLS[1]]
                 body["tool_choice"] = {"type": "function", "function": {
-                    "name": ("read_card" if turn == 0 else "retrieve")}}
+                    "name": ("read_card" if phase == 0 else "retrieve")}}
         result = request(base, "/v1/chat/completions", body)
         usages.append(result["usage"])
         fingerprints.append(result.get("system_fingerprint"))
@@ -152,7 +159,7 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
         message = result["choices"][0]["message"]
         messages.append(message)
         calls = message.get("tool_calls") or []
-        if mode == "enforced" and turn >= 3 and len(calls) == 1 \
+        if mode == "enforced" and phase >= 3 and len(calls) == 1 \
                 and calls[0]["function"]["name"] == "finish":
             final = calls[0]["function"]["arguments"]
             messages.append({"role": "tool", "tool_call_id": calls[0]["id"],
@@ -167,7 +174,7 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
             function = call["function"]
             try:
                 if mode == "enforced":
-                    expected_tool = "read_card" if turn == 0 else "retrieve" if turn < 3 else "finish"
+                    expected_tool = "read_card" if phase == 0 else "retrieve" if phase < 3 else "finish"
                     if function["name"] != expected_tool:
                         raise ValueError(f"expected {expected_tool}, got {function['name']}")
                 args = json.loads(function["arguments"])
@@ -180,6 +187,8 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
                          "ok": False, "error": str(error)}
             events.append(event)
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": output})
+        if mode == "enforced" and len(calls) == 1 and events[-1]["ok"] and phase < 3:
+            phase += 1
     try:
         answer = json.loads(final) if final is not None else None
     except json.JSONDecodeError:
@@ -236,14 +245,16 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
                       "checkpoint_sha256": digest(state), "selected": replay_selected,
                       "final": replay_text, "usage": replay["usage"],
                       "system_fingerprint": replay.get("system_fingerprint")}
+    successful = [event["name"] for event in events if event["ok"]]
+    recovered_pass = (selected in acceptable and card_ok and retrieval_ok
+                      and successful == ["read_card", "retrieve", "retrieve"]
+                      and state_test["status"] == "pass")
     return {"case": case["id"], "seed": seed, "expected": case["expected"],
             "selected": selected, "final": final, "tool_events": events,
             "usage_per_request": usages, "system_fingerprints": fingerprints,
             "finish_reasons": finish_reasons,
-            "replay": state_test, "passed": (
-                selected in acceptable and card_ok and retrieval_ok
-                and [event["name"] for event in events] == ["read_card", "retrieve", "retrieve"]
-                and all(event["ok"] for event in events) and state_test["status"] == "pass")}
+            "replay": state_test, "recovered_pass": recovered_pass,
+            "passed": recovered_pass and all(event["ok"] for event in events)}
 
 
 def main():
