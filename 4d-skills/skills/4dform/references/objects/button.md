@@ -336,16 +336,19 @@ review each trio's behavior and dependencies before converting it:
   (`skills/4dcss/references/form-themes.md`), and `top` is moved so the
   button stays centred on the old face.
 
-`skills/4dform/scripts/fake_buttons.py form.4DForm --dry-run` lists candidate
-matches (button bounds within `--tolerance` px of a rectangle, label
-top-left inside the button) and writes nothing. These geometric matches are
-not proof that an object is disposable: the script can remove multiple
-matching rectangles or a label with its own references or behavior, and it
-can convert a button without a matching rectangle. Before any non-dry run,
-save an independent backup and explicitly approve every removal; run on a
-copy and review the diff. Without `--dry-run` the script rewrites the file,
-keeping a BOM if present. Verify the approved result in the Form Editor and
-on the target runtime; a static capture alone is not interaction evidence.
+`skills/4dform/scripts/fake_buttons.py form.4DForm` lists candidate matches
+(button bounds within `--tolerance` px of a rectangle, label top-left inside
+the button) and writes nothing. `--dry-run` is an explicit alias. Supply
+`--output review.4DForm` to create a **new** review file; the script never
+rewrites the input or overwrites an existing output. It skips ambiguous or
+shared matches and retains a BOM if present.
+
+Geometric matches are not proof that an object is disposable: a label or
+rectangle can have its own references or behavior. Save an independent backup,
+review the diff and explicitly approve each removal before adopting the
+output. Verify the approved result in the Form Editor and on the target
+runtime; a static capture alone is not interaction evidence. The former
+multi-file in-place interface is no longer supported.
 
 ## Positioning and Sizing
 
