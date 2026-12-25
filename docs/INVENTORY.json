@@ -10,9 +10,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 356,
-    "tracked_bytes": 3875828,
-    "tracked_markdown_bytes": 1912832,
+    "tracked_regular_files": 358,
+    "tracked_bytes": 3882480,
+    "tracked_markdown_bytes": 1913765,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -2237,6 +2237,15 @@
       "executable": false
     },
     {
+      "path": ".github/scripts/reference_reachability.py",
+      "index_mode": "100644",
+      "index_object": "027e2ea3b62b7dbe88bdfbe464deb9d4e4d4e335",
+      "kind": "file",
+      "bytes": 3537,
+      "sha256": "442b372d163e72e2eba78a6492961d86394182f2a84b6897a3edac954165bfda",
+      "executable": false
+    },
+    {
       "path": ".github/scripts/release_reuse.py",
       "index_mode": "100644",
       "index_object": "1add4cd4bf9de573afece228546a1b3cecb6dc2e",
@@ -2351,6 +2360,15 @@
       "kind": "file",
       "bytes": 31932,
       "sha256": "6060476aac9bc58df4dc7e9ca61d963e441709949d4825a0bf429f62b49b2c7f",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_reference_reachability.py",
+      "index_mode": "100644",
+      "index_object": "c2a459c3aad1e32400d09e1ed4b19a7b87c3821f",
+      "kind": "file",
+      "bytes": 2182,
+      "sha256": "74dd5f1ce0bb66792ccebe1797898884d1f24b20a385d44d93d5c2e2c1d8638d",
       "executable": false
     },
     {
@@ -4462,10 +4480,10 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "index_mode": "100644",
-      "index_object": "17046237fad31da10a6e1c394389306f6a54cbee",
+      "index_object": "bdbfbbff0034ebd9f2be862202944a7c688bafc7",
       "kind": "file",
-      "bytes": 2990,
-      "sha256": "7552929e9045f94634ef1d10152f812e500b153bcfb974ef8c52a49e204995ce",
+      "bytes": 3287,
+      "sha256": "0675db04fb4a89ef7eac87eceeb85b9f3cf77584980259ade3abc0be9090b570",
       "executable": false
     },
     {
@@ -4489,10 +4507,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "175d6e0c97be1a5fb334455ce01a41a8a0714646",
+      "index_object": "aeb62a2e6249794d9868ffd86ff49793c65c12d7",
       "kind": "file",
-      "bytes": 13181,
-      "sha256": "264422d0a31153fd01454a8fdf2c480df1fab7e62ec43c6a09783c45dd3724de",
+      "bytes": 13551,
+      "sha256": "f60b027bf6232f91269ee00ef696559262bb4904edb4e1b257b1913fcb03c0bf",
       "executable": false
     },
     {
@@ -4512,10 +4530,10 @@
     {
       "path": "docs/MIGRATION.md",
       "index_mode": "100644",
-      "index_object": "47b3195f7d516370e2d03ef2b867a0535228e4f9",
+      "index_object": "6291b467c8ca541e969cdaae6122b897d66ed04a",
       "kind": "file",
-      "bytes": 2825,
-      "sha256": "6a8ad3fb116f2a7eaa5d60748882b1e9ed8daa6117a3e31be52bf8ea5a86f332",
+      "bytes": 3091,
+      "sha256": "95b881e96371ede89ddeaa9035be4e48aecb50e4211e3c03eafa2c66a56bd0db",
       "executable": false
     },
     {

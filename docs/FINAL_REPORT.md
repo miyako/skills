@@ -38,7 +38,10 @@ version/tool mentions. It excludes untracked files, submodule contents and
 its own self-hash; semantic completeness and ownership are not established by
 these detections. The generated [Markdown summary](INVENTORY.md) reports
 per-skill and reference sizes without treating them as token counts.
-`skill_links.py` reports explicit link cycles rather than
+The reference reachability scanner finds no unreached Markdown references
+among the 94 tracked Markdown references by its literal-path rules; this
+does not prove an agent will select them appropriately. `skill_links.py`
+reports explicit link cycles rather than
 claiming these are hard dependencies. `skill_bundle.py` packages a committed
 canonical snapshot reproducibly with a manifest. Optional token measurement
 reports unavailable implementations rather than estimating. Six derived
@@ -58,11 +61,12 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 109 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 112 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 145 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 145 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
+| `python3 .github/scripts/reference_reachability.py` | 94 Markdown references reached by literal local paths; this is not a semantic or non-Markdown resource audit |
 | `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 165 unchanged, 15 changed, 14 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |

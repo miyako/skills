@@ -22,6 +22,7 @@ PyYAML, already required by the existing skill validator:
 python3 .github/scripts/skill_inventory.py > inventory.json
 python3 .github/scripts/inventory_summary.py inventory.json > inventory.md
 python3 .github/scripts/skill_links.py
+python3 .github/scripts/reference_reachability.py
 python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv
 python3 .github/scripts/routing_fixture.py
 python3 .github/scripts/skill_bundle.py --revision HEAD --output /tmp/skills-snapshot.zip
@@ -38,6 +39,9 @@ submodules without following them.
 `docs/INVENTORY.md` is a generated skill and reference size summary. Stage its
 final version before regenerating `docs/INVENTORY.json`, so the JSON records
 the summary's current hash; rerendering from that JSON must leave it unchanged.
+The reference reachability report uses that inventory and follows literal
+Markdown links and backticked paths outside fenced code. Unreached Markdown
+references are review candidates, not proof that they are unused.
 
 Choose a new bundle output path: the generator refuses to overwrite an
 existing file. The ZIP is built from committed content, not the working

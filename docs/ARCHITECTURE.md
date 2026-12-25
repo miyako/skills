@@ -49,3 +49,7 @@ it excludes untracked files, submodule contents and its own content hash.
 Its skill and link analysis is lexical, not proof of ownership, completeness
 or technical correctness. In particular, textual backreferences and runtime
 requirements may not appear in the graph.
+`reference_reachability.py` separately follows literal local Markdown links
+and backticked paths from each skill entry point. Its unreached Markdown
+references are candidates for review, not proof of orphaned knowledge; it
+does not analyze non-Markdown resources or dynamically constructed paths.
