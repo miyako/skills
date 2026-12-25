@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 378,
-    "tracked_bytes": 4071950,
-    "tracked_markdown_bytes": 1982021,
+    "tracked_regular_files": 379,
+    "tracked_bytes": 4081051,
+    "tracked_markdown_bytes": 1983023,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1838,10 +1838,10 @@
       "group": "application challenges",
       "purpose": "Sketch, design and independently develop a creative 4D back-office desktop MVP from a business brief within a supervised four-hour challenge. Routes to the canonical 4D skills for implementation and validation, supplies a reusable agent prompt and diverse briefs, and captures trial evidence and user/developer feedback for generalizable skill improvements.",
       "description": "Sketch, design and independently develop a creative 4D back-office desktop MVP from a business brief within a supervised four-hour challenge. Routes to the canonical 4D skills for implementation and validation, supplies a reusable agent prompt and diverse briefs, and captures trial evidence and user/developer feedback for generalizable skill improvements.",
-      "bytes": 7026,
-      "lines": 109,
-      "words": 917,
-      "sha256": "027d6f10ece8f9150f06a1701a96bf93b29fddbb395a6da20ab9208b01a68863",
+      "bytes": 7082,
+      "lines": 110,
+      "words": 928,
+      "sha256": "1e1e585276bc65b3d1115d5d70bb7521861549bec5eda26d4ffb14f46b2eab21",
       "tokens": null,
       "references": [
         {
@@ -1856,8 +1856,8 @@
         },
         {
           "path": "4d-skills/skills/create-new-application-from-brief/references/command-cookbook.md",
-          "bytes": 2370,
-          "sha256": "cd9681577d1dc043bad0c850ad2105d1590d64b1bc81079bbf1c031c56fde11a"
+          "bytes": 2576,
+          "sha256": "91a71c6d4230aa6f0a33775bfc6084e11b8a219973bc6643e5e10e6a3233cbab"
         },
         {
           "path": "4d-skills/skills/create-new-application-from-brief/references/evidence-naming.md",
@@ -1881,8 +1881,8 @@
         },
         {
           "path": "4d-skills/skills/create-new-application-from-brief/references/validation-harness.md",
-          "bytes": 3312,
-          "sha256": "799b76dfc085e574e3443b3f0cc90e2cace459925294bff0e38d9dbb6d2e5f73"
+          "bytes": 3615,
+          "sha256": "bee78dca676a36a692919793faa2f3455165c6926844736185dcf98efb8f875e"
         },
         {
           "path": "4d-skills/skills/create-new-application-from-brief/references/worked-example.md",
@@ -1893,8 +1893,8 @@
       "resources": [
         {
           "path": "4d-skills/skills/create-new-application-from-brief/scripts/validation_harness.py",
-          "bytes": 7772,
-          "sha256": "0c1da268e783f75a4d5bbdca54cf41efd7919f3732473daf8aebb43f3fb38eb7"
+          "bytes": 8870,
+          "sha256": "c8bda1e8da694497ce8f98bc0372b6ce1ef03afc875f21b2536f7ed13c3be4df"
         }
       ],
       "schemas_mentioned": [],
@@ -2624,6 +2624,15 @@
       "kind": "file",
       "bytes": 3668,
       "sha256": "a5c247e340d72ca08345fe3d1de32412787e21c03b6ca66833fbb22232c77a0e",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_validation_harness.py",
+      "index_mode": "100644",
+      "index_object": "f55fe9733005779cb1a35bca57a2bbdcfc7cbf0d",
+      "kind": "file",
+      "bytes": 2858,
+      "sha256": "42033272d618185498971cd460c848c7b50bc2ce99f65a169ce64e2b5eac8d2c",
       "executable": false
     },
     {
@@ -4402,10 +4411,10 @@
     {
       "path": "4d-skills/skills/create-new-application-from-brief/SKILL.md",
       "index_mode": "100644",
-      "index_object": "b0f4a5ad0af91d75e30c6a1612800c107132bceb",
+      "index_object": "a63e12f0a392c72b84de0073f5fbd092e8740358",
       "kind": "file",
-      "bytes": 7026,
-      "sha256": "027d6f10ece8f9150f06a1701a96bf93b29fddbb395a6da20ab9208b01a68863",
+      "bytes": 7082,
+      "sha256": "1e1e585276bc65b3d1115d5d70bb7521861549bec5eda26d4ffb14f46b2eab21",
       "executable": false
     },
     {
@@ -4429,10 +4438,10 @@
     {
       "path": "4d-skills/skills/create-new-application-from-brief/references/command-cookbook.md",
       "index_mode": "100644",
-      "index_object": "5d401c05b53a4eb988040511bc0a99178ec865fe",
+      "index_object": "a0967ad00798b8e4140efdbf2570d67bec2d287f",
       "kind": "file",
-      "bytes": 2370,
-      "sha256": "cd9681577d1dc043bad0c850ad2105d1590d64b1bc81079bbf1c031c56fde11a",
+      "bytes": 2576,
+      "sha256": "91a71c6d4230aa6f0a33775bfc6084e11b8a219973bc6643e5e10e6a3233cbab",
       "executable": false
     },
     {
@@ -4474,10 +4483,10 @@
     {
       "path": "4d-skills/skills/create-new-application-from-brief/references/validation-harness.md",
       "index_mode": "100644",
-      "index_object": "5b6c62c3a07fc07d5a7caecaafbde4f77fdb0d29",
+      "index_object": "1151a90d29070ef4bdbdd44dc904b40aa0e3bd7d",
       "kind": "file",
-      "bytes": 3312,
-      "sha256": "799b76dfc085e574e3443b3f0cc90e2cace459925294bff0e38d9dbb6d2e5f73",
+      "bytes": 3615,
+      "sha256": "bee78dca676a36a692919793faa2f3455165c6926844736185dcf98efb8f875e",
       "executable": false
     },
     {
@@ -4492,10 +4501,10 @@
     {
       "path": "4d-skills/skills/create-new-application-from-brief/scripts/validation_harness.py",
       "index_mode": "100644",
-      "index_object": "995bbc856e81a2d4a296156e01686d7f017fe06e",
+      "index_object": "0d60dd5fa4a21be13377ef90101a3faaacdf884f",
       "kind": "file",
-      "bytes": 7772,
-      "sha256": "0c1da268e783f75a4d5bbdca54cf41efd7919f3732473daf8aebb43f3fb38eb7",
+      "bytes": 8870,
+      "sha256": "c8bda1e8da694497ce8f98bc0372b6ce1ef03afc875f21b2536f7ed13c3be4df",
       "executable": false
     },
     {
@@ -4861,10 +4870,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "029ed0b2fab074de8114c50f630f48f201e6e186",
+      "index_object": "f6d346b0d5936fa6cbcb5c978c957d31495a28a6",
       "kind": "file",
-      "bytes": 28605,
-      "sha256": "c1909adbd100a97d1fc1a5fc8c7c421b90af169a35fc1436d2c14805d7a1bed2",
+      "bytes": 29042,
+      "sha256": "251844ee4ff49e7ab9fd7fee982c433e0e9ab7e3770dbad9eba456e20d7b0094",
       "executable": false
     },
     {
@@ -4875,10 +4884,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "1d875cf85052daaedef11ce26fe44f20b6d4773d",
+      "index_object": "ba31e6041047aab95680cc5f9e36913f326d16e4",
       "kind": "file",
       "bytes": 6396,
-      "sha256": "bc096082e13acbf5a2e5f78fb2db585980902b24137e6c5751313e9f1ef7fcc5",
+      "sha256": "df45890ae1389ee817de29b634c1d8194dd13d732f555aaa7cb369a76f1442fd",
       "executable": false
     },
     {
@@ -4902,10 +4911,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "935aaee143ff7f83b308602f7173d25e1f113190",
+      "index_object": "5a5f666ed74f25fedfd08f062c489c920febb89f",
       "kind": "file",
-      "bytes": 83736,
-      "sha256": "4143bc0dbaf8fe991463e07b2c82445cbfb1c82c8cc4fc3e7535984fba4fbad7",
+      "bytes": 87879,
+      "sha256": "67e4107416b7a54a784febfff67e63ee82630b2563f513dc135c1eb87ce048a5",
       "executable": false
     },
     {

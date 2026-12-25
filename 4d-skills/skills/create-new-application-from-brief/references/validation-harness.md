@@ -63,7 +63,13 @@ python3 skills/create-new-application-from-brief/scripts/validation_harness.py \
 
 By default the harness stops at the first failed gate. Use `--keep-going` when a complete failure report is more useful. A gate passes only when its exit code matches and its required output pattern is present.
 
-The result is written to `validation/validation-report.json`, with one `<gate>.log` per gate. Re-run the changed gate after a repair rather than treating an earlier pass as evidence for new source.
+The output directory must be new: the harness refuses an existing directory
+and checks the complete specification before running a gate. Results are
+written to `validation/validation-report.json`, with one `<gate>.log` per
+gate. Use a fresh output directory for each rerun, and preserve earlier
+attempts. A command string runs through a shell: use only reviewed, trusted
+specifications. A per-command timeout is not a process-tree cleanup or a
+substitute for the trial's external deadline controller.
 
 ## What the result means
 

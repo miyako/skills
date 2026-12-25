@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 108 (1,565,937 bytes).
+Skills: 49. Skill reference files: 108 (1,566,446 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -42,7 +42,7 @@ Skills: 49. Skill reference files: 108 (1,565,937 bytes).
 | [4dstartup](../4d-skills/skills/4dstartup/SKILL.md) | forms and UI | 3,831 | 101 | 570 | 0 | 0 |
 | [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 24,477 | 531 | 2,998 | 3 | 15,145 |
 | [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,638 | 262 | 1,830 | 1 | 7,714 |
-| [create-new-application-from-brief](../4d-skills/skills/create-new-application-from-brief/SKILL.md) | application challenges | 7,026 | 109 | 917 | 9 | 55,019 |
+| [create-new-application-from-brief](../4d-skills/skills/create-new-application-from-brief/SKILL.md) | application challenges | 7,082 | 110 | 928 | 9 | 55,528 |
 | [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 4,659 | 114 | 729 | 0 | 0 |
 | [demo-feature-comparison](../4d-skills/skills/demo-feature-comparison/SKILL.md) | demonstrations | 5,033 | 101 | 772 | 0 | 0 |
 | [demo-hdi](../4d-skills/skills/demo-hdi/SKILL.md) | demonstrations | 8,468 | 176 | 1,257 | 0 | 0 |
