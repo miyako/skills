@@ -379,8 +379,11 @@ style constructor call that may not exist for that class.
 
 ## The placeholder substitution rule
 
-`example.primary` is always compiler-verified, but when its `source` is
-`"synthetic"` it carries a `placeholder_note` and its tokens (`$result1`,
+In the pinned OOP corpus, `example.primary`, when present, is compiler-verified
+only within the fixture `checkSyntax` scope above; unverified documentation
+examples can appear in `alternates` instead. Installed releases may differ,
+so inspect each example's verification metadata. When the primary example's
+`source` is `"synthetic"` it carries a `placeholder_note` and its tokens (`$result1`,
 `$options2`, `[SynthTable]`, `cs.SynthOOPHandler`, `SynthOOPCallback`, and
 similar) **must be substituted** with the caller's own receiver, values,
 and names before the example is usable code. Verified directly from a live

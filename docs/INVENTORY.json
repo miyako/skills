@@ -11,8 +11,8 @@
   ],
   "totals": {
     "tracked_regular_files": 353,
-    "tracked_bytes": 3863038,
-    "tracked_markdown_bytes": 1904756,
+    "tracked_bytes": 3864319,
+    "tracked_markdown_bytes": 1905346,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -1003,10 +1003,10 @@
       "group": "language and database development",
       "purpose": "Look up correct 4D syntax before writing code, across both the classic 4D language and the 4D object (OOP) language, via 4d-language-classic and 4d-language-oop. The two corpora overlap (classic `File` vs OOP `4D.File`), so query both and compare rather than picking one language up front. Also covers language pitfalls that compile but misbehave: left-to-right operator evaluation, case-insensitive text comparison and the @ wildcard, object literal keys and computed-key assignments, Value type / Is number guards and Null, File / Folder path types (platform versus POSIX and 4D filesystem paths), number formatting (`String` with a format pattern or a locale decimal separator), `4D.File` / `4D.Folder` behaviour, `var` inside blocks, Formula and This capture, .call() arguments, 4D.HTTPRequest body types and callbacks, stretched timers in background windows, commonly mis-guessed signatures.",
       "description": "Look up correct 4D syntax before writing code, across both the classic 4D language and the 4D object (OOP) language, via 4d-language-classic and 4d-language-oop. The two corpora overlap (classic `File` vs OOP `4D.File`), so query both and compare rather than picking one language up front. Also covers language pitfalls that compile but misbehave: left-to-right operator evaluation, case-insensitive text comparison and the @ wildcard, object literal keys and computed-key assignments, Value type / Is number guards and Null, File / Folder path types (platform versus POSIX and 4D filesystem paths), number formatting (`String` with a format pattern or a locale decimal separator), `4D.File` / `4D.Folder` behaviour, `var` inside blocks, Formula and This capture, .call() arguments, 4D.HTTPRequest body types and callbacks, stretched timers in background windows, commonly mis-guessed signatures.",
-      "bytes": 24992,
-      "lines": 516,
-      "words": 3346,
-      "sha256": "6c6f5b01f8faa1360c7e8076bfc231c6ed6629d572e231e4ca1434f624d4db9c",
+      "bytes": 25240,
+      "lines": 519,
+      "words": 3378,
+      "sha256": "c9728caef9ff423181d21367224008e8d816422a278641bbb6efe78b387ecd10",
       "tokens": null,
       "references": [
         {
@@ -2356,10 +2356,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "14146397d517c906b3c2c41b5026a5297a0af728",
+      "index_object": "170e22f6352db19f4ccdbe16bfb3946a110e753d",
       "kind": "file",
-      "bytes": 12620,
-      "sha256": "d54100d0bf6211f6b27eabf5d11c70ab3443e375ec61184192a978a62ed37913",
+      "bytes": 12941,
+      "sha256": "34194e54e7affe8011cfdebda00ff7cd4ed5211b90d6b98a140ab1a17c5791f5",
       "executable": false
     },
     {
@@ -3616,10 +3616,10 @@
     {
       "path": "4d-skills/skills/4dlang/SKILL.md",
       "index_mode": "100644",
-      "index_object": "8896e26f99132529f3875a92fea6cb91fbd00819",
+      "index_object": "e7cecdf3cc182ac1e77d6f9d2b77cd58730dd330",
       "kind": "file",
-      "bytes": 24992,
-      "sha256": "6c6f5b01f8faa1360c7e8076bfc231c6ed6629d572e231e4ca1434f624d4db9c",
+      "bytes": 25240,
+      "sha256": "c9728caef9ff423181d21367224008e8d816422a278641bbb6efe78b387ecd10",
       "executable": false
     },
     {
@@ -4471,10 +4471,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "87bb19753b54f7c916987d8d090cf71b74bfab6e",
+      "index_object": "b27576592dd3b4aeb359f5411c9a7a3ab9369124",
       "kind": "file",
-      "bytes": 12439,
-      "sha256": "70c4e7f005f6be924638c438dc06131aa68c78438de2d41b6cf320c8082149e6",
+      "bytes": 12781,
+      "sha256": "9dd288a90355cfc1c1779bf5eb056259e3cb8e70d3291bf5dff65d2e6b1d8cd7",
       "executable": false
     },
     {
@@ -4503,10 +4503,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "7708d115bfb0a41ee4e2952468c253000eaaad1a",
+      "index_object": "4ea0f5165e0ac118f920d2795adf75b86a245be6",
       "kind": "file",
-      "bytes": 18334,
-      "sha256": "5d1bcf940bfd53ee7f52ce88bf24c23283bd153b5d7812c73be256a32fb5c47a",
+      "bytes": 18704,
+      "sha256": "0e6c6f2e04ce0c2799996f42dc086cc09c2f14517c6a4a2c1b2a9b6b82a1ca8b",
       "executable": false
     },
     {

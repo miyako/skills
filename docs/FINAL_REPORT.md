@@ -56,7 +56,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 106 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 107 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 145 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 145 Markdown files |
@@ -200,3 +200,9 @@ project and a new temporary data file:
 The host MCP eligibility contradiction was resolved by user direction:
 prefer one-shot or self-managed LSP and never suggest host registration.
 Setup details remain available only when the user independently requests it.
+
+The pinned `4d-language-oop` implementation (`5debdb0`) selects a
+fixture-verified primary example when available and retains unverified
+documentation examples as alternates; the skill now distinguishes these
+and tells users to check the metadata of the installed release. This is
+source review, not a local execution of that lookup binary.
