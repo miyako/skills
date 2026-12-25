@@ -35,6 +35,8 @@ class HarnessTests(unittest.TestCase):
                 harness.execute_tool(self.profile, self.manifest, "retrieve", {"path": path})
         self.assertIn("styles", harness.execute_tool(self.profile, self.manifest, "read_card",
                                                       {"skill": "4dcss"}).lower())
+        self.assertIn("dependencies.json", harness.execute_tool(
+            self.profile, self.manifest, "read_card", {"skill": "4dcomponents"}))
         with self.assertRaises(ValueError):
             harness.execute_tool(self.profile, self.manifest, "read_card", {"skill": "../4dcss"})
         (self.profile / "cards/4dform.md").write_text("tampered")

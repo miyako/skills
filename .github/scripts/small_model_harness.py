@@ -93,8 +93,13 @@ def execute_tool(profile, manifest, name, args):
             return small_model_read.select("AGENTS.md", count=30)
         if skill not in SKILLS:
             path = f"skills/{skill}/SKILL.md"
-            checked_file(profile, manifest, f"canonical/{path}")
-            return small_model_read.select(path, section="Scope", count=15)
+            data = checked_file(profile, manifest, f"canonical/{path}")
+            sections = [title for _, level, title in small_model_read.headings(
+                data.decode("utf-8").splitlines()) if level == 2]
+            if not sections:
+                raise ValueError(f"canonical skill has no level-two sections: {skill}")
+            return small_model_read.select(
+                path, section="Scope" if "Scope" in sections else sections[0], count=15)
         data = checked_file(profile, manifest, f"cards/{skill}.md")
         if len(data) > small_model_read.MAX_BYTES:
             raise ValueError("card exceeds output cap")
