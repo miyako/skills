@@ -137,6 +137,7 @@ have the same contextual fields or that this catalogue is complete.
 | Resources, forms, fields, missing methods, export failures | [Conversion messages](references/messages.md) |
 | Missing library picture or menu picture | [4dmissingpicture](../4dmissingpicture/SKILL.md) |
 | Unsupported legacy Mandatory field attribute | [4dmandatory](../4dmandatory/SKILL.md) |
+| Obsolete enable/disable button calls, including runtime error 33 on them | [4denablebutton](../4denablebutton/SKILL.md) |
 
 ## Safe workflow
 
@@ -188,7 +189,8 @@ have the same contextual fields or that this catalogue is complete.
    an entire object was dropped; a `warning` can describe an automatic change
    with behavioral impact; `info` can record an automatic action. Actual
    severity and wording can differ by version.
-5. Dispatch missing-picture and Mandatory errors to their focused sub-skills.
+5. Dispatch missing-picture, Mandatory and obsolete-button issues to their
+   focused sub-skills.
    Each returns an itemized decision, evidence, changes and outstanding
    tests; investigate every other warning and error too, including runtime
    warnings, without assuming they caused the export or opening failure.
@@ -232,42 +234,39 @@ conversion errors or prove that tool4d supports this route. One tested
 database produced a project and log with `success:false`, so inspect the
 result rather than treating component execution as a successful conversion.
 
-1. Make a separate complete working copy and select its compatible copied
-   data file. Verify that no other process has that structure or data open.
-   Preserve existing components and exported projects; choose a fresh destination
-   and result path outside the source package.
-2. Create a temporary project component under the working copy's `Components`
-   folder. Give it a uniquely named **shared** project method, for example
-   `CampaignExport`. Set the absolute POSIX destination and result paths in
-   this method to the fresh paths chosen above:
-
-   ```4d
-   var $options; $result : Object
-   var $destination : Text
-   $destination:=Convert path POSIX to system("/absolute/export/destination")
-   $options:=New object("makeProject"; True; "withLog"; "always")
-   $result:=Export structure file($destination; $options)
-   File("/absolute/export/result.json"; fk posix path).setText(JSON Stringify($result))
-   QUIT 4D
-   ```
-
-   `QUIT 4D` is appropriate only in the dedicated process created for this
-   automation. Do not insert this method into the original or replace an
-   existing component. The component must be available and its method shared
-   before launching.
-3. Run the full 4D executable, with paths quoted and an interpreted opening:
+1. Make a separate complete working copy and put a compatible copied `.4DD`
+   inside its `.4dbase`. Verify no other process has that structure or data
+   open. Choose fresh destination and result paths **outside** the package;
+   their parent directories must already exist.
+2. With Python 3.9 or later, run the bundled helper. Set `SKILL_DIR` to this
+   skill's directory and substitute the absolute paths:
 
    ```sh
-   "$FULL_4D" --headless --project="$WORKING_DB" --data="$COPIED_DATA" \
-     --skip-onstartup --opening-mode=interpreted --startup-method=CampaignExport
+   python3 "$SKILL_DIR/scripts/export_component.py" \
+     --full-4d "$FULL_4D" \
+     --working-structure "$WORKING_DB" \
+     --copied-data "$COPIED_DATA" \
+     --destination "$EXPORT_DESTINATION" \
+     --result "$EXPORT_RESULT_JSON" \
+     --confirm-isolated-copy > "$RUN_RECORD_JSON"
    ```
 
-   Bound the run, capture stdout, stderr and exit status, and stop only the
-   process started for the isolated attempt if it times out. Check that the
-   method wrote a parseable result, retain the complete log and output, and
-   apply the same `success`, warning/error and behavioral-verification gates
-   as an interactive export. A missing result means invocation or completion
-   was not established. Do not repeatedly retry a deterministic exporter error.
+   The helper creates `Components/ConversionExport.4dbase` in the working
+   copy, including its project, catalog, settings, shared-method metadata and
+   startup method. It refuses to overwrite an existing component, destination
+   or result. It invokes only the specified full 4D process and leaves the
+   component in place for inspection. `--confirm-isolated-copy` confirms the
+   operator's preflight; it does not detect locks or prove the data matches.
+   The default timeout is 180 seconds; `--timeout` overrides it. On timeout
+   the helper terminates only the process it started. Paths containing quotes,
+   backslashes or line breaks are rejected.
+3. Keep the run record, exporter result, complete log and generated files.
+   Exit 0 requires process exit 0, `success:true` and a generated project;
+   exit 1 includes timeouts, missing results and reported export failures.
+   Inspect the result and all diagnostics even on exit 0 and apply the same
+   behavioral-verification gates as an interactive export. A missing result
+   means invocation or completion was not established. Do not repeatedly retry
+   a deterministic exporter error.
 
 ## Version routing and revisits
 
