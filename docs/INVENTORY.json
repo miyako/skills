@@ -11,8 +11,8 @@
   ],
   "totals": {
     "tracked_regular_files": 353,
-    "tracked_bytes": 3864319,
-    "tracked_markdown_bytes": 1905346,
+    "tracked_bytes": 3866147,
+    "tracked_markdown_bytes": 1905923,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -675,10 +675,10 @@
       "group": "forms and UI",
       "purpose": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
       "description": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
-      "bytes": 26813,
-      "lines": 601,
-      "words": 3796,
-      "sha256": "0e786bd3f96d008d668cd56d6993ba8709c3d896713cc8e83a7f34d85e07dca6",
+      "bytes": 27114,
+      "lines": 605,
+      "words": 3838,
+      "sha256": "53a14efb0105a217f89d5d7a32910d9c240c9969860cf0a283a169a3fc40c92d",
       "tokens": null,
       "references": [
         {
@@ -2356,10 +2356,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "170e22f6352db19f4ccdbe16bfb3946a110e753d",
+      "index_object": "23964f6fdd28faa3625eb44283befab088fadd02",
       "kind": "file",
-      "bytes": 12941,
-      "sha256": "34194e54e7affe8011cfdebda00ff7cd4ed5211b90d6b98a140ab1a17c5791f5",
+      "bytes": 13376,
+      "sha256": "111257f566722ec51bf09538ea5523d6ffe43ae408e47fb724659bcb790e0092",
       "executable": false
     },
     {
@@ -3193,10 +3193,10 @@
     {
       "path": "4d-skills/skills/4dform/SKILL.md",
       "index_mode": "100644",
-      "index_object": "07e186668870663715014064116dc4334a8a6e7c",
+      "index_object": "0a783f17f58effb3fbc92aabfe468db96fd8816b",
       "kind": "file",
-      "bytes": 26813,
-      "sha256": "0e786bd3f96d008d668cd56d6993ba8709c3d896713cc8e83a7f34d85e07dca6",
+      "bytes": 27114,
+      "sha256": "53a14efb0105a217f89d5d7a32910d9c240c9969860cf0a283a169a3fc40c92d",
       "executable": false
     },
     {
@@ -4471,10 +4471,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "b27576592dd3b4aeb359f5411c9a7a3ab9369124",
+      "index_object": "cc4e1123cf0e64d1f7f221aa046ab866d7b86afa",
       "kind": "file",
-      "bytes": 12781,
-      "sha256": "9dd288a90355cfc1c1779bf5eb056259e3cb8e70d3291bf5dff65d2e6b1d8cd7",
+      "bytes": 13057,
+      "sha256": "3c96a596b85856bd4890a9bef84ce1ea398a396cc42e8604c82cc84e2c58538a",
       "executable": false
     },
     {
@@ -4503,10 +4503,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "4ea0f5165e0ac118f920d2795adf75b86a245be6",
+      "index_object": "8fa5ab340b858e697158f46a3d90abe8a00662fe",
       "kind": "file",
-      "bytes": 18704,
-      "sha256": "0e6c6f2e04ce0c2799996f42dc086cc09c2f14517c6a4a2c1b2a9b6b82a1ca8b",
+      "bytes": 19520,
+      "sha256": "6d0288c45b15e2b9063e41c104e96517f654c1d3a4dffb218b529d26c7b9b739",
       "executable": false
     },
     {

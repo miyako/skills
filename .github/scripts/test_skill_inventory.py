@@ -103,6 +103,13 @@ class InventoryTests(unittest.TestCase):
         self.assertNotIn("Read each selected file **exactly once**", form)
         self.assertIn("Revisit", form)
 
+    def test_form_round_trip_requires_preservation_check(self):
+        form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("This is not a\nguarantee for other forms", form)
+        self.assertIn("if it differs, do not\nsilently rewrite the file", form)
+        self.assertIn("five required checks", form)
+        self.assertIn("Correct a\nverified schema gap separately", form)
+
     def test_existing_files_and_tool_installation_have_safety_gates(self):
         cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
         project = (inventory_module.SKILLS / "4dproject" / "SKILL.md").read_text(encoding="utf-8")

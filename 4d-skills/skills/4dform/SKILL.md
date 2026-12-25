@@ -342,9 +342,9 @@ Follow the cross-skill routes when the task also involves code or runtime work.
 If a task spans several objects, open the files for exactly those objects.
 Do not open unrelated files "just in case".
 
-Each reference file carries `object`, `json_type`, `keywords`, and
-`summary` front matter. Skim that to confirm relevance; it is not a
-substitute for reading the body of the file you selected.
+References generally carry `object`, `keywords`, and `summary` front
+matter; many also include `json_type`. Skim the available metadata to
+confirm relevance; it is not a substitute for reading the selected body.
 
 ## Definition of Done
 
@@ -441,8 +441,8 @@ GUI run.
 
 The two validators are not interchangeable. Schema validation gates the
 artifact; `.4dm` validation gates the code. Both must pass and neither is
-sufficient alone. `jq empty` is not schema validation and does not count
-toward any of the three.
+sufficient alone. `jq empty` is not schema validation and does not replace
+any of the five required checks.
 
 ### What the done-gate cannot catch
 
@@ -531,12 +531,15 @@ When modifying a `.4DForm`:
 * Avoid unrelated formatting changes.
 * Do not introduce properties based solely on assumptions about 4D.
 
-For scripted edits, Python round-trips a `.4DForm` byte-identically
-(verified on 4D 21 R5 forms): `json.load`, then write
-`json.dumps(obj, indent="\t", ensure_ascii=False)` and add a trailing
-newline only if the original had one. Some 4D-written forms start with a
-UTF-8 BOM: read with `utf-8-sig` and write the BOM back if it was there. Diff an unmodified round-trip first;
-any change there is the script's, not yours.
+For scripted edits, byte-identical round-tripping was observed on 4D 21 R5
+forms using `json.load` and `json.dumps(obj, indent="\t", ensure_ascii=False)`,
+preserving a trailing newline only if the original had one. This is not a
+guarantee for other forms: whitespace, line endings, duplicate keys and
+other details can change. Some 4D-written forms start with a UTF-8 BOM:
+read with `utf-8-sig` and preserve the BOM if present. Compare an
+unmodified round-trip with the original first; if it differs, do not
+silently rewrite the file. Use a smaller edit that preserves unrelated
+content, and review the resulting diff.
 
 After modification, validate the resulting file against the 4D Form schema.
 
@@ -563,7 +566,8 @@ If a Form fails schema validation, determine whether:
 * the wrong version of the schema is being used; or
 * the schema does not describe the artifact correctly.
 
-Do not "fix" validation failures by weakening or modifying the schema.
+Do not weaken the schema just to make an invalid form pass. Correct a
+verified schema gap separately using version-specific evidence and tests.
 
 ## Tool Dependencies
 
