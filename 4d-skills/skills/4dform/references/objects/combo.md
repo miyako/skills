@@ -137,7 +137,14 @@ Notably absent compared to the drop-down list's property set: **Focusable** (a c
 
 On Getting focus, On Load, On Losing focus, On Mouse Enter, On Mouse Leave, On Mouse Move, On Printing Break, On Printing Detail, On Printing Footer, On Unload, On Validate.
 
-Notably absent compared to the drop-down list's event set: **On After Edit**, **On After/Before Keystroke**, **On Begin Drag Over**, **On Data Change**, **On Drag Over**, **On Drop**, **On Header**. Use `On Data Change` (https://developer.4d.com/docs/Events/onDataChange) to react to entries as with any ordinary input area -- despite `On Data Change` being present in the descriptive text of the official Combo Box overview page, it is **not** listed in that same page's own "Supported Events" enumeration, an inconsistency in the source documentation worth noting; behavior should be confirmed interactively if this event is depended upon.
+Notably absent compared to the drop-down list's event set: **On After Edit**,
+**On After/Before Keystroke**, **On Begin Drag Over**, **On Data Change**,
+**On Drag Over**, **On Drop**, **On Header**. The official Combo Box
+overview describes `On Data Change` but omits it from its "Supported
+Events" list. Earlier guidance suggested using
+[`On Data Change`](https://developer.4d.com/docs/Events/onDataChange) to
+react to entries; test it interactively on the target build before relying
+on it, and do not assume ordinary-input event support carries over.
 
 `On Clicked` is likewise absent from this overview's event list, yet was
 observed interactively for a popup-driven selection, not ordinary typing or

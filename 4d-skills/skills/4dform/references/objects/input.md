@@ -617,7 +617,8 @@ Both are honored in the `FORM SCREENSHOT` static template. Combined with `border
 | `fontStyle` | `"italic"` or `"normal"` | ✓ rendered |
 | `textDecoration` | `"underline"` or `"none"` | ✓ rendered |
 
-All font properties are correctly rendered by `FORM SCREENSHOT`. They can be combined freely (bold+italic, bold+underline, etc.).
+`FORM SCREENSHOT` can help inspect font properties, but verify the final
+appearance in the target runtime. They can be combined freely (bold+italic, bold+underline, etc.).
 
 ### Text Alignment (`textAlign`)
 
