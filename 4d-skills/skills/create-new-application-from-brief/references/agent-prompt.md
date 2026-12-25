@@ -8,7 +8,10 @@ include a secret value in the prompt.
 
 Before starting to build, read the short
 [execution checklist](execution-checklist.md). It gives a gated path for an
-agent that is new to the challenge or working with limited context.
+agent that is new to the challenge or working with limited context. When you
+need one ordered evidence log, adapt the
+[validation harness](validation-harness.md); it records the commands you
+already derived from the owning 4D skills.
 
 ## Organizer inputs
 
