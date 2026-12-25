@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4169246,
-    "tracked_markdown_bytes": 2004693,
+    "tracked_bytes": 4169282,
+    "tracked_markdown_bytes": 2004729,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2091,10 +2091,10 @@
       "group": "demonstrations",
       "purpose": "Sample data for a 4D demo that is presented and shared: per-language Resources/<lang>.lproj/sampleData.json loaded with Localized document path, a generator method and a \"regenerate data\" button, realistic names per audience (e.g. Japanese person and project names), stored keys rather than labels, unique values, a sentence separator per language, and whether to commit Data/. Use when a demo's data must match the presentation language or look plausible to a local audience.",
       "description": "Sample data for a 4D demo that is presented and shared: per-language Resources/<lang>.lproj/sampleData.json loaded with Localized document path, a generator method and a \"regenerate data\" button, realistic names per audience (e.g. Japanese person and project names), stored keys rather than labels, unique values, a sentence separator per language, and whether to commit Data/. Use when a demo's data must match the presentation language or look plausible to a local audience.",
-      "bytes": 5711,
+      "bytes": 5747,
       "lines": 132,
-      "words": 813,
-      "sha256": "f1effe3dcd99d8abf29291a8753c09e19a8f2270522d5eddcb48beac67fa5285",
+      "words": 818,
+      "sha256": "7f70cb2fb6eb6256f405693efdf4ddb3c9440f12db805ed96e61049325347f9a",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -4609,10 +4609,10 @@
     {
       "path": "4d-skills/skills/demo-sample-data/SKILL.md",
       "index_mode": "100644",
-      "index_object": "0d03ed5aefbc10f97f6336c1da258c9849afb13b",
+      "index_object": "53bd753488502cdbddcdda57e8162b9358118f50",
       "kind": "file",
-      "bytes": 5711,
-      "sha256": "f1effe3dcd99d8abf29291a8753c09e19a8f2270522d5eddcb48beac67fa5285",
+      "bytes": 5747,
+      "sha256": "7f70cb2fb6eb6256f405693efdf4ddb3c9440f12db805ed96e61049325347f9a",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "d569af415241c0cdf07281a4cdc2653fd7e9d8ef",
+      "index_object": "e014fdb969a897345f2985fd94055d2a786fba88",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "8f0fe7a7d44ca88dd84d009b82e26f7a9c2425aa25d271cc7ed9409142c7eb77",
+      "sha256": "01b82fd85bd95ac15a745fa4a6bc8dd521e4a0ad2b2f3ededa984cfd3672af6d",
       "executable": false
     },
     {

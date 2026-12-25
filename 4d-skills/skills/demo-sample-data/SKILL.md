@@ -128,5 +128,5 @@ regenerate authorized disposable data in their own language.
 - [ ] Separator per language; no hard-coded spaces between fragments
 - [ ] Enumerations written as keys
 - [ ] Names unique where the UI lists them
-- [ ] Shipped data regenerated with the final generator, in the decided data language
+- [ ] If shipping data was authorized: disposable copy regenerated with the final generator, in the decided data language
 - [ ] Runtime screenshot of the main list in each language (`4dcli`)
