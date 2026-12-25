@@ -171,9 +171,10 @@ Memo and index files are found beside the table regardless of case
   (`schema` shows `nullable: true`); those values export as `null`.
   Elsewhere `null` means blank, not SQL NULL.
 * **Deleted records** are rows marked for deletion but not yet `PACK`ed.
-  They are excluded by default; `info.records.deleted` counts them. They
-  are not port data -- but when a count does not match what the old
-  application showed, check whether it ran with `SET DELETED OFF`.
+  They are excluded by default; `info.records.deleted` counts them. Check
+  whether the old application ran with `SET DELETED OFF` and decide with
+  the owner whether any deleted records belong in the port or a separate
+  recovery archive. Do not silently discard them.
 * **Record numbers** (`--recno`, `_recno`) are the physical order. xBase
   screens often show records in index order or rely on `RECNO()`; record
   numbers are not stable keys after a `PACK`.
@@ -250,5 +251,5 @@ When porting a dBase/FoxPro application to 4D:
   such (one row per object, properties and method code in memo columns),
   but their column semantics are not interpreted and this has not been
   checked against real files -- verify before relying on it.
-* The whole table is held in memory while reading; xBase tables are at
-  most 2 GB, so this is rarely a constraint.
+* The whole table is held in memory while reading. Estimate available
+  memory and expansion overhead before processing large tables.

@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4162313,
-    "tracked_markdown_bytes": 2002810,
+    "tracked_bytes": 4163414,
+    "tracked_markdown_bytes": 2003010,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -587,10 +587,10 @@
       "group": "tooling and development",
       "purpose": "Read dBase, Clipper, FoxBASE, FoxPro and Visual FoxPro tables (.dbf with .dbt/.fpt memo files) with the dbf2json CLI: dump schemas, export rows as JSON, NDJSON, CSV or SQL, read Visual FoxPro database containers (.dbc: long names, captions, primary keys, relations, views, stored procedures) and index key expressions (.cdx/.idx/.ndx/.ntx). Use when porting an xBase application to 4D, surveying an inherited project that ships .dbf files, or verifying that a port's schema and seeded data match the original.",
       "description": "Read dBase, Clipper, FoxBASE, FoxPro and Visual FoxPro tables (.dbf with .dbt/.fpt memo files) with the dbf2json CLI: dump schemas, export rows as JSON, NDJSON, CSV or SQL, read Visual FoxPro database containers (.dbc: long names, captions, primary keys, relations, views, stored procedures) and index key expressions (.cdx/.idx/.ndx/.ntx). Use when porting an xBase application to 4D, surveying an inherited project that ships .dbf files, or verifying that a port's schema and seeded data match the original.",
-      "bytes": 12227,
-      "lines": 254,
-      "words": 1774,
-      "sha256": "b8cbe5fd9160d90abd00853e469e77e3303bb2cffd7f95a82a091aac10786e98",
+      "bytes": 12307,
+      "lines": 255,
+      "words": 1778,
+      "sha256": "f0f7ef21ee69894ebfd9ec2bb4011a2967637d8cae648c299f256e824d67ef09",
       "tokens": null,
       "references": [
         {
@@ -3475,10 +3475,10 @@
     {
       "path": "4d-skills/skills/4ddbf/SKILL.md",
       "index_mode": "100644",
-      "index_object": "669962bc38f439f8aa38849889cba30853cda9b8",
+      "index_object": "36c0d452b7931c0b76adb4fdec40102b0438dc2c",
       "kind": "file",
-      "bytes": 12227,
-      "sha256": "b8cbe5fd9160d90abd00853e469e77e3303bb2cffd7f95a82a091aac10786e98",
+      "bytes": 12307,
+      "sha256": "f0f7ef21ee69894ebfd9ec2bb4011a2967637d8cae648c299f256e824d67ef09",
       "executable": false
     },
     {
@@ -4906,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "0db7e508fc0e7398c020b8bf410da4dd4a57a3e3",
+      "index_object": "6e0b2b55fca9b13ec7ade57c3225e8dd02714db5",
       "kind": "file",
-      "bytes": 36490,
-      "sha256": "f39798dd19f09efa5f99bf0a68bbf8e413b9d6ea9049e806de0b7284eda70f68",
+      "bytes": 36610,
+      "sha256": "e5e8b55d6feb688c44111828af05027a71f8ad2b9d57f3a4f43ae7dc49e995cb",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "f031d3fa63dad06a846cf4ed1de929bc6b6fe3db",
+      "index_object": "a8ca89218553afe2e0f74545022d6013ea4f583a",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "e219bbc5ffbc59f7ec4d0dadb8688a1facd330dcf64cd67ba66ba336fb268cf1",
+      "sha256": "2e87761b60bd79ce5666543e6a9ea394ea6946e0ec5633d1a83d00c82f83ab24",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "14a4c727522a2b2fe8dcdcc81ac595286e0063d4",
+      "index_object": "ddf9434dfdb8711aa0bc9e8d90fed329a3cf7a04",
       "kind": "file",
-      "bytes": 129106,
-      "sha256": "bbf52c4d5a06ea92ea52869f50f3766e0eb3da6b50f7d67d837074b8479b5f28",
+      "bytes": 130007,
+      "sha256": "a88f7a70417b69cb68051b6ddb4821736f90c094987be5ae80f76ca9674f53ee",
       "executable": false
     },
     {
