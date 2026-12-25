@@ -77,7 +77,7 @@ them when a question, validation result, or lost context requires it.
 
 The reading budget for a whole task is:
 
-* `references/form-concepts.md` -- once, for any form work
+* `references/form-concepts.md` -- for form structure and concepts
 * one file from `references/objects/` per object type in the task
 * `references/objects/input-interaction.md` -- for input context menus,
   passwords, styled text, system pickers, or drag and drop; also for the

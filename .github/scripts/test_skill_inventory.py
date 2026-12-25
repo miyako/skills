@@ -38,6 +38,13 @@ class InventoryTests(unittest.TestCase):
         self.assertNotIn("pkill -9 -f", text)
         self.assertIn("stop only verified processes started by this run", text)
 
+    def test_pilot_reading_guidance_allows_rechecking(self):
+        cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
+        form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("no task\nneeds more than three", cli)
+        self.assertNotIn("Read each selected file **exactly once**", form)
+        self.assertIn("Revisit", form)
+
     def test_link_cycles_and_missing_targets_are_distinct(self):
         data = {"skills": [
             {"name": "a", "skills_linked_to": ["b"]},

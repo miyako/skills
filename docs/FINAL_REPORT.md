@@ -40,7 +40,7 @@ not demonstrate actual model selection and do not cover every skill.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 88 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 89 passed, including mocked release/provisioning tests and new tooling regressions |
 | `python3 .github/scripts/validate_skills.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; three mutually reachable groups require semantic review |

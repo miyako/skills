@@ -10,8 +10,8 @@
   ],
   "totals": {
     "tracked_regular_files": 334,
-    "tracked_bytes": 3724575,
-    "tracked_markdown_bytes": 1869702,
+    "tracked_bytes": 3725012,
+    "tracked_markdown_bytes": 1869715,
     "skill_count": 47,
     "router": {
       "bytes": 29220,
@@ -182,10 +182,10 @@
       "group": "tooling and development",
       "purpose": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
       "description": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
-      "bytes": 115588,
+      "bytes": 115593,
       "lines": 2268,
-      "words": 17457,
-      "sha256": "990ba30dbdf133f962fbbef56b8898633804c47e0fa3f9464e0c2e690e3a1665",
+      "words": 17452,
+      "sha256": "24d1c052c0fadd00a8b5f1dc42d8af87c51fb6078e17886363beaf3481f48214",
       "tokens": null,
       "references": [
         {
@@ -602,10 +602,10 @@
       "group": "forms and UI",
       "purpose": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
       "description": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
-      "bytes": 26805,
+      "bytes": 26813,
       "lines": 601,
       "words": 3796,
-      "sha256": "7c3de3bcefa3ddb77a5fbee0016e05d490bc9e2c6165965274509c0735b944c2",
+      "sha256": "0e786bd3f96d008d668cd56d6993ba8709c3d896713cc8e83a7f34d85e07dca6",
       "tokens": null,
       "references": [
         {

@@ -76,9 +76,9 @@ Engine".
 
 ### Reading budget
 
-Read this router plus the one or two sections your row names. Reading
-this file end to end is not required for any single task, and no task
-needs more than three of its sections.
+Start with this router and the sections your row names. Read additional
+sections when the task or a validation result requires them; reading the
+entire file is not normally necessary.
 
 There is nothing to remember across turns. If you lose context, re-enter
 at PHASE: ROUTE and read the row for the current task again. Do not try
