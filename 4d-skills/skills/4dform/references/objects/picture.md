@@ -160,4 +160,4 @@ Static pictures have **no data source** and no configurable event set of their o
 
 ## CLI Verification Note
 
-See `references/screenshot-rendering.md` for static template rendering rules, and `skills/4dcli/SKILL.md` for version requirements. `FORM SCREENSHOT` works in `tool4d` 21 R3+ and in the full 4D application.
+See `references/screenshot-rendering.md` for static template rendering rules, and `skills/4dcli/SKILL.md` for build requirements. `FORM SCREENSHOT` works in compatible `tool4d` and full 4D builds.

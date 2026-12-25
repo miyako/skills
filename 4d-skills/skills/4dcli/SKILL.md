@@ -221,7 +221,9 @@ the download endpoint. See "Obtaining tool4d", Step 1.
 ## Version Requirements
 
 `FORM SCREENSHOT` works in both `tool4d` and the full 4D application
-(`4D.app`), but requires **tool4d 21 R3 (build 100186) or later**.
+(`4D.app`). The recommended feature-release baseline is **tool4d 21 R3
+(build 100186) or later**; it has also been observed working on the separate
+21.2 LTS train (build 100694). Verify the target build and capture type.
 
 It also renders the form **offscreen**: on a host where no 4D window is
 composited on screen (app launched from a background shell, or the host
@@ -246,7 +248,7 @@ Earlier builds, including 21.1 LTS, had a bug that caused
 incorrect output for certain picture formats (SVG, WEBP), and failed to
 apply conditional form behavior such as dark-mode picture substitution.
 This was a bug, not a design limitation of `tool4d`. Until 21.1 LTS is
-confirmed to have the fix, use tool4d 21 R3 or later.
+confirmed to have the fix, use a verified build such as the ones above.
 
 `21 R3` is an **R-release**, not LTS. If you need to download it, see
 "Obtaining tool4d" below -- the two trains use different `branch` values

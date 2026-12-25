@@ -110,11 +110,12 @@ report that the second opinion could not be obtained.
 
 ### Headless Layout Check (no window)
 
-When no capture is possible -- `FORM SCREENSHOT` needs 4D 21 R3 or later, or
-the host is `tool4d` in CI -- a `--startup-method` run can still prove that
+When a capture is unavailable, a `--startup-method` run can still check that
 the `.4DForm` JSON and its object tree are loadable, and that the objects a
 form method dispatches on still exist. `FORM LOAD` parses the form and builds
-its objects; `FORM GET OBJECTS` then lists them:
+its objects; `FORM GET OBJECTS` then lists them. A compatible `tool4d` can
+also capture the static template in CI; see `4dcli` for build requirements
+and capture limitations.
 
 ```4d
 // run from a --startup-method method, with a local error handler installed

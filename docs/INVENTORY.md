@@ -6,14 +6,14 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 116 (1,590,384 bytes).
+Skills: 49. Skill reference files: 116 (1,590,424 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
 | [4daikit](../4d-skills/skills/4daikit/SKILL.md) | tooling and development | 8,078 | 163 | 1,027 | 1 | 16,779 |
 | [4dbugreport](../4d-skills/skills/4dbugreport/SKILL.md) | tooling and development | 10,780 | 198 | 1,621 | 2 | 8,925 |
 | [4dcatalog](../4d-skills/skills/4dcatalog/SKILL.md) | language and database development | 27,599 | 685 | 3,437 | 1 | 3,180 |
-| [4dcli](../4d-skills/skills/4dcli/SKILL.md) | tooling and development | 56,243 | 1,076 | 8,219 | 7 | 75,802 |
+| [4dcli](../4d-skills/skills/4dcli/SKILL.md) | tooling and development | 56,415 | 1,078 | 8,246 | 7 | 75,802 |
 | [4dcompile-errors](../4d-skills/skills/4dcompile-errors/SKILL.md) | tooling and development | 12,280 | 253 | 1,731 | 11 | 595,479 |
 | [4dcomponents](../4d-skills/skills/4dcomponents/SKILL.md) | project and artifact management | 4,249 | 90 | 536 | 0 | 0 |
 | [4dconversion](../4d-skills/skills/4dconversion/SKILL.md) | project and artifact management | 16,557 | 239 | 2,180 | 5 | 32,061 |
@@ -22,7 +22,7 @@ Skills: 49. Skill reference files: 116 (1,590,384 bytes).
 | [4dembeddings](../4d-skills/skills/4dembeddings/SKILL.md) | tooling and development | 7,238 | 142 | 1,035 | 0 | 0 |
 | [4denablebutton](../4d-skills/skills/4denablebutton/SKILL.md) | tooling and development | 4,945 | 97 | 648 | 0 | 0 |
 | [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 20,264 | 365 | 2,940 | 1 | 7,900 |
-| [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 22,281 | 470 | 3,066 | 38 | 467,751 |
+| [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 22,281 | 470 | 3,066 | 38 | 467,791 |
 | [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,840 | 285 | 2,178 | 1 | 6,973 |
 | [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 10,498 | 220 | 1,493 | 1 | 5,354 |
 | [4dlang](../4d-skills/skills/4dlang/SKILL.md) | language and database development | 15,557 | 313 | 2,067 | 2 | 108,208 |
