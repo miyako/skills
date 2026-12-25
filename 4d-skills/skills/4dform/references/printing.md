@@ -47,9 +47,9 @@ form returns 0, and so did a complete, data-bearing PDF on 21 R5 tool4d
   `Print form` and with `PRINT RECORD`, even when the plug-in asks 4D for more
   height. Make the object high enough for its content.
 - On Windows a plug-in area can print blank with the default printing layer
-  ([4D knowledge base](https://kb.4d.com/assetid=78818)). Call
-  `SET PRINT OPTION(Legacy printing layer option; 1)` before
-  `OPEN PRINTING JOB`.
+  ([4D knowledge base](https://kb.4d.com/assetid=78818)). For an affected
+  setup, evaluate `SET PRINT OPTION(Legacy printing layer option; 1)`
+  before `OPEN PRINTING JOB` and verify the resulting output.
 
 **But keep the form shorter than the paper.** The print engine does not print
 into the full `MediaBox`: it offsets the form from the page top (measured
@@ -61,18 +61,19 @@ records printed as 13 pages, 6 of them blank, with no error. Resizing the
 form to 760 pt (`markerBody: 760`, bottom object ~80 pt above the page
 bottom) printed the same data as 7 pages with the footer rule on page 1.
 Size a one-record-per-page printer form to fit inside the printable area,
-not the paper, and count the output pages: more pages than records is the
-tell.
+not the paper, and count the output pages: unexpected extra pages warrant
+investigation.
 
-**The horizontal margins clip too.** The same 18 pt margins apply on the
-left and right: with `PRINT FORM` the whole form is shifted by the margins
+**The horizontal margins clip too.** In that observed setup, 18 pt margins
+applied on the left and right: with `PRINT FORM` the whole form was shifted by the margins
 and clipped to the printable window, so a form sized to the full A4 width
 (595 pt) only prints inside x ∈ [18, 577] -- the PDF page is still 595 pt
 wide, but a clip rectangle `18 … 577 … W n` in the content stream cuts
 everything beyond, with no error. A QR box at x 480-600 "printed" as a
 QR truncated on the right even though the embedded image was complete
 (verified by decoding the image out of the PDF); the visible page render
-would not scan. Keep right-edge objects inside x ≤ 577, then confirm by
+would not scan. In that case the right-edge boundary was x ≤ 577; measure
+the printable area for the actual paper, printer and platform. Confirm by
 decoding/scanning the *rendered* page -- an intact embedded image says
 nothing about what the print clip leaves visible.
 

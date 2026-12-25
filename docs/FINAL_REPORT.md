@@ -272,6 +272,8 @@ validation; no new renderer or live 4D run was performed.
 Additional form-reference review puts preview output in fresh private
 directories, protects existing form appearance and owned processes, and
 marks image-density checks and indirect button probes as limited evidence.
+Printing guidance now scopes measured margins and legacy-layer advice to
+the affected setup; no new printing test was run.
 It preserves scoped printer observations and explains that timer queues
 mutate their input collection. These are documentation changes, not new
 runtime tests; the PowerShell example was not executed locally.
