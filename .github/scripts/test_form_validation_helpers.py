@@ -166,6 +166,19 @@ class FormValidationHelpersTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 1, result.stderr)
                 self.assertIn(invalid_key, result.stdout)
 
+    def test_documented_rules_checks_same_named_objects_on_all_pages(self):
+        for missing_first in (True, False):
+            pages = [
+                {"objects": {"field": {"type": "input"}}},
+                {"objects": {"field": {"type": "input", "multiline": "automatic"}}},
+            ]
+            if not missing_first:
+                pages.reverse()
+            self.write_form({"menuBar": "Main", "pages": pages})
+            result = self.run_helper("check_documented_rules.py", self.form)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("input without", result.stdout)
+
     @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
     def test_documented_commands_run_from_consumer_root(self):
         (self.root / ".agents").symlink_to(ROOT / "4d-skills", target_is_directory=True)

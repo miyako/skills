@@ -27,11 +27,9 @@ def load_format_patterns():
 
 
 def objects(form):
-    out = {}
     for page in form.get("pages", []):
         if isinstance(page, dict):
-            out.update(page.get("objects", {}))
-    return out
+            yield from page.get("objects", {}).items()
 
 
 def check(form_dir, format_patterns=None):
@@ -47,7 +45,7 @@ def check(form_dir, format_patterns=None):
     if "menuBar" not in form:
         warnings.append(f"{form_path}: no associated menuBar (edit actions rely on it "
                         "when the window is frontmost -- input.md, Associated menu bar)")
-    for name, o in objs.items():
+    for name, o in objs:
         t = o.get("type")
         if t == "input" and "multiline" not in o:
             problems.append(f"{form_path}: {name}: input without \"multiline\" "
