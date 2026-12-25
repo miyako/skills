@@ -16,7 +16,7 @@ description: >
 > do not use this skill.
 
 1. Re-read `glossary.md` (the user may have edited it). Update or add the row: `| English | <tgt> | Notes |`.
-2. If the user asked only to commit the glossary, commit it alone first.
+2. If the user asked to commit the glossary, stage only the intended changes.
 3. Find the occurrences of the old term:
    ```sh
    grep -n "<old>" src/<tgt>.md figures/*.<tgt>.txt
@@ -25,6 +25,8 @@ description: >
    観光地名. Report the counts per file to the user.
 4. Replace only after confirmation. Respect the context: don't change code blocks, inline code or quoted UI strings
    that must match the demo. Show any ambiguous cases to the user instead of replacing them.
-5. If figure labels changed: `make figures`, then `make review FIGS="…"` for the affected figures (labels may now
-   be longer).
-6. Run `make`, then commit: "Glossary: <old> → <new>".
+5. If figure labels changed: preserve existing generated artifacts first,
+   inspect the targets' output paths, then run `make figures` and
+   `make review FIGS="…"` for the affected figures (labels may now be longer).
+6. Run `make`. If the user requested a commit, include only the intended
+   changes, for example "Glossary: <old> → <new>".

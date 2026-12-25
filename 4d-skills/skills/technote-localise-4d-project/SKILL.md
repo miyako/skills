@@ -50,8 +50,11 @@ UI language, and whether to track `Settings/` in git.
 
 ## 2. Verify headlessly with `tools/tool4d.py` (when available)
 
-The template ships `tools/tool4d.py`, which runs tool4d on a **temporary
-copy** of the project, never on the repository:
+The template's `tools/tool4d.py` is intended to run tool4d on a temporary
+copy of the project. Inspect the target repository's actual script and
+output paths before running it; a project copy is not a sandbox and code can
+still access external files or services. Run only reviewed and authorized
+tests on appropriate data:
 
 ```sh
 python tools/tool4d.py demo/<Name> --compile           # full compile: expect success true, no errors
@@ -68,11 +71,11 @@ python tools/tool4d.py demo/<Name> test.4dm [--data]   # run a custom test metho
   and a data import with `--data` (check counts and that new fields are
   filled).
 * When tool4d is not available (e.g. the cloud agent), say clearly that the
-  4D code was not compiled. Forms cannot be shown headlessly: ask the user to
-  open the project in 4D and check the window flow, label fit (Japanese
-  labels can be longer or shorter) and list box columns.
+  4D code was not compiled. Headless previews and captures can help inspect
+  layout, but do not prove real window flow or event behavior; use the
+  appropriate `4dform` and `4dcli` checks and report what was not tested.
 
-## 3. Commit
+## 3. Commit when requested
 
 Commit each concern separately -- XLIFF, attributes, startup UX, data -- with
 messages that explain the user-visible effect.

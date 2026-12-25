@@ -24,10 +24,13 @@ including the separate **Follow 4D version** rule.
    - `make check` passes and `make` builds.
    - `git status` is clean (`make demo-zip` archives **committed** files only: `git archive HEAD:demo/<Name>`).
    - Uncommitted changes: list them and ask whether to commit them or leave them out. Deletions count too.
-2. **README:** if `README.md` is still the template's usage guide, replace it with
-   `.github/templates/README.technote.md`. Fill in every `{{PLACEHOLDER}}` from real data and delete the template
-   comments. `{{RELEASE_URL}}` is `https://github.com/<owner>/<repo>/releases/tag/<tag>`, or use
-   `releases/latest/download/<file>` links. Commit it with the release preparation.
+2. **README:** if `README.md` is still the template's usage guide, review the
+   proposed replacement from `.github/templates/README.technote.md` before
+   changing it; preserve any existing content that is still needed. Fill in
+   every `{{PLACEHOLDER}}` from real data and remove template comments.
+   `{{RELEASE_URL}}` is `https://github.com/<owner>/<repo>/releases/tag/<tag>`,
+   or use `releases/latest/download/<file>` links. Commit only authorized
+   release-preparation changes.
 3. **Merge first** if the work is on a branch: push it, open a PR (use the PR tool if available, otherwise
    `gh pr create`), and merge it once the user agrees. Releases are tagged on the default branch.
 4. **Confirm with the user (checkpoint):**
@@ -36,9 +39,13 @@ including the separate **Follow 4D version** rule.
    - the release title (e.g. the translated document title)
    - the notes: a short description in the target language and/or English, plus what is included
    - the assets: `build/<stem>_<tgt>.pdf` and `build/<Name>.zip` for each project in `demo/`
-5. **Build from a tree identical to the default branch.** Check out or pull it, then:
+5. **Build from a clean isolated copy of the exact authorized release commit.**
+   Before running the targets, inspect their effects and ensure required tools
+   are available. Preserve existing build outputs and independently back up
+   irreplaceable results outside disposable worktrees; do not run `make clean`
+   against the user's working tree. In the fresh copy:
    ```sh
-   make clean && make release-assets
+   make release-assets
    ```
    Check the PDF's page count and the zip's contents (`unzip -l`): no `Data/`, `DerivedData/` or
    `userPreferences.*`.
@@ -55,4 +62,6 @@ including the separate **Follow 4D version** rule.
    In the cloud agent, without permission to create releases: push the tag only if allowed, otherwise ask the user
    to push it. The matching tag trigger or manual dispatch then builds the assets on Linux and attaches them. Tell the user that
    the Linux fonts differ from a macOS build.
-7. Report the release URL and the asset sizes. Delete temporary files (e.g. `notes.md`).
+7. Report the release URL and the asset sizes. Remove only temporary files
+   created by this task after preserving needed evidence; do not delete a
+   pre-existing `notes.md`.
