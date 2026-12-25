@@ -6,8 +6,8 @@ description: >
   build number), description, steps to reproduce, expected and actual
   results, notes, workaround and what was not tested, plus a ready-to-test
   standalone reproduction project. Covers isolating the real trigger with
-  variants and controls, running the repro headless on every installed 4D
-  build with run_repro.py, capturing the environment without personal data,
+  variants and controls, running the repro headless on selected installed 4D
+  builds with run_repro.py, capturing environment facts for privacy review,
   and packaging. Use when 4D (the language, ORDA, SQL, a command, the
   compiler, a form) behaves differently from its documentation and the user
   wants to report it.
@@ -30,18 +30,19 @@ assumed.
 
 ## Procedure
 
-1. **Confirm it is 4D.** Reproduce the problem without the project's
-   components, plugins, external tools and network services. If it disappears,
-   it is not yet a 4D bug.
+1. **Isolate the trigger.** Try reproducing without the project's components,
+   plugins, external tools and network services. If the behavior disappears,
+   report the dependency or interaction rather than asserting a 4D defect.
 2. **Build a minimal reproduction** from
    [`assets/repro-template/`](assets/repro-template) (see
    [Reproduction project](#reproduction-project)).
 3. **Isolate the trigger** with variants and controls (see
-   [Isolating the trigger](#isolating-the-trigger)). Do not write the report
-   until the matrix supports one condition.
-4. **Run it on every installed 4D build** with
-   [`scripts/run_repro.py`](scripts/run_repro.py). It records the environment
-   and packages the zip.
+   [Isolating the trigger](#isolating-the-trigger)). If the matrix does not
+   establish one condition, preserve the observations and state the ambiguity.
+4. **Run authorized available 4D builds** with
+   [`scripts/run_repro.py`](scripts/run_repro.py). Review the repro code before
+   execution: an isolated project copy is not a sandbox and code can still
+   access external files or services. Record builds not run.
 5. **Write the report** from
    [`references/report-template.md`](references/report-template.md). Fill in
    every section; write "not tested" rather than leaving one out.
@@ -90,9 +91,12 @@ Capture it; do not type it from memory.
 
 ## Reproduction project
 
-* **Standalone.** No components, plugins, external tools, network services or
-  data from the original project. Recreate only the tables, fields, indexes
-  and relations the cases need, in `catalog.4DCatalog`.
+* **Standalone where possible.** Avoid components, plugins, external tools,
+  network services and data from the original project. Recreate only the
+  tables, fields, indexes and relations the cases need, in `catalog.4DCatalog`.
+  If a dependency is essential to reproduce the interaction, identify and
+  minimize it, obtain authorization before using or sharing it, and record
+  any part that cannot be reproduced or packaged safely.
 * **`Project/Sources/dependencies.json` must exist**
   (`{"version":2100,"dependencies":{}}`): without it headless 4D can stop at the
   component import dialog and never run the startup method.
@@ -123,13 +127,16 @@ condition sends 4D to the wrong code. Before writing:
   relation field", test a relation field *without* an index and an indexed
   field *without* a relation. A control that differs in two ways proves
   nothing.
-* **Run each case through every entry point that could share the code**:
+* **Compare relevant entry points where available and authorized**:
   ORDA `query()`, classic `QUERY`, `QUERY BY FORMULA`, `QUERY BY SQL`,
-  `SQL EXECUTE`, the SQL server, REST. Agreement between entry points points
-  at the shared engine; disagreement narrows it.
+  `SQL EXECUTE`, the SQL server, REST. Use isolated test resources and do
+  not enable or contact services without authorization. Agreement between
+  entry points is evidence consistent with shared behavior; disagreement
+  narrows it. Record entry points not tested.
 * **Check the inverse operation** (`NOT IN` for `IN`, `#` for `=`, descending
   for ascending): a mirror-image wrong result is a strong clue.
-* **Run on every installed 4D build**, LTS and feature release.
+* **Run authorized available 4D builds**, LTS and feature release; list
+  unavailable or untested builds.
 * **Report the narrowest condition the matrix supports**, with the table that
   supports it.
 
@@ -144,29 +151,47 @@ condition sends 4D to the wrong code. Before writing:
 
 ## Packaging
 
-`run_repro.py` zips the project folder without `DerivedData`, data files,
-logs and `userPreferences.*` (its folder name carries the OS user name), plus
-`environment.md`, one `results-<build>.tsv` per 4D build and the report:
+`run_repro.py` copies the project into a private temporary directory and runs
+each build on a fresh copy. It requires a **new output directory outside the
+project** and never overwrites an existing output directory. It packages the
+unmodified copied project without known data, logs, Git metadata and
+`userPreferences.*`, plus `environment.md`, one `results-run-<number>.tsv`
+per successful run and the optional report:
 
 ```sh
-python3 skills/4dbugreport/scripts/run_repro.py \
+SKILLSET=".agents"
+OUTPUT="$PWD/Repro-output"
+python3 "$SKILLSET/skills/4dbugreport/scripts/run_repro.py" \
   --project Repro/Project/Repro.4DProject \
+  --out "$OUTPUT" \
   --app "/Applications/4D 21.2/4D.app/Contents/MacOS/4D" \
   --app "/Applications/4D 21 R5/4D.app/Contents/MacOS/4D" \
   --report BUG-REPORT.md
 ```
 
 Without `--app` it runs every 4D found under `/Applications/4D*` (macOS) or
-`%ProgramFiles%\4D\*` (Windows). A run that times out usually means a dialog
-(missing `dependencies.json`) or a `Repro` that does not reach `QUIT 4D`.
-Open the zip and check its file list before handing it over.
+`%ProgramFiles%\4D\*` (Windows); specify `--app` unless every discovered build
+is authorized. The default output directory is a new sibling named
+`<project>-repro-output`. A timeout may indicate a dialog, hang or missing
+`QUIT 4D`; the runner reports failures and saves available diagnostics
+locally, outside the zip. It rejects symlinks in copied project content and
+requires the template's stdout markers, `4D` version line, tab-separated
+header and case rows, and consistent nonzero case counts. Case values must
+not contain newlines. A completed run can report wrong cases; it does not
+validate the case logic.
+
+Excluding known files is **not sanitization**: project source, report,
+environment and results may still contain personal or confidential data.
+Inspect every packaged file and all result content before sharing; do not
+include secrets or personal data. Preserve any irreplaceable results in a
+verified independent location outside disposable worktrees.
 
 ## Checklist
 
-* [ ] Reproduced without components, plugins and external services
-* [ ] Minimal standalone project with `dependencies.json`, seeded data, one `Repro`
+* [ ] Isolation attempts and any required components, plugins or services recorded
+* [ ] Minimal project with `dependencies.json`, seeded data, one `Repro`, and any essential dependencies documented
 * [ ] Every suspected cause has a control; the trigger is the narrowest supported condition
-* [ ] Every relevant entry point and every installed 4D build run
+* [ ] Relevant entry points and authorized available builds run; omissions recorded
 * [ ] Environment captured: OS version and build, architecture, 4D version and build, mode
 * [ ] No personal data in the report, results or zip
 * [ ] All template sections filled; "not tested" listed

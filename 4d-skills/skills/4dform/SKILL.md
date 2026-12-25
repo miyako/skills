@@ -70,13 +70,15 @@ Read the route table below. Name the reference file(s) the task needs.
 Do not open them yet. Do not list directories to "understand the
 structure" -- the structure is fixed and is given in this file.
 
-### PHASE: READ (hard cap)
+### PHASE: READ
 
-Read each selected file **exactly once**. Then stop reading.
+Read the selected references as needed to do the task accurately. Revisit
+them when a question, validation result, or lost context requires it.
 
 The reading budget for a whole task is:
 
-* `references/form-concepts.md` -- once, for any form work
+* `references/form-concepts.md` -- for form structure and concepts
+* `references/starting-skeleton.md` -- for a new form or form-method and window patterns
 * one file from `references/objects/` per object type in the task
 * `references/objects/input-interaction.md` -- for input context menus,
   passwords, styled text, system pickers, or drag and drop; also for the
@@ -100,8 +102,10 @@ at PHASE: ROUTE and read the references the current work needs.
 
 ### PHASE: BUILD
 
-Create the files. Start from the skeleton below rather than from an empty
-buffer:
+Inspect the existing form and methods before writing. For a new form, use
+the skeleton below; for an existing form, preserve its structure and make
+the smallest necessary changes. Never overwrite a differing existing file
+with the skeleton.
 
 ```
 Project/Sources/Forms/<FormName>/form.4DForm
@@ -121,183 +125,26 @@ re-reading a `form.4DForm` you are editing, re-listing `ObjectMethods/`
 during the done-gate, and reading back a file you just wrote are all
 normal and expected.
 
-While researching, any of these means **stop researching and start
-building**:
-
-* You are about to read a file under `references/` that you have already
-  read.
-* You are about to list a directory in order to decide what to read next,
-  having already listed it.
-* You are about to list a directory "to understand the structure".
-* Three consecutive reference reads or exploratory listings have happened
-  with no file write between them, unless the task needs the next selected
-  reference before building.
-* Your last message began with "Let me look at", "Let me examine", or any
-  other phrase that describes looking rather than doing.
-
-The recovery is always the same: go to PHASE: BUILD, write the skeleton to
-disk, and fill it in from there.
+Avoid repetitive exploration that does not answer a task-specific question.
+Return to the route table when stuck; read again or inspect the actual
+project when needed. Do not start writing an artifact until its requirements
+and existing state are understood.
 
 ## Starting Skeleton
 
-**START FROM THIS -- fill in the objects.** Write it to
-`Project/Sources/Forms/<FormName>/form.4DForm`, then add objects to
-`pages[1].objects`.
-
-```json
-{
-  "$4d": {
-    "version": "1",
-    "kind": "form"
-  },
-  "windowSizingX": "variable",
-  "windowSizingY": "variable",
-  "windowMinWidth": 0,
-  "windowMinHeight": 0,
-  "windowMaxWidth": 32767,
-  "windowMaxHeight": 32767,
-  "rightMargin": 20,
-  "bottomMargin": 20,
-  "events": ["onLoad", "onUnload"],
-  "windowTitle": "window title",
-  "destination": "detailScreen",
-  "method": "method.4dm",
-  "pages": [
-    { "objects": {} },
-    {
-      "objects": {
-        "myButton": {
-          "type": "button",
-          "left": 20,
-          "top": 20,
-          "width": 100,
-          "height": 24,
-          "text": "OK",
-          "method": "ObjectMethods/myButton.4dm",
-          "events": ["onClick"]
-        }
-      }
-    }
-  ]
-}
-```
-
-Each of these is a real failure if omitted:
-
-* `pages` needs at least two entries. Index 0 is always visible; index 1
-  is the first real page.
-* `top` and `left` are required on every object.
-* `"method": "method.4dm"` is what binds the form method. Creating the
-  file at the conventional path is not enough -- without this property
-  `On Load` never fires and the code is silently dead.
-* `"method": "ObjectMethods/<Object>.4dm"` is what binds an object method,
-  and `"events"` is what lets it receive anything.
+For a new form, adapt the [starting skeleton](references/starting-skeleton.md#starting-skeleton); never replace an existing form with it. Bind form and object methods explicitly, include their events, and give every object `top` and `left`.
 
 ### The form method
 
-The form method is not an ordinary project method: **it receives no
-parameters.** Data reaches it as `Form`, which `DIALOG` sets from its second
-argument (`DIALOG("Form"; $data; *)`). A `#DECLARE($params : Object)` at the
-top of a form method is therefore wrong. Interpreted, and under `validate` /
-`check-syntax`, it is silent: `$params` is always `Null`, so a
-`$params.seed`-style handoff does nothing and reports nothing. `Compile
-project` rejects it (tool4d 21.2 LTS and 21 R4) with two errors on the
-`#DECLARE` line, `Too many parameters have been passed to this method.` and
-`The parameter $1 has not been explicitly declared.`, reported with
-`code.type` `formMethod`. Delete the `#DECLARE`; read the key off `Form`
-instead:
-
-```4d
-: (FORM Event.code=On Load)
-	If (Value type(Form.seed)=Is object)
-		$scene.seed(Form; Form.seed)
-	End if
-```
-
-This differs from the start method, which is a real project method that
-`CALL WORKER`/`New process` calls with a parameter -- see the `4dstartup`
-skill.
-
-Two related facts, both measured on 21.2 LTS (build 100694):
-
-* `Form` is **read-only outside a form context**. In a startup method with
-  no form loaded, reading `Form` works (it is an object, `Value type` 38),
-  but any property assignment (`Form.x:=...`) raises
-  `[-10701] Undefined Object`. Headless test code that drives forms must
-  keep form-bound state in local variables.
-* An entity rejects arbitrary property assignment with
-  `[-10729] Unknown member method`, so handoff data that carries an entity
-  plus scalars must be a wrapper: `New object("machine"; $entity)` -- the
-  detail form then reads `Form.machine.name`.
+Form methods receive no parameters; use `Form` for the data passed to `DIALOG` instead of `#DECLARE`. Read [form-method context and examples](references/starting-skeleton.md#the-form-method).
 
 ### One modal window at a time
 
-A reliable desktop flow is:
-
-```4d
-Open form window("Main"; Plain form window)
-SET WINDOW RECT(76; 70; 1436; 790)
-DIALOG("Main"; {}; *)
-```
-
-* `DIALOG`'s `*` makes the call **non-blocking**: the form stays on screen and
-  the method continues (`skills/4dstartup/SKILL.md`, `DIALOG(form; data; *)`
-  row). Without `*`, `DIALOG` blocks until the form is accepted or cancelled.
-* Do **not** pass `*` to `Open form window`. There it means "save the current
-  position and size", so a remembered rectangle can reopen partly off-screen
-  and override the `SET WINDOW RECT` you just wrote. Call `SET WINDOW RECT`
-  every time and leave `Open form window` unstarred.
-* Opening a blocking (`*`-less) `DIALOG` from an object method of an
-  already-open dialog **stacks** the second modal on the first. Closing or
-  raising the first later makes the second appear behind it -- the classic
-  "the button opened a window behind the dialog" report. Pick one of these
-  instead of stacking:
-  * swap content **in place** in the existing form (hide the list box and show
-    a preview, then restore it). This avoids a second window and keeps the
-    selection state;
-  * close the parent before opening the child, then reopen the parent on
-    return (pass the selection back as a parameter);
-  * make the child **non-blocking** (`Open form window` + `DIALOG(form; data; *)`),
-    with a `WINDOW LIST` singleton guard so repeated clicks do not create
-    duplicates. It closes itself on `ACCEPT` / `CANCEL` run from its own form
-    code, with no `CLOSE WINDOW` (`skills/4dlang/references/pitfalls.md`,
-    `CANCEL DIALOG` row).
-* Use a modal only when the caller must wait for a result. A help/reference
-  window, or a non-blocking inspector, does not need one.
-* A refresh button must only reload `Form` / data sources. It must never open
-  a dialog -- a stray modal here is easily mistaken for the refresh itself
-  hanging or opening behind the form.
+Select blocking or non-blocking dialogs for the intended workflow; avoid unintended stacked modals. See [window patterns](references/starting-skeleton.md#one-modal-window-at-a-time).
 
 ### Resizable list forms
 
-For a list-based form, fix the width and let the height vary when the columns
-already fill the width:
-
-```json
-"windowSizingX": "fixed",
-"windowSizingY": "variable",
-"windowMinWidth": 1360,
-"windowMinHeight": 680,
-"windowMaxWidth": 1360,
-"windowMaxHeight": 32767,
-"rightMargin": 0,
-"bottomMargin": 0
-```
-
-* Give the list box `"sizingY": "grow"` and give footer lines, status labels and
-  bottom buttons `"sizingY": "move"` (and `"sizingX": "grow"` only for
-  full-width rules). Objects anchored at the top keep their size.
-* Compute the initial list height as `formHeight - listTop - footerHeight`;
-  reserve the footer's height in `windowMinHeight`. At the minimum size every
-  bottom object must still end above `windowMinHeight - bottomMargin`.
-* Keep the default content height inside the usable work area. On a
-  1512x982 display the visible frame is about 948px, so a 720px content form
-  plus a 28px title bar fits; 860px does not. `Screen height` is not the work
-  area (headless 21.2 LTS returned 993 for that display), so do not size
-  solely from it.
-* Verify by resizing the real window (Accessibility `set size`) to the minimum
-  and to a taller size and checking that no button/footer overlaps the list.
-  A form canvas capture keeps the old size and will not show this bug.
+Treat example dimensions as task-specific, and verify geometry on an authorized test window when possible. See [resizable list forms](references/starting-skeleton.md#resizable-list-forms).
 
 ## Route Table
 
@@ -307,6 +154,7 @@ Follow the cross-skill routes when the task also involves code or runtime work.
 | Task involves | Open |
 |---|---|
 | Form structure: pages, events, window sizing, entry order, form class, data sources, fonts | `references/form-concepts.md` |
+| Optional semantic Form-schema queries or deterministic geometry calculations | [4dref provisioning](../4dtools/references/tool-provisioning.md#4dref); does not replace `boon` schema validation or a 4D runtime check |
 | Icons, icon states, picture paths and appearance variants | `references/form-icons.md` |
 | Form method or object method: file placement, bindings and events | [Starting Skeleton](#starting-skeleton), [The form method](#the-form-method), and [Definition of Done](#definition-of-done); for project method attributes use [4dmethods](../4dmethods/SKILL.md) |
 | 4D syntax or API used by a form or object method | [4dlang](../4dlang/SKILL.md); then validate changed code with [4dlsp](../4dlsp/SKILL.md) |
@@ -351,22 +199,29 @@ Follow the cross-skill routes when the task also involves code or runtime work.
 If a task spans several objects, open the files for exactly those objects.
 Do not open unrelated files "just in case".
 
-Each reference file carries `object`, `json_type`, `keywords`, and
-`summary` front matter. Skim that to confirm relevance; it is not a
-substitute for reading the body of the file you selected.
+References generally carry `object`, `keywords`, and `summary` front
+matter; many also include `json_type`. Skim the available metadata to
+confirm relevance; it is not a substitute for reading the selected body.
 
 ## Definition of Done
 
-A form task is complete when all three hold. Report each explicitly.
+A form task is complete when the five required checks below pass. Report
+each explicitly; the sixth is an additional runtime check when available.
 
-1. **Schema validation passes** for every `.4DForm` written or modified:
+1. **Schema validation passes** for every `.4DForm` written or modified.
+   From the consumer repository root, set `SKILLSET` to the actual skillset
+   directory and `FORM` to the form being checked:
 
    ```sh
-   tools/4dform/boon schemas/4dform/formsSchema.json <form.4DForm>
+   SKILLSET=".agents"
+   FORM="Project/Sources/Forms/<FormName>/form.4DForm"
+   tools/4dform/boon "$SKILLSET/schemas/4dform/formsSchema.json" "$FORM"
    ```
 
 2. **`.4dm` validation reports no errors** for every form method and
-   object method written or modified (exit code `0`):
+   object method written or modified. Inspect the diagnostics and command
+   outcome: an exit code of `0` alone can still accompany errors. Follow
+   [4dlsp](../4dlsp/SKILL.md#exit-codes) for interpretation:
 
    ```sh
    tools/4dlsp/tool4d-lsp-stdio validate --workspace Project/ <each .4dm>
@@ -375,10 +230,13 @@ A form task is complete when all three hold. Report each explicitly.
 3. **Every `ObjectMethods/*.4dm` is referenced by a `"method"` property**
    in the form JSON, and the object also declares the `"events"` it needs.
 
-Run step 3 with the bundled script (stdlib only, exit code `1` on a problem):
+Run step 3 from the consumer repository root with the bundled script
+(stdlib only; exit `1` for findings, `2` for an invalid or empty input).
+Set `SKILLSET` to the actual skillset root:
 
 ```sh
-python3 skills/4dform/scripts/check_object_methods.py Project/Sources/Forms
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dform/scripts/check_object_methods.py" Project/Sources/Forms
 ```
 
 It reports every `ObjectMethods/*.4dm` that no object references, every
@@ -394,8 +252,11 @@ Only a GUI click or this check does.
    from memory:
 
 ```sh
-python3 skills/4dform/scripts/check_documented_rules.py Project/Sources/Forms
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dform/scripts/check_documented_rules.py" Project/Sources/Forms
 ```
+
+The documented-rules helper also exits `2` for an invalid or empty input.
 
 Every rule this script checks is written in the object references -- and
 every one of them was still violated in a real port (an entity-selection
@@ -410,7 +271,7 @@ script.
 **A fifth gate catches the recurring silent layout/property mistakes** --
 the ones whose rules are already documented but that keep being re-authored
 anyway because nothing fails at write time. `form_audit.py` reads the form
-JSON only (stdlib, exit `1` on a finding) and reports:
+JSON only (stdlib; exit `1` on a finding, `2` for invalid input) and reports:
 
 * single-line inputs without an explicit `"multiline": "no"` (the
   `"automatic"` default accepts Return and wraps -- `objects/input.md`);
@@ -427,7 +288,8 @@ JSON only (stdlib, exit `1` on a finding) and reports:
   neither has one the check is skipped and a `NOTE:` line says so.
 
 ```sh
-python3 skills/4dform/scripts/form_audit.py Project/Sources/Forms/*/form.4DForm \
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dform/scripts/form_audit.py" Project/Sources/Forms/*/form.4DForm \
   --project .
 ```
 
@@ -449,8 +311,8 @@ GUI run.
 
 The two validators are not interchangeable. Schema validation gates the
 artifact; `.4dm` validation gates the code. Both must pass and neither is
-sufficient alone. `jq empty` is not schema validation and does not count
-toward any of the three.
+sufficient alone. `jq empty` is not schema validation and does not replace
+any of the five required checks.
 
 ### What the done-gate cannot catch
 
@@ -476,6 +338,11 @@ drop property's JSON name is `dropping` (`"none"` by default, `"custom"`,
 Do not add `additionalProperties: false` to the schema to close this gap.
 `AGENTS.md` forbids modifying a schema to change what passes, and the
 permissiveness here is intentional.
+
+The current schema also does not constrain the root JSON type: for example,
+Draft 4 validation alone accepts `null`. Confirm the root is an object and
+use a runtime form load when available; do not treat schema success as proof
+that 4D can load the form.
 
 ## Schema
 
@@ -513,19 +380,53 @@ A successful JSON parse alone must not be reported as successful 4D Form
 validation.
 
 Use `boon` for JSON Schema validation, via its provisioned path (see Tool
-Dependencies below):
+Dependencies below). From the consumer repository root, set `SKILLSET` to
+the actual skillset directory and `FORM` to the form path:
 
-```
-tools/4dform/boon schemas/4dform/formsSchema.json <file>
+```sh
+SKILLSET=".agents"
+FORM="Project/Sources/Forms/<FormName>/form.4DForm"
+tools/4dform/boon "$SKILLSET/schemas/4dform/formsSchema.json" "$FORM"
 ```
 
 Do not assume that `jq` alone performs JSON Schema validation.
+
+If `boon` is unavailable and Python's `jsonschema` is already installed,
+the Draft 4 validator is a local fallback for this schema:
+
+```sh
+SKILLSET=".agents"
+FORM="Project/Sources/Forms/Example/form.4DForm"
+python3 - "$SKILLSET/schemas/4dform/formsSchema.json" "$FORM" <<'PY'
+import json
+import sys
+from jsonschema import Draft4Validator
+
+with open(sys.argv[1], encoding="utf-8-sig") as source:
+    schema = json.load(source)
+with open(sys.argv[2], encoding="utf-8-sig") as source:
+    form = json.load(source)
+if not isinstance(form, dict):
+    sys.exit("form root must be a JSON object")
+Draft4Validator.check_schema(schema)
+Draft4Validator(schema).validate(form)
+PY
+```
+
+Set both paths for the actual project. The example also checks the root
+type. Report which validator ran; this is not a `boon` or runtime check.
+If neither validator is available, report the schema check as unavailable.
 
 `boon` reports a mismatch for every `oneOf` branch of a failing object, so
 one real error can print many lines. Filter on the instance path to find
 it. Before calling an error a defect, validate the unmodified form too: if
 4D itself wrote the failing value, suspect a schema gap and fix the schema
 with evidence from the 4D docs (`borderStyle: "custom"` was such a gap).
+
+For optional semantic property/object queries or deterministic declared
+geometry calculations, see [4dref](../4dtools/references/tool-provisioning.md#4dref).
+Its embedded Form schema is a dated release snapshot; it does not replace
+this canonical schema, the `boon` check, or a 4D runtime acceptance test.
 
 ## Modification
 
@@ -539,12 +440,15 @@ When modifying a `.4DForm`:
 * Avoid unrelated formatting changes.
 * Do not introduce properties based solely on assumptions about 4D.
 
-For scripted edits, Python round-trips a `.4DForm` byte-identically
-(verified on 4D 21 R5 forms): `json.load`, then write
-`json.dumps(obj, indent="\t", ensure_ascii=False)` and add a trailing
-newline only if the original had one. Some 4D-written forms start with a
-UTF-8 BOM: read with `utf-8-sig` and write the BOM back if it was there. Diff an unmodified round-trip first;
-any change there is the script's, not yours.
+For scripted edits, byte-identical round-tripping was observed on 4D 21 R5
+forms using `json.load` and `json.dumps(obj, indent="\t", ensure_ascii=False)`,
+preserving a trailing newline only if the original had one. This is not a
+guarantee for other forms: whitespace, line endings, duplicate keys and
+other details can change. Some 4D-written forms start with a UTF-8 BOM:
+read with `utf-8-sig` and preserve the BOM if present. Compare an
+unmodified round-trip with the original first; if it differs, do not
+silently rewrite the file. Use a smaller edit that preserves unrelated
+content, and review the resulting diff.
 
 After modification, validate the resulting file against the 4D Form schema.
 
@@ -571,13 +475,14 @@ If a Form fails schema validation, determine whether:
 * the wrong version of the schema is being used; or
 * the schema does not describe the artifact correctly.
 
-Do not "fix" validation failures by weakening or modifying the schema.
+Do not weaken the schema just to make an invalid form pass. Correct a
+verified schema gap separately using version-specific evidence and tests.
 
 ## Tool Dependencies
 
-This skill requires `boon` for JSON Schema validation, and `fourdform`
-only when a standalone PNG preview is requested. Do not provision the
-renderer for validation-only tasks.
+Use `boon` for JSON Schema validation, or the documented local Draft 4
+fallback when `boon` is unavailable. `fourdform` is needed only for a
+standalone PNG preview; do not provision it for validation-only tasks.
 
 Prefer `tools/4dform/boon` over any system-installed boon. Before validating,
 check whether it has been provisioned:
@@ -587,10 +492,11 @@ test -x tools/4dform/boon
 ```
 
 If `tools/4dform/boon` does not exist, follow the download procedure in
-`skills/4dtools/SKILL.md` to provision it.
+`skills/4dtools/SKILL.md` when appropriate, or use the installed local
+fallback above.
 
-Use `tools/4dform/boon` (or `tools\4dform\boon.exe` on Windows) in all validation
-commands (as in "Validation" above) -- do not use a bare `boon`.
+When using `boon`, use `tools/4dform/boon` (or `tools\4dform\boon.exe` on
+Windows) in validation commands -- do not use a bare `boon`.
 
 Do not duplicate tool installation logic in this skill.
 

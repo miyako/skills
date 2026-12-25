@@ -30,6 +30,8 @@ NS = "{urn:oasis:names:tc:xliff:document:1.2}"
 def references(project):
     refs, prefixes = {}, set()
     sources = project / "Project" / "Sources"
+    if not sources.is_dir():
+        sys.exit(f"project sources directory not found: {sources}")
     for path in sources.rglob("*"):
         if not path.is_file():
             continue
@@ -39,7 +41,10 @@ def references(project):
             pattern = CODE_REF
         else:
             continue
-        text = path.read_text(encoding="utf-8-sig", errors="replace")
+        try:
+            text = path.read_text(encoding="utf-8-sig")
+        except UnicodeDecodeError as e:
+            sys.exit(f"{path}: invalid UTF-8: {e}")
         for found in pattern.findall(text):
             if isinstance(found, tuple):
                 found, end = found

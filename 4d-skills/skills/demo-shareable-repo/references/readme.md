@@ -41,7 +41,7 @@ headings.
 
 | Section | Content |
 |---|---|
-| Badges | optional (owner's choice): version = the 4D release that `compatibilityVersion` targets, in that release's icon colour (see below); platforms actually supported. Without badges, state the version in Requirements |
+| Badges | optional (owner's choice): state a verified or explicitly qualified 4D release in that release's icon colour (see below), and platforms actually supported. Without badges, state the version in Requirements; `compatibilityVersion` alone does not prove support |
 | Intro | one paragraph: the feature, the data, what runs locally |
 | What it demonstrates | 4-8 bullets, each backed by code in the repo, naming the 4D API |
 | Key commands | optional: table of the 4D commands/classes the demo is built on, each linked to the 4D docs (HDI baseline) |

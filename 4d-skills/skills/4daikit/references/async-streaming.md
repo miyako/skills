@@ -176,6 +176,13 @@ The callback handles all UI updates directly — no polling needed.
 
 ## Step 6: Create HTML Files for Web Areas with Streaming
 
+**Untrusted content:** The historical HTML and JavaScript examples in steps
+6 and 7 insert user or model text with `innerHTML` without sanitization. Do
+not use them as written with untrusted input. Render plain text using
+`textContent`; if HTML output is required, apply a suitable, maintained
+HTML sanitizer before inserting it, and verify the resulting web-area
+behavior. Do not treat model output as trusted HTML.
+
 For web areas that display AI-generated HTML (summaries), create a persistent HTML file with **two divs**: one for streaming (shows raw text) and one for rendered output (shows final HTML). During streaming, show the raw text as-is using `textContent` — this avoids broken partial HTML rendering. When streaming completes, switch to the rendered div and display the final HTML.
 
 **Resources/summary.html:**
@@ -335,7 +342,21 @@ environment of the process that called `create()`:
   context becomes visible to the caller **only after the calling worker
   exits** — interprocess variables cross the host/component boundary
   unreliably and there is no good reason to use them.
-* The chunk payload field is `choice.delta.content` (not `delta.text`).
+* The earlier 4D 21.2 / AI Kit 21R4.2 observation recorded
+  `choice.delta.content` and cautioned against `delta.text`. The distinction
+  is the shape being read: the stream's JSON has `choices[].delta.content`;
+  in the inspected AI Kit source, `choice.delta` is an `OpenAIMessage`
+  whose computed `.text` accessor reads its content. `text` is not a JSON
+  field and is excluded from the generated request body. Check the installed
+  version and result shape; this does not establish a version split.
+  A 21.2 local invocation timed out, so that version was not independently
+  runtime-verified. The inspected 21.2 source has both the `content`
+  property and computed `text`; the three relevant class files are
+  identical between AI Kit tags 21R4.2 and 21R5.2.
+
+Source: [OpenAIChoice](https://github.com/4d/4D-AIKit/blob/fb00c367aa014b297979a59117795e2f22ec7282/Project/Sources/Classes/OpenAIChoice.4dm),
+[OpenAIMessage](https://github.com/4d/4D-AIKit/blob/fb00c367aa014b297979a59117795e2f22ec7282/Project/Sources/Classes/OpenAIMessage.4dm),
+and [stream result](https://github.com/4d/4D-AIKit/blob/fb00c367aa014b297979a59117795e2f22ec7282/Project/Sources/Classes/OpenAIChatCompletionsStreamResult.4dm).
 
 Headless harness that works:
 

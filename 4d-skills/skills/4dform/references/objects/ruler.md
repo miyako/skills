@@ -124,20 +124,33 @@ Labels display the numeric values at each graduation mark. Labels require `showG
 
 The ruler's event model is similar to a button but with important additions:
 
-**On Clicked**: Fires when the mouse is **released** after interacting with the ruler. The new value is calculated based on the click position relative to the ruler's width (horizontal) or height (vertical). Unlike a button, the release does **not** need to be above the ruler -- the event fires regardless of where the mouse is released.
+**On Clicked**: Earlier guidance described the event as firing on release,
+even outside the ruler. The [21 R5 beta event reference](https://developer.4d.com/docs/Events/onClicked)
+says it occurs as soon as the click is made when Execute Object Method is
+enabled. Verify timing and release location on the target build.
 
-**On Data Change** (requires "Execute Object Method" property): Fires repeatedly during drag interaction:
+**On Data Change**: Earlier guidance described the following sequence with
+"Execute Object Method" enabled; verify it in the target runtime:
 1. Fires as soon as the mouse is pressed on the lever/handle
 2. Fires again on every mouse move while the button is held down
 3. Does **not** fire when the mouse is released (that triggers On Clicked instead)
 
-Despite its name, On Data Change fires even if the new value equals the old value. This is a general rule for this event across all form object types.
+Earlier guidance reported On Data Change even when the value was unchanged.
+Do not generalize that observation to other objects: the official event
+description concerns an internally updated data source, and the dropdown
+description specifically refers to selection of a different value.
 
-**Important**: On Data Change is **not** fired when the data source is updated by code -- only by user interaction.
+Earlier guidance stated that code-driven data-source updates do not fire
+On Data Change. The 21 R5 beta event reference describes an internal 4D
+update, but does not establish a universal rule for every programmatic
+update. Verify the relevant update path on the target build.
 
 ### Execute Object Method
 
-The `continuousExecution` property (called "Execute Object Method" in the form editor) enables On Data Change events. When enabled, both On Data Change and On Clicked events fire during interaction. When disabled, only On Clicked fires on mouse release.
+The `continuousExecution` property is called "Execute Object Method" in the
+form editor. Earlier guidance associated it with repeated On Data Change
+events; test the event sequence with the setting enabled and disabled on the
+target build.
 
 ### Mouse Wheel
 
@@ -145,12 +158,13 @@ If the ruler is **focusable**, the mouse scroll wheel interacts with it when the
 - Vertical scroll on a **horizontal** ruler
 - Horizontal scroll on a **vertical** ruler
 
-At the end of a scroll sequence, On Data Change fires (if enabled).
+Earlier guidance reported On Data Change at the end of a scroll sequence
+when enabled; verify that sequence on the target build.
 
 ### Supported Events
 
-- `onDataChange` (On Data Change) -- fires repeatedly during drag/scroll (requires Execute Object Method)
-- `onClick` (On Clicked) -- fires on mouse release
+- `onDataChange` (On Data Change) -- check drag/scroll sequence and setting as above
+- `onClick` (On Clicked) -- timing depends on the setting; verify as above
 - `onDoubleClick` (On Double Clicked)
 - `onLoad` / `onUnload`
 - `onGettingFocus` / `onLosingFocus`

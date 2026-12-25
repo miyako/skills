@@ -1,0 +1,8 @@
+{
+  "application": ["create-new-application-from-brief"],
+  "language": ["4dlang", "4dlsp"],
+  "database": ["4dcatalog", "4dorda"],
+  "forms": ["4dform", "4dcss"],
+  "plugin": ["4dplugin"],
+  "maintenance": ["4dmodernise", "4dconversion", "4dcompile-errors"]
+}

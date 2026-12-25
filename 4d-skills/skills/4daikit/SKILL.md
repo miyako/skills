@@ -64,8 +64,12 @@ References:
    touching `Form` or form objects.
 5. **Reset accumulators** (`This._chatResult:=""`, ...) before each call.
 6. **Results are objects.** `$result.choice` is an object: the text is
-   `$result.choice.message.content` (streamed chunks:
-   `$result.choice.delta.text`). Check `$result.success`; errors are in
+   `$result.choice.message.content`. Streaming JSON carries
+   `choices[].delta.content`; AI Kit's wrapped `OpenAIMessage` also offers
+   `.choice.delta.text` as a computed text accessor, not a wire field.
+   `.content` may contain text or structured content, whereas `.text`
+   returns text. Check the installed AI Kit version and result shape; see
+   `references/async-streaming.md`. Check `$result.success`; errors are in
    `$result.errors`.
 7. **The models resource is plural:** `$client.models.list()` returns
    `.models`. Some documentation examples write `$client.model`, which is
@@ -76,8 +80,9 @@ References:
    provider names and model aliases are an alternative. Local embeddings
    with a local inference component: `skills/4dembeddings/SKILL.md`.
 9. Call providers through AI Kit, not raw `4D.HTTPRequest`.
-10. Write commands without token suffixes unless the exact token already
-    exists in the project (token rules in `skills/4dproject/SKILL.md`).
+10. Write commands without token suffixes; if considering an existing token,
+    follow `skills/4dproject/SKILL.md` for project settings and mapping
+    verification. An existing occurrence alone is not proof it is correct.
 
 ## Callback Model
 
@@ -103,7 +108,8 @@ This.client.chat.completions.create($messages; $params)
 ```
 
 * `formula` (alias `onTerminate`) receives every event; test `.success`
-  and `.terminated` and read `.choice.delta.text` for partial chunks. The
+  and `.terminated` and inspect `.choice.delta.content` or, for a wrapped
+  `OpenAIMessage`, its computed `.text` accessor as described above. The
   documented alternatives are `onData` for chunks, or `onResponse` /
   `onError` for non-streamed calls. The callback receives the same result
   class the synchronous call would return. `throw` and `maxRetries` only

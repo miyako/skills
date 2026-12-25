@@ -1,12 +1,19 @@
 # Workflows for a Demo Repository
 
-Both files go in `.github/workflows/`. They assume `.gitmodules` declares
-`.agents` on branch `dist` of the skills distribution repository.
+Both examples go in `.github/workflows/` only if the owner chooses them.
+Inspect existing files and repository policy first; do not overwrite or
+replace existing workflow settings without authorization. They assume
+`.gitmodules` declares `.agents` on branch `dist` of the skills distribution
+repository.
 
 ## `update-skills.yml`
 
-Weekly bump of the `.agents` pointer. `actions/checkout` fetches only the
-pinned submodule commit, so fetch the branch tip explicitly.
+This optional example grants write permission and directly pushes the
+`.agents` pointer to the default branch weekly and on demand. Adopt it only
+with explicit authorization for that unattended behavior and compatible
+branch protection. `actions/checkout` fetches only the pinned submodule
+commit, so fetch the branch tip explicitly. If direct pushes are not
+authorized, use a separately reviewed update process instead.
 
 ```yaml
 # Moves the `.agents` submodule (branch dist) to the latest commit and pushes the new
@@ -28,6 +35,8 @@ concurrency:
 jobs:
   update-skills:
     runs-on: ubuntu-latest
+    env:
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,7 +62,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .agents
           git commit -m "Update skills (.agents@$(git -C .agents rev-parse --short HEAD))"
-          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          git push origin "HEAD:$DEFAULT_BRANCH"
 ```
 
 ## `copilot-setup-steps.yml`

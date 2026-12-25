@@ -316,102 +316,18 @@ only for real transport/protocol failures.
 
 ### Compiled-mode errors the LSP does not catch
 
-Both `validate` and `check-syntax` are interpreter-grade. They do not
-run the compiled-mode type checker, and code that only the compiler
-rejects passes with 0 diagnostics. Verified on 4D 21 R5 (build 100189):
-a scratch method containing
-
-```4d
-$m:=$c.filter(Formula(Position("B"; This)>0))
-```
-
-reported 0 diagnostics from both commands, yet failed the real compiler
-with *"The result of the function is not compatible with the
-expression"* and *"This value cannot be passed as a parameter to this
-method or command"* -- `This` has no declared type inside an inline
-formula, so it cannot be passed to `Position`'s Text parameters. The
-documented collection-callback contract avoids the construct: the
-formula receives `$1` as an envelope object (`$1.value` is the element)
-and trailing member-function parameters as `$2`, `$3`, ...:
-
-```4d
-$m:=$c.filter(Formula($1.result:=($1.value=$2)); "B@")  // prefix match via @
-```
-
-The same under-reporting shows against the **IDE Check Syntax** (the one
-that writes `Data/Logs/<project>_errors.xml`): measured on 21.2 LTS
-(build 100695), `check-syntax` and `validate` both reported 0 diagnostics
-for code the IDE check flagged --
-
-* `If (Not(CONFIRM(...)))`, `If (DIALOG("Form")=1)` and `Not(OK)` --
-  `CONFIRM` and `DIALOG` return nothing and `OK` is a Longint
-  (`skills/4dlang/references/pitfalls.md`, the `CONFIRM(...)` row).
-* `throw("text")` -- the first parameter is an Integer (pitfalls,
-  `throw` row).
-* an interprocess variable used without an explicit declaration
-  (`<>TestErrLog:=New collection()`) -- declare it once (`var <>TestErrLog :
-  Collection` passes both checkers); declaring it in **two** methods is a
-  redefinition (warning 520.19). Declaring it in each method that touches
-  it is not the fix -- avoid the shared variable, or keep declarations in a
-  single compiler declarations method.
-* a local variable used in a **form method or object method** without a
-  `var` declaration -- form/object methods have no implicit locals, and
-  the IDE check / `Compile project` flag each use while `check-syntax`
-  reports 0 diagnostics (21.2 LTS 100695). Declare
-  every local explicitly, including loop variables and temporaries.
-* the same in **project methods** on 21 R5 (100233): an undeclared
-  `For each` loop variable (one *The variable $ROW has not been explicitly
-  declared* error per use) and a process variable assigned without a
-  `var` line (`vticketNo:=$number`) both passed `check-syntax` and failed
-  `Compile project`.
-
-After an IDE Check Syntax (or before delivering), read
-`Data/Logs/<project>_errors.xml` as well: the LSP diagnostics alone can
-under-report.
-
-For code that must survive a compiled build, compile in 4D Developer
-and read the compiler error file instead of trusting LSP diagnostics:
-
-1. Enable it once in `Project/Sources/settings.4DSettings`:
-
-   ```xml
-   <com.4d>
-       <compiler>
-           <options error_file="true"/>
-       </compiler>
-   </com.4d>
-   ```
-
-2. Compile; errors land in `Data/Logs/<project name>_errors.xml` with
-   one `<Method name="...">` block per failing method.
-
-A cheap smoke test without the GUI: open the project headlessly in
-compiled mode (`tool4d --opening-mode=compiled`); it only starts when
-the compiled build is loadable.
+`validate` and `check-syntax` do not run the compiled-mode type checker;
+zero LSP diagnostics do not prove a compiled build succeeds. Compile and
+inspect its errors using the [4dcli compile check](../4dcli/SKILL.md#compile-check),
+with a negative control in a disposable copy. For observed missed errors,
+IDE error-file details and the compiled-build smoke test, read
+[compiled-mode diagnostics](references/compiled-mode-diagnostics.md).
 
 ### Compiling headless with `Compile project` (measured, 21.2 LTS 100695)
 
-The `Compile project` command runs the full compiled-mode type checker
-from a startup method — no GUI, no error-file setting. The recipe is
-`skills/4dcli/SKILL.md`, "Compile Check" (tool4d, `--dataless`). On failure
-`$status.errors` is a collection of objects whose property set varies (no
-`.file` for project methods): dump each with `JSON Stringify($err)` instead
-of field access.
-
-On one 21.2 LTS (100695) project tool4d intercepted the compiler's progress
-`MESSAGE` and aborted the method even under `MESSAGES OFF`; there, drive it
-with the **full 4D binary** (`4D --headless`) instead. With the full
-binary, write the verdict to a file (`File(...).setText(JSON
-Stringify($status; *))`) — it does not reliably wire `LOG EVENT` to
-stdout — and kill the process by its project path afterwards: in that run
-`QUIT 4D` hung (unlike under tool4d) and the instance kept the data file
-locked, which then blocks every other headless run against that
-data file. A full pass takes a few minutes. The gate catches what
-`validate`/`check-syntax` pass: `throw("text")`, `CONFIRM(...)#1` and
-similar compiled-mode type errors all report 0 diagnostics from the LSP
-but fail `Compile project` with タイプが一致しません. Validate the gate
-itself with a negative control (reintroduce a known-bad line, expect
-`success: false`) before trusting clean results.
+`Compile project` performs compiled-mode checks. If its headless execution
+fails or hangs, consult the [observed 21.2 fallback and process safeguards](references/compiled-mode-diagnostics.md#compiling-headless-with-compile-project-measured-212-lts-100695)
+before retrying; stop only a verified process owned by this run.
 
 ## Diagnostics scope
 
@@ -696,6 +612,10 @@ cannot see across methods.
 
 ## MCP server
 
+Prefer one-shot commands or a self-managed server; never suggest host
+registration. If the user independently requests it, see
+[host MCP setup](references/host-mcp.md).
+
 The `mcp` subcommand starts a persistent server that keeps a tool4d LSP
 session alive so agents can make repeated calls without the ~8-second
 startup cost each time. It also exposes the LSP capabilities directly as
@@ -765,12 +685,14 @@ once from the file text instead, then call `hover` exactly once:
 ```sh
 # 0-based line number of the line containing the token (grep -n is 1-based, subtract 1):
 grep -n "Count tables" Sources/Methods/myMethod.4dm
-# 0-based character offset of the token's first character on that line:
-python3 -c "print(open('Sources/Methods/myMethod.4dm').readlines()[LINE].index('Count tables'))"
+# For the LSP default UTF-16 position encoding, replace LINE with the
+# 0-based line number and count UTF-16 code units before the token:
+python3 -c "from pathlib import Path; s=Path('Sources/Methods/myMethod.4dm').read_text(encoding='utf-8').splitlines()[LINE]; print(len(s[:s.index('Count tables')].encode('utf-16-le')) // 2)"
 ```
 
 Then call `hover`/`completion`/`goto-definition` once with the resulting
-`--line`/`--character`. If you're unsure of the exact spelling of a
+`--line`/`--character`. If the server negotiated another position encoding,
+use that encoding instead. If you're unsure of the exact spelling of a
 command (e.g. it might be a substring of a longer identifier), narrow
 with `grep -bo` on that one line, or use `document-symbols` first to see
 what tokens 4D itself recognizes on the line, rather than sweeping
@@ -778,154 +700,28 @@ character positions with `hover`.
 
 ### Reusing a running server (faster repeated calls)
 
-Omit **both** `--project` and `--workspace` on any one-shot subcommand
-(including `validate`) to attach to an already-running persistent server
-for the current project instead of starting a new tool4d process:
-
-```sh
-tools/4dlsp/tool4d-lsp-stdio hover Sources/Methods/myMethod.4dm --line 6 --character 21
-```
-
-If no server is running, this fails with a clear error telling you to
-start one with `mcp` or pass `--project`/`--workspace` to run standalone.
-Use this pattern in a multi-step task (many hover/completion calls across
-one session) to pay the tool4d startup cost once instead of per call.
+A compatible running server can avoid repeated startups; confirm it is appropriate for this task and use [attached-call path rules](references/self-managed-lsp.md#reusing-a-running-server-faster-repeated-calls).
 
 ### Starting a persistent server for a task
 
-Running `mcp --project ...` (or `--workspace ...`) directly daemonizes:
-it forks into the background, binds the discoverable socket that attached
-calls use (see "Reusing a running server"), and prints the PID (and socket path) to stdout, then returns control.
-
-```sh
-tools/4dlsp/tool4d-lsp-stdio mcp --project Project/MyApp.4DProject
-# -> pid=12345 socket=/tmp/tool4d-lsp-<hash>.sock
-```
-
-> If daemonize/attach is unreliable in the installed build, use one-shot
-> subcommands with `--project`/`--workspace` on every call, or run
-> `mcp --foreground`.
-
-Use this at the start of a multi-step `.4dm` task, then call one-shot
-subcommands without `--project`/`--workspace` for the rest of the task.
-Stop it when done:
-
-```sh
-tools/4dlsp/tool4d-lsp-stdio mcp --stop --project Project/MyApp.4DProject
-# or: kill <pid>
-```
-
-A daemonized server also self-terminates after an idle timeout as a
-safety net if you forget to stop it.
-
-**`mcp --stop` returns before shutdown is guaranteed complete.** The
-worker and its tool4d child process may still be alive for a few
-seconds after `--stop` prints its confirmation -- shutdown happens
-asynchronously. If you need to verify no leftover process remains
-(e.g. before starting a fresh server, or at the end of a task), poll
-`ps` a couple of times with a short delay rather than checking
-immediately once and concluding cleanup failed.
-
-**Start it once per task, and pick one flag consistently.** Use either
-`--project` or `--workspace` to start it (whichever you prefer), but do
-not call `mcp` again mid-task to "restart" or switch flags -- if a
-server is already running for this project, starting another is
-redundant (and any in-flight attached calls may momentarily target the
-wrong instance). If you're unsure whether one is already running,
-either just try an attached one-shot call first (it fails clearly if
-none exists, see above) or call `mcp --stop` before starting a fresh
-one -- don't leave multiple starts/stops interleaved with your actual
-work.
-
-**For hosts with a native MCP client** that want to attach to this
-server's stdio directly (JSON-RPC over stdin/stdout) instead of a
-detached background process, pass `--foreground` to keep the original
-(pre-daemonizing) behavior:
-
-```sh
-tools/4dlsp/tool4d-lsp-stdio mcp --foreground --workspace Project/
-```
+For many calls, follow [self-managed server guidance](references/self-managed-lsp.md#starting-a-persistent-server-for-a-task). Record its PID and socket; stop only a server verified as started by this task. If ownership is unclear, use standalone one-shot commands or coordinate with its owner.
 
 ### When to use one-shot vs a persistent server vs validate
 
-- **No `.4dm` command verification needed** -- use `validate` alone.
-- **A few `hover`/`completion`/`goto-definition` checks in one task** --
-  use the one-shot subcommands directly with `--project`/`--workspace`;
-  the per-call startup cost is fine for a handful of calls.
-- **Many LSP checks across one task** (e.g. reviewing every command in a
-  file) -- start a persistent server once (`mcp --project ...`), then call
-  one-shot subcommands without `--project`/`--workspace` for the rest of
-  the task, and stop the server (`mcp --stop`) when done. On a build that
-  predates the daemonize fix (see the 0.3.0 note above), keep passing
-  `--project`/`--workspace` on every call instead.
-- **Host has a native MCP client already configured** for this server --
-  use its MCP tools directly instead of shelling out to any of the
-  above; do not spawn a duplicate `tools/4dlsp/tool4d-lsp-stdio mcp` process
-  yourself in that case.
+Choose the smallest suitable mode using [the mode guide](references/self-managed-lsp.md#when-to-use-one-shot-vs-a-persistent-server-vs-validate).
 
 ### MCP protocol details (for `--foreground` / native MCP clients only)
 
-The server runs on stdio using the MCP protocol (JSON-RPC 2.0), framed as
-**newline-delimited JSON** (one JSON object per line) -- not the
-`Content-Length:` header framing used by the LSP protocol itself.
-
-It exposes these tools:
-
-| Tool | Description |
-|------|-------------|
-| `validate` | Check `.4dm` files for syntax errors |
-| `check-syntax` | Project-wide compile-check (see "Check-syntax command" above) |
-| `completion` | Code completion at a position |
-| `hover` | Documentation / type signature at a position |
-| `goto_definition` | Find where a symbol is defined |
-| `document_symbols` | List all symbols in a file |
-| `open_file` | Open a file in the LSP session |
-| `close_file` | Close a file from the LSP session |
+See [protocol framing and tools](references/self-managed-lsp.md#mcp-protocol-details-for---foreground--native-mcp-clients-only). Do not suggest host registration.
 
 ### Tool parameters
 
-**validate**
-```json
-{ "files": ["Sources/Methods/myMethod.4dm"] }
-```
-
-**completion / hover / goto_definition**
-```json
-{ "file": "Sources/Methods/myMethod.4dm", "line": 5, "character": 10 }
-```
-Line and character are zero-based.
-
-**document_symbols / open_file / close_file**
-```json
-{ "file": "Sources/Methods/myMethod.4dm" }
-```
+See [direct MCP tool parameters](references/self-managed-lsp.md#tool-parameters).
 
 ### No MCP client available (older builds only)
 
-If your provisioned build doesn't have the one-shot subcommands above
-(`hover`, `completion`, etc. as top-level subcommands) and your host has
-no native MCP client either, drive the newline-delimited JSON-RPC
-protocol directly over the `mcp --foreground` subprocess's stdin/stdout
-(write one JSON object per line, read one JSON object per line back).
-Any language works; example in Python:
-
-```python
-proc.stdin.write(json.dumps(request) + "\n"); proc.stdin.flush()
-response = json.loads(proc.stdout.readline())
-```
-
-Handshake before any tool call: send `initialize` (id +
-`protocolVersion`, `capabilities`, `clientInfo`) → read the response →
-send `notifications/initialized` (no id) → send `tools/call` requests
-(e.g. `{"name":"hover","arguments":{...}}`).
-
-Prefer provisioning a newer `tool4d-lsp-stdio` build with the one-shot
-subcommands over this fallback -- see `skills/4dtools/SKILL.md`.
+See the [older-build fallback](references/self-managed-lsp.md#no-mcp-client-available-older-builds-only); do not suggest host registration.
 
 ### Notes
 
-- Files must be opened (`open_file` or `validate`) before `completion`,
-  `hover`, or `goto_definition` will return results, when using the MCP
-  tools directly. The one-shot CLI subcommands handle this automatically.
-- All file paths are relative to the workspace (the `Project/` directory)
-  unless an absolute path is given.
+Direct MCP tool paths and attached CLI paths have different bases; see [path notes](references/self-managed-lsp.md#notes).

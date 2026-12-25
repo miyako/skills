@@ -58,6 +58,8 @@ network or security configuration. State observed TLS and CORS defaults
 plainly. Do not silently pin dependencies, change origins, or weaken/alter
 security settings: confirm the supported target and intended access policy
 first ([`4dproject`'s dependency guidance](../../4dproject/references/dependencies.md)).
+Neither a local network nor permissive CORS is an authorization boundary;
+assess access controls and exposure before sharing the service.
 
 ## Checklist
 

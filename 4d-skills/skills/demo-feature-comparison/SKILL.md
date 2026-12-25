@@ -34,9 +34,10 @@ objects). The names are examples.
 
 * **One class, two forms.** Both form methods are one line,
   `cs.<Feature>Form.new().handle(FORM Event)`. Lists, formats, computed
-  positions and event handling live in the class, so behaviour cannot
-  drift between the two forms. Name the forms after the technique
-  (`<Form>_21R4`, `<Form>_21R5`).
+  positions and event handling live in the class to reduce drift. Verify
+  that both forms bind the intended objects, events and data; a shared class
+  alone does not establish equivalent behavior. Name the forms after the
+  technique (`<Form>_21R4`, `<Form>_21R5`).
 * **Same data, same strings.** Both forms use the same XLIFF IDs and the
   same `Form` properties. Only the window title says which is which.
 * **The new form uses the new feature for everything it can**, including
@@ -54,8 +55,8 @@ objects). The names are examples.
   (`skills/4dform/references/property-reference.md`, 4D docs
   "propertiesReference"). The schema accepts unknown properties, so
   `4dform` validation passing does not prove a property exists.
-* Run `4dlsp` with the tool4d of the **new** release: an older one reports
-  false errors on new syntax (`4dlsp`, "Pin the build").
+* Run `4dlsp` with the tool4d of the **new** release: an older one may report
+  errors on newer syntax (`4dlsp`, "Pin the build").
 * Leave `compatibilityVersion` as the owner set it unless they ask: it
   changes behaviour for attendees (`demo-shareable-repo`, step 2). If it is
   below the gate of a property the new form uses (`4dproject`, "Feature
@@ -68,8 +69,9 @@ New styling properties have their own drawing rules. Measured on 21 R5:
 `borderRadius` on a text with `fill` paints `r` px beyond the object on
 the left and right; on a rectangle it does not
 (`skills/4dform/references/layout.md`). When converting a rectangle-based
-layout, inset such objects by `r` on each side or they overlap neighbours.
-Measure a capture; do not assume.
+layout, inspect for overlaps and consider insetting such objects by `r`
+on each side. Measure a capture for the target build; do not assume this
+observation holds for every object and platform.
 
 ## Captures
 
@@ -78,12 +80,13 @@ The README's before/after images are the point of the repository:
 * **Runtime only.** Capture each form in each UI language with full 4D
   (`4dcli`, `dialog_screenshot_with_data`, which sets the language and the
   `formClass` data; or the real-window capture in
-  `skills/4dcli/references/shared-desktop.md` for README images), into
-  `docs/images/<Form>_<lang>.png`. A static
+  `skills/4dcli/references/shared-desktop.md` for README images), first into
+  a fresh private output path. After review and authorization, place them in
+  `docs/images/<Form>_<lang>.png` without overwriting unrelated captures. A static
   preview (`fourdform`) does not draw `padding*` or `verticalAlign` and
   shows SVG icons as text: never use it as evidence for the feature.
-* Wrap every capture in `timeout` (e.g. 90 s) and kill stragglers by PID,
-  so a capture loop is not cut off by the agent's own timeout instead.
+* Use an available deadline controller (e.g. 90 s), and stop only processes
+  started and owned by this task. Do not assume GNU `timeout` is installed.
 * Capture from a scratch copy of the project, so harness methods never
   enter the shipped demo.
 * Look at every capture: a misplaced label (operator precedence) or

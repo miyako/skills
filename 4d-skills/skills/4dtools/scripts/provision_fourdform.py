@@ -266,10 +266,17 @@ def provision(root, manifest, replace=False, fetcher=None):
         binary = payload / manifest["binary"]
         extract_binary(archive, binary, manifest)
         verify_binary(binary, manifest)
+        reusable = set()
         for source in payload.iterdir():
             target = destination.parent / source.name
             if target.is_symlink() or (target.exists() and not target.is_file()):
                 raise ProvisionError(f"Refusing an unsafe installation path: {target}")
+            if target.exists() and not replace:
+                if sha256(target) != sha256(source):
+                    raise ProvisionError(
+                        f"Existing file differs from release: {target}; nothing installed"
+                    )
+                reusable.add(target)
         ensure_ignore(root)
         destination.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix=".fourdform-", dir=destination.parent) as stage:
@@ -281,12 +288,20 @@ def provision(root, manifest, replace=False, fetcher=None):
                 for source in sorted(payload.iterdir(), key=lambda path: path == binary):
                     staged = stage / source.name
                     target = destination.parent / source.name
+                    if target in reusable:
+                        if (target.is_symlink() or not target.is_file()
+                                or sha256(target) != sha256(source)):
+                            raise ProvisionError(f"Existing file changed during installation: {target}")
+                        continue
                     shutil.copy2(source, staged)
-                    if target.exists():
-                        shutil.copy2(target, backups / source.name)
-                    os.replace(staged, target)
+                    if replace:
+                        if target.exists():
+                            shutil.copy2(target, backups / source.name)
+                        os.replace(staged, target)
+                    else:
+                        os.link(staged, target)
                     installed.append(target)
-            except OSError:
+            except (OSError, ProvisionError):
                 for target in reversed(installed):
                     backup = backups / target.name
                     if backup.exists():

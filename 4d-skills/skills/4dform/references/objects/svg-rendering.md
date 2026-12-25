@@ -8,7 +8,9 @@ summary: "4D's proprietary SVG rendering engine capabilities: supported elements
 
 4D has a **proprietary SVG rendering engine** based on SVG 1.1 (http://www.w3.org/TR/SVG11) with selected SVG Tiny 1.2 extensions. It is not a web browser — SMIL animation and embedded JavaScript are not supported. Instead, use `SVG SET ATTRIBUTE` for dynamic updates (see `picture-input.md`).
 
-Based on the v12 specification sheet with updates through v17+.
+Based on the v12 specification sheet with updates through v17+. Treat
+platform and version claims as historical guidance and verify the target
+build, particularly where parity is described as expected rather than tested.
 
 ## Platform Rendering Engines
 
@@ -136,6 +138,9 @@ All basic shapes are fully supported:
 |---------|-----------|-------|
 | `<image>` | Yes | All 4D picture codecs supported (including SVG). Local/external file URIs + base64 embedding (11.3+) |
 
+Review externally supplied SVGs and referenced resources before rendering;
+do not assume external URIs are safe or available offline.
+
 ## Clipping
 
 | Element | Supported | Notes |
@@ -182,7 +187,10 @@ Common filter input: only `SourceGraphic` and `SourceAlpha` are supported for th
 
 ## Animation (via 4D Commands)
 
-SMIL `<animate>` elements are **not supported**. Instead, animate via `SVG SET ATTRIBUTE` (rendering tree — fast, non-persistent) or `DOM SET XML ATTRIBUTE` (DOM tree — persistent, requires re-export).
+SMIL `<animate>` elements are **not supported**. Use `SVG SET ATTRIBUTE`
+for rendering-tree updates or, with the appropriate variable/field form and
+trailing `*`, to modify the picture data. DOM changes require re-export
+when persisting an edited SVG.
 
 ### Animatable Elements
 
@@ -198,10 +206,14 @@ All common properties (`fill`, `stroke`, `marker`, etc.) are animatable.
 
 ### `SVG SET ATTRIBUTE` Behavior
 
-- Modifies only the SVG graph tree attached to the form object (not the picture variable data source)
+- By default modifies only the rendering tree attached to matching form
+  objects, not the picture variable or field
 - Invalidates only the bounding box of the modified element (fast refresh)
-- Ideal for animation/real-time feedback; **not for editing** (changes cannot be exported)
-- Pass a trailing `*` to modify the SVG picture data itself (persistent)
+- Default rendering-only changes are useful for animation but do not modify
+  the data source and cannot be exported as picture edits
+- A trailing `*` modifies the SVG picture itself only when `pictureObject`
+  is a variable or field; it has no effect for the object-name form. Save or
+  export that changed data explicitly when persistence is intended.
 - Non-modifiable elements: `linearGradient`, `radialGradient`, `stop`, `solidColor`, `marker`, `symbol`, `clipPath`, `fe*` children, `style`, `pattern`
 - No error thrown for wrong element ID or attribute — command silently does nothing
 - https://developer.4d.com/docs/commands/svg-set-attribute

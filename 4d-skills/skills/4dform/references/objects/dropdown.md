@@ -33,7 +33,11 @@ A drop-down list is a closed list of items presented as a single-line control; c
 
 A drop-down list is an active object like button, checkbox, and radio button:
 
-- `On Clicked` fires **on mouse-down** (press), not on mouse-up (release) -- unlike a button, whose `On Clicked` fires on mouse-up (`button.md`, "Events").
+- Earlier guidance described `On Clicked` as firing on mouse-down. The
+  [21 R5 beta event reference](https://developer.4d.com/docs/Events/onClicked)
+  instead says the event normally occurs on release and that a drop-down
+  generates it only when another value is selected. Verify selection and
+  timing on the target build.
 - It supports `focusable` like a button. When focused: `Return`/`Tab` moves to the next object in tab order, `Shift+Return`/`Shift+Tab` moves to the previous object in tab order, and `Space` is equivalent to clicking it (opens the list).
 
 Like progress indicators and rulers, a drop-down list's data source can be a live expression, and the binding is **bidirectional**: the object reads its displayed state from the expression, and user interaction writes the selection back into the expression -- there is no need to trap `On Clicked`/`On Data Change` just to copy the value back manually (though those events are still available for reacting to a change).
@@ -73,9 +77,13 @@ Form.dropFruit.currentValue:="Banana"
 
 - `values` (Collection, mandatory): all elements must be the same scalar type (text, number, date, or time). Collections are always **0-based**, so `index` is 0-based too (see https://developer.4d.com/docs/API/CollectionClass).
 - `index` (Integer, 0-based): **bidirectional**. Assigning it selects the specified item (e.g. `Form.dropFruit.index:=2` programmatically selects the 3rd item); when the user selects an item, 4D assigns its position back into `index`. `-1` means "no selection" -- the control displays `currentValue` instead, acting as a placeholder.
-- `currentValue`: **read-only** from the form's perspective. Assigning it directly is ignored -- the value reverts to whatever the actual selection is (or to the placeholder when `index` is `-1`). When the user selects an item, 4D assigns that item's value into `currentValue`. It only has a meaningful assignable role once, as the placeholder text, at initialization time (see below).
+- `currentValue`: the official documentation describes the selected value
+  and its use as a placeholder when `index` is `-1`. Earlier observations
+  reported that direct assignments may be ignored or revert after selection.
+  Verify behavior on the target build; do not rely on it as the selection
+  source when `index` and `values` are available.
 
-To initialize an object-based drop-down list, set `index` to `-1` and, optionally, `currentValue` to a placeholder message (e.g. `"Select a fruit"`) -- this is the only time `currentValue` should be assigned.
+To initialize an object-based drop-down list, set `index` to `-1` and, optionally, `currentValue` to a placeholder message (e.g. `"Select a fruit"`).
 
 Read the selection from `index` first; treat `currentValue` as display text, not
 as the source of truth. After the user changes the selection, `currentValue`

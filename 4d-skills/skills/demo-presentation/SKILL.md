@@ -23,20 +23,21 @@ description: >
 
 | Pattern | Why |
 |---|---|
-| Sample inputs in a dropdown; index 0 is a localised placeholder ("質問の例…"); choosing an item fills the input **and runs** the action | no typing on stage, no IME mistakes |
+| Sample inputs in a dropdown; index 0 is a localised placeholder ("質問の例…"); choosing an item fills the input and may run the action after its effects are reviewed and authorized | no typing on stage, no IME mistakes |
 | Free input still allowed | the audience asks "what about …?" |
 | Show both sides of a comparison at once (last indexed ms / last scan ms) | the point survives a toggle |
 | Readiness in the form: status line, action disabled until ready | no "is it frozen?" moments |
 | Numbers formatted (`###,###,##0`) with units | readable from the back row |
-| Window sized for 1280×800 projection, no scroll bars | nothing hidden |
+| Window sized for the actual projection resolution, no scroll bars | nothing hidden; 1280×800 is one example |
 | Cancel leaves nothing behind (no blank row after "New" → Cancel) | the audience notices; `4dorda`, "Save only on confirmation" |
 
-Warm up before the session: open the demo once so the first-launch
-downloads and the model load are already done.
+Warm up before the session when appropriate: first authorize any network
+downloads and review their source, then open the demo and load the model.
 
 ## Language Decisions (ask early)
 
-1. **UI language**: follows the OS; ship en + ja XLIFF (`4dlocalise`).
+1. **UI language**: choose with the owner; for an en/ja demo, follow the OS
+   and ship en + ja XLIFF (`4dlocalise`).
    Add an in-app switch when the presenter shows both languages or
    attendees run a 4D in another language (`4dlocalise`).
    Localising a whole demo end to end: `demo-localise`.
@@ -60,11 +61,12 @@ also:
 
 ## Appearance
 
-Pin `"colorScheme"` (`"light"` or `"dark"`) on **every** demo form,
-launchers and dialogs included, as a deliberate choice for the projector.
+Choose whether to pin `"colorScheme"` (`"light"` or `"dark"`) as part of
+the demo's intended design, including launchers and dialogs.
 A launcher left on automatic, on a machine in dark mode, got white text
 from its dark CSS rules on a light background in captures. When the
-scheme is pinned, remove the other scheme's media query for those forms;
+scheme is pinned, keep shared media queries unless their removal is
+explicitly authorized and their effects on other forms are understood;
 if the demo must support both, capture both. This is a decision about the
 deliverable, not a capture trick (`4dcli`).
 
@@ -82,9 +84,9 @@ Record what was not seen in a real Japanese environment:
 
 ## Checklist
 
-- [ ] Sample inputs in a dropdown that runs on selection
+- [ ] Sample inputs selectable; any action run on selection is reviewed and authorized
 - [ ] Comparison values visible side by side
-- [ ] Demo warmed up (downloads and model load done) before the session
+- [ ] Demo warmed up before the session; any downloads authorized
 - [ ] UI / data / presentation language decisions recorded
-- [ ] `colorScheme` pinned on every demo form (or both schemes captured)
-- [ ] Verification gaps listed in the PR
+- [ ] Appearance choice checked across demo forms; capture both schemes if required
+- [ ] Verification gaps recorded with the work or in an existing PR

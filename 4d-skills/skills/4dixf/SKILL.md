@@ -66,7 +66,11 @@ tools/4dixf/ixf2json --version    # ixf2json 0.1.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from source:
+from source only with explicit user authorization and after the
+[4dtools](../4dtools/SKILL.md) provenance and collision checks.
+The historical commands below can overwrite a binary;
+do not execute them as written. Use an isolated build and preserve existing
+files.
 
 ```sh
 cd vendor/ixf2json   # in a clone of the skills repository
@@ -76,55 +80,57 @@ cp target/release/ixf2json <project>/tools/4dixf/
 
 Requires a Rust toolchain (1.85 or later).
 
-The surveyed `.ixf` files usually belong to the client. Keep them out of
-the published repository -- add their directory to the consumer's
-`.gitignore` and `git rm --cached` them if they were committed -- and
-attribute the original author in the port's README or About screen
-without implying endorsement.
+The surveyed `.ixf` files usually belong to the client. Establish permission
+before publication; `.gitignore` does not untrack committed files. Inspect
+tracked paths and obtain explicit approval before untracking. Attribute the
+original author where appropriate without implying endorsement.
 
 ## Usage
 
+Use a private scratch directory and follow
+[safe data-reader exports](../4dtools/SKILL.md#safe-data-reader-exports).
+
 ```sh
-IXF=tools/4dixf/ixf2json
+IXF="$PROJECT_ROOT/tools/4dixf/ixf2json"
 
 # Summary (reads the whole file): format version, product, creation date,
 # code pages, table record, column count, D records per row, rows,
 # NULL/invalid counts, LOB/XML references, application records, warnings
-$IXF info "$FILE"
+"$IXF" info "$FILE"
 
 # Columns: name, Db2 type (DECIMAL(9,2), VARCHAR(40) FOR BIT DATA ...),
 # IXF type code, nullable, default, keyPosition, code pages and encoding;
 # primaryKey; Db2 indexes (name, unique, columns with ASC/DESC)
-$IXF schema "$FILE"
-$IXF schema "$FILE" --ddl sqlite            # CREATE TABLE + CREATE INDEX
+"$IXF" schema "$FILE"
+"$IXF" schema "$FILE" --ddl sqlite            # CREATE TABLE + CREATE INDEX
 
 # Rows, in file order
-$IXF export "$FILE"                         # JSON array of objects
-$IXF export "$FILE" -f ndjson               # one object per line (alias: jsonl)
-$IXF export "$FILE" -f csv -o table.csv     # RFC 4180, header row
-$IXF export "$FILE" -f csv --null '\N' --delimiter ';'
-$IXF export "$FILE" -f sql                  # INSERT statements
-$IXF export "$FILE" --trim                  # strip CHAR/GRAPHIC padding
-$IXF export "$FILE" --recno --location      # adds _recno, _offset
-$IXF export "$FILE" --blobs ./blobs         # BLOBs to files, referenced by path
-$IXF export "$FILE" --blobs base64          # or inline (hex|base64)
-$IXF export "$FILE" --limit 20              # first rows only
-cat "$FILE" | $IXF export - -f jsonl        # standard input
+"$IXF" export "$FILE"                         # JSON array of objects
+"$IXF" export "$FILE" -f ndjson               # one object per line (alias: jsonl)
+"$IXF" export "$FILE" -f csv -o table.csv     # RFC 4180, header row
+"$IXF" export "$FILE" -f csv --null '\N' --delimiter ';'
+"$IXF" export "$FILE" -f sql                  # INSERT statements
+"$IXF" export "$FILE" --trim                  # strip CHAR/GRAPHIC padding
+"$IXF" export "$FILE" --recno --location      # adds _recno, _offset
+"$IXF" export "$FILE" --blobs ./blobs         # BLOBs to files, referenced by path
+"$IXF" export "$FILE" --blobs base64          # or inline (hex|base64)
+"$IXF" export "$FILE" --limit 20              # first rows only
+cat "$FILE" | "$IXF" export - -f jsonl        # standard input
 
 # LOB / XML files elsewhere than beside the .ixf file
-$IXF export "$FILE" --resource-dir ./lobs
-$IXF export "$FILE" --no-resolve            # keep the references only
+"$IXF" export "$FILE" --resource-dir ./lobs
+"$IXF" export "$FILE" --no-resolve            # keep the references only
 
 # A whole export directory (db2move)
-$IXF export ./export -f jsonl -o ./out      # one file per .ixf + JSON report on stdout
-$IXF dump ./export --no-rows                # schemas, indexes and info only (-r: subfolders)
+"$IXF" export ./export -f jsonl -o ./out      # one file per .ixf + JSON report on stdout
+"$IXF" dump ./export --no-rows                # schemas, indexes and info only (-r: subfolders)
 
 # Consistency check (read-only); exit code 2 when a check fails
-$IXF verify "$FILE"
+"$IXF" verify "$FILE"
 
 # Physical records, for diagnosis and bug reports
-$IXF records "$FILE"                        # offset, length, type, details
-$IXF records "$FILE" --json --raw
+"$IXF" records "$FILE"                        # offset, length, type, details
+"$IXF" records "$FILE" --json --raw
 ```
 
 Global options, before or after the subcommand: `--encoding NAME` (`-e`)
@@ -182,7 +188,9 @@ a place where the data is not what the schema promises.
   one order only (business values between 1e-30 and 1e30), and `schema`
   shows `byteOrder` (`little-endian (detected)` ...). A warning appears
   when values look wrong in the chosen order; then re-run with
-  `--float-order big` or `little`.
+  `--float-order big` or `little`. Plausibility is not proof: compare
+  representative values with the source, retain raw data and report the
+  byte order as unresolved if it cannot be confirmed.
 * **DATE** exports as `YYYY-MM-DD`, **TIME** as `HH:MM:SS`, **TIMESTAMP**
   as `YYYY-MM-DDTHH:MM:SS.ffffff` (as many fraction digits as stored; no
   time zone). Values that are not valid dates come out as
@@ -231,7 +239,9 @@ output (and `info`) when reporting a problem.
 
 ## Porting workflow
 
-When porting a Db2 database or application to 4D from IXF exports:
+When porting a Db2 database or application to 4D from IXF exports, rebuild
+data only in an approved isolated target. Preserve existing data and verified
+independent backups before making changes.
 
 1. Inventory: `dump <dir> --no-rows` for every table's columns, primary
    key, indexes, row counts and warnings; `verify` each file. Map
@@ -244,14 +254,15 @@ When porting a Db2 database or application to 4D from IXF exports:
    primary key and the indexes, and the relations from the foreign keys.
 3. Data: `export` every table (`--blobs DIR` when there are BLOBs; give
    `--resource-dir` when the LOB/XML files are elsewhere) and rebuild the
-   port's sample data from it, preserving text verbatim (`--trim` for
-   CHAR columns) unless there is a reason not to.
+   port's sample data from it, preserving text and CHAR padding by default.
+   Use `--trim` only after confirming that removing padding is acceptable.
 4. Application layer: port SQL and stored procedures deliberately (to
    ORDA queries and methods), not statement by statement.
 5. Verify: compare row counts and spot-check values per table against
    the port's seeded data.
-6. Check the dump's dates against the port's "today-relative" screens
-   and shift seeded dates by one offset where needed, as in `4dfmp12`.
+6. Check dates against "today-relative" screens. Shift only an approved
+   synthetic demo dataset in a separate derived copy, preserving the original
+   extraction, as in `4dfmp12`.
 
 ## Limitations
 

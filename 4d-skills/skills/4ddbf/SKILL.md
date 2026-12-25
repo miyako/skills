@@ -31,8 +31,9 @@ It does **not** cover 4D artifacts; use the owning skill for those
 never writes to them.
 
 Application source code (`.prg`, `.fmt`, `.frg`, `.qpr`) is plain text in
-the table's code page; read it directly (convert with `iconv -f CP932` or
-the matching code page if it shows mojibake).
+an application-specific encoding, which may differ from a table's code
+page. Preserve the original bytes and verify the encoding before converting
+with `iconv` or another tool.
 
 ## Why
 
@@ -59,7 +60,11 @@ tools/4ddbf/dbf2json --version    # dbf2json 0.1.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from source:
+from source only with explicit user authorization and after the
+[4dtools](../4dtools/SKILL.md) provenance and collision checks.
+The historical commands below can overwrite a binary;
+do not execute them as written. Use an isolated build and preserve existing
+files.
 
 ```sh
 cd vendor/dbf2json   # in a clone of the skills repository
@@ -70,48 +75,51 @@ cp target/release/dbf2json <project>/tools/4ddbf/
 Requires a Rust toolchain (1.85 or later).
 
 The surveyed `.dbf` files usually belong to the upstream author or the
-client. Keep them out of the published repository -- add their directory
-to the consumer's `.gitignore` and `git rm --cached` them if they were
-committed -- and attribute the original author in the port's README or
-About screen without implying endorsement.
+client. Establish permission before publication; `.gitignore` does not
+untrack committed files. Inspect tracked paths and obtain explicit approval
+before untracking. Attribute the original author where appropriate without
+implying endorsement.
 
 ## Usage
 
+Use a private scratch directory and follow
+[safe data-reader exports](../4dtools/SKILL.md#safe-data-reader-exports).
+
 ```sh
-DBF=tools/4ddbf/dbf2json
+DBF="$PROJECT_ROOT/tools/4ddbf/dbf2json"
 
 # Header: version, record counts (active/deleted), code page, memo file,
 # owning .dbc, structural index tags with key expressions, warnings
-$DBF info "$FILE"
+"$DBF" info "$FILE"
 
 # Fields: name, type letter, typeName, length, decimals, nullable,
 # autoIncrement, system; longName when the .dbc provides one
-$DBF schema "$FILE"
-$DBF schema "$FILE" --ddl sqlite            # CREATE TABLE for SQLite
+"$DBF" schema "$FILE"
+"$DBF" schema "$FILE" --ddl sqlite            # CREATE TABLE for SQLite
 
 # Rows (deleted records excluded by default)
-$DBF export "$FILE"                          # JSON array of objects
-$DBF export "$FILE" -f ndjson                # one object per line
-$DBF export "$FILE" -f csv -o table.csv      # RFC 4180, header row
-$DBF export "$FILE" -f sql                   # INSERT statements
-$DBF export "$FILE" --deleted include --recno   # adds _deleted, _recno
-$DBF export "$FILE" --blobs ./blobs          # write General/Picture/Blob values to files
-$DBF export "$FILE" --limit 20               # first rows only
+"$DBF" export "$FILE"                          # JSON array of objects
+"$DBF" export "$FILE" -f ndjson                # one object per line
+"$DBF" export "$FILE" -f csv -o table.csv      # RFC 4180, header row
+"$DBF" export "$FILE" -f sql                   # INSERT statements
+"$DBF" export "$FILE" --deleted include --recno   # adds _deleted, _recno
+"$DBF" export "$FILE" --blobs ./blobs          # write General/Picture/Blob values to files
+"$DBF" export "$FILE" --limit 20               # first rows only
 
 # A whole application directory (every *.dbf, -r for subfolders) as one
 # JSON document: {"tables": [{"table", "file", "fields", "rows", "info"}]}
-$DBF dump ./data -o dump.json
-$DBF dump ./data --no-rows                   # schemas and info only
+"$DBF" dump ./data -o dump.json
+"$DBF" dump ./data --no-rows                   # schemas and info only
 
 # Visual FoxPro database container
-$DBF dbc ./data/sales.dbc
+"$DBF" dbc ./data/sales.dbc
 
 # Index definitions from any index file
-$DBF index ./data/CUSTOMER.CDX
-$DBF index ./data/CUSTNAME.NTX
+"$DBF" index ./data/CUSTOMER.CDX
+"$DBF" index ./data/CUSTNAME.NTX
 
 # SQLite for ad-hoc queries
-$DBF schema "$FILE" --ddl sqlite > t.sql && $DBF export "$FILE" -f sql >> t.sql
+"$DBF" schema "$FILE" --ddl sqlite > t.sql && "$DBF" export "$FILE" -f sql >> t.sql
 sqlite3 t.sqlite < t.sql
 ```
 
@@ -141,8 +149,9 @@ Memo and index files are found beside the table regardless of case
   dbf2json then decodes as cp1252 and warns. If names or memos show
   mojibake (`penedŠs` for `penedès`, `“ú–{` for `日本`), re-run with
   `--encoding` -- `cp437`/`cp850` for DOS Western European data, `cp932`
-  for Japanese, `cp936`/`cp950`/`cp949` for Chinese/Korean. Decide once
-  per application and record it.
+  for Japanese, `cp936`/`cp950`/`cp949` for Chinese/Korean. Verify and
+  record the encoding for each table and relevant memo; do not assume every
+  file in an application uses the same one.
 * **Character** values have trailing padding removed; **leading spaces
   are kept** (xBase code often right-aligns key fields, e.g. `"  0042"`,
   and `SEEK` depends on it). A blank Character value exports as `""`.
@@ -162,11 +171,13 @@ Memo and index files are found beside the table regardless of case
   the content.
 * **NULL** only exists in Visual FoxPro tables with nullable fields
   (`schema` shows `nullable: true`); those values export as `null`.
-  Elsewhere `null` means blank, not SQL NULL.
+  In other cases `null` can represent a blank or a decoding problem such
+  as numeric overflow; inspect warnings and the source before mapping it.
 * **Deleted records** are rows marked for deletion but not yet `PACK`ed.
-  They are excluded by default; `info.records.deleted` counts them. They
-  are not port data -- but when a count does not match what the old
-  application showed, check whether it ran with `SET DELETED OFF`.
+  They are excluded by default; `info.records.deleted` counts them. Check
+  whether the old application ran with `SET DELETED OFF` and decide with
+  the owner whether any deleted records belong in the port or a separate
+  recovery archive. Do not silently discard them.
 * **Record numbers** (`--recno`, `_recno`) are the physical order. xBase
   screens often show records in index order or rely on `RECNO()`; record
   numbers are not stable keys after a `PACK`.
@@ -202,7 +213,9 @@ ones are candidate keys (`unique`, or the DBC's primary key tag).
 
 ## Porting workflow
 
-When porting a dBase/FoxPro application to 4D:
+When porting a dBase/FoxPro application to 4D, rebuild data only in an
+approved isolated target. Preserve existing data and verified independent
+backups before making changes.
 
 1. Inventory: `dump <dir> --no-rows` for every table's schema, record
    counts and index expressions; `dbc` for each `.dbc`. Check every
@@ -219,10 +232,12 @@ When porting a dBase/FoxPro application to 4D:
 4. Application layer: port `.prg` code, screen (`.scx`/`.fmt`) and report
    logic deliberately; xBase work-area code (`SELECT`, `SCATTER`,
    `REPLACE`) maps to ORDA entities and selections, not line by line.
-5. Verify: compare record counts (active only) and spot-check values
-   per table against the port's seeded data.
-6. Check the dump's dates against the port's "today-relative" screens
-   and shift seeded dates by one offset where needed, as in `4dfmp12`.
+5. Verify: compare record counts for the selected population, including
+   any deliberately retained deleted records, and spot-check values per
+   table against the port's seeded data.
+6. Check dates against "today-relative" screens. Shift only an approved
+   synthetic demo dataset in a separate derived copy, preserving the original
+   extraction, as in `4dfmp12`.
 
 ## Limitations
 
@@ -242,5 +257,5 @@ When porting a dBase/FoxPro application to 4D:
   such (one row per object, properties and method code in memo columns),
   but their column semantics are not interpreted and this has not been
   checked against real files -- verify before relying on it.
-* The whole table is held in memory while reading; xBase tables are at
-  most 2 GB, so this is rarely a constraint.
+* The whole table is held in memory while reading. Estimate available
+  memory and expansion overhead before processing large tables.

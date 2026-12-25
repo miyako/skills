@@ -1,6 +1,8 @@
 # Example: a complete report
 
-A report produced with this procedure. The reproduction project it describes
+A historical report produced with this procedure. Its fixed `/tmp` path is
+an observation, not an instruction to reuse an existing data location; use a
+fresh private path for a new run. The reproduction project it describes
 had five tables (one parent, four children crossing relation / "foreign key" /
 index, and one table with a column per index type) and a `Repro` method that
 ran each condition through `QUERY BY SQL` and `SQL EXECUTE`. The first

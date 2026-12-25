@@ -3,6 +3,9 @@
 Reference for `4dparadox`: how px2json's view of a Paradox / Delphi BDE
 application maps onto 4D constructs when porting. Catalog type codes are
 those of `4dcatalog` (see "Field Types" in `skills/4dcatalog/SKILL.md`).
+These mappings are candidates for an approved migration, not automatic
+changes: preserve the source, review each field and constraint, and verify
+imports and save paths on isolated copies.
 
 ## Field types
 
@@ -15,7 +18,7 @@ shows it and, for BCD, the `scale`. Suggested 4D mappings:
 | `A` | Alpha | string | Alpha (`type="10"`, `limiting_length` = size) -- size is in bytes, see the notes |
 | `N` | Number | number (shortest round-trip decimal) | Real (`6`) |
 | `$` | Money | number | Real (`6`) -- see the precision note |
-| `#` | BCD | number with its stored scale | Real (`6`) when the magnitudes allow it; otherwise Text decimal or integer minor units |
+| `#` | BCD | number with its stored scale | assess exactness and range; use Text decimal or suitable integer minor units when needed |
 | `S` | Short | integer | Integer (`3`) |
 | `I` | Long Integer | integer | Longint (`4`) |
 | `+` | Autoincrement | integer | Longint (`4`), `autosequence="true"`; set the 4D sequence above `info.autoIncrement` after seeding |
@@ -33,19 +36,20 @@ shows it and, for BCD, the `scale`. Suggested 4D mappings:
 Notes:
 
 * **Precision.** 4D Real is a binary double, like Paradox Number and
-  Money, so those survive a round trip exactly. BCD holds up to 32
-  decimal digits exactly; values with more than 15 significant digits, or
-  money that must add up to the cent, do not survive Real. Check the
-  actual magnitudes in the export; otherwise store integer minor units
-  (Integer 64-bit / Longint) or a Text decimal and convert in code.
+  Money; verify the whole export/import path before claiming an exact
+  round trip. BCD holds up to 32 decimal digits exactly, while binary
+  floating point cannot represent many decimal fractions exactly even
+  below 15 digits. Assess scale and range and use suitable integer minor
+  units or Text decimals where needed; Integer 64-bit conversion into
+  the 4D language can lose precision.
 * **Widths are bytes.** An `A20` field holds 20 bytes: with cp932 at most
   10 double-byte characters. 4D's `limiting_length` counts characters, so
   the same size is always enough; check the longest exported value before
   shrinking it.
 * **Blank vs. zero.** Paradox distinguishes blank from 0, `false` and an
-  empty date; 4D fields default to 0 / empty. Seed blanks as 0 / empty
-  unless the port gives blank a meaning (then use a nullable field or a
-  separate flag).
+  empty date. Inspect each field's meaning; preserve the distinction with
+  NULL or a separate flag when needed. Convert to 0 / empty only with
+  explicit per-field approval.
 * **Dates.** 4D Date covers years 100 to 32,767; Paradox can store earlier
   years. px2json flags dates before 0001-01-01; inspect any date before
   year 100 by hand.

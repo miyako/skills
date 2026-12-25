@@ -43,14 +43,25 @@ PROJECT=./MyProject
 TOOL4D=/absolute/path/to/tool4d
 CLI=tools/4dcomponents/dependencies-cli
 "$CLI" check --json --runtime-path "$TOOL4D" "$PROJECT"
+```
+
+Inspect the exit status and JSON before proceeding. If `complete` is false
+or errors are reported, stop; do not install a partial resolution. Then run:
+
+```sh
 "$CLI" install --json --runtime-path "$TOOL4D" "$PROJECT"
+```
+
+Again, stop on a failed or incomplete result before verification:
+
+```sh
 "$CLI" verify --json "$PROJECT"
 ```
 
 On Windows use `tools\4dcomponents\dependencies-cli.exe` and the selected
-tool4d executable. Inspect each command's exit status and JSON: stop if
-`complete` is false or errors are reported. Do not use
-`--no-fail-on-incomplete` to turn a partial result into success. `check`
+tool4d executable. Keep the variables in the same shell or set them again
+for each command. Inspect verification's exit status and JSON as well.
+Do not use `--no-fail-on-incomplete` to turn a partial result into success. `check`
 resolves metadata without installing; `install` downloads remote components
 into `Components/` and writes `Components/.dependencies-cli.json`.
 `verify` checks receipt-owned trees, not a component call or tool4d's

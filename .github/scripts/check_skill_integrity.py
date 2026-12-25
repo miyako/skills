@@ -70,8 +70,14 @@ def norm(text):
 
 
 def slug(text):
-    """GitHub-style heading anchor."""
-    text = re.sub(r"[`*_]", "", text).strip().lower()
+    """Approximate a GitHub heading anchor, preserving literal underscores."""
+    pieces = re.split(r"(`[^`]*`)", text)
+    for index in range(len(pieces)):
+        if index % 2:
+            pieces[index] = pieces[index][1:-1]
+        else:
+            pieces[index] = re.sub(r"(?<!\w)_+|_+(?!\w)", "", pieces[index])
+    text = "".join(pieces).replace("*", "").strip().lower()
     text = re.sub(r"[^\w\- ]", "", text)
     return text.replace(" ", "-")
 
@@ -121,7 +127,11 @@ def anchors(path):
     for _, _, h in headings(path):
         s = slug(h)
         k = seen.get(s, 0)
-        out.add(s if k == 0 else f"{s}-{k}")
+        candidate = s if k == 0 else f"{s}-{k}"
+        while candidate in out:
+            k += 1
+            candidate = f"{s}-{k}"
+        out.add(candidate)
         seen[s] = k + 1
     return out
 
@@ -319,4 +329,5 @@ def main():
     print(f"OK: integrity of {len(skill_names)} skills, {len(files)} Markdown files")
 
 
-main()
+if __name__ == "__main__":
+    main()

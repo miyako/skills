@@ -80,6 +80,9 @@ Icons can have multiple states stacked vertically in a single image. It is the *
 5 and 6-state icons are only available for checkboxes and radio buttons (since v20).
 
 **Supported image formats**: PNG, JPEG, SVG (preferred). TIFF, BMP, GIF are also supported.
+Check the target runtime and capture path before choosing SVG: the
+21.2 tool4d `FORM SCREENSHOT` limitation is described in
+[`screenshot-rendering.md`](screenshot-rendering.md#svg-under-tool4d-212-lts).
 
 Reference: https://developer.4d.com/docs/Concepts/picture
 Reference: https://developer.4d.com/docs/commands/picture-codec-list

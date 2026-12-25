@@ -323,9 +323,10 @@ Reference: https://developer.4d.com/docs/FormObjects/propertiesDisplay#not-rende
 
 Older forms draw a "button" as three objects: a rectangle (the face), a
 text label, and a `display: false` button on top that takes the clicks.
-These do not follow the theme (Liquid Glass, Fluent UI, dark mode), have
-no focus or keyboard behaviour, and the label is a separate object to
-localise. Replace each trio with one real button:
+These may not follow the theme (Liquid Glass, Fluent UI, dark mode), and
+the label is a separate object to localise. A hidden overlay may also lack
+the desired focus or keyboard behavior. If replacement is authorized,
+review each trio's behavior and dependencies before converting it:
 
 * the button keeps its name, method, events and action; it takes the
   label's `text` (keep the `:xliff:` reference) and loses `display`,
@@ -335,11 +336,20 @@ localise. Replace each trio with one real button:
   (`skills/4dcss/references/form-themes.md`), and `top` is moved so the
   button stays centred on the old face.
 
-`skills/4dform/scripts/fake_buttons.py form.4DForm --dry-run` lists the trios it found
-(button bounds within `--tolerance` px of a rectangle, label top-left
-inside the button) and writes nothing; without `--dry-run` it rewrites
-the file, keeping a BOM if present. Check the result in the Form Editor
-and a capture: a label that was not inside its button is left alone.
+From the consumer repository root, set `SKILLSET` to the actual skillset
+root. `python3 "$SKILLSET/skills/4dform/scripts/fake_buttons.py" form.4DForm` lists candidate matches
+(button bounds within `--tolerance` px of a rectangle, label top-left inside
+the button) and writes nothing. `--dry-run` is an explicit alias. Supply
+`--output review.4DForm` to create a **new** review file; the script never
+rewrites the input or overwrites an existing output. It skips ambiguous or
+shared matches and retains a BOM if present.
+
+Geometric matches are not proof that an object is disposable: a label or
+rectangle can have its own references or behavior. Save an independent backup,
+review the diff and explicitly approve each removal before adopting the
+output. Verify the approved result in the Form Editor and on the target
+runtime; a static capture alone is not interaction evidence. The former
+multi-file in-place interface is no longer supported.
 
 ## Positioning and Sizing
 
@@ -570,7 +580,7 @@ button {
 }
 ```
 
-Property names, syntax and specificity (a value in the form JSON beats CSS):
+Property names, syntax and specificity, including the `!important` exception:
 `skills/4dcss/SKILL.md`.
 
 ## Localization

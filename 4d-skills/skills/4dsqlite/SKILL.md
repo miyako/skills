@@ -26,15 +26,17 @@ or a source application:
   (`.anki2`, `.mbtiles`, `.gpkg`, browser and messaging profiles, iOS /
   Android app containers, Core Data stores)
 * their sidecars: `-wal` (write-ahead log; committed transactions are
-  included), `-shm` (reported only), `-journal` (rollback journal; a hot
-  one is detected and, by default, not applied)
+  included), `-shm` (reported by the reader; SQLite may use, create or
+  update it with `--in-place`), `-journal` (rollback journal; a hot one is
+  detected and, by default, not applied)
 
 Files are recognised by their 16-byte header (`SQLite format 3\0`), never
 by extension: a Paradox, dBase or Access `.db`/`.dbf` is reported as "not
 SQLite" (use `4dparadox`, `4ddbf`, `4djetdb`). It does **not** cover 4D's
 own data files (`.4DD`) or 4D artifacts. Encrypted databases (SQLCipher,
-SEE) and SQLite 2 files are detected and refused. Files are only read:
-sqlite2json never writes, repairs, vacuums or checkpoints them.
+SEE) and SQLite 2 files are detected and refused. Database contents are
+read-only; outputs are written separately, and `--in-place` may create or
+update a `-shm` sidecar.
 
 Application code (SQL strings, ORM models and migrations: Django,
 SQLAlchemy, Core Data `.xcdatamodeld`, Room, Entity Framework, Prisma,
@@ -65,7 +67,11 @@ tools/4dsqlite/sqlite2json --version    # sqlite2json 0.1.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from source:
+from source only with explicit user authorization and after the
+[4dtools](../4dtools/SKILL.md) provenance and collision checks.
+The historical commands below can overwrite a binary;
+do not execute them as written. Use an isolated build and preserve existing
+files.
 
 ```sh
 cd vendor/sqlite2json   # in a clone of the skills repository
@@ -77,59 +83,67 @@ Requires a Rust toolchain (1.85 or later) and a C compiler (the SQLite
 amalgamation is compiled by the build).
 
 The surveyed database usually belongs to the upstream author or the
-client and may hold personal data. Keep it out of the published
-repository -- add its directory to the consumer's `.gitignore` and
-`git rm --cached` it if it was committed -- and attribute the original
-author in the port's README or About screen without implying endorsement.
-If the original application may be running, copy the database **with its
-`-wal` file** (and `-journal`, if any) and read the copy.
+client and may hold personal data. Establish permission before publication;
+`.gitignore` does not untrack committed files. Inspect tracked paths and
+obtain explicit approval before untracking. Attribute the original author
+where appropriate without implying endorsement.
+If the original application may be running, coordinate a consistent
+snapshot using a supported procedure such as SQLite's online backup API,
+or stop the application safely first. Copying a live database and its
+`-wal` or `-journal` independently is not necessarily consistent. Preserve
+the source and relevant sidecars and verify the resulting copy before use.
+The [online backup API](https://www.sqlite.org/backup.html) replaces the
+destination's contents; use a new destination, never an existing backup.
 
 ## Usage
 
+Use a private scratch directory and follow
+[safe data-reader exports](../4dtools/SKILL.md#safe-data-reader-exports).
+
 ```sh
-SQ=tools/4dsqlite/sqlite2json
+SQ="$PROJECT_ROOT/tools/4dsqlite/sqlite2json"
 
 # Header (page size, encoding, journal mode, user_version, application
 # id), sidecars, how it was read, object counts, tables with row counts
-$SQ info "$DB"
-$SQ info "$DB" --no-count                    # skip row counts (large files)
+"$SQ" info "$DB"
+"$SQ" info "$DB" --no-count                    # skip row counts (large files)
 
 # Schema: tables (columns, declared type, affinity, NOT NULL, DEFAULT,
 # collation, primary key, rowid alias, AUTOINCREMENT and its sequence,
 # WITHOUT ROWID, STRICT, generated columns), indexes, foreign keys,
 # views, triggers, each with its original SQL
-$SQ schema "$DB"
-$SQ schema "$DB" --ddl sqlite                # the original CREATE statements
+"$SQ" schema "$DB"
+"$SQ" schema "$DB" --ddl sqlite                # the original CREATE statements
 
 # What the columns really hold (storage classes, ranges, text lengths,
 # date-like text, BLOB formats) -- read this before choosing 4D types
-$SQ profile "$DB"
-$SQ profile "$DB" -t orders --limit 100000   # one table, sampled
+"$SQ" profile "$DB"
+"$SQ" profile "$DB" -t orders --limit 100000   # one table, up to 100000 rows
 
-# Rows, in rowid order (primary key order for WITHOUT ROWID tables)
-$SQ export "$DB" -t customer                 # JSON array of objects
-$SQ export "$DB" -t customer -f ndjson       # one object per line (alias: jsonl)
-$SQ export "$DB" -t customer -f csv -o customer.csv
-$SQ export "$DB" -t customer -f csv --delimiter ';' --null NULL
-$SQ export "$DB" -t customer -f sql          # INSERT statements
-$SQ export "$DB" -t customer --rowid         # adds _rowid
-$SQ export "$DB" -t photo --blobs ./blobs    # BLOBs to files, referenced by path
-$SQ export "$DB" -t photo --blobs base64     # or inline (hex|base64)
-$SQ export "$DB" -t customer --limit 20      # first rows only
+# Row order is not guaranteed; do not assume a representative sample
+"$SQ" export "$DB" -t customer                 # JSON array of objects
+"$SQ" export "$DB" -t customer -f ndjson       # one object per line (alias: jsonl)
+"$SQ" export "$DB" -t customer -f csv -o customer.csv
+"$SQ" export "$DB" -t customer -f csv --delimiter ';' --null NULL
+"$SQ" export "$DB" -t customer -f sql          # INSERT statements
+"$SQ" export "$DB" -t customer --rowid         # adds _rowid
+"$SQ" export "$DB" -t photo --blobs ./blobs    # BLOBs to files, referenced by path
+"$SQ" export "$DB" -t photo --blobs base64     # or inline (hex|base64)
+"$SQ" export "$DB" -t customer --limit 20      # up to 20 rows
 
 # Every table (-t/-x select; --include-internal adds sqlite_sequence,
 # sqlite_stat* and virtual-table shadow tables)
-$SQ export "$DB" -f ndjson -o ./export       # one file per table + JSON report on stdout
-$SQ export "$DB" -o ./export --report report.json
-$SQ dump "$DB" -o dump.json                  # one JSON document, rows included
-$SQ dump "$DB" --no-rows                     # schema and counts only
-$SQ dump "$DB" -f sql -o dump.sql            # SQL script that recreates the database
+"$SQ" export "$DB" -f ndjson -o ./export       # one file per table + JSON report on stdout
+"$SQ" export "$DB" -o ./export --report report.json
+"$SQ" dump "$DB" -o dump.json                  # one JSON document, rows included
+"$SQ" dump "$DB" --no-rows                     # schema and counts only
+"$SQ" dump "$DB" -f sql -o dump.sql            # SQL script that recreates the database
 
 # Find databases in an application folder, whatever their extension
-$SQ scan ./app -r
+"$SQ" scan ./app -r
 
 # Integrity check (read-only); exit code 2 when a check fails
-$SQ verify "$DB"
+"$SQ" verify "$DB"
 ```
 
 Global options, before or after the subcommand:
@@ -142,8 +156,8 @@ Global options, before or after the subcommand:
 * `--wal auto|ignore|require`: apply the committed transactions of a
   `-wal` file (default), read the main file alone, or fail without a
   valid WAL. `--in-place` lets the engine read a WAL database beside the
-  original instead of from a private copy (SQLite may then create a
-  `-shm` file there).
+  original instead of from a private copy (SQLite may then create or
+  update a `-shm` file there).
 * `--recover-journal`: apply a hot rollback journal -- to a private copy,
   never to the original.
 * `--text lossy|strict|preserve` for TEXT bytes that are not valid in the
@@ -190,8 +204,11 @@ sidecars.
   milliseconds), as Julian day REAL, or as Core Data / Cocoa REAL seconds
   since 2001-01-01. `profile.text.looksLike` counts ISO dates, datetimes
   and times; for numbers, check the range (`profile.integer.min/max`) and
-  the application code. Record the convention per column.
-* **Booleans** are integers 0/1 (`profile.integer.only0and1`).
+  the application code. Ranges alone do not prove a date convention.
+  Record the confirmed convention per column and preserve ambiguous values.
+* **Booleans** are commonly represented as integers 0/1
+  (`profile.integer.only0and1`), but those values alone do not establish
+  that a column is Boolean; verify its intended use.
 * **BLOBs** export as `{"bytes": N, "format": "png"}` by default in JSON
   (`format` when the content is a recognised image, document, archive,
   plist or nested SQLite database), hex in CSV, `X'..'` literals in SQL;
@@ -251,16 +268,20 @@ sidecars.
   raw parser's own WAL reader; uncommitted frames are ignored.
   `info.sidecars.wal` reports frames, commits and why the valid log ends
   early, if it does. Copying only the main file of a WAL database loses
-  those transactions: always copy `-wal` with it.
+  those transactions. A consistent snapshot must account for the WAL;
+  copying the main file and WAL separately while writes continue is not
+  enough to guarantee consistency.
 * A **hot rollback journal** (`-journal` with content,
   `info.sidecars.journal.state: "possibly hot"`) means a transaction was interrupted: the main file may
   be half-written. It is not applied by default (a warning says so);
   `--recover-journal` rolls the transaction back on a private copy, which
   is what SQLite would do on the next open. Compare both readings.
-* sqlite2json never creates, deletes or changes files beside the
-  database (except `-shm` with `--in-place`), so it is safe to run on a
-  live application's files -- but a database being written while it is
-  read may give an inconsistent snapshot. Prefer a copy.
+* sqlite2json does not create, delete or change files beside the database
+  except `-shm` with `--in-place`; use that option only with approval.
+  An in-place read transaction can also delay WAL checkpoint progress;
+  see [SQLite WAL concurrency](https://www.sqlite.org/wal.html#concurrency).
+  A database being written during a read may yield an inconsistent result.
+  Use the supported snapshot procedure above, not an ordinary live-file copy.
 
 ## Damaged databases
 
@@ -281,7 +302,9 @@ review them before seeding a port. Deleted rows are not recovered.
 
 ## Porting workflow
 
-When porting an application built on SQLite to 4D:
+When porting an application built on SQLite to 4D, rebuild data only in an
+approved isolated target. Preserve existing data and verified independent
+backups before making changes.
 
 1. Inventory: `scan` the application folder for every database; for
    each, `info`, `verify` and `dump --no-rows`. Note the encoding,
@@ -309,13 +332,15 @@ When porting an application built on SQLite to 4D:
    `json_extract`, `group_concat`, `ifnull`, `||`) and `LIKE` /
    `COLLATE NOCASE` semantics need explicit equivalents.
 6. Verify: compare row counts and spot-check values per table against the
-   port's seeded data; shift seeded dates for "today-relative" screens
-   where needed, as in `4dfmp12`.
+   port's seeded data. For "today-relative" screens, shift only an approved
+   synthetic demo dataset in a separate derived copy, preserving the original
+   extraction, as in `4dfmp12`.
 
 ## Limitations
 
-* Read-only: sqlite2json does not modify, repair, vacuum or checkpoint
-  files.
+* Database contents are read-only: sqlite2json does not repair, vacuum or
+  checkpoint them. Outputs are written separately; `--in-place` may create
+  or update a `-shm` sidecar and delay checkpoint progress.
 * Encrypted databases (SQLCipher, SEE, wxSQLite3, ...) and SQLite 2
   files are detected but not read.
 * Virtual tables need their module: FTS3/4/5 and R*Tree are built in;
@@ -323,8 +348,9 @@ When porting an application built on SQLite to 4D:
   exported with `--include-internal`). The raw backend never reads
   virtual tables and exports VIRTUAL generated columns as NULL (with a
   warning); use the engine for both.
-* The `-shm` file is not read (it only indexes the WAL, which is
-  scanned directly).
+* The raw parser scans the WAL directly without reading `-shm`. With
+  `--in-place`, the SQLite engine may use, create or update the shared-memory
+  index beside the database.
 * Deleted rows in free pages or freeblocks are not recovered.
 * Custom collations, functions and extensions loaded by the application
   are not available: views, triggers and indexes that need them are

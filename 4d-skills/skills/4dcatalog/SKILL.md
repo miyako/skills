@@ -42,15 +42,27 @@ When instructed to create a new database schema:
 
 ## Validation (read this first)
 
-**Always** validate with this exact command:
+From the consumer repository root, set `SKILLSET` to the actual skillset
+directory (often `.agents`) and validate the catalog with:
 
 ```sh
-tools/4dcatalog/xmllint --noout --nonet --dtdvalid schemas/4dcatalog/base.dtd <file>
+SKILLSET=".agents"
+CATALOG="Project/Sources/catalog.4DCatalog"
+tools/4dcatalog/xmllint --noout --nonet \
+  --dtdvalid "$SKILLSET/schemas/4dcatalog/base.dtd" "$CATALOG"
 ```
+
+For a differently mounted skillset or nested project, replace these paths
+with the actual locations.
 
 Prefer `tools/4dcatalog/xmllint` (or `tools\4dcatalog\xmllint.exe` on Windows) over any
 system-installed xmllint. If `tools/4dcatalog/xmllint` does not exist, provision it
 first by reading `skills/4dtools/SKILL.md`.
+
+For optional semantic DTD queries, see
+[4dref provisioning](../4dtools/references/tool-provisioning.md#4dref).
+Its embedded DTD is a dated snapshot and does not replace the canonical DTD
+validation above, UUID checks, or runtime/import validation.
 
 - `--nonet` is **required**. Without it xmllint tries to fetch the remote
   DOCTYPE URL (`http://www.4d.com/dtd/2007/base.dtd`) which does not resolve
@@ -81,17 +93,20 @@ differently after import:
 
 Do not treat a successful DTD validation as proof of runtime acceptance.
 The local DTD declares UUID attributes as character data, so it does not
-enforce their uniqueness. To check for duplicate identifiers in defining
-elements, use:
+enforce their uniqueness. With `SKILLSET` and `CATALOG` set as above, check
+for duplicate identifiers in defining elements:
 
 ```sh
-grep -oE '<(base|table|field|index|relation) [^>]*uuid="[^"]*"' Project/Sources/catalog.4DCatalog \
-  | grep -oE ' uuid="[^"]*"' | sort | uniq -d
+python3 "$SKILLSET/skills/4dcatalog/scripts/check_catalog_uuids.py" "$CATALOG"
 ```
 
-(no output = no duplicate identifiers in the matched defining elements).
-References such as `field_ref`, `table_ref`, and `field_uuid` are not
-definitions and are not included by this check.
+Exit `0` means no duplicate definitions were found, `1` means duplicates,
+and `2` means the file could not be checked. The parser does not fetch
+external DTDs and rejects internal DTD subsets. It checks case-insensitive
+UUID text on `base`, `table`, `field`, `index` and `relation` elements;
+references such as `field_ref`, `table_ref` and `field_uuid` are excluded.
+It does not validate UUID format, references, historical IDs or runtime
+behavior; perform DTD and applicable 4D validation separately.
 
 When a port must preserve external UUID strings (e.g. FileMaker 主キー),
 use a longint autosequence primary key plus a plain Text column holding
@@ -164,7 +179,7 @@ every `field_uuid="X"` and `<field_ref uuid="X">` in primary keys,
 indexes, and relations must use the same value. Never change an existing
 UUID.
 
-**Deterministic scheme** (recommended -- avoids tracking state):
+**Deterministic fixture scheme** (for a new isolated catalog):
 
 ```
 {prefix}{table_id 3 digits}{field_id 4 digits}{zero-padded to 32 chars}
@@ -174,6 +189,12 @@ Prefixes: `A` table, `B` base, `C` index, `D` relation, `F` field.
 
 Example: table 1 field 2 = `F0010002000000000000000000000000`,
 its index = `C0010002000000000000000000000000`.
+
+This scheme is not globally unique and does not track previously used IDs.
+Do not use it to merge catalogs or add to an existing one without checking
+all existing and previously used identifiers. Generate new UUIDs for
+existing projects, check for collisions, and never reuse a deleted
+identifier. Preserve existing UUIDs and references.
 
 ## Naming Rules for Tables and Fields
 
@@ -204,7 +225,8 @@ Instead of `type` use `itemType`, `penType`, `inkType`, etc. Instead of
 `date` use `orderDate`, `createdDate`, etc. Instead of `string` use
 `labelText`, etc.
 
-Full list of reserved single-word 4D commands:
+Examples of reserved single-word 4D commands (not an exhaustive list;
+verify against the target version's documentation):
 `Sum`, `Average`, `Max`, `Min`, `Int`, `Dec`, `String`, `Date`, `Time`,
 `Type`, `Length`, `Position`, `Num`, `Abs`, `Exp`, `Log`, `Cos`, `Sin`,
 `Tan`, `Mod`, `Random`, `Round`, `Trunc`, `Char`, `Lowercase`,
@@ -529,6 +551,13 @@ When modifying a `.4DCatalog`:
 - Preserve the existing document encoding and XML declaration.
 - Avoid unrelated formatting or whitespace changes.
 
+Catalog changes can affect existing data and application behavior. Before
+destructive or type-changing work, identify affected data, code, indexes and
+relations; obtain explicit approval for the intended migration and verify an
+independent recoverable backup outside disposable worktrees before applying
+it. Do not assume that DTD validation proves data migration or application
+compatibility.
+
 ### UUIDs are immutable
 
 Never change an existing UUID. UUIDs are stable identifiers referenced by
@@ -537,21 +566,20 @@ those references silently.
 
 ### Deleting a table
 
-When removing a table, also remove:
-- All `<relation>` elements where the table appears as source or
-  destination (check both `<related_field kind="source">` and
-  `<related_field kind="destination">`)
-- All `<index>` elements that reference fields in the deleted table
-- Any foreign key fields in other tables that pointed to this table
-  (or ask the user what to do with them)
+When removal is authorized, identify all `<relation>` elements where the
+table is a source or destination and all `<index>` elements referencing its
+fields. Include necessary catalog changes in the approved migration.
+Independently assess foreign-key fields in other tables and the data they
+contain; do not delete those fields or their data without explicit approval.
+If the intended treatment is unclear, stop and ask.
 
 ### Deleting a field
 
-When removing a field, also remove:
-- Any `<index>` elements that reference the field (check `<field_ref uuid>`)
-- Any `<relation>` elements where the field is the source or destination
-- The `<primary_key>` element if the field was the primary key
-- If the field was a foreign key, remove the corresponding relation
+When removal is authorized, identify `<index>` elements that reference the
+field (check `<field_ref uuid>`), `<relation>` elements where it is a source
+or destination, and any `<primary_key>` declaration. Include necessary
+catalog changes in the approved migration; assess the stored values and
+application dependencies separately.
 
 ### Renaming a table or field
 
@@ -585,66 +613,9 @@ After any modification, validate the resulting file against the DTD.
 
 ## Visualizing a catalog
 
-When the user asks to see, diagram, chart, map, or explore a catalog's schema
-rather than edit it, use `4d-catalog-diagram`. It reads the same
-`.4DCatalog` file and writes an interactive single-file HTML diagram, an SVG,
-a PNG, or plain-text Mermaid/Graphviz source.
-
-```sh
-tools/4dcatalog/4d-catalog-diagram Project/Sources/catalog.4DCatalog
-```
-
-That writes `catalog.html` next to the input: one self-contained file with no
-external assets, so it opens straight from disk with no server.
-
-If `tools/4dcatalog/4d-catalog-diagram` does not exist, provision it first by
-reading `skills/4dtools/SKILL.md`. Do not fall back to XSLT, Graphviz,
-Mermaid, or a hand-written renderer — this tool exists to replace those. When
-the user specifically wants a Mermaid `erDiagram` to paste into a document, or
-Graphviz source to feed to `dot`, use `-f mmd` / `-f dot` rather than writing
-that source by hand:
-
-```sh
-tools/4dcatalog/4d-catalog-diagram Project/Sources/catalog.4DCatalog -f mmd -o -
-```
-
-Both write to stdout with `-o -`, so they can be piped or appended directly.
-
-To answer a question about the schema instead of drawing it, ask for JSON:
-
-```sh
-tools/4dcatalog/4d-catalog-diagram inspect Project/Sources/catalog.4DCatalog
-```
-
-The JSON lists every table, field, type and relation, plus an `analysis` block
-naming tables with no primary key, isolated tables, and the most connected
-tables. Prefer this over reading the raw XML when the question is about shape
-rather than syntax.
-
-A whole catalog is usually too much to look at. Narrow it:
-
-| Intent | Flags |
-|--------|-------|
-| One table and its immediate relations | `--focus TABLE --depth 1` |
-| A named set of tables | `--tables A,B,C` |
-| Everything matching a pattern | `--tables-match '^INVOICE'` |
-| What one field joins to | `--field TABLE.FIELD` |
-| An image to paste into a document | `-f png --scale 2` |
-| Mermaid source for a Markdown file | `-f mmd` |
-| Graphviz source for another pipeline | `-f dot` |
-
-Tables just outside the selection are drawn as dimmed stubs so the boundary is
-visible; `--external-refs hide` removes them and `--external-refs include`
-draws them in full.
-
-In the HTML output, `file.html#TABLE` opens focused on one table and
-`file.html#TABLE.FIELD` also highlights one field, which makes a rendered
-diagram linkable from a review comment or an issue.
-
-The tool never modifies the catalog, so it is safe to run before validating.
-Note that it is deliberately permissive — it will happily draw a file that
-fails DTD validation, so do not treat a successful render as evidence that the
-catalog is valid.
+For diagrams, exploration or schema-shape questions, read
+[Visualizing a catalog](references/visualizing.md). Use a new output path and
+review collisions; a successful diagram does not validate the catalog.
 
 ## DTD Errors
 

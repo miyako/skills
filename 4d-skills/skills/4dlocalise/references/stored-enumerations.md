@@ -16,23 +16,27 @@ per language (`nameEN` / `nameJA`).
 | XLIFF | `Status_ToDo`, `Status_Pending`, `Status_InProgress`, `Status_Completed` in every `.lproj` |
 | ORDA list boxes | entity class: `Function get statusLabel` → `StatusLabel(This.status)` and `Function orderBy statusLabel` → sorts by `status` (by key, so the label order differs per language; document it or sort by a key index) |
 | Classic table forms (input/output/print) | the field object becomes an expression `StatusLabel([Task]status)` with `enterable: false` |
-| Editable drop-downs | `StatusDropdown($key) : Object` returns `{values: labels; index; currentValue}` built from `StatusKeys()` + `StatusLabel`; on `On Data Change`, write `StatusKeys()[$dropdown.index]` back to the entity or field |
+| Editable drop-downs | `StatusDropdown($key) : Object` returns `{values: labels; index; currentValue}` built from `StatusKeys()` + `StatusLabel`; on `On Data Change`, validate the index and write the corresponding key back to the entity or field |
 | Search | match the typed text against the *labels*, collect the matching keys, then `query("status in :1"; $keys)` |
 | Sample-data generation | keeps writing keys |
 
 ## Checklist
 
-- [ ] No displayed status reads the stored value directly (grep the field name in forms and `.4dm`)
-- [ ] `choiceList` / static `values` on status inputs removed (they would show and write labels)
+- [ ] Reviewed intended status displays and fallback behavior, including dynamically referenced code
+- [ ] Reviewed `choiceList` / static `values` before any approved conversion; verified selection and stored-value semantics
 - [ ] Search by label works in each language
 - [ ] Rebuild drop-down `values` after a language switch (SKILL.md, "Switching Language at Runtime")
+
+Handle placeholders, unknown existing keys and out-of-range or unset
+indices without silently replacing stored values. Preserve the existing
+save and cancellation behavior.
 
 ## Variant: a numeric key whose label lives only in the data
 
 When the stored key is a number and the shipped data already carries a
 label (e.g. a page table with a page number and a stored tab title), keep
-the column as the **fallback** and prefer the XLIFF lookup, so the data
-file stays language-free:
+the column as the **fallback** and prefer the XLIFF lookup. This preserves
+the existing stored label; it does not make that fallback language-free:
 
 ```4d
 $id:="Page_Tab"+String($page)

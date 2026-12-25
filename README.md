@@ -52,6 +52,8 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dmethods`](4d-skills/skills/4dmethods/SKILL.md) | Method attributes and which methods to hide from the Run Method dialog |
 | [`4dmodernise`](4d-skills/skills/4dmodernise/SKILL.md) | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands and their replacements |
 | [`4dconversion`](4d-skills/skills/4dconversion/SKILL.md) | Coordinate binary-to-project export, diagnostic sub-skills, compatibility changes and safe verification |
+| [`4denablebutton`](4d-skills/skills/4denablebutton/SKILL.md) | Review obsolete enable/disable button calls and migrate approved current-form cases |
+| [`4dscrollablearea`](4d-skills/skills/4dscrollablearea/SKILL.md) | Review and migrate supported grouped legacy scrollable areas |
 | [`4dmissingpicture`](4d-skills/skills/4dmissingpicture/SKILL.md) | Investigate missing-picture conversion errors and assess case-specific acceptance without changing the exporter result |
 | [`4dmandatory`](4d-skills/skills/4dmandatory/SKILL.md) | Decide and validate project-mode remediation of unsupported legacy Mandatory fields without conflating entry and NULL rules |
 | [`4dcompile-errors`](4d-skills/skills/4dcompile-errors/SKILL.md) | 4D compiler and Check Syntax diagnostics by exact message/id in all available UI localizations: lookup, safe syntax/type repair, caller/callee conflicts, object syntax and build errors; read-only CLI binaries for macOS, Linux and Windows |
@@ -133,8 +135,8 @@ Once mounted:
   `.agents/AGENTS.md` and the skills under `.agents/skills/`"), since a
   nested `AGENTS.md` is not read automatically;
 * tools provisioned by `4dtools` still go under the **consumer** repository's
-  `tools/<skill>/` (e.g. `tools/4dlsp/`), never inside `.agents/`. Git-ignore
-  only those directories, not the whole `tools/` folder -- see
+  `tools/` (e.g. `tools/4dlsp/` or shared `tools/fixerupper/`), never inside
+  `.agents/`. Git-ignore only those directories, not the whole `tools/` folder -- see
   [`4dproject`](4d-skills/skills/4dproject/SKILL.md) for the canonical
   `.gitignore`.
 
@@ -161,6 +163,7 @@ maintained in this repository, under this repository's license):
 | `sqlite2json` | in-tree ([`vendor/sqlite2json`](https://github.com/miyako/skills/tree/main/vendor/sqlite2json)) | MIT |
 | `dependencies-cli` | [miyako/dependencies-cli](https://github.com/miyako/dependencies-cli) | MIT |
 | `4dcompile-errors` | [miyako/4d-compile-errors-cli](https://github.com/miyako/4d-compile-errors-cli) | MIT |
+| `4dref` | [miyako/4dref](https://github.com/miyako/4dref) | MIT |
 
 The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and
@@ -204,6 +207,9 @@ The `dist` branch carries skills and installers, not the binaries.
 Updating the skillset does not build or replace installed tools.
 `dependencies-cli` is an exception: its assets are published by its own
 upstream release, not by the skills release.
+The optional `4dref` v1.0.0 tool is also published separately. Its pinned
+provisioning steps and snapshot/compatibility limitations are documented in
+[`4dtools`](4d-skills/skills/4dtools/references/tool-provisioning.md#4dref).
 
 By default, an Ubuntu planning job reuses unchanged tools from the latest
 previous stable release of this repository. Build keys bind source submodule
@@ -366,3 +372,10 @@ and in `AGENTS.md`, the canonical `.gitignore`, form-example keys against
 `formsSchema.json`, and no project-specific names in skills). Run both
 locally before pushing. When a review generalises a note taken from one
 project, add that project's name to `DENYLIST` in the integrity script.
+
+The [skill inventory summary](docs/INVENTORY.md) lists entry-point and
+reference sizes. Source-repository inventory, explicit skill-link analysis and
+reproducible committed-source bundle commands are documented in
+[`docs/MIGRATION.md`](https://github.com/miyako/skills/blob/main/docs/MIGRATION.md).
+These optional tools do not
+change the published `dist` workflow.

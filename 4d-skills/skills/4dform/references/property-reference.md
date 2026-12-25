@@ -272,18 +272,6 @@ Return-key behaviour is a separate property, `defaultButton: true`.
 |---|---|---|---|---|---|
 | `listboxType` | List Box Type | — | lb | — | — |
 
-**A collection or entity-selection list box must declare
-`"listboxType": "collection"` explicitly.** When the property is absent the
-list box defaults to the **array** type: bound to `Form.guests` (an entity
-selection) with `This.xxx` columns it still renders its headers -- and zero
-rows, with no error anywhere, in the IDE and in screenshots alike. The
-property is easy to miss because the form editor shows a data-source type
-for the object either way. Values: `array`, `currentSelection`,
-`namedSelection`, `collection` (the last one covers entity selections too).
-Note it is `listboxType` on the list box itself -- the similarly named
-`dataSourceTypeHint` belongs to columns, inputs and tabs, not to `lb`.
-Measured on 21.2 LTS (100691): adding the property made an 11-entity
-selection render all rows (`skills/4dform` schema, "listbox").
 | `columns` | Columns | — | lb | — | — |
 | `showHeaders` | Show Headers | — | lb, wp | — | — |
 | `showFooters` | Show Footers | — | lb, wp | — | — |
@@ -331,6 +319,19 @@ selection render all rows (`skills/4dform` schema, "listbox").
 | `name` | Object Name | — | lbc, lbh, lbf | — | — |
 | `iconPlacement` | Icon Placement | — | lbh | — | — |
 | `variableCalculation` | Variable Calculation | — | lbf | — | — |
+
+**A collection or entity-selection list box must declare
+`"listboxType": "collection"` explicitly.** When the property is absent the
+list box defaults to the **array** type: bound to `Form.guests` (an entity
+selection) with `This.xxx` columns it still renders its headers -- and zero
+rows, with no error anywhere, in the IDE and in screenshots alike. The
+property is easy to miss because the form editor shows a data-source type
+for the object either way. Values: `array`, `currentSelection`,
+`namedSelection`, `collection` (the last one covers entity selections too).
+Note it is `listboxType` on the list box itself -- the similarly named
+`dataSourceTypeHint` belongs to columns, inputs and tabs, not to `lb`.
+Measured on 21.2 LTS (100691): adding the property made an 11-entity
+selection render all rows (`skills/4dform` schema, "listbox").
 
 ## Subform-Specific
 

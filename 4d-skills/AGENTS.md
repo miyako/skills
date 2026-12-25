@@ -43,14 +43,12 @@ Tools provisioned by `4dtools` are installed under `tools/` at the root of
 the repository being worked on -- never inside the skillset (e.g. not under
 `.agents/`).
 
-Every tool currently provisioned is used by exactly one 4D skill, so
-each is installed into a subdirectory named after that skill (e.g.
-`tools/4dcatalog/`, `tools/4dform/`, `tools/4dlsp/`, `tools/4dlang/`),
-keeping each skill's tooling isolated. A future tool genuinely needed by
-more than one skill would instead stay directly under `tools/`. See
-`skills/4dtools/SKILL.md` for the exact destination of each tool.
+Tools used by one skill are installed into a subdirectory named after that
+skill (e.g. `tools/4dcatalog/` or `tools/4dform/`). Shared tools use their own
+directory under `tools/`, such as `tools/fixerupper/`. See
+`skills/4dtools/SKILL.md` for each destination.
 
-Git-ignore only those per-skill directories, never the whole `tools/`
+Git-ignore only those provisioned directories, never the whole `tools/`
 folder: repositories may commit their own scripts there. The canonical
 `.gitignore` is in `skills/4dproject/SKILL.md`.
 
@@ -68,53 +66,25 @@ Before every tool4d or LSP start, check the target project's
 inside the repository. If declared dependencies need staging, follow
 [4dcomponents](skills/4dcomponents/SKILL.md) before starting.
 
-The `4dtools` skill currently provisions tools such as:
-
-- `xmllint`
-- `boon` (JSON Schema validator)
-- `tool4d-lsp-stdio` (4D LSP bridge for validation and code intelligence)
-- `dependencies-cli` (experimental component staging for tool4d; its
-  releases are published separately in `miyako/dependencies-cli`)
-- `4d-language-classic` (natural-language lookup service for 4D
-  classic-language commands)
-- `4d-language-oop` (natural-language lookup service for the 4D object
-  (OOP) language class reference)
-- `4d-catalog-diagram` (renders a `.4DCatalog` as an HTML diagram, SVG or
-  PNG)
-- `fourdform` (static `.4DForm` to PNG reference previews, macOS/Windows
-  arm64/x64; not real 4D runtime captures or native screenshots)
-- `fmp2json` / `fmp2sqlite` (FileMaker `.fmp12` table/record dumps for
-  ports and surveys; macOS/Linux arm64/x64, Windows x64)
-- `jetdb` (Microsoft Access `.mdb`/`.accdb` reader: tables, schema, CSV
-  export, queries, VBA, forms/reports, macros; macOS/Linux arm64/x64,
-  Windows x64)
-- `dbf2json` (dBase / Clipper / FoxPro / Visual FoxPro `.dbf` reader:
-  schema, JSON/CSV/SQL export, `.dbc` containers, index expressions;
-  macOS/Linux arm64/x64, Windows x64)
-- `px2json` (Borland Paradox `.DB`/`.MB` reader: schema, primary keys,
-  JSON/CSV/SQL export, memos and BLOBs, encrypted tables, integrity
-  checks; macOS/Linux arm64/x64, Windows x64)
-- `tps2json` (Clarion TopSpeed `.tps` reader: every table in a file,
-  schema with keys, JSON/CSV/SQL export, MEMO/BLOB extraction, OWNER
-  passwords; macOS/Linux arm64/x64, Windows x64)
-- `ixf2json` (IBM PC/IXF `.ixf` reader for Db2 exports: columns, primary
-  key, Db2 indexes, JSON/CSV/SQL export, LOB and XML files, consistency
-  checks; macOS/Linux arm64/x64, Windows x64)
-- `sqlite2json` (SQLite 3 database reader: schema, keys, indexes, foreign
-  keys, views and triggers, JSON/CSV/SQL export, column storage profiles,
-  WAL and journal handling, integrity checks with an independent raw
-  parser; macOS/Linux arm64/x64, Windows x64)
-- `4dcompile-errors` (4D compiler diagnostic lookup and statement context;
-  macOS universal, Linux x64/arm64 and Windows x64 releases from the
-  separate `miyako/4d-compile-errors-cli` repository)
+The [4dtools tool catalog](skills/4dtools/references/tool-catalog.md) describes supported tools and platform scope.
 
 Individual skills specify which tools they require.
 
 ## Skill Selection
 
 Use the most specific applicable skill. Each skill is a `SKILL.md` file
-in the `skills/` directory relative to this file. Every topic has exactly
-one owning skill; other skills link to it instead of restating it.
+in the `skills/` directory relative to this file. Prefer the designated
+owner for each topic; when ownership or guidance is unclear, surface the
+conflict rather than inventing a resolution.
+
+Inspect the repository and its artifacts before selecting a primary skill.
+Start with that skill alone; add another when the work crosses an ownership
+boundary, and open references only for the current task. Use the owning
+skill's tools and schemas for exact details. If the available evidence does
+not establish an API or behavior, report the gap rather than inventing it.
+Demo routes apply to attendee-facing demos; technote routes require the
+technote repository described below. Ordinary projects use the general
+4D routes unless their task calls for a specialised workflow.
 
 Skill folders are flat (`skills/<name>/`) so agent hosts discover them;
 the group is in the name:
@@ -141,6 +111,9 @@ and reading budget.
 | Look up a 4D command, class member or language pitfall | [4dlang](skills/4dlang/SKILL.md#route-table), then [4dlsp](skills/4dlsp/SKILL.md#validate-command) for changed code. |
 | Fix a 4D compiler or Check Syntax diagnostic by message/id | [4dcompile-errors](skills/4dcompile-errors/SKILL.md) for the exact message and repair procedure; use [4dlang](skills/4dlang/SKILL.md) for the correct API and [4dlsp](skills/4dlsp/SKILL.md#validate-command) to revalidate. |
 | Convert a binary database to a project or interpret its conversion log | [4dconversion](skills/4dconversion/SKILL.md) coordinates safe export, focused remediation and verification. |
+| Plan a fixerupper CLI migration | [4dconversion](skills/4dconversion/SKILL.md) for review gates and the applicable focused skill; use [4dtools](skills/4dtools/SKILL.md) if provisioning is needed, and [4dmandatory](skills/4dmandatory/SKILL.md) for Mandatory fields. |
+| Migrate obsolete enable/disable button calls | [4denablebutton](skills/4denablebutton/SKILL.md) reviews scope and applies only approved replacements. |
+| Remediate an unsupported legacy scrollable area | [4dscrollablearea](skills/4dscrollablearea/SKILL.md) reviews grouped list boxes and applies only approved conversions. |
 | Investigate or dismiss a specific missing-picture conversion error | [4dmissingpicture](skills/4dmissingpicture/SKILL.md) for evidence, recovery and case-specific acceptance. |
 | Resolve unsupported legacy Mandatory fields in a project migration | [4dmandatory](skills/4dmandatory/SKILL.md) for per-field decisions, entry and NULL semantics, and parity checks. |
 | Validate code, compilation and runtime behavior | [4dlsp](skills/4dlsp/SKILL.md#validate-command) checks changed `.4dm` files; its [compiled-mode limitations](skills/4dlsp/SKILL.md#compiled-mode-errors-the-lsp-does-not-catch) route to a real compile. Use [4dcli](skills/4dcli/SKILL.md#task-router) for compilation, runtime tests or captures; syntax checks alone do not prove behavior. |
@@ -186,6 +159,8 @@ and reading budget.
 | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands | 4dmodernise | `skills/4dmodernise/SKILL.md` |
 | Compiler / Check Syntax diagnostics by exact message or id in any UI language, syntax/type repair, build errors | 4dcompile-errors | `skills/4dcompile-errors/SKILL.md` |
 | Binary-to-project conversion, logs, compatibility changes and remediation | 4dconversion | `skills/4dconversion/SKILL.md` |
+| Reviewed migration of obsolete enable/disable button calls | 4denablebutton | `skills/4denablebutton/SKILL.md` |
+| Reviewed migration of grouped legacy scrollable areas | 4dscrollablearea | `skills/4dscrollablearea/SKILL.md` |
 | Missing-picture conversion errors and case-specific acceptance | 4dmissingpicture | `skills/4dmissingpicture/SKILL.md` |
 | Unsupported legacy Mandatory fields in project conversion | 4dmandatory | `skills/4dmandatory/SKILL.md` |
 | XLIFF localisation and generation scripts, `Localized string`, stored enumerations (key stored, label shown), language-following attributes, following the OS language or an in-app language switch | 4dlocalise | `skills/4dlocalise/SKILL.md` |
@@ -239,8 +214,8 @@ proprietary 4D artifact.
 
 Several skills carry longer material under `references/` (and some
 skills, e.g. `4dform`, `4dlocalise` and `4dcli`, scripts under `scripts/`). Do not read those files directly -- route
-to them through the route table in the owning `SKILL.md`; `4dform`'s table
-also states how many of its files a task may open.
+to them through the route table in the owning `SKILL.md`; open every
+reference needed for the task, and revisit it when verification requires it.
 
 `4dcli` is the only skill that runs the 4D or `tool4d` binary itself. It
 is separate from `4dtools`, which provisions this skillset's own helper
@@ -305,75 +280,16 @@ For multi-step 4D coding sessions (writing, validating, fixing, exploring
 code), use the one-shot subcommands (`hover`, `completion`,
 `goto-definition`, `document-symbols`) for a handful of calls, or start a
 self-managed persistent server (`tool4d-lsp-stdio mcp --project ...`,
-which prints a PID and returns) and reuse it across many calls, stopping
-it (`mcp --stop`) at the end of the task -- no host configuration
-required. See `skills/4dlsp/SKILL.md` for details; older provisioned
+which prints a PID and returns) and reuse it across many calls. Record its
+PID and stop it at the end only after verifying that this task started it;
+never stop another session's server. No host configuration is required.
+See `skills/4dlsp/SKILL.md` for details; older provisioned
 builds may lack these one-shot subcommands, in which case fall back to
-its "No MCP client available" section or the host-level suggestion below.
+its "No MCP client available" section.
 
-### Suggesting a persistent MCP server to the user
-
-`validate` alone can miss obsolete or renamed 4D commands (see
-`skills/4dlsp/SKILL.md`). The one-shot `hover` subcommand (or a
-self-managed `mcp --project ...` server, both described above) already
-closes this gap without any host configuration -- **prefer that first**.
-
-Only suggest a **host-registered** MCP server as a secondary option, and
-only when it would add value beyond what you can already do yourself --
-either your provisioned `tool4d-lsp-stdio` build predates the one-shot
-subcommands and self-managed server mode (check `--help`), or the user
-is working on this same `.4DProject` across a long session (e.g. a full
-day) and would rather the host keep one `tool4d-lsp-stdio mcp
---foreground` process alive and attached for the whole time, instead of
-you starting/stopping a self-managed server per task.
-
-At the start of a session involving `.4dm` work, if **all** of the
-following hold, suggest the user add this as a host-level MCP server
-(most agent hosts expose an "Add MCP Server" setting: name, command,
-arguments, environment variables, timeout):
-
-* No MCP tool backed by `tool4d-lsp-stdio` already appears in your own
-  available tool list (do not suggest this if one is already configured).
-* Your provisioned `tool4d-lsp-stdio` lacks the one-shot subcommands
-  (`hover`, etc.) and self-managed `mcp --project ...` server mode --
-  check `tool4d-lsp-stdio --help`. If those are present, use them
-  directly instead of suggesting host configuration.
-* The workspace contains a resolvable `.4DProject` file.
-* `tool4d-lsp-stdio` is available (in `tools/4dlsp/` or on the system) and
-  runnable.
-* The session is not running unattended/autonomously (e.g. an autopilot
-  or background-agent mode with no user expected to read suggestions or
-  act on them). Adopting this suggestion requires a user to edit host
-  settings and restart the session -- skip it when no user is available
-  to do that, and continue using `validate` (and `hover` directly against
-  the MCP server, per `skills/4dlsp/SKILL.md`, if already configured)
-  without prompting.
-
-Suggest it once per session, phrased approximately as:
-
-> Adding an MCP server for 4D code intelligence would let me verify
-> commands more reliably (catching obsolete/renamed commands that
-> `validate` alone can miss) and keep one tool4d session alive across
-> this whole task or session instead of restarting it per check. If your
-> agent host supports adding MCP servers, use:
-> - **Command**: `<absolute path to tool4d-lsp-stdio>`
-> - **Arguments**: `["mcp", "--foreground", "--project", "<absolute path to the .4DProject file>"]`
-> - **Environment variables**: none, unless tool4d isn't auto-discoverable
->   (then set `TOOL4D_PATH=<absolute path to tool4d>`)
-> - **Timeout**: 30–60 seconds
->
-> After adding it, restart this session to pick up the new tool.
-
-`--foreground` is required in the arguments above: the host spawns this
-command and attaches to its stdio directly as the MCP transport, so it
-must not daemonize/fork (the default `mcp` behavior without
-`--foreground`) or the host will have nothing to talk to.
-
-Resolve `<absolute path to tool4d-lsp-stdio>` and
-`<absolute path to the .4DProject file>` to real, absolute paths before
-presenting this suggestion -- do not leave placeholders in the message
-shown to the user. This is advisory only: continue using the CLI
-`validate` command regardless of whether the user acts on the suggestion.
+Prefer the CLI or self-managed server. Never suggest host registration.
+If the user independently requests it, consult
+`skills/4dlsp/references/host-mcp.md`.
 
 ## Tool Usage
 
@@ -399,10 +315,10 @@ When a tool may not be available on the host, follow the fallback mechanism
 defined by the applicable skill.
 
 For reference repositories (other demos, templates, the skills source),
-`git clone` them into a dot-folder inside the workspace (e.g.
-`.ref/<name>`) and add it to `.git/info/exclude`. This works when web
-fetches or paths outside the workspace are denied, and keeps the clones
-out of commits. Delete them when done.
+clone into a new private scratch directory when needed. Never overwrite or
+delete an existing path, and clean up only paths created for this task after
+preserving any results that must survive it. If scratch space must be inside
+the workspace, check existing ignore rules before changing them.
 
 ## Schemas
 
@@ -457,7 +373,7 @@ Keep machine-readable schemas in `schemas/`.
 
 Keep small helper scripts that run in place inside the owning skill
 (`skills/<name>/scripts/`); executables provisioned by `4dtools` go to the
-consumer repository's `tools/<skill>/`.
+consumer repository's designated directory under `tools/`.
 
 Keep repository-specific rules (a template's README structure, branch
 conventions, a project's splash form) in that repository's own

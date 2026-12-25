@@ -16,8 +16,9 @@ tools/4dlsp/tool4d-lsp-stdio validate --workspace Project/ Sources/Methods/Calle
 Data/Logs/<project name>_errors.xml
 ```
 
-Keep the **first** error in source order. Parser errors can make every later
-line look broken.
+Start with a likely root error, often the first reported parser error.
+Later diagnostics can be cascades; source order across files alone does not
+prove which error caused them.
 
 ## 2. Identify the message, not just the symptom
 
@@ -105,13 +106,15 @@ removes the compiler's check and defers the failure to runtime.
   be rewritten, remove its old suffix only if the replacement has no
   established token in the project; see
   [4dproject token suffixes](../../4dproject/SKILL.md#token-suffixes).
-* Do not touch string literals or comments to fix a parser diagnostic.
+* Preserve string literals and comments unless a malformed literal or
+  comment is itself the diagnosed cause; retain intended content.
 * If the correction changes a public method signature, update all callers
   and form/object method bindings.
 
 ## 6. Handle multi-line and nested code explicitly
 
-The helper's argument list is a safe edit map. For example:
+The helper's argument list can help locate the edit, but is not an
+authoritative parse of invalid or unfamiliar syntax. For example:
 
 ```4d
 $status:=SaveRecord( \
@@ -120,8 +123,9 @@ $status:=SaveRecord( \
 ```
 
 `4dcompile-errors context` reports argument 1 on line 1 and argument 2 on line 3,
-with the comment removed. Edit the argument by its span/line rather than
-matching a pattern that might also occur in another call.
+with the comment removed. Confirm the argument and its span in the original
+source before editing rather than trusting a line number or matching a
+pattern that might also occur in another call.
 
 For an object literal, do not collapse it to one line to fix a missing key.
 Remove the duplicate key or correct the property name in place.

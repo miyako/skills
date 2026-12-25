@@ -33,7 +33,9 @@ attributePath comparator value {& | | attributePath comparator value} {order by 
 Pass values through placeholders, never by concatenating text into the
 query string. Besides avoiding quoting and type errors, this prevents query
 injection: a user-typed value is matched as a value, never parsed as
-criteria.
+criteria. Placeholders do not authorize an attribute or a free-form query:
+validate attribute paths against an allowed set and enforce the caller's
+data-access policy separately.
 
 ```4d
 // indexed placeholders: values follow the query string
@@ -130,7 +132,8 @@ $sel:=ds.Employee.query("eval(checkName($1.exclude))"; $settings)  // args arriv
 * Inside a formula only `&` and `|` are logical operators.
 * When the query string comes from a user, pass `{allowFormulas: False}` in
   `querySettings` so that an `eval()` in the input raises an error instead
-  of running code.
+  of running code. This alone does not make arbitrary criteria authorized;
+  constrain the query and its accessible data.
 
 ## Collections in Object Attributes
 
@@ -176,10 +179,11 @@ $sel:=ds.Document.query("embedding > :1 order by embedding desc"; $cmp)
   answered in ≈ 320 ms while 0.55-0.75 (returning nearly every record) took
   6-10 s — close to the ≈ 11 s full scan. Keep the threshold above the
   model's unrelated-text floor. Measured on 21 R5 with ruri-v3-310m.
-* **Sanity check:** ordering `ds.T.all().toCollection(...)` by
-  `$v.cosineSimilarity($q)` should match `order by <attr> desc` exactly; a
-  mismatch points at the index, a match with poor results at the
-  embeddings.
+* **Sanity check:** compare the results of `order by <attr> desc` with a
+  brute-force ordering of `ds.T.all().toCollection(...)` by
+  `$v.cosineSimilarity($q)`, using the same corpus and threshold. Investigate
+  differences, including ties, precision, filtering and index behavior;
+  neither a mismatch nor poor results alone identifies the cause.
 
 ### Creating the vector index in code
 

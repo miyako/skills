@@ -19,9 +19,10 @@ owns this end-to-end challenge. This skill owns only scope selection, the
 challenge contract, evaluation and evidence-based learning. Do not copy or
 edit existing skills as part of it.
 
-These are initial challenge instructions, not findings from completed trials.
-No product, trial result or evaluator feedback is supplied here. Creating this
-skill or choosing a brief does not authorize running a challenge.
+These are challenge instructions, not proof of a new trial or evaluator
+feedback. The linked worked example describes a prior application; its
+evidence does not establish a result for another trial. Creating this skill
+or choosing a brief does not authorize running a challenge.
 
 ## Route table
 

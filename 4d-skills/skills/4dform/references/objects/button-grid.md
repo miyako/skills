@@ -159,7 +159,10 @@ When using a button grid, review how its cells are presented in the target
 form. Add labels, icons, or a supporting background where needed to make
 the available choices clear.
 
-The grid always displays internal cell borders. The `borderStyle` property controls the outer border but does not hide the internal grid lines.
+Earlier guidance asserted that internal cell borders are always visible
+regardless of `borderStyle`; the cited official overview instead describes
+a transparent overlay and does not establish that universal claim. Check
+the target runtime for borders and pressed-cell appearance.
 
 ## Comparison with Other Objects
 

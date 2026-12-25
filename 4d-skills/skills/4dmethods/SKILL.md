@@ -15,6 +15,9 @@ description: >
 
 Attributes of **project methods** (`Project/Sources/Methods/*.4dm`) and the
 rule for which methods appear in the **Run > Method...** dialog.
+For IDE or programmatic batch updates, load
+`references/batch-attributes.md` after reviewing the targets and approval
+requirements below.
 
 Every project method is visible in that dialog by default. Many methods are
 not designed for standalone execution -- subroutines, form-dependent helpers,
@@ -31,10 +34,10 @@ visibility at the same time, and vice versa.
 |---|---|
 | Form methods, object method bindings and events | [4dform](../4dform/SKILL.md#starting-skeleton) |
 | `C_*` → `#DECLARE` | `4dmodernise` |
-| `menus.json` method vs standard action | `4dproject` (`references/menus.md`) |
+| `menus.json` method vs standard action | [`4dproject` menus](../4dproject/references/menus.md) |
 | Checking `.4dm` syntax | `4dlsp` |
 | Class functions (`Function`, `shared`/`singleton` keywords) | `4dlang` |
-| Language pitfalls (e.g. operator precedence) | `4dlang` (`references/pitfalls.md`) |
+| Language pitfalls (e.g. operator precedence) | [`4dlang` pitfalls](../4dlang/references/pitfalls.md) |
 
 References:
 - Project method properties: https://developer.4d.com/docs/Project/project-method-properties
@@ -45,7 +48,11 @@ References:
 
 ## When to Make a Method Invisible
 
-A project method **must** be marked invisible if any of the following apply:
+The following are candidates for invisibility when they are not intended
+as standalone entry points. Check actual call sites and intended use before
+changing an existing method. If indicators conflict with a startup, menu or
+other intended entry point, preserve the current setting until its purpose
+is resolved; do not classify by syntax alone.
 
 ### 1. It references `Form`
 
@@ -87,11 +94,12 @@ Methods designed to be invoked via `CALL WORKER` or `CALL FORM` with specific pa
 
 ## When to Keep a Method Visible
 
-A method should remain visible (the default) if:
+Consider keeping a method visible when it is intended for manual execution,
+including:
 
 - It is a **tool** or **utility** designed to be run from the Run Method dialog
-- It is a **startup method** (e.g., `00_Start`) that serves as an entry point
-- It is a **menu method** referenced in `menus.json`
+- It is a **startup method** (e.g., `00_Start`) used as a manual entry point
+- It is a **menu method** referenced in `menus.json` that is also run manually
 - It is a **standalone test** or **demo** method
 
 
@@ -161,7 +169,11 @@ are not a method attribute -- they live in `Project/Sources/folders.json`
 
 ### Programmatic Access
 
-Attributes can also be read and set at runtime:
+Attributes can also be read and set at runtime. The write examples below
+are illustrative: use an authorized disposable project and a new method
+name, checking for collisions before execution. `METHOD SET ATTRIBUTES`
+changes existing method properties; preserve unrelated attributes rather
+than replacing them when updating a real method.
 
 ```4d
 // Reading attributes
@@ -173,7 +185,10 @@ $attr:=New object("invisible"; True)
 METHOD SET ATTRIBUTES("MyMethod"; $attr)
 ```
 
-When using `METHOD SET CODE` to create or modify methods programmatically, the attributes line is parsed from the first line of the code text:
+When using `METHOD SET CODE` to create or modify methods programmatically,
+the attributes line is parsed from the first line of the code text. The
+command can replace method code; do not run the example on an existing
+method:
 
 ```4d
 var $code : Text
@@ -216,11 +231,14 @@ Check whether the method is referenced as:
 - A startup method (`onStartup.4dm` calls it)
 - A button/object method via `form.4DForm`
 
-Methods that are **only** called from other methods or forms (never as a top-level entry point) should be invisible.
+Methods that are **only** called from other methods or forms and are not
+intended as standalone entry points are candidates for invisibility. Static
+search alone may miss dynamic calls or intended developer use.
 
 ### Step 5: Update attributes
 
-For methods that should be invisible, modify the first line:
+For reviewed methods selected for invisibility, modify the first line while
+preserving all other attributes:
 
 **If the method already has an attributes line:**
 ```4d
@@ -249,25 +267,28 @@ Insert as the new first line:
 
 ## Anti-Patterns to Avoid
 
-### ❌ Making startup or menu methods invisible
+### ❌ Hiding an intended manual entry point
 
 ```4d
-// WRONG — 00_Start is a top-level entry point, keep it visible
+// Avoid hiding 00_Start if it is intended for manual execution
 //%attributes = {"invisible":true}
 ```
 
-**Why:** Startup methods and menu methods are designed to be run manually during development. Hiding them makes debugging harder.
+**Why:** Some startup and menu methods are run manually during development.
+Hiding an intended manual entry point can make debugging harder; review its
+actual role and existing visibility rather than changing it automatically.
 
-### ❌ Leaving subroutines visible
+### ❌ Leaving context-dependent helpers visible without review
 
 ```4d
-// WRONG — this method uses Form and will crash if run standalone
+// Review visibility: this method requires a form and an options argument
 //%attributes = {}
 #DECLARE($options : Object)
 Form.result:=$options.value
 ```
 
-**Why:** A developer selecting this from Run > Method… will get an error. Mark it invisible.
+**Why:** A developer selecting this from Run > Method… may get an error.
+Consider making it invisible after checking its intended use.
 
 ### ❌ Forgetting the attributes line entirely
 
@@ -331,46 +352,21 @@ The `shared` attribute controls whether a method is accessible across the host/c
 
 ## Batch Operations
 
-### In the 4D IDE
-
-Use **Explorer > Methods > Options > Batch setting of attributes…** to modify attributes for groups of methods matching a wildcard pattern (using `@`):
-
-- `helper@` — methods starting with "helper"
-- `@_internal` — methods ending with "_internal"
-- `@util@` — methods containing "util"
-
-### Programmatically
-
-Use arrays with `METHOD SET ATTRIBUTES`:
-
-```4d
-ARRAY TEXT($paths; 0)
-ARRAY OBJECT($attrs; 0)
-
-// Collect method paths and build attribute objects
-// ...
-
-METHOD SET ATTRIBUTES($paths; $attrs)
-```
-
-### In Source Control (Project Mode)
-
-Since attributes are stored in the first line of `.4dm` files, they can be audited and modified using standard text processing tools (grep, sed, scripting) as part of a CI/CD pipeline or code review process.
+Before a batch change, inspect every target and preserve its other
+attributes; require approval for the complete affected set. Load
+`references/batch-attributes.md` for the IDE, programmatic and
+source-control options.
 
 
 ## Checklist
 
 When auditing method visibility in a 4D project:
 
-- [ ] All methods referencing `Form` are marked invisible
-- [ ] All methods referencing `FORM Event` are marked invisible
-- [ ] All methods using `OBJECT` commands with `*` named references are marked invisible
-- [ ] All subroutines with required `#DECLARE` parameters are marked invisible
+- [ ] Form-dependent methods and subroutines with required parameters reviewed for visibility
 - [ ] Every changed `.4dm` still parses (`4dlsp`)
-- [ ] All callback/worker handler methods are marked invisible
-- [ ] Startup methods (`00_Start`, etc.) remain visible
-- [ ] Menu methods referenced in `menus.json` remain visible
-- [ ] Standalone tools and utilities remain visible
+- [ ] Callback and worker handlers reviewed for visibility
+- [ ] Startup and menu methods reviewed for intended manual entry points
+- [ ] Intended standalone tools and utilities remain visible
 - [ ] The `//%attributes = ` format is syntactically correct on every modified method
 - [ ] Existing attributes (e.g., `preemptive`, `lang`) are preserved when adding `invisible`
 - [ ] No `published*` attributes were accidentally changed

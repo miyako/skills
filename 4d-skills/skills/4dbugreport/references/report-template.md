@@ -39,8 +39,9 @@ values), what the documentation says should happen, with a link.>
 Headless:
 
 ```sh
+DATA_DIR=$(mktemp -d "${TMPDIR:-/tmp}/4d-repro.XXXXXX") || exit 1
 <4D executable> --headless --project="$PWD/<Project>/Project/<Project>.4DProject" \
-  --data=/tmp/repro/data.4DD --create-data --startup-method=Repro --user-param=quit
+  --data="$DATA_DIR/data.4DD" --create-data --startup-method=Repro --user-param=quit
 ```
 
 ## Expected result
@@ -54,7 +55,7 @@ Headless:
 | <case> | <the one property that varies> | <value> | <value> ✗ |
 | <control> | <without the suspected cause> | <value> | <value> ✓ |
 
-The full results are in `results-<build>.tsv`: <N> wrong of <M>.
+The full results are in `results-run-<number>.tsv`: <N> wrong of <M>.
 
 ## Notes
 

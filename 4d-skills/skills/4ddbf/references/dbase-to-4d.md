@@ -3,6 +3,9 @@
 Reference for `4ddbf`: how dbf2json's view of an xBase application maps
 onto 4D constructs when porting. Catalog type codes are those of
 `4dcatalog` (see "Field Types" in `skills/4dcatalog/SKILL.md`).
+These are candidates for an approved migration, not automatic changes:
+preserve source data, review each field and constraint, and verify imports
+and affected save paths on isolated copies.
 
 ## Column types
 
@@ -14,48 +17,48 @@ onto 4D constructs when porting. Catalog type codes are those of
 | `C` | Character | string, trailing blanks trimmed | Alpha (`type="10"`, `limiting_length` = length) up to 255; Text (`14`) above (Clipper allows longer) |
 | `V` | Varchar | string | Alpha / Text as for `C` |
 | `M` | Memo | string | Text (`14`) |
-| `N` | Numeric | number, stored digits kept | `decimals = 0` and length ≤ 9: Longint (`4`); length 10–18: Real (`6`), or Integer 64-bit (`5`) if used only through SQL; `decimals > 0`: Real (`6`) -- see the precision note |
+| `N` | Numeric | number, stored digits kept | Longint (`4`) when the integer range fits; otherwise assess Integer 64-bit (`5`), Real (`6`), or Text for exactness and supported operations |
 | `F` | Float | number | Real (`6`) |
 | `I` | Integer | number | Longint (`4`); with `autoIncrement` -> `autosequence="true"` primary key |
-| `Y` | Currency | number, 4 decimals | Real (`6`) -- see the precision note |
+| `Y` | Currency | number, 4 decimals | assess integer minor units or Text for exactness; Real (`6`) only after precision review |
 | `B` | Double (Visual FoxPro) | number | Real (`6`) |
 | `B` | Binary memo (dBase IV/V) | blob | BLOB (`18`) |
 | `D` | Date | `YYYY-MM-DD` | Date (`8`) |
-| `T` | DateTime | `YYYY-MM-DDTHH:MM:SS` | Date (`8`) + Time (`9`) pair, or one field if only one half is used -- check the data |
+| `T` | DateTime | `YYYY-MM-DDTHH:MM:SS` | Date (`8`) + Time (`9`) pair; omit a component only with explicit approval after checking data and consumers |
 | `L` | Logical | boolean | Boolean (`1`) |
-| `G` | General (OLE) | blob | BLOB (`18`) or omit; record the decision |
+| `G` | General (OLE) | blob | BLOB (`18`); omit only after impact review and explicit approval |
 | `P` | Picture | blob | Picture (`12`) after checking the bytes are a supported image format |
 | `W` | Blob | blob | BLOB (`18`) |
 | `Q` | Varbinary | blob | BLOB (`18`) |
-| `@`, `O`, `+` | dBase 7 Timestamp / Double / Autoincrement | raw bytes / number / number | Date+Time / Real / Longint auto-sequence |
+| `@`, `O`, `+` | dBase 7 Timestamp / Double / Autoincrement | raw bytes / number / number | Decode and verify Timestamp bytes before Date+Time conversion; assess Real / Longint auto-sequence for the others |
 
 Notes:
 
-* **Precision.** 4D Real is a binary double. `N(18,4)`-style money and
-  `Currency` values with more than 15 significant digits, or values the
-  port must add up to the cent, do not survive a round trip through Real.
-  Keep them as Real only after checking the actual magnitudes in the
-  export; otherwise store integer cents (Integer 64-bit / Longint) or a
-  Text decimal and convert in code.
+* **Precision.** 4D Real is a binary double and cannot represent many
+  decimal fractions exactly, even with fewer than 15 significant digits.
+  Assess exactness, scale, range and arithmetic; use suitable integer minor
+  units or Text decimals when necessary. Integer 64-bit values converted
+  into the 4D language can themselves lose precision.
 * **Widths are not constraints.** A `C(30)` field always holds 30 bytes
   in the file, but the trimmed values are what matters; check the longest
   exported value before shrinking or growing a 4D `limiting_length`.
   Multi-byte code pages (cp932 ...) count *bytes*: a `C(10)` Japanese
   field holds at most 5 double-byte characters.
 * **Blank vs. NULL.** Outside Visual FoxPro nullable fields there is no
-  NULL: a blank Numeric/Date exports as `null` but meant "empty" to the
-  old application (and `0`/empty date in its arithmetic). Seed 4D with
-  `0` / `!00-00-00!` unless the port gives empty a different meaning.
-* **Logical `?`** (never set) exports as `null`; xBase treated it as
-  false.
-* **Leading spaces** in Character keys are significant (`SEEK` matched
-  `"  0042"`, not `"0042"`). Decide whether the port keeps the padded
-  form or normalises keys -- and normalise both sides of every relation
-  the same way.
+  SQL NULL: a blank Numeric/Date exports as `null` but meant "empty" to
+  the old application. Inspect how each field is used before choosing
+  NULL, `0`, `!00-00-00!` or a separate flag; obtain approval for each
+  lossy conversion. Overflow and invalid values need separate review.
+* **Logical `?`** (never set) exports as `null`; verify application
+  semantics before mapping it to false.
+* **Leading spaces** in Character keys can be significant (for example
+  `"  0042"` versus `"0042"`). Verify source comparison and index
+  behavior before normalising keys; preserve the originals and apply any
+  approved transformation consistently to related values.
 * **Case.** xBase comparisons depend on `SET EXACT` and on index
-  expressions such as `UPPER(NAME)`. 4D string comparison is
-  case-insensitive by default; an index on `UPPER(...)` needs no 4D
-  counterpart beyond a regular index.
+  expressions such as `UPPER(NAME)`. Compare source and target collation,
+  uniqueness and lookup results before choosing an index; a regular 4D
+  index is not automatically equivalent.
 
 ## Keys and relations
 
@@ -68,18 +71,20 @@ to a Visual FoxPro database:
   expression). Model each relation in the `.4DCatalog` (Many-to-one from
   child to parent) and port the `riinfo` rule: `R`estrict delete -> check
   in the delete path; `C`ascade delete -> 4D relation "delete related
-  records" or code; `I`gnore -> nothing.
+  records" or code; `I`gnore -> nothing. Verify the chosen enforcement
+  across all write paths and concurrent operations.
 * **Free tables** -- infer keys from the index expressions (`unique`
   tags, tags named like the table, single-field keys) and from the code:
   `SET RELATION TO <expr> INTO <alias>` names the child key expression
   and the parent's controlling index; `SEEK`/`LOOKUP()` calls show
   lookups. Confirm every inferred relation against the data (every
   child key value exists in the parent) before modelling it.
-* **Compound keys** such as `CUSTNO+DTOS(ORDDATE)` have no direct 4D
-  equivalent: add a single-field key (auto-sequence ID) and keep the
-  original columns as indexed fields.
-* Add a Longint auto-sequence primary key to every 4D table that lacks
-  an integer key; xBase record numbers are not stable identifiers.
+* **Compound keys** such as `CUSTNO+DTOS(ORDDATE)` need an explicit target
+  design. Consider a single-field surrogate key while preserving and
+  validating the original lookup and uniqueness semantics.
+* Where a new primary key is needed, assess an auto-sequence and its range
+  and preserve the original keys and mappings; xBase record numbers are
+  not stable identifiers. Schema changes require approval.
 
 ## Application artifacts -> 4D
 
@@ -99,9 +104,9 @@ to a Visual FoxPro database:
 Porting notes:
 
 * xBase code works on *work areas* and a record pointer (`USE`,
-  `SELECT`, `GO TOP`, `SKIP`, `REPLACE`, `SCATTER`/`GATHER`). Port the
-  intent with ORDA entity selections and entities; do not emulate the
-  record pointer.
+  `SELECT`, `GO TOP`, `SKIP`, `REPLACE`, `SCATTER`/`GATHER`). ORDA
+  entity selections and entities are candidates, but preserve and test
+  the source's ordering, position and update semantics.
 * `SET FILTER`, `SET ORDER TO`, `INDEX ON ... FOR` define what a screen
   shows and in which order -- they become `query()`/`orderBy()` calls.
 * Date literals `{^2024-03-15}` (VFP) / `CTOD("03/15/24")` (dBase,

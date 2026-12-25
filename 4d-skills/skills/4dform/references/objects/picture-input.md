@@ -28,18 +28,20 @@ structures** in play:
    only** (the displayed image in the form object). The DOM tree is unchanged.
    Fast, no re-export needed. Ideal for real-time visual feedback during drag.
 
-2. **`SVG SET ATTRIBUTE` with trailing `*`** — modifies the **DOM tree itself**
-   (the source picture variable/field). All form objects using that picture are
-   updated. Use when you want the change to persist.
+2. **`SVG SET ATTRIBUTE` with trailing `*` and a picture variable or field**
+   — modifies the SVG picture data itself, including when no form object
+   uses it. The trailing `*` has no effect in the object-name form. This
+   does not establish that an independently retained XML DOM reference is
+   updated; modify that DOM explicitly when it is the source to serialize.
 
 3. **`DOM SET XML ATTRIBUTE`** — modifies the DOM tree directly via its
    reference. You must call `SVG EXPORT TO PICTURE` afterward to update the
    display.
 
-4. **Rendering tree is created on display** — `SVG SET ATTRIBUTE(*; "objectName"; ...)`
-   only works once the picture is rendered on screen. If you modify the DOM and
-   re-export to picture, you must wait for the next form event cycle before
-   calling `SVG SET ATTRIBUTE` on the rendering tree.
+4. **Rendering tree** — the documented object-name form operates on the
+   rendered image attached to the form object. Earlier guidance advised
+   waiting for the next event cycle after re-export; verify the timing on
+   the target build rather than relying on a universal delay.
 
 ### Pattern: Interactive Editing
 

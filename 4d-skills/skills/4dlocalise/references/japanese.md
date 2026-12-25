@@ -34,7 +34,7 @@ when a project already follows a different house style.
 ## Fonts and layout
 
 * Japanese glyphs are taller: leave room above and below text boxes
-  (`4dform`, `references/layout.md`), and check every label in a `ja`
+  ([`4dform` layout](../../4dform/references/layout.md)), and check every label in a `ja`
   runtime capture (`../SKILL.md`, "Verification").
 * Fonts without CJK glyphs (Lucida Grande, many Latin-only brand fonts)
   fall back unpredictably. Prefer the system font (`4dcss`, "Fonts").

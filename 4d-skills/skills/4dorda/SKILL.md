@@ -31,9 +31,9 @@ Data access through ORDA in `.4dm` code:
 |---|---|
 | Tables, fields, relation names, indexes in `catalog.4DCatalog` | `4dcatalog` |
 | Exact signature of a class member (`EntitySelection.orderBy`, ...) | `4dlang` |
-| Language pitfalls (precedence, `Formula` and `This`, Null vs undefined) | `4dlang` (`references/pitfalls.md`) |
-| Per-language attributes (`nameEN` / `nameJA` → computed `name`) | `4dlocalise` (`references/language-attributes.md`) |
-| Binding entity selections to list boxes | `4dform` (`references/objects/listbox.md`) |
+| Language pitfalls (precedence, `Formula` and `This`, Null vs undefined) | [`4dlang` pitfalls](../4dlang/references/pitfalls.md) |
+| Per-language attributes (`nameEN` / `nameJA` → computed `name`) | [`4dlocalise` language attributes](../4dlocalise/references/language-attributes.md) |
+| Binding entity selections to list boxes | [`4dform` list boxes](../4dform/references/objects/listbox.md) |
 | Validating `.4dm` | `4dlsp` |
 
 ## Route Table
@@ -41,7 +41,8 @@ Data access through ORDA in `.4dm` code:
 | Task involves | Open |
 |---|---|
 | Query strings, placeholders, null, `#`, `order by`, formulas, collections, vectors | `references/queries.md` |
-| Entities, saving, locking, null safety, `fromCollection`, entity classes | this file |
+| Bulk import with `fromCollection`, keys, relations and partial failures | `references/bulk-import.md` |
+| Entities, saving, locking, null safety, entity classes | this file |
 
 References:
 - ORDA overview: https://developer.4d.com/docs/ORDA/overview
@@ -95,9 +96,10 @@ var $status : Object:=$new.save()
 * A **Time field** (catalog type 9) comes back through ORDA as a **number
   of seconds since midnight** (`Value type` = `Is real`): `String($e.start)`
   is `"36000"`, not `"10:00:00"`, and a time-formatted input bound to it
-  renders "10 hours 0m". Either format with `Time string(Time($e.start))`
-  or -- when the value is display data seeded from another system -- make
-  the field **Text** and store the string verbatim. Measured on 21.2 LTS
+  renders "10 hours 0m". Format with `Time string(Time($e.start))`. For
+  display-only data seeded from another system, a Text field storing the
+  string verbatim is another design option, not an instruction to change an
+  existing field type without an approved migration. Measured on 21.2 LTS
   (100691).
 * `ds.Table` is the **DataClass**, not an entity selection: members such as
   `.first()`, `.last()`, `.orderBy()` or `.slice()` do not exist on it.
@@ -145,30 +147,37 @@ $label:="Born "+String($e.birthDate)
 $label:=($e.birthDate#Null) ? ("Born "+String($e.birthDate)) : ""
 ```
 
-Test `#Null` before using an attribute value in an expression, or set
-`never_null` on the field when blank values are acceptable. The same
+Test `#Null` before using an attribute value in an expression. The same
 applies to N→1 relations: `$e.employer` is Null when the link is empty.
+Do not change a field's `never_null` mapping merely to avoid guards: assess
+existing NULL values, ORDA behavior and all affected paths, then obtain
+explicit approval for each field before any policy change. See
+[4dmandatory](../4dmandatory/SKILL.md) and
+[4dcatalog](../4dcatalog/SKILL.md).
 
-**Querying for null rows needs the literal in the query string.** The
-parameterised form `query("lossEntryID = :1"; Null)` matches **nothing**
-(0 rows, no error) on a nullable longint FK; write the null literal into
+**Querying for null rows needs the literal in the query string in the
+tested builds.** The parameterised form `query("lossEntryID = :1"; Null)`
+matched **nothing** (0 rows, no error) on a nullable longint FK; write the null literal into
 the string: `query("lossEntryID = null")` (or `query("lossEntryID Is
 null")`). Same result either way; the `:1`-bound Null simply never binds.
 Measured on 21.2 LTS (100695) against a table where 6 of 34 rows carry a
-null FK.
+null FK. The same result was reproduced for a nullable longint field on
+21 R5 build 100233 using isolated synthetic data.
 
-**An empty string saved through ORDA reads back as Null.** Seeding
+**An observed empty-string round trip.** In a 21.2 LTS test, seeding
 `"applicationID": ""` from JSON, saving via `$e.save()` and reading the
 attribute on a fresh read gives **Null** (`Value type` = 255), not `""`:
 `Length($appInfo.applicationID)` then raises `[59] 4D was expecting a
 text expression` and assigning it to a typed `Text` variable raises
 `[-10718] The 'null' value cannot be assigned…`. The in-memory entity
 still reports text (Value type 2) until the row is re-read, so the
-round-trip hides in single-process probes. Mark the column
-`never_null="true"` in the catalog ("Map NULL values to blank values")
-and the same seed reads back as empty text; blanket-marking every
-non-PK field makes a port Null-safe by construction. Verified both ways
-on 21.2 LTS (100695) with a fresh data file per run.
+round-trip hides in single-process probes. When the test set
+`never_null="true"` in the catalog ("Map NULL values to blank values"),
+the same seed read back as empty text. Both variants were tested on
+21.2 LTS (100695) with a fresh data file per run. This observation does not
+justify mapping every non-PK field: mapping changes NULL semantics and is not
+recommended by 4D for ORDA developments. Assess and approve any change per
+field; prefer explicit Null handling when preserving existing behavior.
 
 BLOB fields are Null until first written, and neither size spelling works
 on Null: `$e.attachment.size` raises `[-10716] Object or Collection
@@ -190,13 +199,15 @@ For each ($g; $guests)
 End for each
 ```
 
-**An empty string round-trips as NULL.** Saving `""` to a text attribute
-leaves the in-memory entity reading `""`, but a **reloaded** entity reads
-`Null`. Every display path needs the Null guard (`NzText`-style helper), and
+**Re-read and cache considerations.** In that observed test, saving `""` to a
+text attribute leaves the in-memory entity reading `""`, but a **reloaded**
+entity reads `Null`. Display paths for nullable values need a Null guard
+(`NzText`-style helper), and
 any comparison against a reloaded value must be null-safe
 (`($v=Null) || ($v="")`) -- a seed-vs-source record match fails without it.
-FileMaker behaves the same (empty fields dump as NULL / absent keys), so
-ports inherit it rather than fight it. Beware the entity cache when verifying this: `ds.X.all().first()` right after a save can
+In the observed FileMaker port, empty fields also dumped as NULL or absent
+keys; check the actual source and export. Beware the entity cache when
+verifying a round trip: `ds.X.all().first()` right after a save can
 return the *same* entity object with the in-memory value, so a read-back that
 looks non-Null proves nothing about the disk — `ds.X.get($id)` on a fresh
 process (or after `CLEAR ENTITY SELECTION`) does. Measured on 21.2 LTS
@@ -204,36 +215,54 @@ process (or after `CLEAR ENTITY SELECTION`) does. Measured on 21.2 LTS
 
 The same cache covers 1-to-N collections: after inserting child rows, an
 already-loaded parent's `$e.children.length` can still report the old
-count. Re-read the parent (`ds.Parent.get($e.ID)`) before trusting relation
-lengths in the same process. Measured on 21.2 LTS (100695) while porting
+count. Earlier guidance suggested re-reading the parent
+(`ds.Parent.get($e.ID)`), but another `get` can return an in-memory cached
+entity as noted above; do not assume it guarantees a fresh relation.
+Preserve unsaved changes before any reload, check its result, and verify
+relation counts through an independent read appropriate to the target
+runtime. The stale count was observed on 21.2 LTS (100695) while porting
 FileMaker join tables.
 
 ## Saving and Dropping
 
 `.save()`, `.drop()` and `.lock()` return a status object; locking and stamp
-conflicts are **not** thrown. Always check `success`:
+conflicts return failure status. Other errors can be raised: on 21 R5 build
+100233, saving a duplicate primary key entered `Catch` before `.save()`
+returned. Handle raised errors as well as a returned failure status. Always
+check `success` when a status is returned:
 
 ```4d
 var $status : Object:=$e.save()
 If (Not($status.success))
-	// $status.status is a dk status ... constant, $status.statusText a label
+	throw(1001; "Entity save failed: "+$status.statusText)
 End if
 ```
 
+This example uses `throw`, available since 20 R2. Choose an error code and
+handling mechanism appropriate to the application's target version; on older
+versions use its supported error-handling pattern. Do not continue as though
+the save succeeded.
+
 `status` and `statusText` exist **only in case of error**
-([entity.save()](https://developer.4d.com/docs/API/EntityClass#save)): on
-success they are Null, and a log line such as `"saved: "+$status.statusText`
-raises error 15 on the success path. Read them only inside the
-`If (Not($status.success))` branch.
+([entity.save()](https://developer.4d.com/docs/API/EntityClass#save)).
+Earlier guidance reported that a log line such as
+`"saved: "+$status.statusText` raised error 15 on the success path. Do not
+rely on these properties being present after success; read them only inside
+the `If (Not($status.success))` branch.
 
 Only the **entity** methods return a status. `EntitySelection.drop()`
 returns the entity selection (`JSON Stringify($sel.drop())` is
 `"[object EntityCollection]"`), and reading `.success` on it raises
 `[1500] The "success" attribute cannot be found in the "X" dataclass` --
 attribute access on a selection resolves against the dataclass, so the
-error names a table, not the mistake. Wipe tables in a seed/test method with
-plain `ds.X.all().drop()` calls and assert emptiness afterwards
-(`ds.X.all().length=0`). Measured on 21.2 LTS (100695).
+error names a table, not the mistake. The returned selection contains the
+entities that could not be dropped; check its length and report failures
+([entitySelection.drop()](https://developer.4d.com/docs/API/EntitySelectionClass#drop)).
+`ds.X.all().drop()` targets **every** row: never use it on user or shared data
+as routine cleanup. Even in tests, use a separately authorized disposable
+datastore with verified independent backups, limit deletion to owned test
+records, and verify the outcome. The return-type observation was measured on
+21.2 LTS (100695).
 
 * **Entity selections are shareable (non-alterable) by default**: the
   selections `query()` / `all()` / a relation return refuse in-place edits —
@@ -244,27 +273,53 @@ plain `ds.X.all().drop()` calls and assert emptiness afterwards
   process that owns the form; `.or(entity)` also works but returns a NEW
   selection, and assigning it back to the dataSource property re-renders
   the list and wipes the current-row highlight — prefer `.add()` on an
-  alterable selection. Measured on 21.2 LTS (100695).
-* **`reload()` before `save()` on a long-held entity.** An entity loaded
+  alterable selection. Measured on 21.2 LTS (100695). An isolated 21 R5
+  build 100233 test also reproduced the error for a query selection and
+  successfully added to its copy; it did not test a list box.
+* **A stale long-held entity.** An entity loaded
   at startup and saved much later (or after other code saved the same
   record) fails with `dk status stamp has changed` even though nothing
   "concurrent" is running — earlier saves in the same session advanced the
-  stamp. `$e.reload()` immediately before `$e.save()` makes the held
-  entity saveable; it also refreshes attributes another process changed.
-  Measured on 21.2 LTS (100695).
+  stamp. Reloading refreshed the held entity in the observed 21.2 LTS
+  (100695) case. `reload()` replaces in-memory content with stored values
+  and can discard unsaved edits; do **not** reload immediately before save
+  without preserving and reconciling intended changes. Check its returned
+  status, handle a missing entity, and explicitly resolve conflicts before
+  reapplying approved edits and saving. Consider `dk auto merge` only when
+  its documented conflict semantics suit the operation.
 * **A relation with `integrity="reject"` refuses `drop()` of a referenced
-  parent at the datastore level** — no status object you can branch on
-  gracefully in the UI: the drop fails and the error surfaces as a dialog
-  in GUI mode. This holds even when child rows keep only snapshot columns
+  parent at the datastore level.** In one 21.2 LTS (100695) test the error
+  surfaced as a GUI dialog rather than a status that could be handled
+  gracefully there. This held even when child rows kept only snapshot columns
   (a copied name/price), because the *relation* is what is checked, not
   the values. Check `$parent.childSelection.length>0` and refuse in the UI
-  before calling `drop()`. Measured on 21.2 LTS (100695).
+  before calling `drop()`; handle a failure at deletion too, since the
+  pre-check cannot rule out concurrent changes.
 * **Optimistic locking** (default): `save()` fails with
   `dk status stamp has changed` when another process saved the entity after
   it was loaded.
-* `$e.save(dk auto merge)` merges concurrent changes made to **different**
-  attributes; it fails with `dk status automerge failed` when both changed
-  the same attribute. `$status.autoMerged` tells whether a merge happened.
+* The documented `$e.save(dk auto merge)` behavior merges concurrent changes
+  by another process or user to **different** attributes; it fails with
+  `dk status automerge failed` when both changed the same attribute. The
+  21 R5 beta reference excludes Picture, Object and
+  Text attributes stored outside the record from auto merge; concurrent
+  changes there can return `dk status stamp has changed`.
+  `$status.autoMerged` tells whether a merge happened when the option is used.
+  **Single-process observation:** on 21.3 LTS build 100719, an isolated
+  sequential test cloned an entity immediately after its first save, changed
+  different longint fields through the original and clone, and received
+  `success: true` and `autoMerged: true` while the clone's changed field was
+  stored as Null. A related run terminated tool4d with signal 11 before
+  producing a result. Controls using independently loaded entities or a
+  clone of a freshly loaded entity retained both changes. These tests did
+  not exercise another process or user, so do not establish a conflict with
+  the documented multi-process contract. The cause and scope are unresolved;
+  verify the exact target build and entity lifecycle
+  on disposable data before relying on auto-merge, and check persisted
+  values as well as status. Preserve and reconcile unexpected results rather
+  than retrying against user data. In a separate 21.3 LTS synthetic test,
+  independently loaded entities changing the same longint returned
+  `dk status automerge failed` and kept the first saved value.
 * **Pessimistic locking:** `$e.lock()` fails with `dk status locked` when
   another process holds the lock. Call `.unlock()` as many times as
   `.lock()`; a lock is also released when no reference to the entity remains
@@ -275,16 +330,12 @@ plain `ds.X.all().drop()` calls and assert emptiness afterwards
   a following `$parent.drop()` fails with
   `Given stamp does not match current one for record# N` /
   `Cannot delete record` — reported in the log, swallowed by the ignored
-  status. `reload()` the parent **after** the child drop, before dropping
-  it:
-
-  ```4d
-  For each ($created; $createdOrders)
-      $created.orderItems.drop()
-      $created.reload()
-      $created.drop()
-  End for each
-  ```
+  status. In that test, reloading the parent **after** dropping its children, then
+  dropping the parent, avoided the stale-stamp ordering issue. Only perform
+  this destructive sequence on an explicitly authorized selection: check
+  the child `.drop()` result for entities not dropped, preserve any unsaved
+  parent changes before reload, check the reload status, and check the parent
+  `.drop()` status. Stop and report partial results on failure.
 
   The reload-before-children order still fails. Found in a test harness
   whose cleanup silently left rows behind, so the next run failed on the
@@ -298,41 +349,16 @@ called `.save()` first left a blank record behind whenever the user
 cancelled. Create it with `.new()`, pass it to the dialog, and `.save()` in
 the OK/Save handler only. Derive anything that needs the primary key (an
 order number such as `"SO-"+String(20000+$e.ID)`) right after that first
-save, then save again.
+save, then save again. Check both save results and handle a failed second
+save explicitly; the first save may already have persisted a record.
 
 ## Bulk Import -- `fromCollection()`
 
-`ds.<Dataclass>.fromCollection($objects)` creates or updates one entity per
-object and returns the entity selection. It does not return a status:
-wrap it in `Try` / `Catch`.
-
-* Property names must equal attribute names **exactly** (case included).
-  Unknown properties are ignored; a property whose type does not match the
-  attribute is not filled; a missing property leaves the attribute Null --
-  which then fails on a `not_null` field.
-* Primary key omitted → entity created, key generated. Key given and
-  existing → entity updated. `__NEW: true` forces creation and errors if the
-  key exists.
-* Link a related entity in the same pass with a nested object holding its
-  key: `{lastName: "Smith"; employer: {__KEY: 121}}`. The related entity
-  itself is not created or updated this way.
-* When related keys are not known in advance (auto-generated), import in
-  two passes: create parents and children, then link each child to its
-  parent through a helper property of the source objects (e.g.
-  `departmentName`) and save.
-* Iterate parsed JSON with `Object` variables, not
-  `cs.<Dataclass>Entity`: helper properties do not exist on entities.
-
-```4d
-var $data : Collection:=JSON Parse(File("/RESOURCES/employees.json").getText())
-If (ds.Employee.all().length=0)
-	Try
-		ds.Employee.fromCollection($data)
-	Catch
-		// Last errors
-	End try
-End if
-```
+`fromCollection()` creates or updates records; it is not a preview.
+Use only authorized data and targets, verify independent backups, test on a
+disposable copy, and handle errors and possible partial writes. Do not assume
+omitted properties preserve existing values. Load
+`references/bulk-import.md` for mapping, keys, relations and the call shape.
 
 ## Entity Classes and Computed Attributes
 

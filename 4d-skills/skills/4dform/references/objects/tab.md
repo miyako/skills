@@ -33,7 +33,7 @@ Also: https://blog.4d.com/use-collections-and-lists-within-forms-objects/ (objec
 
 A tab control presents a set of virtual screens ("pages") as a row of clickable tabs; clicking a tab selects it and, typically, navigates to the corresponding form page. Structurally it is close to a drop-down list -- both are "active" pop-up-style selectors whose data source can take several shapes, with **object being the modern, recommended shape** -- but a tab control lays all of its choices out simultaneously and visibly, rather than hiding them behind a closed control that opens on click.
 
-## The Three Data Source Kinds
+## Data Source Kinds
 
 | Kind | Trigger (JSON) | Data source shape | Icon support |
 |------|-----------------|--------------------|---------------|
@@ -42,7 +42,9 @@ A tab control presents a set of virtual screens ("pages") as a row of clickable 
 | Static list | `labels: [...]` (no `dataSource`) | Inline JSON collection/list of label strings, resolved entirely at form-load time | No |
 | Hierarchical list (by code) | `dataSourceTypeHint: "integer"` **alone**, list built with Hierarchical Lists commands | `dataSource` is the hierarchical list reference itself | Yes |
 
-Only one kind is active on a given object -- there is no `saveAs`/reference-storage option (unlike drop-down list's choice-list mode), and no `On Clicked`-only choice-list-without-icons mode either: for a plain compile-time-known list of labels with no icons, use `labels`; for a list that needs icons, build a real hierarchical list by code.
+For a plain compile-time-known list of labels without icons, `labels` is
+one option. See "Choice lists and icons" for documented alternatives;
+do not infer support for drop-down `saveAs` semantics on tab controls.
 
 ### Object-based (recommended)
 
@@ -123,7 +125,7 @@ Remember to `CLEAR LIST` when the list is no longer needed (`On Unload`), same l
 
 When set, 4D automatically displays the form page matching the number of the selected tab (e.g. selecting the 3rd tab shows page 3) -- no method code is required. This works with any of the data source kinds above, including the dataSource-less static `labels` list.
 
-**`gotoPage` owns the page while it is set.** Programmatic `FORM GOTO PAGE(n)` on a form whose tab carries the `gotoPage` action snaps straight back to the tab's own page: the tab re-asserts its selected index right after the call, so automated navigation (test captures, "open the form on page N") silently shows the wrong page. Pre-aligning the tab's data source (`Form.objTabs.index:=n-1`) does **not** help -- the control does not re-read the object before re-asserting. User *clicks* are unaffected (the click sets the index and the action follows it). For scripted captures, temporarily remove `"action": "gotoPage"` from the form JSON, navigate, and restore it afterwards. Measured on 21 R5 with an object data source; a form-level `On Page Change` handler does not intercept the reversion either.
+**`gotoPage` can reassert the selected page.** Programmatic `FORM GOTO PAGE(n)` on a form whose tab carries the `gotoPage` action was observed to snap back to the tab's own page. Pre-aligning the tab's data source (`Form.objTabs.index:=n-1`) did not help in that observation; user clicks worked. For scripted captures, test removing `"action": "gotoPage"` on an isolated copy rather than editing the original form. Measured on 21 R5 with an object data source; a form-level `On Page Change` handler did not intercept the reversion.
 
 ### `FORM GOTO PAGE` (manual)
 
@@ -202,7 +204,14 @@ Notably absent compared to drop-down list: no `focusable`, no `saveAs`/reference
 
 ## Static Labels: Automatic Popup Collapse When Too Narrow
 
-A static `labels` tab is rendered as a native macOS `NSTabView`, which means it inherits that control's own **auto-collapse** behavior: if the object's `width` is not large enough to lay out every label as a full-size tab, 4D silently substitutes a single **pop-up button** control instead (showing only the currently selected label, with a small up/down disclosure indicator) -- confirmed empirically with a 14-label static list at `width: 590` and again at `width: 1400` (collapsed) versus `width: 1300` (rendered as a full horizontal strip of all 14 tabs). This is a **width-only** trigger, unrelated to `height` -- a tall object at an insufficient width still collapses to a popup. There is no documented property to force one presentation or the other; the only lever is giving the object enough `width` for the label count and font. Practical sizing rule: leave generous headroom over a naive `label_count * average_label_width` estimate, then verify by rendering, since the collapse threshold is not published and depends on label text length. Both the tab-strip and popup-collapsed presentations remain fully functional -- clicking either still fires `On Clicked` and drives `gotoPage`/`FORM GOTO PAGE` identically; the collapse is a purely visual space-saving fallback, not a functional regression.
+A static `labels` tab was observed to collapse to a pop-up button on macOS
+for a 14-label list at widths 590 and 1400, while width 1300 rendered a
+horizontal strip. Those observations do not establish a monotonic width
+threshold or a width-only cause. Earlier guidance attributed this to native
+`NSTabView` auto-collapse and reported that both presentations remained
+interactive; those explanations and behavior need target-runtime
+verification. Allow room for labels and verify appearance and interaction;
+do not assume the static preview proves runtime behavior.
 
 ## Always-Visible Navigation Tab (Page 0 Pattern)
 
@@ -222,7 +231,10 @@ A **button** is not a multi-value object (it has no "selected item" concept), so
 
 Whenever a page becomes active (via a nav tab, `FORM GOTO PAGE`, or `INVOKE ACTION("gotoPage...")`), 4D **automatically gives keyboard focus to the first object in entry order on that page** if it's enterable, even without any user click. This has a display-correctness side effect: some format properties render differently while an object has focus versus while it doesn't (see `input.md`'s Number Format finding -- a `numberFormat`-formatted input shows its **raw, unformatted** value while focused, and only shows the formatted value once focus leaves). A page landing on such an object right after a tab switch will therefore momentarily look wrong/unformatted, purely because of the auto-focus, not because the format itself is broken.
 
-The fix is to handle `On Page Change` in the form method and clear the focus immediately with `GOTO OBJECT(*; "")` (empty object name):
+If this behavior is undesirable, one option is to handle `On Page Change`
+in the form method and clear focus with `GOTO OBJECT(*; "")` (empty object
+name). This changes keyboard navigation and accessibility, so use it only
+when appropriate and verify the resulting focus behavior:
 
 ```4d
 var $event:=FORM Event
@@ -249,4 +261,8 @@ This requires `"onPageChange"` to be declared in the form's own top-level `event
 | Manual code-driven navigation | N/A (drop-down doesn't represent form pages by default) | `FORM GOTO PAGE(dataSource)` in `On Clicked`, when no standard action is set |
 | CLI static template rendering | Literal `dataSource` expression text, always | Literal `dataSource` text for object/array/hierarchical; **real content** for the dataSource-less static `labels` list |
 
-Both share the same one-directional standard-action binding caveat noted for drop-down list (`dropdown.md`): selecting a tab with `gotoPage` navigates the page, but a code-driven page change (`FORM GOTO PAGE` called directly, bypassing the tab control) does not update which tab the control displays as selected -- keep it in sync explicitly (e.g. re-assign `index`/the array value to match the new page) if the form's logic can change pages by other means.
+Both share the one-directional standard-action caveat in `dropdown.md`.
+Earlier guidance suggested assigning the tab's index or array value to match
+a programmatic page change. Do not assume this always synchronizes the
+control: the 21 R5 observation above showed a reversion even after
+pre-alignment. Verify the navigation strategy on the target build.
