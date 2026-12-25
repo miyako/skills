@@ -13,7 +13,7 @@ Skills: 49. Skill reference files: 109 (1,570,008 bytes).
 | [4daikit](../4d-skills/skills/4daikit/SKILL.md) | tooling and development | 7,999 | 162 | 1,017 | 1 | 16,779 |
 | [4dbugreport](../4d-skills/skills/4dbugreport/SKILL.md) | tooling and development | 10,374 | 193 | 1,568 | 2 | 8,925 |
 | [4dcatalog](../4d-skills/skills/4dcatalog/SKILL.md) | language and database development | 27,599 | 685 | 3,437 | 1 | 3,180 |
-| [4dcli](../4d-skills/skills/4dcli/SKILL.md) | tooling and development | 58,355 | 1,107 | 8,599 | 6 | 71,961 |
+| [4dcli](../4d-skills/skills/4dcli/SKILL.md) | tooling and development | 58,405 | 1,107 | 8,607 | 6 | 71,961 |
 | [4dcompile-errors](../4d-skills/skills/4dcompile-errors/SKILL.md) | tooling and development | 12,280 | 253 | 1,731 | 11 | 595,479 |
 | [4dcomponents](../4d-skills/skills/4dcomponents/SKILL.md) | project and artifact management | 4,249 | 90 | 536 | 0 | 0 |
 | [4dconversion](../4d-skills/skills/4dconversion/SKILL.md) | project and artifact management | 16,557 | 239 | 2,180 | 5 | 32,061 |
@@ -35,7 +35,7 @@ Skills: 49. Skill reference files: 109 (1,570,008 bytes).
 | [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 20,834 | 404 | 2,901 | 1 | 9,014 |
 | [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,510 | 276 | 2,187 | 1 | 6,656 |
 | [4dplugin](../4d-skills/skills/4dplugin/SKILL.md) | plugin development | 9,240 | 155 | 1,246 | 0 | 0 |
-| [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 17,028 | 353 | 2,464 | 5 | 37,303 |
+| [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 17,104 | 353 | 2,474 | 5 | 37,303 |
 | [4dscrollablearea](../4d-skills/skills/4dscrollablearea/SKILL.md) | tooling and development | 4,795 | 94 | 639 | 0 | 0 |
 | [4dsettings](../4d-skills/skills/4dsettings/SKILL.md) | project and artifact management | 1,161 | 42 | 172 | 0 | 0 |
 | [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 18,131 | 343 | 2,599 | 1 | 8,529 |

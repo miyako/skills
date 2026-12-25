@@ -198,8 +198,8 @@ needed; do not invoke a command until its prerequisites and effects are clear.
 * Runs 4D methods headlessly, without a GUI.
 * Must be compatible with the project's `compatibilityVersion` (owned by
   `skills/4dproject/SKILL.md`). A newer tool4d can run an older project;
-  the reverse also works, but the project may use commands that do not
-  exist in the older tool4d.
+  do not assume the reverse: an older build may be unable to open the project
+  or support its commands and features. Verify the actual target build.
 
 ## Feature Releases vs LTS
 

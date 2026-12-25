@@ -136,9 +136,9 @@ Feature gates used by other skills:
 
 A newer 4D or `tool4d` can run a project with an older
 `compatibilityVersion` (e.g. tool4d 21 R3 running a `2101` project). The
-reverse also works, but the project may use commands or features that do
-not exist in the older version. See `skills/4dcli/SKILL.md` for choosing a
-binary.
+reverse is not guaranteed: an older build may be unable to open the project
+or support its commands and features. Verify the actual target build rather
+than assuming compatibility. See `skills/4dcli/SKILL.md` for choosing a binary.
 
 `compatibilityVersion` does not make a newer 4D reject syntax that only newer
 builds accept. Run `Compile project` with the oldest version the project

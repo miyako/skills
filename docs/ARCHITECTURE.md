@@ -21,6 +21,10 @@ Some cross-links have been reviewed in context:
 * `technote-review-figures` delegates screenshot localization to
   `technote-localise-screenshots`, which points back for contact sheets,
   diagram overlays and PDF review. The handoff depends on the artifact.
+* `4dproject` points to `4dcli` when choosing a runtime; `4dcli` points
+  back for project compatibility and misplaced-anchor diagnosis. These
+  describe task-specific ownership handoffs, not a requirement to keep
+  reloading both skills.
 
 The conversion routes now form part of a 25-skill mutually reachable group
 in the lexical graph, which has not been semantically audited as a whole.

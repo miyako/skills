@@ -156,6 +156,13 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("review the newly visible files", project)
         self.assertIn("obtain approval before\n  deleting work", project)
 
+    def test_project_and_cli_do_not_assume_older_runtime_compatibility(self):
+        project = (inventory_module.SKILLS / "4dproject" / "SKILL.md").read_text(encoding="utf-8")
+        cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
+        for text in (project, cli):
+            self.assertNotIn("the reverse also works", text)
+            self.assertIn("older build may be unable to open the project", text)
+
     @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
     def test_glossary_search_treats_term_as_literal(self):
         skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")

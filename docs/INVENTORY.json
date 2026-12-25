@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4118660,
-    "tracked_markdown_bytes": 1990033,
+    "tracked_bytes": 4120304,
+    "tracked_markdown_bytes": 1990542,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -196,10 +196,10 @@
       "group": "tooling and development",
       "purpose": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
       "description": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
-      "bytes": 58355,
+      "bytes": 58405,
       "lines": 1107,
-      "words": 8599,
-      "sha256": "076f8c035efff9e6472f78d132f8efdfccf24c9c8e2ab042932c13493d77aae8",
+      "words": 8607,
+      "sha256": "d4f949406f51cf13ce2ccae262b795e1b606c28f5449ef4b70a817fc5b93c3e9",
       "tokens": null,
       "references": [
         {
@@ -1524,10 +1524,10 @@
       "group": "project and artifact management",
       "purpose": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
       "description": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
-      "bytes": 17028,
+      "bytes": 17104,
       "lines": 353,
-      "words": 2464,
-      "sha256": "f91606d045f1fb65d592316d5bb908136e2f0b90ddc8471bffa95655510a4169",
+      "words": 2474,
+      "sha256": "739d82bc142b5c8b14c27ab58493b914582b46e675db6733fab03169f1fb51d6",
       "tokens": null,
       "references": [
         {
@@ -2635,10 +2635,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "13f40cb13190996c9cb56916e8c4528af6dc0fed",
+      "index_object": "c7e6d12372a402384033f57d8c06e74043e99530",
       "kind": "file",
-      "bytes": 28969,
-      "sha256": "65e22036c1b2344ef1083b68a931c5207e02aa64cea0511230d669ca93dd34c4",
+      "bytes": 29416,
+      "sha256": "e5261e8ba14ac852fc63fecb16553a093e37a3ff1c8317a16cb65880f405c7e5",
       "executable": false
     },
     {
@@ -3112,10 +3112,10 @@
     {
       "path": "4d-skills/skills/4dcli/SKILL.md",
       "index_mode": "100644",
-      "index_object": "5e6ea4ab85e4d3c27577cba24b468856f3864b40",
+      "index_object": "aa8cc1e8319bd4999c0219db362ceef3d4d06646",
       "kind": "file",
-      "bytes": 58355,
-      "sha256": "076f8c035efff9e6472f78d132f8efdfccf24c9c8e2ab042932c13493d77aae8",
+      "bytes": 58405,
+      "sha256": "d4f949406f51cf13ce2ccae262b795e1b606c28f5449ef4b70a817fc5b93c3e9",
       "executable": false
     },
     {
@@ -4246,10 +4246,10 @@
     {
       "path": "4d-skills/skills/4dproject/SKILL.md",
       "index_mode": "100644",
-      "index_object": "d59fc5c0258f221463d10752a9cecb72a8ec966e",
+      "index_object": "d36aebe09749bf96c47d50e1ca637eba360d516f",
       "kind": "file",
-      "bytes": 17028,
-      "sha256": "f91606d045f1fb65d592316d5bb908136e2f0b90ddc8471bffa95655510a4169",
+      "bytes": 17104,
+      "sha256": "739d82bc142b5c8b14c27ab58493b914582b46e675db6733fab03169f1fb51d6",
       "executable": false
     },
     {
@@ -4876,10 +4876,10 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "index_mode": "100644",
-      "index_object": "c0538932546e18b271f0e652920c7cd185df0647",
+      "index_object": "d13e27d9f56559f5507a9ebcbc67e9189d0af2e1",
       "kind": "file",
-      "bytes": 4545,
-      "sha256": "5a90d77fe3c68c926685ae65d50b69416ab9d19029be263a7f856cf3f257c650",
+      "bytes": 4784,
+      "sha256": "4bc476f4cb5793efd966dc3c3287922b49527597ab46ebd286620047e0ed82f6",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "829e8e5c9ef7168700c190f1bc3321abfaa8151e",
+      "index_object": "99fc026677ad154d2af269d8ad3c25186e1f4a4a",
       "kind": "file",
-      "bytes": 32564,
-      "sha256": "a5503efbcd35c7e50b91b9e02b3cca0233097414ec7e4ed3da28d63fc67e841b",
+      "bytes": 32708,
+      "sha256": "4f3892ad1153efd699f008cd9357fecfa8c0aede96a65f2ca844e26fc221762f",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "6e005dde3dcaa75f84c6cc120b1c6650d7e43bea",
+      "index_object": "738d174871e05bdc947902db0156b1888437c035",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "008ed0cd6caa17101e1d867f1bcf064432a48da2719517d01237f6ed89d94a57",
+      "sha256": "181fb38d0c6a8a70c44cf6c852ba1f0b6baef51e113f7a0dd755dbc44c63e2e8",
       "executable": false
     },
     {
@@ -4935,19 +4935,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "e588aba7e24ddf94d4ebee0f60f96e385aa9cc28",
+      "index_object": "5fc34bcaca8692f5fda93b19b4fec54fbc7267a9",
       "kind": "file",
       "bytes": 3368,
-      "sha256": "260cfb45ecf9d4bc102fe65af9a73f27bbc8e094e8db6092b5036a97fceb202b",
+      "sha256": "894a1f2881c3bc23acc264f97e0aed587357c1a1454fa1944f7d80857d41f7ed",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "8645ddfe665c2401faaa3aefe7858b64a78cfbea",
+      "index_object": "5ab4e2afaf26da2493e219d7c3533f1865b13c99",
       "kind": "file",
-      "bytes": 104289,
-      "sha256": "c236cbdc3d9ef45df91e63eb5c5b9698d765bfecb8d43b9c0cd938b21598b549",
+      "bytes": 104977,
+      "sha256": "21eaac9d5e18f773844f74d126a2b919df64d60c0a5afec0ecdd061a5108fc56",
       "executable": false
     },
     {
