@@ -60,6 +60,13 @@ Platform files are an organization convention rather than a requirement for
 theme media queries, observed size clamps are not universal, and list-box
 meta-source discovery covers project and table forms.
 
+Selected ORDA guidance now requires per-field decisions instead of blanket
+NULL mapping, preserves unsaved edits before a reload, checks the selection
+of entities that failed to drop, and treats bulk imports and deletions as
+authorized writes with possible partial outcomes. The original 21.2 test
+observations remain documented; these corrections are not a new 4D runtime
+test.
+
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.

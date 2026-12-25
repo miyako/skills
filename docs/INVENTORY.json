@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 365,
-    "tracked_bytes": 3944640,
-    "tracked_markdown_bytes": 1933626,
+    "tracked_bytes": 3948931,
+    "tracked_markdown_bytes": 1936213,
     "skill_count": 49,
     "router": {
       "bytes": 26555,
@@ -1268,7 +1268,8 @@
         "4dlsp"
       ],
       "skills_linking_to": [
-        "4dconversion"
+        "4dconversion",
+        "4dorda"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -1381,10 +1382,10 @@
       "group": "language and database development",
       "purpose": "Write 4D ORDA code: ds dataclasses, entities and entity selections, query() strings with indexed and named placeholders, null queries, the # comparator and null values, order by inside the query, formula queries and allowFormulas, linked collection criteria, vector similarity queries, relation traversal, null-safe use of attribute values, save() status, optimistic locking with dk auto merge, lock()/unlock(), bulk import with fromCollection(), and computed attributes in entity classes. Use when writing or reviewing .4dm code that reads or writes data through ds.",
       "description": "Write 4D ORDA code: ds dataclasses, entities and entity selections, query() strings with indexed and named placeholders, null queries, the # comparator and null values, order by inside the query, formula queries and allowFormulas, linked collection criteria, vector similarity queries, relation traversal, null-safe use of attribute values, save() status, optimistic locking with dk auto merge, lock()/unlock(), bulk import with fromCollection(), and computed attributes in entity classes. Use when writing or reviewing .4dm code that reads or writes data through ds.",
-      "bytes": 18627,
-      "lines": 378,
-      "words": 2586,
-      "sha256": "4395f3fc143c8e8ee1c7776f8f1fc690e04dc008819e71a93bca7a783a2c46c2",
+      "bytes": 20834,
+      "lines": 404,
+      "words": 2901,
+      "sha256": "c1f7ce7269d02eb2df1f1364274f5b8829364d05b5d7a85d2af468f0adc2950e",
       "tokens": null,
       "references": [
         {
@@ -1402,6 +1403,7 @@
         "4dform",
         "4dlang",
         "4dlocalise",
+        "4dmandatory",
         "demo-vector-search"
       ],
       "skills_linking_to": [
@@ -4005,10 +4007,10 @@
     {
       "path": "4d-skills/skills/4dorda/SKILL.md",
       "index_mode": "100644",
-      "index_object": "0c3430544757ff01498476d2f2b079a6c930cb47",
+      "index_object": "1b302fe508fb463d4bf24894cf2525ecf49dfa24",
       "kind": "file",
-      "bytes": 18627,
-      "sha256": "4395f3fc143c8e8ee1c7776f8f1fc690e04dc008819e71a93bca7a783a2c46c2",
+      "bytes": 20834,
+      "sha256": "c1f7ce7269d02eb2df1f1364274f5b8829364d05b5d7a85d2af468f0adc2950e",
       "executable": false
     },
     {
@@ -4680,10 +4682,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "c5cf08aa3d4044fff7171e165ecb9864da7db199",
+      "index_object": "07bf621c1d1e85e81da54065df48faf21d69d636",
       "kind": "file",
-      "bytes": 17196,
-      "sha256": "dc7abe28d78214b77b270de0dc4499bfc3fa82f5c28f9cb73245e7cecff98910",
+      "bytes": 17576,
+      "sha256": "cd5a1af49063317d8589e6519ba2614c3635ea04482ab49e087c43e2ce79844b",
       "executable": false
     },
     {
@@ -4694,10 +4696,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "d27ad26a8f7fc786fb42a184b554c53ea870e482",
+      "index_object": "4e75cbc733d4d17cc9ed6f6dd74805923d61e831",
       "kind": "file",
       "bytes": 6389,
-      "sha256": "647ba29200c3350d22455b4dc239c8718dade18d78543e046fe4c22023be258a",
+      "sha256": "1f5ccf776cf04cece487df7ab1826f2bda975fc98e8c1edcf9f3339ceed9d1eb",
       "executable": false
     },
     {
@@ -4721,10 +4723,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "8ed86954533be8ec6d06d7d29afb1560be9c36f3",
+      "index_object": "e0bee77ad740a973a803d2cb176ead1f60d8cd28",
       "kind": "file",
-      "bytes": 35291,
-      "sha256": "9e736221b70e3f83d6e4d01038d5c517a2abc26f96539cc55ed1735fea9fba39",
+      "bytes": 36995,
+      "sha256": "a928b1dabb3687c6a38030bcde700de586139fadb3065a7b2a0c6494e691b662",
       "executable": false
     },
     {
