@@ -838,7 +838,7 @@ See the [parameterized pattern](references/startup-method-patterns.md#pattern-3-
 
 ### Pattern 4: Runtime Screenshot with `dialog_screenshot`
 
-See the [runtime screenshot pattern](references/startup-method-patterns.md#pattern-4-runtime-screenshot-with-dialogscreenshot), including the rendering cycle and capture limitations.
+See the [runtime screenshot pattern](references/startup-method-patterns.md#pattern-4-runtime-screenshot-with-dialog_screenshot), including the rendering cycle and capture limitations.
 
 #### Windows Owned by Another Process
 

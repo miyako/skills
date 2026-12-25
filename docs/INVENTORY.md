@@ -13,7 +13,7 @@ Skills: 49. Skill reference files: 108 (1,560,932 bytes).
 | [4daikit](../4d-skills/skills/4daikit/SKILL.md) | tooling and development | 7,999 | 162 | 1,017 | 1 | 16,779 |
 | [4dbugreport](../4d-skills/skills/4dbugreport/SKILL.md) | tooling and development | 10,374 | 193 | 1,568 | 2 | 8,925 |
 | [4dcatalog](../4d-skills/skills/4dcatalog/SKILL.md) | language and database development | 30,372 | 748 | 3,871 | 0 | 0 |
-| [4dcli](../4d-skills/skills/4dcli/SKILL.md) | tooling and development | 58,354 | 1,107 | 8,599 | 6 | 71,961 |
+| [4dcli](../4d-skills/skills/4dcli/SKILL.md) | tooling and development | 58,355 | 1,107 | 8,599 | 6 | 71,961 |
 | [4dcompile-errors](../4d-skills/skills/4dcompile-errors/SKILL.md) | tooling and development | 12,079 | 250 | 1,709 | 11 | 594,973 |
 | [4dcomponents](../4d-skills/skills/4dcomponents/SKILL.md) | project and artifact management | 4,249 | 90 | 536 | 0 | 0 |
 | [4dconversion](../4d-skills/skills/4dconversion/SKILL.md) | project and artifact management | 16,557 | 239 | 2,180 | 5 | 32,061 |

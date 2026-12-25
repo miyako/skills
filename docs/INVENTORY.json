@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 376,
-    "tracked_bytes": 4038252,
-    "tracked_markdown_bytes": 1969623,
+    "tracked_regular_files": 377,
+    "tracked_bytes": 4040304,
+    "tracked_markdown_bytes": 1970090,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -190,10 +190,10 @@
       "group": "tooling and development",
       "purpose": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
       "description": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
-      "bytes": 58354,
+      "bytes": 58355,
       "lines": 1107,
       "words": 8599,
-      "sha256": "8fd204c8dcb53d7a6c214fb6f4b653920c2644a09fd7d9e2fa2e7201d3b40af3",
+      "sha256": "076f8c035efff9e6472f78d132f8efdfccf24c9c8e2ab042932c13493d77aae8",
       "tokens": null,
       "references": [
         {
@@ -2368,10 +2368,10 @@
     {
       "path": ".github/scripts/check_skill_integrity.py",
       "index_mode": "100644",
-      "index_object": "b89d5f26d4b628dadf80003c9ccf4cd0c5a1ff1e",
+      "index_object": "586f800915d6defb825cd0b30cfe08090134bb13",
       "kind": "file",
-      "bytes": 11284,
-      "sha256": "1f1fdf2a7180432b52a0ac4f93a60356f6b4f6037658ff783826400b4d7e6260",
+      "bytes": 11717,
+      "sha256": "304b5109a9eb96e5371d3fb60a3cbacfa18a0e17ac2804df051bb05a2d9050e5",
       "executable": false
     },
     {
@@ -2498,6 +2498,15 @@
       "kind": "file",
       "bytes": 1863,
       "sha256": "3ec6b620e1b9ba729e672b1d04f8b9133253cd28c3b11337e824e42eafa89e86",
+      "executable": false
+    },
+    {
+      "path": ".github/scripts/test_check_skill_integrity.py",
+      "index_mode": "100644",
+      "index_object": "f68f43025d4dd1ff651606b9405ae75e693a823f",
+      "kind": "file",
+      "bytes": 833,
+      "sha256": "f2ece6805c41bd4b9f7b5119cb689ec88d56cb9c5ebff5c15e64042b8a10d507",
       "executable": false
     },
     {
@@ -3052,10 +3061,10 @@
     {
       "path": "4d-skills/skills/4dcli/SKILL.md",
       "index_mode": "100644",
-      "index_object": "834506bc92a3c308418bc63c9178c2bb844b333f",
+      "index_object": "5e6ea4ab85e4d3c27577cba24b468856f3864b40",
       "kind": "file",
-      "bytes": 58354,
-      "sha256": "8fd204c8dcb53d7a6c214fb6f4b653920c2644a09fd7d9e2fa2e7201d3b40af3",
+      "bytes": 58355,
+      "sha256": "076f8c035efff9e6472f78d132f8efdfccf24c9c8e2ab042932c13493d77aae8",
       "executable": false
     },
     {
@@ -4816,10 +4825,10 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "index_mode": "100644",
-      "index_object": "16f93ade37693c9de9af91a0bff990a50e7f50d2",
+      "index_object": "1c942413f0a5658dca073491aa492988725ff9f3",
       "kind": "file",
-      "bytes": 3902,
-      "sha256": "f747637ec631ec4b89a5010acad8ce8022a192545bf59769762e52c4cc282265",
+      "bytes": 4096,
+      "sha256": "6ff376c136430e7b8337729921a91db4fe34074349acc16ae8b48bdabfce7ad4",
       "executable": false
     },
     {
@@ -4843,10 +4852,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "df45f2b8df3cd38bb7c53a5dc46113a35af04710",
+      "index_object": "8dff799d06ac60ea14cd2a47969916cb857d647c",
       "kind": "file",
-      "bytes": 25405,
-      "sha256": "d0c338d401141f6e07200b28ca3b0f7bff881036c3b054567f6d1f97101dc0be",
+      "bytes": 25677,
+      "sha256": "d35e7bbdcdc6c0e6a3938235ef1bcc2874fff0326d1e47afe14ea2be958d3305",
       "executable": false
     },
     {
@@ -4857,10 +4866,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "cf6c77b8f44d47a7c4a8108598ce9674f08f056c",
+      "index_object": "354b1ad61bcec6d5437c56cd35d959af726c46f7",
       "kind": "file",
       "bytes": 6395,
-      "sha256": "df199d1dcc36fa5ee1cb69d539d709761be01b6124b4dc879f3db949a5676845",
+      "sha256": "f50dbf1184b56d64f5542c15fe2dba89ea147042be1759f70711e36288f320c0",
       "executable": false
     },
     {
@@ -4884,10 +4893,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "47adc6b8f890418916347d41554cb97d62a22285",
+      "index_object": "e071fccfc02f1738b610cd364a4bfa99d8ce6110",
       "kind": "file",
-      "bytes": 66207,
-      "sha256": "cb10f046717682a349e71bbaa7c93e5ac560b0f7ab707e72089b5a9c8386769f",
+      "bytes": 66526,
+      "sha256": "f74d2ccaf1ccced72464eee8c5ed33d7bd55a0c75dffc0aeee13b1afd110e905",
       "executable": false
     },
     {

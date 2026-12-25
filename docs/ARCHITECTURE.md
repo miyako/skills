@@ -62,4 +62,6 @@ and backticked paths from each skill entry point. Its unreached Markdown
 references are candidates for review, not proof of orphaned knowledge; it
 also reports unresolved paths and possible cross-skill owners without
 claiming a semantic match. It does not analyze non-Markdown resources or
-dynamically constructed paths.
+dynamically constructed paths. The separate integrity checker approximates
+ATX heading fragments, including literal underscores in code spans, but does
+not implement the complete GitHub Markdown renderer or all HTML anchors.

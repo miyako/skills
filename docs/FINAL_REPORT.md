@@ -108,6 +108,11 @@ review before sharing. Report attachments use a separate archive path even
 when the project folder is named `report`. Fake executables exercise these
 paths; no live 4D reproduction was run for this change.
 
+The existing integrity checker's approximate ATX heading slugs now preserve
+literal underscores and account for duplicate-anchor collisions; a stale
+screenshot-pattern fragment was corrected. It does not fully model GitHub
+rendering, HTML anchors or other heading forms.
+
 Project-reference review preserved dependency selection, component-release
 policies, menu and hosted-CI diagnostics. Menu wrappers are removed only when
 unused and separately approved; BOM preservation no longer uses a fixed
@@ -237,7 +242,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 152 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 154 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 157 Markdown files |
