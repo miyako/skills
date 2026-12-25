@@ -46,6 +46,10 @@ point fell from 12,641 to 8,801 bytes, not measured tokens. The catalog
 visualization section was moved intact to a conditionally loaded reference,
 reducing the catalog entry point from 30,372 to 27,599 bytes; this is not a
 token measurement. Other skills have not yet been systematically refined.
+The project skill's historical token incidents and parsing observation now
+live in a conditional reference; its entry point retains token verification
+rules and the LSP blind spot and decreased from 17,279 to 16,483 bytes.
+This is a byte comparison, not a token measurement.
 Detailed host MCP setup guidance moved from the
 router into a `4dlsp` reference, with a pointer retained in the router.
 

@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 383,
-    "tracked_bytes": 4187536,
-    "tracked_markdown_bytes": 2007924,
+    "tracked_regular_files": 384,
+    "tracked_bytes": 4188952,
+    "tracked_markdown_bytes": 2008985,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1525,10 +1525,10 @@
       "group": "project and artifact management",
       "purpose": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
       "description": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
-      "bytes": 17279,
-      "lines": 355,
-      "words": 2495,
-      "sha256": "9ec42e71fe972be0d305950af708445040f1ef1e2a0320ef5292260ef9cae7cc",
+      "bytes": 16483,
+      "lines": 343,
+      "words": 2373,
+      "sha256": "da850eb1d3b0aedf58c9ddb5e54fd296e668d3cb72029a3bcb63744966e8f1fb",
       "tokens": null,
       "references": [
         {
@@ -1555,6 +1555,11 @@
           "path": "4d-skills/skills/4dproject/references/menus.md",
           "bytes": 7543,
           "sha256": "c897739813a49ecbffa78cafa8c33ff542d3cca26be946bb81cba94fc7ad3449"
+        },
+        {
+          "path": "4d-skills/skills/4dproject/references/token-incidents.md",
+          "bytes": 1582,
+          "sha256": "72bc52db51d69cdf858d02a7e897192a9ff9f4c15f6ec53c5e99263ff4adf430"
         }
       ],
       "resources": [],
@@ -4258,10 +4263,10 @@
     {
       "path": "4d-skills/skills/4dproject/SKILL.md",
       "index_mode": "100644",
-      "index_object": "70cbff399a18fe1c42ef90fee7eb430bb28f6a3e",
+      "index_object": "6381b31f3801c8dfa75f46c317f3b40c1f052e2e",
       "kind": "file",
-      "bytes": 17279,
-      "sha256": "9ec42e71fe972be0d305950af708445040f1ef1e2a0320ef5292260ef9cae7cc",
+      "bytes": 16483,
+      "sha256": "da850eb1d3b0aedf58c9ddb5e54fd296e668d3cb72029a3bcb63744966e8f1fb",
       "executable": false
     },
     {
@@ -4307,6 +4312,15 @@
       "kind": "file",
       "bytes": 7543,
       "sha256": "c897739813a49ecbffa78cafa8c33ff542d3cca26be946bb81cba94fc7ad3449",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dproject/references/token-incidents.md",
+      "index_mode": "100644",
+      "index_object": "cce3ebe8b82f1f03f2e41c8c0d0794a70c0c0bcf",
+      "kind": "file",
+      "bytes": 1582,
+      "sha256": "72bc52db51d69cdf858d02a7e897192a9ff9f4c15f6ec53c5e99263ff4adf430",
       "executable": false
     },
     {
@@ -4915,10 +4929,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "08e6c9c8e9f26bd0c16ec154577b202398f09d04",
+      "index_object": "d16eaaa9b0352206099c422c597dd51dbd1976d4",
       "kind": "file",
-      "bytes": 37778,
-      "sha256": "1342d996a9a76ea2f80a97cc38981333d666fa30a3fd09561f5458b4b28c280e",
+      "bytes": 38053,
+      "sha256": "7575cc94935bc54e6825ebb73dcc3a44d3b583527ed77c4b38a1b9637057ce4a",
       "executable": false
     },
     {
@@ -4929,10 +4943,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "fdba704c789bbecad1e047d7613a64e2654ad0d7",
+      "index_object": "4a993f4e2225f2ac341a33806a17117eed061c94",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "5f870ece14dc0f5c075f8b17bd172fa9e3d1457508772d9d6760517a532ff3c6",
+      "sha256": "8cf3ef0519afce6f96192e3c3fb5ea1d34f0c520bc24e810191ef57960accb8b",
       "executable": false
     },
     {
@@ -4956,10 +4970,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "68344996ad4142b49d28af9293e4b5c1096dcda5",
+      "index_object": "8de90f2ac7d5f46c68f873276b58ad97a5cd2f58",
       "kind": "file",
-      "bytes": 147470,
-      "sha256": "3bb1281722dd694493c6994305cf2302298c46a6d4df27c3c50bd20151def1f9",
+      "bytes": 147825,
+      "sha256": "bce2ec81f047a5639e9a87b70048c91b8b40b4d471a885c94fafec94830af4e7",
       "executable": false
     },
     {

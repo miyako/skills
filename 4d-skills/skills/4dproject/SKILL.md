@@ -58,6 +58,7 @@ This skill owns project-level knowledge that every other 4D skill relies on:
 | Component release/version/tag, Dependency manager compatibility, GitHub preview/prerelease | `references/component-releases.md` |
 | Declaring a dependency, local `Components/` staging, compiled vs source component, headless `tool4d` without a Dependency manager | `references/dependencies.md` |
 | GitHub Actions release run fails with no jobs, "configuration ... not supported", evidence/artifact path mismatches, PR creation refused, force-push rejected, Windows-runner utility missing | `references/hosted-ci-failures.md` |
+| Investigating previously observed incorrect token mappings or tokenized parsing failures | `references/token-incidents.md` |
 | Taking over a fork or someone else's demo | this file, "Surveying an Inherited Project" |
 | Version, tokens, `.gitignore` | this file |
 
@@ -154,19 +155,8 @@ other skills link here rather than restating them.
   token on next save if the project is tokenized.
 * **Never invent, guess or recall a token number.** A wrong token silently
   resolves to a *different, real* command or constant -- not to an error.
-  A confidently remembered token is exactly as dangerous as a random one
-  (a real incident: `Size of array:C267` was written from memory; `C267` is
-  another command; one later session invented three more: `Not:C34`,
-  `Movable form dialog box:K39:8`, `On Data Change:K2:15`; another session
-  invented `File:C477` -- resolved as "Get text resource" -- and
-  `Folder:C482` -- resolved as "SET DOCUMENT POSITION" -- and wrote event
-  constants in a nonexistent `K4` namespace, `On Clicked:K4:1`; a third
-  session invented `New collection:C1781`, which resolved to a Text-returning
-  command, left the typed variable Null and surfaced much later as
-  `Undefined collection` on the first `.push()` -- in a form's `On Load`,
-  so the demo window never finished loading; a fourth invented
-  `New collection:C1487`, also caught only when the interpreted runtime
-  aborted the form's On Load with a syntax error).
+  A confidently remembered token is exactly as dangerous as a random one.
+  For recorded mapping and parsing failures, see `references/token-incidents.md`.
 * **The LSP can miss a wrong token number.** Both `New collection`
   inventions passed `4dlsp` / `tool4d-lsp-stdio validate` with 0
   diagnostics; only running the code exposed them, so `validate` passing is
@@ -179,11 +169,9 @@ other skills link here rather than restating them.
   invented. This comparison
   also misses an incorrect name paired with a token already in the good
   revision and does not establish that baseline tokens were correct.
-* **A bare (paren-less) tokenized call can also fail to parse.** Under
-  `tokenizedText: false`, `New collection:C1781` raised
-  `[59] 4D was expecting an expression` in isolation, while constant tokens
-  (`True:C214`) and `Form:C1466` in expression position parsed fine -- so a
-  clean run of other tokenized lines proves nothing about the suspect one.
+* A bare tokenized call can fail to parse; a clean run of other tokenized
+  lines proves nothing about the suspect one. See `references/token-incidents.md`
+  for the observed example.
 * **Mandatory grep-first check, every time:** before writing any `:CNNN` or
   `:KNN:NN`, grep the project's own source for that exact
   `Name:CNNN` / `Name:KNN:NN` string.
