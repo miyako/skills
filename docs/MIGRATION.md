@@ -1,0 +1,27 @@
+# Migration
+
+No skill identifier, path, schema, release workflow or published distribution
+has changed. Existing consumers can continue to mount the `dist` branch.
+The pilot clarifies routing and avoids unsafe process cleanup; it does not
+change 4D version assumptions. The existing `4d-skills/MIGRATION.json`
+continues to describe legacy instruction migrations.
+
+The new source-repository utilities are optional and require Python 3 and
+PyYAML, already required by the existing skill validator:
+
+```sh
+python3 .github/scripts/skill_inventory.py > inventory.json
+python3 .github/scripts/skill_links.py
+python3 .github/scripts/skill_bundle.py --revision HEAD --output /tmp/skills-snapshot.zip
+```
+
+For repeatable inventory provenance after making a commit, pass
+`--base-revision <recorded-base>`; content is still read from the working
+tree and its hashes must be checked against the intended source.
+
+Choose a new bundle output path: the generator refuses to overwrite an
+existing file. The ZIP is built from committed content, not the working
+tree. The optional tokenizer utility additionally requires a compatible
+locally installed `transformers` package and local tokenizer files; it
+never downloads a model. Run `python3 .github/scripts/measure_skill_tokens.py
+--help` for the required provenance and special-token arguments.

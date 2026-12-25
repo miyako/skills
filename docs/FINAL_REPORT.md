@@ -1,0 +1,92 @@
+# Implementation report
+
+**Status: partial; acceptance criteria are not yet met.** Baseline metrics,
+an initial inventory, pilot safety corrections and several reproducible
+utilities are implemented. The complete semantic inventory, substantive-rule
+audit, systematic skill refinement, task bundles, routing evaluation and
+six-model bake-off remain unfinished.
+
+## Architecture and changes
+
+Originally and currently, `4d-skills/AGENTS.md` routes to flat skill
+directories; detailed references and schemas remain canonical in
+`4d-skills/`. The router now explicitly describes primary-skill selection
+and conditional retrieval. The pilot clarifies `4dlang` ownership, allows
+`4dform` references to be revisited for verification, corrects the count of
+its required checks, and reconciles unsafe `4dcli` cleanup advice with
+PID-scoped shared-desktop guidance. Failure observations were retained.
+No other skills were systematically refined.
+
+The [ledger](rule-ledger.csv) records the pilot's changed rules, including
+the safer replacement of pattern-based cleanup and shared-cache deletion.
+It is **not** an exhaustive ledger of original substantive rules. No skill,
+schema or reference was removed or moved. The historical workflow advice
+replaced in the pilot is recoverable from the baseline Git revision.
+
+The inventory reports explicit file paths, sizes, hashes, lexical links and
+version/tool mentions; completeness and ownership are not established by
+these detections. `skill_links.py` reports explicit link cycles rather than
+claiming these are hard dependencies. `skill_bundle.py` packages a committed
+canonical snapshot reproducibly with a manifest. Optional token measurement
+reports unavailable implementations rather than estimating. Task-specific
+bundles, complete dependency resolution, full routing fixtures and broader
+regression coverage are not implemented.
+
+## Evidence
+
+`test_skill_routing.py` checks 13 representative router rows for expected
+owners, supporting skills and unrelated skills. These static assertions do
+not demonstrate actual model selection and do not cover every skill.
+
+| Check | Result |
+|---|---|
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 88 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 .github/scripts/validate_skills.py` | Passed: 47 skills, 139 Markdown files |
+| `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 139 Markdown files |
+| `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; three mutually reachable groups require semantic review |
+| 4D compilation / runtime | Not run |
+| Six-model evaluation | Not run |
+
+The original metrics and baseline integrity results are in
+[BASELINE.md](BASELINE.md). No token counts were measured; see
+[TOKEN_REPORT.md](TOKEN_REPORT.md). The benchmark was not run; see
+[BENCHMARK.md](BENCHMARK.md). No inference outcome or token-efficiency gain
+is claimed.
+
+The bundled form example was inspected by `check_object_methods.py` (one
+form, no unwired object methods), `check_documented_rules.py` (one menu bar
+review notice), and `form_audit.py` (zero findings, menu check skipped
+because `menus.json` was absent). These are static checks, not 4D runtime
+or schema validation. An installed tool4d reports 21.3 build 21.100719;
+the example was not compiled or executed with it.
+
+The bundled bug-reproduction catalog passed `xmllint --noout --nonet
+--dtdvalid` against the local DTD with the system `xmllint`; the expected
+blocked-network DOCTYPE warning appeared. This was a static grammar check,
+not an import or runtime test, and it did not use the provisioned tool path.
+
+## Static workflow walkthroughs
+
+These are route and prerequisite checks, not completed development tasks:
+
+| Workflow | Route and remaining uncertainty |
+|---|---|
+| 4dproject | Detect `.4DProject` and compatibility before choosing code conventions; the bundled form example has no project anchor. |
+| 4dcatalog | The repro template passed the local DTD check above; runtime acceptance remains unknown. |
+| 4dform | The bundled example passed the static checks above; schema, wiring at runtime and visual behavior were not verified. |
+| 4dlang | Both local lookup binaries are required for an unfamiliar API; they were not present in the workspace. |
+| 4dlsp | Check dependencies and pin a suitable tool4d; the LSP executable was not available on PATH or in this workspace. |
+| 4dcli | tool4d is installed; executing a project requires a compatible disposable project, staged dependencies and task-specific output checks. No runtime was launched. |
+| 4dorda | Query and entity guidance routes through the owning skill; data-backed runtime behavior remains untested. |
+| create-new-application-from-brief | A real run requires an explicit challenge, isolated project, durable evidence and external deadline controller; none was started. |
+
+## Remaining work
+
+Audit every original skill and substantive rule, resolve any verified
+contradictions without losing knowledge, validate the pilot, and perform
+systematic refinement. Implement complete dependency and reference checks,
+reproducible task bundles, non-tautological routing cases for every skill,
+technical regressions and functional dry runs. Complete the controlled
+benchmark only with the required local models, tokenizers and consistent
+runtime available. Update this report with actual outcomes before claiming
+the mission complete.

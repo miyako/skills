@@ -4,6 +4,7 @@
 The link graph records explicit path references, not required dependencies.
 Run from any directory: python3 .github/scripts/skill_inventory.py > inventory.json
 """
+import argparse
 import json
 import hashlib
 import re
@@ -53,7 +54,7 @@ def file_info(path):
             "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def inventory():
+def inventory(base_revision="HEAD"):
     directories = sorted(p for p in SKILLS.iterdir() if (p / "SKILL.md").is_file())
     names = {p.name for p in directories}
     skills = []
@@ -100,7 +101,8 @@ def inventory():
         "format": 1,
         "scope": "Working-tree content of tracked regular files; submodule contents and generated inventory excluded.",
         "base_revision": subprocess.check_output(
-            ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
+            ["git", "-C", str(ROOT), "rev-parse", "--verify",
+             f"{base_revision}^{{commit}}"], text=True).strip(),
         "limitations": [
             "Token counts are not measured.",
             "Links are explicit path mentions in skill Markdown, not declared or required dependencies.",
@@ -117,4 +119,8 @@ def inventory():
 
 
 if __name__ == "__main__":
-    print(json.dumps(inventory(), indent=2, ensure_ascii=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-revision", default="HEAD",
+                        help="record this committed base revision (default: HEAD)")
+    args = parser.parse_args()
+    print(json.dumps(inventory(args.base_revision), indent=2, ensure_ascii=False))

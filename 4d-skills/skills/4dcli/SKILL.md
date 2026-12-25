@@ -169,7 +169,7 @@ produced, re-checking a version after installing a different build, and
 enumerating output files during the done-gate are all normal and
 expected.
 
-While researching, any of these means **stop researching and invoke**:
+While researching, any of these means **stop and reassess the next step**:
 
 * You are about to request a download URL that differs from one that
   just returned `404` only in how the branch or version is spelled. A
