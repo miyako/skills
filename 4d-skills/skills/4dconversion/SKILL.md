@@ -38,12 +38,23 @@ for optional class support. Its migration guide states that old Write documents
 cannot be opened directly and need separate conversion; preserve the old data
 and check converted documents and templates for fidelity.
 
+After installing the replacement, check **all** calls and constants, including
+zero-argument functions, not just tokens or calls followed by parentheses.
+Match legacy identifiers and localized names against the original plugin's
+resources, and verify constant values against the replacement's manifest and
+constant catalog. Keep a per-occurrence mapping. Check exported executable text
+for NULs and damaged characters: a compiler may accept an unrecognized name
+as a variable, so zero errors does not prove that the correct command or
+constant was resolved. Check argument lists against the replacement's command
+reference; do not add arguments merely to silence warnings when they are
+documented as optional. Exercise representative calls and document storage
+on copies, including existing BLOBs and templates.
+
 When a GUI opening reaches startup code or a modal application screen before
 Design mode, use the supported full-4D `--skip-onstartup` launch flag on a fresh
-working copy. This suppresses the `On Startup` database method and is preferable
-to headless export attempts that can remain alive without producing a usable
-export result. Suppressing startup is an opening aid, not evidence that export
-succeeded.
+working copy. This suppresses the `On Startup` database method. Suppressing
+startup is an opening aid, not evidence that export succeeded; for a bounded
+unattended route, see the temporary component procedure below.
 
 For a tested binary database configured to start in Application mode, setting
 `open_in_custom_mode="false"` in a local `.4DLink` did not override that
@@ -61,6 +72,11 @@ Design when appropriate. These are general recovery steps provided by the
 user; they were not verified on the tested database. If the menu action or
 access rights are unavailable, resolve the configuration rather than
 repeatedly relaunching.
+
+In full 4D, another user-suggested route is `INVOKE ACTION("designMode")`;
+check `Action info("designMode").enabled` first and verify the actual switch.
+This route was not tested on the database above. It is not a Design-mode
+capability of tool4d.
 
 4D documents Option-context-click followed by **Go to Design Mode** on macOS
 ([knowledge base](https://kb.4d.com/assetid=79609)); this requires an
@@ -96,6 +112,13 @@ resource fork, preserve a real PICT resource ID and do not substitute an
 ordinal. Absence in the CLI inventory is evidence of no detected PICT container
 for the tested inputs, not proof that a binary format contains no PICT data
 under another container or resource representation.
+
+Keep conversion diagnostics with each image. A successful render with an
+`unverified_fidelity` warning is a candidate, not a fidelity-verified
+replacement; compare with a trusted rendering before treating it as complete.
+Keep unsupported PICTs and their references intact until a faithful conversion
+is available, and distinguish an existing referenced file from a format the
+target runtime can actually render.
 
 The v20 log has a top-level `messages` array and Boolean `success`. Each
 message has `message` and `severity`; optional context can include `table`,
@@ -199,6 +222,52 @@ outcomes remain unverified. For unknown messages, including form-helper
 diagnostics, inspect the actual log and compare the affected binary and
 converted artifacts; report uncertainty rather than guessing, inferring
 success or deleting anything to suppress a message.
+
+## Unattended export with a temporary component
+
+When opening the binary succeeds but GUI automation is unavailable, an isolated
+full 4D 21.3 LTS run invoked the exporter through a shared component method.
+This avoids interacting with the Design interface; it does not bypass
+conversion errors or prove that tool4d supports this route. One tested
+database produced a project and log with `success:false`, so inspect the
+result rather than treating component execution as a successful conversion.
+
+1. Make a separate complete working copy and select its compatible copied
+   data file. Verify that no other process has that structure or data open.
+   Preserve existing components and exported projects; choose a fresh destination
+   and result path outside the source package.
+2. Create a temporary project component under the working copy's `Components`
+   folder. Give it a uniquely named **shared** project method, for example
+   `CampaignExport`. Set the absolute POSIX destination and result paths in
+   this method to the fresh paths chosen above:
+
+   ```4d
+   var $options; $result : Object
+   var $destination : Text
+   $destination:=Convert path POSIX to system("/absolute/export/destination")
+   $options:=New object("makeProject"; True; "withLog"; "always")
+   $result:=Export structure file($destination; $options)
+   File("/absolute/export/result.json"; fk posix path).setText(JSON Stringify($result))
+   QUIT 4D
+   ```
+
+   `QUIT 4D` is appropriate only in the dedicated process created for this
+   automation. Do not insert this method into the original or replace an
+   existing component. The component must be available and its method shared
+   before launching.
+3. Run the full 4D executable, with paths quoted and an interpreted opening:
+
+   ```sh
+   "$FULL_4D" --headless --project="$WORKING_DB" --data="$COPIED_DATA" \
+     --skip-onstartup --opening-mode=interpreted --startup-method=CampaignExport
+   ```
+
+   Bound the run, capture stdout, stderr and exit status, and stop only the
+   process started for the isolated attempt if it times out. Check that the
+   method wrote a parseable result, retain the complete log and output, and
+   apply the same `success`, warning/error and behavioral-verification gates
+   as an interactive export. A missing result means invocation or completion
+   was not established. Do not repeatedly retry a deterministic exporter error.
 
 ## Version routing and revisits
 
