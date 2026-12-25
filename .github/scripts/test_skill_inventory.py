@@ -28,6 +28,7 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(len(skills), data["totals"]["skill_count"])
         self.assertIn("4dlang", skills["4dform"]["skills_linked_to"])
         self.assertIn("4dform", skills["4dlang"]["skills_linking_to"])
+        self.assertIn("4dform", skills["4dcss"]["skills_linked_to"])
         self.assertTrue(any("formsSchema.json" in name
                             for name in skills["4dform"]["schemas_mentioned"]))
         self.assertTrue(any(item["path"].endswith("shared-desktop.md")

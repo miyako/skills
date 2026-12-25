@@ -4,15 +4,16 @@
   "base_revision": "7a890d6b3f1586d1a20276c3953273bffbdcec41",
   "limitations": [
     "Token counts are not measured.",
-    "Links are explicit path mentions in skill Markdown, not declared or required dependencies.",
+    "Links use the bundle generator's explicit skill-path mentions, not declared or required dependencies.",
+    "Missing-skill detection covers explicit SKILL.md paths only.",
     "Tool paths and version mentions are lexical matches, not a complete requirements audit.",
     "Status 'not assessed' does not mean complete; orphan and ownership analysis requires review.",
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
     "tracked_regular_files": 358,
-    "tracked_bytes": 3886902,
-    "tracked_markdown_bytes": 1914119,
+    "tracked_bytes": 3887472,
+    "tracked_markdown_bytes": 1914470,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -148,6 +149,7 @@
       ],
       "skills_linked_to": [
         "4dcli",
+        "4dorda",
         "4dtools"
       ],
       "skills_linking_to": [
@@ -271,6 +273,8 @@
         "4dproject",
         "4dtools",
         "create-new-application-from-brief",
+        "demo-feature-comparison",
+        "demo-shareable-repo",
         "technote-localise-screenshots"
       ],
       "missing_explicit_skill_links": [],
@@ -401,6 +405,7 @@
       "skills_linked_to": [
         "4dcli",
         "4dlsp",
+        "4dproject",
         "4dtools"
       ],
       "skills_linking_to": [
@@ -516,6 +521,7 @@
       "resources": [],
       "schemas_mentioned": [],
       "skills_linked_to": [
+        "4dform",
         "4dproject"
       ],
       "skills_linking_to": [
@@ -619,7 +625,8 @@
       ],
       "schemas_mentioned": [],
       "skills_linked_to": [
-        "4dconversion"
+        "4dconversion",
+        "4dlang"
       ],
       "skills_linking_to": [
         "4dconversion",
@@ -656,6 +663,7 @@
       "skills_linked_to": [
         "4dcatalog",
         "4dform",
+        "4dlang",
         "4dstartup"
       ],
       "skills_linking_to": [
@@ -914,13 +922,16 @@
       "skills_linking_to": [
         "4dcli",
         "4dcompile-errors",
+        "4dcss",
         "4dfmp12",
         "4dlang",
         "4dlsp",
         "4dmandatory",
         "4dmethods",
+        "4dproject",
         "4dtools",
-        "create-new-application-from-brief"
+        "create-new-application-from-brief",
+        "demo-feature-comparison"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [
@@ -1024,6 +1035,7 @@
         "4dfmp12",
         "4dform",
         "4dlsp",
+        "4dmodernise",
         "4dorda",
         "4dproject",
         "4dstartup",
@@ -1032,12 +1044,16 @@
       "skills_linking_to": [
         "4dcli",
         "4dcompile-errors",
+        "4denablebutton",
+        "4dfmp12",
         "4dform",
         "4dlsp",
         "4dmandatory",
         "4dmissingpicture",
+        "4dorda",
         "4dtools",
-        "create-new-application-from-brief"
+        "create-new-application-from-brief",
+        "demo-launcher"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [
@@ -1119,6 +1135,8 @@
       "skills_linking_to": [
         "4dform",
         "create-new-application-from-brief",
+        "demo-presentation",
+        "demo-shareable-repo",
         "technote-localise-4d-project",
         "technote-localise-screenshots"
       ],
@@ -1230,7 +1248,8 @@
       "resources": [],
       "schemas_mentioned": [],
       "skills_linked_to": [
-        "4dform"
+        "4dform",
+        "4dproject"
       ],
       "skills_linking_to": [
         "4dform",
@@ -1300,7 +1319,8 @@
         "4dproject"
       ],
       "skills_linking_to": [
-        "4dcompile-errors"
+        "4dcompile-errors",
+        "4dlang"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -1333,9 +1353,11 @@
         "4daikit",
         "4dcatalog",
         "4dembeddings",
+        "4dlang",
         "demo-vector-search"
       ],
       "skills_linking_to": [
+        "4dcatalog",
         "4dlang",
         "create-new-application-from-brief"
       ],
@@ -1445,19 +1467,23 @@
         "4dcatalog",
         "4dcli",
         "4dcomponents",
+        "4dform",
         "4dlsp"
       ],
       "skills_linking_to": [
         "4daikit",
         "4dcli",
         "4dcompile-errors",
+        "4dcomponents",
         "4dcss",
         "4dform",
         "4dlang",
         "4dlocalise",
+        "4dmethods",
         "4dmodernise",
         "4dtools",
         "create-new-application-from-brief",
+        "demo-shareable-repo",
         "technote-localise-4d-project",
         "technote-release"
       ],
@@ -1817,7 +1843,10 @@
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dcli",
+        "4dform"
+      ],
       "skills_linking_to": [],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -1838,7 +1867,9 @@
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "demo-shareable-repo"
+      ],
       "skills_linking_to": [],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -1861,7 +1892,9 @@
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dlang"
+      ],
       "skills_linking_to": [],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -1888,7 +1921,9 @@
       ],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "demo-shareable-repo"
+      ],
       "skills_linking_to": [],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -1909,7 +1944,9 @@
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dlocalise"
+      ],
       "skills_linking_to": [],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -1974,9 +2011,15 @@
       ],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dcli",
+        "4dlocalise",
+        "4dproject"
+      ],
       "skills_linking_to": [
-        "create-new-application-from-brief"
+        "create-new-application-from-brief",
+        "demo-hdi",
+        "demo-localise"
       ],
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [],
@@ -2284,10 +2327,10 @@
     {
       "path": ".github/scripts/skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "b2cf296040956ccf6584c925ffe06a48b85fb7f5",
+      "index_object": "b7c7149bdc56be6bfebd1598564cfc6653ef35b8",
       "kind": "file",
-      "bytes": 7487,
-      "sha256": "d91fe76df5516ff2c0d36fe25c8387af7235a79f321293779b1112fc0f9f9bfb",
+      "bytes": 7637,
+      "sha256": "ec134c18bdfa9f7c2f14283321be97e635163c20f167b0e1ec2df9638f0c8f72",
       "executable": false
     },
     {
@@ -2392,10 +2435,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "23964f6fdd28faa3625eb44283befab088fadd02",
+      "index_object": "89210a144fa4d78b03e62ca425b93132596afd95",
       "kind": "file",
-      "bytes": 13376,
-      "sha256": "111257f566722ec51bf09538ea5523d6ffe43ae408e47fb724659bcb790e0092",
+      "bytes": 13445,
+      "sha256": "0d116591d00c2ebd83f3a097ff33778f91208bbaf9142ea7c00fc43d38738a29",
       "executable": false
     },
     {
@@ -4480,10 +4523,10 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "index_mode": "100644",
-      "index_object": "ef3c49e93d38e1627b2c86464585da597d2149cb",
+      "index_object": "883cea1ab2e0997a5a17de9d967d3c72f565e396",
       "kind": "file",
-      "bytes": 3387,
-      "sha256": "1f53caaa7d227027dfeeced680a2c83f1a75eabab8985b4cf4cdd05ebbaa5658",
+      "bytes": 3611,
+      "sha256": "1b3180a3746e25c396bff4d4a5efdf3d5aa6afe840f13bdbc252b8b9c642b19c",
       "executable": false
     },
     {
@@ -4507,10 +4550,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "d29c94d1eeaf028c0c7e6f05bbe80a9037e8cf8a",
+      "index_object": "87d0735181d907f94fabc6674216cb6c1a9710a9",
       "kind": "file",
-      "bytes": 13732,
-      "sha256": "6521c98bf3176afddfbcc87c164e42464ebb01923e2746b1f43333dbf8b3627d",
+      "bytes": 13859,
+      "sha256": "d6c3f00771a78914ea0a9e88af4a08f99723ce587c4770910c7363aff511875f",
       "executable": false
     },
     {

@@ -25,6 +25,10 @@ Some cross-links have been reviewed in context:
 The conversion routes now form part of the larger mutually reachable group,
 which has not been semantically audited as a whole.
 
+The inventory and bundle generator use the same explicit skill-path matching
+rule; neither interprets every mention as a mandatory dependency. Missing-skill
+detection in the inventory covers explicit `SKILL.md` paths only.
+
 `skill_bundle.py` produces a complete canonical ZIP or a task-specific ZIP
 from a committed Git revision. Profiles and their root skills are defined in
 `.github/skills/bundles.json`. A task bundle includes the full resources of

@@ -14,6 +14,8 @@ from pathlib import Path
 
 import yaml
 
+from skill_bundle import skill_mentions
+
 ROOT = Path(__file__).resolve().parents[2]
 SKILLSET = ROOT / "4d-skills"
 SKILLS = SKILLSET / "skills"
@@ -109,7 +111,7 @@ def inventory(base_revision="HEAD"):
         files = sorted(path for path in tracked_files if path.is_relative_to(directory))
         knowledge = "\n".join(p.read_text(encoding="utf-8") for p in files
                               if p.suffix.lower() == ".md")
-        links = sorted(set(SKILL_PATH.findall(knowledge)) - {directory.name})
+        links = sorted(skill_mentions(knowledge, names) - {directory.name})
         references = [file_info(p) for p in files if "references" in p.relative_to(directory).parts]
         resources = [file_info(p) for p in files
                      if any(part in {"scripts", "assets", "templates", "examples", "tests"}
@@ -124,7 +126,7 @@ def inventory(base_revision="HEAD"):
             "tokens": None, "references": references, "resources": resources,
             "schemas_mentioned": sorted(set(SCHEMA_PATH.findall(knowledge))),
             "skills_linked_to": links, "skills_linking_to": [],
-            "missing_explicit_skill_links": sorted(set(links) - names),
+            "missing_explicit_skill_links": sorted(set(SKILL_PATH.findall(knowledge)) - names),
             "tool_paths_mentioned": sorted({f"tools/{a}/{b}" for a, b in TOOL_PATH.findall(knowledge)}),
             "version_mentions": sorted(set(VERSION.findall(knowledge)), key=str.lower),
             "status": status,
@@ -143,7 +145,8 @@ def inventory(base_revision="HEAD"):
              f"{base_revision}^{{commit}}"], text=True).strip(),
         "limitations": [
             "Token counts are not measured.",
-            "Links are explicit path mentions in skill Markdown, not declared or required dependencies.",
+            "Links use the bundle generator's explicit skill-path mentions, not declared or required dependencies.",
+            "Missing-skill detection covers explicit SKILL.md paths only.",
             "Tool paths and version mentions are lexical matches, not a complete requirements audit.",
             "Status 'not assessed' does not mean complete; orphan and ownership analysis requires review.",
             "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried.",

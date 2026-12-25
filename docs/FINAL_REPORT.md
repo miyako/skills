@@ -43,7 +43,9 @@ among the 94 tracked Markdown references by its literal-path rules; this
 does not prove an agent will select them appropriately. It reports no
 unresolved local-path candidates and 37 possible cross-skill-owner
 references requiring contextual review. `skill_links.py`
-reports explicit link cycles rather than
+now uses the same skill-path detection as the bundle generator; the
+previous narrower inventory missed paths for 15 skills. It reports explicit
+link cycles rather than
 claiming these are hard dependencies. `skill_bundle.py` packages a committed
 canonical snapshot reproducibly with a manifest. Optional token measurement
 reports unavailable implementations rather than estimating. Six derived
