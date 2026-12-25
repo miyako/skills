@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -20,6 +21,8 @@ class TokenMeasurementTests(unittest.TestCase):
         seen = []
 
         class FakeTokenizer:
+            vocab_files_names = {"vocab_file": "vocab.txt", "unsafe": "../outside"}
+
             def encode(self, text, add_special_tokens):
                 seen.append((text, add_special_tokens))
                 return [1, 2, 3]
@@ -35,6 +38,8 @@ class TokenMeasurementTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "sample.md"
             source.write_bytes(b"a\r\nb\n")
+            (Path(directory) / "vocab.txt").write_bytes(b"vocabulary")
+            (Path(directory) / "model.safetensors").write_bytes(b"weights")
             args = ["measure", "--tokenizer", directory, "--model", "local-model",
                     "--revision", "local-revision", "--special-tokens", "exclude", str(source)]
             output = io.StringIO()
@@ -45,6 +50,11 @@ class TokenMeasurementTests(unittest.TestCase):
         self.assertEqual(seen, [("a\r\nb\n", False)])
         self.assertEqual(result["files"][0]["tokens"], 3)
         self.assertFalse(result["revision_verified"])
+        self.assertEqual(result["tokenizer_files"], [{
+            "path": "vocab.txt", "bytes": 10,
+            "sha256": hashlib.sha256(b"vocabulary").hexdigest(),
+        }])
+        self.assertIn("other inputs may exist", result["tokenizer_files_scope"])
 
 
 if __name__ == "__main__":

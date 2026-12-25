@@ -7,6 +7,30 @@ import sys
 from pathlib import Path
 
 
+def tokenizer_files(directory, tokenizer):
+    """Hash recognized local tokenizer inputs, not model weight files."""
+    names = {
+        "config.json", "tokenizer_config.json", "tokenizer.json",
+        "special_tokens_map.json", "added_tokens.json", "chat_template.jinja",
+    }
+    vocab_names = getattr(tokenizer, "vocab_files_names", None)
+    if isinstance(vocab_names, dict):
+        names.update(name for name in vocab_names.values()
+                     if isinstance(name, str) and Path(name).name == name)
+    result = []
+    for name in sorted(names):
+        path = directory / name
+        if path.is_file():
+            digest = hashlib.sha256()
+            size = 0
+            with path.open("rb") as source:
+                for block in iter(lambda: source.read(1024 * 1024), b""):
+                    digest.update(block)
+                    size += len(block)
+            result.append({"path": name, "bytes": size, "sha256": digest.hexdigest()})
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tokenizer", type=Path, required=True,
@@ -40,6 +64,8 @@ def main():
         "revision_claimed": args.revision, "revision_verified": False,
         "implementation": type(tokenizer).__name__,
         "transformers_version": transformers.__version__,
+        "tokenizer_files": tokenizer_files(args.tokenizer, tokenizer),
+        "tokenizer_files_scope": "Recognized local tokenizer files; other inputs may exist.",
         "special_tokens": args.special_tokens, "files": files,
         "note": "Counts are per file, not concatenated prompt or chat-template totals.",
     }, indent=2))

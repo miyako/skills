@@ -61,3 +61,6 @@ The optional tokenizer utility additionally requires a compatible
 locally installed `transformers` package and local tokenizer files; it
 never downloads a model. Run `python3 .github/scripts/measure_skill_tokens.py
 --help` for the required provenance and special-token arguments.
+The output hashes recognized tokenizer configuration and vocabulary files;
+it does not assert that every tokenizer input or the claimed revision was
+verified.

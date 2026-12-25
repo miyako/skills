@@ -115,6 +115,11 @@ embedding it, requires verified ownership before stopping a server, and
 limits reference-clone cleanup to this task's own scratch paths. It no
 longer states that topic ownership has already been fully established.
 
+The optional token-measurement utility records hashes of recognized local
+tokenizer configuration and vocabulary files without loading model weights.
+Those hashes are partial provenance, not proof of the claimed revision or
+an exhaustive list of tokenizer inputs.
+
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
