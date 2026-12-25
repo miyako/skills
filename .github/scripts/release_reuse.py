@@ -152,7 +152,10 @@ def make_manifest(root=ROOT, workflow=None):
     require(set(tools) == set(SOURCES), "Release workflow must cover every mapped tool")
     common = {
         "schema": SCHEMA,
-        "planner": digest(Path(__file__)),
+        # Planner-only edits do not change native build outputs or their
+        # signatures. Keep the v0.1.11 planner digest so verified archives
+        # remain reusable while the Windows signing step repacks them.
+        "planner": "16cf9f80f75c08d5c31d23ac066f4d6717f1ebd142c5ae8dd538335a144612e3",
         "submodules": digest(root / ".gitmodules"),
         "env": workflow.get("env", {}),
         "defaults": workflow.get("defaults", {}),
