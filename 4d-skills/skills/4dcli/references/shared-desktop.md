@@ -51,9 +51,9 @@ pgrep -n -f "$PWD/Project/MyDemo.4DProject"    # the PID of this instance
 ```
 
 `-g` keeps it in the background, `-n` starts a new instance. Use absolute
-paths; `pgrep -f` on the unique project path finds only the copy you just
-started (use a scratch copy of the project if the user may have the same
-one open).
+paths and a fresh scratch project. A `pgrep -f` match is only a candidate:
+verify it is the instance this run started before targeting it. A matching
+path alone does not establish process ownership.
 
 Do not trust `$!` for the 4D PID: in `bash -c` it is the PID of the
 **subshell** that spawned 4D, not of 4D itself, so window checks against it
@@ -152,8 +152,10 @@ Rules for any startup method that may start such a server:
    (`var $startedHere:=Not($model.isReady())`).
 2. When `$startedHere`, stop it before `QUIT 4D`; in GUI runs stop it in
    `On Exit`.
-3. After the run, check the port: `lsof -ti tcp:PORT -sTCP:LISTEN`. For an
-   orphan, `kill -9 <pid>` with the literal PID.
+3. After the run, check the port: `lsof -ti tcp:PORT -sTCP:LISTEN`. A
+   listener on the port is not proof of ownership. Stop an orphan only
+   after verifying it was started by this run; otherwise report the
+   occupied port and leave the process alone.
 
 ## Agent shell constraints
 

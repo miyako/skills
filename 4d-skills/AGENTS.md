@@ -116,6 +116,15 @@ Use the most specific applicable skill. Each skill is a `SKILL.md` file
 in the `skills/` directory relative to this file. Every topic has exactly
 one owning skill; other skills link to it instead of restating it.
 
+Inspect the repository and its artifacts before selecting a primary skill.
+Start with that skill alone; add another when the work crosses an ownership
+boundary, and open references only for the current task. Use the owning
+skill's tools and schemas for exact details. If the available evidence does
+not establish an API or behavior, report the gap rather than inventing it.
+Demo routes apply to attendee-facing demos; technote routes require the
+technote repository described below. Ordinary projects use the general
+4D routes unless their task calls for a specialised workflow.
+
 Skill folders are flat (`skills/<name>/`) so agent hosts discover them;
 the group is in the name:
 

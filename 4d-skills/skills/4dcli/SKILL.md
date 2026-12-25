@@ -184,14 +184,11 @@ While researching, any of these means **stop researching and invoke**:
   different output.
 * You are about to download tool4d without having completed PREFLIGHT
   step 1 on the host.
-* You are about to re-read a section of this file you have already read.
-* You are about to list a directory you have already listed in order to
-  decide what to do next.
 * Your last message began with "Let me look at", "Let me check whether",
   or any other phrase that describes looking rather than doing.
 
-The recovery is always the same: return to the Task Router, take the row
-for the task, and run the one command that row leads to.
+Return to the Task Router when stuck. Re-read or inspect the project when
+needed; do not invoke a command until its prerequisites and effects are clear.
 
 ## What is tool4d
 
@@ -890,11 +887,11 @@ Ticks and Background Windows"), so a tick budget is either too short or paid
 in full. Re-read a published status file or a form dump each round and stop as
 soon as the condition holds.
 
-Kill the helper processes a previous run left behind before starting a new
-one. A stale helper can keep a resource (a PTY, a port, a lock file) that the
+A stale helper can keep a resource (a PTY, a port, a lock file) that the
 kernel then hands to the new run, producing a green-looking run that silently
-talks to nobody. Match on the interpreter plus the specific script, never on
-"any process mentioning the name", and never kill an ancestor of yourself.
+talks to nobody. Track the helpers this run starts and stop only those
+verified PIDs. A matching script name or path alone does not establish
+ownership; leave other processes alone and report a blocking resource.
 
 ### When a Startup Method Dies With No Output
 
@@ -1088,7 +1085,8 @@ full `4D --headless` binary; the details are in
 `skills/4dlsp/SKILL.md`, "Compiling headless with `Compile project`".
 Install the
 method in a scratch copy of the project when it should not be committed.
-When refreshing a scratch copy with `rsync --delete`, remember it also
+When refreshing a disposable scratch copy you own with `rsync --delete`,
+confirm the destination first; never use this on a user's project. It also
 **deletes the scratch-only files** (capture-chain methods, mock variants,
 `compileTest` itself) — re-create them after every sync, or exclude them;
 the symptom of a wiped method is `[-10508] Project method not found` at
@@ -1147,8 +1145,8 @@ report `The class cs.<Name> is unknown` plus warnings for every member beyond
 `new()`; the cause and the tested builds are in
 [4dproject: dependencies](../4dproject/references/dependencies.md#headless-validation).
 `Compile project` returns a status object; a zero tool exit without a fresh
-`success:true` in that file is not compilation success, so delete the report
-file before the run and treat a stale one as `not_run`.
+`success:true` in that file is not compilation success, so run in a fresh
+scratch copy with a new report path and treat a stale report as `not_run`.
 
 When the compile happens in the IDE instead, read
 `Data/Logs/<project>_errors.xml` (enable `<options error_file="true"/>`
@@ -1206,8 +1204,8 @@ judgement. Report each explicitly.
    for a test suite the absence of `PASS` on stdout is the failure signal.
 
 2. **The expected artifact exists and is non-empty** -- and was written
-   by *this* run. Delete it before invoking, so a stale file from an
-   earlier attempt cannot satisfy the check.
+   by *this* run. Use a new output path in a disposable working directory;
+   never delete or overwrite a differing user file to eliminate stale output.
 
 3. **The process terminated by itself.** A run that never returns has not
    succeeded, however plausible its output looks. This is what `QUIT 4D`
@@ -1221,7 +1219,7 @@ Putting the three together:
 BIN="/Applications/4D 21 R3/tool4d.app/Contents/MacOS/tool4d"
 OUT="<project>/output.png"                     # /PACKAGE = the folder that contains Project/
 
-rm -f "$OUT"                                   # gate 2: no stale artifact
+test ! -e "$OUT" || { echo "Output already exists; choose a fresh path"; exit 1; }
 "$BIN" --project "<project>/Project/x.4DProject" \
        --startup-method project_form_to_image \
        --user-param "MyForm:1:/PACKAGE/output.png" \
@@ -1488,38 +1486,35 @@ Further measured print-layer behaviour on the same host:
   dialogs (data-file prompt, a 保存 save panel, even a シンタックスエラー
   dialog for code that compiles) or crash outright with SIGSEGV --
   `EXC_BAD_ACCESS / KERN_INVALID_ADDRESS at 0x0` on a `WebViewerCEF`
-  thread in `~/Library/Logs/DiagnosticReports/4D-*.ips`. The fix between
-  capture runs: kill the leftover `MacOS/4D` and WebViewerCEF processes
-  **matched on your project's path** (other sessions on the same desktop
-  run their own 4D projects; a bare `pkill 4D` kills theirs), then clear
-  the regenerable caches: `rm -rf ~/Library/Application\ Support/4D/CEF139_cache*`.
+  thread in `~/Library/Logs/DiagnosticReports/4D-*.ips`. Earlier recovery
+  cleared CEF caches and killed matching processes; these are shared resources
+  and that approach is unsafe. Follow [shared desktop](references/shared-desktop.md):
+  stop only verified processes started by this run, do not delete shared
+  caches, and report a blocker if ownership cannot be established.
   Concurrent 4D GUI instances from parallel sessions also contend over
   the shared `~/Library/Application Support/4D` preferences and CEF
   caches, which produces the same hang-on-random-dialog symptoms even
   when every process is healthy -- give each capture a retry loop and
-  verify the output file exists instead of trusting the exit code. Delete
-  the target first (`rm -f out.png`): an existence check is true for a
-  stale file a previous attempt already wrote, and a retry loop then
-  reports success without a fresh capture.
+  verify the output file exists instead of trusting the exit code. Use a
+  fresh, uniquely named output in a disposable directory: an existing file
+  could otherwise make a failed retry look successful.
   Measured on 21.2 LTS (100691).
 - A second 4D instance pointed at the **same project and data file** while
   one is still running does not fail loudly: the new process exits
   **instantly with exit code 0, no output and no window**. This reads as a
   healthy no-op and silently skips the whole run. Before concluding
   anything about the method, check for a leftover process holding the
-  project (`ps aux | grep "MacOS/4D"`, matched on your project path), kill
-  it, and retry. The PID you hold in the shell is not 4D's
+  project, and wait if it belongs to another run. Stop only a verified PID
+  started by this run. The PID you hold in the shell is not always 4D's
   ([shared desktop](references/shared-desktop.md): do not trust `$!`).
   Measured on
   21.2 LTS (100691).
 - GUI-mode `4D` **ignores `SIGTERM` outright** — `timeout 90 4D ...` expires
   without effect and the process keeps running (observed elapsed 12:55 on a
-  hung capture). Wrap captures as `timeout -k 5 90 4D ...` so the follow-up
-  `SIGKILL` lands, or kill by pattern with `pkill -9 -f` matched on the
-  run's unique `--user-param` token or project path -- never on a bare
-  `4D`/project name, which can hit a concurrent session's instance. The
-  journal cost of the hard kill is the dirty-journal
-  case above, acceptable when the data file is reproducible from a seed.
+  hung capture). Record and verify the PID started by this run; follow the
+  bounded recovery in [shared desktop](references/shared-desktop.md).
+  Never kill by name or pattern. Forced termination can dirty the journal;
+  use a disposable data copy and report recovery if needed.
   Measured on 21.2 LTS (100695).
 - A **runtime error during a GUI capture is a modal dialog, not a log line**:
   e.g. passing a NULL entity attribute into a typed `Date` parameter in the
@@ -2051,12 +2046,12 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
 ## Tips
 
 * `QUIT 4D`: always include, or 4D stays open indefinitely in GUI mode.
-* Give tool4d a pseudo-terminal and clear stale runs first. In a shell
+* Give tool4d a pseudo-terminal where needed. In a shell
   with no controlling tty, tool4d can block in `open()` before printing
   anything, so invoke it as `timeout 180 script -q /dev/null "$TOOL4D" ...`.
   A timed-out or killed tool4d can keep the project locked and the next
-  run waits silently; before a retry `pkill -9 -f` only a pattern matched
-  on the project path, never a bare `tool4d`. Measured on 21.2 LTS (100695).
+  run waits silently; before retrying, stop only a verified process started
+  by this run, or wait for the other owner. Measured on 21.2 LTS (100695).
   Where the shell may not allocate a pty (some agent sandboxes), `script`
   itself fails with `script: openpty: Operation not permitted` before
   tool4d starts. Then run tool4d directly under `timeout` with stdout and

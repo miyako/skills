@@ -70,9 +70,10 @@ Read the route table below. Name the reference file(s) the task needs.
 Do not open them yet. Do not list directories to "understand the
 structure" -- the structure is fixed and is given in this file.
 
-### PHASE: READ (hard cap)
+### PHASE: READ
 
-Read each selected file **exactly once**. Then stop reading.
+Read the selected references as needed to do the task accurately. Revisit
+them when a question, validation result, or lost context requires it.
 
 The reading budget for a whole task is:
 
@@ -100,8 +101,10 @@ at PHASE: ROUTE and read the references the current work needs.
 
 ### PHASE: BUILD
 
-Create the files. Start from the skeleton below rather than from an empty
-buffer:
+Inspect the existing form and methods before writing. For a new form, use
+the skeleton below; for an existing form, preserve its structure and make
+the smallest necessary changes. Never overwrite a differing existing file
+with the skeleton.
 
 ```
 Project/Sources/Forms/<FormName>/form.4DForm
@@ -121,28 +124,16 @@ re-reading a `form.4DForm` you are editing, re-listing `ObjectMethods/`
 during the done-gate, and reading back a file you just wrote are all
 normal and expected.
 
-While researching, any of these means **stop researching and start
-building**:
-
-* You are about to read a file under `references/` that you have already
-  read.
-* You are about to list a directory in order to decide what to read next,
-  having already listed it.
-* You are about to list a directory "to understand the structure".
-* Three consecutive reference reads or exploratory listings have happened
-  with no file write between them, unless the task needs the next selected
-  reference before building.
-* Your last message began with "Let me look at", "Let me examine", or any
-  other phrase that describes looking rather than doing.
-
-The recovery is always the same: go to PHASE: BUILD, write the skeleton to
-disk, and fill it in from there.
+Avoid repetitive exploration that does not answer a task-specific question.
+Return to the route table when stuck; read again or inspect the actual
+project when needed. Do not start writing an artifact until its requirements
+and existing state are understood.
 
 ## Starting Skeleton
 
-**START FROM THIS -- fill in the objects.** Write it to
+For a new form, adapt this skeleton to
 `Project/Sources/Forms/<FormName>/form.4DForm`, then add objects to
-`pages[1].objects`.
+`pages[1].objects`. Do not replace an existing form with it.
 
 ```json
 {
@@ -357,7 +348,8 @@ substitute for reading the body of the file you selected.
 
 ## Definition of Done
 
-A form task is complete when all three hold. Report each explicitly.
+A form task is complete when the five required checks below pass. Report
+each explicitly; the sixth is an additional runtime check when available.
 
 1. **Schema validation passes** for every `.4DForm` written or modified:
 

@@ -24,6 +24,10 @@ description: >
 This skill looks up correct 4D syntax and compiler-verified examples before
 writing or fixing code, across **both** 4D language subsets:
 
+Use it for language syntax and API lookup; select a different primary skill
+for a form, catalog, ORDA, or compiler-diagnostic task and consult this skill
+only when that task needs language details.
+
 * **classic 4D language** (procedural commands, e.g. `ALERT`, `Get document size`)
   via `4d-language-classic`
 * **4D object (OOP) language** (classes and their members, e.g.
