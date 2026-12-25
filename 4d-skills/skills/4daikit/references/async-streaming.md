@@ -176,6 +176,13 @@ The callback handles all UI updates directly — no polling needed.
 
 ## Step 6: Create HTML Files for Web Areas with Streaming
 
+**Untrusted content:** The historical HTML and JavaScript examples in steps
+6 and 7 insert user or model text with `innerHTML` without sanitization. Do
+not use them as written with untrusted input. Render plain text using
+`textContent`; if HTML output is required, apply a suitable, maintained
+HTML sanitizer before inserting it, and verify the resulting web-area
+behavior. Do not treat model output as trusted HTML.
+
 For web areas that display AI-generated HTML (summaries), create a persistent HTML file with **two divs**: one for streaming (shows raw text) and one for rendered output (shows final HTML). During streaming, show the raw text as-is using `textContent` — this avoids broken partial HTML rendering. When streaming completes, switch to the rendered div and display the final HTML.
 
 **Resources/summary.html:**

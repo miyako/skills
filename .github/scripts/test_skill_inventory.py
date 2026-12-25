@@ -56,6 +56,11 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("approval before untracking", project)
         self.assertIn("must not be executed as written", tools)
 
+    def test_aikit_streaming_examples_flag_untrusted_html(self):
+        reference = (inventory_module.SKILLS / "4daikit" / "references"
+                     / "async-streaming.md").read_text(encoding="utf-8")
+        self.assertIn("Do not treat model output as trusted HTML", reference)
+
     def test_link_cycles_and_missing_targets_are_distinct(self):
         data = {"skills": [
             {"name": "a", "skills_linked_to": ["b"]},

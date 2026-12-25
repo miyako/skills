@@ -25,7 +25,7 @@ It is **not** an exhaustive ledger of original substantive rules. No skill,
 schema or reference was removed or moved. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-172 unchanged canonical files, eight changed files and no additions or
+171 unchanged canonical files, nine changed files and no additions or
 removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -51,11 +51,11 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 98 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 99 passed, including mocked release/provisioning tests and new tooling regressions |
 | `python3 .github/scripts/validate_skills.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; two smaller mutually reachable groups reviewed as conditional handoffs, larger group still requires semantic review |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 172 unchanged, eight changed, none removed or added; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 171 unchanged, nine changed, none removed or added; all changed files have ledger entries, not necessarily every rule |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
 | 4D compilation / runtime | Not run |
@@ -111,3 +111,11 @@ execution; a safe general-purpose installer has not been implemented.
 The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit
 replacement path and the skill requires the user's approval for it.
+
+The AI Kit entry point describes streaming chunks as `choice.delta.text`,
+while its detailed reference explicitly reports `choice.delta.content` for
+4D 21.2 / AI Kit 21R4.2. Current 21 R5 beta documentation describes both
+`text` and `content` on `OpenAIMessage`, so this version-sensitive
+contradiction is unresolved pending runtime verification or a decision.
+The same reference's HTML examples insert user and model content through
+`innerHTML`; a warning prohibits using them as written with untrusted input.

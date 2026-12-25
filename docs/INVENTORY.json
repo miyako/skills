@@ -10,8 +10,8 @@
   ],
   "totals": {
     "tracked_regular_files": 339,
-    "tracked_bytes": 3763103,
-    "tracked_markdown_bytes": 1875575,
+    "tracked_bytes": 3767356,
+    "tracked_markdown_bytes": 1876503,
     "skill_count": 47,
     "router": {
       "bytes": 29220,
@@ -34,8 +34,8 @@
       "references": [
         {
           "path": "4d-skills/skills/4daikit/references/async-streaming.md",
-          "bytes": 15226,
-          "sha256": "13c05b0db78f17f7188089be53ad74d1332de7c5288d1c598113c29caddbf71b"
+          "bytes": 15644,
+          "sha256": "9eded852c6a2922119a709a68d31e1046ebc134e51f55c9dba74fc4c035c9036"
         }
       ],
       "resources": [],
