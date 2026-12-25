@@ -58,7 +58,8 @@ one line after the cause, and one syntax error can generate many cascades.
 
 The fix guides are generated from the same family definitions as the
 lookup tool. Use the section whose heading names the family from the lookup
-output.
+output. Preserve this repository's safety clarifications when regenerating
+the guides.
 
 ### Localized message indexes
 
@@ -157,8 +158,9 @@ not use regex line slicing. It handles:
 
 It prints the logical statement with comments removed, the top-level call
 callee, each argument with its line, and whether delimiters are unbalanced.
-Use its output as the edit target instead of searching for a substring on the
-error line.
+It is a lexical aid, not a 4D parser or an authoritative edit map. Check the
+original source and offending token before editing, especially on malformed
+or unfamiliar syntax.
 
 ## Rule: Keep Token Suffixes Intact
 
@@ -230,8 +232,9 @@ if a newer 4D build changes the wording.
   public method with the same name have different blast radii.
 * **Never truncate data to satisfy a length limit.** Change the declared
   length or the data flow after understanding the loss.
-* **Do not modify comments or string content** to make a parser error go
-  away; the parser error is at the code token, not inside a string.
+* **Preserve comments and string content** unless evidence shows a malformed
+  comment or string is the actual cause; do not change intended text just
+  to silence a diagnostic.
 * **Keep formatting.** Fix only the affected argument, declaration or token.
 * **Ask when the contract is genuinely ambiguous** (for example, two callers
   pass different types and both use their own value correctly); do not guess

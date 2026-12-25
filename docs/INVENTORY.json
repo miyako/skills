@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 378,
-    "tracked_bytes": 4059959,
-    "tracked_markdown_bytes": 1976544,
+    "tracked_bytes": 4063130,
+    "tracked_markdown_bytes": 1977595,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -329,10 +329,10 @@
       "group": "tooling and development",
       "purpose": "Diagnose and repair 4D compiler and Check Syntax diagnostics from their exact message templates (message ids such as 527.5, 520.14 or 550.2) in every available UI localization. Covers parser and delimiter errors, declarations and retyping, caller/ callee parameter and result conflicts, command argument errors, object syntax, deprecation warnings, method and variable size limits, and build/ environment errors. Includes a read-only message lookup tool, a statement context helper for comments, suffixes and multi-line calls, and complete fix procedures that make the smallest safe change rather than a blanket rewrite.",
       "description": "Diagnose and repair 4D compiler and Check Syntax diagnostics from their exact message templates (message ids such as 527.5, 520.14 or 550.2) in every available UI localization. Covers parser and delimiter errors, declarations and retyping, caller/ callee parameter and result conflicts, command argument errors, object syntax, deprecation warnings, method and variable size limits, and build/ environment errors. Includes a read-only message lookup tool, a statement context helper for comments, suffixes and multi-line calls, and complete fix procedures that make the smallest safe change rather than a blanket rewrite.",
-      "bytes": 12079,
-      "lines": 250,
-      "words": 1709,
-      "sha256": "7b888de4d22a5a1872d1a92a0abf41ea7e35356a079a2af26d22b6b922558748",
+      "bytes": 12280,
+      "lines": 253,
+      "words": 1731,
+      "sha256": "aa181e59e474b7c83e4b754c983f1921dcc0f184212f2e04661272ecb5cdf618",
       "tokens": null,
       "references": [
         {
@@ -342,8 +342,8 @@
         },
         {
           "path": "4d-skills/skills/4dcompile-errors/references/fix-guides.md",
-          "bytes": 38759,
-          "sha256": "752f4ef707db5fdc554ca97222046755a21dabd2999f1425f14e3d691c809433"
+          "bytes": 38981,
+          "sha256": "8e2106441e7f122220788b45b370375bf7c83dc2f76bfbc5e9252f7c2002d5f0"
         },
         {
           "path": "4d-skills/skills/4dcompile-errors/references/message-index-cs.md",
@@ -387,8 +387,8 @@
         },
         {
           "path": "4d-skills/skills/4dcompile-errors/references/workflow.md",
-          "bytes": 5278,
-          "sha256": "1c46df28c8dc38e9774be5b3f1eb498b24b0d2e94e117744e55281c4a42815e4"
+          "bytes": 5562,
+          "sha256": "9618465443d406d856e6520a980c4af6e6cb3df5829aa80fd1c4a59bc8761fc5"
         }
       ],
       "resources": [],
@@ -3214,10 +3214,10 @@
     {
       "path": "4d-skills/skills/4dcompile-errors/SKILL.md",
       "index_mode": "100644",
-      "index_object": "d4f7cae1db38d1be40e0d129ce98943809fd4555",
+      "index_object": "65c9aae862343b80631a7c283e20612c0e4c6e32",
       "kind": "file",
-      "bytes": 12079,
-      "sha256": "7b888de4d22a5a1872d1a92a0abf41ea7e35356a079a2af26d22b6b922558748",
+      "bytes": 12280,
+      "sha256": "aa181e59e474b7c83e4b754c983f1921dcc0f184212f2e04661272ecb5cdf618",
       "executable": false
     },
     {
@@ -3232,10 +3232,10 @@
     {
       "path": "4d-skills/skills/4dcompile-errors/references/fix-guides.md",
       "index_mode": "100644",
-      "index_object": "869b523b3460eb18d2717c933e010ecf1b5c1457",
+      "index_object": "361dad58f40aa17ed7b00a7338e93846056f8d60",
       "kind": "file",
-      "bytes": 38759,
-      "sha256": "752f4ef707db5fdc554ca97222046755a21dabd2999f1425f14e3d691c809433",
+      "bytes": 38981,
+      "sha256": "8e2106441e7f122220788b45b370375bf7c83dc2f76bfbc5e9252f7c2002d5f0",
       "executable": false
     },
     {
@@ -3313,10 +3313,10 @@
     {
       "path": "4d-skills/skills/4dcompile-errors/references/workflow.md",
       "index_mode": "100644",
-      "index_object": "4aebc49de9ac2aa6c0501567a5c4b404c655d17a",
+      "index_object": "32548298f487c6cc5c8cd2b8d9d714de643e0447",
       "kind": "file",
-      "bytes": 5278,
-      "sha256": "1c46df28c8dc38e9774be5b3f1eb498b24b0d2e94e117744e55281c4a42815e4",
+      "bytes": 5562,
+      "sha256": "9618465443d406d856e6520a980c4af6e6cb3df5829aa80fd1c4a59bc8761fc5",
       "executable": false
     },
     {
@@ -4861,10 +4861,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "b020f06e1fb0866e37991364ca77e90f908c9dae",
+      "index_object": "fcd438948b323f24146b8f823b0e2e4449f62d2f",
       "kind": "file",
-      "bytes": 27466,
-      "sha256": "32327e0f9051bc2512c6824463a658f85c2275123eda3f29abe842fc27d95900",
+      "bytes": 27810,
+      "sha256": "fa8595609cb78c7123bc31bad7371a5ef6a01646c1e6357518f16d1f23ed1ccf",
       "executable": false
     },
     {
@@ -4875,10 +4875,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "43fe386d043fa41c573c9285d06030e0b44356cf",
+      "index_object": "69d79d50b8341097bf8b6596f90de691ac18db5b",
       "kind": "file",
       "bytes": 6396,
-      "sha256": "6bcd7d1fcc3f1b8d475942fc2e24012a335f77b06d265b09b05cb0e53440068b",
+      "sha256": "941cf5805b5b68aaadca429798ba40c4f14b0d451b4582227792b5930bf01cde",
       "executable": false
     },
     {
@@ -4902,10 +4902,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "09d839cf7a249ba738583051230d5bc2d9456ab3",
+      "index_object": "a8d3e06dc4df30a108d2e77141e9d724cd559025",
       "kind": "file",
-      "bytes": 77222,
-      "sha256": "73a03370533d255d792c09c226f0c3a074618c4ab93bd9b26934492f80a03c36",
+      "bytes": 79342,
+      "sha256": "1d13272225a483bc14b1c821d1a6bdccf1983fd5c81249a26be4534120c51fe2",
       "executable": false
     },
     {
