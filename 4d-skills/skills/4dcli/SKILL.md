@@ -399,7 +399,10 @@ so valid versions cannot be enumerated by browsing; that is why the
 known-good pairs above are carried here.
 
 So: verify with `Content-Length` on the `.tar.xz` itself, never trust a
-200 on a path.
+200 on a path. This is only a response sanity check, not an integrity or
+authenticity check. Before extraction, also verify the archive digest
+against an independently trusted source; a hash calculated from the same
+unverified download does not establish provenance.
 
 ```sh
 curl -sIL "$url" | grep -i '^content-length:' | tail -1
@@ -464,6 +467,15 @@ destinations that `4dtools` uses (see "Installation Location" in
 it is a per-skill tool consumed only by `4dcli`, so it follows the same
 layout.
 
+Use a new private staging directory. Before extraction, inspect the
+verified archive for absolute paths, parent traversal, links and special
+files; reject any entry that could escape staging or overwrite another
+entry. Check the destination and every staged path for collisions, and
+do not overwrite existing files or follow destination symlinks. If an
+independently trusted digest, safe extraction or collision-free installation
+cannot be established, stop and report the blocker. No general installer
+implementing these checks is provided.
+
 **Before extracting, confirm `/tools/4dcli/` is ignored in the target
 repo.** An unpacked tool4d is upwards of 100 MB (the macOS arm64 build is
 about 108 MB across 145 files; the Linux build contains a single 93 MB
@@ -475,9 +487,12 @@ per-skill directory, not all of `tools/` (see the ".gitignore" section of
 `skills/4dproject/SKILL.md`).
 
 ```sh
-mkdir -p tools/4dcli
-tar -xJf tool4d_arm64.tar.xz -C tools/4dcli
+# Only after the archive, staging directory and destination pass the checks above.
+tar -xJf tool4d_arm64.tar.xz -C "$STAGING"
 ```
+
+`STAGING` must name the newly created private directory, not the destination.
+Inspect the extracted contents and install only after the collision checks.
 
 The archive unpacks a single top-level directory and preserves execute
 bits, so no `chmod` is normally needed:
@@ -489,13 +504,15 @@ bits, so no `chmod` is normally needed:
 | `tool4d_linux.tar.xz` | `bin/` | `tools/4dcli/bin/tool4d` |
 
 The Linux archive's top-level directory is the generic name `bin`, so
-extract it into `tools/4dcli/` as above rather than somewhere it could
-collide with an existing `bin/`.
+stage it first and install it within `tools/4dcli/` rather than somewhere it
+could collide with an existing `bin/`.
 
-On macOS, clear the quarantine attribute **if present** -- browser
-downloads and some transports set it, and Gatekeeper then blocks the
-bundle. A `curl` download as prescribed above does not set it (it sets
-only `com.apple.provenance`), but the command is harmless and idempotent:
+On macOS, clear the quarantine attribute **if present**, only on the newly
+installed bundle after verifying it is owned by this installation and
+contains no links that could escape the bundle. Browser downloads and some
+transports set it, and Gatekeeper then blocks the bundle. A `curl` download
+as prescribed above does not set it (it sets only `com.apple.provenance`).
+Do not recursively alter attributes on a pre-existing or shared installation:
 
 ```sh
 xattr -l tools/4dcli/tool4d.app | grep -q quarantine \
@@ -536,10 +553,9 @@ as it does in most agent harnesses -- the export will appear to work on
 the first call and then fail with "tool4d not found" on the next. **Use
 `--tool` in that case**, not `export`.
 
-The one place `TOOL4D_PATH` is durable is a host-registered MCP server,
-where the host stores it as part of the server's configuration and sets
-it on every launch -- see the environment-variable note in the
-skillset's root `AGENTS.md`.
+An explicitly configured host-registered MCP server can also supply
+`TOOL4D_PATH` on each launch. Do not suggest host registration; prefer
+the one-shot or self-managed approach.
 
 Do not install tool4d globally and do not modify the user's PATH.
 

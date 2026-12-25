@@ -18,7 +18,9 @@ PID-scoped shared-desktop guidance. Subsequent targeted safety changes cover
 data files, untracking provisioned binaries and historical tool-installation
 examples. The eight bundled 4dcli startup-method contracts and installation
 guidance were moved intact to a task-specific reference, with routes from the
-entry point. Failure observations were retained. The Mandatory skill keeps
+entry point. Tool4d download examples now require trusted provenance, safe
+staging and collision checks; no general installer implements those checks.
+Failure observations were retained. The Mandatory skill keeps
 its approval and validation gates in the entry point, with version-scoped
 experimental observations moved unchanged to a linked reference; its entry
 point fell from 12,641 to 8,801 bytes, not measured tokens. No other skills
