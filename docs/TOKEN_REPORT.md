@@ -25,7 +25,7 @@ targets, not measured outcomes or deletion thresholds.
 
 The router is now 24,650 bytes, compared with 28,640 bytes at baseline.
 This byte reduction is not a measured token or model-performance gain.
-The `4dcli` entry point is now 58,755 bytes versus 115,799 at baseline;
+The `4dcli` entry point is now 59,072 bytes versus 115,799 at baseline;
 startup-method contracts and specialized testing details were moved to
 separately loaded references, not deleted. This is a byte comparison, not
 a token measurement.
@@ -37,6 +37,12 @@ The `4dlsp` entry point is 37,699 bytes, down from 42,249 bytes before
 moving self-managed server and protocol details to a reference.
 The `4dcatalog` entry point is 27,599 bytes, down from 30,372 bytes before
 moving visualization guidance intact to a conditionally loaded reference.
+Current entry points for `4dproject`, `4dorda`, `4dlocalise` and `4dmethods`
+are 16,776, 19,566, 24,777 and 14,214 bytes respectively; detailed token
+incidents, bulk-import guidance, tooltip migration and batch-attribute
+operations are conditionally loaded references. Subsequent safety edits
+mean these current sizes differ from the immediate before/after figures in
+the implementation report.
 
 For source revision `6ffdea8`, the ZIP generator and the six profile
 configurations produced the following **byte counts**, not context costs.

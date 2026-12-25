@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 387,
-    "tracked_bytes": 4205954,
-    "tracked_markdown_bytes": 2017711,
+    "tracked_bytes": 4206349,
+    "tracked_markdown_bytes": 2018106,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -5005,10 +5005,10 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "231a58db32a01e7621714a5b6be922b6846d3af4",
+      "index_object": "0c86c8b899672d0c974b412abef05fc3e8d7bfda",
       "kind": "file",
-      "bytes": 3368,
-      "sha256": "9b6e259e167cc9311a6db8d209a82d82d30419f1d82a09f4943d3e2de57b5b2e",
+      "bytes": 3763,
+      "sha256": "9330cc49e20c602e04c0511521bf7965c8f227edae9c694306b0c25dc676117c",
       "executable": false
     },
     {
