@@ -160,7 +160,9 @@ than its field (its first characters clipped), and a computed list-box
 column raising `[54]` per row (the `never_null` trap in
 `skills/4dcatalog/SKILL.md`). Where the project already uses a single
 project-method loader, map form name → loader in the harness so it runs
-the same code. Do not rewrite unrelated form logic solely for this probe:
+the same code. For a new design, an `On Load` wrapper that delegates to a
+project-method loader is one way to make that reuse possible. Do not rewrite
+unrelated form logic solely for this probe:
 
 ```4d
 FORM LOAD($name; $data)
