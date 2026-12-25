@@ -37,7 +37,7 @@ SCROLLBAR_RESERVE = 15  # vertical scroll bar width, listbox.md
 
 
 def load(path):
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:
         return json.load(f)
 
 

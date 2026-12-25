@@ -109,6 +109,15 @@ class FormValidationHelpersTest(unittest.TestCase):
                 result = self.run_helper(name, path)
                 self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_form_audit_and_layout_accept_utf8_bom(self):
+        form_file = self.form / "form.4DForm"
+        form_file.write_bytes(b"\xef\xbb\xbf" + form_file.read_bytes())
+        for name, args in (("form_audit.py", (form_file,)),
+                           ("form_layout_calc.py", ("--form", form_file))):
+            with self.subTest(helper=name):
+                result = self.run_helper(name, *args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
     @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
     def test_documented_commands_run_from_consumer_root(self):
         (self.root / ".agents").symlink_to(ROOT / "4d-skills", target_is_directory=True)

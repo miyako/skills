@@ -285,7 +285,7 @@ def _box(obj: dict):
 def run_form_check(form_path, page=1, live=False, css_border=False, css_radius=0):
     """Report declared vs visual boxes for one page of a .4DForm and flag visual overlaps."""
     import json
-    with open(form_path, encoding="utf-8") as f:
+    with open(form_path, encoding="utf-8-sig") as f:
         form = json.load(f)
     pages = form.get("pages")
     if not isinstance(pages, list) or not 0 <= page < len(pages):
