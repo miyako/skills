@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import tempfile
 import urllib.error
 import urllib.request
@@ -129,6 +130,53 @@ def execute_tool(profile, manifest, name, args):
     raise ValueError(f"unknown tool: {name}")
 
 
+def listed_headings(profile, manifest, events):
+    seen = {}
+    for event in events:
+        if not event["ok"] or event["name"] != "retrieve":
+            continue
+        args = event["arguments"]
+        if args.get("list") is True:
+            path = args["path"].removeprefix("canonical/")
+            output = execute_tool(profile, manifest, "retrieve", args)
+            for line in output.splitlines():
+                match = re.match(r"^\d+: #{1,6}\s+(.+)$", line)
+                if match:
+                    seen.setdefault(path, set()).add(match.group(1))
+    return seen
+
+
+def retrieval_satisfies_case(profile, manifest, events, case):
+    prior = []
+    owner = case.get("owner", case["expected"])
+    owner_path = f"skills/{owner}/SKILL.md"
+    for event in events:
+        if event["ok"] and event["name"] == "retrieve":
+            args = event["arguments"]
+            path = args["path"].removeprefix("canonical/")
+            section = args.get("section")
+            if section and args.get("lines", 40) <= 15:
+                plain = re.sub(r"^#{1,6}\s+", "", section)
+                if plain in listed_headings(profile, manifest, prior).get(path, set()):
+                    if path == owner_path:
+                        return True
+                    if (case["expected"] == "canonical-router" and path == "AGENTS.md"
+                            and owner_path in execute_tool(profile, manifest, "retrieve", args)):
+                        return True
+        prior.append(event)
+    return False
+
+
+def committed_revision(path):
+    relative = path.relative_to(ROOT).as_posix()
+    revision = subprocess.check_output(
+        ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    result = subprocess.run(
+        ["git", "-C", str(ROOT), "show", f"{revision}:{relative}"],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    return revision if result.returncode == 0 and result.stdout == path.read_bytes() else None
+
+
 def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
     messages = [{"role": "system", "content": router + "\n\n" + INSTRUCTIONS},
                 {"role": "user", "content": case["prompt"]}]
@@ -178,7 +226,16 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
                     if function["name"] != expected_tool:
                         raise ValueError(f"expected {expected_tool}, got {function['name']}")
                 args = json.loads(function["arguments"])
+                if (mode == "enforced" and phase == 1 and isinstance(args, dict)
+                        and args.get("list") is not True):
+                    raise ValueError("list headings before reading a section")
                 output = execute_tool(profile, manifest, function["name"], args)
+                if mode == "enforced" and phase == 2:
+                    path = args["path"].removeprefix("canonical/")
+                    section = re.sub(r"^#{1,6}\s+", "", args.get("section", ""))
+                    if (args.get("lines", 40) > 15 or
+                            section not in listed_headings(profile, manifest, events).get(path, set())):
+                        raise ValueError("read at most 15 lines of a previously listed heading from the same file")
                 event = {"name": function["name"], "arguments": args, "ok": True,
                          "output_bytes": len(output.encode()), "output_sha256": digest(output.encode())}
             except (ValueError, KeyError, TypeError, OSError) as error:
@@ -194,19 +251,12 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
     except json.JSONDecodeError:
         answer = None
     selected = answer.get("primary") if isinstance(answer, dict) else None
-    expected_paths = ({"AGENTS.md", f"skills/{case['owner']}/SKILL.md"}
-                      if case["expected"] == "canonical-router"
-                      else {f"skills/{case['expected']}/SKILL.md"})
     acceptable = {case["expected"]}
     if "owner" in case:
         acceptable.add(case["owner"])
     card_ok = any(e["ok"] and e["name"] == "read_card"
                   and e["arguments"]["skill"] in acceptable for e in events)
-    listed = {e["arguments"]["path"].removeprefix("canonical/") for e in events
-              if e["ok"] and e["name"] == "retrieve" and e["arguments"].get("list") is True}
-    sections = {e["arguments"]["path"].removeprefix("canonical/") for e in events
-                if e["ok"] and e["name"] == "retrieve" and e["arguments"].get("section")}
-    retrieval_ok = bool(listed & sections & expected_paths)
+    retrieval_ok = retrieval_satisfies_case(profile, manifest, events, case)
     state_test = {"status": "not_run"}
     if final is not None:
         state = json.dumps(messages, ensure_ascii=False).encode()
@@ -264,6 +314,8 @@ def main():
     parser.add_argument("--model-sha256", required=True, help="expected GGUF SHA-256")
     parser.add_argument("--server", default="http://127.0.0.1:18933")
     parser.add_argument("--seeds", default="41,42,43")
+    parser.add_argument("--fixtures", type=Path, default=FIXTURES,
+                        help="routing fixture JSON within this repository")
     parser.add_argument("--case", help="run one fixture ID instead of the full set")
     parser.add_argument("--mode", choices=("auto", "enforced"), default="auto",
                         help="voluntary tool use or host-enforced card, retrieval and JSON phases")
@@ -292,7 +344,10 @@ def main():
         matches = [entry for entry in models if entry["id"] == model]
         if len(matches) != 1 or matches[0]["meta"]["n_ctx"] != 32768:
             raise ValueError("server must report the specified model and 32768 context")
-        fixtures = json.loads(FIXTURES.read_bytes())
+        fixture_path = args.fixtures.resolve(strict=True)
+        if not fixture_path.is_relative_to(ROOT.resolve()):
+            raise ValueError("fixtures must be within the repository")
+        fixtures = json.loads(fixture_path.read_bytes())
         if args.case:
             fixtures = [case for case in fixtures if case["id"] == args.case]
             if len(fixtures) != 1:
@@ -302,8 +357,11 @@ def main():
         report = {"profile_manifest_sha256": digest(manifest_bytes),
                   "source_revision": manifest["source_revision"],
                   "router_sha256": digest(router.encode()),
-                  "fixture_sha256": digest(FIXTURES.read_bytes()),
+                  "fixture_sha256": digest(fixture_path.read_bytes()),
+                  "fixture_path": fixture_path.relative_to(ROOT).as_posix(),
+                  "fixture_revision": committed_revision(fixture_path),
                   "harness_sha256": file_hash(Path(__file__)),
+                  "harness_revision": committed_revision(Path(__file__).resolve()),
                   "model_sha256": args.model_sha256, "model_file": Path(model).name,
                   "server_model_meta": matches[0]["meta"],
                   "settings": {"temperature": 0.2, "top_p": 1.0, "top_k": 40,

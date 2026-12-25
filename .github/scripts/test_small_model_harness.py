@@ -89,9 +89,44 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(result["tool_events"], [])
         self.assertEqual(result["replay"]["status"], "pass")
 
+    def test_router_section_must_reveal_the_actual_owner(self):
+        case = {"id": "plugin", "expected": "canonical-router", "owner": "4dplugin"}
+
+        def events(section):
+            return [
+                {"name": "retrieve", "ok": True, "arguments": {
+                    "path": "canonical/AGENTS.md", "list": True, "lines": 15}},
+                {"name": "retrieve", "ok": True, "arguments": {
+                    "path": "canonical/AGENTS.md", "section": section, "lines": 15}},
+            ]
+
+        self.assertFalse(harness.retrieval_satisfies_case(
+            self.profile, self.manifest, events("UI polish"), case))
+        self.assertTrue(harness.retrieval_satisfies_case(
+            self.profile, self.manifest, events("4D development topics"), case))
+
+    def test_section_must_follow_listing_of_the_same_heading(self):
+        case = {"id": "form", "expected": "4dform"}
+        listing = {"name": "retrieve", "ok": True, "arguments": {
+            "path": "skills/4dform/SKILL.md", "list": True, "lines": 1}}
+        section = {"name": "retrieve", "ok": True, "arguments": {
+            "path": "skills/4dform/SKILL.md", "section": "Scope", "lines": 15}}
+        self.assertFalse(harness.retrieval_satisfies_case(
+            self.profile, self.manifest, [listing, section], case))
+        listing["arguments"]["lines"] = 15
+        self.assertFalse(harness.retrieval_satisfies_case(
+            self.profile, self.manifest, [section, listing], case))
+        self.assertTrue(harness.retrieval_satisfies_case(
+            self.profile, self.manifest, [listing, section], case))
+        del section["arguments"]["lines"]
+        self.assertFalse(harness.retrieval_satisfies_case(
+            self.profile, self.manifest, [listing, section], case))
+
     def test_fixture_owners_are_packaged_and_unique(self):
-        cases = json.loads(harness.FIXTURES.read_bytes())
+        cases = json.loads(harness.FIXTURES.read_bytes()) + json.loads(
+            (harness.ROOT / ".github/tests/small-model-heldout.json").read_bytes())
         self.assertEqual(len({case["id"] for case in cases}), len(cases))
+        self.assertEqual(len({case["prompt"] for case in cases}), len(cases))
         for case in cases:
             owner = case.get("owner", case["expected"])
             self.assertIn(case["expected"], harness.SKILLS)
@@ -106,7 +141,7 @@ class HarnessTests(unittest.TestCase):
             {"tool_calls": [{"id": "c", "function": {"name": "retrieve",
                             "arguments": '{"path":"skills/4dform/SKILL.md","list":true}'}}]},
             {"tool_calls": [{"id": "f", "function": {"name": "retrieve",
-                            "arguments": '{"path":"skills/4dform/SKILL.md","section":"Scope"}'}}]},
+                            "arguments": '{"path":"skills/4dform/SKILL.md","section":"Scope","lines":15}'}}]},
             {"tool_calls": [{"id": "d", "function": {"name": "finish",
                             "arguments": '{"primary":"4dform"}'}}]},
             {"tool_calls": [{"id": "e", "function": {"name": "finish",
@@ -123,6 +158,34 @@ class HarnessTests(unittest.TestCase):
         self.assertIn("expected retrieve", result["tool_events"][1]["error"])
         self.assertTrue(result["recovered_pass"])
 
+    def test_enforced_requires_listing_before_section(self):
+        messages = [
+            {"tool_calls": [{"id": "a", "function": {"name": "read_card",
+                            "arguments": '{"skill":"4dsettings"}'}}]},
+            {"tool_calls": [{"id": "b", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dsettings/SKILL.md","section":"Scope","lines":15}'}}]},
+            {"tool_calls": [{"id": "c", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dsettings/SKILL.md","list":true}'}}]},
+            {"tool_calls": [{"id": "d", "function": {"name": "retrieve",
+                            "arguments": '{"path":"skills/4dsettings/SKILL.md","section":"Scope","lines":15}'}}]},
+            {"tool_calls": [{"id": "e", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dsettings"}'}}]},
+            {"tool_calls": [{"id": "f", "function": {"name": "finish",
+                            "arguments": '{"primary":"4dsettings"}'}}]},
+        ]
+        def fake_request(_base, _path, _body):
+            return {"choices": [{"message": messages.pop(0), "finish_reason": "tool_calls"}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+        case = {"id": "settings", "prompt": "settings", "expected": "canonical-router",
+                "owner": "4dsettings"}
+        with patch.object(harness, "request", side_effect=fake_request):
+            result = harness.run_case("unused", "model", self.profile, self.manifest,
+                                      "router", case, 41, "enforced")
+        self.assertFalse(result["passed"])
+        self.assertTrue(result["recovered_pass"])
+        self.assertFalse(result["tool_events"][1]["ok"])
+        self.assertIn("list headings", result["tool_events"][1]["error"])
+
     def test_bad_heading_returns_candidates_and_retries(self):
         messages = [
             {"tool_calls": [{"id": "a", "function": {"name": "read_card",
@@ -132,7 +195,7 @@ class HarnessTests(unittest.TestCase):
             {"tool_calls": [{"id": "c", "function": {"name": "retrieve",
                             "arguments": '{"path":"skills/4dform/SKILL.md","section":"bad"}'}}]},
             {"tool_calls": [{"id": "d", "function": {"name": "retrieve",
-                            "arguments": '{"path":"skills/4dform/SKILL.md","section":"Scope"}'}}]},
+                            "arguments": '{"path":"skills/4dform/SKILL.md","section":"Scope","lines":15}'}}]},
             {"tool_calls": [{"id": "e", "function": {"name": "finish",
                             "arguments": '{"primary":"4dform"}'}}]},
             {"tool_calls": [{"id": "f", "function": {"name": "finish",
@@ -158,7 +221,7 @@ class HarnessTests(unittest.TestCase):
         names = [f"small-model-{mode}" for mode in ("auto", "enforced")]
         names += [f"small-model-{profile}-{model}-{mode}"
                   for profile, model in (("candidate", "gemma"), ("baseline", "qwen"),
-                                         ("candidate", "qwen"))
+                                         ("candidate", "qwen"), ("candidate", "qwen25"))
                   for mode in ("auto", "enforced")]
         for name in names:
             path = harness.ROOT / "docs" / "evidence" / f"{name}.json"
