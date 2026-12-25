@@ -58,6 +58,7 @@ This skill owns project-level knowledge that every other 4D skill relies on:
 | Component release/version/tag, Dependency manager compatibility, GitHub preview/prerelease | `references/component-releases.md` |
 | Declaring a dependency, local `Components/` staging, compiled vs source component, headless `tool4d` without a Dependency manager | `references/dependencies.md` |
 | GitHub Actions release run fails with no jobs, "configuration ... not supported", evidence/artifact path mismatches, PR creation refused, force-push rejected, Windows-runner utility missing | `references/hosted-ci-failures.md` |
+| Investigating previously observed incorrect token mappings or tokenized parsing failures | `references/token-incidents.md` |
 | Taking over a fork or someone else's demo | this file, "Surveying an Inherited Project" |
 | Version, tokens, `.gitignore` | this file |
 
@@ -85,9 +86,11 @@ Measured on 21.2 LTS (100695).
 
 ### `tokenizedText`
 
-Set to `false` when the project is created or maintained by an agent (not
-the IDE). When `false`, write **plain 4D code without token suffixes** in
-all `.4dm` files. When absent, 4D defaults to the IDE's tokenized form; see
+For a new agent-created project, use `false` unless the project requires
+tokenized source. Preserve the setting of an existing project; changing it
+requires an explicit, reviewed migration, not merely agent maintenance.
+When `false`, write **plain 4D code without token suffixes** in new or
+changed code. When absent, 4D defaults to the IDE's tokenized form; see
 "Token Suffixes" below for what that means for code you write.
 
 ## 4D Version Detection
@@ -118,8 +121,11 @@ four-character code `MMRL`:
 **Comparing versions.** Decode to the tuple `(major, R, L)` and compare
 tuples; do not compare the raw value as a number (`20A0` is not numeric) or
 as a string. Examples: `2009` = (20, 0, 9) < `2070` = (20, 7, 0) <
-`20A0` = (20, 10, 0) < `2100` = (21, 0, 0). A 21.x LTS includes every
-20 Rx feature.
+`20A0` = (20, 10, 0) < `2100` = (21, 0, 0). A 21.x LTS follows the
+20 Rx release line, but this ordering does not prove that every feature,
+behavior or bundled component remains unchanged.
+Check the target release notes and the project's actual dependencies. For
+example, [4D 21 changed standard-component packaging](https://blog.4d.com/en-whats-new-in-4d-21-since-4d-20-r10/).
 
 Feature gates used by other skills:
 
@@ -134,9 +140,9 @@ Feature gates used by other skills:
 
 A newer 4D or `tool4d` can run a project with an older
 `compatibilityVersion` (e.g. tool4d 21 R3 running a `2101` project). The
-reverse also works, but the project may use commands or features that do
-not exist in the older version. See `skills/4dcli/SKILL.md` for choosing a
-binary.
+reverse is not guaranteed: an older build may be unable to open the project
+or support its commands and features. Verify the actual target build rather
+than assuming compatibility. See `skills/4dcli/SKILL.md` for choosing a binary.
 
 `compatibilityVersion` does not make a newer 4D reject syntax that only newer
 builds accept. Run `Compile project` with the oldest version the project
@@ -152,36 +158,28 @@ other skills link here rather than restating them.
   token on next save if the project is tokenized.
 * **Never invent, guess or recall a token number.** A wrong token silently
   resolves to a *different, real* command or constant -- not to an error.
-  A confidently remembered token is exactly as dangerous as a random one
-  (a real incident: `Size of array:C267` was written from memory; `C267` is
-  another command; one later session invented three more: `Not:C34`,
-  `Movable form dialog box:K39:8`, `On Data Change:K2:15`; another session
-  invented `File:C477` -- resolved as "Get text resource" -- and
-  `Folder:C482` -- resolved as "SET DOCUMENT POSITION" -- and wrote event
-  constants in a nonexistent `K4` namespace, `On Clicked:K4:1`; a third
-  session invented `New collection:C1781`, which resolved to a Text-returning
-  command, left the typed variable Null and surfaced much later as
-  `Undefined collection` on the first `.push()` -- in a form's `On Load`,
-  so the demo window never finished loading; a fourth invented
-  `New collection:C1487`, also caught only when the interpreted runtime
-  aborted the form's On Load with a syntax error).
-* **The LSP does not catch a wrong token number.** Both `New collection`
+  A confidently remembered token is exactly as dangerous as a random one.
+  For recorded mapping and parsing failures, see `references/token-incidents.md`.
+* **The LSP can miss a wrong token number.** Both `New collection`
   inventions passed `4dlsp` / `tool4d-lsp-stdio validate` with 0
   diagnostics; only running the code exposed them, so `validate` passing is
-  not evidence that every token is real. A project-wide audit is cheap and
-  catches every invention at once:
+  not evidence that every token is correct. A project-wide comparison can
+  identify newly appearing token numbers for review:
   `git grep -hoE ":C[0-9]+|:K[0-9]+:[0-9]+" <bad-ref> -- Project/Sources`
-  vs the same on the good ref, then `comm -13`. Any token that appears only
-  on the bad side was invented -- remove it or verify it.
-* **A bare (paren-less) tokenized call can also fail to parse.** Under
-  `tokenizedText: false`, `New collection:C1781` raised
-  `[59] 4D was expecting an expression` in isolation, while constant tokens
-  (`True:C214`) and `Form:C1466` in expression position parsed fine -- so a
-  clean run of other tokenized lines proves nothing about the suspect one.
+  vs the same on the good ref, then sort unique output from both and use
+  `comm -13` with the good revision first. A new token may be valid; inspect
+  its associated name and verify the mapping rather than assuming it was
+  invented. This comparison
+  also misses an incorrect name paired with a token already in the good
+  revision and does not establish that baseline tokens were correct.
+* A bare tokenized call can fail to parse; a clean run of other tokenized
+  lines proves nothing about the suspect one. See `references/token-incidents.md`
+  for the observed example.
 * **Mandatory grep-first check, every time:** before writing any `:CNNN` or
   `:KNN:NN`, grep the project's own source for that exact
   `Name:CNNN` / `Name:KNN:NN` string.
-  * Match found → copy it character for character.
+  * Match found → inspect the source and verify the name and mapping before
+    copying it character for character; an existing occurrence may be wrong.
   * No match → write the plain name with no suffix.
 * Verifying one command's token does not license guessing another in the
   same line or file.
@@ -190,7 +188,8 @@ other skills link here rather than restating them.
 * Preserve tokens already present in code you are not otherwise changing.
   When you rewrite a statement (e.g. `C_LONGINT:Cnnn($x)` → `var $x : Integer`)
   the old token simply goes away.
-* `tokenizedText: false` → write no suffixes at all.
+* `tokenizedText: false` → write no suffixes in new or rewritten code; leave
+  untouched code unchanged.
 * Do not "fix" a deprecated command by changing only its token -- see the
   `4dmodernise` skill.
 
@@ -226,6 +225,7 @@ Thumbs.db
 /tools/4dlang/
 /tools/4dcli/
 /tools/4dcomponents/
+/tools/fixerupper/
 /tools/4dfmp12/
 /tools/4djetdb/
 /tools/4ddbf/
@@ -248,24 +248,24 @@ anchored to the repository root, where the tools are provisioned.
 
 Rules:
 
-* **Ignore only the provisioned per-skill tool directories**, never the
+* **Ignore only the provisioned tool directories**, never the
   whole `tools/` folder: some repositories commit their own scripts under
   `tools/` (the technote-localisation template does).
 * **Ignoring does not untrack.** A `.gitignore` entry has no effect on files
-  already committed. If a repository committed provisioned binaries before the
-  entries were added, run `git rm -r --cached tools/<skill>` for each per-skill
-  directory (the files stay on disk) and commit that removal with the
-  `.gitignore` change. Leave any tracked scripts of the repository's own
-  (e.g. `tools/assets/`) alone.
+  already committed. If a repository committed provisioned binaries before
+  the entries were added, inspect the tracked files and obtain explicit
+  approval before untracking them. With approval, run
+  `git rm -r --cached tools/<skill>`; it changes the index while leaving the files on disk. Leave
+  tracked scripts of the repository's own (e.g. `tools/assets/`) alone.
 * **`Documentation/` is source.** It holds developer-written `.md` files
   attached to methods, classes and forms -- track it.
 * **The compiler writes into the project.** A compile rewrites
   `Project/Sources/settings.4DSettings` (it adds `error_file="true"` next to
-  `syntax_file`) and generates `Resources/<lang>.lproj/syntax*.json`. Both are
+  `syntax_file`) and generates `Resources/<lang>.lproj/syntax*.json`.   Both are
   byproducts of following the advice to enable the compiler error file
-  (`skills/4dlsp`), so a repository that compiles shows them as changes after
-  every run. Keep the settings file as the one-line intent rather than the
-  compiler's single-line rewrite, and ignore the generated syntax file.
+  (`skills/4dlsp`). Review the settings diff and preserve intended settings
+  and unrelated edits rather than blindly replacing the compiler's rewrite;
+  ignore generated syntax files when appropriate for the repository.
 * **`Settings/` is a per-repository decision.** It holds *user settings*
   (`settings.4DSettings`, `Backup.4DSettings`, `directory.json`, an optional
   `AIProviders.json`). Track it when those settings are meant to be shared
@@ -276,8 +276,9 @@ Rules:
 * A repository may add project-specific entries (build output, `.venv/`,
   ...); this list is the 4D baseline, not a ceiling.
 * **No `.*` wildcard.** A repository that ignores `.*` wholesale also hides
-  `.github/`, `.agents` and `.gitignore` itself. Replace it with the
-  canonical list.
+  `.github/`, `.agents` and `.gitignore` itself. Before replacing it with
+  narrower entries, review the newly visible files, including secrets and
+  existing repository-specific ignore requirements.
 * **Committed sample data.** A demo may ship `Data/data.4DD` on purpose so
   that it opens with records. Replace the `[dD][aA][tT][aA]/` line with
   narrower entries for what `demo-data-distribution` leaves out of
@@ -294,24 +295,28 @@ Before changing a project someone else wrote (a fork, a webinar demo),
 check these; each was found in a real demo:
 
 * **`compatibilityVersion` vs target.** A repository named for 21 R5
-  carried `2160` (21 R6). Make it match the release the project targets
-  and the 4D the audience has, and say so in the README. An **older**
-  value (`2130` in a "21 R5" demo) is the lowest supported release, not
-  necessarily a defect: raising it changes runtime behaviour, so never do
-  it as a side effect. Ask, or record the decision.
+  carried `2160` (21 R6). Investigate mismatches with the targeted release
+  and document the intended and verified builds. An **older** value
+  (`2130` in a "21 R5" demo) is not necessarily a defect, but does not
+  alone establish the lowest supported release: check APIs, dependencies
+  and builds. Changing the value affects runtime behaviour; get the owner's
+  decision rather than changing it as a side effect.
 * **Hidden configuration.** Code that depends on git-ignored files
   (`Settings/AIProviders.json` model aliases, keys) does not run for
   anyone who clones the repository. Replace it with a self-contained setup
   or document the file.
 * **Scratch and destructive methods.** Look for methods that null or drop
-  data, end with `TRACE`, or carry default names (`Methode2`). Remove them
-  from shipped projects.
+  data, end with `TRACE`, or carry default names (`Methode2`). Check their
+  purpose and references before proposing removal from a shipped project;
+  preserve methods needed by the application and obtain approval before
+  deleting work.
 * **Vendored agent files.** A copied `.agents/skills/` folder conflicts
   with the canonical skillset; use the documented skills distribution
   submodule ("Using the skills in a 4D repository" in the skillset README).
 * **Foreign-locale defaults.** A French 4D install leaves `"Barre #1"` in
-  `menus.json` and French folder names in `folders.json`. Harmless, but
-  rename the menu bar in shared projects.
+  `menus.json` and French folder names in `folders.json`. Preserve existing
+  names unless a rename is requested; first inspect references and update
+  them consistently.
 * **Indexes and trash.** Check `catalog.4DCatalog` indexes against what the
   code assumes (`4dcatalog`, "Vector index"); an index on a trashed table
   does nothing for the live one.
@@ -319,7 +324,8 @@ check these; each was found in a real demo:
   ported project is authoritative for schema and sample data -- extract it
   instead of reconstructing from screenshots. The `4dfmp12` skill owns
   this: provision `fmp2json`/`fmp2sqlite` via `4dtools` and verify the
-  port against the dump.
+  extraction and port against the source where feasible. A dump alone does
+  not establish complete extraction; retain unresolved limitations.
 * **Large tracked files.** GitHub warns at 50 MB and rejects at 100 MB;
   check generated data files before committing.
 

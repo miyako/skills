@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "repository": "miyako/4dref",
+  "tag": "v1.0.0",
+  "version": "1.0.0",
+  "sourceRevision": "949bf8c3fa673d72d442d41f657ad30ee7175719",
+  "dataSnapshot": "2026-12-25",
+  "referenceSource": {
+    "repository": "miyako/skills",
+    "commit": "d58e1e6f5bbea9f93bca7d31f6d741b49011ca72",
+    "formSchemaSha256": "224245452f73194e786419e3efe48c1712d8ac555d55d582ad64bbc64163d608",
+    "catalogDtdSha256": {
+      "base.dtd": "32c158e1706c6bc59847ba7198fd480e080e40d1808c69c5d16159954d08f2aa",
+      "common.dtd": "c097dfde3ac1d2362222003cfec6be1ae5237ddc11f28bbe483836976bda890f",
+      "base_core.dtd": "39eafde17b88a631c4b3c00d4062019f51505e91f9733c83aa251a07ac690859"
+    }
+  },
+  "checksumAsset": "SHA256SUMS",
+  "checksumSha256": "701ce0067f39490db9bb5a42da5b3a221ad5795dff825e4da9b02d41f3ef0f1d",
+  "platforms": {
+    "macos-universal": {
+      "system": "Darwin",
+      "architectures": ["arm64", "x86_64"],
+      "archive": "4dref-macos-universal.tar.xz",
+      "archiveSha256": "bfa7a28795e6fa9031a78dfd41a6519080934f8de8752a884ec57cd4ee87b49d",
+      "binary": "4dref",
+      "binarySha256": "830beabbf0de77d07f770fc91743b44cfd80e573f666a4a0502bb96a53492480",
+      "target": "universal-apple-darwin",
+      "teamIdentifier": "Y69CWUC25B",
+      "authority": "Developer ID Application: keisuke miyako (Y69CWUC25B)",
+      "files": {
+        "4dref": "830beabbf0de77d07f770fc91743b44cfd80e573f666a4a0502bb96a53492480",
+        "LICENSE": "74110a72fb9d7bb20f4520b106efc35842d75ab5c6d6c1d73574e55790547245",
+        "README.md": "cafe878f82015d10ef9018befc734176d7f404297bdb7443d29031a5fce0b3c8",
+        "docs/SUPPORT.md": "6073da87bcf5359ebc8dc0ccbd14fce7b94e0ee2eae106059f19cea177b731bf",
+        "manifest.json": "c7a6c75a824d048be8a7bdcc576311c4f6ed047ed1df622786c0a28db3bfefb4",
+        "signing-evidence.json": "bb17471aad9a5afbaf48fe64d4641ba3c6da22cf82809a547a61ad76e5af8f75"
+      }
+    },
+    "windows-x64": {
+      "system": "Windows",
+      "architectures": ["x86_64"],
+      "archive": "4dref-windows-x64.tar.xz",
+      "archiveSha256": "42b0b9086642b4d2d57a7ef58b6aadbf0cf06b336d9cc101662d189ffe5d307a",
+      "binary": "4dref.exe",
+      "binarySha256": "0afc0ec7aca7630e1d327675ec9c6df0042152cdd48c0154a07f8184a04ac245",
+      "target": "x86_64-pc-windows-msvc",
+      "signerThumbprint": "7253224335BCDCE66D0D816EACBF3217E3524232",
+      "signerRootSha256": "5367f20c7ade0e2bca790915056d086b720c33c1fa2a2661acf787e3292e1270",
+      "files": {
+        "4dref.exe": "0afc0ec7aca7630e1d327675ec9c6df0042152cdd48c0154a07f8184a04ac245",
+        "LICENSE": "74110a72fb9d7bb20f4520b106efc35842d75ab5c6d6c1d73574e55790547245",
+        "README.md": "cafe878f82015d10ef9018befc734176d7f404297bdb7443d29031a5fce0b3c8",
+        "docs/SUPPORT.md": "6073da87bcf5359ebc8dc0ccbd14fce7b94e0ee2eae106059f19cea177b731bf",
+        "manifest.json": "85b0c7951ab1e0fc9b3fdac643c28e2125c9a3082e1b5f013db482b6130cf1f4",
+        "signing-evidence.json": "11da1a6e26a995c55dc83aa9b38ca0a4af72e45014e151282472085789ecdc16"
+      }
+    }
+  }
+}

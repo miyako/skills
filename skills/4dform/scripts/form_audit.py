@@ -26,7 +26,7 @@ Checks, each tied to an observed live failure:
 Usage:
     python3 form_audit.py <form.4DForm> [more.4DForm ...] [--project DIR]
 
-Exit code 1 when any finding is reported, 0 otherwise. stdlib only.
+Exit code 1 for findings, 2 for invalid input, 0 otherwise. stdlib only.
 """
 
 import json
@@ -37,13 +37,15 @@ SCROLLBAR_RESERVE = 15  # vertical scroll bar width, listbox.md
 
 
 def load(path):
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:
         return json.load(f)
 
 
 def objects_on_all_pages(form):
     pages = form.get("pages") or []
     for i, page in enumerate(pages):
+        if page is None:
+            continue
         for name, obj in (page.get("objects") or {}).items():
             yield i, name, obj
 
@@ -59,6 +61,8 @@ def boxes_intersect(a, b):
 
 def audit_form(path, bar_names):
     form = load(path)
+    if not isinstance(form, dict):
+        raise ValueError(f"{path}: form root must be a JSON object")
     findings = []
     rects = [
         (name, obj)
@@ -149,9 +153,22 @@ def main(argv):
     project = None
     if "--project" in argv:
         i = argv.index("--project")
+        if i + 1 == len(argv) or argv[i + 1].startswith("--"):
+            print("ERROR: --project requires a directory", file=sys.stderr)
+            return 2
         project = Path(argv[i + 1])
         del argv[i : i + 2]
     args = argv
+    if not args:
+        print("ERROR: provide at least one form.4DForm", file=sys.stderr)
+        return 2
+    if project is not None and not project.is_dir():
+        print(f"ERROR: project is not a directory: {project}", file=sys.stderr)
+        return 2
+    for path in args:
+        if not Path(path).is_file():
+            print(f"ERROR: form is not a file: {path}", file=sys.stderr)
+            return 2
     notes = []
     project_menus = None
     if project is not None:
@@ -170,8 +187,12 @@ def main(argv):
         menus = project_menus if project is not None else menus_for_form(path)
         if menus is None and project is None:
             skipped += 1
-        bar_names = bar_names_from(menus) if menus is not None else None
-        all_findings += audit_form(path, bar_names)
+        try:
+            bar_names = bar_names_from(menus) if menus is not None else None
+            all_findings += audit_form(path, bar_names)
+        except (OSError, ValueError) as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 2
     if skipped:
         notes.append(
             f"{skipped} form(s) not inside a project's Sources folder with a "

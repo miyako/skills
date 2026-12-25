@@ -51,7 +51,7 @@ For a **non-picture** data source, `enterable: false` can be combined with `focu
 Reference: https://developer.4d.com/docs/FormObjects/propertiesAppearance#hide-focus-rectangle
 Also: https://developer.4d.com/docs/commands/object-set-focus-rectangle-invisible, https://developer.4d.com/docs/commands/object-get-focus-rectangle-invisible
 
-When a focusable input receives focus, the OS draws a focus rectangle around it. On a non-enterable-but-focusable (copy-only) input this can give the wrong impression that the input is editable. **Best practice**: set `hideFocusRing: true` on non-enterable, focusable inputs so the focus state is communicated only by the caret/selection, not by a misleading focus rectangle.
+When a focusable input receives focus, the OS draws a focus rectangle around it. On a non-enterable-but-focusable (copy-only) input this can give the wrong impression that the input is editable. `hideFocusRing: true` hides that indicator, but can make keyboard focus harder to perceive; use it only if another accessible focus indication is present and verified.
 
 Combined with `borderStyle: "none"`, this gives a clean read-only display (e.g. a date) that still allows text selection and copying.
 
@@ -93,10 +93,20 @@ that object, then copy back after validation:
 
 ```4d
 Form.edit:={measuredOn: $entity.measuredOn; weight: $entity.weight}
-// inputs bind to Form.edit.weight ...
-$entity.weight:=Form.edit.weight
-$entity.save()
+// inputs bind to Form.edit.weight; validate and obtain approval before saving
+If ($valid)
+  $entity.weight:=Form.edit.weight
+  $result:=$entity.save()
+  If (Not($result.success))
+    throw(1001; "Entity save failed: "+$result.statusText)
+  End if
+End if
 ```
+
+The example's `throw` requires 4D 20 R2; use the application's supported
+error-handling pattern on older targets. Keep the edit buffer available for
+recovery when handling the error and choose an application-appropriate
+error code.
 
 This has a second benefit: half-typed values stay out of the entity until
 validation passes, so a cancelled edit cannot leak into another form that
@@ -120,7 +130,10 @@ A 4D text value uses a single **carriage return (CR)** character as its line del
 
 This CR rule is only enforced for line breaks entered **through the keyboard** while editing. The runtime does not prevent an LF (or other) character from being inserted into a text value programmatically, and it does not normalize text that is copied in from an external source (clipboard paste, imported document, or read from a file). A pasted or command-populated text value can therefore contain a mix of CR, LF, or CRLF, and 4D will not silently rewrite it.
 
-It is the developer's responsibility to normalize line breaks in imported text to CR before assigning it to a text/input data source, typically after reading with `Document to text`, `File.getText`, or `File.open`, replacing LF/CRLF sequences with CR (e.g. `Change string`/`Replace string` or a regex-based cleanup) as needed:
+If the application's data contract requires CR line breaks, normalize imported
+text deliberately after reading with `Document to text`, `File.getText`, or
+`File.open`. Preserve the original when line endings are significant, and
+handle CRLF as a unit before replacing standalone LF:
 
 https://developer.4d.com/docs/commands/document-to-text
 https://developer.4d.com/docs/API/FileClass#gettext
@@ -218,7 +231,7 @@ Manually testing each format at runtime (not just the static `FORM SCREENSHOT` t
 - **`booleanFormat` and `dateFormat` apply correctly and unconditionally** -- a `booleanFormat: "Assigned;Unassigned"` input holding `True` displays `"Assigned"`; a `dateFormat: "systemLong"` input holding `!2024-03-25!` displays `"Monday, March 25, 2024"`, both regardless of whether the object currently has keyboard focus.
 - **`numberFormat` only applies while the object does *not* have keyboard focus.** A `numberFormat: "###,##0.00"` input holding `1234.5` displayed the raw, unformatted `"1234.5"` -- not because the format doesn't work, but because the object had **automatically received keyboard focus** (it was the only/first enterable object on its page, and 4D auto-focuses the first object in entry order whenever a page loads or becomes active). While focused, a number-type input shows its raw editable value; the formatted display only appears once it loses focus. This is unlike Date, which displays formatted even while focused.
 
-**Practical fix for pages that must display already-formatted values without user interaction**: clear the focus in `On Page Change` with `GOTO OBJECT(*; "")` -- see `tab.md`, "Defocusing After a Page Change", for the code and the form-level `onPageChange` requirement.
+**Possible approach for pages that must display already-formatted values without user interaction**: clear the focus in `On Page Change` with `GOTO OBJECT(*; "")` -- see `tab.md`, "Defocusing After a Page Change", including its keyboard-accessibility caveat.
 
 ### Date Entry Parsing Is Lenient, But Re-Entering the Formatted Display Can Produce a Null Date
 
@@ -609,7 +622,8 @@ Both are honored in the `FORM SCREENSHOT` static template. Combined with `border
 | `fontStyle` | `"italic"` or `"normal"` | ✓ rendered |
 | `textDecoration` | `"underline"` or `"none"` | ✓ rendered |
 
-All font properties are correctly rendered by `FORM SCREENSHOT`. They can be combined freely (bold+italic, bold+underline, etc.).
+`FORM SCREENSHOT` can help inspect font properties, but verify the final
+appearance in the target runtime. They can be combined freely (bold+italic, bold+underline, etc.).
 
 ### Text Alignment (`textAlign`)
 
@@ -617,9 +631,12 @@ All font properties are correctly rendered by `FORM SCREENSHOT`. They can be com
 
 ### Static Template Behavior for Display Properties
 
-`FORM SCREENSHOT` renders **all visual styling properties** (borders, colors, fonts, alignment, corner radius) accurately. What it does NOT render is **runtime data** — the `dataSource` expression text is shown literally rather than evaluated. So a styled input with `"dataSource": "Current date:C33"` will display the text `Current date` in the specified font/color/border, not the actual date value.
+`FORM SCREENSHOT` can help inspect visual styling properties (borders, colors,
+fonts, alignment, corner radius), but static rendering does not prove their
+runtime appearance or interaction. Runtime data is not evaluated in the
+template; the cited example displays `Current date` rather than its value.
 
-This means `FORM SCREENSHOT` is a reliable tool for verifying:
+In the recorded static examples, it was useful for inspecting:
 - ✓ Layout and spacing
 - ✓ Border styles and radii
 - ✓ Color schemes (fill + stroke)

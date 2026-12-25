@@ -103,7 +103,10 @@ A radio button can be associated with an **integer** or **boolean** variable or 
 
 When a radio button in a group is selected, its variable becomes 1 (or True), and all other buttons in the group become 0 (or False).
 
-The value is NOT automatically saved -- radio button values must be stored in their variables and managed with methods (unless using `memorizeValue` with "Save Geometry").
+The value is not automatically saved when using a variable; manage it with
+methods as needed. The official reference notes an exception for a radio
+button representing a Boolean field. `memorizeValue` with "Save Geometry"
+is a separate form-geometry persistence option; verify it for the target form.
 
 Like checkboxes, radio buttons **can** use `Form.property` expressions as their data source (unlike buttons, which are limited to variables because their value toggles back to 0/False at the end of the form event cycle):
 
@@ -124,6 +127,9 @@ When the form's "Save Geometry" option is enabled, radio buttons support the `me
 ## Styles
 
 Radio buttons support 11 styles (the schema's `style` enum: all button styles except `help` and `circular`, plus `disclosure` and `roundedDisclosure`):
+
+Use the same style for every radio button in a group, as the official
+reference requires for the group to work as expected.
 
 | Style | Description |
 |-------|-------------|

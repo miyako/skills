@@ -2,13 +2,16 @@
 
 fmptools (`fmp2json` / `fmp2sqlite`) dumps tables only; pictures stored in
 container fields stay inside the `.fmp12` and there is no supported CLI to
-export them. They can still be recovered from the raw file. Recipe observed
-while porting the Claris sample app 0133 (絵合わせ) -- nine card faces, a
-card back, logo and title art all came out of one `.fmp12`.
+export them. Raw recovery was observed while porting the Claris sample app
+0133 (絵合わせ) -- nine card faces, a card back, logo and title art came
+out of one `.fmp12`. This is sample-specific evidence, not a general
+container format specification or proof that arbitrary files can be recovered.
+Work only with authorized copies, retain the original and create outputs in
+a new private directory without overwriting existing files.
 
 ## Where the bytes are
 
-Container bitmaps are stored as a sequence of small chunks, not one blob:
+In that sample, container bitmaps appeared as small chunks:
 
 ```
 chunk code 0x07 | segment_index (1 byte) | length (2 bytes, big-endian) | ~1000 bytes of data
@@ -21,21 +24,29 @@ Two traps:
    file. Reassembling in B-tree order produced corrupt images every time.
    Walk the file's blocks **in file order** (`file->blocks[]` in fmptools
    terms), collect each object's `0x07` segments as they appear, then group
-   by `segment_index` and concatenate.
+   by `segment_index` and concatenate. Record path, index, length and
+   source offset for every chunk. Reject or separately investigate duplicate
+   indices and truncated or inconsistent lengths; do not silently overwrite
+   a previous segment.
 2. **Some blobs end with a header-less zlib tail.** A few pictures end with
    a raw deflate stream with no zlib header, so plain `zlib.decompress`
-   fails. Recovery: feed the stream into a
-   `zlib.decompressobj()` **primed** from the last known-good offset and try
-   `decompressobj.decompress(data)` at every candidate start offset until
-   one yields a plausible image tail. (Offsets found this way on 0133:
-   `0xeb412`, `0x5e025`.)
+   fails. Offsets `0xeb412` and `0x5e025` were reported for 0133. A decoder
+   must distinguish raw deflate from zlib-wrapped streams and preserve any
+   required prior stream state. Decompressing from guessed offsets can yield
+   plausible but unrelated bytes; limit resource use and verify results
+   independently rather than treating a plausible tail as proof.
 
-Not every object is recoverable: an object with no complete segment set in
-the file is gone. Log each object's segment inventory before concluding
-that -- a missing segment more often means the block walk skipped a block
-type than that the data is absent.
+An incomplete segment inventory means recovery is unverified, not that the
+object is gone. The block walk may have skipped a block type. Record unresolved
+segments and preserve them for further investigation.
 
-## Working skeleton
+## Historical sketch
+
+The following illustrates the earlier grouping and probing idea; it is
+**not a working or safe recovery implementation**. `walk_blocks_in_file_order`
+is not provided, dictionary assignment silently overwrites duplicate indices,
+and the decompressor is neither primed from prior state nor configured for
+raw deflate. Do not execute it as a recovery tool or infer completeness from it.
 
 ```python
 import struct, zlib
@@ -68,8 +79,10 @@ def strip_zlib_tail(blob, known_good):
     return blob, b""
 ```
 
-Write the reassembled bytes out and verify each file opens as an image
-(`PIL.Image.open(...).verify()`) before trusting the extraction.
+An image parser check such as `PIL.Image.open(...).verify()` can detect some
+invalid files, but it does not prove complete pixel decoding, byte identity,
+correct object mapping or fidelity to the source. Compare independent
+evidence and record limitations and unresolved objects.
 
 ## JPEG streams stored under a path key (app0123 variant)
 
@@ -91,18 +104,20 @@ from the recipe above:
   while the same chunks walked through fmptools' own parser assembled
   cleanly.
 
-The reliable way to walk the blocks is to **link against fmptools and
-hook its parser** instead of re-implementing it. A ~150-line C tool
+In that observation, linking against fmptools and hooking its parser worked
+better than the hand-rolled walker. A ~150-line C tool
 (`fmp2objects`) built as
 `cc -O2 -o fmp2objects src/bin/fmp2objects.c -Isrc .libs/libfmptools.a -liconv`
 can reuse `process_block`/`process_chunk_chain` (declare the
 `process_chunk_chain`/`free_chunk_chain` prototypes yourself -- they are
 not in a public header), walk `file->blocks[]` in sector-id order, and
 dump every `FMP_CHUNK_DATA_SEGMENT` chunk into `obj/<path>/seg_<idx>`
-files plus a `manifest.tsv`. Verify the mapping from dump tokens
-('8020', '8021', …) to recovered objects by order and corroborate it
-with the image content (EXIF capture time vs. the record's creation
-timestamp matched to the minute on 0123).
+files plus a `manifest.tsv`. Before adopting this unsupported approach,
+review the parser version and hook, ensure every generated path stays within
+the new output directory, and reject collisions and unsafe names. Corroborate
+mapping from dump tokens ('8020', '8021', …) with independent evidence;
+on 0123 EXIF capture time matched a record's creation timestamp to the minute,
+but matching order or timestamp alone does not establish identity.
 
 For the table dump itself (both `fmp2json` arguments are required: input
 file, then output file or `-`; a single argument fails silently), the
@@ -132,10 +147,10 @@ This recovered the 基礎編 (2482x3509) and 運用管理編 (2481x3509) book co
 a 150x208 SAMPLE BOOK scan and a 593x453 logo, among others. The two
 failures are as instructive as the successes:
 
-* one decorative 288x288 placeholder had a **corrupt segment in the source
-  file itself** (its IDAT zlib header is invalid) -- no tool can inflate it;
-  do not burn time on a corrupt source segment, record the container token
-  in a provenance column and ship a UI placeholder instead;
+* one decorative 288x288 placeholder had an invalid IDAT zlib header in
+  the inspected segment and the attempted inflation failed. Record the
+  token and evidence; this does not prove that no recovery method exists.
+  Use a UI placeholder only if that change is authorized;
 * one book's container was genuinely empty in the original -- keep an empty
   picture, not a placeholder, so the port stays faithful.
 

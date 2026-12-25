@@ -1,6 +1,6 @@
 # Fix guides by diagnostic family
 
-Each section is the complete repair procedure for the messages mapped to that family. The authoritative message text and numeric IDs are in [message-index.md](message-index.md); machine lookup is `4dcompile-errors lookup`.
+Each section is a repair guide for the messages mapped to that family. Verify the actual diagnostic and project context. The source-version message text and numeric IDs are in [message-index.md](message-index.md); machine lookup is `4dcompile-errors lookup`. Preserve local safety clarifications when regenerating this reference.
 
 Use the real compiler for validation after every edit (see the `4dlsp` skill), and let the first error guide the fix before chasing cascades.
 
@@ -827,7 +827,7 @@ Keep one implementation and call the intended one explicitly
 
 **Repair**
 
-1. Open the form in 4D and let the editor repair/save it; use the 4dform skill for its JSON structure rather than hand-editing blindly.
+1. Preserve the original and investigate the form in an isolated copy. If the editor proposes repair or save, review the resulting changes before applying any approved fix; use the 4dform skill for its JSON structure rather than hand-editing blindly.
 2. Check the form's object names and the variable types exposed by its objects.
 3. Rename the conflicting form variable or function and update the form method/object methods.
 4. For an automatic action button, give the button a stable name and re-run the compiler.

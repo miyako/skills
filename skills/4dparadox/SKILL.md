@@ -60,7 +60,11 @@ tools/4dparadox/px2json --version    # px2json 0.1.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from source:
+from source only with explicit user authorization and after the
+[4dtools](../4dtools/SKILL.md) provenance and collision checks.
+The historical commands below can overwrite a binary;
+do not execute them as written. Use an isolated build and preserve existing
+files.
 
 ```sh
 cd vendor/px2json   # in a clone of the skills repository
@@ -71,53 +75,56 @@ cp target/release/px2json <project>/tools/4dparadox/
 Requires a Rust toolchain (1.85 or later).
 
 The surveyed `.DB` files usually belong to the upstream author or the
-client. Keep them out of the published repository -- add their directory
-to the consumer's `.gitignore` and `git rm --cached` them if they were
-committed -- and attribute the original author in the port's README or
-About screen without implying endorsement. Work on a copy: if the
-original application may be running (lock files present), copy the
-whole directory first.
+client. Establish permission before publication; `.gitignore` does not
+untrack committed files. Inspect tracked paths and obtain explicit approval
+before untracking. Attribute the original author where appropriate without
+implying endorsement. Work on a consistent copy with companion files:
+coordinate with the application or use a supported snapshot procedure.
+Copying a live directory is not necessarily a consistent snapshot.
 
 ## Usage
 
+Use a private scratch directory and follow
+[safe data-reader exports](../4dtools/SKILL.md#safe-data-reader-exports).
+
 ```sh
-PX=tools/4dparadox/px2json
+PX="$PROJECT_ROOT/tools/4dparadox/px2json"
 
 # Header: version, keyed/unkeyed, records (declared/read), primary key,
 # code page, sort order, encryption, autoincrement counter, associated
 # files (.MB, indexes with their fields, .VAL, locks), warnings
-$PX info "$FILE"
+"$PX" info "$FILE"
 
 # Fields: name, type symbol (A, N, $, D, ...), typeName, size, scale (BCD),
 # width, offset, key
-$PX schema "$FILE"
-$PX schema "$FILE" --ddl sqlite             # CREATE TABLE ... PRIMARY KEY
+"$PX" schema "$FILE"
+"$PX" schema "$FILE" --ddl sqlite             # CREATE TABLE ... PRIMARY KEY
 
 # Rows, in table order (primary key order for keyed tables)
-$PX export "$FILE"                          # JSON array of objects
-$PX export "$FILE" -f ndjson                # one object per line (alias: jsonl)
-$PX export "$FILE" -f csv -o table.csv      # RFC 4180, header row
-$PX export "$FILE" -f csv --delimiter ';' --null NULL
-$PX export "$FILE" -f sql                   # INSERT statements
-$PX export "$FILE" --recno                  # adds _recno (position in table order)
-$PX export "$FILE" --blobs ./blobs          # images/BLOBs to files, referenced by path
-$PX export "$FILE" --blobs base64           # or inline (hex|base64)
-$PX export "$FILE" --limit 20               # first rows only
+"$PX" export "$FILE"                          # JSON array of objects
+"$PX" export "$FILE" -f ndjson                # one object per line (alias: jsonl)
+"$PX" export "$FILE" -f csv -o table.csv      # RFC 4180, header row
+"$PX" export "$FILE" -f csv --delimiter ';' --null NULL
+"$PX" export "$FILE" -f sql                   # INSERT statements
+"$PX" export "$FILE" --recno                  # adds _recno (position in table order)
+"$PX" export "$FILE" --blobs ./blobs          # images/BLOBs to files, referenced by path
+"$PX" export "$FILE" --blobs base64           # or inline (hex|base64)
+"$PX" export "$FILE" --limit 20               # first rows only
 
 # A whole application directory
-$PX export ./data -f jsonl -o ./export      # one file per table + JSON report on stdout
-$PX dump ./data -o dump.json                # one JSON document, rows included
-$PX dump ./data --no-rows                   # schemas and info only (-r: subfolders)
+"$PX" export ./data -f jsonl -o ./export      # one file per table + JSON report on stdout
+"$PX" dump ./data -o dump.json                # one JSON document, rows included
+"$PX" dump ./data --no-rows                   # schemas and info only (-r: subfolders)
 
 # Integrity check (read-only); exit code 2 when a check fails
-$PX verify "$FILE"
+"$PX" verify "$FILE"
 
 # Damaged tables
-$PX export "$FILE" --recover                # also read blocks outside a broken chain
-$PX export "$FILE" --deleted only --location   # stale records left in block slack
+"$PX" export "$FILE" --recover                # also read blocks outside a broken chain
+"$PX" export "$FILE" --deleted only --location   # stale records left in block slack
 
 # SQLite for ad-hoc queries
-$PX schema "$FILE" --ddl sqlite > t.sql && $PX export "$FILE" -f sql >> t.sql
+"$PX" schema "$FILE" --ddl sqlite > t.sql && "$PX" export "$FILE" -f sql >> t.sql
 sqlite3 t.sqlite < t.sql
 ```
 
@@ -211,8 +218,9 @@ File names may contain spaces and non-ASCII characters; quote them. The
   moved ones. Use them for forensics only, never as port data.
 * **Lock files** (`PDOXUSRS.LCK`, `PARADOX.LCK`, `PDOXUSRS.NET`, `*.LCK`)
   mean the table may be open in the original application; the export
-  may then not be a consistent snapshot. Copy the directory and read the
-  copy.
+  may then not be a consistent snapshot. Coordinate with the application or
+  use a supported snapshot procedure before reading a copy; copying a live
+  directory alone does not establish consistency.
 
 ## Damaged tables
 
@@ -228,7 +236,9 @@ review them before use. Compare `info.records.declared` with
 
 ## Porting workflow
 
-When porting a Paradox / Delphi BDE application to 4D:
+When porting a Paradox / Delphi BDE application to 4D, rebuild data only in
+an approved isolated target. Preserve existing data and verified independent
+backups before making changes.
 
 1. Inventory: `dump <dir> --no-rows` for every table's schema, record
    counts, primary key, indexes and warnings; `verify` each table. Settle
@@ -250,8 +260,9 @@ When porting a Paradox / Delphi BDE application to 4D:
    `FindKey`, `SetRange`) maps to ORDA entity selections, not line by line.
 5. Verify: compare record counts and spot-check values per table against
    the port's seeded data.
-6. Check the dump's dates against the port's "today-relative" screens
-   and shift seeded dates by one offset where needed, as in `4dfmp12`.
+6. Check dates against "today-relative" screens. Shift only an approved
+   synthetic demo dataset in a separate derived copy, preserving the original
+   extraction, as in `4dfmp12`.
 
 ## Limitations
 

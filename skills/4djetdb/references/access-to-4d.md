@@ -2,6 +2,9 @@
 
 Reference for `4djetdb`: how jetdb's view of an Access database maps onto
 4D constructs when porting.
+These mappings are candidates for an approved migration, not automatic
+changes: preserve the source, review each field and constraint, and verify
+imports and save paths on isolated copies.
 
 ## Column types
 
@@ -14,15 +17,15 @@ SQLite DDL. Suggested 4D mappings:
 | `Byte` | Integer 0–255 | Integer (or Smallint if targeting old 4D) |
 | `Int` | 16-bit integer | Integer |
 | `Long` | 32-bit integer; `AUTO` = AutoNumber | Longint; AutoNumber -> auto-increment primary key |
-| `BigInt` | 64-bit integer (ACE) | Longint (4D v20+ 64-bit) — verify range needs |
+| `BigInt` | 64-bit integer (ACE) | Integer 64-bit (`type="5"`) for SQL use, or Text; 4D language conversion to Real can lose precision |
 | `Float` | Single-precision | Real |
 | `Double` | Double-precision | Real |
-| `Money` | Currency, 4 decimals | Real (or Numeric if the port needs exact decimal) |
-| `Numeric` | Decimal(p,s), ACE only | Numeric/Text per precision needs |
-| `Timestamp` | Date+time | Date (4D Date holds both) |
-| `DateTimeExtended` | Extended date (ACE) | Date — check range vs. 4D's |
-| `Text(n)` | Short Text, n chars | Text (alpha) with `Max length` = n |
-| `Memo` | Long Text (RTF or plain) | Text (alpha), unclipped; note RTF flag |
+| `Money` | Currency, 4 decimals | Integer minor units or Text when exactness is required; Real only after an approved precision assessment |
+| `Numeric` | Decimal(p,s), ACE only | Integer minor units or Text for exact decimals; assess range and arithmetic |
+| `Timestamp` | Date+time | Date (`8`) plus Time (`9`), or Text when additional precision or zone information matters |
+| `DateTimeExtended` | Extended date (ACE) | Date + Time or Text; check range and precision against 4D |
+| `Text(n)` | Short Text, n chars | Alpha (`10`) up to 255 characters or Text (`14`) as needed; verify actual values |
+| `Memo` | Long Text (RTF or plain) | Text (`14`), unclipped; note RTF flag |
 | `Binary` | Binary data | Blob |
 | `Ole` | OLE Object | Blob or omit; record the decision |
 | `Guid` | GUID / Replication ID | Text(38) storing `{...}` form, or alpha UUID |
@@ -31,15 +34,15 @@ SQLite DDL. Suggested 4D mappings:
 
 Notes:
 
-* `NOT NULL` in the schema maps to a required field / `Not null` property
-  in the `.4DCatalog`; decide per field whether empty-string-is-valid
-  (Access `AllowZeroLength`) changes that.
+* Evaluate `NOT NULL` per field against `.4DCatalog`'s `not_null` and
+  `never_null` separately; UI Mandatory is not the same constraint.
+  Assess `AllowZeroLength`, existing values and non-UI saves before changes.
 * `Text(n)` is a *display/storage hint* in Access, not enforcement —
   Access truncates on entry but jetdb reads whatever is stored. Keep the
   length as a hint, do not assume the data obeys it.
-* Access indexes are performance hints, not constraints; only
-  `UNIQUE REQUIRED` primary keys and enforced FK relationships are
-  structural. Do not create 4D unique indexes for every Access index.
+* Some Access indexes enforce uniqueness; inspect each index's uniqueness
+  and null behavior as well as enforced FK relationships. Do not make
+  every index unique or discard a real constraint.
 
 ## Complex columns (Access 2007+)
 

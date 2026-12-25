@@ -4,9 +4,11 @@ Scan all three places; strings hide in each.
 
 ## 1. Menus -- `Project/Sources/menus.json`
 
-Every menu or item `"title"` that is not already `:xliff:` must become one.
+Identify user-facing menu and item `"title"` values that should be
+localized, and replace reviewed literals with appropriate XLIFF IDs.
 Leave separators (`"isSeparator": true`) and existing `:xliff:` titles
-(e.g. `":xliff:CommonMenuFile"`) as they are.
+(e.g. `":xliff:CommonMenuFile"`) as they are; do not rewrite identifiers,
+dynamic expressions, or values whose meaning is not display text.
 
 ```json
 { "title": "デモ", "method": "Demo" }

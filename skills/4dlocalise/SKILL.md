@@ -39,7 +39,7 @@ description: >
 | Topic | Skill |
 |---|---|
 | Version detection (`Localized string` needs 20 R7+), token suffixes, `.gitignore` | `4dproject` |
-| `menus.json` structure and standard actions | `4dproject` (`references/menus.md`) |
+| `menus.json` structure and standard actions | [`4dproject` menus](../4dproject/references/menus.md) |
 | Form JSON, list box headers, tab controls | `4dform` |
 | Startup window that shows a localised title | `4dstartup` |
 | Checking changed `.4dm` | `4dlsp` |
@@ -52,6 +52,7 @@ description: >
 | Names/labels stored per language in the data | `references/language-attributes.md` |
 | Status/category values stored as text and shown in lists, drop-downs, searches | `references/stored-enumerations.md` |
 | UI text (descriptions, help, styled text) read from a table instead of the project | `references/data-text-migration.md` |
+| Migrating legacy `tips.json` tooltip references | `references/tips-migration.md` |
 | An HTML page served by the project (`WEB FOLDER`, `/RESOURCES/`) that the demo opens in a browser | `references/web-pages.md` |
 | Writing or reviewing Japanese strings | `references/japanese.md` |
 | XLIFF files, IDs, groups, Common IDs, line breaks, runtime language switch, generating XLIFF | this file |
@@ -78,7 +79,10 @@ early instead of translating them by default (demos:
 
 ### Following the OS language
 
-To open in the user's OS language with a fallback, in `On Startup`:
+For an application whose approved choices are Japanese and English, this
+example selects Japanese for a Japanese OS and English otherwise. Do not
+replace an existing startup method or discard other supported languages;
+adapt the fallback to the application's requirements.
 
 ```4d
 var $language:=Get database localization(User system localization)
@@ -118,8 +122,9 @@ SET DATABASE LOCALIZATION(($language="ja@") ? "ja" : "en")
   en/ja); open it with `File($path; fk platform path)`. The command is not
   `Get localized document path` (look commands up with `4dlang`).
 
-XLIFF 1.2, English in `<source>`, translation in `<target>` (identical to
-the source in the English file):
+This XLIFF 1.2 example uses English as the source and Japanese as the
+target (with `<target>` identical to `<source>` in its English file).
+Preserve the actual source language of an existing project:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -139,9 +144,9 @@ the source in the English file):
 language's file** — verified by putting a Japanese `<target>` in the
 English file: every language then displayed Japanese, and
 `SET DATABASE LOCALIZATION("en")` reported `OK` 1 while still showing
-the Japanese text. Keeping `<target>` identical to `<source>` in the
-English file is not a convention only; a translated `<target>` there
-silently overrides the English strings.
+the Japanese text. In that English-source example, keeping `<target>`
+identical to `<source>` in the English file prevents a translated target
+from silently overriding the English strings.
 
 ## Referencing Strings
 
@@ -154,8 +159,9 @@ silently overrides the English strings.
 Decide by `compatibilityVersion` ("4D Version Detection" in
 `skills/4dproject/SKILL.md`). In a 20 R7+ project, replace
 `Get localized string` with `Localized string` (same command, simplified
-name). Write either without a token suffix unless the exact token already
-appears in the project (token rules in `skills/4dproject/SKILL.md`).
+name). Write either without a token suffix; if considering an existing token,
+follow `skills/4dproject/SKILL.md` for project settings and mapping
+verification. An existing occurrence alone is not proof it is correct.
 
 **Counts and word order** -- never concatenate translated fragments; use a
 template with a placeholder:
@@ -205,10 +211,12 @@ context, and split it in `On Load`:
 Form.tripType:={values: Split string(Localized string("NewTrip_TripTypes"); "|"); index: 0}
 ```
 
-Remove `choiceList` / `saveAs` from the object in the form JSON when the
-data source becomes such an object. The same works for parallel lists
-(a decimals list `2|2|0` next to a currency list). Values that are
-**stored** need a key, not the label (`references/stored-enumerations.md`).
+When an approved conversion changes the data source to such an object,
+review the existing `choiceList` / `saveAs` behavior and references before
+removing those properties; test selection and stored-value semantics on a
+copy. The same pattern works for parallel lists (a decimals list `2|2|0`
+next to a currency list). Values that are **stored** need a key, not the
+label (`references/stored-enumerations.md`).
 
 ## Switching Language at Runtime
 
@@ -227,12 +235,15 @@ data source becomes such an object. The same works for parallel lists
   switch to the current language set `OK` to 1.
 * **Scope.** Without `*` the call applies to the host project **and every
   component**, in all processes; with `*` only to the project that called
-  it. An in-app switch passes no `*` so components follow the UI.
+  it. Passing no `*` makes components follow the UI; choose the scope
+  deliberately after assessing effects on other processes and components.
 * Built-in `Common*` IDs do **not** follow the switch (see "XLIFF Rules").
   4D's own design-mode windows do (the Explorer title turned Japanese);
   only `Common*` lookups from project code stay in the app language.
-* **In-app language switch (verified, 4D 21 R5).** A language drop-down
-  on the start screen calls an invisible `SwitchLanguage($code)`:
+* **In-app language switch (verified, 4D 21 R5).** In one demo, a language
+  drop-down on the start screen called an invisible `SwitchLanguage($code)`.
+  This closes the current dialog: preserve unsaved edits and confirm that
+  reopening is appropriate before adapting the pattern:
 
   ```4d
   If ($code=Get database localization(Current localization))
@@ -307,27 +318,36 @@ Descriptive PascalCase IDs that show purpose and scope:
 | `AlertButton{Name}` | `AlertButtonQuit` | alert / confirm buttons |
 | `{Feature}_{Property}` | `Welcome_Title` | strings assigned in code |
 
-IDs match `^[A-Za-z][A-Za-z0-9_]*$`: no dots or dashes (rename
-`model.ready` to `Model_Ready`). Lint every `id`/`resname` and every
-`:xliff:`/`Localized string` reference against it.
+For new IDs, use `^[A-Za-z][A-Za-z0-9_]*$` (for example,
+`Model_Ready` rather than `model.ready`). Lint `id`/`resname` and
+`:xliff:`/`Localized string` references against the project's convention.
+Do not silently rename existing IDs: review all static and possible dynamic
+references and obtain approval for a coordinated migration.
 
 ## Generating XLIFF
 
 Keep one table of strings and generate the paired files instead of
 editing languages × files XML by hand. In one demo, 12 files stayed in
-sync through five rounds of string changes:
+sync through five rounds of string changes. From the consumer repository
+root, set `SKILLSET` to the actual skillset root and choose a new output
+directory:
 
 ```sh
-python3 skills/4dlocalise/scripts/xliff_pair.py strings.json Resources/
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dlocalise/scripts/xliff_pair.py" strings.json Resources-staged/
 ```
 
 `strings.json` holds `"_languages": ["en", "ja"]` (first = source) and one
 key per file name, each a list of `[id, text per language...]` rows. The
 script fails on duplicate IDs, wrong column counts and redefined `Common*`
 IDs, writes ID-based units directly under `<body>`, and writes line breaks
-as `&#13;`. It overwrites the generated files: keep the table as the only
-source, outside `Project/` (commit it under a `tools/` subfolder the
-repository owns, or not at all).
+as `&#13;`. It reuses identical outputs and refuses differing existing files
+or output symlinks. Generate changes in a new directory, compare them, and
+apply approved replacements with backups; the script does not replace them.
+For a new generated workflow, keep the table outside `Project/` (commit it
+under a `tools/` subfolder the repository owns, or not at all). Do not
+replace an existing localization source of truth without an approved
+migration that preserves its strings, translations and consumers.
 
 **Styled text.** A multistyle string is stored as `<span style=...>`
 markup, which must be XML-escaped **once** inside `<source>`/`<target>`.
@@ -337,50 +357,67 @@ names), generate the table with small helpers (`b(t)`, `api(t)` returning
 `<span style="font-weight:bold">t</span>`, ...) instead of typing spans:
 hand-escaped `&lt;span ...&gt;` in XLIFF was the error-prone step in one
 demo. Do not put `color:#000000` in spans: it stays black in dark mode
-(`4dcss`, `references/dark-mode.md`). Show it in an input with
+([`4dcss` dark mode](../4dcss/references/dark-mode.md)). Show it in an input with
 `"styledText": true`.
 
 **Byte order mark.** 4D writes some JSON files (`menus.json`, `tips.json`,
-some forms) with a UTF-8 BOM (`4dproject`, `references/menus.md`). Read
+some forms) with a UTF-8 BOM ([`4dproject` menus](../4dproject/references/menus.md)). Read
 with `utf-8-sig`, or strip and restore it: `localise_form_json.py` keeps
 it and `xliff_check.py` reads through it.
 
-**Converting form literals.** 4D-written `.4DForm` files round-trip
-byte-exactly through Python (`4dform`, "Modification"; all 15 forms of one
-demo had no trailing newline). Prove it per file before a scripted edit:
+**Converting form literals.** In one demo, all 15 4D-written `.4DForm`
+files round-tripped byte-exactly through Python and had no trailing newline.
+That observation is not a guarantee for other files. Prove it per file
+before a scripted edit (`4dform`, "Modification"):
 
 ```sh
-python3 skills/4dlocalise/scripts/localise_form_json.py mapping.json Project/Sources/Forms/*/form.4DForm --dry-run
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dlocalise/scripts/localise_form_json.py" mapping.json Project/Sources/Forms/*/form.4DForm --dry-run
 ```
 
 `mapping.json` maps exact literals to IDs. The script skips any file that
 does not round-trip, replaces whole-value `text`, `windowTitle`,
 `tooltip`, `placeholder` and `labels` items with `:xliff:` IDs, and lists
-the literals it did not map. Table forms (`Project/Sources/TableForms/`)
+the literals it did not map. A skipped form makes the command fail without
+writing any forms. Dry run is the default. Review the matches and unmatched
+values, obtain approval, and preserve verified independent backups outside
+disposable worktrees. Retain the printed SHA-256 values and, for one form,
+set `MAPPING_SHA256` and `FORM_SHA256` to the approved values and apply
+the reviewed inputs with:
+
+```sh
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dlocalise/scripts/localise_form_json.py" mapping.json path/to/form.4DForm \
+  --apply --expect-mapping-sha256 "$MAPPING_SHA256" --expect-sha256 "$FORM_SHA256"
+```
+
+For multiple forms, repeat `--expect-sha256` in the same order as the form
+paths. A changed mapping or form requires a new dry run and review. Use
+isolated copies and avoid concurrent edits: byte checks are not a lock.
+Atomic replacement preserves ordinary permission bits but may change
+ownership or omit special mode bits, ACLs or extended attributes; do not use
+it when those must be retained.
+If an apply fails after writing some files, the command lists them; compare
+and recover from backups as needed. Table forms (`Project/Sources/TableForms/`)
 take the same path. Validate the result with `4dform`.
 
-**Converting `tips.json` tooltips.** Older projects localise tooltips through
-`Project/Sources/tips.json`: a form object carries
-`"tooltip": {"$ref": "/SOURCES/tips.json#/<key>"}` and 4D resolves the key at
-runtime. Convert these to plain `":xliff:<ID>"` strings in the form JSON and
-delete `tips.json`. Before converting, audit the file: `$ref` keys that name
-nothing in `tips.json` (or keys in `tips.json` no form references) are silent
-dead weight; map only the refs that resolve, and translate their text into the
-string table. Prefer a JSON-aware edit: a regex that replaces the `$ref`
-object with a string can consume the preceding `"tooltip":` key and produce
-invalid JSON. Run `jq empty` on every touched form, then validate with
-`4dform`.
+**Converting `tips.json` tooltips.** If conversion is requested, audit all
+consumers and preserve the existing file until its removal is approved and
+the migration verified. Load `references/tips-migration.md` for the
+reference shape and safe conversion checks.
 
 ## Verification
 
-* Every ID referenced by `:xliff:` or `Localized string` exists in every
-  language's files, and every defined ID is used:
+* Check that referenced IDs exist in the required languages and investigate
+  apparently unused IDs, including dynamically constructed references:
 
   ```sh
-  python3 skills/4dlocalise/scripts/xliff_check.py .
+  SKILLSET=".agents"
+  python3 "$SKILLSET/skills/4dlocalise/scripts/xliff_check.py" .
   ```
 
   It reports `MISSING` and `PARTIAL` IDs (exit 1) and `UNUSED` ones.
+  Missing `Project/Sources` or invalid UTF-8 is an error, not a clean check.
   `Localized string("Step_Tab"+String($i))` is detected as a dynamic
   prefix; pass `--dynamic PREFIX` for IDs built in other ways.
 * Each `.xlf` is well-formed XML (e.g. `python3 -c "import
@@ -391,8 +428,14 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
   and again for the source language. On a temporary copy of the project, a
   throw-away startup method can loop over the languages, call the real
   init code and write the results with
-  `File($path; fk posix path).setText(JSON Stringify($results; *))`; the
-  JSON proves the XLIFF resolves without a GUI. Built-in `Common*` IDs were observed
+  `File($path; fk posix path).setText(JSON Stringify($results; *))`.
+  First inspect the init code and startup path for writes, external calls
+  and other side effects; do not run them unless those effects and the
+  target are authorized. Use authorized synthetic data, check method-name
+  collisions, and choose a new private output path: `setText` overwrites an
+  existing file. Inspect the output before sharing. The JSON demonstrates
+  resolution for the tested IDs and languages without a GUI. Built-in
+  `Common*` IDs were observed
   to stay English in tool4d (`CommonMenuItemQuit` → "Quit" under `ja`)
   and in the 4D GUI after a runtime switch (above). On a Japanese OS they
   have not been checked.
@@ -421,12 +464,14 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
   `入力オブジェクト`, `パディング`).
 * `fourdform <form> --language ja` (`4dform`) resolves `:xliff:` from
   `Resources/ja.lproj`: a quick way to spot a literal left in a form.
-* **Per-language runtime captures** are the recommended visual check and
-  need no one at the screen: full 4D (tool4d cannot show forms) with
+* **Per-language runtime captures** can check visual fit with full 4D
+  (tool4d cannot show forms). When a live capture is authorized, use
   `4dcli`'s `dialog_screenshot_with_data`, which sets the UI language
   before opening the form, or the real-window capture in its
-  `references/shared-desktop.md` for review images. Capture each form in
-  each language: Japanese is wider at the same font size, and two
+  [shared-desktop reference](../4dcli/references/shared-desktop.md) for
+  review images. Follow its watched shared-desktop safeguards and use
+  private, non-colliding outputs. Capture relevant forms and languages:
+  Japanese can be wider at the same font size, and two
   truncations in one demo (a tile subtitle, list box names) showed only in
   `ja` runtime captures. Static previews do not show strings built in
   code. Without 4D, ask the user to check label fit.
@@ -440,9 +485,9 @@ invalid JSON. Run `jq empty` on every touched form, then validate with
 - [ ] ID-based entries directly under `<body>`, not in form groups
 - [ ] No `Common*` ID redefined; none used where the language is switched at runtime
 - [ ] Multi-line strings keep CR line breaks (`&#13;`)
-- [ ] IDs match `^[A-Za-z][A-Za-z0-9_]*$`
+- [ ] New IDs follow the project's naming convention; existing IDs are not renamed without an approved migration
 - [ ] `xliff_check.py` reports no `MISSING` / `PARTIAL`; `UNUSED` reviewed
-- [ ] No user-visible text left in the data file or in served HTML (`references/data-text-migration.md`, `references/web-pages.md`)
+- [ ] Reviewed application UI text stored in data files and served HTML; preserved intended user data and documented any remaining localization gaps (`references/data-text-migration.md`, `references/web-pages.md`)
 - [ ] Stored enumerations displayed through labels, never the stored key
 - [ ] Every form captured at runtime in every language; no truncation
 - [ ] Property-name terms match the installed 4D app's `Resources/<lang>.lproj/PropertiesList*.xlf` (JA: `縦揃え`/`横揃え`, not `垂直揃え`/`水平揃え`)

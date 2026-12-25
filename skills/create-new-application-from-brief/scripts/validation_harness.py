@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
@@ -38,8 +39,10 @@ def safe_name(value: str, index: int) -> str:
 def gate_log_name(out: Path, name: str, index: int) -> Path:
     base = safe_name(name, index)
     candidate = out / f"{base}.log"
-    if candidate.exists():
-        candidate = out / f"{base}-{index}.log"
+    suffix = 1
+    while candidate.exists() or candidate.is_symlink():
+        candidate = out / f"{base}-{suffix}.log"
+        suffix += 1
     return candidate
 
 
@@ -50,34 +53,47 @@ def parse_expect_exit(gate: dict[str, Any], index: int) -> int:
     return value
 
 
+def validate_gate(gate: Any, index: int, default_timeout: int) -> None:
+    if not isinstance(gate, dict):
+        error(f"gate {index}: expected an object")
+    command = gate.get("cmd")
+    if (not isinstance(command, (str, list)) or not command
+            or isinstance(command, str) and not command.strip()
+            or isinstance(command, list) and any(not isinstance(arg, str) for arg in command)):
+        error(f"gate {index}: cmd must be a non-empty string or array of strings")
+
+    parse_expect_exit(gate, index)
+    expect_stdout = gate.get("expect_stdout")
+    if expect_stdout is not None and not isinstance(expect_stdout, str):
+        error(f"gate {index}: expect_stdout must be a regular expression string")
+    if expect_stdout is not None:
+        try:
+            re.compile(expect_stdout)
+        except re.error as exc:
+            error(f"gate {index}: expect_stdout is not a valid regular expression: {exc}")
+
+    timeout = gate.get("timeout", default_timeout)
+    if (not isinstance(timeout, (int, float)) or isinstance(timeout, bool)
+            or not math.isfinite(timeout) or timeout <= 0):
+        error(f"gate {index}: timeout must be a positive number of seconds")
+
+    cwd = gate.get("cwd")
+    if cwd is not None and not isinstance(cwd, str):
+        error(f"gate {index}: cwd must be a path string")
+
+
 def run_gate(
     gate: dict[str, Any],
     index: int,
     out: Path,
     default_timeout: int,
 ) -> dict[str, Any]:
-    if not isinstance(gate, dict):
-        error(f"gate {index}: expected an object")
-
     name = str(gate.get("name") or f"gate-{index}")
-    command = gate.get("cmd")
-    if not command:
-        error(f"gate {index}: cmd is required")
-    if not isinstance(command, (str, list)) or (isinstance(command, list) and not command):
-        error(f"gate {index}: cmd must be a non-empty string or array")
-
+    command = gate["cmd"]
     expected_exit = parse_expect_exit(gate, index)
     expect_stdout = gate.get("expect_stdout")
-    if expect_stdout is not None and not isinstance(expect_stdout, str):
-        error(f"gate {index}: expect_stdout must be a regular expression string")
-
     timeout = gate.get("timeout", default_timeout)
-    if not isinstance(timeout, (int, float)) or isinstance(timeout, bool) or timeout <= 0:
-        error(f"gate {index}: timeout must be a positive number of seconds")
-
     cwd = gate.get("cwd")
-    if cwd is not None and not isinstance(cwd, str):
-        error(f"gate {index}: cwd must be a path string")
 
     started = time.monotonic()
     record: dict[str, Any] = {
@@ -96,6 +112,7 @@ def run_gate(
             shell=isinstance(command, str),
             capture_output=True,
             text=True,
+            errors="replace",
             timeout=timeout,
         )
         stdout = result.stdout or ""
@@ -130,10 +147,7 @@ def run_gate(
     exit_ok = result is not None and result.returncode == expected_exit
     stdout_ok = True
     if expect_stdout is not None:
-        try:
-            stdout_ok = re.search(expect_stdout, output, flags=re.S) is not None
-        except re.error as exc:
-            error(f"gate {index}: expect_stdout is not a valid regular expression: {exc}")
+        stdout_ok = re.search(expect_stdout, output, flags=re.S) is not None
 
     passed = exit_ok and stdout_ok
     reasons = []
@@ -153,17 +167,20 @@ def run_gate(
     )
 
     log_path = gate_log_name(out, name, index)
-    log_path.write_text(
-        f"name: {name}\n"
-        f"command: {command!r}\n"
-        f"cwd: {record['cwd']}\n"
-        f"exit: {record['exit_code']}\n"
-        f"duration_ms: {record['duration_ms']}\n"
-        f"passed: {passed}\n"
-        f"reason: {record['failure_reason']}\n\n"
-        f"{output}",
-        encoding="utf-8",
-    )
+    try:
+        with log_path.open("x", encoding="utf-8") as log:
+            log.write(
+                f"name: {name}\n"
+                f"command: {command!r}\n"
+                f"cwd: {record['cwd']}\n"
+                f"exit: {record['exit_code']}\n"
+                f"duration_ms: {record['duration_ms']}\n"
+                f"passed: {passed}\n"
+                f"reason: {record['failure_reason']}\n\n"
+                f"{output}"
+            )
+    except OSError as exc:
+        error(f"cannot create log {log_path}: {exc}")
     record["log"] = str(log_path)
     record.pop("stdout", None)
     record.pop("stderr", None)
@@ -203,9 +220,14 @@ def main(argv: list[str] | None = None) -> int:
     gates = spec.get("gates") if isinstance(spec, dict) else None
     if not isinstance(gates, list) or not gates:
         error("spec must contain a non-empty 'gates' array")
+    for index, gate in enumerate(gates, 1):
+        validate_gate(gate, index, args.default_timeout)
 
     out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
+    try:
+        out.mkdir(parents=True, exist_ok=False)
+    except OSError as exc:
+        error(f"cannot create fresh output directory {out}: {exc}")
     records = []
     stopped_early = False
     for index, gate in enumerate(gates, 1):
@@ -223,7 +245,11 @@ def main(argv: list[str] | None = None) -> int:
         "gates": records,
     }
     report_path = out / "validation-report.json"
-    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    try:
+        with report_path.open("x", encoding="utf-8") as report_file:
+            report_file.write(json.dumps(report, indent=2) + "\n")
+    except OSError as exc:
+        error(f"cannot create report {report_path}: {exc}")
     print(f"report: {report_path}")
     return 0 if report["all_declared_gates_passed"] else 1
 

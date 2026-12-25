@@ -5,28 +5,30 @@ Also: https://developer.4d.com/docs/Menus/bars
 
 A common legacy pattern creates a project method (e.g. `m_Quit`) that wraps a
 single built-in command (e.g. `QUIT 4D`) and assigns it to a menu item with
-the `"method"` property. Replace it with a standard `"action"`.
+the `"method"` property. A standard `"action"` can replace the wrapper when
+its behavior and every use have been reviewed.
 
-## Why the wrapper is wrong
+## Tradeoffs of a simple wrapper
 
-1. **Unnecessary indirection.** A one-line wrapper method serves no purpose.
+1. **Indirection.** A one-line wrapper may be unnecessary when it has no other
+   callers or intended behavior.
 2. **Bypasses platform integration.** Standard actions integrate with native
    behaviour. On macOS the Quit item is moved to the application menu per the
    Human Interface Guidelines; a method-based item loses this.
-3. **No automatic enable/disable.** 4D enables/disables standard actions by
-   context. A method-based item is always enabled.
+3. **No automatic standard-action enable/disable.** 4D enables and disables
+   standard actions by context; a method-only item needs separate state management.
 4. **Pollutes the method namespace** and the Run > Method... dialog.
 
 ## The fix
 
-1. Replace `"method"` with `"action"` on the menu item, using the matching
-   standard action string.
-2. Delete the wrapper `.4dm` file.
-3. Remove every remaining reference to the deleted method, including its
-   entry in `Project/Sources/folders.json` (grep the whole project for the
-   name).
-4. Preserve all other properties (`"title"`, `"shortcutAccel"`,
-   `"shortcutKey"`, ...).
+1. Check the wrapper's behavior and all callers, including dynamic or external
+   uses that text search cannot prove absent. Preserve the method if uncertain
+   or if any caller still needs it.
+2. With the change authorized, replace `"method"` with the matching standard
+   `"action"` on the intended menu item; preserve other properties
+   (`"title"`, `"shortcutAccel"`, `"shortcutKey"`, ...).
+3. Only with separate approval for removal and after confirming no remaining
+   uses, remove the wrapper `.4dm` file and its `folders.json` entry.
 
 Before:
 
@@ -34,7 +36,7 @@ Before:
 { "title": ":xliff:CommonMenuItemQuit", "method": "m_Quit", "shortcutAccel": true, "shortcutKey": "Q" }
 ```
 
-After (and `m_Quit.4dm` deleted):
+After (the wrapper is removed only if separately approved and unused):
 
 ```json
 { "title": ":xliff:CommonMenuItemQuit", "action": "quit", "shortcutAccel": true, "shortcutKey": "Q" }
@@ -58,7 +60,7 @@ Full list: https://developer.4d.com/docs/Desktop/standard-actions
 
 | Use case | Approach |
 |---|---|
-| Item performs a single built-in operation | `"action"`; delete the wrapper method |
+| Item performs a single built-in operation | `"action"`; retain the wrapper if still used or removal is not approved |
 | Item performs project-specific logic | `"method"` |
 | Item needs standard enable/disable **and** custom code | both `"action"` and `"method"` |
 
@@ -130,9 +132,9 @@ Three things that make a correctly associated bar look broken (measured on
 
 1. Scan `menus.json` for items with a `"method"` property.
 2. Read each referenced `Project/Sources/Methods/{name}.4dm`.
-3. Body is a single command matching a standard action → replace with
-   `"action"`, delete the `.4dm`, remove the name from `folders.json` and any
-   other reference.
+3. Body is a single command matching a standard action → review all uses and
+   behavioral equivalence before an authorized replacement. Remove the
+   wrapper and its `folders.json` entry only if unused and separately approved.
 4. Body has custom logic → keep `"method"`; optionally add `"action"` for
    enable/disable management.
 
@@ -142,22 +144,17 @@ Three things that make a correctly associated bar look broken (measured on
 observed for `Project/Sources/tips.json`. A scripted rewrite that parses with
 a BOM-tolerant reader and writes back with plain `json.dumps` silently drops
 the BOM. 4D still reads the file, but the byte-level change is unreviewed and
-other tooling may not be BOM-tolerant. After rewriting a 4D-written JSON file,
-restore the BOM it had:
-
-```sh
-printf '\xef\xbb\xbf' | cat - menus.json > tmp && mv tmp menus.json
-```
-
-Check the original file's first bytes before the rewrite and reproduce them
-afterwards.
+other tooling may not be BOM-tolerant. Check the original file's first bytes
+before an authorized rewrite and preserve its BOM state. Use a fresh private
+temporary path and do not replace the original without the required approval
+and a recoverable backup.
 
 ## Checklist
 
 - [ ] Every `"method"` item in `menus.json` audited
 - [ ] Single-command wrappers replaced with `"action"`
-- [ ] Wrapper `.4dm` files deleted
-- [ ] Deleted method names appear nowhere in the project, including `folders.json`
+- [ ] Wrappers retained where still used or removal was not approved
+- [ ] Approved removals checked for remaining uses, including `folders.json`
 - [ ] Remaining `"method"` references point to methods with real logic
 - [ ] All other item properties (title, shortcuts) preserved
 - [ ] Menu methods that remain stay **visible** (see the `4dmethods` skill)

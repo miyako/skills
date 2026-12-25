@@ -39,11 +39,11 @@ A relative, same-origin request (e.g. `fetch('/<endpoint>')`) avoids a
 second origin and unnecessary CORS configuration; it is not proof that
 the endpoint is authorized or safe to expose.
 
-If SSL is disabled or CORS is permissive, treat the demo as trusted-local-
-network software only, document that limitation in its README, and do not
-present it as safe for untrusted or public networks. Prefer enabling
-transport security and narrowing allowed origins before broadening
-distribution.
+If SSL is disabled or CORS is permissive, do not assume a local network is
+trusted or present the demo as safe for untrusted or public networks.
+Prefer loopback-only exposure where suitable, document the limitation in
+its README, and enable transport security and narrow allowed origins before
+broadening distribution. CORS is not authentication or authorization.
 
 ## Verification and evidence limits
 

@@ -71,11 +71,11 @@ Project/
 
 ## Minimal Form JSON
 
-Every form must have:
+The recommended new-form skeleton includes:
 
 - `$4d` metadata (`version`, `kind`)
 - Window sizing properties
-- At least one event in the `events` array (typically `onLoad`)
+- The events needed by the form and its methods (typically `onLoad`)
 - A `destination` value
 - A `pages` array with at least 2 entries (page 0 and page 1)
 
@@ -101,7 +101,7 @@ The JSON to start from is the "Starting Skeleton" in
 - **`detailScreen`**: a detail form for screen display (used for both project forms and table input forms).
 - **`listScreen`**: a list form for screen display (used for table output forms). Includes markers (`markerHeader`, `markerBody`) to define header/body row heights.
 - **`detailPrinter`** / **`listPrinter`**: printer forms (table input/output forms used for printing). `"print"` is not a valid `destination` value (schema error).
-- **`colorScheme`**: set `"light"` (or `"dark"`) to pin the form; the default follows the OS, so on a dark-mode desktop a form whose static objects keep fixed light colours renders with a dark list box / mixed theme that looks broken. Pinning one value on every form of a demo keeps captures and screenshots consistent.
+- **`colorScheme`**: `"light"` or `"dark"` pins the form; the default follows the OS. Hardcoded light colours can clash with dark-mode controls. Choose an appearance appropriate to the design; do not change an existing form solely to standardize a capture.
 
 ### Markers (print areas)
 
@@ -114,7 +114,12 @@ The `pages` array defines logical rendering layers.
 - **Index 0 = Page 0**: objects here are **always visible** regardless of which page is displayed.
 - **Index 1+ = Pages 1, 2, ...**: only the active page's objects are rendered.
 
-Each page contains an `objects` map (keyed by object name) and an optional `entryOrder` array.
+An object-valued page contains an `objects` map (keyed by object name) and
+an optional `entryOrder` array. The bundled schema also permits `null` page
+entries; the [4D form documentation](https://developer.4d.com/docs/FormEditor/forms)
+shows `null` for an empty page 0. An isolated `FORM LOAD` on tool4d 21 R5
+build 100233 loaded a synthetic form with `null` page 0 and found an object
+on page 1; this did not exercise a GUI.
 
 ```json
 "pages": [
@@ -351,22 +356,25 @@ appearance 4D uses to style the form's native widgets and default text colours.
 When the property is absent, the form follows the **system** appearance. A form
 that hardcodes light fills (`#FFFFFF`, `#F5F5F7`, a coloured header band) but
 leaves `colorScheme` unset therefore breaks on a dark-mode desktop: buttons,
-dropdowns and uncoloured text render with dark-appearance defaults (white text,
+dropdowns and uncoloured text can render with dark-appearance defaults (white text,
 dark control fills) on top of the hardcoded light fills — white text on a white
 background, with no error anywhere.
 
 4D 21.2 LTS honours the property: with `"colorScheme": "light"` the same form
-renders dark-on-light under a dark system. Pin it on every form of a
-light-only design (verified by runtime captures and pixel histograms of the
-header band: with the pin the band region contains no dark text pixels).
+renders dark-on-light under a dark system. Pinning can be appropriate for a
+deliberately light-only design (verified by runtime captures and pixel
+histograms of the header band: with the pin the band region contains no dark
+text pixels). Preserve an existing design's intended appearance unless a
+change is authorized.
 Designs that want both appearances need per-theme colours instead — see
 `skills/4dcss` (`prefers-color-scheme`, `automatic` values).
 
 ## CSS Stylesheets
 
 Form objects can take their appearance from stylesheets via the `class`
-property. Stylesheet files, 4D CSS syntax, specificity (a property in the
-form JSON beats CSS), dark mode and the `form-theme` media queries
+property. Stylesheet files, 4D CSS syntax, specificity (ordinary form JSON
+properties take precedence, with documented `!important` exceptions), dark
+mode and the `form-theme` media queries
 (Fluent UI, Liquid Glass) are owned by the `4dcss` skill
 (`skills/4dcss/SKILL.md`).
 
@@ -387,8 +395,9 @@ resolved at runtime, not real POSIX paths:
 | `/RESOURCES` | Current project resources folder |
 | `/SOURCES` | Project sources folder |
 
-They provide OS independence (no hardcoded platform paths) and security
-(sandboxed -- code cannot reach above the filesystem root).
+They provide OS-independent path aliases; traversal through an alias is
+limited to its filesystem root. This does not sandbox the application:
+other APIs or paths may access files outside that alias.
 
 Form properties take the filesystem pathname directly, so `/RESOURCES/...`
 is normally all a form needs. Converting one to a native OS path in 4D code
@@ -406,7 +415,10 @@ It is recommended to use **form local variables** (dynamic variables) rather tha
 
 Reference: https://developer.4d.com/docs/FormObjects/propertiesObject#dynamic-variables
 
-Use `OBJECT Get pointer` to dereference the dynamic variable data source of a form object.
+Use `OBJECT Get pointer` for supported variable or field data sources; it
+does not provide a pointer to every expression such as `Form.xxx`. For
+expression-backed values, see the alternatives in
+`references/objects/input-interaction.md`.
 
 Reference: https://developer.4d.com/docs/commands/object-get-pointer
 
@@ -529,9 +541,9 @@ equivalents). `DIALOG(form; data; *)` with no window opened raises error
 With **another** window already open (a main form calling a modal child),
 `DIALOG` may instead open a new window at 4D's default 600x478 size, titled
 `アプリケーション`, and ignore the child form's dimensions. Always pair the
-child `DIALOG` with its own `Open form window` + `SET WINDOW RECT` (and
-`SET WINDOW TITLE` when the title matters) before `DIALOG`, then
-`CLOSE WINDOW`. Measured on 21.2 LTS (100695) on macOS. Stacking modals and
+child `DIALOG` with its own `Open form window`; set the rectangle and title
+explicitly when the task needs them, then close the owned window as appropriate.
+Measured on 21.2 LTS (100695) on macOS. Stacking modals and
 the `*` flag of `Open form window`: `../SKILL.md`, "One modal window at a
 time".
 
@@ -587,17 +599,17 @@ Without the `"method"` property, the `.4dm` file is orphaned and never invoked.
 Similarly, without `"events"`, the method won't receive any events even if wired.
 A form missing `"events"` **renders perfectly** -- the button looks and
 positions exactly like a wired one, `FORM SCREENSHOT` and `fourdform`
-captures are identical, and no error is reported anywhere. The only
-detection is dispatch: click the object (synthetic CGEvent per
-`skills/4dcli/SKILL.md`, "Driving a GUI Form with Synthetic Clicks") or call
-the handler path it would run. Generators that emit form JSON must write
-`"events"` on every interactive object, not just `"method"`.
+captures can look identical, and no error may be reported. Check the binding
+and event configuration statically, then exercise the actual click when
+authorized. Calling the handler path separately checks its behavior but does
+not prove event dispatch. Generators that bind object methods must include
+the `"events"` those methods need, not just `"method"`.
 
-When editing a `.4DForm` with Python's `json` module, round-trip faithfully:
-`json.dump(data, fh, ensure_ascii=False, indent="\t")` and preserve the file's
-original trailing-newline state. `json.dump`'s default 2-space indent rewrites
-every line of the file -- the diff becomes unreadable and 4D re-serializes the
-whole form with tabs the next time it saves it.
+When editing a `.4DForm` with Python's `json` module, check the original
+encoding, indentation, line endings and trailing-newline state and review the
+resulting diff. `json.dump(data, fh, ensure_ascii=False, indent="\t")` can
+match tab-indented files, but it does not guarantee byte-identical
+round-tripping; default 2-space indentation can rewrite every line.
 
 ## Project Compatibility Version
 
@@ -649,11 +661,14 @@ These interact with form objects: when a focusable object (checkbox, input, etc.
 consequences for buttons whose enabled state follows the list selection
 (e.g. a PDF export button that needs a selected row):
 
-1. Subscribe **both** `onSelectionChange` and `onClick` and run the same
-   toggle in both branches (`(FORM Event.code=On Selection Change) | (FORM
-   Event.code=On Clicked)`). On Clicked is the safer trigger: the
-   `currentItemSource` binding is applied as part of processing the click,
-   before the object method runs.
+1. For the observed binding-timing issue, subscribe to `onSelectionChange`
+   and, if needed, `onClick`, and run the same idempotent enabled-state
+   update in both branches (`(FORM Event.code=On Selection Change) | (FORM
+   Event.code=On Clicked)`). Check the binding and event sequence on the
+   target runtime; do not make a click perform non-idempotent work twice.
+   Earlier guidance described `currentItemSource` as applied before the
+   `On Clicked` object method; that timing is not established here as a
+   general contract.
 2. **Programmatic list reloads are event-silent too.** After
    `LoadXxx(...)` replaces the collection behind the list box, the selection
    resets without any event, so the buttons would stay enabled with a Null

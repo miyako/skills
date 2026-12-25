@@ -53,6 +53,6 @@ A rectangle is a static (non-interactive) decorative object. It has no events, n
   window background shows through) while the same JSON renders correctly in
   the static `fourdform` preview -- measured on 21.2 LTS (100695) with a
   dark-mode window: `#FFFFFF` painted nothing, `#FEFEFE` and `#FF0000` on
-  the same form painted normally. Prefer an off-white such as `#FEFEFE` for
-  card/board backgrounds, and verify with a runtime capture, not the static
-  preview
+  the same form painted normally. In that case off-white such as `#FEFEFE`
+  was a possible workaround; verify the intended color and contrast in
+  the target runtime rather than assuming this occurs in every build.

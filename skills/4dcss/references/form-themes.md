@@ -104,35 +104,39 @@ defaults or 4D-specified thresholds.
 }
 ```
 
-### Audit All Buttons and Dropdowns
+### Audit Buttons and Dropdowns in Scope
 
-Control height is a project-wide concern, not a single-form concern. Before
-declaring this migration done, enumerate every button **and** every
-dropdown in **every** `form.4DForm` file in the project -- not just the
-form you happen to be looking at, and not just the first control you
-notice.
+Shared rules can affect controls beyond the requested edit scope. Enumerate
+buttons and dropdowns across affected forms before changing a shared rule;
+for a project-wide migration, inspect every form. Do not edit out-of-scope
+controls without authorization.
 
 ```
 grep -rn '"type": "button"\|"type": "dropdown"' Project/Sources/Forms/ Project/Sources/TableForms/
 ```
 
-For each button, check the enclosing object for a `height` (or `bottom`)
-property and a `class` property. A button is only "done" once **both**:
+This grep is a preliminary search and can miss differently formatted JSON.
+Parse the forms structurally for a complete inventory. For each button selected
+for CSS-controlled height, check its `height` (or `bottom`) and `class`:
 
 1. `height`/`bottom` has been removed, and
 2. `"class": "default"` (or the appropriate class) has been added.
 
-**Exclude from the height audit** buttons with `"style": "custom"` (no
-native chrome, so native-theme sizing guidance does not apply: coloured
-tiles, toolbar icons) and `"display": false` hit areas laid over another object.
-Listing them produces false positives. A custom button that paints
+This is a CSS-driven sizing pattern, not a requirement to remove geometry
+or assign a class to every button. Preserve existing layout when it is not
+part of the approved change and verify geometry in the target runtime.
+Treat `"style": "custom"` buttons (coloured tiles or toolbar icons) and
+`"display": false` hit areas laid over another object separately from
+native-theme height recommendations. A custom button that paints
 nothing or a grey pill under Liquid Glass is missing
 `"borderStyle": "custom"` (`skills/4dform/references/objects/button.md`,
 "Coloured buttons").
 
 ### Critical: CSS Specificity vs Form JSON
 
-A property in the `.4DForm` JSON beats CSS ("Specificity" in `../SKILL.md`). For CSS-driven sizing to work:
+A property in the `.4DForm` JSON beats a normal CSS declaration; `!important`
+can override it ("Specificity" in `../SKILL.md`). For CSS-driven sizing without
+that override:
 
 1. **Remove** the `height` property from the button definition in `form.4DForm`
 2. **Remove** the `bottom` property if present (it implicitly constrains height)
@@ -262,7 +266,12 @@ runtime.
 `FORM theme` returns an empty string when there is no current form. Call
 it in a form context or through an appropriate form callback.
 
-Code that resizes controls must re-apply the same minimums after a theme switch. `OBJECT GET BEST SIZE` on an input under the System theme returned ~18px, shorter than the text line; clamp it (`$height:=($best<28) ? 28 : $best`).
+Code that resizes controls may need to re-apply its chosen sizes after a
+theme switch. In one observation, `OBJECT GET BEST SIZE` on a System-theme
+input returned ~18px, shorter than the text line; the example clamp
+`$height:=($best<28) ? 28 : $best` was one workaround. Neither value is a
+universal threshold: choose and validate sizes for the target controls,
+versions and themes.
 
 ```4d
 If (FORM theme="LiquidGlass")
@@ -282,7 +291,9 @@ End if
 "class": "default"
 ```
 
-**Why:** The JSON property overrides CSS. The button will remain 20px regardless of your CSS rules.
+**Why:** The JSON property overrides normal CSS. An `!important` declaration
+can override it, but prefer removing the JSON property for an approved
+CSS-managed height.
 
 ### ❌ Using `!important` to override form JSON heights
 
@@ -315,16 +326,21 @@ button.default {
 Use media queries where appropriate, then verify every supported
 platform/theme.
 
-### ❌ Putting macOS-specific rules in `styleSheets.css`
+### Organizing platform-specific rules
 
 ```css
-/* In styleSheets.css — WRONG */
+/* In styleSheets.css */
 @media (form-theme: liquid-glass) {
     button.default { height: 27px; }
 }
 ```
 
-**Why:** `liquid-glass` and `mac-classic` are macOS-only themes. Place them in `styleSheets_mac.css`. Similarly, `fluent-ui` and `win-classic` rules belong in `styleSheets_windows.css`. Cross-platform rules (e.g., `prefers-color-scheme`) belong in `styleSheets.css`.
+`liquid-glass` and `mac-classic` are macOS-only themes; `fluent-ui` and
+`win-classic` are Windows themes. The shared `styleSheets.css` can contain
+theme media queries, as shown in the 4D stylesheet reference. Putting
+platform-specific rules in `styleSheets_mac.css` or
+`styleSheets_windows.css` is an organization convention, not a syntax
+requirement. Check load order and shared-rule effects whichever layout is used.
 
 ### ❌ Inconsistent button heights in a button group
 
@@ -333,7 +349,9 @@ platform/theme.
 "BtnCancel": { "type": "button", "height": 26 }
 ```
 
-**Why:** A one-pixel difference causes one button to render rounded and the other square under Liquid Glass. Always use the same class and let CSS set a consistent height.
+**Why:** In the observed case a one-pixel difference caused one button to
+render rounded and the other square under Liquid Glass. Where consistent
+sizing is intended, a shared class can help; verify the target theme.
 
 ### ❌ Forgetting the `class` property on buttons
 
@@ -341,11 +359,9 @@ Creating a CSS rule for `button.default` but not adding `"class": "default"` to 
 
 ### ❌ Migrating only the first form/button you find
 
-**Why:** Fixing one button and checking that no other object uses the class
-*yet* leaves every other button (and dropdown) on every other form
-unmigrated. Always grep `Project/Sources/Forms/` and
-`Project/Sources/TableForms/` project-wide -- see
-[Audit All Buttons and Dropdowns](#audit-all-buttons-and-dropdowns) above.
+**Why:** Fixing one button does not complete a project-wide migration. Inventory the
+affected forms structurally, and account for controls not covered by the
+authorized change -- see [Audit Buttons and Dropdowns in Scope](#audit-buttons-and-dropdowns-in-scope).
 
 ## Disabling Liquid Glass (Merged Applications Only)
 
@@ -363,19 +379,15 @@ This retains the classic visual style while you adapt interfaces. This key has *
 
 When adapting a 4D project for Liquid Glass:
 
-- [ ] Ran `grep -rn '"type": "button"\|"type": "dropdown"' Project/Sources/Forms/ Project/Sources/TableForms/` and accounted for **every** result across **every** form — not just the form initially in scope
+- [ ] Inventoried buttons and dropdowns in affected forms; accounted for the authorized scope and any shared-rule impact
 - [ ] `styleSheets_mac.css` exists in `Project/Sources/`
 - [ ] Theme-specific rules use documented 4D property names and selectors
 - [ ] Theme-specific sizing has been visually checked in the target runtime
 - [ ] `style: custom` buttons and `display: false` hit areas left out of the height audit; coloured custom buttons carry `borderStyle: custom`
-- [ ] All target buttons in `form.4DForm` have `"class"` assigned (e.g., `"default"`)
-- [ ] `height` property removed from target buttons in `form.4DForm`
-- [ ] `bottom` property removed from target buttons in `form.4DForm` (if present)
-- [ ] Only `top`, `left`, `width` (or `right`) remain as positioning properties
-- [ ] All buttons in a visual group use the same class for consistent rendering
+- [ ] For approved CSS-managed heights, target buttons have an appropriate class and conflicting `height`/`bottom` removed; other geometry is preserved
+- [ ] Buttons intended to match have consistent rendering
 - [ ] Dropdown sizing has been visually checked in the target runtime
 - [ ] No `!important` used to override JSON-defined heights (remove from JSON instead)
 - [ ] Radio buttons and checkboxes reviewed for spacing under Liquid Glass
 - [ ] Combo boxes reviewed for background transparency under Liquid Glass
-- [ ] macOS-specific rules are in `styleSheets_mac.css`, not `styleSheets.css`
-- [ ] Windows-specific rules (if any) are in `styleSheets_windows.css`
+- [ ] Platform-specific rules have the intended scope and load order

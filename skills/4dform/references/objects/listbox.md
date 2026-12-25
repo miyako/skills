@@ -14,16 +14,19 @@ References:
 - Resizing options: https://developer.4d.com/docs/FormObjects/propertiesResizingOptions
 - `LISTBOX SET PROPERTY`: https://developer.4d.com/docs/commands/listbox-set-property
 
-This file covers the two display defaults that apply to **every** list box
-written or audited with this skillset. Colours (`alternateFill`, odd-row
+This file covers preferred display settings for list boxes written with this
+skillset, subject to the documented exception and the task's design
+requirements. Preserve intentional existing settings unless the user
+authorizes changing them. Colours (`alternateFill`, odd-row
 fill, meta-source colours) are in `skills/4dcss/references/dark-mode.md`.
 
 | Where | Property | Value |
 |---|---|---|
-| every column (`columns[]`) and every footer | `truncateMode` | `"none"` |
-| the list box object itself | `resizingMode` | `"legacy"` |
+| each column (`columns[]`) and footer, unless intentionally excepted | `truncateMode` | `"none"` |
+| the list box object itself, unless intentionally excepted | `resizingMode` | `"legacy"` |
 
-Set both explicitly; do not rely on defaults.
+Set both explicitly for new designs when applicable; do not silently replace
+existing settings or documented exceptions.
 
 ## Structure
 
@@ -128,7 +131,7 @@ the only tab stop and the arrow keys drove row selection.
 | `currentItemSource` | Collection / entity-selection list boxes: expression receiving the clicked element, e.g. `"Form.selected"`. `currentItemPositionSource` receives its position, `selectedItemsSource` all selected elements. Programmatic selection is **not** a substitute for a click when testing: `LISTBOX SELECT ROW(*; "lb"; 3; lk replace selection)` from a `CALL FORM` handler left `Form.selected` unchanged and never fired the object method's `On Selection Change` (a `LOG EVENT` at the top of the method logged nothing), so a "select a row, read the detail pane" handler cannot be covered by headless `test_all`-style assertions as written. Pattern that is testable: keep the object method to one line calling a project method, and resolve the record by ID instead of trusting what `currentItemSource` handed over (`ds.Records.get(Num(String($form.selectedItem.ID)))`); a `tool4d` run can then call that project method with `Form.selectedItem:={ID: $id}`. Measured on 21.2 LTS (100695). |
 | Replacing the collection | Assigning a new collection to the `dataSource` (`Form.rows:=...`) resets the position bound to `currentItemPositionSource` to 0 and drops the highlight, even though your own code just selected a row and a detail pane still shows it. A button that reads `Form.selectedPos` then reports "no selection". Keep the selected element in a property of its own and fall back to it, and re-select with `LISTBOX SELECT ROW(*; "lb"; $pos; lk replace selection)` from code that runs in the form's process (a `CALL FORM` handler); it needs a form window, so guard the call when the same code also runs before the dialog opens. Seen on 21.2 LTS (100695) by clicking the live form; a headless `tool4d` run cannot show it. |
 | `verticalAlign` | Default `automatic` aligns text to the **bottom** of the row; set `"middle"` explicitly (`skills/4dcss/SKILL.md`, "Limits"). |
-| `events` | React to a selection with `onSelectionChange` (`On Selection Change`), not `onClick`. A click on a row also fires `onSelectionChange`, and so do the arrow keys, Page Up/Down and Home/End; `onClick` alone leaves keyboard users with a stale detail pane. Dispatch it in its own `FORM Event.code=On Selection Change` branch, not inside `On Clicked`, so a click does not run the handler twice. |
+| `events` | Handle `onSelectionChange` (`On Selection Change`); `onClick` alone leaves keyboard users with a stale detail pane. A click on a row also fires `onSelectionChange`, as do the arrow keys, Page Up/Down and Home/End. If the target runtime requires an additional `onClick` check for binding timing, as discussed in `references/form-concepts.md`, make any shared update idempotent so a click cannot repeat a side effect. Verify the actual event sequence. |
 | `dragging` / `dropping` / `events` | For custom drag-and-drop between collection list boxes set `"dragging": "custom"`, `"dropping": "custom"` and add `onBeginDragOver`, `onDragOver`, `onDrop` to `events`. Carry the dragged element's id on the pasteboard (`SET TEXT TO PASTEBOARD` in `On Begin Drag Over`; `GET TEXT FROM PASTEBOARD` in `On Drag Over` / `On Drop`), accept or reject by returning `0` / `-1`, and route the drop by `FORM Event.objectName`. `On Drop` fires only after `On Drag Over` accepts; see `objects/input-interaction.md` "Drag and Drop" for the pasteboard/return protocol. |
 | `metaSource` / `hideSystemHighlight` | Follow the documented Meta Info Expression and selection properties for the list-box type and 4D version in use. The behavior of expressions, returned values, and selection styling must be verified in the target runtime. See 4D's [`This` command documentation](https://developer.4d.com/docs/21/commands/this) for its documented list-box context. |
 | `enterable` (columns) | Columns are **enterable by default** (official docs, properties_Entry) -- including collection and entity-selection list boxes. In a display grid whose cells show computed properties of detached row objects (`This.label`, per-cell `rowFillSource` slots), an edit writes into the in-memory row only: never saved, silently discarded by the next rebuild, and a double-click starts cell editing instead of firing the `On Double Clicked` flow. Set `"enterable": false` on every display-only column; `On Double Clicked` still fires on non-enterable columns (properties_Entry). Measured on 21.2 LTS (100694). |
@@ -151,38 +154,56 @@ the only tab stop and the arrow keys drove row selection.
 1. Find every form: `Project/Sources/Forms/*/form.4DForm` and
    `Project/Sources/TableForms/*/*/form.4DForm`.
 2. In every page, find objects with `"type": "listbox"`.
-3. Set `resizingMode` on each list box, and `truncateMode` on each column
-   and each column footer.
+3. Review `resizingMode` on each list box and `truncateMode` on each column
+   and footer against the intended design. Propose changes individually;
+   preserve intentional exceptions.
 
-Scripted fix (stdlib Python; preserves tab indentation used by 4D):
+Read-only candidate scan (stdlib Python; reports differences without editing
+the form or assuming that a candidate is incorrect):
 
 ```python
 import json, pathlib
 
-def fix_listboxes(form_path):
+def review_listboxes(form_path):
     path = pathlib.Path(form_path)
-    data = json.loads(path.read_text(encoding="utf-8"))
-    changed = 0
-    for page in data.get("pages") or []:
-        if not isinstance(page, dict):
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    candidates = []
+    pages = data.get("pages", [])
+    if not isinstance(pages, list):
+        raise ValueError(f"{path}: invalid pages")
+    for page_index, page in enumerate(pages):
+        if page is None:
             continue
-        for obj in (page.get("objects") or {}).values():
-            if not isinstance(obj, dict) or obj.get("type") != "listbox":
+        if not isinstance(page, dict):
+            raise ValueError(f"{path}: invalid page {page_index}")
+        objects = page.get("objects", {})
+        if not isinstance(objects, dict):
+            raise ValueError(f"{path}: invalid objects on page {page_index}")
+        for name, obj in objects.items():
+            if not isinstance(obj, dict):
+                raise ValueError(f"{path}: invalid object {name}")
+            if obj.get("type") != "listbox":
                 continue
             if obj.get("resizingMode") != "legacy":
-                obj["resizingMode"] = "legacy"; changed += 1
-            for col in obj.get("columns") or []:
-                for target in (col, col.get("footer")):
+                candidates.append((page_index, name, "resizingMode", obj.get("resizingMode"), "legacy"))
+            columns = obj.get("columns", [])
+            if not isinstance(columns, list):
+                raise ValueError(f"{path}: invalid columns in {name}")
+            for index, col in enumerate(columns):
+                if not isinstance(col, dict):
+                    raise ValueError(f"{path}: invalid column {index} in {name}")
+                if col.get("footer") is not None and not isinstance(col["footer"], dict):
+                    raise ValueError(f"{path}: invalid footer {index} in {name}")
+                for label, target in (("column", col), ("footer", col.get("footer"))):
                     if isinstance(target, dict) and target.get("truncateMode") != "none":
-                        target["truncateMode"] = "none"; changed += 1
-    if changed:
-        path.write_text(json.dumps(data, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
-    return changed
+                        candidates.append((page_index, name, f"{label}[{index}].truncateMode",
+                                           target.get("truncateMode"), "none"))
+    return candidates
 ```
 
-The script re-serialises the whole file. Review the diff: if it changes
-more than the added properties (line endings, number formatting, key
-spacing), make the edits by hand instead.
+Review each candidate against the task's design and make only authorized changes. Preserve
+unrelated formatting and intentional settings; a whole-file JSON reserialization
+may also change line endings, numeric formatting or spacing.
 
 Validate changed forms against the schema as described in
 `skills/4dform/SKILL.md`.
@@ -191,5 +212,5 @@ Validate changed forms against the schema as described in
 
 - [ ] Every form scanned, page 0 and numbered pages
 - [ ] Every list box has `"resizingMode": "legacy"` (or a documented reason for `"rightToLeft"`)
-- [ ] Every column and every footer has `"truncateMode": "none"`
+- [ ] Columns and footers use `"truncateMode": "none"` or a documented exception
 - [ ] Column `minWidth` values reviewed so content stays visible

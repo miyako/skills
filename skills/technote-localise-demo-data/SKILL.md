@@ -37,7 +37,9 @@ Ask the user, with choices, about:
 - the counts: keep the same number of records?
 - the fields: keep all the original fields and **add** `name<Tgt>` (e.g. `nameJa`)? Recommended: keep the format
   identical so the demo code keeps working.
-- where to keep the originals. Recommended: `data/<original>/` (or next to the new files), for reference.
+- where to keep the originals. Preserve an independently verified backup
+  outside disposable worktrees; a reference copy in `data/<original>/` can
+  also be useful if the repository permits it.
 
 ## 3. Fetch from Wikidata
 Use `tools/wikidata.py`:
@@ -74,7 +76,8 @@ Query tips:
 - Update the figure labels that show sample data, then `make review`.
 - Leave `src/en.md` with the original examples (it is the untouched reference).
 
-## 6. Verify and commit
+## 6. Verify and optionally commit
 - Grep `src/<tgt>.md` and `figures/*.<tgt>.txt` for the old place names and coordinates.
-- `make`, review, commit the data and the text separately with clear messages. **Checkpoint:** show the user the
-  new examples.
+- Inspect generated-output paths and preserve existing artifacts before
+  `make`; review and show the user the new examples. If commits are requested,
+  commit the data and text separately with clear messages.

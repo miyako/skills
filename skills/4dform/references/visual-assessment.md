@@ -19,10 +19,11 @@ needs runtime behavior or a 4D-produced capture, go directly to the
 appropriate 4D/tool4d workflow below instead.
 
 ```sh
+PREVIEW_DIR=$(mktemp -d "${TMPDIR:-/tmp}/4d-form-preview.XXXXXX") || exit 1
 tools/4dform/fourdform --help
 tools/4dform/fourdform --version
 tools/4dform/fourdform Project/Sources/Forms/Login/form.4DForm \
-  --output Login.png \
+  --output "$PREVIEW_DIR/Login.png" \
   --theme classic-light \
   --page 1 \
   --scale 2 \
@@ -35,10 +36,12 @@ license notice beside the executable and the Evergreen Microsoft Edge
 WebView2 Runtime installed:
 
 ```powershell
+$PreviewDir = Join-Path ([IO.Path]::GetTempPath()) ("4d-form-preview-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $PreviewDir -ErrorAction Stop | Out-Null
 & tools\4dform\fourdform.exe --help
 & tools\4dform\fourdform.exe --version
 & tools\4dform\fourdform.exe Project/Sources/Forms/Login/form.4DForm `
-  --output Login.png `
+  --output (Join-Path $PreviewDir "Login.png") `
   --theme fluent-light `
   --page 1 `
   --scale 2 `
@@ -66,7 +69,7 @@ Respect a forced form color scheme: an explicitly incompatible theme is
 an error, not a request to silently override the form.
 
 After a successful exit, check that the requested file exists and is
-recognized as PNG (for example, `file Login.png` on macOS, or a PNG-aware
+recognized as PNG (for example, `file "$PREVIEW_DIR/Login.png"` on macOS, or a PNG-aware
 image reader on Windows), then inspect the image. An HTML file or an
 unverified filename is not a PNG result.
 Rendering produces a static reference preview, not a native screenshot,
@@ -107,11 +110,12 @@ report that the second opinion could not be obtained.
 
 ### Headless Layout Check (no window)
 
-When no capture is possible -- `FORM SCREENSHOT` needs 4D 21 R3 or later, or
-the host is `tool4d` in CI -- a `--startup-method` run can still prove that
+When a capture is unavailable, a `--startup-method` run can still check that
 the `.4DForm` JSON and its object tree are loadable, and that the objects a
 form method dispatches on still exist. `FORM LOAD` parses the form and builds
-its objects; `FORM GET OBJECTS` then lists them:
+its objects; `FORM GET OBJECTS` then lists them. A compatible `tool4d` can
+also capture the static template in CI; see `4dcli` for build requirements
+and capture limitations.
 
 ```4d
 // run from a --startup-method method, with a local error handler installed
@@ -155,9 +159,11 @@ One runtime capture found two defects not caught by the other gates: a
 right-aligned count line wider
 than its field (its first characters clipped), and a computed list-box
 column raising `[54]` per row (the `never_null` trap in
-`skills/4dcatalog/SKILL.md`). To make it systematic, give every form an
-On Load that is a single project-method call and map form name → loader
-in one method, so the render harness runs exactly the same code:
+`skills/4dcatalog/SKILL.md`). Where the project already uses a single
+project-method loader, map form name → loader in the harness so it runs
+the same code. For a new design, an `On Load` wrapper that delegates to a
+project-method loader is one way to make that reuse possible. Do not rewrite
+unrelated form logic solely for this probe:
 
 ```4d
 FORM LOAD($name; $data)
@@ -177,16 +183,17 @@ render a *plausible-looking but empty* form with **no error anywhere** —
 the canonical case is a list box without `"listboxType": "collection"`:
 schema validation passes, `FORM GET OBJECTS` finds the object, `On Load`
 assigns the entity selection, and the list still draws only headers and
-grid lines. Measure **ink density** (share of dark pixels) inside the
-object's area on the flattened screenshot and compare against an empty
-control region; a populated list has clearly more ink than the margin.
-This catches the class of defects that every other gate — schema
-validation, object-name checks, headless data tests — passes, and it works
-even when the agent cannot view images (stdlib Python over the PNG is
-enough). Flatten first: `FORM SCREENSHOT` PNGs carry alpha, and the raw
+grid lines. As a heuristic, measure **ink density** (share of dark pixels)
+inside the object's area on the flattened screenshot and compare against an
+empty control region. It can flag suspicious differences, but cannot prove
+that the expected data rendered: controls, styling and content can also
+affect density. Inspect the capture and actual data when possible. Flatten
+first: `FORM SCREENSHOT` PNGs carry alpha, and the raw
 RGB channels under semi-transparent areas are not the rendered colors.
-Also pin `"colorScheme": "light"` on the form when the host may run in
-macOS Dark mode, or every capture silently renders dark (21.2 LTS 100695).
+When the host may run in macOS Dark mode, a disposable form copy with
+`"colorScheme": "light"` can make the comparison consistent (21.2 LTS
+100695). Do not change an existing form's intended color scheme just for a
+test; report the tested appearance.
 
 ### Verifying button wiring without a real click
 
@@ -199,8 +206,8 @@ window-relative *and* screen-relative coordinates (geometry confirmed via
 LIST` updates proved the event loop was alive (measured on 21.2 LTS
 100695, macOS). Verify the click path in two layers instead:
 
-1. *Wiring*: a static JSON check that every button's `"method"` file
-   exists and `"events"` contains `"onClick"`.
+1. *Wiring*: check the relevant button's method or action binding and
+   event configuration against its intended behavior.
 2. *Behaviour*: execute the object method's **exact statement** from the
    form context — open the form like the start method does, then `CALL
    FORM($win; Formula(ProbeStep))` where `ProbeStep` runs the same
@@ -208,7 +215,8 @@ LIST` updates proved the event loop was alive (measured on 21.2 LTS
    expected window title appears in `WINDOW LIST`. This reproduces the
    form-context failure modes (e.g. error -9909 from an async `DIALOG`
    without a pre-opened window, `skills/4dstartup/SKILL.md`) that a
-   project-method-level test cannot see.
+   project-method-level test cannot see. It does not prove that a real
+   click dispatched to the intended handler.
 
 Dismissing a dialog programmatically inside such a probe is its own trap
 (measured on 21.2 LTS 100695): `SET TIMER` + an `On Timer` branch in the
@@ -218,10 +226,11 @@ leave single-process mode at all — `New process` hangs the *caller* at
 any stack size (0 and 1 MB both measured; the child never starts), and
 `CALL WORKER(1; …)` stalls too, because the startup-method process **is**
 process 1, so the call posts a message to the caller's own process.
-Keep probe runs single-process and
-step through forms with `CALL FORM`; assert what the `On Load` log
-shows (window rect, data state) and end the run by killing the process
-rather than trying to dismiss the dialog programmatically.
+Keep probe runs single-process and step through forms with `CALL FORM`;
+assert what the `On Load` log shows (window rect, data state). If the
+probe cannot exit normally, preserve its results and terminate only the
+specific process started and owned by this task, never another session's
+process.
 
 ### Captures show the form canvas, never the hosting window
 

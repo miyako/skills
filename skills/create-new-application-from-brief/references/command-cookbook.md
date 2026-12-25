@@ -10,7 +10,10 @@ PROJECT="Project/App.4DProject"
 PROJECT_DIR="Project/"
 ```
 
-Use the repository root as the working directory.
+Use an isolated project and separate data copy as the working directory.
+Verify that output paths, including `/PACKAGE/compile.json` and the
+acceptance data file, are new before running; the examples do not protect
+existing files from the startup methods.
 
 ## Syntax diagnostics
 

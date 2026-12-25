@@ -147,8 +147,13 @@ In effect, a picture pop-up menu behaves like a Button Grid that supplies its ow
 | Content of each menu entry | Text (from `values`/array/choice list) | One frame of a picture grid |
 | Selection value | Object (`index`, 0-based) / array (1-based, element = current) / choice list (value or reference) | Always a single 1-based position integer (0 = none) |
 | `focusable` / keyboard interaction | Yes | No |
-| `On Clicked` trigger timing | On mouse-down | On mouse-down (same "active object" family) |
+| `On Clicked` trigger timing | Selection-dependent; verify the target build | Selection-dependent; verify the target build |
 | Standard action support | Yes (`gotoPage` and others, submenu-generating actions only) | Yes (`gotoPage` only) |
 | CLI static template rendering | Literal `dataSource` expression text | Frame 0 of the picture, always |
+
+Earlier guidance described both events as firing on mouse-down. The
+[On Clicked event documentation](https://developer.4d.com/docs/Events/onClicked)
+does not establish that timing for these controls; verify it in the target
+build rather than assuming it.
 
 Both objects are one-directionally bound when used with a standard action: code-driven state changes (e.g. `FORM GOTO PAGE`) do not update the object's displayed selection.

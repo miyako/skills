@@ -25,11 +25,12 @@ back to a `.mdb`/`.accdb` file.
 
 ## Why
 
-When an Access database file is available, it is authoritative. Do not
+When an Access database file is available, it is the source to inspect. Do not
 reconstruct its schema or sample data from screenshots, string dumps or
-guesswork: extract it, then verify any port against the extraction. A
-reconstruction can silently diverge (missing rows, invented field types,
-misread lookup vs. free-text fields); a dump cannot. Unlike FileMaker
+guesswork: extract it, then verify the extraction and any port against the
+source where feasible. Both a reconstruction and an incomplete or lossy
+dump can silently diverge (missing rows, invented field types, misread lookup
+vs. free-text fields). Unlike FileMaker
 (see `4dfmp12`), jetdb also recovers the *application* layer -- saved
 queries, VBA code, form/report designs and macros -- which is most of
 what a port has to reproduce.
@@ -49,7 +50,11 @@ tools/4djetdb/jetdb --version    # jetdb 0.4.0
 ```
 
 If `4dtools` reports no matching release asset for this machine, build
-from the vendored submodule instead:
+from the vendored submodule only with explicit user authorization and after
+the [4dtools](../4dtools/SKILL.md) provenance and collision checks.
+The historical commands below can overwrite
+a binary; do not execute them as written. Use an isolated build and preserve
+existing files.
 
 ```sh
 cd vendor/jetdb   # or a clone of https://github.com/dominion525/jetdb
@@ -62,63 +67,69 @@ Requires a Rust toolchain (MSRV 1.87). jetdb is a single `jetdb` binary
 covering every subcommand; there is no separate sqlite/json dumper.
 
 The surveyed `.mdb`/`.accdb` usually belongs to the upstream author or
-the client. Keep it out of the published repository -- add its directory
-to the consumer's `.gitignore` and `git rm --cached` it if it was
-committed -- and attribute the original author in the port's README or
-About screen without implying endorsement. Committing the source file
-itself redistributes work you do not own.
+the client. Establish permission before publication; `.gitignore` does not
+untrack committed files. Inspect tracked paths and obtain explicit approval
+before untracking. Attribute the original author where appropriate without
+implying endorsement.
 
 ## Usage
 
+Use a private scratch directory and follow
+[safe data-reader exports](../4dtools/SKILL.md#safe-data-reader-exports).
+
 ```sh
-JETDB=tools/4djetdb/jetdb
+JETDB="$PROJECT_ROOT/tools/4djetdb/jetdb"
 
 # Engine version: JET3, JET4, ACE12 ... ACE17
-$JETDB ver "$FILE" -l
+"$JETDB" ver "$FILE" -l
 
 # Tables (user tables only by default; -s adds MSys* system tables)
-$JETDB tables "$FILE"
-$JETDB tables -s -T "$FILE"        # with type names: table / systable / ...
+"$JETDB" tables "$FILE"
+"$JETDB" tables -s -T "$FILE"        # with type names: table / systable / ...
 
 # Schema: columns (with sizes, NOT NULL, AUTO), indexes, relationships
-$JETDB schema "$FILE"
-$JETDB schema "$FILE" -T Orders
-$JETDB schema "$FILE" --ddl sqlite          # CREATE TABLE / INDEX / FK DDL
-$JETDB schema "$FILE" --ddl postgres        # also: mysql, access
+"$JETDB" schema "$FILE"
+"$JETDB" schema "$FILE" -T Orders
+"$JETDB" schema "$FILE" --ddl sqlite          # CREATE TABLE / INDEX / FK DDL
+"$JETDB" schema "$FILE" --ddl postgres        # also: mysql, access
 
 # Rows as RFC 4180 CSV (hidden Access-maintained columns excluded by default)
-$JETDB export "$FILE" Orders > orders.csv
-$JETDB export "$FILE" Orders -s             # include system columns
-$JETDB export "$FILE" Orders --attachments ./att   # write attachment files to disk
+"$JETDB" export "$FILE" Orders > orders.csv
+"$JETDB" export "$FILE" Orders -s             # include system columns
+"$JETDB" export "$FILE" Orders --attachments ./att   # write attachment files to disk
 
 # Saved queries: list names, recover SQL
-$JETDB queries list "$FILE"
-$JETDB queries show "$FILE" "Total By Customer"
+"$JETDB" queries list "$FILE"
+"$JETDB" queries show "$FILE" "Total By Customer"
 
 # VBA modules: list names, extract source
-$JETDB vba list "$FILE"
-$JETDB vba show "$FILE" Module1 > Module1.bas
+"$JETDB" vba list "$FILE"
+"$JETDB" vba show "$FILE" Module1 > Module1.bas
 
 # Forms and reports: names, control tree, design properties, raw blob
-$JETDB form list "$FILE" [--forms-only|--reports-only]
-$JETDB form controls "$FILE" "Order Entry"
-$JETDB form props "$FILE" "Order Entry"
-$JETDB form dump "$FILE" "Order Entry" > form_blob.bin   # raw design stream
+"$JETDB" form list "$FILE" [--forms-only|--reports-only]
+"$JETDB" form controls "$FILE" "Order Entry"
+"$JETDB" form props "$FILE" "Order Entry"
+"$JETDB" form dump "$FILE" "Order Entry" > form_blob.bin   # raw design stream
 
 # Macros: named macros, embedded (form/report event) macros, data macros
-$JETDB macro list "$FILE"
-$JETDB macro show "$FILE" AutoExec               # SaveAsText text; --xml for XML
-$JETDB macro embedded "$FILE" "Order Entry"      # per-event OnXxxEmMacro blocks
-$JETDB macro data "$FILE" Orders                 # table data macros (AfterInsert ...)
+"$JETDB" macro list "$FILE"
+"$JETDB" macro show "$FILE" AutoExec               # SaveAsText text; --xml for XML
+"$JETDB" macro embedded "$FILE" "Order Entry"      # per-event OnXxxEmMacro blocks
+"$JETDB" macro data "$FILE" Orders                 # table data macros (AfterInsert ...)
 
 # Object properties (LvProp): table/query/form/report/macro/module/... values
-$JETDB prop "$FILE" Orders
-$JETDB prop --type form "$FILE" Customers   # disambiguate shared names
+"$JETDB" prop "$FILE" Orders
+"$JETDB" prop --type form "$FILE" Customers   # disambiguate shared names
 ```
 
 Global option: `--password <PASSWORD>` before the subcommand opens
 password-protected `.accdb` files (Agile, RC4 CryptoAPI, and
 Standard/NonStandard AES encryption are supported).
+Command-line passwords may be exposed in process listings, shell history,
+logs or reports. Do not place real passwords in examples or captured output;
+use an approved secure input mechanism if the installed tool supports one,
+or disclose the exposure and obtain approval before using this option.
 
 File names may contain spaces and non-ASCII characters; quote them.
 
@@ -161,7 +172,9 @@ File names may contain spaces and non-ASCII characters; quote them.
 
 ## Porting workflow
 
-When porting an Access application to 4D:
+When porting an Access application to 4D, rebuild data only in an approved
+isolated target. Preserve existing data and verified independent backups
+before making changes.
 
 1. Identify the engine (`ver -l`) and inventory objects (`tables`,
    `queries list`, `vba list`, `form list`, `macro list`, `prop`).
@@ -181,8 +194,10 @@ When porting an Access application to 4D:
 5. Count records per table and compare against the port's seeded data --
    both schema (types, free text vs. fixed value sets via RowSource
    combos) and content.
-6. Check the dump's dates against the port's "today-relative" screens and
-   shift seeded dates by one offset where needed, as in `4dfmp12`.
+6. Check the dump's dates against the port's "today-relative" screens. If
+   the owner approves shifting synthetic demo dates, apply one documented
+   offset to a separate derived copy as in `4dfmp12`; retain the original
+   extraction.
 
 ## Limitations
 

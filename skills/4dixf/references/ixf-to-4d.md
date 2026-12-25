@@ -3,6 +3,9 @@
 Reference for `4dixf`: how ixf2json's view of a Db2 export maps onto 4D
 constructs when porting. Catalog type codes are those of `4dcatalog`
 (see "Field Types" in `skills/4dcatalog/SKILL.md`).
+These mappings are candidates for an approved migration, not automatic
+changes: preserve the source, review each field and constraint, and verify
+imports and save paths on isolated copies.
 
 ## Column types
 
@@ -15,9 +18,9 @@ constructs when porting. Catalog type codes are those of `4dcatalog`
 | SMALLINT (500) | integer | Integer (`3`) |
 | INTEGER (496) | integer | Longint (`4`) |
 | BIGINT (492) | integer | Integer 64-bit (`5`) when values exceed Longint; check the exported range, Longint otherwise |
-| DECIMAL / NUMERIC (484) | exact number with its scale | Real (`6`) when the magnitudes allow it; otherwise Text decimal or integer minor units -- see the precision note |
+| DECIMAL / NUMERIC (484) | exact number with its scale | assess exactness and range; use Text decimal or suitable integer minor units when needed |
 | REAL (480, length 4), DOUBLE / FLOAT (480, length 8) | number | Real (`6`) |
-| DECFLOAT(16/34) (996) | exact number (decoding not yet verified) | Real (`6`) or Text decimal, as for DECIMAL |
+| DECFLOAT(16/34) (996) | decoding not yet verified | preserve source and verify decoding before choosing a mapping |
 | CHAR(n) (452) | string, blank padded (`--trim`) | Alpha (`type="10"`, `limiting_length` = n) |
 | VARCHAR(n) (448) | string | Alpha (`10`) up to 255 characters, Text (`14`) above |
 | LONG VARCHAR (456), CLOB (408/964) | string | Text (`14`) |
@@ -32,18 +35,18 @@ constructs when porting. Catalog type codes are those of `4dcatalog`
 
 Notes:
 
-* **Precision.** 4D Real is a binary double (about 15 significant
-  digits). DECIMAL holds up to 31 digits exactly; money columns
-  (`DECIMAL(15,2)` ...) must add up to the cent. Check the actual
-  magnitudes in the export; if exactness matters, store integer minor
-  units (Integer 64-bit) or a Text decimal and convert in code.
-* **NULL.** Db2 has real NULLs. 4D fields default to 0 / empty unless
-  "Map NULL values to blank values" is turned off. For nullable columns
-  where NULL means something different from 0 / "", keep the field
-  nullable in 4D (uncheck the mapping) or add a flag; otherwise seed
-  NULL as 0 / empty and record the decision.
-* **NOT NULL / defaults.** `nullable: false` columns map to 4D
-  *mandatory* fields when the application relies on it. `hasDefault` and
+* **Precision.** 4D Real is a binary double and cannot represent many
+  decimal fractions exactly, even with fewer than 15 significant digits.
+  DECIMAL holds up to 31 digits exactly. If exactness matters, assess
+  scale and range and use suitable integer minor units or Text decimal;
+  conversion of Integer 64-bit into the 4D language can lose precision.
+* **NULL.** Db2 has real NULLs. Inspect each field's mapping and intended
+  meaning; preserve the distinction from 0 / empty or use a flag when
+  needed. Convert NULL to blank only with explicit per-field approval and
+  account for non-UI saves.
+* **NOT NULL / defaults.** For `nullable: false`, evaluate 4D's
+  `not_null` and `never_null` properties separately; UI Mandatory behavior
+  is not equivalent to rejecting NULL. `hasDefault` and
   `default` show Db2 default values; port them as 4D default values or
   in the ORDA entity's constructor/`event touched` logic.
 * **Identity columns** (`GENERATED ... AS IDENTITY`) are not marked in
@@ -54,9 +57,10 @@ Notes:
   (UTF-8: a Japanese character takes 3 bytes); GRAPHIC lengths are in
   characters. 4D's `limiting_length` counts characters, so the Db2 length
   is always enough; check the longest exported value before shrinking it.
-* **Dates.** 4D Date covers years 100 to 32,767; Db2 accepts year 1
-  (`0001-01-01` is a common "no date" sentinel): map it to an empty date
-  deliberately. TIME `24:00:00` is valid in Db2 and not in 4D.
+* **Dates.** 4D Date covers years 100 to 32,767; Db2 accepts year 1.
+  Verify whether `0001-01-01` is a sentinel before proposing a mapping;
+  preserve unsupported source values unless a lossy conversion is approved.
+  TIME `24:00:00` is valid in Db2 and not in 4D.
 * **Names.** Db2 names are usually upper case (`CUST_NO`), possibly
   quoted mixed case or with special characters. 4D field names must be
   valid identifiers for ORDA: rename deliberately (`custNo` or keep

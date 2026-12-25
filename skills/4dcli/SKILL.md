@@ -50,18 +50,18 @@ Engine".
 |---|---|---|
 | Verify form / object method bindings and events before testing behavior | [4dform done-gate](../4dform/SKILL.md#definition-of-done), then "Automated Testing" | none for wiring checks; `tool4d` or `4D` for runtime |
 | Quickly assess a `.4DForm` visually before requesting a 4D-produced second opinion | `skills/4dform/SKILL.md`, "Visual Assessment: Quick Preview First" | `fourdform` (macOS/Windows; static reference preview, not a native screenshot) |
-| Capture a form to PNG as the Form Editor draws it | "Contracts" -> `project_form_to_image` | `tool4d` |
-| Print a form to PDF with stylesheets applied | "Contracts" -> `print_form_to_file` | `tool4d` |
-| Screenshot a form as it looks *after* `On Load` | "The `dialog_screenshot` Chain", Pattern 4 | `4D`, **no** `--headless` |
-| Screenshot a `formClass` form, or a form in a given UI language | "Contracts" -> `dialog_screenshot_with_data` | `4D`, **no** `--headless` |
+| Capture a form to PNG as the Form Editor draws it | [Contracts](references/bundled-startup-methods.md#contracts) -> `project_form_to_image` | `tool4d` |
+| Print a form to PDF with stylesheets applied | [Contracts](references/bundled-startup-methods.md#contracts) -> `print_form_to_file` | `tool4d` |
+| Screenshot a form as it looks *after* `On Load` | [The `dialog_screenshot` chain](references/bundled-startup-methods.md#the-dialog-screenshot-chain), Pattern 4 | `4D`, **no** `--headless` |
+| Screenshot a `formClass` form, or a form in a given UI language | [Contracts](references/bundled-startup-methods.md#contracts) -> `dialog_screenshot_with_data` | `4D`, **no** `--headless` |
 | Capture a window of a running app (`MODIFY SELECTION`, app dialogs); blank-looking or transparent PNGs | Pattern 4, "Windows Owned by Another Process", "Transparent Window Background" | `4D` |
-| Dump the `Form` object as JSON at runtime | "Contracts" -> `run_project_form` | `4D`, **no** `--headless` |
+| Dump the `Form` object as JSON at runtime | [Contracts](references/bundled-startup-methods.md#contracts) -> `run_project_form` | `4D`, **no** `--headless` |
 | Run an automated test suite | "Automated Testing" | `tool4d` |
 | Compile a project that declares a component dependency | "Compiling with a Component Dependency" | `tool4d` (with limits), `4D` IDE |
 | Run 4D code that needs no UI at all | Pattern 1 | `tool4d` |
 | Run a batch task that needs no `DIALOG` but needs the full app | "Choosing the Right Engine" | `4D --headless` (licensed) |
 | Diagnose Primary Key Manager / journal prompts or prepare a disposable native probe | [4dcatalog: Journaling and Disposable Probes](../4dcatalog/SKILL.md#journaling-and-disposable-probes) | none (diagnosis); full `4D` for features absent from tool4d |
-| Install a bundled startup method into a project | "Installing a Bundled Method" | none |
+| Install a bundled startup method into a project | [Installing a Bundled Method](references/bundled-startup-methods.md#installing-a-bundled-method) | none |
 | Write your own startup method | "Startup-Method Patterns" | task-dependent; see "Choosing the Right Engine" |
 | Pass an argument into a startup method | Pattern 3, "Flags" | task-dependent |
 | Pass a path into a startup method, or resolve a structure-not-found error | "Path Arguments" | task-dependent |
@@ -76,9 +76,9 @@ Engine".
 
 ### Reading budget
 
-Read this router plus the one or two sections your row names. Reading
-this file end to end is not required for any single task, and no task
-needs more than three of its sections.
+Start with this router and the sections your row names. Read additional
+sections when the task or a validation result requires them; reading the
+entire file is not normally necessary.
 
 There is nothing to remember across turns. If you lose context, re-enter
 at PHASE: ROUTE and read the row for the current task again. Do not try
@@ -169,7 +169,7 @@ produced, re-checking a version after installing a different build, and
 enumerating output files during the done-gate are all normal and
 expected.
 
-While researching, any of these means **stop researching and invoke**:
+While researching, any of these means **stop and reassess the next step**:
 
 * You are about to request a download URL that differs from one that
   just returned `404` only in how the branch or version is spelled. A
@@ -184,14 +184,11 @@ While researching, any of these means **stop researching and invoke**:
   different output.
 * You are about to download tool4d without having completed PREFLIGHT
   step 1 on the host.
-* You are about to re-read a section of this file you have already read.
-* You are about to list a directory you have already listed in order to
-  decide what to do next.
 * Your last message began with "Let me look at", "Let me check whether",
   or any other phrase that describes looking rather than doing.
 
-The recovery is always the same: return to the Task Router, take the row
-for the task, and run the one command that row leads to.
+Return to the Task Router when stuck. Re-read or inspect the project when
+needed; do not invoke a command until its prerequisites and effects are clear.
 
 ## What is tool4d
 
@@ -201,8 +198,8 @@ for the task, and run the one command that row leads to.
 * Runs 4D methods headlessly, without a GUI.
 * Must be compatible with the project's `compatibilityVersion` (owned by
   `skills/4dproject/SKILL.md`). A newer tool4d can run an older project;
-  the reverse also works, but the project may use commands that do not
-  exist in the older tool4d.
+  do not assume the reverse: an older build may be unable to open the project
+  or support its commands and features. Verify the actual target build.
 
 ## Feature Releases vs LTS
 
@@ -224,7 +221,9 @@ the download endpoint. See "Obtaining tool4d", Step 1.
 ## Version Requirements
 
 `FORM SCREENSHOT` works in both `tool4d` and the full 4D application
-(`4D.app`), but requires **tool4d 21 R3 (build 100186) or later**.
+(`4D.app`). The recommended feature-release baseline is **tool4d 21 R3
+(build 100186) or later**; it has also been observed working on the separate
+21.2 LTS train (build 100694). Verify the target build and capture type.
 
 It also renders the form **offscreen**: on a host where no 4D window is
 composited on screen (app launched from a background shell, or the host
@@ -249,23 +248,24 @@ Earlier builds, including 21.1 LTS, had a bug that caused
 incorrect output for certain picture formats (SVG, WEBP), and failed to
 apply conditional form behavior such as dark-mode picture substitution.
 This was a bug, not a design limitation of `tool4d`. Until 21.1 LTS is
-confirmed to have the fix, use tool4d 21 R3 or later.
+confirmed to have the fix, use a verified build such as the ones above.
 
 `21 R3` is an **R-release**, not LTS. If you need to download it, see
 "Obtaining tool4d" below -- the two trains use different `branch` values
 and are not interchangeable.
 
-### 4D Write Pro is unusable headless
+<a id="4d-write-pro-is-unusable-headless"></a>
+### 4D Write Pro crash observed in tool4d
 
 `WP New` — even with no arguments — segfaults `tool4d` (21.2 LTS 100695,
 macOS arm64): `EXC_BAD_ACCESS / SIGSEGV` in
 `WriteImportInternal(runtime4dLink*, bool)` before any document exists,
-verified in the DiagnosticReports `.ips`. Building a report as HTML and
-calling `WP New($html)` kills the whole process, so a headless test that
-passes everywhere else dies silently at the first Write Pro call. Generate
-PDFs with the classic printing engine instead (`SET PRINT OPTION(Destination
+verified in the DiagnosticReports `.ips`. On that build, building a report
+as HTML and calling `WP New($html)` kills the whole process. Verify the
+target runtime before relying on Write Pro headlessly. Where this failure
+occurs, consider the classic printing engine instead (`SET PRINT OPTION(Destination
 option; 3; $path)` before `OPEN PRINTING JOB`, `FORM LOAD` + `PRINT FORM`,
-`CLOSE PRINTING JOB`), which works headless in `tool4d` and in GUI 4D alike.
+`CLOSE PRINTING JOB`), and validate the resulting PDF on the target build.
 
 ### Workaround for Older Builds
 
@@ -294,257 +294,13 @@ and `(100694)`). Do not assume a version-only folder name: list
 
 ## Obtaining tool4d
 
-`tool4d` is a 4D product download, not one of the helper binaries that
-`4dtools` provisions from this skillset's own releases. Do not look for it
-there, and do not propose adding it there.
+For the existing-install search, versioned downloads and safe staged
+installation, read [Obtaining tool4d](references/obtaining-tool4d.md).
 
-### Step 1: Look for an existing installation first
+### Pointing `4dlsp` at it
 
-This is the primary path, and PREFLIGHT step 1 above makes it a command
-rather than a preference. Check whether a usable 4D or tool4d
-installation already exists on the host before downloading anything --
-the search order that `tool4d-lsp-stdio` uses (documented under
-"Prerequisites" in `skills/4dlsp/SKILL.md`) lists the conventional
-locations, and "Binary Paths" above gives the typical macOS layout.
-
-Download only when no suitable local build is found.
-
-**The endpoint publishes released versions only.** A `404` for a version
-newer than the newest released one means that version is **not publicly
-released** -- typically still in beta, which 4D distributes to beta
-participants rather than publishing here. It does not mean the endpoint
-is stale, broken, or that you built the URL wrong. This is a terminal
-condition: do not retry, do not probe spellings, do not look for a
-mirror. See the Stuck Detector above.
-
-A locally installed build *newer* than anything the endpoint serves is
-therefore most likely a beta install. Using it is legitimate when it is
-already on the host -- that is exactly the "prefer an existing
-installation" case -- but do not expect to download it, and do not
-report the download as temporarily unavailable.
-
-At time of writing the newest publicly available builds are `21 R3` and
-`21.2` LTS; `21 R4` is in beta and 404s here. Those version numbers date
-quickly -- the rule above does not. (Later, `21 R5` also 404ed while
-`/Applications/4D 21 R5 (100189)/` already held both `4D.app` and
-`tool4d.app`: the local probe is what found it.)
-
-Among local builds, pick one **at least as new as** the project's
-`compatibilityVersion`: an older build still runs the code but reports
-false errors on newer syntax (`skills/4dlsp/SKILL.md`, "Pin the build").
-
-### Step 2: Download
-
-```
-https://resources-download.4d.com/release/{branch}/{version}/latest/{platform}/tool4d_{suffix}.tar.xz
-```
-
-No authentication is required.
-
-#### branch and version must be chosen as a matching pair
-
-`branch` and `version` are **not** independent parameters. There are two
-parallel release trains, and a branch from one train never pairs with a
-version from the other. Pick a row, then use both of its values:
-
-| Train | branch | version |
-|---|---|---|
-| LTS | `{N}.x` | `{N}.{minor}` |
-| R-release | `{N} Rx` | `{N} R{n}` |
-
-The R-release branch and version both contain a **literal space**, which
-must be percent-encoded as `%20` in the URL. `21R.x`, `21R`, `21.R` and
-`21R3` are all wrong and all 404. Mixing trains 404s too: `21.x` paired
-with `21%20R3` does not resolve.
-
-Complete worked example for each train -- macOS Apple Silicon:
-
-```
-# LTS 21.1
-https://resources-download.4d.com/release/21.x/21.1/latest/mac/tool4d_arm64.tar.xz
-
-# R-release 21 R3
-https://resources-download.4d.com/release/21%20Rx/21%20R3/latest/mac/tool4d_arm64.tar.xz
-```
-
-The `FORM SCREENSHOT` requirement under "Version Requirements" above is
-**21 R3**, an R-release. Use the `21%20Rx` / `21%20R3` pair for it, not
-the `21.x` LTS branch.
-
-`20.x` / `20 Rx` is the **oldest train served**. There is no `19.x` at
-this endpoint; a reader targeting 4D 19 or earlier must obtain it
-elsewhere.
-
-#### platform and suffix are a matrix, not two free columns
-
-| platform | suffix | Target |
-|---|---|---|
-| `mac` | `arm64` | Apple Silicon |
-| `mac` | `x86_64` | Intel Mac |
-| `win` | `win` | Windows x64 |
-| `linux` | `linux` | Linux x86-64 |
-
-Linux offers a single artifact, `tool4d_linux`, with no architecture
-variants: `linux/tool4d_x86_64.tar.xz` and `linux/tool4d_arm64.tar.xz`
-both 404. The binary it contains is an x86-64 ELF.
-
-There is **no Windows ARM build** -- `win` + `arm64` does not exist, and
-its 404 is permanent, not a transient outage.
-
-#### Verify the download, never trust a 200 on a path
-
-Any *directory* path on this host returns **HTTP 200** with an 87-byte
-HTML login-redirect stub -- not a 404 and not a listing. `release/`,
-`release/21.x/` and `release/21.x/21.1/latest/mac/` all behave this way.
-A truncated or mistyped path that lands on a directory therefore looks
-like success to a status-code check. There is also no directory listing,
-so valid versions cannot be enumerated by browsing; that is why the
-known-good pairs above are carried here.
-
-So: verify with `Content-Length` on the `.tar.xz` itself, never trust a
-200 on a path.
-
-```sh
-curl -sIL "$url" | grep -i '^content-length:' | tail -1
-```
-
-`-L` is required: the endpoint answers `302` and redirects to a CDN, so
-an unredirected `curl -I` reports neither the size nor the real status.
-Expect tens of megabytes -- verified archives are 23-27 MB. An
-`87`-byte or `text/html` response means the path resolved to a directory
-stub, and a real missing file returns `404`.
-
-A `404` is evidence about **one cell** of the matrix, so recheck the row
-before concluding that a platform is unpublished. A transposed suffix or a
-mistyped path segment is indistinguishable from a real absence from inside
-a script, and a one-off "mac arm64 does not exist" for 21 R4 became a
-24,736,236-byte archive on recheck (2026-11-25). Re-probe the same URL
-once, and probe a neighbouring cell, before moving a whole pipeline to a
-different platform on that evidence.
-
-#### Pinning an exact build (reproducible, digest-pinned downloads)
-
-Everything above uses `/latest/`, which is **mutable**: 4D replaces the
-content under the same URL, so any SHA-256 recorded against a
-`/latest/` URL is valid only until the next server-side update. A
-download that must be reproducible -- release pipelines, component
-asset locks, audit trails -- pins a concrete **build number** instead.
-The build number replaces the `latest` path segment:
-
-```
-https://resources-download.4d.com/release/{branch}/{version}/{build}/mac/tool4d_arm64.tar.xz
-```
-
-- The `{branch}`/`{version}` pairing rules and the two release trains
-  are exactly as above; `{build}` is the numeric build of that
-  version (e.g. `101905` for LTS `20.7`).
-- Worked example, verified in production (November 2026):
-  `https://resources-download.4d.com/release/20.x/20.7/101905/mac/tool4d_arm64.tar.xz`
-  -- publicly available, no authentication, same redirect/CDN behavior
-  as `/latest/`.
-- LTS (`20.x`) concrete-build availability is verified; R-train
-  (`{N} Rx`) concrete-build filenames have not been independently
-  verified as published at time of writing. Apply the R-train 404 rule
-  above (a 404 for a beta version is terminal, not an outage) and
-  verify with a `Content-Length` check before relying on a new pair.
-- Record the digest as an exact lowercase 64-hex SHA-256 of the archive,
-  and carry URL + digest together in one place (a `tool.sha256`-style
-  pin or a documented override pair). Precedence that has proven
-  workable: CLI flags > environment pair (e.g.
-  `TOOL4D_URL`/`TOOL4D_SHA256`, always supplied together) > the project
-  pin file. The override pair exists for one purpose only -- surviving a
-  bad committed pin without a code change -- and must never silently
-  fill in for a missing pin. For the hosted-CI failure signatures
-  around these downloads (files that must exist in CI, evidence that
-  travels between jobs), see
-  [`4dproject`'s hosted-CI reference](../4dproject/references/hosted-ci-failures.md).
-
-### Step 3: Install and make it discoverable
-
-Extract to `tools/4dcli/` in the working repo, alongside the tool
-destinations that `4dtools` uses (see "Installation Location" in
-`skills/4dtools/SKILL.md`). tool4d is not provisioned by `4dtools`, but
-it is a per-skill tool consumed only by `4dcli`, so it follows the same
-layout.
-
-**Before extracting, confirm `/tools/4dcli/` is ignored in the target
-repo.** An unpacked tool4d is upwards of 100 MB (the macOS arm64 build is
-about 108 MB across 145 files; the Linux build contains a single 93 MB
-`bin/tool4d`). No individual file exceeds GitHub's 100 MB limit, so an
-accidental commit is *accepted* and permanently bloats the repository
-rather than being rejected. Append `/tools/4dcli/` to the working repo's
-`.gitignore` if absent, leaving existing entries untouched -- ignore the
-per-skill directory, not all of `tools/` (see the ".gitignore" section of
-`skills/4dproject/SKILL.md`).
-
-```sh
-mkdir -p tools/4dcli
-tar -xJf tool4d_arm64.tar.xz -C tools/4dcli
-```
-
-The archive unpacks a single top-level directory and preserves execute
-bits, so no `chmod` is normally needed:
-
-| Archive | Unpacks to | Binary |
-|---|---|---|
-| `tool4d_arm64.tar.xz`, `tool4d_x86_64.tar.xz` | `tool4d.app/` | `tools/4dcli/tool4d.app/Contents/MacOS/tool4d` |
-| `tool4d_win.tar.xz` | `tool4d/` | `tools\4dcli\tool4d\tool4d.exe` |
-| `tool4d_linux.tar.xz` | `bin/` | `tools/4dcli/bin/tool4d` |
-
-The Linux archive's top-level directory is the generic name `bin`, so
-extract it into `tools/4dcli/` as above rather than somewhere it could
-collide with an existing `bin/`.
-
-On macOS, clear the quarantine attribute **if present** -- browser
-downloads and some transports set it, and Gatekeeper then blocks the
-bundle. A `curl` download as prescribed above does not set it (it sets
-only `com.apple.provenance`), but the command is harmless and idempotent:
-
-```sh
-xattr -l tools/4dcli/tool4d.app | grep -q quarantine \
-  && xattr -dr com.apple.quarantine tools/4dcli/tool4d.app
-```
-
-#### Pointing `4dlsp` at it
-
-`tools/4dcli/` is **not** in any of the four locations
-`tool4d-lsp-stdio` searches (see "Prerequisites" in
-`skills/4dlsp/SKILL.md`), so a tool4d installed there is invisible to
-`4dlsp` unless every invocation is told where it is.
-
-Pass `--tool <path-to-tool4d>` on each `tool4d-lsp-stdio` invocation.
-This is the reliable method and the default one to use:
-
-```sh
-tools/4dlsp/tool4d-lsp-stdio validate \
-  --tool tools/4dcli/tool4d.app/Contents/MacOS/tool4d \
-  --workspace Project/ Sources/Methods/foo.4dm
-```
-
-`--tool` is accepted by `validate`, `check-syntax` and the one-shot
-subcommands (`hover`, `completion`, `goto-definition`,
-`document-symbols`) alike. There is no config file or persisted setting
-that records the path.
-
-`TOOL4D_PATH` is the environment-variable equivalent (the same
-search-order entry 1) and is a convenience for an interactive shell only:
-
-```sh
-export TOOL4D_PATH="$PWD/tools/4dcli/tool4d.app/Contents/MacOS/tool4d"
-```
-
-An `export` applies only to the shell process that runs it and must be
-repeated in every new shell. If each command runs in a fresh process --
-as it does in most agent harnesses -- the export will appear to work on
-the first call and then fail with "tool4d not found" on the next. **Use
-`--tool` in that case**, not `export`.
-
-The one place `TOOL4D_PATH` is durable is a host-registered MCP server,
-where the host stores it as part of the server's configuration and sets
-it on every launch -- see the environment-variable note in the
-skillset's root `AGENTS.md`.
-
-Do not install tool4d globally and do not modify the user's PATH.
+For explicit tool paths and one-shot LSP use, see
+[Pointing `4dlsp` at it](references/obtaining-tool4d.md#pointing-4dlsp-at-it).
 
 ## Flags
 
@@ -641,8 +397,9 @@ cascade of follow-on errors are in `skills/4dlang/references/pitfalls.md`,
 
 ### The temporary folder is Null under `--dataless`
 
-`Folder(fk temporary folder)` returns **Null** in a `tool4d --dataless`
-run. The failure is quiet: `Folder(fk temporary folder).folder("x")` yields
+`Folder(fk temporary folder)` returned **Null** in `tool4d --dataless`
+runs on the tested builds below. The failure is quiet:
+`Folder(fk temporary folder).folder("x")` yields
 Null and the run only dies later, on the first `.file(...)` or write, with a
 message about the consumer rather than the cause. `Get 4D folder(Temporary
 folder; *)` does not help -- it returns an HFS path
@@ -729,87 +486,23 @@ instead (see "Flags" and the `--dataless` note under "Tips").
 
 ### Driving form handlers without real clicks
 
-Synthetic events are not a reliable way to exercise button handlers: on a
-host where the 4D window is never composited on screen (background launch,
-no Screen Recording/Accessibility permission), `POST CLICK(x; y; process)`
-delivered into the form's own process did **not** dispatch to the button's
-object method -- tried with form-local, window-local (title-bar offset) and
-screen-global (`*`) coordinates against a verified button centre (21.2 LTS
-100694; reproduced on 21.2 LTS 100695, where the centre came from
-`GET WINDOW RECT` and the click was also retried with `Current process` and
-with the `*` flag -- no `On Clicked` either way). The reliable pattern is to extract the handler body into a project
-method (`Gantt_ShiftWindow(7)`) that both the object method and the test
-call, then drive it with `CALL FORM($win; Formula(Gantt_ShiftWindow); 7)`
-and assert on the resulting form state (`Form.windowStart`, rebuilt rows).
-This tests the same code the click would run; only 4D's own hit-testing
-remains unverified. The same caveat applies to `POST EVENT`: use the
-6-argument signature `POST EVENT(what; message; when; mouseX; mouseY;
-modifiers {; process})` -- the shorter historical form raises error 59.
+See [testing and diagnostics](references/testing-and-diagnostics.md#driving-form-handlers-without-real-clicks).
 
 ### Test the seam, not only the depths
 
-A suite can pass every case and still ship a form that disagrees with itself.
-Measured case: six CLI presets each rendered correctly (pixels, envelopes,
-byte counts all green), while the parameter fields beside the picture kept
-their defaults, because the preset -> field mapping used
-`Value type($v)=Is number` (always false; `skills/4dlang/references/pitfalls.md`).
-Every assertion sat on the engine side of the seam; nothing asserted what the
-form handed the engine.
-
-* Assert the **wiring** numerically: preset input -> the form object's fields
-  -> the options object passed to the CLI. If the form builds its arguments
-  from form state, that mapping is part of the product, not glue.
-* Write the expected values **literally** in the test
-  (`New object("blur"; 18; "opacityPct"; 35; ...)`), not by recomputing them
-  with the same helper the form uses. A test that mirrors the implementation
-  agrees with any implementation, including a wrong one.
-* Report the mismatch as *got / want* per field (`drop.blur got 10 want 18`),
-  which turns a red case into a diagnosis.
-* **Mutation-test the new case once.** Reinstate the bug, watch the case fail,
-  then restore the fix. A case written after a bug is worth nothing until it
-  has been seen to fail; this one failed with exactly the five wrong fields.
-* A runtime capture is not that assertion. OCR proves what rendered, not that
-  it was right -- the wrong capture printed `10 40 8` for a preset whose
-  options were `18 35 12`, and the numbers looked perfectly plausible. Compare
-  the numbers in the capture with the source data they came from before
-  believing it.
+See [testing and diagnostics](references/testing-and-diagnostics.md#test-the-seam-not-only-the-depths).
 
 ### Web areas: capturing them
 
-`FORM SCREENSHOT` renders the form **offscreen**, and a web area's page
-never takes part in that render: with either engine (`embedded` CEF or
-`system`) the area comes out blank or black even minutes after the page has
-painted on screen, and the offscreen render drives no web-area load events
-either, which can make a working page look broken. Measured on 21.2 LTS
-(100711, macOS). `FORM SCREENSHOT` remains the right tool for web-area-free
-forms. To capture a form that hosts a web area, capture the live window:
-
-1. Open the form (blocking `DIALOG`, or `DIALOG(...; *)` plus a delay in
-   the startup method) and load the page after the first display cycle
-   (`WA OPEN URL` in `On Load` does nothing; see
-   `skills/4dform/references/objects/webArea.md`).
-2. Find the window id from `CGWindowListCopyWindowInfo`, matched on owner
-   `4D` and the **exact** window title (several 4D processes may be
-   running); a small Swift or PyObjC snippet prints `kCGWindowNumber` +
-   `kCGWindowName`.
-3. `screencapture -x -l <windowID> out.png`. The capture is Retina 2x and
-   includes the window shadow; crop to the window rect before comparing
-   with `FORM SCREENSHOT` output of web-free forms.
-4. Let the startup method finish on its own (delay + `QUIT 4D`) instead of
-   killing the process, so the data file is released cleanly.
-
-Concurrent 4D GUI sessions contend for the CEF cache: while another
-project's capture drove its own web area, this project's areas rendered
-blank and every `WA GET URL` / `WA GET PAGE CONTENT LOADED` /
-`WA EXECUTE JAVASCRIPT FUNCTION` call hung the process. Before testing web
-areas, check `ps ax` for other 4D GUI sessions and wait them out; never kill
-another session's processes. Cleanup after killed runs: "Contracts" below (CEF helpers and caches).
+See [testing and diagnostics](references/testing-and-diagnostics.md#web-areas-capturing-them).
 
 ### Exit Behavior
 
-* **PASS**: stdout contains `PASS`, exit code 0.
-* **FAIL**: `ASSERT` aborts the method -- no `PASS` is printed and no
-  statement after the assertion runs.
+* **PASS**: the harness observes its final completion marker or report,
+  confirms all required cases, and checks the expected exit status and
+  diagnostics. A `PASS` line from one case is not a suite result.
+* **FAIL**: `ASSERT` aborts the method; no final marker printed after that
+  assertion appears, and no statement after the assertion runs.
 
 **The exit code alone proves nothing.** Measured with
 `tool4d --dataless --skip-onstartup --startup-method=<method>` on 21.2 LTS
@@ -834,8 +527,9 @@ failure and easy to mistake for "the tests failed".
 
 Consequences for a test harness:
 
-* Gate on a marker, never on `$?`. Print `PASS`/`FAIL` lines and/or write a
-  report file the wrapper parses, and make the wrapper read that file.
+* Check the expected exit status **and** a final completion marker or report.
+  Print `PASS`/`FAIL` lines and/or write a report file the wrapper parses;
+  verify every required case, not just the presence of a `PASS` substring.
 * Keep `QUIT 4D` after the final assertion. A failed `ASSERT` aborts the
   method, so the missing `PASS` line -- not the exit status -- is the signal.
 * Run the same method against a deliberately failing assertion once, and
@@ -843,226 +537,39 @@ Consequences for a test harness:
 
 ### A harness that supplies its own inputs skips the real startup
 
-A test that starts the project with `--startup-method=<test>` and passes the
-paths, worker names or configuration the application would normally compute
-for itself never runs the code that computes them. In one demo both the
-headless and the window suites passed on every run while the first normal
-launch raised `Undefined Object` dialogs, because the production startup
-method built a status-file path that nothing under test ever executed.
-
-* Put anything the production startup derives (a data or log path, a
-  settings file, a worker's inputs) in its own method and call that method
-  from both the startup and the test. Assert on its result: the file object
-  is not Null, the parent folder exists, the path survives the round trip.
-* After a change to startup, also launch the real application once without
-  `--startup-method` (and without `--skip-onstartup`) and check for the
-  artifact it should create. A modal error dialog is invisible to a headless
-  gate: launched with the **full 4D binary** the dialog really displays, the
-  process stays alive and the exit code is `0` — under **tool4d** there is no
-  dialog at all: the error is stderr-reported and the method aborts (see
-  Exit Behavior). Concrete instance:
-  a suite that always passes `--skip-onstartup` never executes `On Startup`,
-  so a `Storage.x:=New object()` there (a shared-object write that needs
-  `Use...End use`, error `-10719`) passes every test and breaks the first
-  real launch. Measured on 21.2 (100694).
+See [testing and diagnostics](references/testing-and-diagnostics.md#a-harness-that-supplies-its-own-inputs-skips-the-real-startup).
 
 ### Dialog commands under tool4d are forbidden, not skipped
 
-`CONFIRM`, `ALERT` and the other UI commands do not display and do not block
-under tool4d: the HDLS layer rejects the call with
-`tool4d.HDLS ([Call of Forbidden Method] CONFIRM: …)` plus a JSON frame
-(`projectMethod`, `line`, `formula`) on stderr, and **execution continues**
-past it — the `OK` system variable reads `0`, so a correct
-`CONFIRM(...)` / `If (OK#1)` guard headlessly takes the *cancel* path
-(measured 21.2 LTS 100695: a startup method with `CONFIRM` then `ALERT`
-logged before/after markers around both and exited normally). Consequences:
-a headless test of a method containing a dialog neither hangs nor fails — it
-silently exercises the cancel branch, which is why confirmations belong in
-object methods (UI path) and not in shared project methods; and only the
-full 4D binary blocks on a real modal (see the launch-check bullet above).
+See [testing and diagnostics](references/testing-and-diagnostics.md#dialog-commands-under-tool4d-are-forbidden-not-skipped).
 
 ### Waiting on another process
 
-A harness that waits for a device, a session or a worker should wait on
-**state**, not on a schedule: timers and `DELAY PROCESS` stretch in an
-unattended application (see `skills/4dlang/references/pitfalls.md`, "Timers,
-Ticks and Background Windows"), so a tick budget is either too short or paid
-in full. Re-read a published status file or a form dump each round and stop as
-soon as the condition holds.
-
-Kill the helper processes a previous run left behind before starting a new
-one. A stale helper can keep a resource (a PTY, a port, a lock file) that the
-kernel then hands to the new run, producing a green-looking run that silently
-talks to nobody. Match on the interpreter plus the specific script, never on
-"any process mentioning the name", and never kill an ancestor of yourself.
+See [testing and diagnostics](references/testing-and-diagnostics.md#waiting-on-another-process).
 
 ### When a Startup Method Dies With No Output
 
-A method that stops early leaves nothing behind: exit code `1` and an empty
-stdout, which is indistinguishable from a crashing binary. Work in this
-order -- each step costs one run and narrows the cause.
-
-1. **Handle the error first.** `ON ERR CALL` as the method's first
-   statement makes 4D name the failure instead of vanishing:
-
-   ```4d
-   ON ERR CALL("dump_on_err"; ek local)
-   ```
-
-   ```4d
-   // dump_on_err.4dm -- called with no parameters
-   var $first : Object
-   ON ERR CALL(""; ek local)   // a failure in here must not re-enter
-   $first:=Last errors[0]
-   // one statement, one line: 4D has no line-continuation character
-   LOG EVENT(Into system standard outputs; "failed in "+Error method+":"+String(Error line)+" ("+String($first.errCode)+"): "+$first.message)
-   ```
-
-   `ek local` keeps the handler inside the method; restore it with
-   `Method called on error(ek local)` if the method is long. There is no
-   `Error description` or `Error code` variable (both read as empty):
-   the message is `Last errors[0].message`, and `Error formula` is the source
-   text of the failing call.
-
-   A subroutine that ends with `ON ERR CALL("")` (the usual "clear my
-   handler" line) disarms the *caller's* handler for the rest of the
-   process: after the call, errors surface as raw `4DRT` alerts and the
-   test's `dump_on_err` never sees them. A subroutine that installs its
-   own handler should capture and restore the previous one instead.
-
-2. **Install the handler before anything can fail**, because the locations
-   that fail silently are the ones a handler installed late never reaches:
-   reading `--user-param`, resolving `Application file`, opening the first
-   `File()`.
-
-3. **Number the steps** when the handler still is not enough. Traces are
-   the only line information a headless run has:
-
-   ```4d
-   LOG EVENT(Into system standard outputs; "dump t04 xlf="+$xlfPath)
-   ```
-
-   The highest number printed is the last statement that completed. Use
-   `LOG EVENT(Into system standard outputs; ...)`, not `TRACE`, which needs
-   a debugger; see "Tips".
-
-4. **Isolate calls that go through a component or `SystemWorker`.** A
-   prebuilt component's worker-backed call can abort a startup method with
-   no error at all -- no `ON ERR CALL`, no `QUIT 4D`, exit code 0 -- when
-   another native command already failed in the same method. Give those
-   calls their own `--startup-method` and write a step marker before each
-   one so an abort still tells you where it happened:
-
-   ```4d
-   $build.file("step.txt").setText("show")
-   $handle:=$overlay.show($options; Null)
-   $build.file("step.txt").setText("shown")
-   ```
-
-   The file content after a silent death is the only post-mortem evidence you
-   get; treat a missing final marker as a `failed` step, not as `not_run`.
-
-5. **Do not use `QUIT 4D` as the early-out of a failure branch.** 4D queues
-   it for the end of the current method rather than aborting, so a guard
-   that reports a problem and quits then falls into the code it was
-   guarding, and the cascade of later errors buries the first one. Verified
-   live: after a "no such file" message, `QUIT 4D(1)` was followed by the
-   `File("")` call it was meant to skip. Structure the method so the failure
-   branch is an `Else` / `Case of` arm that simply ends, and let `QUIT 4D`
-   fall through once at the bottom.
-
-With a handler installed, execution also **continues past** the statement
-that raised, so read the log as interleaved rather than sequential: the
-first error is the real one, and the ones after it are its consequences.
+See [testing and diagnostics](references/testing-and-diagnostics.md#when-a-startup-method-dies-with-no-output).
 
 ### File-sandbox chokepoint: SIGSEGV at open
 
-Under a write-restricted file sandbox (a workspace-write policy that denies
-writes outside the workspace), both `tool4d` and full `4D` crash **at open**,
-before any method runs: exit code `139` (SIGSEGV) in
-`V4DPackageManager::CheckCacheFolder`, a null dereference reached because the
-process could not write its dependency cache. The diagnostic log names the
-real cause:
-
-```
-[602] Cannot open file inuse.txt (.../Library/Caches/4D/Dependencies)
-Operation not permitted
-```
-
-The crash reproduces on every build tried and on unrelated projects, so it
-reads as "this 4D build is broken" rather than "the sandbox did it". Run 4D
-invocations with filesystem write access to the user cache
-(`~/Library/Caches/4D`), not just the workspace. Measured on 21 R5
-(100175 / 100176 / 100189) in
-the sample application.
+See [testing and diagnostics](references/testing-and-diagnostics.md#file-sandbox-chokepoint-sigsegv-at-open).
 
 ## Driving a GUI Form with Synthetic Clicks
 
-4D form objects are **not exposed to accessibility**: System Events sees only
-window chrome (close/zoom/minimize buttons), so UI-scripted clicks cannot
-reach form controls. Drive real interactions with synthetic CGEvents instead
-(mouse down/up, and keyboard events with `keyboardSetUnicodeString` for
-typing), posted from `osascript -l JavaScript` (step 5). Verified live: tab
-controls (built-in `gotoPage` action), buttons, text inputs and drop-down
-selections all react to synthetic clicks, and a multi-step flow can be
-driven without a human.
-
-Procedure that worked:
-
-1. Get window bounds from `CGWindowListCopyWindowInfo` (window title is the
-   form title). Form content starts below the title bar (~28 pt).
-2. Locate click targets by OCR **bounding boxes**, not by guessing from form
-   JSON: capture the window (`screencapture -l <id>`), OCR with
-   `VNRecognizeTextRequest` per-observation bounding boxes (normalized 0-1,
-   origin bottom-left — convert to top-left), and click the label centre.
-   Tab labels merge into one OCR observation; derive per-tab centres from
-   the merged span's evenly spaced labels.
-3. **Activate the app first** (`tell application "4D" to activate`): the
-   host desktop's frontmost window silently swallows clicks aimed at the
-   covered 4D window — the cursor moves, the click lands on the wrong
-   window, and nothing appears to happen. Confirm the target is actually
-   visible with a full-screen capture before blaming coordinates.
-4. **`System Events` `click at {x, y}` is a silent no-op on 4D controls.** It
-   performs an accessibility press on the element under the point, which is
-   the window, so it returns `window "..." of application process 4D` without
-   an error and nothing fires (a refresh button left `observedAt` unchanged).
-   Post real mouse events instead. The permission is **Accessibility**
-   (Privacy & Security ▸ Accessibility, for the app that hosts the agent's
-   shell), not the Automation toggle for System Events; without it every
-   System Events click fails with `-25211 ... not allowed assistive access`.
-   Open the pane directly with
-   `open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"`.
-   Changes may need the host app restarted.
-5. Post the events from `osascript -l JavaScript`, not a compiled Swift
-   helper: it runs under the host app's grant, while a freshly compiled binary reported
-   `AXIsProcessTrusted() == false` and its events were dropped. Coordinates are
-   **points**, not screenshot pixels (divide a Retina capture by its scale, and
-   by the downscale factor if the image was shrunk for display):
-
-   ```js
-   // click.js -- osascript -l JavaScript click.js X Y
-   ObjC.import('ApplicationServices');
-   function run(a) {
-     const p = $.CGPointMake(parseFloat(a[0]), parseFloat(a[1]));
-     for (const t of [$.kCGEventMouseMoved, $.kCGEventLeftMouseDown, $.kCGEventLeftMouseUp]) {
-       $.CGEventPost($.kCGHIDEventTap, $.CGEventCreateMouseEvent($(), t, p, $.kCGMouseButtonLeft));
-       delay(0.1);
-     }
-   }
-   ```
-
-   Do this only when the user asked for a watched live test (see
-   [shared desktop](references/shared-desktop.md)); a modal `CONFIRM` dialog
-   is then reachable too, and its buttons can be clicked the same way.
-6. Verify each step by re-capturing and OCR-ing: page content after a tab
-   click, the results label after a button click, the re-ordered list box
-   after a search. OCR misreads glyphs (類似度 → 瀬似度); confirm wording in
-   the XLIFF/HTML source before reporting a text bug.
+See [synthetic clicks](references/synthetic-clicks.md) only for an explicitly requested watched live test; use the [shared-desktop safeguards](references/shared-desktop.md).
 
 ## Compile Check
 
 The canonical whole-project compile, for a project without component
 dependencies (with them, read the next section):
+
+Run this example only in a fresh private scratch copy of the project, from
+the directory containing its `Project/` folder. Before installing the
+startup method, inspect for a name collision. Confirm `compile.json` does
+not already exist, including as a symlink: `setText` overwrites it.
+Compilation may also change project files; preserve verified independent
+backups of any irreplaceable work outside disposable worktrees.
 
 ```4d
 // compileTest
@@ -1086,14 +593,13 @@ aborts the method at the compiler's progress dialog instead (seen on
 21.2 LTS 100695 even with `MESSAGES OFF`), run the same method with the
 full `4D --headless` binary; the details are in
 `skills/4dlsp/SKILL.md`, "Compiling headless with `Compile project`".
-Install the
-method in a scratch copy of the project when it should not be committed.
-When refreshing a scratch copy with `rsync --delete`, remember it also
+When refreshing a disposable scratch copy you own with `rsync --delete`,
+confirm the destination first; never use this on a user's project. It also
 **deletes the scratch-only files** (capture-chain methods, mock variants,
 `compileTest` itself) — re-create them after every sync, or exclude them;
 the symptom of a wiped method is `[-10508] Project method not found` at
 startup, which reads like a project defect.
-This catches what `4dlsp` misses (undeclared variables, form-method
+This can catch defects that `4dlsp` misses (undeclared variables, form-method
 parameters; see "The compiler also finds defects interpretation forgives").
 
 Two defect shapes from one interpreted-only HDI demo (21 R5, 110 errors
@@ -1147,8 +653,8 @@ report `The class cs.<Name> is unknown` plus warnings for every member beyond
 `new()`; the cause and the tested builds are in
 [4dproject: dependencies](../4dproject/references/dependencies.md#headless-validation).
 `Compile project` returns a status object; a zero tool exit without a fresh
-`success:true` in that file is not compilation success, so delete the report
-file before the run and treat a stale one as `not_run`.
+`success:true` in that file is not compilation success, so run in a fresh
+scratch copy with a new report path and treat a stale report as `not_run`.
 
 When the compile happens in the IDE instead, read
 `Data/Logs/<project>_errors.xml` (enable `<options error_file="true"/>`
@@ -1180,7 +686,7 @@ came out of projects that ran clean under `tool4d`:
 | `$file.parent.create()` as a statement | `This function has been called as a procedure.` | `create()` returns a Boolean; assign it (`$made:=$file.parent.create()`), do not declare it as `4D.Folder` or the next error is `Impossible to cast Boolean to 4D.Folder` |
 | `For each ($item; $collection)` in a class function or method, with no `var $item` anywhere | `The variable $ITEM has not been explicitly declared.` (reported once per use, name upper-cased). `validate` and `check-syntax` stay silent | declare it: `var $item : Object` (or add it to an existing `var` line). The loop variable is not auto-declared in compiled mode |
 | `#DECLARE($params : Object)` at the top of a form method (`Forms/<Name>/method.4dm`) | `Too many parameters have been passed to this method.` and `The parameter $1 has not been explicitly declared.`, `code.type` `formMethod`. Silent when interpreted and under `validate` | remove it; a form method receives no parameters, read `Form` (see [4dform](../4dform/SKILL.md)) |
-| `ON ERR CALL("handler"; ek local)` whose method reads `$1`, `$2`, `$3` | `The parameter $1 has not been explicitly declared.` | remove the parameters: a handler is called with none (`skills/4dlang/references/pitfalls.md`), so `$1`..`$3` are never set and a `#DECLARE` only silences the compiler. Read `Last errors`, `Error method`, `Error line` and `Error formula` instead (the `dump_on_err` sample above) |
+| `ON ERR CALL("handler"; ek local)` whose method reads `$1`, `$2`, `$3` | `The parameter $1 has not been explicitly declared.` | remove the parameters: a handler is called with none (`skills/4dlang/references/pitfalls.md`), so `$1`..`$3` are never set and a `#DECLARE` only silences the compiler. Read `Last errors`, `Error method`, `Error line` and `Error formula` instead (see the [`dump_on_err` sample](references/testing-and-diagnostics.md#when-a-startup-method-dies-with-no-output)) |
 
 `Compile project` does not choke on form-bearing projects: with forms
 present it still returned a normal status object with `formMethod`
@@ -1203,11 +709,12 @@ judgement. Report each explicitly.
 1. **The process exited with the expected code.** For a run that is meant
    to succeed that is `0`. A `0` is necessary but not sufficient: a failed
    `ASSERT` or a runtime error still exits `0` ("Exit Behavior" above), so
-   for a test suite the absence of `PASS` on stdout is the failure signal.
+   for a test suite a missing final completion marker is a failure signal,
+   even if some individual cases printed `PASS`.
 
 2. **The expected artifact exists and is non-empty** -- and was written
-   by *this* run. Delete it before invoking, so a stale file from an
-   earlier attempt cannot satisfy the check.
+   by *this* run. Use a new output path in a disposable working directory;
+   never delete or overwrite a differing user file to eliminate stale output.
 
 3. **The process terminated by itself.** A run that never returns has not
    succeeded, however plausible its output looks. This is what `QUIT 4D`
@@ -1221,7 +728,7 @@ Putting the three together:
 BIN="/Applications/4D 21 R3/tool4d.app/Contents/MacOS/tool4d"
 OUT="<project>/output.png"                     # /PACKAGE = the folder that contains Project/
 
-rm -f "$OUT"                                   # gate 2: no stale artifact
+test ! -e "$OUT" || { echo "Output already exists; choose a fresh path"; exit 1; }
 "$BIN" --project "<project>/Project/x.4DProject" \
        --startup-method project_form_to_image \
        --user-param "MyForm:1:/PACKAGE/output.png" \
@@ -1244,14 +751,25 @@ has not returned as a hang -- then check `QUIT 4D` placement, and check
 whether `DIALOG` was auto-dismissed because the run used a headless
 binary.
 
-For a test-suite run, gate 2 is the `PASS` marker rather than a file (swap
-`--dataless` for `--data ... --create-data` when the suite touches `ds`):
+For a test suite, use its report and a unique final completion marker in
+place of the output artifact. The example below applies only to a harness
+that prints `TEST_ALL_PASSED` **after every required case succeeds** (swap
+`--dataless` for `--data ... --create-data` when the suite touches `ds`).
+Use fresh log paths and check the report and unexpected diagnostics before
+declaring success:
 
 ```sh
-"$BIN" --dataless --startup-method=test_all --project=<project>/Project/<name>.4DProject \
-  | tee /tmp/run.log
-rc=${PIPESTATUS[0]}
-test "$rc" -eq 0 && grep -q PASS /tmp/run.log && echo "DONE"
+LOG_DIR=$(mktemp -d "${TMPDIR:-/tmp}/tool4d-test.XXXXXX") || exit 1
+PROJECT="<absolute path to the project's .4DProject file>"
+"$BIN" --dataless --startup-method=test_all --project="$PROJECT" \
+  >"$LOG_DIR/stdout" 2>"$LOG_DIR/stderr"
+rc=$?
+if test "$rc" -eq 0 && grep -Fxq 'TEST_ALL_PASSED' "$LOG_DIR/stdout"; then
+  echo "Completion marker observed; review the report and $LOG_DIR/stderr"
+else
+  echo "Test run failed or did not complete; inspect $LOG_DIR"
+  exit 1
+fi
 ```
 
 ### What the done-gate cannot catch
@@ -1296,733 +814,60 @@ segments.
 
 ## Bundled Startup Methods
 
-A startup method is the only way to make a headless 4D run do anything:
-`--startup-method` names a project method, and everything else arrives
-through `--user-param`. The eight methods below cover form capture and form
-execution, and this skill ships their source in `assets/`:
-
-```
-skills/4dcli/assets/
-  project_form_to_image.4dm
-  print_form_to_file.4dm
-  run_project_form.4dm
-  dialog_screenshot.4dm
-  goto_page_then_screenshot.4dm
-  screenshot_and_accept.4dm
-  dialog_screenshot_with_data.4dm
-  screenshot_in_form.4dm
-```
-
-They are ordinary project methods, not 4D built-ins. A project that does
-not have them cannot be driven this way until they are installed -- see
-"Installing a Bundled Method" below.
-
-All eight are generic: no table references, no project classes, no
-hardcoded paths. They are written untokenized and are verified to compile
-both in a project with `"tokenizedText": false` and in one that omits the
-key (tokenized default).
+The eight shipped methods in `assets/` provide form capture and execution; they are project methods, not 4D built-ins. Select the right engine and install only on an isolated project copy when needed.
 
 ### Contracts
 
-You do not need to read the asset files to use these. Each contract below
-is complete.
-
-| Method | `--user-param` | Binary | Effect |
-|---|---|---|---|
-| `project_form_to_image` | `FormName:Page:/out.png` | `tool4d` | Static-template screenshot to PNG. No CSS |
-| `print_form_to_file` | `FormName:Page:/out.pdf` | `tool4d` | Prints the form to PDF. CSS applied |
-| `run_project_form` | `FormName:Page:/out.json` | `4D`, no `--headless` | Opens the form, accepts it, writes the `Form` object as JSON |
-| `dialog_screenshot` | `FormName:Page:/out.png` | `4D`, no `--headless` | Runtime screenshot after `On Load`. Entry point of a three-method chain |
-| `goto_page_then_screenshot` | -- | -- | Chain link. Never invoked as a startup method |
-| `screenshot_and_accept` | -- | -- | Chain link. Never invoked as a startup method |
-| `dialog_screenshot_with_data` | `FormName:Page:lang:factory:/out.png` | `4D`, no `--headless` | `dialog_screenshot` plus a UI language (`SET DATABASE LOCALIZATION(lang)` before `DIALOG`; `""` keeps the default) and form data from `EXECUTE METHOD(factory; $form; FormName)` (`""` = `{}`). Same chain |
-| `screenshot_in_form` | -- (`CALL FORM($window; "screenshot_in_form"; $path)`) | `4D` | Captures a window from inside the process that owns it (`MODIFY SELECTION`, `MODIFY RECORD`, an app dialog) |
-
-All four entry points that take a path share the same `--user-param`
-shape, `FormName:Page:Path` (`dialog_screenshot_with_data` inserts
-`lang:factory` before the path, so it needs five segments; the rest
-applies to it too):
-
-* The value is split on `:`, and fewer than three segments is a silent
-  no-op return (the `dialog_screenshot` pair quits instead). The **path may itself contain colons**: everything from
-  the third segment onward is rejoined, so a Windows drive-letter path
-  such as `MyForm:1:C:\out.png` resolves correctly to `C:\out.png`. The
-  form name and the page number must not contain a colon.
-* A 4D filesystem path such as `/PACKAGE/out.png` is still the better
-  choice where it works -- it is platform independent and sandboxed.
-* A page number below 1 is clamped to 1.
-* The parent directory of the output path is created if missing.
-* **One separator per field, even when a middle segment is empty.** With
-  `dialog_screenshot_with_data`, an empty `factory` must be encoded as
-  `Form:1:lang::/out.png` (two consecutive colons), **not**
-  `Form:1:lang:::/out.png` (three): the extra separator creates an
-  additional empty segment, the rejoin shifts, and the path arrives as
-  `:/out.png` with a **leading colon**. `File()` still accepts the
-  colon-prefixed value (it looks like an HFS-style partial path), so the
-  run proceeds normally -- and then fails late and confusingly in the
-  chain's `WRITE PICTURE FILE`, which retries for tens of seconds and
-  dies with error 8 `文字列型の引数が必要です` ("a string argument was
-  required") without writing the file (or, without an error handler,
-  pops a 保存 save panel). When a capture silently produces no PNG,
-  trace the actual path value (`CaptureTrace("path=["+$path+"]")`) before
-  suspecting the screenshot commands themselves. Measured on 21.2 LTS
-  (100691).
-* **A factory of `""` captures less than the real app shows.** Forms in
-  the splash/version-gate pattern hide their labels when the matching
-  `Form` properties are Null (`If (Form.info=Null) OBJECT SET VISIBLE(...;
-  False)`), so `dialog_screenshot_with_data` with the default `{}` data
-  captures a near-empty window that looks like a rendering bug. Write a
-  throw-away factory method that returns the same object the real caller
-  passes (title, info, blog, minimumVersion for the HDI splash pattern)
-  and pass its name as the fourth segment. Install it only in the scratch
-  copy unless the project should keep it.
-
-The other three entry points -- `project_form_to_image`,
-`print_form_to_file` and `run_project_form` (which needs `4D`, see the
-table) -- additionally:
-
-* return without doing anything if the path is empty;
-* clamp a page beyond the form's page count to the last page, via
-  `FORM GET PROPERTIES`;
-* log the output path to standard output and quit when
-  `Application info.headless` is true (`run_project_form` quits in every
-  mode).
-
-`dialog_screenshot` does none of those three: it cannot call
-`FORM GET PROPERTIES` before the form is open, and an empty path makes
-the chain accept the dialog without writing a file.
-
-* **Content produced after `On Load` is not in the picture.**
-  `dialog_screenshot` captures on the first display cycle, so anything the
-  form fills from `On Timer` -- gallery thumbnails generated by a loop, a
-  status line polling a download -- is still empty or still showing its
-  placeholder. Measured with a form whose `On Load` only starts
-  `SET TIMER(5)` and whose `On Timer` renders six previews through a CLI:
-  the capture showed the placeholder in all six cells. **A
-  `DELAY PROCESS` does not fix this**: the chain runs in the form's own
-  process (`CALL FORM`), so the delay holds that process and its timer never
-  gets a turn. Call what the timer would have called, then let the window
-  repaint:
-
-  ```4d
-  If (Form#Null)
-  	If (Form.galleryPending=True)     // flag set by the form's On Load
-  		Form.galleryPending:=False
-  		MyDemo_Gallery()                // the method On Timer would call
-  	End if
-  End if
-  DELAY PROCESS(Current process; 300)   // repaint, not "wait for the timer"
-  var $screenshot : Picture
-  ```
-
-  Patch the copy of `screenshot_and_accept.4dm` in the scratch project (an
-  insertion before its `FORM SCREENSHOT` line) and keep the shipped asset
-  unmodified, so the next project starts from the plain chain. Guard the call
-  on `Form#Null` and on a flag the form already sets, so the same patch is
-  harmless in every other form it is copied into.
-
-**Caveat -- verify the PDF is not blank.** An 800-byte PDF with a valid
-`MediaBox` can be completely blank. On one host (macOS arm64, 4D 21.2 LTS
-build 21.100691, driven from the command line), *every* PDF produced through
-the 4D print layer initially came out with correct page geometry but an empty
-content stream -- `print_form_to_file` on a form known to render on screen,
-`PRINT SELECTION` with a table form, and `Print form` (whose returned height
-was 0) all wrote 1-page blank PDFs, in `tool4d` and in full `4D` alike. The
-root cause was **not** the host or the print layer: the table form declared
-no print-area markers, so its detail area had zero height. Declaring
-`markerHeader`/`markerBody` on the form fixed every path at once (same host,
-same code: a 76 KB 13-page report). See
-`skills/4dform/references/printing.md` ("Markers") for the form-side
-detail. Gate any print verification on rendered content (render the PDF to
-an image and check it is not single-colour), not on the file existing.
-
-Further measured print-layer behaviour on the same host:
-
-- `SET PRINT OPTION(Destination option; ...)` must run **before**
-  `OPEN PRINTING JOB`; changing the destination inside an open job fails with
-  error 1009.
-- `PRINT SELECTION`'s `*` (suppress the print dialog) and `>` (keep the
-  current print parameters) are mutually exclusive doc syntaxes, not
-  combinable flags. With a programmatic PDF destination, `>` raised error 81;
-  `*` is the right choice when `SET PRINT OPTION` already configured the
-  output.
-- Print jobs are non-blocking since 20 R4: the PDF file is written
-  **asynchronously after** `CLOSE PRINTING JOB`. Quitting immediately after
-  can leave the file missing or 0 bytes -- poll for the file (e.g. up to a
-  few seconds) before `QUIT 4D` or before reading it. When polling with
-  `File()`, mind the path type: `Create document`/`Document` return a
-  **platform path**, while `File()` defaults to `fk posix path` -- pass
-  `fk platform path` or the constructor raises an error right after the job.
-- Both `tool4d` and `4D --headless` print to a PDF destination. With an
-  explicit `OPEN PRINTING JOB` / `Print form` / `CLOSE PRINTING JOB`, both
-  wrote complete, data-bearing PDFs (21.2 LTS 100694, 100695 and 100711).
-  Without an explicit job, full `4D --headless` once wrote only 0-byte files
-  (100695), so use an explicit job, try `tool4d` first because it also quits
-  itself, and gate on the rendered PDF, not the file size.
-- **Fit the form inside the printable area.** `Print form` clips at the
-  driver's imageable area (measured on 21.2 LTS, 100695: an A4 sheet printed
-  to PDF clips to x 18..577, y 95..824 -- the margins are asymmetric). A
-  form built at full paper size (595 pt wide) loses its right border, and
-  anything below the body marker never prints at all. Keep the layout
-  ~520 pt wide and stop the frame rectangle a few pt above the body marker.
-- The asynchronous PDF write can complete only **after the process exits**
-  when the print runs **without an explicit job**: on the same host, an
-  in-process poll loop (`DELAY PROCESS` up to 25 s) never saw the file grow
-  past 0 bytes, yet the 49 KB PDF was on disk a few seconds after `tool4d`
-  quit. Wrap the printing in `OPEN PRINTING JOB` ... `CLOSE PRINTING JOB`
-  and the picture changes completely: the destination file is **complete
-  the moment `CLOSE PRINTING JOB` returns** (measured on 21.2 LTS, 100695:
-  first poll already saw the full 11,661-byte file). Poll from the shell
-  only for the job-less style.
-- Killing a GUI-mode `4D` with `SIGTERM` leaves a dirty journal; the next
-  **GUI** open then blocks on the integrate-journal prompt with no stdout
-  and no startup method running (headless reports the error instead). Also,
-  deleting `Data/data.journal` of a journaling-enabled data file bricks it
-  ("The correct log file for this data file could not be found") -- recreate
-  the data file instead. Wait for the previous capture's process to exit
-  (and check with `lsof`) before starting the next one against the same
-  data file. Measured on 21.2 build 21.100711.
-- The dirty state outlives the journal: a GUI `4D` killed with SIGTERM
-  (or SIGKILL) leaves its **WebViewerCEF helper processes alive**, and
-  after a few such kills the next GUI launches hang on unrelated modal
-  dialogs (data-file prompt, a 保存 save panel, even a シンタックスエラー
-  dialog for code that compiles) or crash outright with SIGSEGV --
-  `EXC_BAD_ACCESS / KERN_INVALID_ADDRESS at 0x0` on a `WebViewerCEF`
-  thread in `~/Library/Logs/DiagnosticReports/4D-*.ips`. The fix between
-  capture runs: kill the leftover `MacOS/4D` and WebViewerCEF processes
-  **matched on your project's path** (other sessions on the same desktop
-  run their own 4D projects; a bare `pkill 4D` kills theirs), then clear
-  the regenerable caches: `rm -rf ~/Library/Application\ Support/4D/CEF139_cache*`.
-  Concurrent 4D GUI instances from parallel sessions also contend over
-  the shared `~/Library/Application Support/4D` preferences and CEF
-  caches, which produces the same hang-on-random-dialog symptoms even
-  when every process is healthy -- give each capture a retry loop and
-  verify the output file exists instead of trusting the exit code. Delete
-  the target first (`rm -f out.png`): an existence check is true for a
-  stale file a previous attempt already wrote, and a retry loop then
-  reports success without a fresh capture.
-  Measured on 21.2 LTS (100691).
-- A second 4D instance pointed at the **same project and data file** while
-  one is still running does not fail loudly: the new process exits
-  **instantly with exit code 0, no output and no window**. This reads as a
-  healthy no-op and silently skips the whole run. Before concluding
-  anything about the method, check for a leftover process holding the
-  project (`ps aux | grep "MacOS/4D"`, matched on your project path), kill
-  it, and retry. The PID you hold in the shell is not 4D's
-  ([shared desktop](references/shared-desktop.md): do not trust `$!`).
-  Measured on
-  21.2 LTS (100691).
-- GUI-mode `4D` **ignores `SIGTERM` outright** — `timeout 90 4D ...` expires
-  without effect and the process keeps running (observed elapsed 12:55 on a
-  hung capture). Wrap captures as `timeout -k 5 90 4D ...` so the follow-up
-  `SIGKILL` lands, or kill by pattern with `pkill -9 -f` matched on the
-  run's unique `--user-param` token or project path -- never on a bare
-  `4D`/project name, which can hit a concurrent session's instance. The
-  journal cost of the hard kill is the dirty-journal
-  case above, acceptable when the data file is reproducible from a seed.
-  Measured on 21.2 LTS (100695).
-- A **runtime error during a GUI capture is a modal dialog, not a log line**:
-  e.g. passing a NULL entity attribute into a typed `Date` parameter in the
-  form's On Load chain raises `[54] Argument types are incompatible`, 4D
-  pops the error dialog, and the `DIALOG` capture hangs forever with an
-  empty stdout. Reproduce the form-coupled logic headless first (see the
-  `Form` bullet below), and treat "capture hangs with 0 bytes of output" as
-  "an error dialog is waiting on screen". Measured on 21.2 LTS (100695).
-- The `Form` object does not exist in a `--startup-method` context (assigning
-  `Form.xxx` fails with error -10701, shown in Japanese as
-  `未定義のオブジェクトです`). The same holds for a plain project method even
-  when it runs in the form's process: only code reached through the form
-  (object methods, `CALL FORM`-posted formulas) has `Form`, so pass values
-  in as `CALL FORM` parameters and let the form-side formula assign them. To
-  exercise form-coupled logic from the command line, `FORM LOAD` the form
-  first, which creates a `Form` context.
-- **Margins and paper are the default printer's, not the form's.** By default
-  4D applies the printer's dead margins, which offset the form from the paper
-  origin and clip whatever reaches the paper edge (right/bottom borders cut
-  off in the PDF). For the PDF destination call
-  `SET PRINTABLE MARGIN(0; 0; 0; 0)` (0 = paper margins on every side) and
-  force the paper with `SET PRINT OPTION(Paper option; 595; 842)` -- the
-  width/height are in points and otherwise follow the default printer. Keep
-  the form inside the printable area anyway (see the markers section of
-  `skills/4dform/references/form-concepts.md`). Measured on 21.2 LTS
-  (100694): a full-A4 form printed with default margins put its bottom object
-  exactly on the page edge; with paper margins zeroed and the form at 760 pt,
-  the rendered ink sat 51 pt from the right and 140 pt from the bottom edge.
-
-`project_form_to_image` renders the **static template**, so it never
-reflects `On Load` or any `Form.xxx` value. That is a property of
-`FORM SCREENSHOT`, not a limitation of the method -- see
-`skills/4dform/references/screenshot-rendering.md` for what the static
-template shows per object type. Use `dialog_screenshot` when you need the
-runtime appearance.
+Read the [method contracts](references/bundled-startup-methods.md#contracts) for parameters, prerequisites and output behavior.
 
 ### The `dialog_screenshot` Chain
 
-`dialog_screenshot` is one CLI entry point implemented as three methods,
-because of the rendering-cycle rule described under Pattern 4 below.
-Installing it means installing all three.
-
-State is handed between them on the form object:
-
-| Property | Set by | Read by |
-|---|---|---|
-| `Form.__page` | `dialog_screenshot` | `goto_page_then_screenshot` |
-| `Form.__screenshotPath` | `dialog_screenshot` | `screenshot_and_accept` |
-
-`dialog_screenshot` builds `$form`, assigns both properties, opens the
-form with `DIALOG($formName; $form; *)`, and issues
-`CALL FORM(goto_page_then_screenshot)`. That method navigates and chains
-`CALL FORM(screenshot_and_accept)`, which captures, writes the file,
-calls `ACCEPT`, and quits.
-
-**Caveat -- `formClass` and undeclared properties.** `__page` and
-`__screenshotPath` are assigned to the form object from outside the form.
-If the target form declares a `formClass`, the compiler checks
-`Form.xxx` accesses against the class and will emit **"Undeclared
-property 'xxx' used"** warnings for both. Fix it by declaring them in the
-form class:
-
-```4d
-property __page : Integer
-property __screenshotPath : Text
-```
-
-See the Form Class section of
-`skills/4dform/references/form-concepts.md`. These are warnings, not
-errors, so the capture still works -- but they will show up in `4dlsp`
-output and should not be mistaken for a defect in the form.
-
-**Caveat -- a form-data object replaces the class instance.** The generic
-template passes `$form` (a plain object) as `DIALOG`'s form data. On a
-form that declares a `formClass`, that object *is* `Form`: 4D never
-instantiates the class, so `On Load` fails the moment it calls a class
-method with **`A function was expected` (error 317)**, and the capture
-shows the window dimmed behind the error alert -- which reads as "the
-form is greyed out", not as a broken driver. Build the class instance and
-pass that instead:
-
-```4d
-var $lab : cs.TimeLab
-$lab:=cs.TimeLab.new()
-$lab.__page:=2
-$lab.__screenshotPath:=$path
-DIALOG("Lab"; $lab; *)
-```
-
-The two `__` properties still have to be declared in the class (see
-above). Keep both drivers when a project has plain-data forms *and* class
-forms: passing `Null` is not a fix, because it discards the page and
-output path that the chain reads back from `Form`.
-
-`dialog_screenshot_with_data` does this without a per-form driver: its
-`factory` segment names a project method that returns the form data, and
-its `lang` segment captures the form in a given UI language (one run per
-form and language for a localisation review, runtime-verified with `ja`
-and a `cs.ProjectListForm` instance):
-
-```4d
-#DECLARE($formName : Text) : Object
-If ($formName="ProjectList")
-	return cs.ProjectListForm.new()
-End if 
-return {}
-```
-
-**Caveat -- factory signature.** `EXECUTE METHOD(factory; $form; $formName)`
-uses the three-argument form of `EXECUTE METHOD`, where the **second**
-argument is the out-variable that receives the method's return value and
-the rest are the method's parameters. The factory must therefore be
-`#DECLARE($formName : Text) : Object`. Passing the form-name string as the
-second argument (or an Object-typed first factory parameter) raises
-`[54] Argument types are incompatible` at the call site, the startup method
-aborts before `DIALOG`, and the GUI process then idles with no windows --
-indistinguishable from a hang. The same "error before `QUIT 4D`" trap
-applies to any runtime error in a `--startup-method` under GUI `4D`:
-check that the PNG exists rather than the exit code, and never `kill -9`
-the process mid-capture — a dirty `.4DD` makes the next open raise a
-recovery MESSAGE dialog, which `tool4d` intercepts and aborts on
-(exit 1, no stdout). Use a fresh `--create-data` data file per capture
-run instead.
-
-Keep the factory out of the committed project if it exists only for
-captures.
-
-**Caveat -- options-driven splash forms.** An HDI-style splash whose `On Load`
-hides rows when `Form.title` / `Form.info` / `Form.minimumVersion` are Null
-captures as a nearly empty card under `dialog_screenshot`, because the driver
-passes an empty form data object and every `Form.xxx=Null` branch fires. Use
-`dialog_screenshot_with_data` with a factory that rebuilds the options object
-the real start method passes:
-
-```4d
-#DECLARE($formName : Text) : Object
-If ($formName="HDI")
-	var $options : Object
-	$options:=New object  // declare-only leaves it Null; assigning a property on Null errors
-	$options.title:=Localized string("HDI_Title")
-	$options.info:=Localized string("HDI_Info")
-	$options.blog:="https://blog.4d.com/..."
-	$options.minimumVersion:="2150"
-	return $options
-End if
-return {}
-```
-
-Measured on 21 R5 (100189) in
-the sample application:
-`dialog_screenshot` OCR'd as only the series brand and the Demo button, the
-factory capture showed title, version, info and blog rows.
-
-**Caveat -- binary.** `dialog_screenshot` requires `4D` **without**
-`--headless`, and does not work under `tool4d` at all. Headless mode
-auto-answers dialog boxes, so `DIALOG` is dismissed before the chained
-`CALL FORM` can run, and the process may then hang. The same applies to
-`run_project_form`.
-
-**Caveat -- content a form fills from `On Timer` is missing from the capture.**
-`CALL FORM` runs the chained method in the **form's own process**, so a
-`DELAY PROCESS` inside `screenshot_and_accept` delays that same process and
-gives its `On Timer` no turn: whatever the form fills after the first display
-cycle (thumbnails, a slow grid, a computed summary) is still absent when the
-screenshot is taken. The capture then shows an empty region of a window that is
-perfectly correct on screen -- and every measurement taken from the PNG agrees
-with the emptiness, so the wrong conclusion survives review. Produce the content
-explicitly from the chain instead of waiting for it:
-
-```4d
-If (Form#Null)
-	If (Form.galleryPending=True)          // a flag the form's On Load sets
-		Form.galleryPending:=False
-		$ms:=MyDemo_Gallery()              // same method the timer would call
-	End if
-End if
-DELAY PROCESS(Current process; 300)        // let the window repaint
-var $screenshot : Picture
-FORM SCREENSHOT($screenshot)
-```
-
-Repaint still needs a slice after the work: without the short delay the
-screenshot can precede the repaint that shows it. Measured on 21.3 LTS (100715)
-with a six-thumbnail gallery rendered from `On Timer`.
-
-**Headless class-form smoke test.** A form that declares a `formClass` can
-be loaded without a window: `FORM LOAD("Lab")` under `tool4d` instantiates
-the class instance, so `Form.<property>` reads are live right after it
-(observed reading a constructor-computed version Text and the rows of a
-collection property). That is a cheap check that the class constructor and
-its state survive before any GUI attempt; `FORM UNLOAD` releases the form.
-It does not paint widgets, so a `dataSource` typo still only surfaces when
-the widget is actually drawn -- cross-check the form JSON against the class
-properties separately.
+For runtime screenshots, read the [chain and GUI safeguards](references/bundled-startup-methods.md#the-dialog-screenshot-chain).
 
 ### Installing a Bundled Method
 
-Copy the asset to the project's methods directory, keeping the filename:
-
-```
-<project>/Project/Sources/Methods/<name>.4dm
-```
-
-Install only the methods the current task needs. Do not install all eight
-by reflex -- a screenshot task needs `project_form_to_image` alone.
-Installing `dialog_screenshot` or `dialog_screenshot_with_data` means
-installing the two chain links as well.
-
-Before writing each file, check whether it already exists:
-
-| State | Action |
-|---|---|
-| Absent | Write it. Report that you added it |
-| Present, byte-identical | Do nothing. Report that it was already installed |
-| Present, different | **Stop. Never overwrite.** Report the difference and let the user decide |
-
-The third case is not a formality. The method may be the user's own code
-that happens to share a name, or a modified copy whose behavior the
-project depends on. Overwriting it silently changes program behavior.
-
-Create files only under `Project/Sources/Methods/`. Do not modify the
-`.4DProject` file, forms, classes, or anything else in the project as
-part of installing a method.
-
-After installing, validate with the `4dlsp` skill:
-
-```sh
-tools/4dlsp/tool4d-lsp-stdio validate --workspace Project/ Sources/Methods/<name>.4dm
-```
-
-**Caveat -- name collisions.** 4D method names are global, so
-`run_project_form` or `test`-like names can collide with an existing user
-method. If a name is taken and the existing method is unrelated, install
-under a different name -- and remember that `--startup-method` must then
-be given the new name. Renaming an entry point does not require editing
-the chain links, but renaming a chain link does require editing the
-`Formula(...)` reference that calls it.
-
-If the user declines the install, the contracts above are complete enough
-to hand-author an equivalent method, or to drive the project through a
-startup method it already has.
+Follow the [installation and collision checks](references/bundled-startup-methods.md#installing-a-bundled-method).
 
 ## Startup-Method Patterns
 
-The patterns below are for writing your own startup method when the
-bundled ones do not fit. They are the same techniques the bundled methods
-use.
+For writing startup methods when the bundled methods do not fit, read the
+[startup-method patterns](references/startup-method-patterns.md).
 
 ### Pattern 1: Direct Test (no UI needed)
 
-Run commands against variables and write the result to a file:
-
-```4d
-//%attributes = {"invisible":true}
-var $st : Text
-$st:="Hello World"
-ST SET ATTRIBUTES($st; 1; 6; Attribute bold style; 1)
-
-var $result : Object
-$result:={}
-$result.styled:=$st
-$result.plain:=ST Get plain text($st)
-$result.length:=Length($st)
-
-var $file : 4D.File
-$file:=File("/RESOURCES/tests/result.json")
-$file.parent.create()
-$file.setText(JSON Stringify($result; *))
-
-QUIT 4D
-```
-
-```bash
-tool4d --project path/to/project.4DProject --startup-method test_method --dataless
-```
+See the [direct test pattern](references/startup-method-patterns.md#pattern-1-direct-test-no-ui-needed).
 
 ### Pattern 2: Form + DIALOG (UI needed)
 
-To observe form-level behavior -- `On Load`, object methods, `Form`
-population -- open the form and serialize the `Form` object afterwards:
-
-```4d
-//%attributes = {"invisible":true}
-var $formName : Text
-$formName:="MyForm"
-
-var $form : Object
-$form:={}
-
-var $window : Integer
-$window:=Open form window($formName)
-DIALOG($formName; $form; *)
-CALL FORM($window; Formula(ACCEPT))
-
-// $form now contains all Form.xxx values set during On Load
-var $file : 4D.File
-$file:=File("/RESOURCES/tests/form_result.json")
-$file.parent.create()
-$file.setText(JSON Stringify($form; *))
-
-QUIT 4D
-```
-
-This pattern requires `4D`, not `tool4d`, because it uses `DIALOG`. The
-bundled `run_project_form` is this pattern parameterised with
-`--user-param` (Pattern 3):
-
-```bash
-/Applications/4D\ 21\ R3/4D.app/Contents/MacOS/4D \
-  --project path/to/project.4DProject \
-  --startup-method run_project_form \
-  --user-param "FormName:1:/RESOURCES/tests/output.json" \
-  --dataless
-```
+See the [form and DIALOG pattern](references/startup-method-patterns.md#pattern-2-form--dialog-ui-needed).
 
 ### Pattern 3: Parameterized with `--user-param`
 
-The value is **not** delivered as a positional parameter: a startup method
-declared `#DECLARE($spec : Text)` finds `$1` empty at runtime, and a guard
-that quits on empty input then exits silently with no diagnostic. Read the
-value back with `Get database parameter` as shown.
-
-```4d
-var $userParamValue : Text
-var $paramStatus : Integer
-  // a function: the bare procedure form fails Compile project
-$paramStatus:=Get database parameter(User param value; $userParamValue)
-var $params : Collection
-$params:=Split string($userParamValue; ":")
-// $params[0] = form name, $params[1] = page, $params[2] = output path
-```
-
-One generic method can then drive any form/page combination.
+See the [parameterized pattern](references/startup-method-patterns.md#pattern-3-parameterized-with---user-param).
 
 ### Pattern 4: Runtime Screenshot with `dialog_screenshot`
 
-Combines `DIALOG` (which runs `On Load` code) with `FORM SCREENSHOT`
-(which captures the rendered state) in a single CLI call:
-
-```bash
-/path/to/4D --project path/to/project.4DProject \
-  --startup-method dialog_screenshot \
-  --user-param "FormName:Page:/RESOURCES/output.png" \
-  --dataless
-```
-
-Architecture: `dialog_screenshot` opens `DIALOG` with `*`
-(non-blocking), then `CALL FORM(goto_page_then_screenshot)`, then
-`CALL FORM(screenshot_and_accept)`.
-
-Full 4D also opens the Design environment (Explorer) behind the dialog.
-`FORM SCREENSHOT` captures the form only and is unaffected; a real-window
-capture by window ID (`references/shared-desktop.md`) is too. Never take a
-whole-screen `screencapture` to look at 4D: 4D is not frontmost, so it
-records the user's desktop and other apps (delete such images).
-
-#### Smoke-testing a running app without UI automation
-
-To test flows that start from buttons (open a second window, switch
-language), let a scratch startup method call the app's real entry point,
-then drive the open form with `CALL FORM(<window>; "<method the button
-calls>"; ...)`: the method runs in the form's context, as a click would.
-Between steps, log the state as JSON and quit:
-
-```4d
-// smoke_log -- appends one step to /PACKAGE/out/smoke.json
-#DECLARE($step : Text)
-ARRAY LONGINT($windows; 0)
-WINDOW LIST($windows)
-var $list : Collection:=[]
-var $i; $l; $t; $r; $b : Integer
-For ($i; 1; Size of array($windows))
-	GET WINDOW RECT($l; $t; $r; $b; $windows{$i})
-	$list.push({title: Get window title($windows{$i}); process: Window process($windows{$i}); rect: [$l; $t; $r; $b]})
-End for 
-var $file : 4D.File:=File("/PACKAGE/out/smoke.json")
-var $log : Collection:=$file.exists ? JSON Parse($file.getText()) : []
-$log.push({step: $step; language: Get database localization(Current localization); windows: $list})
-Folder("/PACKAGE/out").create()
-$file.setText(JSON Stringify($log; *))
-```
-
-`CALL FORM` callbacks queued by the startup method run only when the
-form's process is idle. A startup method that keeps running after
-queueing them -- for example a wait loop that polls for the capture file
--- starves them: the queued step never executes and the loop times out
-with no error. Let the startup method return instead and schedule the
-quit from a worker, as in `references/shared-desktop.md` ("Preparing the
-window from inside 4D"): the callback then runs at the next idle cycle,
-within a few hundred milliseconds of the return. Measured on 21 R5
-(100189): a callback queued by a `DIALOG(form; *)` startup method never
-ran during a 15-second wait loop in that same method, and ran 20 ticks
-after the method returned.
-
-Assert on the JSON from the shell (window count, titles in the new
-language, rects kept). Such a log caught a start method that opened two
-windows. Keep the harness in a scratch copy, out of the shipped project.
-
-#### Form Rendering Cycle
-
-4D defers form rendering to the end of each execution cycle (a form event
-or a `CALL FORM` execution). `FORM GOTO PAGE` and `FORM SCREENSHOT` in
-the **same** cycle therefore capture the **old** page.
-
-Chain `CALL FORM` calls instead; each one is a separate cycle:
-
-0. **Cycle 0** (`goto_page_then_screenshot`, first run): with
-   `DIALOG(...; *)` the queued `CALL FORM` can execute before the form's
-   first display cycle, and a `FORM GOTO PAGE` issued that early is
-   silently ignored -- the form then displays page 1 no matter what was
-   requested. The shipped asset requeues itself once (`Form.__hop`) so the
-   navigation lands on a displayed form.
-1. **Cycle 1** (`goto_page_then_screenshot`, second run): call
-   `FORM GOTO PAGE($page)`, then issue `CALL FORM(screenshot_and_accept)`.
-   Rendering happens at the end of this cycle.
-2. **Cycle 2** (`screenshot_and_accept`): call `FORM SCREENSHOT` -- now the
-   page is correctly rendered. Then `ACCEPT` and `QUIT 4D`.
-
-```4d
-// goto_page_then_screenshot -- called via CALL FORM
-If (Form.__hop=Null)  // first run may precede the first display cycle
-	Form.__hop:=1
-	CALL FORM(Current form window; Formula(goto_page_then_screenshot))
-	return 
-End if 
-FORM GOTO PAGE(Form.__page)
-// Chain: screenshot runs in the NEXT cycle, after this cycle renders
-CALL FORM(Current form window; Formula(screenshot_and_accept))
-```
-
-The same rule applies anywhere state is changed and then observed: the
-change and the observation must be in separate execution cycles.
-
-If the target form has a tab control with the `gotoPage` standard action,
-the action reverts programmatic `FORM GOTO PAGE` to the tab's own page --
-remove the action for the capture and restore it afterwards
-(`skills/4dform/references/objects/tab.md`, "Goto Page").
+See the [runtime screenshot pattern](references/startup-method-patterns.md#pattern-4-runtime-screenshot-with-dialog_screenshot), including the rendering cycle and capture limitations.
 
 #### Windows Owned by Another Process
 
-`FORM SCREENSHOT($window; $picture)` called from a different process on a
-window of a `MODIFY SELECTION` / `MODIFY RECORD` process hung until the
-timeout. Run the capture inside that window's own process instead:
-`CALL FORM($window; "screenshot_in_form"; $path)`, which calls
-`FORM SCREENSHOT($picture)` there (verified for output and input forms).
-`CALL FORM` from another process into an idle window is not guaranteed to
-run (`skills/4dlang/references/pitfalls.md`): wait for the PNG with a
-timeout, and if it never appears fall back to the real-window capture in
-`references/shared-desktop.md`.
-
-Find `$window` by title (`WINDOW LIST` + `Get window title`) or by process
-name, not with `Frontmost window`: with `--skip-onstartup`, or once
-`On Startup` has opened nothing, the Design Explorer is frontmost. List the
-window from **inside its own process** with plain `WINDOW LIST($wins)`: the
-all-processes form `WINDOW LIST($wins; *)` returned an **empty array** on
-21.2 LTS (100695) with the target window open in another process, so a
-cross-process search can loop forever. Before trusting an empty result,
-rule out a `var $wins : Integer` line ahead of `ARRAY LONGINT($wins; 0)`,
-which also leaves `WINDOW LIST` with no array to fill
-(`skills/4dlang/references/pitfalls.md`). Conversely, a window list
-logged from process 1 of a GUI run **includes the Design Explorer**
-(`<Project> - エクスプローラー` / `Explorer`, its own process): exclude it
-before asserting window counts or "all windows in one process" (a smoke
-check failed on it in a sample application,
-21.2 100711). the `--startup-method` already
-runs in process 1, so do not hop there with `CALL WORKER(1; ...)` (a
-self-queue that never runs); call the app's start method directly so the
-window opens in process 1. To probe
-a running app (menus, table forms, a language switch), use a test startup
-method that calls the app's real entry points and then captures each
-window this way. Keep such harness methods out of the committed project.
+See [cross-process capture](references/startup-method-patterns.md#windows-owned-by-another-process).
 
 #### Transparent Window Background
 
-Why `FORM SCREENSHOT` PNGs come back (nearly) transparent in dark
-appearance is in `skills/4dform/references/screenshot-rendering.md`: a
-dialog can look blank or a title missing. For review and README images,
-prefer the real-window capture (`references/shared-desktop.md`), which has
-an opaque background. When a `FORM SCREENSHOT` PNG is all you have,
-composite it before reviewing (Pillow):
-`python3 skills/4dcli/scripts/flatten_screenshot.py dark out.png`
-(`dark` = `#1E1E1E`, `light` = `#F6F6F6`). Do not add a form `colorScheme`
-just for captures: it changes the deliverable (pinning one is a
-deliberate design decision, `demo-presentation`, "Appearance").
-
-#### Scratch Copies
-
-When capturing from a copy of the project, copy `Project/`, `Resources/`
-(icons, `.lproj`, CSS images) **and** `Data/` if the forms show records.
-Without `Resources/`, every icon renders blank, which looks like a theme
-or dark-mode bug.
+See [transparent captures](references/startup-method-patterns.md#transparent-window-background).
 
 #### Where to Place `QUIT 4D`
 
-With `DIALOG($form; *)` (non-blocking) the process stays alive while the
-dialog is open. Put `QUIT 4D` inside the **last chained method**, after
-`ACCEPT` -- not in the startup method, or the process may exit before the
-chained `CALL FORM` runs.
+See [the quit placement rule](references/startup-method-patterns.md#where-to-place-quit-4d).
 
 ## Writing Output Files
 
-Write output next to the project with the filesystem objects, then read it
-back from the shell:
+On an isolated project copy, first choose a new private output directory
+and filename and confirm neither exists, including as a symlink.
+`setText` overwrites an existing file; never point this example at user data
+or a shared output. With authorized synthetic results, write using the
+filesystem objects, then read the output back from the shell:
 
 ```4d
 Folder("/PACKAGE/out").create()
@@ -2051,12 +896,12 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
 ## Tips
 
 * `QUIT 4D`: always include, or 4D stays open indefinitely in GUI mode.
-* Give tool4d a pseudo-terminal and clear stale runs first. In a shell
+* Give tool4d a pseudo-terminal where needed. In a shell
   with no controlling tty, tool4d can block in `open()` before printing
   anything, so invoke it as `timeout 180 script -q /dev/null "$TOOL4D" ...`.
   A timed-out or killed tool4d can keep the project locked and the next
-  run waits silently; before a retry `pkill -9 -f` only a pattern matched
-  on the project path, never a bare `tool4d`. Measured on 21.2 LTS (100695).
+  run waits silently; before retrying, stop only a verified process started
+  by this run, or wait for the other owner. Measured on 21.2 LTS (100695).
   Where the shell may not allocate a pty (some agent sandboxes), `script`
   itself fails with `script: openpty: Operation not permitted` before
   tool4d starts. Then run tool4d directly under `timeout` with stdout and
@@ -2072,8 +917,9 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   **buffered per process** and flushed when that process exits normally: a
   worker's lines can appear after the main task's, and a run killed with
   SIGKILL (or `QUIT 4D` while a worker is still writing) loses them. When a
-  run must prove a worker's progress, have the worker write to a file with
-  `File(...).setText(...)` instead of relying on stdout ordering. Neither
+  run must prove a worker's progress, have the worker write to a new private
+  file with `File(...).setText(...)` instead of relying on stdout ordering;
+  check for collisions because `setText` overwrites. Neither
   channel appends a line break: consecutive `LOG EVENT` messages
   **concatenate into one line** (seen with channel 6 on stderr, 21.2 LTS
   100695), which defeats line-oriented gates such as
@@ -2084,24 +930,26 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   `"4D" would like to access files in "..."` (TCC) when the project or data
   file lives in a protected folder (`~/Downloads`, `~/Documents`,
   `~/Desktop`) and the prompt blocks the whole startup sequence --
-  `On Startup` and `--startup-method` never run. Diagnose with
-  `screencapture -x` + OCR (or look at the screen): the fix is a human click
-  on **Allow**, after which the same command line works. If no human is
-  available, copy the whole project (`Project/`, `Resources/`, `Data/`) to a
-  scratch directory outside the protected folders -- `/tmp` is not
-  TCC-guarded -- and run the identical command line from there; the prompt
-  never appears. Measured on 21.2 LTS (100695), macOS 26: a project under
+  `On Startup` and `--startup-method` never run. With authorization and a
+  watched session, inspect the screen for the prompt. Screen capture
+  (`screencapture -x`) and OCR require explicit approval; follow
+  [shared-desktop safeguards](references/shared-desktop.md).
+  An authorized user can choose **Allow**. Alternatively, with permission
+  to copy the relevant project and data, use a private scratch copy outside
+  protected folders; do not expose sensitive data in a shared temporary
+  directory. Measured on 21.2 LTS (100695), macOS 26: a project under
   `~/Downloads` hung windowless on every launch; the same project under
-  `/tmp` opened and captured immediately.
-* A GUI 4D **cannot open a project while the console is locked**, and
-  nothing reports it: launched with `open -g -n -a 4D.app --args --project …
+  `/tmp` opened and captured immediately. This observation does not
+  establish the absence of prompts for every location or configuration.
+* In one observed run, GUI 4D did not open a project while the console was
+  locked and reported no error: launched with `open -g -n -a 4D.app --args --project …
   --startup-method …`, the process stays alive at 0 % CPU (~56 MB), opens
   neither the project nor the data file, creates no window and never runs
   its startup method -- so a quit guard *inside* 4D (a worker that
   `QUIT 4D`s after a delay) never fires either; only a shell deadline plus
-  `kill -9` of the run's own PID ends it. tool4d and `4D --headless` are
-  unaffected (the same suite ran in 3 s under `4D --headless` with the
-  screen locked). Check the lock before a GUI run and skip instead of
+  `kill -9` of the run's own PID ended it. The same suite ran in 3 s under
+  `4D --headless` with the screen locked; tool4d was also observed unaffected.
+  Check the lock before a GUI run and skip instead of
   waiting out deadlines:
   `swift -e 'import CoreGraphics; let d = CGSessionCopyCurrentDictionary() as? [String: Any]; print(d?["CGSSessionScreenIsLocked"] ?? 0)'`
   prints `1` when locked (the window list then also shows `loginwindow`
@@ -2132,9 +980,10 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   file").
 * A run that opens the data file can rewrite it even when the method only
   reads: the engine builds indexes on first use (`IndexManager ... built
-  ...` in the log) and the bytes of a committed `Data.4DD` change. In a
-  repo where `Data/` is committed on purpose, `git checkout` the data
-  files before committing, or the verification run ships binary churn.
+  ...` in the log) and the bytes of a committed `Data.4DD` change. Run
+  verification against a disposable copy instead. If a user's data file
+  changed, report it and preserve the current file; do not restore or
+  overwrite it without the user's explicit decision.
 * Runtime error line numbers count from the start of the **method or
   function** (the `Function` line is line 1), not from the start of the
   class file.
@@ -2143,51 +992,9 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   lines print even when it works -- see "Compiling with a Component
   Dependency" and
   [4dproject: dependencies](../4dproject/references/dependencies.md#headless-validation).
-* `SVG EXPORT TO PICTURE` needs an XML tree reference, not SVG text. Passing
-  the source text compiles (a reference is a Text) and fails, in the GUI as
-  well as headless, with `-9926 The referenced element is invalid` /
-  `action_description: "The XML command cannot be executed"`, leaving
-  `Picture size` at 0 even for a well-formed document. This was once
-  misdiagnosed as a missing rasterizer in `tool4d`. Parse first:
-  `$dom:=DOM Parse XML variable($svg)`, then
-  `SVG EXPORT TO PICTURE($dom; $picture)`, then `DOM CLOSE XML($dom)`; the
-  export then works headless and `Picture size` is greater than 0. An
-  unhandled failure like the one above may also abort later calls in the same
-  startup method with no catchable error; keeping component or `SystemWorker`
-  checks in their own `--startup-method` remains cheap insurance.
-* Where `FORM LOAD` stops: an unknown form name raises
-  `[81] The form was not found`, which is what makes a load a real assertion
-  rather than a no-op. Read objects with the current-form call after
-  `FORM LOAD`, not a name-taking variant (`skills/4dform/SKILL.md`, "Headless
-  Layout Check"); `FORM Convert to dynamic(<name>)` likewise fails with a
-  `[59]` argument error, not because a window is missing. Treat per-object
-  property checks as `not_run` without a GUI.
-* A `Catch` block is not a logging facility: `Last errors` can be empty
-  there (`[-10713] Index in collection is out of range`), and some failures
-  (`DOM Parse XML variable(<object property>)`, `[59]`) are caught by `Try`
-  yet never reach `ON ERR CALL`. Write a fixed sentinel from `Catch` and
-  assert on it; do not build a bridge from `Last errors[1]`.
-* A clean `Compile project` does not prove a method can run. Stale or removed
-  constants such as `Folder(Home folder)` compile without a single error and
-  abort at execution with `tool4d.FiFo [2] The constant value is invalid`,
-  which names neither the constant nor the line. When a
-  `--startup-method` run dies that way, bisect the constants
-  (`fk home folder`, `fk system folder`, ...) before suspecting paths.
-* A fix on disk does not reach a 4D instance that is already running. The
-  user's open 4D keeps the class and method code it loaded when the project
-  opened. If the same dialog returns with the **same line number** after a
-  fix that shifted the lines above it, the instance is stale, not the fix
-  wrong: ask the user to quit 4D completely and reopen the project. Before
-  saying so, prove the fix in a fresh instance of the user's exact build, old
-  code against fixed code: a scratch copy of the project for each, and a
-  startup method that wraps the call in `ON ERR CALL` (a parameterless
-  handler, like `dump_on_err` above, writing `Last errors` to a file), writes a small result object to a file, then
-  `QUIT 4D`. Launch with `open -n -a "<exact build>/4D.app" --args
-  --project=<copy> --dataless --skip-onstartup --startup-method=<name>`, poll
-  for the file, and stop only the PID you started (`references/shared-desktop.md`).
-  Observed in 4D 21.2 LTS (100691): the old class raised error 15 and drew 0
-  `<rect>`, the fixed class ran clean and drew 3; the user's restart then
-  cleared the dialog.
+* Compilation does not prove runtime behavior. For observed SVG export,
+  form-load, error-handler, constant and stale-instance failures, consult
+  [runtime failure cases](references/runtime-failure-cases.md).
 
 ## Smoke Scripts: Locating tool4d and Keeping Assertions Honest
 

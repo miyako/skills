@@ -534,34 +534,25 @@ Hierarchical lists support drag-and-drop for item reordering. The key events:
 **Drop position**: `Drop position` returns the position of the item the drop
 lands on, or -1 if dropped below the last item.
 
-**Implementation pattern for item move:**
+**Implementation considerations for item move:**
 
-```4d
-// On Begin Drag Over: serialize source item
-$context:=New object("itemRef"; $itemRef; "itemText"; $itemText)
-VARIABLE TO BLOB($context; $data)
-APPEND DATA TO PASTEBOARD("private.myapp.list.item"; $data)
+1. Validate the source, target, hierarchy and desired before/after semantics;
+   `-1` means below the last item, not an item to pass to `GET LIST ITEM`.
+2. Retain the source text, reference, sublist, expansion and any other
+   required item properties. Resolve the intended target reference before
+   positions change, or append for a valid end-of-list drop.
+3. Perform the change on an independent copy first. A delete without the
+   trailing `*` retains the detached sublist, but a failed insertion or
+   reattachment can still lose the item from the visible list. Preserve the
+   original until the entire move and its properties have been verified.
 
-// On Drop: move the item
-$dropPos:=Drop position
-// 1. Get source sublist BEFORE delete (preserve children)
-GET LIST ITEM($listRef; $srcPos; $tmpRef; $tmpText; $subList; $expanded)
-// 2. Get target item's ref BEFORE delete (INSERT IN LIST uses ref, not position)
-GET LIST ITEM($listRef; $dropPos; $targetRef; $targetText)
-// 3. Delete without trailing * (keeps sublist in memory)
-DELETE FROM LIST($listRef; $srcItemRef)
-// 4. Insert before target (or APPEND if dropped after last)
-INSERT IN LIST($listRef; $targetRef; $srcText; $srcItemRef)
-// 5. Re-attach sublist
-If (Is a list($subList))
-  SET LIST ITEM($listRef; $srcItemRef; $srcText; $srcItemRef; $subList; $expanded)
-End if
-```
-
-**Direction matters**: when moving DOWN, the source is above the target. After
-deleting the source, the target shifts up. To place the item at the target's
-original position, insert before the item at `dropPosition+1` (or APPEND if
-it was the last item).
+The previous illustrative sequence deleted the original item before
+insertion and did not handle end-of-list drops or failure recovery; do not
+use it as a production move implementation. It also suggested choosing the
+item at `dropPosition+1` when moving downward to compensate for shifting
+positions; that suggestion has not been verified here. Test before/after
+semantics, moves in both directions, same-item drops and nested items against
+the target runtime.
 
 ### In-Place Editing
 

@@ -23,8 +23,8 @@ description: >
 | Topic | Skill |
 |---|---|
 | XLIFF, `Localized string`, `Localized document path` details | `4dlocalise` |
-| Values stored as keys and shown as labels (status, category) | `4dlocalise` (`references/stored-enumerations.md`) |
-| Free text stored per language in the catalog (`nameEN`/`nameJA`) | `4dlocalise` (`references/language-attributes.md`) |
+| Values stored as keys and shown as labels (status, category) | [`4dlocalise` stored enumerations](../4dlocalise/references/stored-enumerations.md) |
+| Free text stored per language in the catalog (`nameEN`/`nameJA`) | [`4dlocalise` language attributes](../4dlocalise/references/language-attributes.md) |
 | ORDA create/drop/save | `4dorda` |
 | `.gitignore` for `Data/` | `4dproject` |
 | Replacing a technote's data set and the examples in its text | `technote-localise-demo-data` |
@@ -60,6 +60,13 @@ One JSON per language with the same keys, for example:
 
 ## Generator
 
+`GenerateData` is destructive: it drops records and resets sequence numbers.
+Use only a clearly identified disposable data file after explicit approval
+for the affected tables and records. Before working with existing data,
+preserve and verify independent backups outside disposable worktrees; do not
+assume a data file is disposable because it belongs to a demo. Check the
+target and consequences before running the generator.
+
 ```4d
 var $path:=Localized document path("sampleData.json")
 var $file : 4D.File
@@ -87,9 +94,11 @@ var $data : Object:=JSON Parse($file.getText())
 ## In the demo UI
 
 A "Generate sample data" button on the start screen (`4dstartup` hub)
-confirms, calls `GenerateData`, and reports the counts with a localised
-message (`LocalizedFormat`). Combined with the language switch, the presenter
-can show Japanese data, and attendees can regenerate data in their own language.
+identifies the affected data and asks for explicit confirmation before
+calling `GenerateData`; it reports the outcome and counts with a localised
+message (`LocalizedFormat`). Do not invoke it automatically. Combined with
+the language switch, the presenter can show Japanese data, and attendees can
+regenerate authorized disposable data in their own language.
 
 ## Audience realism
 
@@ -103,12 +112,14 @@ can show Japanese data, and attendees can regenerate data in their own language.
 
 ## Shipping data
 
-* If attendees should open the project with data, commit `Data/data.4DD`
+* If attendees should open the project with data, after explicit approval
+  for its contents and inclusion, commit `Data/data.4DD`
   (narrow the canonical `.gitignore` as described in `4dproject`), generated
   in the data language decided with the owner (`demo-presentation`,
   "Language Decisions"; by default the source language), and point to the
   regenerate button in the README. Data too large for the repository: `demo-data-distribution`.
-* Regenerate it with the final generator before the handoff commit.
+* Regenerate the authorized disposable copy with the final generator before
+  the handoff; do not overwrite existing data or commit it without approval.
 
 ## Checklist
 
@@ -117,5 +128,5 @@ can show Japanese data, and attendees can regenerate data in their own language.
 - [ ] Separator per language; no hard-coded spaces between fragments
 - [ ] Enumerations written as keys
 - [ ] Names unique where the UI lists them
-- [ ] Shipped data regenerated with the final generator, in the decided data language
+- [ ] If shipping data was authorized: disposable copy regenerated with the final generator, in the decided data language
 - [ ] Runtime screenshot of the main list in each language (`4dcli`)
