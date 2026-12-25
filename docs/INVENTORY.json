@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 365,
-    "tracked_bytes": 3940177,
-    "tracked_markdown_bytes": 1931706,
+    "tracked_bytes": 3943005,
+    "tracked_markdown_bytes": 1932934,
     "skill_count": 49,
     "router": {
       "bytes": 26555,
@@ -519,23 +519,23 @@
       "name": "4dcss",
       "path": "4d-skills/skills/4dcss/SKILL.md",
       "group": "forms and UI",
-      "purpose": "4D form stylesheets: styleSheets.css / styleSheets_mac.css / styleSheets_windows.css and the form \"css\" property, 4D CSS syntax and specificity (form JSON beats CSS), class assignment, dark mode with prefers-color-scheme and the \"automatic\" / \"automaticAlternate\" colour values, resolving theme colours at runtime with hidden reference objects, and macOS Tahoe Liquid Glass / Fluent UI form themes (form-theme media queries, theme-specific sizing, FORM theme).",
-      "description": "4D form stylesheets: styleSheets.css / styleSheets_mac.css / styleSheets_windows.css and the form \"css\" property, 4D CSS syntax and specificity (form JSON beats CSS), class assignment, dark mode with prefers-color-scheme and the \"automatic\" / \"automaticAlternate\" colour values, resolving theme colours at runtime with hidden reference objects, and macOS Tahoe Liquid Glass / Fluent UI form themes (form-theme media queries, theme-specific sizing, FORM theme).",
-      "bytes": 8711,
-      "lines": 185,
-      "words": 1222,
-      "sha256": "7f009b41ad2c1d9c26006d2829ce354f55c9f503b11da37bb26064069fba3206",
+      "purpose": "4D form stylesheets: styleSheets.css / styleSheets_mac.css / styleSheets_windows.css and the form \"css\" property, 4D CSS syntax and specificity (form JSON normally beats CSS), class assignment, dark mode with prefers-color-scheme and the \"automatic\" / \"automaticAlternate\" colour values, resolving theme colours at runtime with hidden reference objects, and macOS Tahoe Liquid Glass / Fluent UI form themes (form-theme media queries, theme-specific sizing, FORM theme).",
+      "description": "4D form stylesheets: styleSheets.css / styleSheets_mac.css / styleSheets_windows.css and the form \"css\" property, 4D CSS syntax and specificity (form JSON normally beats CSS), class assignment, dark mode with prefers-color-scheme and the \"automatic\" / \"automaticAlternate\" colour values, resolving theme colours at runtime with hidden reference objects, and macOS Tahoe Liquid Glass / Fluent UI form themes (form-theme media queries, theme-specific sizing, FORM theme).",
+      "bytes": 9044,
+      "lines": 188,
+      "words": 1260,
+      "sha256": "e88699947d542c3d516e2479fac4bf145bedf46967af95bbce11c1bdf8c0bab6",
       "tokens": null,
       "references": [
         {
           "path": "4d-skills/skills/4dcss/references/dark-mode.md",
-          "bytes": 16992,
-          "sha256": "8d8a4ff62fc1cf316fd2798648409c3341b37ccb807627567433452be552a33d"
+          "bytes": 17466,
+          "sha256": "eac08ad8672079ae387da8ce2dcce741fd07ae54e8b20f2c5805cd5a0dc67fb5"
         },
         {
           "path": "4d-skills/skills/4dcss/references/form-themes.md",
-          "bytes": 13337,
-          "sha256": "9bee98a3a79a16b37397607154e0bdcc96ad46a0650086e3b8f73f6b4d8f6990"
+          "bytes": 13370,
+          "sha256": "57ab0b0f7c6fc75e9684759d9dc199d9a7d853c6fa1d707e51dd3adc94eb0eda"
         }
       ],
       "resources": [],
@@ -3276,28 +3276,28 @@
     {
       "path": "4d-skills/skills/4dcss/SKILL.md",
       "index_mode": "100644",
-      "index_object": "23d382650a1a75a8e10580af4dd3ca10a3d5b69c",
+      "index_object": "fb38a04e6127b349e899c3209ac4baa1a5db1d6d",
       "kind": "file",
-      "bytes": 8711,
-      "sha256": "7f009b41ad2c1d9c26006d2829ce354f55c9f503b11da37bb26064069fba3206",
+      "bytes": 9044,
+      "sha256": "e88699947d542c3d516e2479fac4bf145bedf46967af95bbce11c1bdf8c0bab6",
       "executable": false
     },
     {
       "path": "4d-skills/skills/4dcss/references/dark-mode.md",
       "index_mode": "100644",
-      "index_object": "4dfc25e361b8fa7027f9a3f1b62890fd19f51827",
+      "index_object": "8b4bf2917848d20553f6cb8240ae180ff736edd8",
       "kind": "file",
-      "bytes": 16992,
-      "sha256": "8d8a4ff62fc1cf316fd2798648409c3341b37ccb807627567433452be552a33d",
+      "bytes": 17466,
+      "sha256": "eac08ad8672079ae387da8ce2dcce741fd07ae54e8b20f2c5805cd5a0dc67fb5",
       "executable": false
     },
     {
       "path": "4d-skills/skills/4dcss/references/form-themes.md",
       "index_mode": "100644",
-      "index_object": "a73b843300fd771e8ffe082e2b2fa92c694d5739",
+      "index_object": "443db7c17039755d4163c0e9baa1ee15a84f68bb",
       "kind": "file",
-      "bytes": 13337,
-      "sha256": "9bee98a3a79a16b37397607154e0bdcc96ad46a0650086e3b8f73f6b4d8f6990",
+      "bytes": 13370,
+      "sha256": "57ab0b0f7c6fc75e9684759d9dc199d9a7d853c6fa1d707e51dd3adc94eb0eda",
       "executable": false
     },
     {
@@ -4680,10 +4680,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "e15af99b29c3f63d44b1a1fd2c8037e5d7ece34b",
+      "index_object": "f6cacaf9b805847d73a21a3975a2853831cbe94b",
       "kind": "file",
-      "bytes": 16604,
-      "sha256": "572ed5f824fa4ae762818bc1a4979c6bcdae5a15936a99518fcfa276446e0810",
+      "bytes": 16992,
+      "sha256": "9323c60f31330d8407916355443035fd1c7911f823588b3b07d391d02a614352",
       "executable": false
     },
     {
@@ -4694,10 +4694,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "ae73bd54ebabbed69c75d81ed8398cc6a7a122f0",
+      "index_object": "286365127292316bd591b88059e030591918d916",
       "kind": "file",
       "bytes": 6389,
-      "sha256": "41a3b7152144a751bf16c6563d5c689994b2f44c8e30622a759a31ad0fc7b755",
+      "sha256": "7b96236a57c549d660312f9b73dd552c931e9f7d7bf8683299232b8af544e845",
       "executable": false
     },
     {
@@ -4721,10 +4721,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "f8657127608ebb6c11fac07120888331dc0b6aec",
+      "index_object": "3a83df3459ed1a9970ff5831413c0fc8a5aaf5f4",
       "kind": "file",
-      "bytes": 32748,
-      "sha256": "1a6a05b1dc91b0f67e81fa8f29e84b76801119741db7887c4366d0ba201bc468",
+      "bytes": 34348,
+      "sha256": "08deda45d20cf7a9d5b15e2dc8bb5b2dabb855d069a6c1f44d9e510bd31d7773",
       "executable": false
     },
     {

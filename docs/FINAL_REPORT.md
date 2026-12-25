@@ -51,11 +51,17 @@ affected changes. Safe release extraction and collision-free installation
 are required, but no general installer implements those checks. The release's
 licenses and platform signatures must be preserved.
 
+The CSS audit clarified that JSON wins over ordinary stylesheet declarations,
+while `!important` can override it according to the 4D 21 R5 beta reference.
+Theme migration now separates inspecting shared-rule effects from authorized
+edits, retains the CSS-managed geometry pattern, and does not infer general
+clickable-picture impossibility or sufficient contrast from isolated examples.
+
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-146 unchanged canonical files, 34 changed files, 18 added files and
+144 unchanged canonical files, 36 changed files, 18 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -102,7 +108,7 @@ are tested; its cases have not been evaluated by a model.
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 149 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
 | `python3 .github/scripts/reference_reachability.py` | 98 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 146 unchanged, 34 changed, 18 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 144 unchanged, 36 changed, 18 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |

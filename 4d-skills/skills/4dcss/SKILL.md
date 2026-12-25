@@ -3,7 +3,7 @@ name: 4dcss
 description: >
   4D form stylesheets: styleSheets.css / styleSheets_mac.css /
   styleSheets_windows.css and the form "css" property, 4D CSS syntax and
-  specificity (form JSON beats CSS), class assignment, dark mode with
+  specificity (form JSON normally beats CSS), class assignment, dark mode with
   prefers-color-scheme and the "automatic" / "automaticAlternate" colour
   values, resolving theme colours at runtime with hidden reference objects,
   and macOS Tahoe Liquid Glass / Fluent UI form themes (form-theme media
@@ -101,8 +101,10 @@ From lowest to highest:
 4. **a property written directly in the `.4DForm` JSON**
 5. `!important` (discouraged)
 
-A value left in the form JSON always wins over CSS. To move a value into
-CSS:
+A value left in the form JSON wins over a normal CSS declaration;
+`!important` can override it, as documented by 4D's 21 R5 beta
+[stylesheet reference](https://developer.4d.com/docs/FormEditor/stylesheets#json-vs-style-sheet).
+Verify behavior in the target version. To move a value into CSS:
 
 1. **remove** the property from the object in `.4DForm`;
 2. **add** a `"class"` to the object;
@@ -176,8 +178,9 @@ References:
 
 * Re-read the edited `.4DForm` files and confirm no JSON value still
   overrides the class you added.
-* `grep` every form, not only the one you were asked about: appearance rules
-  are project-wide.
+* Inspect forms that can be affected by a shared rule, including outside the
+  requested edit scope; shared appearance rules can have project-wide effects.
+  Do not expand edits beyond the authorized scope.
 * Test by toggling the system appearance (light/dark) and, for form themes,
   on the platform concerned.
 * Every theme a rule names sits in its platform file ("Stylesheet Files").

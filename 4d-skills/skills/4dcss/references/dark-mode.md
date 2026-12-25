@@ -7,7 +7,8 @@ References:
 - CSS in 4D: https://developer.4d.com/docs/FormEditor/stylesheets
 
 Dark/light rules are cross-platform: put them in `styleSheets.css`. File
-locations, syntax and the specificity rule (form JSON beats CSS) are in
+locations, syntax and the specificity rule (form JSON normally beats CSS,
+except for `!important`) are in
 `../SKILL.md`.
 
 ## `prefers-color-scheme`
@@ -82,7 +83,7 @@ the objects.
   supported colour scheme; use CSS media queries for custom colours that
   need light and dark variants.
 
-- **A JSON colour beats a dark CSS rule for that object.** Symptom: in
+- **A JSON colour beats a normal dark CSS rule for that object.** Symptom: in
   dark mode, panels stay white and their text (now light) is invisible.
   Cause: `"fill": "#FFFFFF"` (or a fixed `stroke`) left in the
   `.4DForm`, while the class gives a dark value. Remove the JSON value and
@@ -247,7 +248,9 @@ If you want a custom odd-row background (instead of fully automatic), do it via 
 
 - Never hardcode light-mode-only colours in meta source methods.
 - Use the hidden-rectangle reference technique described above.
-- White text (`#FFFFFF`) on a coloured background (e.g., red `#FF4040`) is acceptable in both modes because the cell fill provides contrast.
+- White text (`#FFFFFF`) on a coloured background (e.g., red `#FF4040`)
+  remains on that background in both modes, but this alone does not establish
+  sufficient contrast. Check the actual colour pair and applicable target.
 - Fix every assignment site of a meta-source array (load and refresh handlers), not only the first one -- see the audit steps under "Use Case: Listbox Meta Expression".
 
 
@@ -319,13 +322,19 @@ When the theme pass reaches a picture that must also be clickable, the obvious
    ["onClick"]}` compiles and runs -- but every frame renders empty (the page
    shows through) when the picture is assigned at runtime.
 
-So a non-transparent picture that must handle clicks has no single supported
-object on these builds. Ship a reference sheet plus a separate control (a
-dropdown, a button per row) rather than three hacks stacked, and say in the
-README that the tiles are not clickable instead of leaving a dead target.
+These three approaches did not produce a working clickable picture in those
+observations; they do not prove that no other approach or version can. A
+reference sheet plus a separate control (a dropdown or a button per row) is
+one fallback. If used, say in the README that the tiles are not clickable
+instead of leaving a dead target.
 
 
 ## Checklist for Dark Mode Migration
+
+Apply this checklist to the authorized migration scope. Inspect other affected
+forms and assignment sites when shared styles or methods can affect them, but
+do not change them without authorization. Adding automatic colours or replacing
+fixed values is a design change, not a universal requirement for every object.
 
 1. **Scan forms** for hardcoded `stroke` and `fill` colours across **every** object type, not just shapes — a `text` object's `fill` is its background and is just as easy to leave hardcoded as a rectangle's; check `stroke` and `fill` independently on each object since one can be `"automatic"` while the other is still a fixed hex value. Restrict this to `form.4DForm`/CSS property values, not colour-looking hex codes inside JSON/HTML/rich-text *content* fields (see scope note above).
 2. **Scan forms** for objects that **omit** `fill` or `stroke` entirely — these use an internal default, not `"automatic"`. Add `"fill": "automatic"` or `"stroke": "automatic"` explicitly so they adapt to dark mode. Pay special attention to full-form background rectangles.
