@@ -988,51 +988,9 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   lines print even when it works -- see "Compiling with a Component
   Dependency" and
   [4dproject: dependencies](../4dproject/references/dependencies.md#headless-validation).
-* `SVG EXPORT TO PICTURE` needs an XML tree reference, not SVG text. Passing
-  the source text compiles (a reference is a Text) and fails, in the GUI as
-  well as headless, with `-9926 The referenced element is invalid` /
-  `action_description: "The XML command cannot be executed"`, leaving
-  `Picture size` at 0 even for a well-formed document. This was once
-  misdiagnosed as a missing rasterizer in `tool4d`. Parse first:
-  `$dom:=DOM Parse XML variable($svg)`, then
-  `SVG EXPORT TO PICTURE($dom; $picture)`, then `DOM CLOSE XML($dom)`; the
-  export then works headless and `Picture size` is greater than 0. An
-  unhandled failure like the one above may also abort later calls in the same
-  startup method with no catchable error; keeping component or `SystemWorker`
-  checks in their own `--startup-method` remains cheap insurance.
-* Where `FORM LOAD` stops: an unknown form name raises
-  `[81] The form was not found`, which is what makes a load a real assertion
-  rather than a no-op. Read objects with the current-form call after
-  `FORM LOAD`, not a name-taking variant (`skills/4dform/SKILL.md`, "Headless
-  Layout Check"); `FORM Convert to dynamic(<name>)` likewise fails with a
-  `[59]` argument error, not because a window is missing. Treat per-object
-  property checks as `not_run` without a GUI.
-* A `Catch` block is not a logging facility: `Last errors` can be empty
-  there (`[-10713] Index in collection is out of range`), and some failures
-  (`DOM Parse XML variable(<object property>)`, `[59]`) are caught by `Try`
-  yet never reach `ON ERR CALL`. Write a fixed sentinel from `Catch` and
-  assert on it; do not build a bridge from `Last errors[1]`.
-* A clean `Compile project` does not prove a method can run. Stale or removed
-  constants such as `Folder(Home folder)` compile without a single error and
-  abort at execution with `tool4d.FiFo [2] The constant value is invalid`,
-  which names neither the constant nor the line. When a
-  `--startup-method` run dies that way, bisect the constants
-  (`fk home folder`, `fk system folder`, ...) before suspecting paths.
-* A fix on disk does not reach a 4D instance that is already running. The
-  user's open 4D keeps the class and method code it loaded when the project
-  opened. If the same dialog returns with the **same line number** after a
-  fix that shifted the lines above it, the instance is stale, not the fix
-  wrong: ask the user to quit 4D completely and reopen the project. Before
-  saying so, prove the fix in a fresh instance of the user's exact build, old
-  code against fixed code: a scratch copy of the project for each, and a
-  startup method that wraps the call in `ON ERR CALL` (a parameterless
-  handler, like `dump_on_err` above, writing `Last errors` to a file), writes a small result object to a file, then
-  `QUIT 4D`. Launch with `open -n -a "<exact build>/4D.app" --args
-  --project=<copy> --dataless --skip-onstartup --startup-method=<name>`, poll
-  for the file, and stop only the PID you started (`references/shared-desktop.md`).
-  Observed in 4D 21.2 LTS (100691): the old class raised error 15 and drew 0
-  `<rect>`, the fixed class ran clean and drew 3; the user's restart then
-  cleared the dialog.
+* Compilation does not prove runtime behavior. For observed SVG export,
+  form-load, error-handler, constant and stale-instance failures, consult
+  [runtime failure cases](references/runtime-failure-cases.md).
 
 ## Smoke Scripts: Locating tool4d and Keeping Assertions Honest
 
