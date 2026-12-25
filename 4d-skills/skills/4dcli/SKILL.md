@@ -926,24 +926,26 @@ The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
   `"4D" would like to access files in "..."` (TCC) when the project or data
   file lives in a protected folder (`~/Downloads`, `~/Documents`,
   `~/Desktop`) and the prompt blocks the whole startup sequence --
-  `On Startup` and `--startup-method` never run. Diagnose with
-  `screencapture -x` + OCR (or look at the screen): the fix is a human click
-  on **Allow**, after which the same command line works. If no human is
-  available, copy the whole project (`Project/`, `Resources/`, `Data/`) to a
-  scratch directory outside the protected folders -- `/tmp` is not
-  TCC-guarded -- and run the identical command line from there; the prompt
-  never appears. Measured on 21.2 LTS (100695), macOS 26: a project under
+  `On Startup` and `--startup-method` never run. With authorization and a
+  watched session, inspect the screen for the prompt. Screen capture
+  (`screencapture -x`) and OCR require explicit approval; follow
+  [shared-desktop safeguards](references/shared-desktop.md).
+  An authorized user can choose **Allow**. Alternatively, with permission
+  to copy the relevant project and data, use a private scratch copy outside
+  protected folders; do not expose sensitive data in a shared temporary
+  directory. Measured on 21.2 LTS (100695), macOS 26: a project under
   `~/Downloads` hung windowless on every launch; the same project under
-  `/tmp` opened and captured immediately.
-* A GUI 4D **cannot open a project while the console is locked**, and
-  nothing reports it: launched with `open -g -n -a 4D.app --args --project …
+  `/tmp` opened and captured immediately. This observation does not
+  establish the absence of prompts for every location or configuration.
+* In one observed run, GUI 4D did not open a project while the console was
+  locked and reported no error: launched with `open -g -n -a 4D.app --args --project …
   --startup-method …`, the process stays alive at 0 % CPU (~56 MB), opens
   neither the project nor the data file, creates no window and never runs
   its startup method -- so a quit guard *inside* 4D (a worker that
   `QUIT 4D`s after a delay) never fires either; only a shell deadline plus
-  `kill -9` of the run's own PID ends it. tool4d and `4D --headless` are
-  unaffected (the same suite ran in 3 s under `4D --headless` with the
-  screen locked). Check the lock before a GUI run and skip instead of
+  `kill -9` of the run's own PID ended it. The same suite ran in 3 s under
+  `4D --headless` with the screen locked; tool4d was also observed unaffected.
+  Check the lock before a GUI run and skip instead of
   waiting out deadlines:
   `swift -e 'import CoreGraphics; let d = CGSessionCopyCurrentDictionary() as? [String: Any]; print(d?["CGSSessionScreenIsLocked"] ?? 0)'`
   prints `1` when locked (the window list then also shows `loginwindow`

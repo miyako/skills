@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 389,
-    "tracked_bytes": 4214747,
-    "tracked_markdown_bytes": 2022716,
+    "tracked_bytes": 4215400,
+    "tracked_markdown_bytes": 2023044,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -196,10 +196,10 @@
       "group": "tooling and development",
       "purpose": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
       "description": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
-      "bytes": 59072,
-      "lines": 1116,
-      "words": 8699,
-      "sha256": "1d42b15e4127937324a1ec0eaf2b7feb4687d2538136e5bbfc02de47255eb989",
+      "bytes": 59235,
+      "lines": 1118,
+      "words": 8710,
+      "sha256": "2c31a201d056313f20d247eb2b797d12178f8f41bfafebbda293bfb182c26e9d",
       "tokens": null,
       "references": [
         {
@@ -3157,10 +3157,10 @@
     {
       "path": "4d-skills/skills/4dcli/SKILL.md",
       "index_mode": "100644",
-      "index_object": "175343fa04ed2bb80181a7426f3db285fefb8220",
+      "index_object": "9d87879d91c54691a945607033f77cbd19b36259",
       "kind": "file",
-      "bytes": 59072,
-      "sha256": "1d42b15e4127937324a1ec0eaf2b7feb4687d2538136e5bbfc02de47255eb989",
+      "bytes": 59235,
+      "sha256": "2c31a201d056313f20d247eb2b797d12178f8f41bfafebbda293bfb182c26e9d",
       "executable": false
     },
     {
@@ -5002,10 +5002,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "379cfd021e3645392ace7ab651043051c436a09a",
+      "index_object": "214d92d53dd48d85b2f6fdee355f045e5de05e26",
       "kind": "file",
-      "bytes": 41128,
-      "sha256": "dbde733a8df366cb63512c2ecba81db8da454c07728b0ee5ed9db77be0838877",
+      "bytes": 41293,
+      "sha256": "c8c9cade9f08cefe0868684651c68d24996567f8d45c1756e934322b3afcf6fc",
       "executable": false
     },
     {
@@ -5016,10 +5016,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "e84ec3b97bb6e286b73c55c11ec66d07248441f2",
+      "index_object": "3fbcb5430fb29c10171b7ff225d135c0ab72ac5d",
       "kind": "file",
       "bytes": 6409,
-      "sha256": "a4bd92b7dc9fcea0f4d021a1602bf610ab84e7491ae1c3ed71d941238ecc6ef6",
+      "sha256": "192c25eff3f72495fd812bb79fa7dbad9c9f7648d719e4ad5cb4bc4597a9ce44",
       "executable": false
     },
     {
@@ -5034,19 +5034,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "49c19f9c6f03b17220787441475f25b6e510ff5c",
+      "index_object": "c54ff197f8f01d97575d52a5ac09dd7b180305c3",
       "kind": "file",
       "bytes": 3909,
-      "sha256": "1c3ec5ff889309898dfe8062df33c9e68a34bb6ca26b54e5832468f623684699",
+      "sha256": "55c07dd24a1ddf7ca4d94c4c5d82fb12138beece9c91107d28cbae94948b3e23",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "ec49bc8fa838e93ba6fc78438d5f43801650db64",
+      "index_object": "11e2853b2fd58b60b1e887d2dbad0c2b50aaee7b",
       "kind": "file",
-      "bytes": 159689,
-      "sha256": "731a96aad69473c693d5e1d1bca3b27c08fe0d99bf9b1976552218367162dce4",
+      "bytes": 160014,
+      "sha256": "b10f7942d5bc7fc2dd57291dd4c9e95363e88a66cd42eec329a12f006413967c",
       "executable": false
     },
     {

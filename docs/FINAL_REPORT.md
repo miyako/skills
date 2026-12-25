@@ -16,7 +16,9 @@ and conditional retrieval. The pilot clarifies `4dlang` ownership, allows
 its required checks, and reconciles unsafe `4dcli` cleanup advice with
 PID-scoped shared-desktop guidance. Web-area capture now follows the same
 run-owned PID rule rather than matching a window by owner and title alone;
-no new GUI capture was performed. Subsequent targeted safety changes cover
+the TCC troubleshooting guidance also requires approval for desktop capture
+and sensitive-data copies, and scopes its locked-screen observation to the
+observed run. No new GUI capture was performed. Subsequent targeted safety changes cover
 data files, untracking provisioned binaries and historical tool-installation
 examples. The eight bundled 4dcli startup-method contracts and installation
 guidance were moved intact to a task-specific reference, with routes from the
