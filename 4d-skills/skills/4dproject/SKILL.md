@@ -167,7 +167,7 @@ other skills link here rather than restating them.
   so the demo window never finished loading; a fourth invented
   `New collection:C1487`, also caught only when the interpreted runtime
   aborted the form's On Load with a syntax error).
-* **The LSP does not catch a wrong token number.** Both `New collection`
+* **The LSP can miss a wrong token number.** Both `New collection`
   inventions passed `4dlsp` / `tool4d-lsp-stdio validate` with 0
   diagnostics; only running the code exposed them, so `validate` passing is
   not evidence that every token is correct. A project-wide comparison can
@@ -270,11 +270,11 @@ Rules:
   attached to methods, classes and forms -- track it.
 * **The compiler writes into the project.** A compile rewrites
   `Project/Sources/settings.4DSettings` (it adds `error_file="true"` next to
-  `syntax_file`) and generates `Resources/<lang>.lproj/syntax*.json`. Both are
+  `syntax_file`) and generates `Resources/<lang>.lproj/syntax*.json`.   Both are
   byproducts of following the advice to enable the compiler error file
-  (`skills/4dlsp`), so a repository that compiles shows them as changes after
-  every run. Keep the settings file as the one-line intent rather than the
-  compiler's single-line rewrite, and ignore the generated syntax file.
+  (`skills/4dlsp`). Review the settings diff and preserve intended settings
+  and unrelated edits rather than blindly replacing the compiler's rewrite;
+  ignore generated syntax files when appropriate for the repository.
 * **`Settings/` is a per-repository decision.** It holds *user settings*
   (`settings.4DSettings`, `Backup.4DSettings`, `directory.json`, an optional
   `AIProviders.json`). Track it when those settings are meant to be shared
@@ -285,8 +285,9 @@ Rules:
 * A repository may add project-specific entries (build output, `.venv/`,
   ...); this list is the 4D baseline, not a ceiling.
 * **No `.*` wildcard.** A repository that ignores `.*` wholesale also hides
-  `.github/`, `.agents` and `.gitignore` itself. Replace it with the
-  canonical list.
+  `.github/`, `.agents` and `.gitignore` itself. Before replacing it with
+  narrower entries, review the newly visible files, including secrets and
+  existing repository-specific ignore requirements.
 * **Committed sample data.** A demo may ship `Data/data.4DD` on purpose so
   that it opens with records. Replace the `[dD][aA][tT][aA]/` line with
   narrower entries for what `demo-data-distribution` leaves out of
@@ -314,8 +315,10 @@ check these; each was found in a real demo:
   anyone who clones the repository. Replace it with a self-contained setup
   or document the file.
 * **Scratch and destructive methods.** Look for methods that null or drop
-  data, end with `TRACE`, or carry default names (`Methode2`). Remove them
-  from shipped projects.
+  data, end with `TRACE`, or carry default names (`Methode2`). Check their
+  purpose and references before proposing removal from a shipped project;
+  preserve methods needed by the application and obtain approval before
+  deleting work.
 * **Vendored agent files.** A copied `.agents/skills/` folder conflicts
   with the canonical skillset; use the documented skills distribution
   submodule ("Using the skills in a 4D repository" in the skillset README).

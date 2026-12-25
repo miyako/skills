@@ -150,6 +150,12 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("Preserve the setting of an existing project", project)
         self.assertNotIn("Any token that appears only", project)
 
+    def test_project_survey_preserves_existing_work(self):
+        project = (inventory_module.SKILLS / "4dproject" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("preserve intended settings", project)
+        self.assertIn("review the newly visible files", project)
+        self.assertIn("obtain approval before\n  deleting work", project)
+
     def test_form_round_trip_requires_preservation_check(self):
         form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("This is not a\nguarantee for other forms", form)
