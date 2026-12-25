@@ -17,10 +17,10 @@ class ListboxReviewExampleTests(unittest.TestCase):
         exec(compile(code, str(REFERENCE), "exec"), namespace)
         cls.review = staticmethod(namespace["review_listboxes"])
 
-    def review_data(self, data):
+    def review_data(self, data, encoding="utf-8"):
         with tempfile.TemporaryDirectory() as directory:
             form = Path(directory) / "form.4DForm"
-            form.write_text(json.dumps(data), encoding="utf-8")
+            form.write_text(json.dumps(data), encoding=encoding)
             return self.review(form)
 
     def test_schema_allows_empty_page_before_listbox(self):
@@ -29,6 +29,9 @@ class ListboxReviewExampleTests(unittest.TestCase):
         }}]})
         self.assertEqual([entry[2] for entry in candidates],
                          ["resizingMode", "column[0].truncateMode", "footer[0].truncateMode"])
+
+    def test_reads_utf8_bom(self):
+        self.assertEqual(self.review_data({"pages": []}, encoding="utf-8-sig"), [])
 
     def test_rejects_falsey_invalid_containers(self):
         for data in ({"pages": None}, {"pages": ""}, {"pages": [{"objects": None}]},

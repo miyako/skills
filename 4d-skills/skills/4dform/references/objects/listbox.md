@@ -166,7 +166,7 @@ import json, pathlib
 
 def review_listboxes(form_path):
     path = pathlib.Path(form_path)
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
     candidates = []
     pages = data.get("pages", [])
     if not isinstance(pages, list):
