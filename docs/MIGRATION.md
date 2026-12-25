@@ -61,7 +61,10 @@ Unreached Markdown references, unresolved paths and possible cross-skill
 owners are review candidates, not proof that content is unused or a path is
 missing. `--check` returns nonzero when any candidate needs review.
 
-The knowledge guard's ledger output also lists baseline Markdown paths
+The knowledge guard fails for every removed baseline file, even if it has a
+ledger entry, and for changed files without a source entry. This conservative
+check does not verify a documented removal or move automatically.
+Its ledger output also lists baseline Markdown paths
 without any source entry. This is an audit queue, not a semantic coverage
 measurement: a mentioned file may still contain unreviewed rules, and
 non-Markdown sources are excluded.

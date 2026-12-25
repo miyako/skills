@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 391,
-    "tracked_bytes": 4256342,
-    "tracked_markdown_bytes": 2034155,
+    "tracked_bytes": 4256554,
+    "tracked_markdown_bytes": 2034357,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2433,10 +2433,10 @@
     {
       "path": ".github/scripts/knowledge_guard.py",
       "index_mode": "100644",
-      "index_object": "d37ee566dee86483cbd7b0608dafd958796d6b43",
+      "index_object": "695cadad56b3e49a7012e6adbbe4700d5f831e1c",
       "kind": "file",
-      "bytes": 7992,
-      "sha256": "1dd1390a2ed1e6efbb28fecd90ff8ed13cd25f8175c77fe89d3b6d987b3f4261",
+      "bytes": 8002,
+      "sha256": "01ec81a21ba4491ccf57481ccbe0e53b15bfd66b6d52e7bbc5063e458ade869f",
       "executable": false
     },
     {
@@ -5048,10 +5048,10 @@
     {
       "path": "docs/MIGRATION.md",
       "index_mode": "100644",
-      "index_object": "6cebfb5173d06ce716f667b05f052682649c1123",
+      "index_object": "3136b6e8d8a3cb2f4d92b9f506fb0c4176801394",
       "kind": "file",
-      "bytes": 5602,
-      "sha256": "1406247e40898614d3124bd8263bdf835ce4d68dabb3b73a75d1c5b6412abaa8",
+      "bytes": 5804,
+      "sha256": "c79e9d0a3f7c25b53a7a4ef49eeda2b389458f3b3c115a28c0755396b6c489af",
       "executable": false
     },
     {

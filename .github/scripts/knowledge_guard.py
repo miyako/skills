@@ -168,7 +168,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True, help="committed baseline revision")
     parser.add_argument("--check-ledger", type=Path,
-                        help="fail on removed or changed files without a ledger source entry")
+                        help="fail on any removed file or a changed file without a ledger source entry")
     parser.add_argument("--section-candidates", action="store_true",
                         help="report baseline ATX headings without matching ledger heading text")
     args = parser.parse_args()
