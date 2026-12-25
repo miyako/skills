@@ -37,7 +37,7 @@ separately loaded references, not deleted. This is a byte comparison, not
 a token measurement.
 The `4dlang` entry point is 15,557 bytes, down from 25,240 bytes before
 moving lookup-result examples and the class taxonomy to a reference.
-The `4dform` entry point is 22,580 bytes, down from 27,114 bytes before
+The `4dform` entry point is 23,798 bytes, down from 27,114 bytes before
 moving the starting skeleton and window examples to a reference.
 The `4dlsp` entry point is 33,662 bytes, down from 42,249 bytes before
 moving self-managed server and protocol details, followed by detailed

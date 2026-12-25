@@ -277,7 +277,7 @@ class InventoryTests(unittest.TestCase):
         catalog = (inventory_module.SKILLS / "4dcatalog" / "SKILL.md").read_text(encoding="utf-8")
         form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn('"$SKILLSET/schemas/4dcatalog/base.dtd" "$CATALOG"', catalog)
-        self.assertEqual(form.count('"$SKILLSET/schemas/4dform/formsSchema.json" "$FORM"'), 2)
+        self.assertEqual(form.count('tools/4dform/boon "$SKILLSET/schemas/4dform/formsSchema.json" "$FORM"'), 2)
         self.assertNotIn("tools/4dform/boon schemas/", form)
 
     @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")

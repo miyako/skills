@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import os
 import re
@@ -144,6 +145,26 @@ class FormValidationHelpersTest(unittest.TestCase):
                         cwd=self.root, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
                         capture_output=True, text=True)
                     self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
+    @unittest.skipUnless(importlib.util.find_spec("jsonschema"), "jsonschema is not installed")
+    def test_documented_draft4_fallback_rejects_invalid_forms(self):
+        (self.root / ".agents").symlink_to(ROOT / "4d-skills", target_is_directory=True)
+        document = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        blocks = re.findall(r"```sh\n(.*?)\n\s*```", document, re.DOTALL)
+        command = next(block for block in blocks if "from jsonschema import Draft4Validator" in block)
+        sample = ROOT / "Project/Sources/Forms/DropdownExamples/form.4DForm"
+        (self.form / "form.4DForm").write_text(sample.read_text(encoding="utf-8"), encoding="utf-8")
+        for case in ("valid", "non-object", "invalid-property"):
+            with self.subTest(case=case):
+                if case == "non-object":
+                    self.write_form(None)
+                elif case == "invalid-property":
+                    self.write_form({"menuBar": 12})
+                result = subprocess.run(["sh", "-c", command], cwd=self.root,
+                                        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode == 0, case == "valid", result.stderr)
 
 
 if __name__ == "__main__":

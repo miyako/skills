@@ -338,6 +338,11 @@ Do not add `additionalProperties: false` to the schema to close this gap.
 `AGENTS.md` forbids modifying a schema to change what passes, and the
 permissiveness here is intentional.
 
+The current schema also does not constrain the root JSON type: for example,
+Draft 4 validation alone accepts `null`. Confirm the root is an object and
+use a runtime form load when available; do not treat schema success as proof
+that 4D can load the form.
+
 ## Schema
 
 The 4D Form schema is:
@@ -384,6 +389,32 @@ tools/4dform/boon "$SKILLSET/schemas/4dform/formsSchema.json" "$FORM"
 ```
 
 Do not assume that `jq` alone performs JSON Schema validation.
+
+If `boon` is unavailable and Python's `jsonschema` is already installed,
+the Draft 4 validator is a local fallback for this schema:
+
+```sh
+SKILLSET=".agents"
+FORM="Project/Sources/Forms/Example/form.4DForm"
+python3 - "$SKILLSET/schemas/4dform/formsSchema.json" "$FORM" <<'PY'
+import json
+import sys
+from jsonschema import Draft4Validator
+
+with open(sys.argv[1], encoding="utf-8-sig") as source:
+    schema = json.load(source)
+with open(sys.argv[2], encoding="utf-8-sig") as source:
+    form = json.load(source)
+if not isinstance(form, dict):
+    sys.exit("form root must be a JSON object")
+Draft4Validator.check_schema(schema)
+Draft4Validator(schema).validate(form)
+PY
+```
+
+Set both paths for the actual project. The example also checks the root
+type. Report which validator ran; this is not a `boon` or runtime check.
+If neither validator is available, report the schema check as unavailable.
 
 `boon` reports a mismatch for every `oneOf` branch of a failing object, so
 one real error can print many lines. Filter on the instance path to find
@@ -443,9 +474,9 @@ verified schema gap separately using version-specific evidence and tests.
 
 ## Tool Dependencies
 
-This skill requires `boon` for JSON Schema validation, and `fourdform`
-only when a standalone PNG preview is requested. Do not provision the
-renderer for validation-only tasks.
+Use `boon` for JSON Schema validation, or the documented local Draft 4
+fallback when `boon` is unavailable. `fourdform` is needed only for a
+standalone PNG preview; do not provision it for validation-only tasks.
 
 Prefer `tools/4dform/boon` over any system-installed boon. Before validating,
 check whether it has been provisioned:
@@ -455,10 +486,11 @@ test -x tools/4dform/boon
 ```
 
 If `tools/4dform/boon` does not exist, follow the download procedure in
-`skills/4dtools/SKILL.md` to provision it.
+`skills/4dtools/SKILL.md` when appropriate, or use the installed local
+fallback above.
 
-Use `tools/4dform/boon` (or `tools\4dform\boon.exe` on Windows) in all validation
-commands (as in "Validation" above) -- do not use a bare `boon`.
+When using `boon`, use `tools/4dform/boon` (or `tools\4dform\boon.exe` on
+Windows) in validation commands -- do not use a bare `boon`.
 
 Do not duplicate tool installation logic in this skill.
 
