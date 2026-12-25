@@ -43,7 +43,7 @@ Skills: 49. Skill reference files: 109 (1,570,132 bytes).
 | [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 24,477 | 531 | 2,998 | 3 | 15,145 |
 | [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,638 | 262 | 1,830 | 1 | 7,714 |
 | [create-new-application-from-brief](../4d-skills/skills/create-new-application-from-brief/SKILL.md) | application challenges | 7,082 | 110 | 928 | 9 | 55,528 |
-| [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 4,659 | 114 | 729 | 0 | 0 |
+| [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 4,950 | 118 | 764 | 0 | 0 |
 | [demo-feature-comparison](../4d-skills/skills/demo-feature-comparison/SKILL.md) | demonstrations | 5,214 | 103 | 800 | 0 | 0 |
 | [demo-hdi](../4d-skills/skills/demo-hdi/SKILL.md) | demonstrations | 8,468 | 176 | 1,257 | 0 | 0 |
 | [demo-launcher](../4d-skills/skills/demo-launcher/SKILL.md) | demonstrations | 6,195 | 135 | 952 | 0 | 0 |

@@ -82,8 +82,12 @@ unrelated files.
 Inspect archive paths and links before extraction, and extract only a
 trusted archive into a fresh private directory. Run a headless query
 (`4dcli`) against the extracted copy, never the working copy: count the
-records and run one indexed and one scan query, which must return the
-same hits.
+records and compare an indexed query with a scan using the same data,
+filters and metric. Investigate differences, including ties, precision,
+filtering and index behavior; matching results are evidence for the
+tested queries, not proof that the index is correct. For vector queries,
+follow the sanity-check guidance in
+[`4dorda` queries](../4dorda/references/queries.md).
 
 ## Publish
 

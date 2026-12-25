@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4145494,
-    "tracked_markdown_bytes": 1998917,
+    "tracked_bytes": 4145883,
+    "tracked_markdown_bytes": 1999226,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1453,6 +1453,7 @@
         "4dfmp12",
         "4dlang",
         "create-new-application-from-brief",
+        "demo-data-distribution",
         "demo-vector-search"
       ],
       "missing_explicit_skill_links": [],
@@ -1938,15 +1939,17 @@
       "group": "demonstrations",
       "purpose": "Decide how a 4D demo ships its data: estimate data-file size before generating, choose plain Git, Git LFS or a GitHub release asset, package Data.zip without logs and journals, verify it by extracting and querying headless, publish only when authorized, and keep a backup outside the worktree. Use when a demo needs a large data file, vectors or generated records, or when Git / LFS limits come up.",
       "description": "Decide how a 4D demo ships its data: estimate data-file size before generating, choose plain Git, Git LFS or a GitHub release asset, package Data.zip without logs and journals, verify it by extracting and querying headless, publish only when authorized, and keep a backup outside the worktree. Use when a demo needs a large data file, vectors or generated records, or when Git / LFS limits come up.",
-      "bytes": 4659,
-      "lines": 114,
-      "words": 729,
-      "sha256": "028ee56a59fd1ab1e1a1fe0367069407a33797304adfb710969e531e7a1082b1",
+      "bytes": 4950,
+      "lines": 118,
+      "words": 764,
+      "sha256": "441507dc70bef644e537470137f96a6ab089d29d8ce86b0282e29ef373709318",
       "tokens": null,
       "references": [],
       "resources": [],
       "schemas_mentioned": [],
-      "skills_linked_to": [],
+      "skills_linked_to": [
+        "4dorda"
+      ],
       "skills_linking_to": [
         "create-new-application-from-brief"
       ],
@@ -4543,10 +4546,10 @@
     {
       "path": "4d-skills/skills/demo-data-distribution/SKILL.md",
       "index_mode": "100644",
-      "index_object": "9dfe4be33bfdf2d13724dc4427452f555943ab7f",
+      "index_object": "f6a25ecf2cf124feddde1feb9f486f316acdd794",
       "kind": "file",
-      "bytes": 4659,
-      "sha256": "028ee56a59fd1ab1e1a1fe0367069407a33797304adfb710969e531e7a1082b1",
+      "bytes": 4950,
+      "sha256": "441507dc70bef644e537470137f96a6ab089d29d8ce86b0282e29ef373709318",
       "executable": false
     },
     {
@@ -4903,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "ed90ab263a70c7aadaa9170a608a6cbffa09758d",
+      "index_object": "fa1d40a6bc7197f179ae2403e349a24ab5467ebf",
       "kind": "file",
-      "bytes": 35412,
-      "sha256": "845cec7b164d67e1f31ecb30a3d3a024a0651908dd630a957afc9309dbec5c12",
+      "bytes": 35430,
+      "sha256": "0891f8741220cab6b68d3ca674f70c77ca9d85d698a6abb5871192c929aafa3a",
       "executable": false
     },
     {
@@ -4917,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "cc2b3fb5e266161fcee4d43f36ab5f173954c328",
+      "index_object": "b3d8d2f93769244da40f969feb53dd788d80c12a",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "b6e5e53775d71eac346e522e6e61261cf5df873e7adce5dbb513a11f10a30ac0",
+      "sha256": "510295fb690adaa53875ca1e5c8691124a6e93e65120485bdd5a718199188459",
       "executable": false
     },
     {
@@ -4944,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "c68a5135d0d51c6e08f1fc52cb1b0973cde0fd34",
+      "index_object": "506479a29e1f7719d9e655654a13a320c3920e23",
       "kind": "file",
-      "bytes": 116180,
-      "sha256": "b9bf36072a30fc1b463f797c1367af09c69767e96c249bec3860c0811a59420a",
+      "bytes": 116260,
+      "sha256": "19e78aa68008a1021efd813c8a67078c089420c8c5da69882574f48048f3d855",
       "executable": false
     },
     {
