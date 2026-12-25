@@ -78,6 +78,10 @@ never downloads a model. Run `python3 .github/scripts/measure_skill_tokens.py
 The output hashes recognized tokenizer configuration and vocabulary files;
 it does not assert that every tokenizer input or the claimed model,
 tokenizer identifier or revision was verified.
+To check a specific knowledge payload, pass the ordered files with
+`--separator` set to the exact text between files, and optionally
+`--knowledge-budget N`. An exceeded budget exits 1. This checks only that
+joined payload, not the remaining context or a model's chat template.
 
 The catalog skill's `scripts/check_catalog_uuids.py` reports duplicate UUID
 definitions using exit codes 0 (none), 1 (duplicates), and 2 (unable to

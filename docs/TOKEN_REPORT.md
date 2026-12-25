@@ -20,6 +20,12 @@ files, without reading model weights. This list may omit other tokenizer
 inputs; the supplied model, tokenizer identifier and revision remain operator claims and are not
 verified against the local files. Per-file counts cannot simply be summed to assert
 the cost of a combined chat prompt; separators and the chat template matter.
+For a reproducible joined knowledge payload, pass an explicit `--separator`
+and optionally `--knowledge-budget N`. The utility tokenizes the joined
+text in argument order, records its hash, applies the special-token choice
+once and exits 1 if it exceeds the budget. This is not a full chat-prompt
+measurement: reserve space separately for the template, system and tool
+instructions, conversation, code and output.
 The router's 1,000-token and typical-task 6,000-token figures are design
 targets, not measured outcomes or deletion thresholds.
 

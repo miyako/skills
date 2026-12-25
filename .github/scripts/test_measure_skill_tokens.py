@@ -58,6 +58,49 @@ class TokenMeasurementTests(unittest.TestCase):
         }])
         self.assertIn("other inputs may exist", result["tokenizer_files_scope"])
 
+    def test_budget_counts_joined_text_instead_of_summing_files(self):
+        seen = []
+
+        class FakeTokenizer:
+            def encode(self, text, add_special_tokens):
+                seen.append((text, add_special_tokens))
+                return list(text) + ([0] if add_special_tokens else [])
+
+        fake = types.ModuleType("transformers")
+        fake.__version__ = "test"
+        fake.AutoTokenizer = types.SimpleNamespace(from_pretrained=lambda *args, **kwargs: FakeTokenizer())
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / "first.md"
+            second = Path(directory) / "second.md"
+            first.write_text("a")
+            second.write_text("b")
+            base = ["measure", "--tokenizer", directory, "--model", "model",
+                    "--tokenizer-id", "tokenizer", "--revision", "revision",
+                    "--special-tokens", "include", "--separator", "\n\n",
+                    "--knowledge-budget"]
+            for budget, expected_exit in ((5, 0), (4, 1)):
+                seen.clear()
+                output = io.StringIO()
+                args = base + [str(budget), str(first), str(second)]
+                with patch.dict(sys.modules, {"transformers": fake}), patch.object(sys, "argv", args):
+                    with contextlib.redirect_stdout(output):
+                        exit_code = measure.main()
+                result = json.loads(output.getvalue())
+                self.assertEqual(exit_code, expected_exit)
+                self.assertEqual(seen, [("a", True), ("b", True), ("a\n\nb", True)])
+                self.assertEqual(result["joined"]["tokens"], 5)
+                self.assertEqual(result["joined"]["sha256"], hashlib.sha256(b"a\n\nb").hexdigest())
+                self.assertEqual(result["joined"]["within_budget"], expected_exit == 0)
+
+    def test_budget_requires_explicit_separator(self):
+        args = ["measure", "--tokenizer", ".", "--model", "model",
+                "--tokenizer-id", "tokenizer", "--revision", "revision",
+                "--special-tokens", "exclude", "--knowledge-budget", "5", "a.md"]
+        with patch.object(sys, "argv", args), contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as error:
+                measure.main()
+        self.assertEqual(error.exception.code, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

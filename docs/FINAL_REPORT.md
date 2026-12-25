@@ -402,6 +402,9 @@ tokenizer configuration and vocabulary files without loading model weights.
 It records separate operator-supplied model and tokenizer identifiers.
 Those hashes are partial provenance, not proof of those identifiers or the
 claimed revision, nor an exhaustive list of tokenizer inputs.
+An optional explicit separator joins ordered files for a single tokenization
+and configurable knowledge-budget check; mocked tokenizer tests verify the
+boundary and special-token handling. This is not a full chat-prompt count.
 
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
@@ -459,7 +462,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 187 passed, including mocked release/provisioning tests, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 189 passed, including mocked release/provisioning and token-budget tests, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 164 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 164 Markdown files |
