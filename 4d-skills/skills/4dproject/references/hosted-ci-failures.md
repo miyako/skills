@@ -138,8 +138,9 @@ GitHub's **Re-run** of a `workflow_dispatch` run keeps the original dispatch
 inputs, including the immutable `headSha` captured when the run was first
 created. After you fix a failure and push to `main`, re-running the old failed
 run still checks out the *old* commit and fails identically at the same step.
-To validate a fix, create a **fresh** dispatch from the new `main` HEAD and
-confirm the new run's `headSha` matches the fix commit -- inspect
+When a fresh workflow dispatch and its side effects are authorized, dispatch
+the intended fixed revision and confirm the new run's `headSha` matches the
+fix commit -- inspect
 `gh run view <run-id> --json headSha` (or the run title's commit) instead of
 assuming a re-run picked up the push. Calling a re-run "failed again" without
 checking the SHA keeps chasing the already-fixed bug.
