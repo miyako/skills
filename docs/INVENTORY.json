@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 385,
-    "tracked_bytes": 4193292,
-    "tracked_markdown_bytes": 2011930,
+    "tracked_bytes": 4193886,
+    "tracked_markdown_bytes": 2012196,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1731,10 +1731,10 @@
       "group": "tooling and development",
       "purpose": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
       "description": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
-      "bytes": 24477,
-      "lines": 531,
-      "words": 2998,
-      "sha256": "3c82f30f185f56621e388720dd7456b554c5e70ab10e237f6dcf3e6f7327d9f0",
+      "bytes": 24743,
+      "lines": 534,
+      "words": 3037,
+      "sha256": "c5bf7605c86052f1cbf006fc3a74d58700668c75e01bfbab068c4a7c72edf11f",
       "tokens": null,
       "references": [
         {
@@ -4412,10 +4412,10 @@
     {
       "path": "4d-skills/skills/4dtools/SKILL.md",
       "index_mode": "100644",
-      "index_object": "412a2cf71ab938d60935f262c1566791fc86097f",
+      "index_object": "b1c315f682e07f24df845fd69b47942a0bb96fec",
       "kind": "file",
-      "bytes": 24477,
-      "sha256": "3c82f30f185f56621e388720dd7456b554c5e70ab10e237f6dcf3e6f7327d9f0",
+      "bytes": 24743,
+      "sha256": "c5bf7605c86052f1cbf006fc3a74d58700668c75e01bfbab068c4a7c72edf11f",
       "executable": false
     },
     {
@@ -4957,10 +4957,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "12b80dca4c01c932e8574a35ea796b8cb19a4cff",
+      "index_object": "26c4c81937ed92ba2bc64e1579315f7233d8e3b8",
       "kind": "file",
       "bytes": 6402,
-      "sha256": "c68f378814beb66a03cd28e1400a120e5e3e25a8f4200001cbb7620013c7f2a4",
+      "sha256": "2fa0d4d0f30e24778f42af5f5e02a35b7c56533621439265800226eb435fc63b",
       "executable": false
     },
     {
@@ -4984,10 +4984,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "f3ee7d3864684dc1caece469b3f2cadb2e85b354",
+      "index_object": "8225a88d4058db36598ac514a85088139e428647",
       "kind": "file",
-      "bytes": 149220,
-      "sha256": "469430169906c714c08a7162ba09e9ba3c8846a7f173afc9fd7c92660e5f3ff1",
+      "bytes": 149548,
+      "sha256": "926537c3f192d37c7c64316217e724d14a61424aa22c1f4e0255476a2e306c86",
       "executable": false
     },
     {

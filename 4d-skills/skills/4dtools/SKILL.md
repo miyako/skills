@@ -401,7 +401,9 @@ Common sets:
 
 ## Verification
 
-After installation, verify each tool can run:
+After installation, verify only the required tools actually installed for
+the current task. These are individual examples, not a batch to run for
+every project; apply the provenance and installation gate before executing:
 
 ```sh
 tools/4dcatalog/xmllint --version
@@ -445,7 +447,8 @@ On Windows, append `.exe` and keep `fourdform`'s companion files installed:
 ```
 
 A successful download is not sufficient. Treat installation as successful
-only after the executable can be launched.
+only after the executable can be launched; a version or help response alone
+does not establish provenance or functional correctness.
 
 ## Existing Tools
 
