@@ -21,7 +21,9 @@ Dependency manager compatibility. For component distribution, route through
 including the separate **Follow 4D version** rule.
 
 1. **Preconditions:**
-   - `make check` passes and `make` builds.
+   - Inspect the `make check`, `make`, and release target effects and required
+     tools before execution. Run the checks and build in the isolated copy
+     described below; do not overwrite existing outputs as a preflight.
    - `git status` is clean (`make demo-zip` archives **committed** files only: `git archive HEAD:demo/<Name>`).
    - Uncommitted changes: list them and ask whether to commit them or leave them out. Deletions count too.
 2. **README:** if `README.md` is still the template's usage guide, review the
@@ -31,8 +33,10 @@ including the separate **Follow 4D version** rule.
    `{{RELEASE_URL}}` is `https://github.com/<owner>/<repo>/releases/tag/<tag>`,
    or use `releases/latest/download/<file>` links. Commit only authorized
    release-preparation changes.
-3. **Merge first** if the work is on a branch: push it, open a PR (use the PR tool if available, otherwise
-   `gh pr create`), and merge it once the user agrees. Releases are tagged on the default branch.
+3. **Merge first** if the work is on a branch and the authorized release
+   requires the default branch. Obtain authorization separately before
+   pushing, opening a PR or merging; a release request alone does not
+   authorize these operations.
 4. **Confirm with the user (checkpoint):**
    - the README
    - the tag (e.g. `1.0.0`, with no leading `v`)
@@ -45,15 +49,26 @@ including the separate **Follow 4D version** rule.
    irreplaceable results outside disposable worktrees; do not run `make clean`
    against the user's working tree. In the fresh copy:
    ```sh
+   make check
+   make
    make release-assets
    ```
    Check the PDF's page count and the zip's contents (`unzip -l`): no `Data/`, `DerivedData/` or
-   `userPreferences.*`.
-6. **Publish:**
+   `userPreferences.*`. Record the exact paths and hashes of the approved
+   assets; do not publish other files merely because they match a wildcard.
+6. **Publish only after explicit authorization.** Confirm the destination
+   repository, exact commit and unused tag; do not overwrite an existing
+   tag or release. For one PDF and one ZIP, set `TAG`, `PDF`, `ZIP`,
+   `NOTES` and `COMMIT` to the reviewed values; ensure `REMOTE` and `REPO`
+   identify the same authorized destination:
    ```sh
-   git tag X.Y.Z <default-branch-sha> && git push origin X.Y.Z
-   gh release create X.Y.Z build/*_<tgt>.pdf build/*.zip --title "…" --notes-file notes.md
+   git tag "$TAG" "$COMMIT" &&
+   git push "$REMOTE" "refs/tags/$TAG:refs/tags/$TAG" &&
+   gh release create "$TAG" "$PDF" "$ZIP" --repo "$REPO" --title "…" --notes-file "$NOTES"
    ```
+   For additional projects, pass each reviewed ZIP explicitly.
+   If a step fails, inspect the local tag and remote state before retrying;
+   a failed push can leave the newly created local tag in place.
    Before relying on automated builds, inspect the destination's
    `.github/workflows/release.yml`: the original technote template triggers
    only on `v*` tags. For prefix-free tags, update that filter to match the

@@ -182,6 +182,33 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(result.stdout.count("foo.bar"), 2)
             self.assertNotIn("fooXbar", result.stdout)
 
+    @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
+    def test_technote_release_stops_after_tag_or_push_failure(self):
+        skill = (inventory_module.SKILLS / "technote-release" / "SKILL.md").read_text(encoding="utf-8")
+        command = skill.split("```sh\n")[2].split("\n   ```", 1)[0].replace("\n   ", "\n")
+        self.assertIn('"$PDF" "$ZIP"', command)
+        self.assertNotIn("build/*", command)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            git = root / "git"
+            git.write_text('#!/bin/sh\nprintf "git:%s\\n" "$1"\n'
+                           'if [ "$1" = "$FAIL" ]; then exit 1; fi\n')
+            git.chmod(0o755)
+            gh = root / "gh"
+            gh.write_text('#!/bin/sh\nprintf "gh\\n"\n')
+            gh.chmod(0o755)
+            for failure, expected in (("tag", ["git:tag"]),
+                                      ("push", ["git:tag", "git:push"]),
+                                      ("none", ["git:tag", "git:push", "gh"])):
+                with self.subTest(failure=failure):
+                    env = dict(os.environ, PATH=directory + os.pathsep + os.environ["PATH"],
+                               FAIL=failure, TAG="1.0", COMMIT="abc", REMOTE="origin",
+                               PDF="file.pdf", ZIP="file.zip", REPO="owner/repo", NOTES="notes")
+                    result = subprocess.run(["sh", "-c", command], env=env,
+                                            capture_output=True, text=True)
+                    self.assertEqual(result.stdout.splitlines(), expected)
+                    self.assertEqual(result.returncode, 0 if failure == "none" else 1)
+
     def test_form_round_trip_requires_preservation_check(self):
         form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("This is not a\nguarantee for other forms", form)

@@ -57,5 +57,5 @@ Skills: 49. Skill reference files: 109 (1,570,008 bytes).
 | [technote-localise-4d-project](../4d-skills/skills/technote-localise-4d-project/SKILL.md) | technical-note localisation | 3,830 | 81 | 560 | 0 | 0 |
 | [technote-localise-demo-data](../4d-skills/skills/technote-localise-demo-data/SKILL.md) | technical-note localisation | 4,625 | 83 | 729 | 0 | 0 |
 | [technote-localise-screenshots](../4d-skills/skills/technote-localise-screenshots/SKILL.md) | technical-note localisation | 13,128 | 244 | 1,815 | 0 | 0 |
-| [technote-release](../4d-skills/skills/technote-release/SKILL.md) | technical-note localisation | 3,848 | 67 | 545 | 0 | 0 |
+| [technote-release](../4d-skills/skills/technote-release/SKILL.md) | technical-note localisation | 4,767 | 82 | 677 | 0 | 0 |
 | [technote-review-figures](../4d-skills/skills/technote-review-figures/SKILL.md) | technical-note localisation | 3,272 | 49 | 445 | 0 | 0 |
