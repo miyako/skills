@@ -236,7 +236,8 @@ def main():
             environment_file.write(f"# Environment ({stamp})\n\n" + "\n".join(env) + "\n")
         extra = [(path, path.name) for path in (env_path, *produced)]
         if report is not None:
-            extra.append((report, f"report/{report.name}"))
+            report_folder = "report-attachment" if project_dir.name.casefold() == "report" else "report"
+            extra.append((report, f"{report_folder}/{report.name}"))
         archive = package(isolated, out, extra)
     print(f"environment: {env_path}\npackage: {archive}")
     return 1 if failed or not produced else 0

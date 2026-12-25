@@ -106,6 +106,21 @@ class ReproRunnerTests(unittest.TestCase):
         with zipfile.ZipFile(self.out / "Repro-repro.zip") as archive:
             self.assertNotIn(diagnostic.name, archive.namelist())
 
+    def test_report_attachment_does_not_collide_with_project_files(self):
+        project_dir = self.root / "report"
+        self.project_dir.rename(project_dir)
+        self.project = project_dir / "Project/Repro.4DProject"
+        (project_dir / "incident.md").write_text("project file")
+        report = self.root / "incident.md"
+        report.write_text("attached report")
+        result = self.run_repro("--report", str(report))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with zipfile.ZipFile(self.out / "report-repro.zip") as archive:
+            names = archive.namelist()
+            self.assertEqual(len(names), len(set(name.casefold() for name in names)))
+            self.assertEqual(archive.read("report/incident.md"), b"project file")
+            self.assertEqual(archive.read("report-attachment/incident.md"), b"attached report")
+
 
 if __name__ == "__main__":
     unittest.main()
