@@ -71,11 +71,31 @@ class ReferenceReachabilityTests(unittest.TestCase):
 
     def test_rejects_external_and_parent_escape_paths(self):
         self.assertEqual(reference_reachability.local_target(
-            "skills/a/SKILL.md", "../../private.md", "skills/a",
+            "skills/a/SKILL.md", "link", "../../private.md", "skills/a",
             {"private.md"}), [])
         self.assertEqual(reference_reachability.local_target(
-            "skills/a/SKILL.md", "https://example.com/ref.md", "skills/a",
+            "skills/a/SKILL.md", "link", "https://example.com/ref.md", "skills/a",
             {"skills/a/ref.md"}), [])
+
+    def test_nested_markdown_link_is_not_resolved_against_skill_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            skill = root / "4d-skills/skills/example"
+            refs = skill / "references"
+            refs.mkdir(parents=True)
+            (skill / "SKILL.md").write_text("[A](references/a.md)\n")
+            (refs / "a.md").write_text("[Broken](references/b.md)\n")
+            (refs / "b.md").write_text("# B\n")
+            prefix = "4d-skills/skills/example"
+            result = reference_reachability.report(root, {"skills": [{
+                "name": "example", "path": prefix + "/SKILL.md",
+                "references": [{"path": prefix + "/references/" + name}
+                               for name in ("a.md", "b.md")],
+            }]})["skills"][0]
+            self.assertEqual(result["unreached_candidates"], [prefix + "/references/b.md"])
+            self.assertEqual(result["unresolved_candidates"], [
+                {"source": prefix + "/references/a.md", "target": "references/b.md"},
+            ])
 
     def test_rejects_invalid_inventory_paths(self):
         inventory = {"skills": [{

@@ -310,7 +310,9 @@ The reference reachability scanner finds no unreached Markdown references
 among the 107 tracked Markdown references by its literal-path rules; this
 does not prove an agent will select them appropriately. It reports no
 unresolved local-path candidates or possible cross-skill-owner references
-under its literal-path rules. This does not establish semantic ownership.
+under its literal-path rules. Markdown links are resolved relative to their
+containing file; a matching skill-root path cannot hide a broken nested link.
+This does not establish semantic ownership.
 The scanner reads current tracked files by default; `--inventory` selects
 a saved inventory and `--check` returns nonzero for review candidates.
 `skill_links.py`
@@ -342,7 +344,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 168 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 169 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 158 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 158 Markdown files |

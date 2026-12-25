@@ -32,14 +32,13 @@ def targets(text):
                 yield "code", value
 
 
-def local_target(source, target, skill_root, available):
+def local_target(source, kind, target, skill_root, available):
     target = unquote(target.split("#", 1)[0].split("?", 1)[0])
     if not target or target.startswith("/") or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
         return []
-    candidates = {
-        posixpath.normpath(posixpath.join(posixpath.dirname(source), target)),
-        posixpath.normpath(posixpath.join(skill_root, target)),
-    }
+    candidates = {posixpath.normpath(posixpath.join(posixpath.dirname(source), target))}
+    if kind == "code":
+        candidates.add(posixpath.normpath(posixpath.join(skill_root, target)))
     prefix = skill_root + "/"
     return sorted(path for path in candidates if path.startswith(prefix) and path in available)
 
@@ -97,7 +96,7 @@ def report(root, inventory):
                     raise ValueError(f"reference path contains a symlink: {path}")
             text = current.read_text(encoding="utf-8")
             for kind, target in targets(text):
-                found = local_target(path, target, skill_root, available)
+                found = local_target(path, kind, target, skill_root, available)
                 pending.extend(found)
                 if not found and is_local_reference(path, kind, target, skill_root):
                     key = target.split("#", 1)[0].split("?", 1)[0]
