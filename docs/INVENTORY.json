@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4128608,
-    "tracked_markdown_bytes": 1993615,
+    "tracked_bytes": 4130029,
+    "tracked_markdown_bytes": 1993912,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2033,10 +2033,10 @@
       "group": "demonstrations",
       "purpose": "Ordered route for localising an attendee-shared 4D demo end to end (for example English source plus Japanese): the decisions to ask first, strings out of forms, code and the data file into XLIFF, the language switch, companion browser pages with their own language selection, Japanese review, per-language verification and the bilingual README. Routes each step to the owning skill. Use when asked to localise a demo, webinar or seminar project.",
       "description": "Ordered route for localising an attendee-shared 4D demo end to end (for example English source plus Japanese): the decisions to ask first, strings out of forms, code and the data file into XLIFF, the language switch, companion browser pages with their own language selection, Japanese review, per-language verification and the bilingual README. Routes each step to the owning skill. Use when asked to localise a demo, webinar or seminar project.",
-      "bytes": 3725,
-      "lines": 67,
-      "words": 572,
-      "sha256": "01fbea073c5fe051c09070e97c47ce4bebe9f2dca273e773efadb41903ed8421",
+      "bytes": 3883,
+      "lines": 68,
+      "words": 591,
+      "sha256": "d04022c8883687d3fcde85e62d0653d49c85cce026c39a76d203bb66619c037b",
       "tokens": null,
       "references": [
         {
@@ -2635,10 +2635,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "6969808582e9e98b19d52e05fe802c49ba962980",
+      "index_object": "3dcaf7e36aea28458c1631df8a5f9e6dffc83ae0",
       "kind": "file",
-      "bytes": 31478,
-      "sha256": "3400e5140517b386f2adbb0b4db5d2be088c790ca9188d232d62344df47f3278",
+      "bytes": 31858,
+      "sha256": "5cd324a94939076504b835f049cf2df2519db0cbbc1d1fef0a22821e7e3a80dc",
       "executable": false
     },
     {
@@ -4579,10 +4579,10 @@
     {
       "path": "4d-skills/skills/demo-localise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "0d94689f7569d73d2ba68855509a857d46ca3491",
+      "index_object": "e4e34c60360f6ed9a824cb48724147dbda2ef14e",
       "kind": "file",
-      "bytes": 3725,
-      "sha256": "01fbea073c5fe051c09070e97c47ce4bebe9f2dca273e773efadb41903ed8421",
+      "bytes": 3883,
+      "sha256": "d04022c8883687d3fcde85e62d0653d49c85cce026c39a76d203bb66619c037b",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "7dedd5d68dfacdc6ad0be1c3f22f3fe70159284b",
+      "index_object": "69d3c94a035d5bfd9ae6a2d7d6ab07d2761e1f53",
       "kind": "file",
-      "bytes": 33305,
-      "sha256": "cfdd24a5247696de9992fc888c341382f65d86ecae75eb1631922d0edf787665",
+      "bytes": 33444,
+      "sha256": "6aa2f64362477d121c6812417489189452ce9743ff91e0ce94bc5970b1d2e484",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "07a1b8282618f3bff1852813b8ff4ecc3e9ed371",
+      "index_object": "63a42f9261004d3bfb7a90087d6dfb8c7652e69b",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "64eacaed314a5bf8ab2e800c47d9f4c238f41c4fa5cd68e2b94073a5f15885e1",
+      "sha256": "a16728d5be9f9b13e8835949b6782b1022bfd561ad224a6164b09d0b80edcf0b",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "6fc01407ba6a5f6b9be04698c2ef2e8ff564a21a",
+      "index_object": "4990168932c73aefeda928cef972d732d23bbb7f",
       "kind": "file",
-      "bytes": 107615,
-      "sha256": "d0d97164dbd7509c48c1a451044a475ebad747400bf5d609cd1dedfa43d74eb9",
+      "bytes": 108359,
+      "sha256": "510f20df4c4afed2d7e359d31acea2e7550c4de46972ec16aa706bbce3c8318b",
       "executable": false
     },
     {

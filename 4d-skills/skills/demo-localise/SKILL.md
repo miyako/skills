@@ -46,8 +46,9 @@ Typical defaults for an en/ja demo presented in Japan:
 
 * Text in a committed binary data file is invisible to greps of the
   project; look for queries feeding labels (step 3).
-* Forms with a `formClass` lose their class functions when `DIALOG` gets
-  an object (`4dstartup`).
+* Passing a plain object to `DIALOG` takes precedence over constructing a
+  form's `formClass`; class methods may therefore be unavailable. Omit
+  form data or pass an instance of the expected class (`4dstartup`).
 * Styled-text sources carry `<span>` markup and CR line breaks; generate
   XLIFF with a script, not by hand (`4dlocalise`, "Styled text").
 * Built-in `Common*` strings ignore a runtime language switch
@@ -59,9 +60,9 @@ Typical defaults for an en/ja demo presented in Japan:
 ## Checklist
 
 - [ ] Decisions asked and recorded
-- [ ] No user-facing literal left in forms, code, menus or the data file
-- [ ] `xliff_check.py` clean; every unit has a `ja` target
+- [ ] User-facing strings reviewed in forms, code, menus and data; document intentional literals
+- [ ] `xliff_check.py` clean; every unit has targets for the agreed languages
 - [ ] Switch reopens the start screen in the other language
 - [ ] Served pages follow the agreed language source (4D UI or browser) in every language
-- [ ] Every form rendered in each language; no clipped Japanese text
+- [ ] Every form rendered in each language; no clipped localized text
 - [ ] README in both languages says which language the data uses

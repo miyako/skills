@@ -169,6 +169,12 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("Investigate differences, ties", skill)
         self.assertNotIn("Identical order = the index is fine", skill)
 
+    def test_demo_localisation_preserves_form_class_instance_option(self):
+        skill = (inventory_module.SKILLS / "demo-localise" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("pass an instance of the expected class", skill)
+        self.assertNotIn("when `DIALOG` gets\n  an object", skill)
+        self.assertIn("targets for the agreed languages", skill)
+
     @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
     def test_glossary_search_treats_term_as_literal(self):
         skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")
