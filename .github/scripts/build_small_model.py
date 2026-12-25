@@ -14,7 +14,8 @@ import skill_bundle
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ("4dproject", "4dcatalog", "4dorda", "4dform", "4dlang",
           "4dlsp", "4dcli", "4dcompile-errors", "4dmodernise")
-FALLBACKS = ("4dcss", "4dcomponents", "4dplugin", "4dmethods")
+FALLBACKS = ("4dcss", "4dcomponents", "4dplugin", "4dmethods",
+             "4dlocalise", "4dsettings")
 CHECKER = ROOT / ".github/scripts/small_model_read.py"
 GENERATOR = Path(__file__)
 
@@ -59,7 +60,10 @@ def build(revision):
                       if re.search(rf"\|\s*{re.escape(skill)}\s*\|", line)]
         if len(candidates) != 1:
             raise ValueError(f"expected exactly one canonical router row for {skill}")
-        fallback_topics.append(f"{candidates[0].split('|')[1].strip()} ({skill})")
+        topic = candidates[0].split("|")[1].strip()
+        if skill == "4dlocalise":
+            topic = topic.split(", stored enumerations", 1)[0]
+        fallback_topics.append(f"{topic} ({skill})")
 
     router = (
         "# 4D small-model router\n\n"

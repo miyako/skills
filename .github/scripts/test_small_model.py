@@ -53,6 +53,10 @@ class SmallModelTests(unittest.TestCase):
         self.assertEqual(len(cases), len(self.manifest["skills"]))
         self.assertIn("cards/pitfalls.md", self.archive.namelist())
         self.assertIn("4dref", self.archive.read("canonical/skills/4dlang/SKILL.md").decode())
+        self.assertIn("XLIFF", router)
+        self.assertIn("(4dlocalise)", router)
+        self.assertIn(".4DSettings", router)
+        self.assertIn("(4dsettings)", router)
 
     def test_section_retrieval_and_cap(self):
         with tempfile.TemporaryDirectory() as temp:
