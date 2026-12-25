@@ -314,6 +314,7 @@ class HarnessTests(unittest.TestCase):
                   for case in ("plugin", "settings")]
         names += [f"small-model-pagination-{case}-gemma-enforced"
                   for case in ("plugin", "settings")]
+        names.append("small-model-relist-plugin-gemma-enforced")
         for name in names:
             path = harness.ROOT / "docs" / "evidence" / f"{name}.json"
             report = json.loads(path.read_bytes())

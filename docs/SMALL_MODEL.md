@@ -18,7 +18,9 @@ as an additional always-loaded prompt. Load only relevant cards and use
 `--lines` page line ranges, or heading lists with `--list`; output exceeding
 8192 UTF-8 bytes fails instead of silently truncating. A single overlong line
 cannot be returned by this reader. `--section` accepts the exact heading text,
-optionally prefixed with its Markdown `#` markers. Canonical scripts, schemas and all skills
+optionally prefixed with its Markdown `#` markers. Listing prefixes are source
+line numbers; `--start` is instead a 1-based offset within the selected
+section or heading list. Canonical scripts, schemas and all skills
 are included for specialized tasks and tool provisioning, including 4dref;
 their presence does not mean they are loaded. Paths in the reader are relative
 to `canonical/`. Consumers must explicitly configure their host to load this
@@ -63,6 +65,14 @@ or a complete prompt.
 
 ## Local tool-use experiment
 
+**Historical scoring caveat:** the original harness did not verify that a
+router section actually identified the expected owner, that a section
+heading had appeared in the preceding listing, or that section requests
+explicitly limited output to 15 lines. It also advanced the host-directed
+phase after any successful retrieval. The historical table and comparison
+below show the original scores, not the stricter results in the subsequent
+audit.
+
 The generated router at source commit
 `df5d3de2a17a9fd1baaf3f47dadd008c29248ebd` hashes to
 `69fc30effc2d9667727331b1f84bd1e4f71a28346b8d4bf60a47c929aef1402e`
@@ -74,7 +84,7 @@ The loopback-only harness exercises 15 routing fixtures with seeds 41, 42,
 and 43 against that GGUF using `llama-server` 1.1.1 build 12977, commit
 `1579b0254`, 32,768 context, temperature 0.2, top-p 1, top-k 40, and at most
 256 generated tokens per initial request. Tool outputs are hash-checked and
-capped at 8192 bytes. A pass requires the correct owner or fallback, a
+capped at 8192 bytes. A historical pass required the correct owner or fallback, a
 successful card read, a heading listing and a section read from the same
 appropriate canonical file, and a successful follow-up replay.
 
@@ -130,8 +140,10 @@ flags and sampling parameters. Gemma host-directed trials yielded **39/45**
 strict passes and **42/45** after bounded recovery, versus 35 and 38 for
 the baseline. Voluntary trials yielded **0/45** for both: neither used tools.
 
-The localization fixture improved from 0/3 to 3/3 and settings from 0/3 to
-2/3 strict passes. These cases informed the cues and are **not held out**.
+The historical scorer reported localization improving from 0/3 to 3/3 and
+settings from 0/3 to 2/3 strict passes. These cases informed the cues and
+are **not held out**. Those reported passes do not all satisfy the stricter
+audit below.
 The remaining settings failure chose the correct owner but read its Scope
 twice without listing headings. Three ORDA runs selected a non-heading
 description before recovering from the exact-heading error. Two plugin runs
@@ -172,6 +184,92 @@ named `small-model-{baseline,candidate}-{gemma,qwen}-{auto,enforced}.json`
 where available; the original Gemma baseline uses the shorter names linked
 above. The offline test verifies their source revisions, harness and fixture
 hashes, full case/seed matrix and recorded tool output caps.
+
+### Scoring audit and frozen holdout
+
+The router has separate native-plugin and settings cues, but the
+`canonical-router` card returns the first 30 lines of the canonical router,
+before its route tables. In the Gemma plugin trials, one run listed two
+different files without reading a section; two read `UI polish` instead of a
+plugin route and one of those was previously counted as a pass. The three
+candidate localization passes read the unrelated technote-only section.
+For settings, the remaining Gemma failure read `Scope` twice without first
+listing headings. Qwen3 selected the correct first card for settings but
+failed to finish. These observations identify host protocol and scoring
+failures, not proof that the cues are unambiguous for every task.
+
+The revised harness requires an earlier listing to contain the exact
+heading, an explicit section request of at most 15 lines, and the same file.
+For a canonical-router section it also requires the returned page to contain
+the expected owner's canonical skill path. Host-directed mode rejects
+out-of-phase calls and provides bounded feedback. A subsequent harness
+revision permits listing a different file before reading a section; that
+extra successful call can only qualify for recovery, not a strict pass.
+This is still not a
+semantic judgment of an owner skill's section or task correctness.
+
+Filtering the original reported Gemma host-directed passes through the new
+heading, owner-path and explicit-line-request checks leaves **18/45**
+strict and recovered for the baseline, and **16/45** strict and recovered
+for the candidate. Many previously accepted calls omitted `lines`,
+selecting the reader's 40-line default rather than explicitly requesting at
+most 15. This filter does not rerun the model, simulate the revised host's
+feedback, or add cases newly eligible under the relisting recovery rule.
+
+With the original harness, fixtures and server settings, a third model,
+`Qwen/Qwen2.5-3B-Instruct-GGUF` revision
+`7dabda4d13d513e3e842b20f0d435c732f172cbe`, file
+`qwen2.5-3b-instruct-q4_k_m.gguf`, SHA-256
+`626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d`,
+gave 0/45 strict passes in both modes; host-directed recovery was 1/45
+under the original scorer and 0/45 under the retrospective audit.
+The GGUF tokenizer measured the candidate router at 750 tokens with the
+same `llama-tokenize` revision and flags. As before, chat templates differ
+by model.
+
+Eight additional routing prompts were frozen in
+`.github/tests/small-model-heldout.json` at commit
+`ff9f2b58b52777f2cf6e43efb84ef36a2ea8f0c1`, before their model runs.
+They are new examples of already known domains, not independently collected
+tasks or a blind benchmark. The profile was not tuned on these cases.
+For these reports, check out source commit
+`8b83fd777e3304de2de0f207739511fd2c0a117a` and build the profile there;
+then check out the report's recorded harness revision and run it against the
+saved profile with `--fixtures .github/tests/small-model-heldout.json`.
+Reports record and hash the profile, harness and fixture revisions
+independently. The offline evidence tests verify the complete fixture/seed
+matrix against those revisions. Qwen2.5 had 0/24 strict and recovered
+passes in both modes. Gemma had 0/24 in voluntary mode and 5/24 strict,
+6/24 recovered in host-directed mode. Neither of the two plugin or two
+settings holdout prompts passed in any of their three host-directed runs:
+the correct card was read and headings were listed, but section calls
+omitted `lines`, selecting the 40-line default. Two other Gemma runs
+encountered llama.cpp HTTP 500 tool-argument parsing errors; these are
+recorded as failed cases rather than discarded.
+
+The original Gemma host-directed batch aborted on such an HTTP error, so it
+was rerun after the harness was changed to record the error and continue.
+The Gemma voluntary and Qwen2.5 holdout reports use the immediately prior
+harness revision; the change preserves the prompt and successful-call
+protocol but makes the runs not byte-identical harness executions.
+
+The harness subsequently clarified the `lines` argument in its tool schema
+and retry feedback. On the original, tuned plugin and settings fixtures,
+Gemma passed 0/3 and 1/3 respectively with this changed host. Several
+plugin retries used source line numbers from the heading list as `start`,
+which is a selection-relative offset. The generated router, reader help,
+and host schema now state this distinction explicitly. The clarified
+router at source commit `844c0b58bc90425ef7eed222cf5ccca7b949dd4a`
+hashes to `81d73d2b0031caa33ce7d507121138a74f402613baa4a26debb1d5b6fee28c97`
+and measured 799 Gemma tokens and 766 Qwen3 tokens with the previously
+specified exact tokenizers and flags. In the same three-seed diagnostic,
+the changed profile and host still passed 0/3 plugin and 1/3 settings
+strictly; both changed, so the trial cannot attribute causation. These
+diagnostics are not held-out evidence. After allowing an extra heading
+listing, the same plugin case recovered in 3/3 runs, while strict passes
+remained 0/3: each listed components first, then the plugin file. Each
+read the first 15 lines of the plugin's top-level section; this does not
+demonstrate retrieval of the ownership rule needed for the task.
 
 To repeat, use a checkout at the recorded source commit and build/unpack the
 profile as above. Start the server in a separate terminal with the same GGUF:
