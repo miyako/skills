@@ -166,7 +166,11 @@ are not a method attribute -- they live in `Project/Sources/folders.json`
 
 ### Programmatic Access
 
-Attributes can also be read and set at runtime:
+Attributes can also be read and set at runtime. The write examples below
+are illustrative: use an authorized disposable project and a new method
+name, checking for collisions before execution. `METHOD SET ATTRIBUTES`
+changes existing method properties; preserve unrelated attributes rather
+than replacing them when updating a real method.
 
 ```4d
 // Reading attributes
@@ -178,7 +182,10 @@ $attr:=New object("invisible"; True)
 METHOD SET ATTRIBUTES("MyMethod"; $attr)
 ```
 
-When using `METHOD SET CODE` to create or modify methods programmatically, the attributes line is parsed from the first line of the code text:
+When using `METHOD SET CODE` to create or modify methods programmatically,
+the attributes line is parsed from the first line of the code text. The
+command can replace method code; do not run the example on an existing
+method:
 
 ```4d
 var $code : Text
@@ -363,6 +370,9 @@ ARRAY OBJECT($attrs; 0)
 
 METHOD SET ATTRIBUTES($paths; $attrs)
 ```
+
+Before a batch change, inspect every target and preserve its other
+attributes; require approval for the complete affected set.
 
 ### In Source Control (Project Mode)
 

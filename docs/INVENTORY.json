@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 386,
-    "tracked_bytes": 4204084,
-    "tracked_markdown_bytes": 2016554,
+    "tracked_bytes": 4204944,
+    "tracked_markdown_bytes": 2017056,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1331,10 +1331,10 @@
       "group": "language and database development",
       "purpose": "4D project method attributes and visibility: the //%attributes = {...} first line of .4dm method files (invisible, preemptive, shared, publishedWeb/Soap/Wsdl/Sql, executedOnServer), METHOD GET/SET ATTRIBUTES, and when to hide subroutines, Form-dependent and callback methods from the Run Method dialog. Use when creating project methods or auditing which methods should be invisible. For form and object method wiring use 4dform.",
       "description": "4D project method attributes and visibility: the //%attributes = {...} first line of .4dm method files (invisible, preemptive, shared, publishedWeb/Soap/Wsdl/Sql, executedOnServer), METHOD GET/SET ATTRIBUTES, and when to hide subroutines, Form-dependent and callback methods from the Run Method dialog. Use when creating project methods or auditing which methods should be invisible. For form and object method wiring use 4dform.",
-      "bytes": 14263,
-      "lines": 383,
-      "words": 2118,
-      "sha256": "317940d21562bedcf19393325ab58b936918fc05f4674ab2fb166d0198903628",
+      "bytes": 14765,
+      "lines": 393,
+      "words": 2192,
+      "sha256": "009ee84439a795e94f11eccae4e091709887eec740932068ad1a604946cdbecb",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -4193,10 +4193,10 @@
     {
       "path": "4d-skills/skills/4dmethods/SKILL.md",
       "index_mode": "100644",
-      "index_object": "b8aac2429ee05fb6596fe1d3126d0d57eb9f9480",
+      "index_object": "3b66a5f9be704405ded686b5516e05e3dcfa6aec",
       "kind": "file",
-      "bytes": 14263,
-      "sha256": "317940d21562bedcf19393325ab58b936918fc05f4674ab2fb166d0198903628",
+      "bytes": 14765,
+      "sha256": "009ee84439a795e94f11eccae4e091709887eec740932068ad1a604946cdbecb",
       "executable": false
     },
     {
@@ -4972,10 +4972,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "1daee64b80e08b26e5758faed74c25895d3a55a1",
+      "index_object": "15d5d96e260131d6b2bcf1e5e97353c7360a384d",
       "kind": "file",
       "bytes": 6404,
-      "sha256": "a22d38b28a2d22e87913b2f37a24c7621588a46faa2e47266cecf0de652631c3",
+      "sha256": "264dc7cc886eb339696ceb0f655254b7f7bc0c8986412b2887156f057d10865e",
       "executable": false
     },
     {
@@ -4999,10 +4999,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "2ba040e1e9b8c2bd5e25c8a37b6f654e569789d1",
+      "index_object": "83ab656b2081183c5d572e993eefd8ac9b294d08",
       "kind": "file",
-      "bytes": 155388,
-      "sha256": "598d72d0a0e0d7b781bdec2e9bb6b9939d90fa037576ecc64d3d05aee817d7fd",
+      "bytes": 155746,
+      "sha256": "877f71c650fb61daaf9a0c51e727dc384ec66241c0bac6f64f4dfc78ca5d4d20",
       "executable": false
     },
     {
