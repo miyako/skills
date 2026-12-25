@@ -122,6 +122,9 @@ documented trailing-star variable/field form, distinguished picture paths
 from data-source expressions, and qualified schema and renderer claims.
 The 21 R5 beta command reference was consulted; these edits were not
 validated by a new 4D runtime test.
+The audited shape and container references also distinguish observed static
+group-box rendering from runtime evidence and scope the white-rectangle
+workaround to its recorded build.
 
 All seven bundled compiler-message indexes match the 278 catalog IDs,
 family routes, English source text and localized text or fallback after
@@ -264,12 +267,12 @@ claimed revision, nor an exhaustive list of tokenizer inputs.
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
-Of 139 baseline Markdown files, 114 have at least one ledger source entry and
-25 have none. A source entry is not proof of inspection or complete rule
+Of 139 baseline Markdown files, 120 have at least one ledger source entry and
+19 have none. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Against the original baseline, the file-level preservation check reports
-83 unchanged canonical files, 97 changed files, 27 added files and
+81 unchanged canonical files, 99 changed files, 27 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -316,7 +319,7 @@ are tested; its cases have not been evaluated by a model.
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
 | `python3 .github/scripts/reference_reachability.py` | 106 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 83 unchanged, 97 changed, 27 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 81 unchanged, 99 changed, 27 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |

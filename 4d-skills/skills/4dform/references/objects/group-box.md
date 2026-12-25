@@ -28,13 +28,15 @@ A group box is a static (non-interactive) object used to visually assemble other
 
 ## Title Property: `text`, Not `title`
 
-The official group box documentation's own inline JSON example uses `"title": "Employee Info"` as the label key (and that example is itself malformed JSON -- it is missing a comma after the `"title"` line). This is incorrect. The actual JSON key, confirmed by CLI rendering, is **`text`** -- the same generic Title property JSON key used by Button, Check Box, Radio Button, and Text Area:
+The official group box documentation's own inline JSON example uses `"title": "Employee Info"` as the label key (and that example is itself malformed JSON -- it is missing a comma after the `"title"` line). The local static CLI rendering example uses **`text`** -- the same generic Title property JSON key used by Button, Check Box, Radio Button, and Text Area:
 
 ```json
 { "type": "groupBox", "text": "Employee Info" }
 ```
 
-Setting `"title"` instead of `"text"` produces a bare frame with no visible label at all. Always use `text` for a group box's title.
+In that static rendering, `"title"` produced a bare frame without a visible
+label. Use `text` for the label and verify it in the target runtime; the
+static preview alone does not establish behavior in every 4D build.
 
 The title is a "localizable" static text, like any 4D label: it supports an XLIFF reference in the `":xliff:ResName"` form (see *XLIFF Architecture* in the 4D documentation), resolved to the corresponding `resname`'s `<source>`/`<target>` value from the form's `.xlf` resource file at render time.
 
@@ -70,7 +72,9 @@ None. The group box overview documentation page has no "Supported Events" sectio
 
 ## CLI Verification Notes
 
-`FORM SCREENSHOT` renders the Form Editor's static template. For a group box, since there is no data source and no runtime behavior to distinguish from the design-time appearance, the static template render **is** the true runtime appearance:
+`FORM SCREENSHOT` renders the Form Editor's static template. These observed
+template results are not proof of the live runtime appearance; check the
+target build, theme and platform:
 
 - `"text": "Employee Info"` renders the title label inside the frame's top border. `"title": "Employee Info"` (the key used in the official doc's own example) renders **no label at all** -- confirming `text` is the correct key.
 - A group box with no `text` property at all renders a bare rounded rectangle frame with no label.
