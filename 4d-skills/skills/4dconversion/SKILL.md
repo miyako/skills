@@ -22,7 +22,13 @@ database structure to a project **before replacing** the old plugin. Preserve
 the original and review the export diagnostics before migrating plugin calls.
 
 4D Write commands and constants can appear as numeric tokens after legacy
-plugin parsing. Do not manually guess command names from these tokens alone.
+plugin parsing, for example:
+
+```text
+'12000;109'($Zone; 'k12003;22'; 2)
+```
+
+Do not manually guess command names from these tokens alone.
 Export first, then replace the plugin with a compatible release
 and compare the exported methods and forms against the original binary
 behavior. The replacement repository must be named explicitly and its version
