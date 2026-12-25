@@ -287,6 +287,8 @@ def run_form_check(form_path, page=1, live=False, css_border=False, css_radius=0
     import json
     with open(form_path, encoding="utf-8-sig") as f:
         form = json.load(f)
+    if not isinstance(form, dict):
+        raise ValueError(f"{form_path}: form root must be a JSON object")
     pages = form.get("pages")
     if not isinstance(pages, list) or not 0 <= page < len(pages):
         raise ValueError(f"{form_path}: page {page} does not exist")

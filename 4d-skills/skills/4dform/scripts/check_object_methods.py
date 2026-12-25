@@ -27,6 +27,8 @@ def check(form_dir):
     form = os.path.join(form_dir, "form.4DForm")
     with open(form, encoding="utf-8-sig") as fh:
         data = json.load(fh)
+    if not isinstance(data, dict):
+        raise ValueError(f"{form}: form root must be a JSON object")
     nodes = []
     walk(data, nodes)
     refs = {n["method"]: n for n in nodes}
@@ -51,7 +53,11 @@ def main(argv):
     except ValueError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
-    problems = [p for d in dirs for p in check(d)]
+    try:
+        problems = [p for d in dirs for p in check(d)]
+    except (OSError, ValueError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
     print("\n".join(problems) if problems else f"ok: {len(dirs)} form(s), every object method is wired")
     return 1 if problems else 0
 

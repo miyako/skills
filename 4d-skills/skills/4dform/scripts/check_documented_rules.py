@@ -35,6 +35,8 @@ def check(form_dir):
     form_path = os.path.join(form_dir, "form.4DForm")
     with open(form_path, encoding="utf-8-sig") as fh:
         form = json.load(fh)
+    if not isinstance(form, dict):
+        raise ValueError(f"{form_path}: form root must be a JSON object")
     problems, warnings = [], []
     objs = objects(form)
     if "menuBar" not in form:
@@ -82,10 +84,14 @@ def main():
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(2)
     problems, warnings = [], []
-    for d in dirs:
-        p, w = check(d)
-        problems += p
-        warnings += w
+    try:
+        for d in dirs:
+            p, w = check(d)
+            problems += p
+            warnings += w
+    except (OSError, ValueError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        sys.exit(2)
     for line in problems:
         print("ERROR:", line)
     for line in warnings:

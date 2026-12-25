@@ -118,6 +118,18 @@ class FormValidationHelpersTest(unittest.TestCase):
                 result = self.run_helper(name, *args)
                 self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_helpers_reject_non_object_form_roots(self):
+        self.write_form(None)
+        form_file = self.form / "form.4DForm"
+        for name, args in (("check_object_methods.py", (self.form,)),
+                           ("check_documented_rules.py", (self.form,)),
+                           ("form_audit.py", (form_file,)),
+                           ("form_layout_calc.py", ("--form", form_file))):
+            with self.subTest(helper=name):
+                result = self.run_helper(name, *args)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("form root must be a JSON object", result.stderr)
+
     @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
     def test_documented_commands_run_from_consumer_root(self):
         (self.root / ".agents").symlink_to(ROOT / "4d-skills", target_is_directory=True)

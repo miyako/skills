@@ -61,6 +61,8 @@ def boxes_intersect(a, b):
 
 def audit_form(path, bar_names):
     form = load(path)
+    if not isinstance(form, dict):
+        raise ValueError(f"{path}: form root must be a JSON object")
     findings = []
     rects = [
         (name, obj)
@@ -185,8 +187,12 @@ def main(argv):
         menus = project_menus if project is not None else menus_for_form(path)
         if menus is None and project is None:
             skipped += 1
-        bar_names = bar_names_from(menus) if menus is not None else None
-        all_findings += audit_form(path, bar_names)
+        try:
+            bar_names = bar_names_from(menus) if menus is not None else None
+            all_findings += audit_form(path, bar_names)
+        except (OSError, ValueError) as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 2
     if skipped:
         notes.append(
             f"{skipped} form(s) not inside a project's Sources folder with a "
