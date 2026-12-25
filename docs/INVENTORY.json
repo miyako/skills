@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4141075,
-    "tracked_markdown_bytes": 1997257,
+    "tracked_bytes": 4142366,
+    "tracked_markdown_bytes": 1997744,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -196,10 +196,10 @@
       "group": "tooling and development",
       "purpose": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
       "description": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
-      "bytes": 58405,
-      "lines": 1107,
-      "words": 8607,
-      "sha256": "d4f949406f51cf13ce2ccae262b795e1b606c28f5449ef4b70a817fc5b93c3e9",
+      "bytes": 58755,
+      "lines": 1112,
+      "words": 8653,
+      "sha256": "36082ec7334351bd3a0c1aedb92ae2b0a349e8d751b12752f657c6c1367dff93",
       "tokens": null,
       "references": [
         {
@@ -2635,10 +2635,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "3c4b9f9484777b72f148f62709c7f6eef566c199",
+      "index_object": "3f14da0650bfd71e13f6decb1dbe05b0b34c5c85",
       "kind": "file",
-      "bytes": 33557,
-      "sha256": "4e7a17ebf9b3db28bf9f0b252b7a8f87c23f6c38a34c7e8810bc9bf5a7c1053d",
+      "bytes": 34005,
+      "sha256": "64d39e1ec432e69ef92725f5cb504c548fc1be937d5c1d0c67fc7734874559b9",
       "executable": false
     },
     {
@@ -3112,10 +3112,10 @@
     {
       "path": "4d-skills/skills/4dcli/SKILL.md",
       "index_mode": "100644",
-      "index_object": "aa8cc1e8319bd4999c0219db362ceef3d4d06646",
+      "index_object": "5c8de09082d95db99787f4582f4790401cbd6ce2",
       "kind": "file",
-      "bytes": 58405,
-      "sha256": "d4f949406f51cf13ce2ccae262b795e1b606c28f5449ef4b70a817fc5b93c3e9",
+      "bytes": 58755,
+      "sha256": "36082ec7334351bd3a0c1aedb92ae2b0a349e8d751b12752f657c6c1367dff93",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "ba885c2e255f307217cfb71fd7b79a69239ccea1",
+      "index_object": "7b9a7718fa58f3c23c462142f9d75340d748c50c",
       "kind": "file",
-      "bytes": 34281,
-      "sha256": "334e9db0f7c7f641ba0a09a9fdb48ad448260435776430d21985e2b32e1b9594",
+      "bytes": 34418,
+      "sha256": "f615d67c87d68eec5cda5d98f22056a96b9abbf58c29f9830b495880bc31cd50",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "aecd0fe636ff401497fc2ac016a81e87f0555d70",
+      "index_object": "ae19b808a47a7ca390f9a756a83151e2f0f18ce8",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "d534aa16ee15e6aa4ae49b702f9644f3b87928df4bbc3206fac2f2e9c4ac3344",
+      "sha256": "93e714980e0b742c62d3d2734b2b05d33b731e6a90da8ff0df57c52e1fc3d423",
       "executable": false
     },
     {
@@ -4935,19 +4935,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "5fc34bcaca8692f5fda93b19b4fec54fbc7267a9",
+      "index_object": "84333d07f6e6ddc49c81f1c6117578d171a15387",
       "kind": "file",
       "bytes": 3368,
-      "sha256": "894a1f2881c3bc23acc264f97e0aed587357c1a1454fa1944f7d80857d41f7ed",
+      "sha256": "92a9fbdb5fa5bd2c8a4fef0b70c3adf770680424f20917f875e02b47885e8922",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "fc015d17f3fd072c2cd8347f11445bd3e33033e1",
+      "index_object": "c4cb1f602580642e052e572da40187f0baa084d5",
       "kind": "file",
-      "bytes": 114361,
-      "sha256": "67e2f9e9f953ab8646ca9aeebe8ea9cc852ab0952d62f964b9078ac0c6e8ff5c",
+      "bytes": 114717,
+      "sha256": "ceec60358a73ed354c23d0ff5c10f070e92943003286abceea1987226f655319",
       "executable": false
     },
     {

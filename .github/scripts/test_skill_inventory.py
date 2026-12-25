@@ -202,6 +202,13 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("backups outside disposable worktrees", skill)
         self.assertIn("Do not invoke it automatically", " ".join(skill.split()))
 
+    def test_cli_compile_example_uses_a_fresh_report_path(self):
+        skill = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
+        compile_section = skill.split("## Compile Check", 1)[1].split("## ", 1)[0]
+        self.assertIn("fresh private scratch copy", compile_section)
+        self.assertIn("`setText` overwrites it", compile_section)
+        self.assertIn("inspect for a name collision", compile_section)
+
     @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
     def test_glossary_search_treats_term_as_literal(self):
         skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")

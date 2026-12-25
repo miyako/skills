@@ -560,6 +560,13 @@ See [synthetic clicks](references/synthetic-clicks.md) only for an explicitly re
 The canonical whole-project compile, for a project without component
 dependencies (with them, read the next section):
 
+Run this example only in a fresh private scratch copy of the project, from
+the directory containing its `Project/` folder. Before installing the
+startup method, inspect for a name collision. Confirm `compile.json` does
+not already exist, including as a symlink: `setText` overwrites it.
+Compilation may also change project files; preserve verified independent
+backups of any irreplaceable work outside disposable worktrees.
+
 ```4d
 // compileTest
 MESSAGES OFF  // the compiler's progress MESSAGE can abort a tool4d run
@@ -582,15 +589,13 @@ aborts the method at the compiler's progress dialog instead (seen on
 21.2 LTS 100695 even with `MESSAGES OFF`), run the same method with the
 full `4D --headless` binary; the details are in
 `skills/4dlsp/SKILL.md`, "Compiling headless with `Compile project`".
-Install the
-method in a scratch copy of the project when it should not be committed.
 When refreshing a disposable scratch copy you own with `rsync --delete`,
 confirm the destination first; never use this on a user's project. It also
 **deletes the scratch-only files** (capture-chain methods, mock variants,
 `compileTest` itself) — re-create them after every sync, or exclude them;
 the symptom of a wiped method is `[-10508] Project method not found` at
 startup, which reads like a project defect.
-This catches what `4dlsp` misses (undeclared variables, form-method
+This can catch defects that `4dlsp` misses (undeclared variables, form-method
 parameters; see "The compiler also finds defects interpretation forgives").
 
 Two defect shapes from one interpreted-only HDI demo (21 R5, 110 errors
