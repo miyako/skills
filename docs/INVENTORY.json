@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 378,
-    "tracked_bytes": 4055558,
-    "tracked_markdown_bytes": 1974831,
+    "tracked_bytes": 4059959,
+    "tracked_markdown_bytes": 1976544,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1518,10 +1518,10 @@
       "group": "project and artifact management",
       "purpose": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
       "description": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
-      "bytes": 16141,
-      "lines": 341,
-      "words": 2357,
-      "sha256": "77e288ee788838f5e9932eb430f2804c94e1fecfd999724a4c462823db8af3b6",
+      "bytes": 16217,
+      "lines": 342,
+      "words": 2360,
+      "sha256": "12c35cd28e998e1a887e96d1d0d0b4b3d59556b650e09e0396cc2929a2cbf601",
       "tokens": null,
       "references": [
         {
@@ -2107,16 +2107,16 @@
       "group": "demonstrations",
       "purpose": "Turn a 4D demo project into a repository that attendees can clone and run on their own machine: survey for hidden config and leftovers, the optional .agents skills submodule with its weekly update workflow, opening straight into the demo form, first-launch downloads with in-form status, UI language following the OS, version pinning, and the bilingual developer-facing README. Use when preparing, polishing or publishing a demo, webinar or seminar project that will be shared.",
       "description": "Turn a 4D demo project into a repository that attendees can clone and run on their own machine: survey for hidden config and leftovers, the optional .agents skills submodule with its weekly update workflow, opening straight into the demo form, first-launch downloads with in-form status, UI language following the OS, version pinning, and the bilingual developer-facing README. Use when preparing, polishing or publishing a demo, webinar or seminar project that will be shared.",
-      "bytes": 8411,
-      "lines": 142,
-      "words": 1233,
-      "sha256": "c5a93d90d182b8bdd24a4dfb0359bc607488c9cc1ab2a375f31abcb3b5def5fa",
+      "bytes": 8758,
+      "lines": 145,
+      "words": 1271,
+      "sha256": "cb99f9dec2f64824f06c270f97d8e16c658a60eef3f2dcefc998c32e582f2cb2",
       "tokens": null,
       "references": [
         {
           "path": "4d-skills/skills/demo-shareable-repo/references/readme.md",
-          "bytes": 3770,
-          "sha256": "cf04bf1896cb5470e584c462a231e0bd8154084cd14211c2a4212fce77e2bb52"
+          "bytes": 3817,
+          "sha256": "a2527e92827c833f3e329ce162c9fac602cf368ab4df9a6f801f094659be111e"
         },
         {
           "path": "4d-skills/skills/demo-shareable-repo/references/template-baseline.md",
@@ -2125,13 +2125,13 @@
         },
         {
           "path": "4d-skills/skills/demo-shareable-repo/references/web-companions.md",
-          "bytes": 3758,
-          "sha256": "ddece30e7e564449eac49e441da1c2006cee09a26084a51780afcb6064d0233d"
+          "bytes": 3896,
+          "sha256": "cadb99558b012df1935115b107195206d831c54b0c0cb9b525477efacc1c3024"
         },
         {
           "path": "4d-skills/skills/demo-shareable-repo/references/workflows.md",
-          "bytes": 3009,
-          "sha256": "ee7d28c5fc0bf5f7affbd2a9e4d35cd79d91d5d8850f8605ffb5cf641429dbef"
+          "bytes": 3506,
+          "sha256": "8f2c996c10bb8a5bdaea507a788726f63e1ea97187a614922eefa09c9bae129f"
         }
       ],
       "resources": [],
@@ -4204,10 +4204,10 @@
     {
       "path": "4d-skills/skills/4dproject/SKILL.md",
       "index_mode": "100644",
-      "index_object": "1f9d5c935e154affeeed2c66ed37ddccc5812fc4",
+      "index_object": "3d677fb206c5695b215f84881bcf6c7eceb7389d",
       "kind": "file",
-      "bytes": 16141,
-      "sha256": "77e288ee788838f5e9932eb430f2804c94e1fecfd999724a4c462823db8af3b6",
+      "bytes": 16217,
+      "sha256": "12c35cd28e998e1a887e96d1d0d0b4b3d59556b650e09e0396cc2929a2cbf601",
       "executable": false
     },
     {
@@ -4573,19 +4573,19 @@
     {
       "path": "4d-skills/skills/demo-shareable-repo/SKILL.md",
       "index_mode": "100644",
-      "index_object": "b1ac021f1b7b644554b6aa3fa6eea6b666720209",
+      "index_object": "0b1809a0603cf3669780a2fe17b9adecdf0cd884",
       "kind": "file",
-      "bytes": 8411,
-      "sha256": "c5a93d90d182b8bdd24a4dfb0359bc607488c9cc1ab2a375f31abcb3b5def5fa",
+      "bytes": 8758,
+      "sha256": "cb99f9dec2f64824f06c270f97d8e16c658a60eef3f2dcefc998c32e582f2cb2",
       "executable": false
     },
     {
       "path": "4d-skills/skills/demo-shareable-repo/references/readme.md",
       "index_mode": "100644",
-      "index_object": "5bf473e3b551c9100e753a0ad4252ba624e21636",
+      "index_object": "44809c604e6b27e544c90842c5b78aa58741d851",
       "kind": "file",
-      "bytes": 3770,
-      "sha256": "cf04bf1896cb5470e584c462a231e0bd8154084cd14211c2a4212fce77e2bb52",
+      "bytes": 3817,
+      "sha256": "a2527e92827c833f3e329ce162c9fac602cf368ab4df9a6f801f094659be111e",
       "executable": false
     },
     {
@@ -4600,19 +4600,19 @@
     {
       "path": "4d-skills/skills/demo-shareable-repo/references/web-companions.md",
       "index_mode": "100644",
-      "index_object": "ef6bd43c2e1bc0cddeb5c2f855124ac7f5b5f31c",
+      "index_object": "bb71df18a30589642e48c5ba9424b0a6dd8e1339",
       "kind": "file",
-      "bytes": 3758,
-      "sha256": "ddece30e7e564449eac49e441da1c2006cee09a26084a51780afcb6064d0233d",
+      "bytes": 3896,
+      "sha256": "cadb99558b012df1935115b107195206d831c54b0c0cb9b525477efacc1c3024",
       "executable": false
     },
     {
       "path": "4d-skills/skills/demo-shareable-repo/references/workflows.md",
       "index_mode": "100644",
-      "index_object": "27e7237e621d79ac63db1cd12eb47c8d07521da8",
+      "index_object": "e2a3949eb3391e19bc78e9190ffe96784194c34b",
       "kind": "file",
-      "bytes": 3009,
-      "sha256": "ee7d28c5fc0bf5f7affbd2a9e4d35cd79d91d5d8850f8605ffb5cf641429dbef",
+      "bytes": 3506,
+      "sha256": "8f2c996c10bb8a5bdaea507a788726f63e1ea97187a614922eefa09c9bae129f",
       "executable": false
     },
     {
@@ -4861,10 +4861,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "38f3726097cbfe75d61724643ffdb1f39db6df35",
+      "index_object": "b020f06e1fb0866e37991364ca77e90f908c9dae",
       "kind": "file",
-      "bytes": 26858,
-      "sha256": "80922c8dece296f16398650069e97becaf3f7b0fd43f4b720b23bd869f241817",
+      "bytes": 27466,
+      "sha256": "32327e0f9051bc2512c6824463a658f85c2275123eda3f29abe842fc27d95900",
       "executable": false
     },
     {
@@ -4875,10 +4875,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "800f31c7a8766bd485eb551a5ea2df356152ffd2",
+      "index_object": "43fe386d043fa41c573c9285d06030e0b44356cf",
       "kind": "file",
       "bytes": 6396,
-      "sha256": "7854f96a142f03fb61870415b72e103374d0a65ab938a82624845979ff65f7e9",
+      "sha256": "6bcd7d1fcc3f1b8d475942fc2e24012a335f77b06d265b09b05cb0e53440068b",
       "executable": false
     },
     {
@@ -4902,10 +4902,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "835e3fce94c7cd2be7cfb10f5a249ad74c425ff8",
+      "index_object": "09d839cf7a249ba738583051230d5bc2d9456ab3",
       "kind": "file",
-      "bytes": 74534,
-      "sha256": "01e5f1be03e6d9311dd60e650b3fcaa66fad90b1987b0961f96a7bb9b0b2671f",
+      "bytes": 77222,
+      "sha256": "73a03370533d255d792c09c226f0c3a074618c4ab93bd9b26934492f80a03c36",
       "executable": false
     },
     {

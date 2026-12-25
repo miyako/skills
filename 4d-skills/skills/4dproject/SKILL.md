@@ -295,11 +295,12 @@ Before changing a project someone else wrote (a fork, a webinar demo),
 check these; each was found in a real demo:
 
 * **`compatibilityVersion` vs target.** A repository named for 21 R5
-  carried `2160` (21 R6). Make it match the release the project targets
-  and the 4D the audience has, and say so in the README. An **older**
-  value (`2130` in a "21 R5" demo) is the lowest supported release, not
-  necessarily a defect: raising it changes runtime behaviour, so never do
-  it as a side effect. Ask, or record the decision.
+  carried `2160` (21 R6). Investigate mismatches with the targeted release
+  and document the intended and verified builds. An **older** value
+  (`2130` in a "21 R5" demo) is not necessarily a defect, but does not
+  alone establish the lowest supported release: check APIs, dependencies
+  and builds. Changing the value affects runtime behaviour; get the owner's
+  decision rather than changing it as a side effect.
 * **Hidden configuration.** Code that depends on git-ignored files
   (`Settings/AIProviders.json` model aliases, keys) does not run for
   anyone who clones the repository. Replace it with a self-contained setup

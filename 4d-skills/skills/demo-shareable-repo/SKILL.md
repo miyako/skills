@@ -49,10 +49,11 @@ owner's review.
 2. **Version.** The README badge and Requirements name the release that
    `compatibilityVersion` encodes. A value **newer** than the release the
    repository is named for (a "21R5" repo carrying 2160 = 21 R6) is a
-   defect; an **older** one is the lowest supported release, not a defect
-   (`4dproject`, "Surveying an Inherited Project"). Either way, changing it
-   is the owner's decision: it can change behaviour for attendees. The
-   README also names the exact 4D build the demo was verified with.
+   mismatch to investigate; an **older** one is not by itself a defect
+   (`4dproject`, "Surveying an Inherited Project"). The compatibility value
+   alone does not establish the lowest supported release: check the APIs,
+   components and actual target builds. Changing it is the owner's decision
+   because it can change behaviour. The README names the exact verified build.
 3. **No hidden configuration.** Anything git-ignored that the demo needs
    (`AIProviders.json`, API keys, local paths) breaks for attendees.
    Prefer local, keyless services (`4dembeddings`); otherwise document the
@@ -72,15 +73,14 @@ owner's review.
    required version and turns its button into "Close" when
    `Application version` is too old. Keep the form for that case only --
    open the demo directly when the version is new enough, and show the
-   splash when it is not. Then delete the splash code the demo does not
-   use (for example a licence check for a product it never uses), and
-   make the demo form's `On Close Box` return to design mode
-   unconditionally: a `CANCEL` that kept the window open belonged to the
-   splash-first chaining, and with straight entry it would leave
-   attendees unable to close the demo.
-6. **First-launch downloads** (models, data) show size and progress, go
+   splash when it is not. Identify splash code the demo does not use (for
+   example a licence check for an unrelated product) before removing it.
+   Review the demo form's `On Close Box`: an inherited `CANCEL` can leave
+   attendees unable to close it, but preserve legitimate confirmation and
+   unsaved-edit protection rather than forcing an unconditional close.
+6. **First-launch downloads**, when authorized (models, data), show size and progress, go
    to a stable per-user cache (e.g. `~/.GGUF/<repo>`), and are reused on
-   later launches.
+   later launches. Verify the source and artifact integrity before use.
 7. **Language.** UI follows the OS language, en + ja XLIFF (`4dlocalise`),
    or, when the presenter or attendees need both, an in-app language
    switch on the start screen (`4dlocalise`, "Switching Language at Runtime").
@@ -88,10 +88,11 @@ owner's review.
    If a generator builds data in the current UI language, the shipped data
    file has one language: say which in the README and how to rebuild it in
    the other (e.g. the "create sample data" button).
-8. **Clean up.** Remove scratch or destructive methods (e.g. one that nulls
-   every vector and ends with `TRACE`), dead code (properties and methods
-   nothing reads), French or other locale leftovers in
-   `menus.json`/`folders.json`, and vendored `.agents/skills` copies.
+8. **Clean up.** Identify scratch or destructive methods (e.g. one that nulls
+   every vector and ends with `TRACE`), apparently dead code, obsolete locale
+   labels in `menus.json`/`folders.json`, and vendored `.agents/skills` copies.
+   Verify ownership and usages, then remove or change only what the owner
+   authorizes; do not assume non-English text is obsolete.
    Also sweep: default names (`Barre #1`, `Button`), typos in object names
    (`bPrrint`), headers and comments copied from another demo, duplicate
    sample names, placeholder modal `ALERT`s wired to buttons whose real
@@ -103,7 +104,7 @@ owner's review.
 
    ```sh
    grep -rn "/Users/\|C:\\\\Users\|/private/var\|/tmp/" \
-     --include=*.4dm --include=*.4DForm --include=*.json --include=*.md .
+     --include='*.4dm' --include='*.4DForm' --include='*.json' --include='*.md' .
    git status --ignored --short tools/
    ```
 
@@ -115,9 +116,11 @@ owner's review.
    the agent skills. A submodule is not included in GitHub's "Download
    ZIP", and attendees who only run the demo do not need it. When kept: `.agents` tracks the `dist` branch of
    the skills distribution repository; never edit inside
-   `.agents`. Add `.github/workflows/update-skills.yml` (weekly bump of
-   the submodule pointer) and `copilot-setup-steps.yml` with
-   `submodules: true`. Templates: `references/workflows.md`.
+   `.agents`. Consider `copilot-setup-steps.yml` with `submodules: true`.
+   A scheduled direct-push updater is an additional owner choice, not a
+   consequence of enabling the submodule. Review existing workflows and
+   repository policies before adopting either template:
+   `references/workflows.md`.
 10. **README** (`references/readme.md`).
 11. **Verify like an attendee:** fresh clone in a temp folder, data from
     the release, open, first launch, search, quit; no orphan processes
@@ -135,8 +138,8 @@ owner's review.
 - [ ] No machine paths; harness methods and tools not committed
 - [ ] The subject of the demo (e.g. the Fluent theme) is shown, or the gap is stated in the README
 - [ ] Cancelling an add or edit leaves no record
-- [ ] No scratch methods, locale leftovers or vendored skills
-- [ ] Skills submodule decision recorded; if kept, `.agents` on `dist` + update workflow
+- [ ] Scratch methods, obsolete locale labels and vendored skills reviewed
+- [ ] Skills submodule and any automatic-update decisions recorded
 - [ ] README follows `references/readme.md`
 - [ ] No orphan helper processes after quit
 - [ ] The real application opened once with a real data file (not only `--dataless`): a modal startup error is invisible to a headless acceptance run, and `Storage` restored from that data file is the usual cause

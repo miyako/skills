@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 108 (1,561,200 bytes).
+Skills: 49. Skill reference files: 108 (1,561,882 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ Skills: 49. Skill reference files: 108 (1,561,200 bytes).
 | [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 20,834 | 404 | 2,901 | 1 | 8,610 |
 | [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,510 | 276 | 2,187 | 1 | 6,409 |
 | [4dplugin](../4d-skills/skills/4dplugin/SKILL.md) | plugin development | 9,240 | 155 | 1,246 | 0 | 0 |
-| [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 16,141 | 341 | 2,357 | 5 | 37,303 |
+| [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 16,217 | 342 | 2,360 | 5 | 37,303 |
 | [4dscrollablearea](../4d-skills/skills/4dscrollablearea/SKILL.md) | tooling and development | 4,795 | 94 | 639 | 0 | 0 |
 | [4dsettings](../4d-skills/skills/4dsettings/SKILL.md) | project and artifact management | 1,161 | 42 | 172 | 0 | 0 |
 | [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 18,131 | 343 | 2,599 | 1 | 8,166 |
@@ -50,7 +50,7 @@ Skills: 49. Skill reference files: 108 (1,561,200 bytes).
 | [demo-localise](../4d-skills/skills/demo-localise/SKILL.md) | demonstrations | 3,725 | 67 | 572 | 1 | 2,794 |
 | [demo-presentation](../4d-skills/skills/demo-presentation/SKILL.md) | demonstrations | 4,261 | 91 | 693 | 0 | 0 |
 | [demo-sample-data](../4d-skills/skills/demo-sample-data/SKILL.md) | demonstrations | 5,011 | 121 | 712 | 0 | 0 |
-| [demo-shareable-repo](../4d-skills/skills/demo-shareable-repo/SKILL.md) | demonstrations | 8,411 | 142 | 1,233 | 4 | 11,364 |
+| [demo-shareable-repo](../4d-skills/skills/demo-shareable-repo/SKILL.md) | demonstrations | 8,758 | 145 | 1,271 | 4 | 12,046 |
 | [demo-vector-search](../4d-skills/skills/demo-vector-search/SKILL.md) | demonstrations | 3,498 | 86 | 556 | 0 | 0 |
 | [polish-ui-pass](../4d-skills/skills/polish-ui-pass/SKILL.md) | forms and UI | 5,997 | 97 | 918 | 0 | 0 |
 | [technote-apply-glossary](../4d-skills/skills/technote-apply-glossary/SKILL.md) | technical-note localisation | 1,674 | 32 | 259 | 0 | 0 |
