@@ -123,6 +123,11 @@ from data-source expressions, and qualified schema and renderer claims.
 The 21 R5 beta command reference was consulted; these edits were not
 validated by a new 4D runtime test.
 
+All seven bundled compiler-message indexes match the 278 catalog IDs,
+family routes, English source text and localized text or fallback after
+Markdown whitespace normalization. A regression now checks this; it does
+not verify translations against the original 4D compiler resources.
+
 Selected ORDA guidance now requires per-field decisions instead of blanket
 NULL mapping, preserves unsaved edits before a reload, checks the selection
 of entities that failed to drop, and treats bulk imports and deletions as
@@ -259,8 +264,8 @@ claimed revision, nor an exhaustive list of tokenizer inputs.
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
-Of 139 baseline Markdown files, 107 have at least one ledger source entry and
-32 have none. A source entry is not proof of inspection or complete rule
+Of 139 baseline Markdown files, 114 have at least one ledger source entry and
+25 have none. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Against the original baseline, the file-level preservation check reports
@@ -305,7 +310,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 159 passed, including mocked release/provisioning tests and macOS packaging fixtures |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 160 passed, including mocked release/provisioning tests and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 157 Markdown files |

@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 379,
-    "tracked_bytes": 4083019,
-    "tracked_markdown_bytes": 1983876,
+    "tracked_regular_files": 380,
+    "tracked_bytes": 4087942,
+    "tracked_markdown_bytes": 1984160,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2510,6 +2510,15 @@
       "executable": false
     },
     {
+      "path": ".github/scripts/test_compile_message_indexes.py",
+      "index_mode": "100644",
+      "index_object": "05be19385930deee739411afa7ac33408d818978",
+      "kind": "file",
+      "bytes": 2392,
+      "sha256": "8c2e3775062ce2415faa7c0e3e3213ce91951750e784eb669df45a254abc11db",
+      "executable": false
+    },
+    {
       "path": ".github/scripts/test_demo_data_distribution.py",
       "index_mode": "100644",
       "index_object": "ef8ef7458407c9489fb8eba5cf0fe7cd80058e75",
@@ -4870,10 +4879,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "c9fa2c9e5d74a0c63a1aebbdccf152955738e91a",
+      "index_object": "a834d7f384caa15c9c27e1cdcef52f01c50d1cc1",
       "kind": "file",
-      "bytes": 29364,
-      "sha256": "11c308d0320cccbc8231723b0da65d512e981937bafff79c9f294c31691d38b7",
+      "bytes": 29648,
+      "sha256": "e5866c9c5b5ae377f3845b3f586b93c827647739c64d849f854aa1d2c8ba7537",
       "executable": false
     },
     {
@@ -4911,10 +4920,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "bc61b6dad7fe59bcdfeb5e2bbb1f2f1fa1a1e349",
+      "index_object": "4573b719ada1fede7df7b2dae3e797b8b3dfdcc6",
       "kind": "file",
-      "bytes": 88994,
-      "sha256": "3e976b36047b7470a762f78b1e41ead02078b5d84b8ed819d4e13e513c2a8b2d",
+      "bytes": 91241,
+      "sha256": "bbc553caff3cb12748fb61914629f2e058c5cbc387854ca8471ccbd1437e297c",
       "executable": false
     },
     {
