@@ -9,9 +9,12 @@ depend on recall. Run it in the Definition of Done, next to
 check_object_methods.py.
 
 Usage: check_documented_rules.py [Project/Sources/Forms | <form dir> ...]
-Exit code 0 when clean, 1 otherwise. Warnings (review flags) exit 0.
+Exit code 0 when clean, 1 for findings, 2 for invalid input.
+Warnings (review flags) exit 0.
 """
-import json, os, sys, glob
+import json, os, sys
+
+from form_paths import form_directories
 
 DATE_FORMAT_ENUMS = {
     "systemShort", "systemLong", "systemMedium", "systemShort blankIfNull",
@@ -75,18 +78,16 @@ def check(form_dir):
 
 def main():
     roots = sys.argv[1:] or ["Project/Sources/Forms"]
-    dirs = []
-    for root in roots:
-        if os.path.isdir(root):
-            dirs.extend(sorted(glob.glob(os.path.join(root, "*"))))
-        else:
-            dirs.append(root)
+    try:
+        dirs = form_directories(roots)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        sys.exit(2)
     problems, warnings = [], []
     for d in dirs:
-        if os.path.isdir(d):
-            p, w = check(d)
-            problems += p
-            warnings += w
+        p, w = check(d)
+        problems += p
+        warnings += w
     for line in problems:
         print("ERROR:", line)
     for line in warnings:

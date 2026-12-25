@@ -229,10 +229,13 @@ each explicitly; the sixth is an additional runtime check when available.
 3. **Every `ObjectMethods/*.4dm` is referenced by a `"method"` property**
    in the form JSON, and the object also declares the `"events"` it needs.
 
-Run step 3 with the bundled script (stdlib only, exit code `1` on a problem):
+Run step 3 from the consumer repository root with the bundled script
+(stdlib only; exit `1` for findings, `2` for an invalid or empty input).
+Set `SKILLSET` to the actual skillset root:
 
 ```sh
-python3 skills/4dform/scripts/check_object_methods.py Project/Sources/Forms
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dform/scripts/check_object_methods.py" Project/Sources/Forms
 ```
 
 It reports every `ObjectMethods/*.4dm` that no object references, every
@@ -248,8 +251,11 @@ Only a GUI click or this check does.
    from memory:
 
 ```sh
-python3 skills/4dform/scripts/check_documented_rules.py Project/Sources/Forms
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dform/scripts/check_documented_rules.py" Project/Sources/Forms
 ```
+
+The documented-rules helper also exits `2` for an invalid or empty input.
 
 Every rule this script checks is written in the object references -- and
 every one of them was still violated in a real port (an entity-selection
@@ -281,7 +287,8 @@ JSON only (stdlib, exit `1` on a finding) and reports:
   neither has one the check is skipped and a `NOTE:` line says so.
 
 ```sh
-python3 skills/4dform/scripts/form_audit.py Project/Sources/Forms/*/form.4DForm \
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dform/scripts/form_audit.py" Project/Sources/Forms/*/form.4DForm \
   --project .
 ```
 

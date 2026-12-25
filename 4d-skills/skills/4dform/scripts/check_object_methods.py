@@ -5,9 +5,11 @@ An ObjectMethods/*.4dm file that no object references through a "method"
 property is never called: no error, the control just does nothing.
 
 Usage: check_object_methods.py [Project/Sources/Forms | <form dir> ...]
-Exit code 0 when every form is wired, 1 otherwise.
+Exit code 0 when every form is wired, 1 for findings, 2 for invalid input.
 """
 import json, os, sys
+
+from form_paths import form_directories
 
 
 def walk(node, found):
@@ -46,12 +48,11 @@ def check(form_dir):
 
 def main(argv):
     roots = argv or ["Project/Sources/Forms"]
-    dirs = []
-    for r in roots:
-        if os.path.isfile(os.path.join(r, "form.4DForm")):
-            dirs.append(r)
-        elif os.path.isdir(r):
-            dirs += [os.path.join(r, d) for d in sorted(os.listdir(r))]
+    try:
+        dirs = form_directories(roots)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
     problems = [p for d in dirs for p in check(d)]
     print("\n".join(problems) if problems else f"ok: {len(dirs)} form(s), every object method is wired")
     return 1 if problems else 0

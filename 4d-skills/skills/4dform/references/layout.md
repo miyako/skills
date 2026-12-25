@@ -82,10 +82,12 @@ The calculator defines these presets; adjust `radius` to the project's CSS.
 
 1. Identify each object's border, radius (from the JSON **or its CSS
    class**), focusability and vertical scrollbar.
-2. Report the current page:
+2. From the consumer repository root, set `SKILLSET` to the actual skillset
+   directory and report the current page:
 
    ```sh
-   python3 skills/4dform/scripts/form_layout_calc.py --form Project/Sources/Forms/<Form>/form.4DForm --page 1
+   SKILLSET=".agents"
+   python3 "$SKILLSET/skills/4dform/scripts/form_layout_calc.py" --form Project/Sources/Forms/<Form>/form.4DForm --page 1
    ```
 
    The report lists declared and visual boxes (page 0 is always included)

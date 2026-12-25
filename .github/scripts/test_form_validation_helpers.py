@@ -1,0 +1,78 @@
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import textwrap
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SKILL = ROOT / "4d-skills/skills/4dform"
+SCRIPTS = SKILL / "scripts"
+HELPERS = ("check_object_methods.py", "check_documented_rules.py")
+
+
+class FormValidationHelpersTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.forms = self.root / "Project/Sources/Forms"
+        self.form = self.forms / "Example"
+        self.form.mkdir(parents=True)
+        self.write_form({"menuBar": "Main", "pages": []})
+
+    def write_form(self, content):
+        (self.form / "form.4DForm").write_text(json.dumps(content), encoding="utf-8")
+
+    def run_helper(self, name, *paths):
+        return subprocess.run([sys.executable, str(SCRIPTS / name), *map(str, paths)],
+                              cwd=self.root, capture_output=True, text=True)
+
+    def test_helpers_accept_form_directory_and_forms_root(self):
+        for name in HELPERS:
+            for path in (self.form, self.forms):
+                with self.subTest(helper=name, path=path):
+                    result = self.run_helper(name, path)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+        self.write_form({"pages": [{"objects": {"field": {"type": "input"}}}]})
+        for path in (self.form, self.forms):
+            result = self.run_helper("check_documented_rules.py", path)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("input without", result.stdout)
+
+    def test_helpers_reject_missing_and_empty_inputs(self):
+        empty = self.root / "empty"
+        empty.mkdir()
+        for name in HELPERS:
+            for paths in ((self.root / "missing",), (empty,), (self.form, empty)):
+                with self.subTest(helper=name, paths=paths):
+                    result = self.run_helper(name, *paths)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertIn("ERROR:", result.stderr)
+
+    @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
+    def test_documented_commands_run_from_consumer_root(self):
+        (self.root / ".agents").symlink_to(ROOT / "4d-skills", target_is_directory=True)
+        documents = ((SKILL / "SKILL.md").read_text(encoding="utf-8"),
+                     (SKILL / "references/layout.md").read_text(encoding="utf-8"))
+        blocks = []
+        for document in documents:
+            blocks.extend(re.findall(r"```sh\n(.*?)\n\s*```", document, re.DOTALL))
+        names = (*HELPERS, "form_audit.py", "form_layout_calc.py")
+        for name in names:
+            with self.subTest(helper=name):
+                matches = [block for block in blocks if f"/{name}" in block]
+                self.assertEqual(len(matches), 1)
+                command = textwrap.dedent(matches[0]).replace("<Form>", "Example")
+                result = subprocess.run(["sh", "-c", command], cwd=self.root,
+                                        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
