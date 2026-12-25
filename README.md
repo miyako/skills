@@ -46,6 +46,8 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dmethods`](4d-skills/skills/4dmethods/SKILL.md) | Method attributes and which methods to hide from the Run Method dialog |
 | [`4dmodernise`](4d-skills/skills/4dmodernise/SKILL.md) | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands and their replacements |
 | [`4dconversion`](4d-skills/skills/4dconversion/SKILL.md) | Coordinate binary-to-project export, diagnostic sub-skills, compatibility changes and safe verification |
+| [`4denablebutton`](4d-skills/skills/4denablebutton/SKILL.md) | Review obsolete enable/disable button calls and migrate approved current-form cases |
+| [`4dscrollablearea`](4d-skills/skills/4dscrollablearea/SKILL.md) | Review and migrate supported grouped legacy scrollable areas |
 | [`4dmissingpicture`](4d-skills/skills/4dmissingpicture/SKILL.md) | Investigate missing-picture conversion errors and assess case-specific acceptance without changing the exporter result |
 | [`4dmandatory`](4d-skills/skills/4dmandatory/SKILL.md) | Decide and validate project-mode remediation of unsupported legacy Mandatory fields without conflating entry and NULL rules |
 | [`4dcompile-errors`](4d-skills/skills/4dcompile-errors/SKILL.md) | 4D compiler and Check Syntax diagnostics by exact message/id in all available UI localizations: lookup, safe syntax/type repair, caller/callee conflicts, object syntax and build errors; read-only CLI binaries for macOS, Linux and Windows |

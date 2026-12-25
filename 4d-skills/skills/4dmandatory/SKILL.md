@@ -12,7 +12,8 @@ This is a focused sub-skill of [4dconversion](../4dconversion/SKILL.md).
 Use for a conversion error saying a field's `mandatory` attribute is no
 longer supported in a project. Start with [4dconversion](../4dconversion/SKILL.md)
 for the complete log and conversion lifecycle. This skill owns the
-per-field behavior decision; it does not prescribe a universal automatic fix.
+per-field behavior decision and documents the user-designated project catalog
+fix; it does not claim that the edit recreates the legacy UI rule.
 
 ## What the error means
 
@@ -27,11 +28,28 @@ legacy rule. Mapping is not recommended by 4D for ORDA developments.
 The ORDA caveat in the cited field-properties documentation concerns
 **mapping**, not a blanket recommendation against **Reject NULL**.
 
-Do not set or clear either NULL option, strip all mandatory attributes, or
-rewrite data just to silence the diagnostic. In particular, retain existing
-`not_null` and `never_null` settings unless a separately justified policy
-change is explicitly approved. The catalog DTD's acceptance of an attribute,
-or a project opening with it, does not establish supported project behavior.
+Do not change NULL options, strip attributes, or rewrite data merely to silence
+the diagnostic. Use an isolated copy and verify the resulting policy against
+the application's required behavior and data paths.
+
+## Designated project-mode catalog fix
+
+The user's designated `fixerupper` migration sets `not_null="true"` and
+`never_null="false"` on every field whose `field_extra` has
+`mandatory="true"`. It preserves the existing `mandatory` attribute and other
+catalog metadata; it does not edit the binary structure, delete the legacy
+attribute, or itself establish a successful export. The macro is a practical,
+uniform catalog transformation, not proof that NULL rejection is behaviorally
+equivalent to the old entry rule. It also changes any field whose prior NULL
+mapping was enabled.
+
+Use this as the designated mechanical baseline when that migration is
+requested, but apply it only to a backed-up project copy and verify the
+affected fields, existing NULL and blank values, and every relevant write
+path. Report separately whether it changed catalog policy, whether the
+conversion error remains, and whether behavior was tested. The
+[fixerupper macro](https://github.com/miyako/fixerupper/blob/main/FixerUpper/Project/Sources/Methods/set_mandatory.4dm)
+is MIT-licensed.
 
 ## Decision and implementation
 

@@ -94,15 +94,29 @@ mode is not evidence that Design-mode export controls are available.
 ## QuickDraw PICT assets
 
 When a converted project or binary package contains classic QuickDraw PICT
-assets, use `miyako/quickdraw-cli` rather than an undocumented rename or
-blind format conversion. Inspect the input first, convert with an explicit
-PNG/SVG/PDF policy, and retain the CLI fidelity diagnostics:
+assets, use the latest stable
+[`miyako/quickdraw-cli`](https://github.com/miyako/quickdraw-cli/releases)
+rather than an undocumented rename or blind format conversion. Select the
+asset for the host platform from that release, verify its SHA-256 sidecar and
+manifest before use, and confirm the installed `--version`; retain the
+release files. The v0.1.2 macOS archive is universal arm64/x86_64 and signed;
+the Windows release is x64. Do not substitute an unverified build for a
+missing platform asset.
+
+Inspect each input first. Convert to PNG, SVG or PDF according to the intended
+use, and retain the CLI fidelity diagnostics:
 
 ```sh
 quickdraw inspect --input drawing.pict
 quickdraw list-pictures --input archive.bin
 quickdraw convert --input drawing.pict --output drawing.png
 ```
+
+Start with strict fidelity. Use `--fidelity approximate` only when its
+documented behavior is acceptable and preserve the resulting approximation
+diagnostics. The v0.1.2 release notes describe added handling for legacy
+PixMap metadata and an opt-in QuickTime still-image mode; each actual output
+still requires PNG validation and a separate fidelity assessment.
 
 QuickDraw PICT support is deliberately bounded; unsupported operations must
 fail instead of silently disappearing. Updating a filename or reference is
@@ -119,6 +133,14 @@ replacement; compare with a trusted rendering before treating it as complete.
 Keep unsupported PICTs and their references intact until a faithful conversion
 is available, and distinguish an existing referenced file from a format the
 target runtime can actually render.
+
+On the isolated Encyclopedia copy, QuickDraw v0.1.2 emitted valid PNGs for
+28 of 29 PICTs in strict mode. All 28 carry `unverified_fidelity`; one menu
+picture still fails: strict mode rejects its `ditherCopy`; approximate mode
+then requires an explicit font binding (`id=3`, 12 pt, face 0). In a separate
+project copy, 10 of 11 PICT references were changed to the matching PNG; the
+remaining reference was left unchanged. All 12 audited image references
+resolve to files. This does not establish visual fidelity or runtime behavior.
 
 The v20 log has a top-level `messages` array and Boolean `success`. Each
 message has `message` and `severity`; optional context can include `table`,
