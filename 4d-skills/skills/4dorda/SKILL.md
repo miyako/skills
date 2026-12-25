@@ -304,6 +304,17 @@ records, and verify the outcome. The return-type observation was measured on
   Text attributes stored outside the record from auto merge; concurrent
   changes there can return `dk status stamp has changed`.
   `$status.autoMerged` tells whether a merge happened when the option is used.
+  **Observed conflict with that contract:** on 21.3 LTS build 100719, an
+  isolated test cloned an entity immediately after its first save, changed
+  different longint fields through the original and clone, and received
+  `success: true` and `autoMerged: true` while the clone's changed field was
+  stored as Null. A related run terminated tool4d with signal 11 before
+  producing a result. Controls using independently loaded entities or a
+  clone of a freshly loaded entity retained both changes. The cause and
+  scope are unresolved; verify the exact target build and entity lifecycle
+  on disposable data before relying on auto-merge, and check persisted
+  values as well as status. Preserve and reconcile unexpected results rather
+  than retrying against user data.
 * **Pessimistic locking:** `$e.lock()` fails with `dk status locked` when
   another process holds the lock. Call `.unlock()` as many times as
   `.lock()`; a lock is also released when no reference to the entity remains

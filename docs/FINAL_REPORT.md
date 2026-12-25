@@ -65,7 +65,9 @@ against assuming omitted properties preserve existing values. This is a
 documentation review, not a runtime test or token measurement.
 The ORDA auto-merge guidance also records the 21 R5 beta API's exception
 for Picture, Object and Text attributes stored outside records; that
-exception was not separately runtime-tested.
+exception was not separately runtime-tested. Isolated 21.3 LTS tests found
+an unresolved discrepancy for a newly saved entity clone, documented below
+alongside the documented contract.
 Detailed host MCP setup guidance moved from the
 router into a `4dlsp` reference, with a pointer retained in the router.
 Observed compiled-mode diagnostic examples and the historical headless
@@ -486,6 +488,7 @@ are tested; its cases have not been evaluated by a model.
 | ORDA save-failure handling | 21 R5 build 100233: isolated synthetic data produced a returned stamp-conflict status and the example raised error 1001; a separate duplicate-primary-key attempt entered `Catch` before `save()` returned. No form interaction tested. |
 | ORDA indexed and null queries | 21 R5 build 100233: fresh synthetic longint records produced two range matches and one literal-null match; binding `Null` produced zero matches. |
 | ORDA selection copy | 21 R5 build 100233: adding to a query selection raised 1637; adding to its copy succeeded. No list-box interaction tested. |
+| ORDA auto-merge | 21.3 LTS build 100719: a newly saved entity clone produced a successful auto-merge status with a changed longint stored as Null; a related run exited on signal 11. Loaded-entity controls preserved both changes. Scope and cause are unresolved. |
 | Isolated 4D language and LSP tools | Release v0.1.12 macOS arm64 lookup binaries returned the expected JSON Parse and Entity.save results. LSP 0.3.0 with tool4d 21 R5 build 100233 reported zero diagnostics for the synthetic query method and a syntax error for a deliberately broken control. |
 | Isolated `project_form_to_image` capture | The bundled method produced a valid 700×381 PNG of the copied root form; static template only |
 | Six-model evaluation | Not run |
@@ -515,6 +518,35 @@ first raised error 1637; adding it to `.copy()` succeeded, leaving the
 original length at one and the copy at two. Tool4d used
 `--create-data --headless --skip-onstartup --startup-method=SelectionCheck`.
 This does not test list-box rendering or relation selections.
+
+For auto-merge, a disposable catalog had `Sample.ID` as its primary key and
+two nullable longints, `value` and `other`. With fresh data on 21.3 LTS
+build 100719, the following core sequence produced `success: true` and
+`autoMerged: true`, but the final stored row was `value: 2, other: null`,
+not `other: 3`:
+
+```4d
+$first:=ds.Sample.new()
+$first.ID:=1
+$first.value:=1
+$first.other:=1
+$seedStatus:=$first.save()
+$stale:=$first.clone()
+$first.value:=2
+$firstStatus:=$first.save()
+$stale.other:=3
+$mergeStatus:=$stale.save(dk auto merge)
+$storedAfter:=ds.Sample.all().toCollection("ID,value,other")
+```
+
+Before the merge, the stored row was `(2, 1)` and the clone was `(1, 3)`;
+both initial saves succeeded. A related fresh-data test using an
+`extraValue` field exited on signal 11 before its post-merge artifact. Two
+controls on the same LTS build, using either two independent `get()` calls
+or a clone of an entity freshly loaded with `get()`, stored both changed
+values. Two 21 R5 build 100233 attempts also exited on signal 11 without a
+final result. The cause and generality are unknown; this does not establish
+behavior for other entity lifecycles or field types. No user data was used.
 
 For the language and LSP checks, the three v0.1.12 macOS arm64 release
 archives were downloaded with `SHA256SUMS` to a new private scratch
