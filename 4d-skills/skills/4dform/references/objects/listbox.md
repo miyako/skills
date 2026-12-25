@@ -168,10 +168,15 @@ def review_listboxes(form_path):
     path = pathlib.Path(form_path)
     data = json.loads(path.read_text(encoding="utf-8"))
     candidates = []
-    for page_index, page in enumerate(data.get("pages") or []):
+    pages = data.get("pages", [])
+    if not isinstance(pages, list):
+        raise ValueError(f"{path}: invalid pages")
+    for page_index, page in enumerate(pages):
+        if page is None:
+            continue
         if not isinstance(page, dict):
             raise ValueError(f"{path}: invalid page {page_index}")
-        objects = page.get("objects") or {}
+        objects = page.get("objects", {})
         if not isinstance(objects, dict):
             raise ValueError(f"{path}: invalid objects on page {page_index}")
         for name, obj in objects.items():
@@ -181,7 +186,7 @@ def review_listboxes(form_path):
                 continue
             if obj.get("resizingMode") != "legacy":
                 candidates.append((page_index, name, "resizingMode", obj.get("resizingMode"), "legacy"))
-            columns = obj.get("columns") or []
+            columns = obj.get("columns", [])
             if not isinstance(columns, list):
                 raise ValueError(f"{path}: invalid columns in {name}")
             for index, col in enumerate(columns):

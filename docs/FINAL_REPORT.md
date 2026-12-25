@@ -261,8 +261,10 @@ was changed.
 
 The form list-box reference retains its display defaults and exception but
 now proposes candidates read-only instead of rewriting every existing form
-before review. Its documented snippet was run on isolated valid and
-malformed fixtures. The screenshot reference scopes its reproducible-hash
+before review. Its documented snippet accepts schema-valid null pages and
+rejects invalid containers in isolated regression fixtures. The hierarchical
+list guide retains its earlier downward-offset suggestion as unverified, not
+as a production move implementation. The screenshot reference scopes its reproducible-hash
 observation and distinguishes visual checks from source and runtime
 validation; no new renderer or live 4D run was performed.
 
@@ -413,7 +415,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 183 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 185 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 158 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 158 Markdown files |

@@ -548,8 +548,11 @@ lands on, or -1 if dropped below the last item.
 
 The previous illustrative sequence deleted the original item before
 insertion and did not handle end-of-list drops or failure recovery; do not
-use it as a production move implementation. Test moves in both directions,
-same-item drops and nested items against the target runtime.
+use it as a production move implementation. It also suggested choosing the
+item at `dropPosition+1` when moving downward to compensate for shifting
+positions; that suggestion has not been verified here. Test before/after
+semantics, moves in both directions, same-item drops and nested items against
+the target runtime.
 
 ### In-Place Editing
 
