@@ -182,6 +182,12 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("specificity, including the `!important` exception", button)
         self.assertIn("over normal CSS", dark)
 
+    def test_embeddings_lifecycle_does_not_stop_shared_service(self):
+        skill = (inventory_module.SKILLS / "4dembeddings" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("readiness on a port does not prove ownership", skill)
+        self.assertIn("Do not\n  terminate a pre-existing or shared service", skill)
+        self.assertNotIn(".terminate()` if ready", skill)
+
     @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
     def test_glossary_search_treats_term_as_literal(self):
         skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")

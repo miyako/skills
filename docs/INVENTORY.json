@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4132971,
-    "tracked_markdown_bytes": 1995069,
+    "tracked_bytes": 4135031,
+    "tracked_markdown_bytes": 1995691,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -619,10 +619,10 @@
       "group": "tooling and development",
       "purpose": "Local text embeddings for 4D vector search: running a GGUF model with the llama-cpp component and calling it through 4D AI Kit (no API key, no AIProviders.json), downloading models from Hugging Face, model prefixes, server lifecycle in GUI and headless runs, and the acceptance test every embedding model must pass before data is built (GGUF tokenizer metadata, <unk> pieces from /tokenize, precision@10 on the real corpus). Use when choosing, adding or debugging an embedding model.",
       "description": "Local text embeddings for 4D vector search: running a GGUF model with the llama-cpp component and calling it through 4D AI Kit (no API key, no AIProviders.json), downloading models from Hugging Face, model prefixes, server lifecycle in GUI and headless runs, and the acceptance test every embedding model must pass before data is built (GGUF tokenizer metadata, <unk> pieces from /tokenize, precision@10 on the real corpus). Use when choosing, adding or debugging an embedding model.",
-      "bytes": 6441,
-      "lines": 134,
-      "words": 911,
-      "sha256": "1dfca089e1f365fabb05a00dad279e9c562fcfc51ceb290c1adb3220cc345e95",
+      "bytes": 6920,
+      "lines": 138,
+      "words": 987,
+      "sha256": "4e9eb75bcef2eaa608e7f2fca0c4f7fa2cab1034ba799e5dda98c10310682b6d",
       "tokens": null,
       "references": [],
       "resources": [
@@ -2635,10 +2635,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "1d8bfc0c3942a621def71b2f3e993d568460b0b3",
+      "index_object": "f3417725964983fa56a1a378b97f64230a5676bc",
       "kind": "file",
-      "bytes": 32285,
-      "sha256": "fa81d615acc8dbeb0c141e9e0b4ea9fcd2717cde9ff26e0a90e4ecf2d8e949cf",
+      "bytes": 32676,
+      "sha256": "32eaec6f97df27853b0ebbf6093858d49aa755043926bac9323e744406b33aee",
       "executable": false
     },
     {
@@ -3490,10 +3490,10 @@
     {
       "path": "4d-skills/skills/4dembeddings/SKILL.md",
       "index_mode": "100644",
-      "index_object": "686cc0380ef145f7c496cd2596c4ae9da8a87d79",
+      "index_object": "b02a502841f5d5c76342eaa144ede68bf5eb2616",
       "kind": "file",
-      "bytes": 6441,
-      "sha256": "1dfca089e1f365fabb05a00dad279e9c562fcfc51ceb290c1adb3220cc345e95",
+      "bytes": 6920,
+      "sha256": "4e9eb75bcef2eaa608e7f2fca0c4f7fa2cab1034ba799e5dda98c10310682b6d",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "d0aca03886d3ecac8aa5735d5d9421e139e43664",
+      "index_object": "819589f6a9bd231d115770277c1efe3cf7719b24",
       "kind": "file",
-      "bytes": 33619,
-      "sha256": "274254896a1d541cdd8099eaa0ec0d5373d177a6faff14b749f09dff94c173f8",
+      "bytes": 33762,
+      "sha256": "d86b71b87c2ac847468b199dfc220de011abad1b79a74ff8d46a478734715fb4",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "f6ad6cb94bd8396f4a45f4e3e6eba42236daaa4d",
+      "index_object": "6e795fabc1b861f461060766f660de49e62cc490",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "0cb8f10c08eaa291ab20f3adb6fd7ad28e9b539e2bc57555e1bd57b3d013a5c0",
+      "sha256": "8f0ac657ac862ff454ebdd676989c4d5aa8207077a3e04abf29d75eb22821450",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "a03d77ef8b75aed29e03e98e3c174119f356c556",
+      "index_object": "163e5d5b8ec345f8df04b9f0512a4d12be44a7bf",
       "kind": "file",
-      "bytes": 109717,
-      "sha256": "df100a29ab5a20d68ee504520318b34791122038e2103e6eb38a4e05778d423d",
+      "bytes": 110764,
+      "sha256": "3e887492a72617af507500b1f892aea0228a58fffe5d460f7c31dc39d0aa0f9f",
       "executable": false
     },
     {
