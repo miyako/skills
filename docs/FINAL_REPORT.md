@@ -460,8 +460,20 @@ are tested; its cases have not been evaluated by a model.
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
 | Isolated `tool4d` compilation | 21.3 LTS build 100719: copied root `DropdownExamples` project compiled with `success: true` and no errors; no GUI behavior exercised |
 | Sample-data resource lookup | 21 R5 build 100233 compiled the documented lookup and read an English JSON fixture in an isolated project; forcing empty and nonexistent paths exercised the fallback. Destructive regeneration was not run. |
+| ORDA save-failure handling | 21 R5 build 100233: isolated synthetic data produced a returned stamp-conflict status and the example raised error 1001; a separate duplicate-primary-key attempt entered `Catch` before `save()` returned. No form interaction tested. |
 | Isolated `project_form_to_image` capture | The bundled method produced a valid 700×381 PNG of the copied root form; static template only |
 | Six-model evaluation | Not run |
+
+For the ORDA check, a disposable copy of the `4dbugreport` repro template
+used a fresh data file and a temporary startup method. It saved a synthetic
+`Sample` entity, cloned it, saved a change through the original, then
+attempted to save the stale clone. The save returned `success: false` and
+the documented `throw(1001; ...)` was found in `Last errors`. A separate
+fresh-data attempt to save a duplicate ID entered `Catch` before `save()`
+returned. Tool4d ran with `--create-data --headless --skip-onstartup
+--startup-method=SaveFailureCheck`; expected duplicate-key and stamp errors
+appeared on stderr. This does not test the form edit-buffer path or other
+versions.
 
 For the sample-data lookup, a temporary copy of `Project/` had an
 `Resources/en.lproj/sampleData.json` fixture beside it. The first 4D block

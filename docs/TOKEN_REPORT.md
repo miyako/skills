@@ -38,7 +38,7 @@ moving self-managed server and protocol details to a reference.
 The `4dcatalog` entry point is 27,599 bytes, down from 30,372 bytes before
 moving visualization guidance intact to a conditionally loaded reference.
 Current entry points for `4dproject`, `4dorda`, `4dlocalise` and `4dmethods`
-are 16,776, 20,069, 25,124 and 14,214 bytes respectively; detailed token
+are 16,776, 20,282, 25,124 and 14,214 bytes respectively; detailed token
 incidents, bulk-import guidance, tooltip migration and batch-attribute
 operations are conditionally loaded references. Subsequent safety edits
 mean these current sizes differ from the immediate before/after figures in

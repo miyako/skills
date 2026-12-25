@@ -225,7 +225,10 @@ FileMaker join tables.
 ## Saving and Dropping
 
 `.save()`, `.drop()` and `.lock()` return a status object; locking and stamp
-conflicts are **not** thrown. Always check `success`:
+conflicts return failure status. Other errors can be raised: on 21 R5 build
+100233, saving a duplicate primary key entered `Catch` before `.save()`
+returned. Handle raised errors as well as a returned failure status. Always
+check `success` when a status is returned:
 
 ```4d
 var $status : Object:=$e.save()
