@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4169282,
-    "tracked_markdown_bytes": 2004729,
+    "tracked_bytes": 4169721,
+    "tracked_markdown_bytes": 2004862,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1525,10 +1525,10 @@
       "group": "project and artifact management",
       "purpose": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
       "description": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
-      "bytes": 17222,
-      "lines": 354,
-      "words": 2489,
-      "sha256": "e68563b3363f38834e9d07ffcbf543c1ccc158475ac49b4135aa6cad9edc1a78",
+      "bytes": 17279,
+      "lines": 355,
+      "words": 2495,
+      "sha256": "9ec42e71fe972be0d305950af708445040f1ef1e2a0320ef5292260ef9cae7cc",
       "tokens": null,
       "references": [
         {
@@ -4249,10 +4249,10 @@
     {
       "path": "4d-skills/skills/4dproject/SKILL.md",
       "index_mode": "100644",
-      "index_object": "587ec3bc1ef0cbba5b2f47256e78f99f5a02afa8",
+      "index_object": "70cbff399a18fe1c42ef90fee7eb430bb28f6a3e",
       "kind": "file",
-      "bytes": 17222,
-      "sha256": "e68563b3363f38834e9d07ffcbf543c1ccc158475ac49b4135aa6cad9edc1a78",
+      "bytes": 17279,
+      "sha256": "9ec42e71fe972be0d305950af708445040f1ef1e2a0320ef5292260ef9cae7cc",
       "executable": false
     },
     {
@@ -4906,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "c32884f148dee02cd85c999189da3e750787bc67",
+      "index_object": "0077a476d9d5c945a0e4e8e6d5f2fa1531dd73b9",
       "kind": "file",
-      "bytes": 36909,
-      "sha256": "e55f998da56fcb99199f967ebdd824ef5d8ea1c3d1815cf7dcfe968383edaa1d",
+      "bytes": 36985,
+      "sha256": "9dd714dfa9b57c951351516b926025b3258d2f5ff0721be97357444c68cbbb3b",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "e014fdb969a897345f2985fd94055d2a786fba88",
+      "index_object": "2f0f77a149618a5ab3f87348a50903161159d4a8",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "01b82fd85bd95ac15a745fa4a6bc8dd521e4a0ad2b2f3ededa984cfd3672af6d",
+      "sha256": "dda7ed3c670e417ba742785783db187fce08f808596423b27fc8ea65d3bee0b4",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "d41280b9bc26462f74071039c5e6212bc30e700d",
+      "index_object": "bea5eb0edde1f80a99d78c9b3c97b8f6dad45d04",
       "kind": "file",
-      "bytes": 134156,
-      "sha256": "a16767322ace16e72585a9555cfe9882fba7a59430b8a2cebfe86a37ce31c7ad",
+      "bytes": 134462,
+      "sha256": "61a6f64c6b572003f1952cbc11e0ef45020aa56b86e6b926824f6a78a3074f08",
       "executable": false
     },
     {

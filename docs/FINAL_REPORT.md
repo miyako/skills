@@ -61,7 +61,8 @@ demo guidance protects existing data with isolated copies and backups. The
 project skill now preserves existing tokenization settings and treats token
 diffs as review candidates rather than proof of invented tokens; prior
 wrong-token observations remain. Compiler settings and candidate scratch
-methods receive preservation and approval checks. These changes are static
+methods receive preservation and approval checks, and existing localized
+menu and folder names are not renamed automatically. These changes are static
 guidance and do not validate token mappings at runtime. The project entry
 point's token verification requirement is reflected in the AI Kit,
 modernisation and localization consumers. The project entry

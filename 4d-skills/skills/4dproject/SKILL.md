@@ -323,8 +323,9 @@ check these; each was found in a real demo:
   with the canonical skillset; use the documented skills distribution
   submodule ("Using the skills in a 4D repository" in the skillset README).
 * **Foreign-locale defaults.** A French 4D install leaves `"Barre #1"` in
-  `menus.json` and French folder names in `folders.json`. Harmless, but
-  rename the menu bar in shared projects.
+  `menus.json` and French folder names in `folders.json`. Preserve existing
+  names unless a rename is requested; first inspect references and update
+  them consistently.
 * **Indexes and trash.** Check `catalog.4DCatalog` indexes against what the
   code assumes (`4dcatalog`, "Vector index"); an index on a trashed table
   does nothing for the live one.
