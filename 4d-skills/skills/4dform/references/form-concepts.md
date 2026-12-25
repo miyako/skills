@@ -117,7 +117,9 @@ The `pages` array defines logical rendering layers.
 An object-valued page contains an `objects` map (keyed by object name) and
 an optional `entryOrder` array. The bundled schema also permits `null` page
 entries; the [4D form documentation](https://developer.4d.com/docs/FormEditor/forms)
-shows `null` for an empty page 0.
+shows `null` for an empty page 0. An isolated `FORM LOAD` on tool4d 21 R5
+build 100233 loaded a synthetic form with `null` page 0 and found an object
+on page 1; this did not exercise a GUI.
 
 ```json
 "pages": [

@@ -349,7 +349,8 @@ project path rather than returning a successful zero-form result. The layout
 calculator rejects missing, negative or malformed selected pages instead of
 reporting an empty overlap check. Both the calculator and property audit
 accept `null` page entries, as shown in the 21 R5 beta form documentation
-and allowed by the bundled schema; no new runtime test was performed.
+and allowed by the bundled schema. A separate isolated 21 R5 form-load
+test verified an object on page 1 with null page 0, not GUI behavior.
 When `boon` is unavailable, the form skill now documents an optional
 already-installed Draft 4 validator. Its example also rejects non-object
 roots, which the current schema alone permits. An isolated `jsonschema`
@@ -515,6 +516,7 @@ are tested; its cases have not been evaluated by a model.
 | ORDA selection copy | 21 R5 build 100233: adding to a query selection raised 1637; adding to its copy succeeded. No list-box interaction tested. |
 | ORDA auto-merge | 21.3 LTS build 100719: a newly saved entity clone produced a successful auto-merge status with a changed longint stored as Null; a related run exited on signal 11. Loaded-entity controls preserved both changes. Sequential single-process tests; multi-process behavior, scope and cause are unresolved. |
 | ORDA same-field merge conflict | 21.3 LTS build 100719: independently loaded entities changed the same synthetic longint; the second save returned `dk status automerge failed`, preserving the first value. |
+| Null-page form load | tool4d 21 R5 build 100233 loaded a synthetic form with null page 0; `FORM GET OBJECTS` found its page 1 object. No GUI behavior tested. |
 | Isolated 4D language and LSP tools | Release v0.1.12 macOS arm64 lookup binaries returned the expected JSON Parse and Entity.save results. LSP 0.3.0 with tool4d 21 R5 build 100233 reported zero diagnostics for the synthetic query method and a syntax error for a deliberately broken control. |
 | Isolated `project_form_to_image` capture | The bundled method produced a valid 700×381 PNG of the copied root form; static template only |
 | Six-model evaluation | Not run |
@@ -544,6 +546,14 @@ first raised error 1637; adding it to `.copy()` succeeded, leaving the
 original length at one and the copy at two. Tool4d used
 `--create-data --headless --skip-onstartup --startup-method=SelectionCheck`.
 This does not test list-box rendering or relation selections.
+
+For the null-page form check, a disposable repro-template project contained
+a synthetic form with `pages` set to `[null, {"objects": ...}]`. Tool4d
+21 R5 build 100233 ran with `--dataless --headless --skip-onstartup
+--startup-method=NullPageCheck`; the startup method loaded the form and
+recorded `Find in array($names; "ProbeLabel") = 1` from `FORM GET OBJECTS`.
+The process exited zero and the fresh result file contained that value. No
+GUI interaction or other build was tested.
 
 For auto-merge, a disposable catalog had `Sample.ID` as its primary key and
 two nullable longints, `value` and `other`. With fresh data on 21.3 LTS
