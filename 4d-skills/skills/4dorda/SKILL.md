@@ -155,13 +155,14 @@ explicit approval for each field before any policy change. See
 [4dmandatory](../4dmandatory/SKILL.md) and
 [4dcatalog](../4dcatalog/SKILL.md).
 
-**Querying for null rows needs the literal in the query string.** The
-parameterised form `query("lossEntryID = :1"; Null)` matches **nothing**
-(0 rows, no error) on a nullable longint FK; write the null literal into
+**Querying for null rows needs the literal in the query string in the
+tested builds.** The parameterised form `query("lossEntryID = :1"; Null)`
+matched **nothing** (0 rows, no error) on a nullable longint FK; write the null literal into
 the string: `query("lossEntryID = null")` (or `query("lossEntryID Is
 null")`). Same result either way; the `:1`-bound Null simply never binds.
 Measured on 21.2 LTS (100695) against a table where 6 of 34 rows carry a
-null FK.
+null FK. The same result was reproduced for a nullable longint field on
+21 R5 build 100233 using isolated synthetic data.
 
 **An observed empty-string round trip.** In a 21.2 LTS test, seeding
 `"applicationID": ""` from JSON, saving via `$e.save()` and reading the

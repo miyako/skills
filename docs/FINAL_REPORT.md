@@ -200,8 +200,8 @@ Embedding guidance now limits server termination to verified run-owned
 processes and avoids attributing ranking differences to a single cause.
 Its baseline model acceptance rules and observations remain recorded but
 have not been independently established as universal.
-These changes are static guidance; no new
-data-backed 4D execution was performed.
+Those changes were static guidance; the later isolated ORDA query test is
+described below.
 
 The dBase, Db2, Access, Paradox, SQLite and Clarion mapping references now
 require reviewed per-field conversion choices, preserve uncertain values,
@@ -484,6 +484,7 @@ are tested; its cases have not been evaluated by a model.
 | Isolated `tool4d` compilation | 21.3 LTS build 100719: copied root `DropdownExamples` project compiled with `success: true` and no errors; no GUI behavior exercised |
 | Sample-data resource lookup | 21 R5 build 100233 compiled the documented lookup and read an English JSON fixture in an isolated project; forcing empty and nonexistent paths exercised the fallback. Destructive regeneration was not run. |
 | ORDA save-failure handling | 21 R5 build 100233: isolated synthetic data produced a returned stamp-conflict status and the example raised error 1001; a separate duplicate-primary-key attempt entered `Catch` before `save()` returned. No form interaction tested. |
+| ORDA indexed and null queries | 21 R5 build 100233: fresh synthetic longint records produced two range matches and one literal-null match; binding `Null` produced zero matches. |
 | Isolated `project_form_to_image` capture | The bundled method produced a valid 700×381 PNG of the copied root form; static template only |
 | Six-model evaluation | Not run |
 
@@ -497,6 +498,14 @@ returned. Tool4d ran with `--create-data --headless --skip-onstartup
 --startup-method=SaveFailureCheck`; expected duplicate-key and stamp errors
 appeared on stderr. This does not test the form edit-buffer path or other
 versions.
+
+For the ORDA query check, a fresh data file contained four synthetic
+`Sample` entities with IDs 1–4 and nullable longint `value` set to 10, 20,
+30 and unset respectively. `value >= :1 and value <= :2` with 20 and 30
+returned two entities (first ID 2 ordered by ID). `value = null` returned
+one, while `value = :1` with `Null` returned zero. Tool4d used
+`--create-data --headless --skip-onstartup --startup-method=QueryCheck` on
+the disposable project. This tests that field and build only.
 
 For the sample-data lookup, a temporary copy of `Project/` had an
 `Resources/en.lproj/sampleData.json` fixture beside it. The first 4D block
@@ -587,7 +596,7 @@ These are route and prerequisite checks, not completed development tasks:
 | 4dlang | Both local lookup binaries are required for an unfamiliar API; they were not present in the workspace. |
 | 4dlsp | Check dependencies and pin a suitable tool4d; the LSP executable was not available on PATH or in this workspace. |
 | 4dcli | The copied root example compiled headlessly as described above; task-specific behavior and GUI execution remain untested. |
-| 4dorda | Query and entity guidance routes through the owning skill; data-backed runtime behavior remains untested. |
+| 4dorda | Synthetic save-conflict and duplicate-key tests exercised entity save behavior. A separate nullable-longint test covered indexed query placeholders and null literal versus bound null; the form edit-buffer path remains untested. |
 | create-new-application-from-brief | A real run requires an explicit challenge, isolated project, durable evidence and external deadline controller; none was started. |
 
 ## Remaining work
