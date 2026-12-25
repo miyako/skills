@@ -294,8 +294,6 @@ def run_form_check(form_path, page=1, live=False, css_border=False, css_radius=0
         raise ValueError(f"{form_path}: page 0 and page {page} must be objects")
     rows = []
     for index in sorted({0, page}):
-        if index >= len(pages) or not isinstance(pages[index], dict):
-            continue
         for name, obj in (pages[index].get("objects") or {}).items():
             if not isinstance(obj, dict) or obj.get("type") == "line":
                 continue

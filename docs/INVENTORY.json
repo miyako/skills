@@ -12,7 +12,7 @@
   ],
   "totals": {
     "tracked_regular_files": 393,
-    "tracked_bytes": 4272045,
+    "tracked_bytes": 4271954,
     "tracked_markdown_bytes": 2036814,
     "skill_count": 49,
     "router": {
@@ -958,8 +958,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/scripts/form_layout_calc.py",
-          "bytes": 19657,
-          "sha256": "fef18c355bcf5998fbbe7a9e4bf76f5dcd34a49cb188c142824e3e4324c9abb5"
+          "bytes": 19566,
+          "sha256": "7834463feaabe1371f7d2635765cb5903b5637a47d5a915f674b45a28e3aace9"
         },
         {
           "path": "4d-skills/skills/4dform/scripts/form_paths.py",
@@ -4031,10 +4031,10 @@
     {
       "path": "4d-skills/skills/4dform/scripts/form_layout_calc.py",
       "index_mode": "100755",
-      "index_object": "7e8c063a35b46617bcbf1b1813beefc6982e8b34",
+      "index_object": "400fbb3140b3cda03d51dfd995de9bf7a9702457",
       "kind": "file",
-      "bytes": 19657,
-      "sha256": "fef18c355bcf5998fbbe7a9e4bf76f5dcd34a49cb188c142824e3e4324c9abb5",
+      "bytes": 19566,
+      "sha256": "7834463feaabe1371f7d2635765cb5903b5637a47d5a915f674b45a28e3aace9",
       "executable": true
     },
     {
