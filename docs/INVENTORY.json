@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 380,
-    "tracked_bytes": 4095584,
-    "tracked_markdown_bytes": 1985991,
+    "tracked_bytes": 4096725,
+    "tracked_markdown_bytes": 1985422,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -825,8 +825,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/picture-input.md",
-          "bytes": 10709,
-          "sha256": "0da0f0e9d8b44fd8fa7fece4ce92dff96c7dfb51af5c2cc881356c5d0169f10b"
+          "bytes": 10850,
+          "sha256": "5669a548276958d1ddbc7ec76c078aaea556258ba1314d54983fe638827a582e"
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/picture-popup.md",
@@ -855,8 +855,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/ruler.md",
-          "bytes": 8023,
-          "sha256": "129d8c409db36f7ab6e9c5c8c897cb1be97d6392704651079324a4b986039504"
+          "bytes": 8164,
+          "sha256": "6d92fcd92446abf5fefa9d1b9a540cb7e926f5f36f4fc42493ff7665b07f44c1"
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/spinner.md",
@@ -885,8 +885,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/tab.md",
-          "bytes": 23064,
-          "sha256": "bda560a998138bcbeda551e90828ba2f749203c99802606655b1be402c6f8aec"
+          "bytes": 21698,
+          "sha256": "0448e898039a2cfed8fbae65698de78e54b9121124c335683ee29b44cb886b56"
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/text.md",
@@ -895,8 +895,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/webArea.md",
-          "bytes": 7901,
-          "sha256": "12e8455b34ff4efc0b131daa30055ee17d43051f71228bf794ace877e8ea26b1"
+          "bytes": 8199,
+          "sha256": "5a6c7069839e32362e3f3c0a890f8d8c948f39eb52df3958eeb33c146eb4fb97"
         },
         {
           "path": "4d-skills/skills/4dform/references/printing.md",
@@ -3709,10 +3709,10 @@
     {
       "path": "4d-skills/skills/4dform/references/objects/picture-input.md",
       "index_mode": "100644",
-      "index_object": "936f31a6d1fd803f8016c505c49aad58c6897415",
+      "index_object": "cb981bb5dfd315d94d275a8883efb55862b83eee",
       "kind": "file",
-      "bytes": 10709,
-      "sha256": "0da0f0e9d8b44fd8fa7fece4ce92dff96c7dfb51af5c2cc881356c5d0169f10b",
+      "bytes": 10850,
+      "sha256": "5669a548276958d1ddbc7ec76c078aaea556258ba1314d54983fe638827a582e",
       "executable": false
     },
     {
@@ -3763,10 +3763,10 @@
     {
       "path": "4d-skills/skills/4dform/references/objects/ruler.md",
       "index_mode": "100644",
-      "index_object": "862a2b488d81697517a3e9240f11a16d010566d4",
+      "index_object": "2a532fcc6c177cd1102d69279d2a0790c72e955a",
       "kind": "file",
-      "bytes": 8023,
-      "sha256": "129d8c409db36f7ab6e9c5c8c897cb1be97d6392704651079324a4b986039504",
+      "bytes": 8164,
+      "sha256": "6d92fcd92446abf5fefa9d1b9a540cb7e926f5f36f4fc42493ff7665b07f44c1",
       "executable": false
     },
     {
@@ -3817,10 +3817,10 @@
     {
       "path": "4d-skills/skills/4dform/references/objects/tab.md",
       "index_mode": "100644",
-      "index_object": "10005d30c6dbf673678573268eaef56d6ec48c54",
+      "index_object": "5b05e01e39290b3a5f9227a1c29a0e03e07d4af5",
       "kind": "file",
-      "bytes": 23064,
-      "sha256": "bda560a998138bcbeda551e90828ba2f749203c99802606655b1be402c6f8aec",
+      "bytes": 21698,
+      "sha256": "0448e898039a2cfed8fbae65698de78e54b9121124c335683ee29b44cb886b56",
       "executable": false
     },
     {
@@ -3835,10 +3835,10 @@
     {
       "path": "4d-skills/skills/4dform/references/objects/webArea.md",
       "index_mode": "100644",
-      "index_object": "1c7cebfcf1c5d496b52c7253738881b32d6b5e40",
+      "index_object": "1e32bbbe1a7e77068bd0e87a6cb6cfec18031f6d",
       "kind": "file",
-      "bytes": 7901,
-      "sha256": "12e8455b34ff4efc0b131daa30055ee17d43051f71228bf794ace877e8ea26b1",
+      "bytes": 8199,
+      "sha256": "5a6c7069839e32362e3f3c0a890f8d8c948f39eb52df3958eeb33c146eb4fb97",
       "executable": false
     },
     {
@@ -4879,10 +4879,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "48905b2d906a45c9b671ea74b9f0cb68440bbb58",
+      "index_object": "9adb19745bea62cb4da10bd7236f18b9dfd18d78",
       "kind": "file",
-      "bytes": 30482,
-      "sha256": "9d8d8f1f204f5b1308370d140dfe238e59cba9c22284186f216b0979f2cf3353",
+      "bytes": 30699,
+      "sha256": "426c73aa79582030fa890e8508c228d085305a800f5c0f5ea1e4693f52d2ac3c",
       "executable": false
     },
     {
@@ -4893,10 +4893,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "e3d8809249d04ce2b63d3626e3b2b977f338057f",
+      "index_object": "6ee021fd55f7e77e389471fc2e935bf94cb96bf9",
       "kind": "file",
       "bytes": 6396,
-      "sha256": "631c60efc720a6f62860a117eae7875d791c49058c8c6cdee1a438824cf8ed6e",
+      "sha256": "66726749ac2c0585bb62c15f070ce0aafc80ae9defa55448ed96d15456e3d2bf",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "11aa14ffb700cc63b05ff18ffcedcb109cc2a8c9",
+      "index_object": "69be89ffafefd4a513f574aaf7fbbdbe0c1dd634",
       "kind": "file",
-      "bytes": 97080,
-      "sha256": "c9067546818b4a8deef2107efe54937f1fa71377b60019df69ed713f79712448",
+      "bytes": 98790,
+      "sha256": "3b82b78ce4dc572b85da254fd3e5349e5f1e717e0a71ce3c3c44d30a579de796",
       "executable": false
     },
     {

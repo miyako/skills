@@ -20,7 +20,7 @@ Reference: https://developer.4d.com/docs/FormObjects/webArea
 		"width": 720,
 		"height": 462,
 		"webEngine": "embedded",
-		"methodsAccessibility": "all",
+		"methodsAccessibility": "none",
 		"events": ["onEndUrlLoading", "onUrlLoadingError"]
 	}
 }
@@ -30,6 +30,11 @@ Reference: https://developer.4d.com/docs/FormObjects/webArea
 `"none"` or `"all"`. `urlSource` (a variable whose value is loaded as a
 URL) is optional — loading by `WA OPEN URL` works without it, and
 assigning both mechanisms can load the page twice.
+
+Setting `"all"` exposes accessible project methods to page scripts.
+Use `"none"` unless the bridge is required; only expose reviewed methods
+to content and origins you trust, and validate and authorize every request
+server-side. A local file or network location is not an authorization boundary.
 
 ## Loading a URL: the protocol prefix is not optional on macOS
 
