@@ -59,7 +59,7 @@ Before marking a brief `complete`:
 - the application starts and its first window renders the intended content;
 - the brief's acceptance path and reopen path were exercised;
 - positive and negative checks are recorded separately;
-- the evidence destination contains the final logs and correctly labelled screenshots;
+- the evidence destination contains the final logs and correctly labelled screenshots, following [evidence naming](evidence-naming.md);
 - the manifest links the exact submitted commit;
 - any remaining user or 4D developer review is marked pending, not passed.
 

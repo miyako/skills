@@ -1,6 +1,6 @@
 # Execution Checklist for a New Agent
 
-Use this when the agent has not run the challenge before, has limited context, or needs a deterministic path through the brief. It is a short, gated loop. Do not proceed to the next section until the current checkpoint passes. Read only the owning 4D skill files needed for the next step.
+Use this when the agent has not run the challenge before, has limited context, or needs a deterministic path through the brief. It is a short, gated loop. Do not proceed to the next section until the current checkpoint passes. Read only the owning 4D skill files needed for the next step; do not preload the whole skillset. Keep emerging evidence named according to [evidence naming](evidence-naming.md).
 
 A gate passes only when a command was actually run and its recorded result is success. Your own summary is not evidence.
 
@@ -52,7 +52,7 @@ Run and record all of these against the working project:
 - the useful report or summary;
 - a real desktop screenshot of the default first window and key states.
 
-Checkpoint: the evidence contains commands, expected and actual results, and screenshots that are correctly labelled as runtime captures or static previews. A successful compile, runtime suite or plan does not replace inspecting the rendered default first window.
+Checkpoint: the evidence contains commands, expected and actual results, and screenshots that are correctly labelled as runtime captures or static previews (`runtime-` and `preview-` prefixes). A successful compile, runtime suite or plan does not replace inspecting the rendered default first window.
 
 ## 5. Hand off with an honest state
 

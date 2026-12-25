@@ -11,7 +11,12 @@ Before starting to build, read the short
 agent that is new to the challenge or working with limited context. When you
 need one ordered evidence log, adapt the
 [validation harness](validation-harness.md); it records the commands you
-already derived from the owning 4D skills.
+already derived from the owning 4D skills. Use
+[evidence naming](evidence-naming.md) for captures and logs, and the
+[command cookbook](command-cookbook.md) only for verified starting shapes:
+the current owning 4D skill remains authoritative. The
+[worked example](worked-example.md) shows one completed vertical slice. Read
+only the route for the next step; do not preload the entire skillset.
 
 ## Organizer inputs
 

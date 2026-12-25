@@ -31,6 +31,9 @@ skill or choosing a brief does not authorize running a challenge.
 | Follow a short, gated path when the agent is new or capacity is limited | [Execution checklist](references/execution-checklist.md) |
 | Organize several briefs, workspaces and continuations | [Organizer playbook](references/organizer-playbook.md) |
 | Run and record an ordered validation-gate list | [Validation harness](references/validation-harness.md) |
+| Name runtime, preview and final evidence consistently | [Evidence naming](references/evidence-naming.md) |
+| Copy tested command shapes for syntax, compile and acceptance | [Command cookbook](references/command-cookbook.md) |
+| See a completed vertical slice in real source | [Worked example](references/worked-example.md) |
 | Select a business and compare different domains | [Business briefs](references/business-briefs.md) |
 | Record observations, evaluate a product or propose a skill update | [Learning and feedback protocol](references/learning-and-feedback.md) |
 | Project layout, version and Git ignores | [4dproject](../4dproject/SKILL.md) |
@@ -47,6 +50,15 @@ Follow each owning skill's route table and reading budget. Demo-specific
 language, splash and destructive regeneration conventions are not blanket
 requirements for a back-office application; this challenge requires English
 first and non-destructive startup seeding.
+
+## Reading budget
+
+Read this file and the route needed for the next step. Then open only the
+owning skill or section that covers that step. Do not preload every 4D skill:
+long files consume working context and do not replace checking the project.
+Commit notes and checkpoints as you go so a continuation can resume from the
+repository instead of rereading everything. If the task is new or the context
+is limited, follow the [execution checklist](references/execution-checklist.md).
 
 ## Run contract
 
