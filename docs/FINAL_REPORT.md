@@ -61,6 +61,7 @@ are tested; its cases have not been evaluated by a model.
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | `cargo test --locked --offline` in `vendor/px2json`, `vendor/tps2json` | Passed: PX 23 tests; TPS 42 tests |
 | Isolated `tool4d` compilation | 21.3 LTS build 100719: copied root `DropdownExamples` project compiled with `success: true` and no errors; no GUI behavior exercised |
+| Isolated `project_form_to_image` capture | The bundled method produced a valid 700×381 PNG of the copied root form; static template only |
 | Six-model evaluation | Not run |
 
 The original metrics and baseline integrity results are in
@@ -116,6 +117,15 @@ method as `Project/Sources/Methods/copilot_compile_check.4dm`, and set
 cat "$SCRATCH/compile.json"
 ```
 
+For the capture check, the bundled `project_form_to_image.4dm` was copied
+into the disposable project's methods, then tool4d was invoked with
+`--startup-method=project_form_to_image` and
+`--user-param="DropdownExamples:1:$SCRATCH/form.png"`, plus the same
+project, dataless and skip-on-startup flags. The output path was new. The
+run exited 0; `file` and `sips` confirmed the PNG and its 700×381
+dimensions, and visual inspection showed the dropdown form layout. This
+is a static template, not an `On Load` or event-dispatch test.
+
 ## Static workflow walkthroughs
 
 These are route and prerequisite checks, not completed development tasks:
@@ -124,7 +134,7 @@ These are route and prerequisite checks, not completed development tasks:
 |---|---|
 | 4dproject | The root form example has a `.4DProject` with compatibility version 2130; the separate `4d-skills/Project` example has no project anchor. |
 | 4dcatalog | The repro template passed the local DTD check above; runtime acceptance remains unknown. |
-| 4dform | Both bundled examples passed the Draft 4 schema; wiring at runtime and visual behavior were not verified. |
+| 4dform | Both bundled examples passed the Draft 4 schema; the copied root form produced a static 4D screenshot. Runtime wiring and event behavior remain unverified. |
 | 4dlang | Both local lookup binaries are required for an unfamiliar API; they were not present in the workspace. |
 | 4dlsp | Check dependencies and pin a suitable tool4d; the LSP executable was not available on PATH or in this workspace. |
 | 4dcli | The copied root example compiled headlessly as described above; task-specific behavior and GUI execution remain untested. |
