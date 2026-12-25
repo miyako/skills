@@ -138,8 +138,12 @@ Reference: https://developer.4d.com/docs/commands/object-set-coordinates
 - [ ] Editor vs live: measuring the Form Editor? editor offsets. Measuring a screenshot? live offsets.
 - [ ] The focus ring never appears in the Form Editor: a button's editor offset is 0, not 5.
 - [ ] Check every adjacent pair after moving objects, not only the one you moved.
-- [ ] Leave at least 8 px between a text box and the next framed object (input, list box, rectangle): Japanese glyphs are taller and were clipped at 2-4 px gaps.
-- [ ] `borderRadius` on text and input grows the object outward horizontally (not vertically, and not on rectangles): inset it by `r` to line up with a square neighbour.
+- [ ] Check text against adjacent framed objects (input, list box, rectangle).
+  Japanese glyphs were clipped at 2-4 px gaps in one case; 8 px was a useful
+  starting point there, not a universal minimum.
+- [ ] Check `borderRadius` alignment in the target runtime. In the observed
+  rendering it expanded text and input objects horizontally by `r`, but did
+  not expand rectangles; an inset by `r` aligned the affected objects.
 - [ ] Check focusable neighbours with `--live`, not `--editor`. The calculator
   models a 5 px ring on all four sides in the running form and none in the
   Form Editor, so its modeled buttons need a **10 px declared gap** to touch
