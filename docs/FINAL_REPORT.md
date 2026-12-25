@@ -801,3 +801,18 @@ The form pilot now treats byte-identical JSON round-tripping as an observed
 case rather than a universal guarantee, reconciles evidence-backed schema
 corrections with the prohibition on weakening schemas, and corrects its
 reference-metadata and validation-gate descriptions.
+
+The optional `miyako/4dref` v1.0.0 tool is integrated under the shared
+`tools/4dref/` location. Its pinned manifest and provisioner verify the exact
+upstream release, checksum asset, archive contents, package metadata,
+platform signatures and executable health before installation; release
+license and evidence files are preserved with local provenance. The Form,
+Catalog and language skills route to its supplemental capabilities without
+replacing canonical validation or language corpora. The embedded
+2026-12-25 schema/DTD snapshot is versioned data, not a runtime acceptance
+claim, and compatibility remains **UNKNOWN** without authoritative records.
+Nine offline installer tests and a task-bundle regression test were added.
+The macOS universal binary's signature and CLI health checks passed locally;
+the Windows Authenticode path is mocked in offline tests and still requires
+native Windows execution. No Linux release is available. Neither the release
+binary nor other binaries are included in task bundles.

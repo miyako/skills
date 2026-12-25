@@ -1,5 +1,49 @@
 # Individual Tool Provisioning
 
+## 4dref
+
+`4dref` v1.0.0 is an optional shared CLI from
+[`miyako/4dref`](https://github.com/miyako/4dref/releases/tag/v1.0.0).
+Its pinned release manifest and offline-testable installer live together
+under `skills/4dtools/scripts/`. Use Python 3.9+ and run the installer
+from the consumer repository root:
+
+```sh
+python3 .agents/skills/4dtools/scripts/provision_4dref.py \
+  --repo-root "$PWD"
+```
+
+In a skills source checkout, use
+`4d-skills/skills/4dtools/scripts/provision_4dref.py` and pass the
+consumer 4D repository as `--repo-root`. PowerShell uses `python` and the
+same arguments (for example, `--repo-root (Get-Location).Path`).
+
+The installer selects only the macOS universal or Windows x64 release,
+checks the exact published `v1.0.0` release, GitHub asset digests when
+provided, the pinned `SHA256SUMS` digest and archive entry, and each
+packaged file against its pinned digest. It rejects unsupported platforms,
+unsafe archive entries and unapproved file collisions. It preserves the
+release license, README, support document, package manifest and signing
+evidence, and writes a local `release-provenance.json`. macOS installation
+also verifies the Developer ID signature and pinned team identity. Windows
+installation uses native PowerShell Authenticode verification and checks
+the pinned signer. Both platforms run `version`, `--help` and required
+`doctor` checks before installation. No source-build, latest-release, or
+Linux fallback is provided. A differing existing installation is retained;
+use `--replace` only after explicitly approving the changed files.
+
+The release embeds the Form JSON Schema and Catalog DTD snapshot dated
+`2026-12-25`, sourced from `miyako/skills` commit
+`d58e1e6f5bbea9f93bca7d31f6d741b49011ca72`. The pinned schema and DTD
+digests were checked against this repository's canonical files. This is a
+versioned reference snapshot, not proof that a particular 4D runtime accepts
+an artifact. It contains no authoritative compatibility registry: absent
+records must remain **UNKNOWN**. Language lookup is optional and requires
+explicitly configured `4DREF_LANGUAGE_CLASSIC` and/or
+`4DREF_LANGUAGE_OOP` backend paths; the release does not bundle or replace
+the canonical language corpora. Windows Authenticode verification is
+performed by the installer but has not been exercised on this macOS host.
+
 ## fourdform
 
 The new archives and `SHA256SUMS` are available only after the updated

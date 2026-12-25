@@ -39,3 +39,7 @@ Tools covered by the `4dtools` provisioning guidance include:
 - `4dcompile-errors` (4D compiler diagnostic lookup and statement context;
   macOS universal, Linux x64/arm64 and Windows x64 releases from the
   separate `miyako/4d-compile-errors-cli` repository)
+- `4dref` (versioned 4D Form schema and Catalog DTD queries, deterministic
+  form geometry, and optional language-reference adapters; macOS universal
+  and Windows x64 from the separate `miyako/4dref` repository; no Linux
+  release)

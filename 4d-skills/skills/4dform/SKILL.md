@@ -154,6 +154,7 @@ Follow the cross-skill routes when the task also involves code or runtime work.
 | Task involves | Open |
 |---|---|
 | Form structure: pages, events, window sizing, entry order, form class, data sources, fonts | `references/form-concepts.md` |
+| Optional semantic Form-schema queries or deterministic geometry calculations | [4dref provisioning](../4dtools/references/tool-provisioning.md#4dref); does not replace `boon` schema validation or a 4D runtime check |
 | Icons, icon states, picture paths and appearance variants | `references/form-icons.md` |
 | Form method or object method: file placement, bindings and events | [Starting Skeleton](#starting-skeleton), [The form method](#the-form-method), and [Definition of Done](#definition-of-done); for project method attributes use [4dmethods](../4dmethods/SKILL.md) |
 | 4D syntax or API used by a form or object method | [4dlang](../4dlang/SKILL.md); then validate changed code with [4dlsp](../4dlsp/SKILL.md) |
@@ -421,6 +422,11 @@ one real error can print many lines. Filter on the instance path to find
 it. Before calling an error a defect, validate the unmodified form too: if
 4D itself wrote the failing value, suspect a schema gap and fix the schema
 with evidence from the 4D docs (`borderStyle: "custom"` was such a gap).
+
+For optional semantic property/object queries or deterministic declared
+geometry calculations, see [4dref](../4dtools/references/tool-provisioning.md#4dref).
+Its embedded Form schema is a dated release snapshot; it does not replace
+this canonical schema, the `boon` check, or a 4D runtime acceptance test.
 
 ## Modification
 

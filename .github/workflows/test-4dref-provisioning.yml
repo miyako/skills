@@ -1,0 +1,53 @@
+name: Test 4dref provisioning
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "4d-skills/skills/4dtools/**"
+      - "4d-skills/skills/4dform/SKILL.md"
+      - "4d-skills/skills/4dcatalog/SKILL.md"
+      - "4d-skills/skills/4dlang/SKILL.md"
+      - ".github/scripts/test_provision_4dref.py"
+      - ".github/workflows/test-4dref-provisioning.yml"
+      - ".github/skills/bundles.json"
+      - "README.md"
+  push:
+    branches: [main]
+    paths:
+      - "4d-skills/skills/4dtools/**"
+      - "4d-skills/skills/4dform/SKILL.md"
+      - "4d-skills/skills/4dcatalog/SKILL.md"
+      - "4d-skills/skills/4dlang/SKILL.md"
+      - ".github/scripts/test_provision_4dref.py"
+      - ".github/workflows/test-4dref-provisioning.yml"
+      - ".github/skills/bundles.json"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            python: "3.9"
+          - runner: macos-15
+            python: "3.13"
+          - runner: windows-latest
+            python: "3.13"
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test provisioner without downloads or release binaries
+        run: python .github/scripts/test_provision_4dref.py
+      - name: Validate skills
+        run: |
+          python -m pip install --quiet pyyaml
+          python .github/scripts/validate_skills.py

@@ -163,6 +163,7 @@ maintained in this repository, under this repository's license):
 | `sqlite2json` | in-tree ([`vendor/sqlite2json`](https://github.com/miyako/skills/tree/main/vendor/sqlite2json)) | MIT |
 | `dependencies-cli` | [miyako/dependencies-cli](https://github.com/miyako/dependencies-cli) | MIT |
 | `4dcompile-errors` | [miyako/4d-compile-errors-cli](https://github.com/miyako/4d-compile-errors-cli) | MIT |
+| `4dref` | [miyako/4dref](https://github.com/miyako/4dref) | MIT |
 
 The released `fmp2json` and `fmp2sqlite` binaries also statically include
 [yajl](https://github.com/lloyd/yajl) (ISC) and
@@ -206,6 +207,9 @@ The `dist` branch carries skills and installers, not the binaries.
 Updating the skillset does not build or replace installed tools.
 `dependencies-cli` is an exception: its assets are published by its own
 upstream release, not by the skills release.
+The optional `4dref` v1.0.0 tool is also published separately. Its pinned
+provisioning steps and snapshot/compatibility limitations are documented in
+[`4dtools`](4d-skills/skills/4dtools/references/tool-provisioning.md#4dref).
 
 By default, an Ubuntu planning job reuses unchanged tools from the latest
 previous stable release of this repository. Build keys bind source submodule

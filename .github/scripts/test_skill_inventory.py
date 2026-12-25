@@ -563,6 +563,19 @@ class InventoryTests(unittest.TestCase):
                                     item.startswith(target.rstrip("/") + "/") for item in names),
                                     f"{profile}: {name} -> {target}")
 
+    def test_reference_tool_is_in_task_bundles_but_binary_is_not(self):
+        for profile in ("forms", "language", "database"):
+            with self.subTest(profile=profile):
+                with zipfile.ZipFile(
+                    io.BytesIO(skill_bundle.build("HEAD", profile))
+                ) as archive:
+                    names = set(archive.namelist())
+                    manifest = json.loads(archive.read("MANIFEST.json"))
+                    self.assertIn("4dtools", manifest["skills"])
+                    self.assertIn("skills/4dtools/scripts/provision_4dref.py", names)
+                    self.assertIn("skills/4dtools/scripts/4dref-release.json", names)
+                    self.assertFalse(any(name.startswith("tools/4dref/") for name in names))
+
 
 if __name__ == "__main__":
     unittest.main()

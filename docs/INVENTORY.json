@@ -1,7 +1,7 @@
 {
   "format": 1,
   "scope": "Tracked entries and working-tree file contents; submodule contents and generated inventory content excluded.",
-  "base_revision": "7a890d6b3f1586d1a20276c3953273bffbdcec41",
+  "base_revision": "b69bca32deb6c1470f6521958d9df5d8c78d92b8",
   "limitations": [
     "Token counts are not measured.",
     "Links use the bundle generator's explicit skill-path mentions, not declared or required dependencies.",
@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 393,
-    "tracked_bytes": 4302044,
-    "tracked_markdown_bytes": 2043439,
+    "tracked_regular_files": 397,
+    "tracked_bytes": 4348002,
+    "tracked_markdown_bytes": 2050050,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -137,10 +137,10 @@
       "group": "language and database development",
       "purpose": "Work with 4D Catalog source files (.4DCatalog), including understanding, modifying, and validating their XML structure against the 4D Catalog DTD, and visualizing the schema they describe as a diagram.",
       "description": "Work with 4D Catalog source files (.4DCatalog), including understanding, modifying, and validating their XML structure against the 4D Catalog DTD, and visualizing the schema they describe as a diagram.",
-      "bytes": 27599,
-      "lines": 685,
-      "words": 3437,
-      "sha256": "e125410d2cb718a5a86b5833a02bf9a269fc93ac5f4a770388d7a118aee6dda6",
+      "bytes": 27848,
+      "lines": 690,
+      "words": 3466,
+      "sha256": "ba6dd66e85edc86cae1ad8b1c0c20379f46c33d9f4c2dcd8d6d322069bb9ac48",
       "tokens": null,
       "references": [
         {
@@ -181,7 +181,8 @@
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [
         "tools/4dcatalog/4d-catalog-diagram",
-        "tools/4dcatalog/xmllint"
+        "tools/4dcatalog/xmllint",
+        "tools/references/tool-provisioning.md"
       ],
       "version_mentions": [
         "4D 20 R3",
@@ -738,10 +739,10 @@
       "group": "forms and UI",
       "purpose": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
       "description": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
-      "bytes": 23798,
-      "lines": 509,
-      "words": 3264,
-      "sha256": "677924c8967c46d8e045af0e73b2a661cb12602015f21f70b87a0c7b183d1bb8",
+      "bytes": 24324,
+      "lines": 515,
+      "words": 3325,
+      "sha256": "65503975c76030b8c45916c76b53dab35a8700e4bebf4c56a81424a6953993a9",
       "tokens": null,
       "references": [
         {
@@ -1006,7 +1007,8 @@
       "tool_paths_mentioned": [
         "tools/4dform/boon",
         "tools/4dform/fourdform",
-        "tools/4dlsp/tool4d-lsp-stdio"
+        "tools/4dlsp/tool4d-lsp-stdio",
+        "tools/references/tool-provisioning.md"
       ],
       "version_mentions": [
         "4D 20 R2",
@@ -1088,10 +1090,10 @@
       "group": "language and database development",
       "purpose": "Look up correct 4D syntax before writing code, across both the classic 4D language and the 4D object (OOP) language, via 4d-language-classic and 4d-language-oop. The two corpora overlap (classic `File` vs OOP `4D.File`), so query both and compare rather than picking one language up front. Also covers language pitfalls that compile but misbehave: left-to-right operator evaluation, case-insensitive text comparison and the @ wildcard, object literal keys and computed-key assignments, Value type / Is number guards and Null, File / Folder path types (platform versus POSIX and 4D filesystem paths), number formatting (`String` with a format pattern or a locale decimal separator), `4D.File` / `4D.Folder` behaviour, `var` inside blocks, Formula and This capture, .call() arguments, 4D.HTTPRequest body types and callbacks, stretched timers in background windows, commonly mis-guessed signatures.",
       "description": "Look up correct 4D syntax before writing code, across both the classic 4D language and the 4D object (OOP) language, via 4d-language-classic and 4d-language-oop. The two corpora overlap (classic `File` vs OOP `4D.File`), so query both and compare rather than picking one language up front. Also covers language pitfalls that compile but misbehave: left-to-right operator evaluation, case-insensitive text comparison and the @ wildcard, object literal keys and computed-key assignments, Value type / Is number guards and Null, File / Folder path types (platform versus POSIX and 4D filesystem paths), number formatting (`String` with a format pattern or a locale decimal separator), `4D.File` / `4D.Folder` behaviour, `var` inside blocks, Formula and This capture, .call() arguments, 4D.HTTPRequest body types and callbacks, stretched timers in background windows, commonly mis-guessed signatures.",
-      "bytes": 15557,
-      "lines": 313,
-      "words": 2067,
-      "sha256": "1dc483417c745f7d28e35d41715576573139a582a29c7e8c3564afbd1f3d322b",
+      "bytes": 16135,
+      "lines": 322,
+      "words": 2133,
+      "sha256": "3794f0683581297ab4fbf8ea7bbe4b2f6c683b85b296d04867fec040426981b2",
       "tokens": null,
       "references": [
         {
@@ -1138,7 +1140,9 @@
       "missing_explicit_skill_links": [],
       "tool_paths_mentioned": [
         "tools/4dlang/4d-language-classic",
-        "tools/4dlang/4d-language-oop"
+        "tools/4dlang/4d-language-oop",
+        "tools/4dref/4dref",
+        "tools/references/tool-provisioning.md"
       ],
       "version_mentions": [
         "4D 21 R5",
@@ -1760,10 +1764,10 @@
       "group": "tooling and development",
       "purpose": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
       "description": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
-      "bytes": 23484,
-      "lines": 494,
-      "words": 2937,
-      "sha256": "ad0fab286521527600416133ba01d9bad75452f0e200c6dcf6c90d337541ff4e",
+      "bytes": 24856,
+      "lines": 514,
+      "words": 3090,
+      "sha256": "5d70b8747493c7a6829bed721ba64e7190f242c1464729f9755839d6da8636f7",
       "tokens": null,
       "references": [
         {
@@ -1773,13 +1777,13 @@
         },
         {
           "path": "4d-skills/skills/4dtools/references/tool-catalog.md",
-          "bytes": 2236,
-          "sha256": "956679d00c082b47167774f656414adeca2f08f021a5f84757030f0827b074c3"
+          "bytes": 2469,
+          "sha256": "c56aeca6d0c9303492363083452c48123eb0b3a4de39ae9795c2d62b7b76281a"
         },
         {
           "path": "4d-skills/skills/4dtools/references/tool-provisioning.md",
-          "bytes": 9132,
-          "sha256": "2938d4c9eef6a85b0cbde0765690b3a42594ab3ac209c143be7e224e0260e9fa"
+          "bytes": 11473,
+          "sha256": "7cf19b8294a4fa59940d531cb73adf3e89ab9426006304a06b26e3ba9193c67d"
         },
         {
           "path": "4d-skills/skills/4dtools/references/tool-verification.md",
@@ -1788,6 +1792,16 @@
         }
       ],
       "resources": [
+        {
+          "path": "4d-skills/skills/4dtools/scripts/4dref-release.json",
+          "bytes": 3061,
+          "sha256": "a294924e3680e696468603bf41126ddc1ca1a684b646ad0bccf0a73f26d3a1ef"
+        },
+        {
+          "path": "4d-skills/skills/4dtools/scripts/provision_4dref.py",
+          "bytes": 21602,
+          "sha256": "d3736ba57dce672503c348d05955324c3d7eefcd8857ade9146675e5b1a2b6aa"
+        },
         {
           "path": "4d-skills/skills/4dtools/scripts/provision_fourdform.py",
           "bytes": 14210,
@@ -1844,8 +1858,11 @@
         "tools/4dlang/4d-language-oop",
         "tools/4dlsp/tool4d-lsp-stdio",
         "tools/4dparadox/px2json",
+        "tools/4dref/4dref",
+        "tools/4dref/4dref.exe",
         "tools/4dsqlite/sqlite2json",
         "tools/4dtps/tps2json",
+        "tools/scripts/provision_4dref.py",
         "tools/scripts/provision_fourdform.py"
       ],
       "version_mentions": [],
@@ -2653,6 +2670,15 @@
       "executable": false
     },
     {
+      "path": ".github/scripts/test_provision_4dref.py",
+      "index_mode": "100644",
+      "index_object": "095c4d0f4e0cdb0ab3051bae4da227fd97cd3eb7",
+      "kind": "file",
+      "bytes": 10421,
+      "sha256": "41bb85672deb194e1344a4ab4025b8aaa4a3a6f88107372c455aefffb9aa6c5d",
+      "executable": false
+    },
+    {
       "path": ".github/scripts/test_provision_fourdform.py",
       "index_mode": "100644",
       "index_object": "35b51ac6436f90a1bfb3563f2d70af3ee9fdfd42",
@@ -2700,10 +2726,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "2fb08304d29a8c73c7eba6b878057d93d05b0cc1",
+      "index_object": "38ccfd3cbd2b4a833eb3d400429607deca20008c",
       "kind": "file",
-      "bytes": 34715,
-      "sha256": "495ed2b1e00029dff12d0c394b73b3d30279e5253fa81f56c45fae9fcc2798af",
+      "bytes": 35485,
+      "sha256": "fa642adc2f7424816fdfde3bc9cec66ca69448dec4d9642f2e7ede64ffcc8224",
       "executable": false
     },
     {
@@ -2830,6 +2856,15 @@
       "kind": "file",
       "bytes": 1377,
       "sha256": "9bfa3866043eceffafa5dfc70f64980b3e9d34f03b815bafbb35a8e1b02c63b8",
+      "executable": false
+    },
+    {
+      "path": ".github/workflows/test-4dref-provisioning.yml",
+      "index_mode": "100644",
+      "index_object": "99f8762a32b2288a596f5d5847497db60bccc4eb",
+      "kind": "file",
+      "bytes": 1542,
+      "sha256": "a7b86f5ec5008df0256e8c3ad112b458971a7a1339e4d84e2c224a8f6fce6434",
       "executable": false
     },
     {
@@ -3159,10 +3194,10 @@
     {
       "path": "4d-skills/skills/4dcatalog/SKILL.md",
       "index_mode": "100644",
-      "index_object": "5855f1c973c54ec70781c3af207fc2cf5a2e9627",
+      "index_object": "76fbe5b02d00e8ddeab5ce47f6ad2de1e60acd50",
       "kind": "file",
-      "bytes": 27599,
-      "sha256": "e125410d2cb718a5a86b5833a02bf9a269fc93ac5f4a770388d7a118aee6dda6",
+      "bytes": 27848,
+      "sha256": "ba6dd66e85edc86cae1ad8b1c0c20379f46c33d9f4c2dcd8d6d322069bb9ac48",
       "executable": false
     },
     {
@@ -3645,10 +3680,10 @@
     {
       "path": "4d-skills/skills/4dform/SKILL.md",
       "index_mode": "100644",
-      "index_object": "72e0c86243aaaefea3125978112f69cf90c80e56",
+      "index_object": "0fad3ed2baa948fa998cdc3e02e88bb0fbd712f2",
       "kind": "file",
-      "bytes": 23798,
-      "sha256": "677924c8967c46d8e045af0e73b2a661cb12602015f21f70b87a0c7b183d1bb8",
+      "bytes": 24324,
+      "sha256": "65503975c76030b8c45916c76b53dab35a8700e4bebf4c56a81424a6953993a9",
       "executable": false
     },
     {
@@ -4086,10 +4121,10 @@
     {
       "path": "4d-skills/skills/4dlang/SKILL.md",
       "index_mode": "100644",
-      "index_object": "548f824598ea14151975ce8ec8f8263fc07ff30e",
+      "index_object": "25d9e7d5eb871e6c9247523145ff0139905496ab",
       "kind": "file",
-      "bytes": 15557,
-      "sha256": "1dc483417c745f7d28e35d41715576573139a582a29c7e8c3564afbd1f3d322b",
+      "bytes": 16135,
+      "sha256": "3794f0683581297ab4fbf8ea7bbe4b2f6c683b85b296d04867fec040426981b2",
       "executable": false
     },
     {
@@ -4509,10 +4544,10 @@
     {
       "path": "4d-skills/skills/4dtools/SKILL.md",
       "index_mode": "100644",
-      "index_object": "c205a2ad13a7865690a27ef256ea2050daaeca3e",
+      "index_object": "31e50f271886c42cbc1bd1232c495e33b357d8ca",
       "kind": "file",
-      "bytes": 23484,
-      "sha256": "ad0fab286521527600416133ba01d9bad75452f0e200c6dcf6c90d337541ff4e",
+      "bytes": 24856,
+      "sha256": "5d70b8747493c7a6829bed721ba64e7190f242c1464729f9755839d6da8636f7",
       "executable": false
     },
     {
@@ -4527,19 +4562,19 @@
     {
       "path": "4d-skills/skills/4dtools/references/tool-catalog.md",
       "index_mode": "100644",
-      "index_object": "8b496226295c6e556991fdf9f0da22627788e2f3",
+      "index_object": "605a2609176fc2463e8c387a1afa28a7e1a5d0ac",
       "kind": "file",
-      "bytes": 2236,
-      "sha256": "956679d00c082b47167774f656414adeca2f08f021a5f84757030f0827b074c3",
+      "bytes": 2469,
+      "sha256": "c56aeca6d0c9303492363083452c48123eb0b3a4de39ae9795c2d62b7b76281a",
       "executable": false
     },
     {
       "path": "4d-skills/skills/4dtools/references/tool-provisioning.md",
       "index_mode": "100644",
-      "index_object": "2d8eae3946059bbfe716d9efc75cec2ec52da4ab",
+      "index_object": "a119b4e67dda66728c09910a2ee2c78852017b17",
       "kind": "file",
-      "bytes": 9132,
-      "sha256": "2938d4c9eef6a85b0cbde0765690b3a42594ab3ac209c143be7e224e0260e9fa",
+      "bytes": 11473,
+      "sha256": "7cf19b8294a4fa59940d531cb73adf3e89ab9426006304a06b26e3ba9193c67d",
       "executable": false
     },
     {
@@ -4549,6 +4584,24 @@
       "kind": "file",
       "bytes": 1694,
       "sha256": "aae1394e130e1d4428901ccb84bb225f0718d892e9b5d3e3a454d0f59491d832",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dtools/scripts/4dref-release.json",
+      "index_mode": "100644",
+      "index_object": "73972772edf928b2f4b9e14f103aceee8c1fa65f",
+      "kind": "file",
+      "bytes": 3061,
+      "sha256": "a294924e3680e696468603bf41126ddc1ca1a684b646ad0bccf0a73f26d3a1ef",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dtools/scripts/provision_4dref.py",
+      "index_mode": "100644",
+      "index_object": "543f234a96e1dd6ffb69482b3eaf6d193cd2e97e",
+      "kind": "file",
+      "bytes": 21602,
+      "sha256": "d3736ba57dce672503c348d05955324c3d7eefcd8857ade9146675e5b1a2b6aa",
       "executable": false
     },
     {
@@ -5004,10 +5057,10 @@
     {
       "path": "README.md",
       "index_mode": "100644",
-      "index_object": "6a2f9340a4d9951de72a9d01239e6962db31549e",
+      "index_object": "629bc3e4572242b6077277c2f7845ef055fa9e29",
       "kind": "file",
-      "bytes": 25773,
-      "sha256": "ef7947986fcf4e8b8c6fa373942c326e7eeeef3db84fe416ca72486877e47bd1",
+      "bytes": 26068,
+      "sha256": "ad78e83f081ccbe4791278c80d5ca71089c71949d8aab5acf7e8ca9fc5e4c97b",
       "executable": false
     },
     {
@@ -5049,10 +5102,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9b9ebd00deed438402366eb0c772ae96d42c631b",
+      "index_object": "f5c0794470aea37f6752e79313f21c6271328b97",
       "kind": "file",
-      "bytes": 52275,
-      "sha256": "6487d25b1d03def97d44cb1ca8bf6916ac4b8a7f539f3178bd9f7e35b367853c",
+      "bytes": 53292,
+      "sha256": "37a40b2f5683b29144702c2ab9536e8acbbf4c1b6c685839d1e39cf714651bd8",
       "executable": false
     },
     {
@@ -5063,10 +5116,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "52c100cdce2e58821e5ae826573b296a6df87b41",
+      "index_object": "26dbcb2f03bf660b088a28f2cd4a69ef79e73b60",
       "kind": "file",
       "bytes": 6409,
-      "sha256": "3601c3f027892653047839bdf833c74da592c13549fc2a2167bc2a238a2ebd47",
+      "sha256": "5edc5c00501edfdf98be3edaffe8271498fd8c25dc39322fa3d74d859a40a30e",
       "executable": false
     },
     {
@@ -5090,10 +5143,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "69f38bfb92bc6df141b8a7256a49c33fecd22683",
+      "index_object": "cb05a1bb02876cd103250d5d35e38deeab2e017a",
       "kind": "file",
-      "bytes": 199634,
-      "sha256": "5f43cbd40adf754a4fd49d10b6cf250f45d338ea2e18a1d0e9cd486ca1343c8d",
+      "bytes": 201585,
+      "sha256": "460d6b3980d674a6557b9f6e06424859cd3135d750a697ddcbbfda733b732879",
       "executable": false
     },
     {

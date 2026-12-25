@@ -128,6 +128,12 @@ test -x tools/4dlang/4d-language-oop
 On Windows, check for `tools\4dlang\4d-language-classic.exe` and
 `tools\4dlang\4d-language-oop.exe`.
 
+For an optional combined query, `tools/4dref/4dref search language "<query>"`
+can use the same corpora when `4DREF_LANGUAGE_CLASSIC` and
+`4DREF_LANGUAGE_OOP` point explicitly to the installed backend executables.
+The corpora remain independently provisioned; 4dref does not bundle or
+replace them. See [4dref provisioning](../4dtools/references/tool-provisioning.md#4dref).
+
 Both tools share the same `query`/`serve` flags (`--limit N`, `--json`,
 `--port`), so routing between them needs no special-casing beyond picking
 which binary(ies) to invoke.
@@ -290,6 +296,9 @@ obtained through concrete subclasses. See [inheritance and abstract classes](ref
    real code (see "The placeholder substitution rule").
 5. Write the code, then validate it with the `4dlsp` skill -- a lookup
    result alone is not proof the code compiles.
+6. 4dref's compatibility, introduced-version and deprecation queries are
+   **UNKNOWN** when no authoritative records exist; do not infer support
+   from missing records or its embedded schema snapshot.
 
 ## When the lookup tools have no answer
 

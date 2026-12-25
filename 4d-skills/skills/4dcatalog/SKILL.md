@@ -59,6 +59,11 @@ Prefer `tools/4dcatalog/xmllint` (or `tools\4dcatalog\xmllint.exe` on Windows) o
 system-installed xmllint. If `tools/4dcatalog/xmllint` does not exist, provision it
 first by reading `skills/4dtools/SKILL.md`.
 
+For optional semantic DTD queries, see
+[4dref provisioning](../4dtools/references/tool-provisioning.md#4dref).
+Its embedded DTD is a dated snapshot and does not replace the canonical DTD
+validation above, UUID checks, or runtime/import validation.
+
 - `--nonet` is **required**. Without it xmllint tries to fetch the remote
   DOCTYPE URL (`http://www.4d.com/dtd/2007/base.dtd`) which does not resolve
   and causes xmllint to hang or fail.
