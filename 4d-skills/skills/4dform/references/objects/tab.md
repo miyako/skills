@@ -207,9 +207,11 @@ Notably absent compared to drop-down list: no `focusable`, no `saveAs`/reference
 A static `labels` tab was observed to collapse to a pop-up button on macOS
 for a 14-label list at widths 590 and 1400, while width 1300 rendered a
 horizontal strip. Those observations do not establish a monotonic width
-threshold or a width-only cause. Allow room for labels and verify appearance
-and interaction on the target build; do not assume the static preview proves
-runtime behavior.
+threshold or a width-only cause. Earlier guidance attributed this to native
+`NSTabView` auto-collapse and reported that both presentations remained
+interactive; those explanations and behavior need target-runtime
+verification. Allow room for labels and verify appearance and interaction;
+do not assume the static preview proves runtime behavior.
 
 ## Always-Visible Navigation Tab (Page 0 Pattern)
 
@@ -260,6 +262,7 @@ This requires `"onPageChange"` to be declared in the form's own top-level `event
 | CLI static template rendering | Literal `dataSource` expression text, always | Literal `dataSource` text for object/array/hierarchical; **real content** for the dataSource-less static `labels` list |
 
 Both share the one-directional standard-action caveat in `dropdown.md`.
-Do not assume that assigning an index synchronizes a programmatic page
-change: the 21 R5 observation above showed a reversion even after
+Earlier guidance suggested assigning the tab's index or array value to match
+a programmatic page change. Do not assume this always synchronizes the
+control: the 21 R5 observation above showed a reversion even after
 pre-alignment. Verify the navigation strategy on the target build.

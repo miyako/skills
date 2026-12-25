@@ -140,7 +140,10 @@ Do not generalize that observation to other objects: the official event
 description concerns an internally updated data source, and the dropdown
 description specifically refers to selection of a different value.
 
-**Important**: On Data Change is **not** fired when the data source is updated by code -- only by user interaction.
+Earlier guidance stated that code-driven data-source updates do not fire
+On Data Change. The 21 R5 beta event reference describes an internal 4D
+update, but does not establish a universal rule for every programmatic
+update. Verify the relevant update path on the target build.
 
 ### Execute Object Method
 
@@ -155,7 +158,8 @@ If the ruler is **focusable**, the mouse scroll wheel interacts with it when the
 - Vertical scroll on a **horizontal** ruler
 - Horizontal scroll on a **vertical** ruler
 
-At the end of a scroll sequence, On Data Change fires (if enabled).
+Earlier guidance reported On Data Change at the end of a scroll sequence
+when enabled; verify that sequence on the target build.
 
 ### Supported Events
 

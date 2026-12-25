@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 383,
-    "tracked_bytes": 4185603,
-    "tracked_markdown_bytes": 2007496,
+    "tracked_bytes": 4186882,
+    "tracked_markdown_bytes": 2007970,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -861,8 +861,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/ruler.md",
-          "bytes": 8164,
-          "sha256": "6d92fcd92446abf5fefa9d1b9a540cb7e926f5f36f4fc42493ff7665b07f44c1"
+          "bytes": 8386,
+          "sha256": "a70330f97b6d5281eeb5f43994f9cdc6659a3d0eb4628c84f8a66ab21c2547f4"
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/spinner.md",
@@ -891,8 +891,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/tab.md",
-          "bytes": 21698,
-          "sha256": "0448e898039a2cfed8fbae65698de78e54b9121124c335683ee29b44cb886b56"
+          "bytes": 21950,
+          "sha256": "929a377d20a4ef177de778da68f08acca41ca9a03f4108a0b9c4fc8277eb3c2d"
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/text.md",
@@ -3799,10 +3799,10 @@
     {
       "path": "4d-skills/skills/4dform/references/objects/ruler.md",
       "index_mode": "100644",
-      "index_object": "2a532fcc6c177cd1102d69279d2a0790c72e955a",
+      "index_object": "23f53b4e1e3d7431cbe82fa1bbe4215173b883b2",
       "kind": "file",
-      "bytes": 8164,
-      "sha256": "6d92fcd92446abf5fefa9d1b9a540cb7e926f5f36f4fc42493ff7665b07f44c1",
+      "bytes": 8386,
+      "sha256": "a70330f97b6d5281eeb5f43994f9cdc6659a3d0eb4628c84f8a66ab21c2547f4",
       "executable": false
     },
     {
@@ -3853,10 +3853,10 @@
     {
       "path": "4d-skills/skills/4dform/references/objects/tab.md",
       "index_mode": "100644",
-      "index_object": "5b05e01e39290b3a5f9227a1c29a0e03e07d4af5",
+      "index_object": "a35b6591d018be78a95ca5710d10534640ebe859",
       "kind": "file",
-      "bytes": 21698,
-      "sha256": "0448e898039a2cfed8fbae65698de78e54b9121124c335683ee29b44cb886b56",
+      "bytes": 21950,
+      "sha256": "929a377d20a4ef177de778da68f08acca41ca9a03f4108a0b9c4fc8277eb3c2d",
       "executable": false
     },
     {
@@ -4929,10 +4929,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "85e0d56d629c57d031511d6e1065083f7c21f7fc",
+      "index_object": "56819056432637fe9b0ae847163edbe97b300718",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "14efdc4de5b39cf6676a6adb50169fc9dfa6989e2116040eb3212b2d97ce7427",
+      "sha256": "f41a87517743a88e55fc2889e05f22aa5da40ec15f8d21d02652a187537ead22",
       "executable": false
     },
     {
@@ -4956,10 +4956,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "c7a3b5e80130936048dc8ba67f9dc0e3c1add370",
+      "index_object": "69fd8ca195794090b61abeecda717e625fef6a1a",
       "kind": "file",
-      "bytes": 145965,
-      "sha256": "c5b692527699f14cd39bff1ab4d87ef9b3a22f7f03e2fd439deadc980de74d26",
+      "bytes": 146770,
+      "sha256": "ad8d86dd5acf00530426f9138a68df44ede10d62e01a3c067fc10fd83f5e3e6c",
       "executable": false
     },
     {
