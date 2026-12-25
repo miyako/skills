@@ -82,8 +82,8 @@ them even though the local machine always has them. Any staged download
 must create the destination parent first --
 `mkdir(parents=True, exist_ok=True)` before opening
 `<file>.downloading` -- or it fails with `FileNotFoundError` only in
-CI. Test download paths from a clean state (delete the cache locally,
-run the downloader) before pushing.
+CI. Test download paths in a fresh disposable checkout or directory rather
+than deleting a pre-existing local cache.
 
 ## Artifacts flatten their common path prefix
 
@@ -156,17 +156,13 @@ or approve pull requests (createPullRequest)
 ```
 
 The switch is **Settings → Actions → General → Workflow permissions → Allow
-GitHub Actions to create and approve pull requests**, or, once:
-
-```sh
-curl -sf -X PUT -H "Authorization: token $TOKEN" \
-  "https://api.github.com/repos/OWNER/REPO/actions/permissions/workflow" \
-  -d '{"default_workflow_permissions":"read","can_approve_pull_request_reviews":true}'
-```
-
-`PUT` answers `204` and the flag is not visible in a `GET` on the same
-endpoint seconds later; read it back before retrying so a write that did not
-land is not mistaken for a broken token. The toggle also grants workflows
+GitHub Actions to create and approve pull requests**. The
+`PUT /repos/{owner}/{repo}/actions/permissions/workflow` REST endpoint
+accepts `can_approve_pull_request_reviews`, but specifying
+`default_workflow_permissions` can change the existing default as well.
+Preserve unrelated settings and obtain explicit owner authorization before
+any change. A successful `204` alone does not establish that the flag
+persisted; verify the setting before retrying. The toggle also grants workflows
 PR approval rights, so it is a repository-settings decision for the owner,
 not something a workflow can arrange for itself -- when it stays off, keep
 the branch push (it is the deliverable) and treat the open PR as skipped.
@@ -182,7 +178,9 @@ fix. A job that recreates its branch each run (`git checkout -B ci/update`)
 has no local ref for the lease to compare against -- correct, and the lease is
 still the right command, because it refuses only when it cannot verify.
 
-The clone `actions/checkout` makes is single-ref:
+Only modify a branch or its history with the required authorization; a lease
+does not authorize replacing someone else's work. The clone
+`actions/checkout` makes is single-ref:
 `+refs/heads/main:refs/remotes/origin/main`. Every other branch therefore has
 no upstream "stored as a remote-tracking branch", so fetching the branch is
 not enough either:

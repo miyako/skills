@@ -163,6 +163,10 @@ see `menus.md` before adding or changing menu items.
 
 ## roles.json
 
+This minimal example disables forced login and is not a production security
+baseline. Preserve an existing project's access controls; require explicit
+authorization and review before changing authentication or permissions.
+
 ```json
 {
   "forceLogin": false,
@@ -191,7 +195,7 @@ see `menus.md` before adding or changing menu items.
 **File**: `Project/Sources/Methods/{MethodName}.4dm`
 
 - Method names follow the same identifier rules (max 31 chars, no reserved
-  names -- see the `4dcatalog` skill for the full list;
+  names -- see `4dcatalog` for examples and the target-version documentation;
   [Identifiers](https://developer.4d.com/docs/Concepts/identifiers)). A
   longer name is not reported at its definition: the errors land on the
   **call sites** as plain syntax errors (32 characters, 21 R5 100233), so
