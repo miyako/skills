@@ -150,6 +150,9 @@ class HarnessTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertTrue(result["recovered_pass"])
         self.assertIn("Available headings:", bodies[3]["messages"][-1]["content"])
+        for message in bodies[-1]["messages"]:
+            if message.get("role") == "tool":
+                self.assertLessEqual(len(message["content"].encode()), 8192)
 
     def test_recorded_evidence_provenance_and_output_limits(self):
         for mode in ("auto", "enforced"):
@@ -169,6 +172,8 @@ class HarnessTests(unittest.TestCase):
                     if event["ok"]:
                         self.assertLessEqual(event["output_bytes"], 8192)
                         self.assertRegex(event["output_sha256"], r"^[0-9a-f]{64}$")
+                    else:
+                        self.assertLessEqual(len(("ERROR: " + event["error"][:512]).encode()), 8192)
 
 
 if __name__ == "__main__":

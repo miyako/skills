@@ -1,9 +1,9 @@
 {
-  "profile_manifest_sha256": "e5461e0c1c6b52a0f126eb41434dc8232e49c930517fecf0aeee7b056deba590",
-  "source_revision": "7db183fbf2d2e0c84d6a5ffc8a81ffd51eb4199e",
+  "profile_manifest_sha256": "9762aba04e9462e0f3dc1c5645a90eb4c04e735b0ff8857f94c7313ddd1e95f7",
+  "source_revision": "df5d3de2a17a9fd1baaf3f47dadd008c29248ebd",
   "router_sha256": "69fc30effc2d9667727331b1f84bd1e4f71a28346b8d4bf60a47c929aef1402e",
   "fixture_sha256": "ad7baad80f457b996768cfbc772fdce16326bf56594dc69b82539b1119d51cf7",
-  "harness_sha256": "d27f5c903ae866916d47b4b868afdbd4cc6ef2ebbf8464e6c2db448c72985528",
+  "harness_sha256": "f1146cbff9466d5b5b159624beec5ea83ede7226d66c43f6dfd54ce90b4ef318",
   "model_sha256": "49008e7cc7edadf154c8748904a89ee86eb6905d220aac568f6b7b92ca6aa0c6",
   "model_file": "gemma-4-E4B-it-Q8_0.gguf",
   "server_model_meta": {
@@ -69,6 +69,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -109,6 +110,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -149,6 +151,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -189,6 +192,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -229,6 +233,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -269,6 +274,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -309,6 +315,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -349,6 +356,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -389,6 +397,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -429,51 +438,12 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
       "case": "form",
       "seed": 42,
-      "expected": "4dform",
-      "selected": "4dform",
-      "final": "{\n\"primary\": \"4dform\"\n}",
-      "tool_events": [],
-      "usage_per_request": [
-        {
-          "completion_tokens": 13,
-          "prompt_tokens": 1093,
-          "total_tokens": 1106,
-          "prompt_tokens_details": {
-            "cached_tokens": 1092
-          }
-        }
-      ],
-      "system_fingerprints": [
-        "b12977-1579b0254"
-      ],
-      "finish_reasons": [
-        "stop"
-      ],
-      "replay": {
-        "status": "pass",
-        "checkpoint_sha256": "6a3fd551f4fe91488c2a94ad649fc34e8d59390dd4e2f676f6849d3234802e2f",
-        "selected": "4dform",
-        "final": "{\n\"primary\": \"4dform\"\n}",
-        "usage": {
-          "completion_tokens": 13,
-          "prompt_tokens": 1151,
-          "total_tokens": 1164,
-          "prompt_tokens_details": {
-            "cached_tokens": 1105
-          }
-        },
-        "system_fingerprint": "b12977-1579b0254"
-      },
-      "passed": false
-    },
-    {
-      "case": "form",
-      "seed": 43,
       "expected": "4dform",
       "selected": "4dform",
       "final": "{\n\"primary\": \"4dform\"\n}",
@@ -509,6 +479,48 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "form",
+      "seed": 43,
+      "expected": "4dform",
+      "selected": "4dform",
+      "final": "{\n\"primary\": \"4dform\"\n}",
+      "tool_events": [],
+      "usage_per_request": [
+        {
+          "completion_tokens": 13,
+          "prompt_tokens": 1093,
+          "total_tokens": 1106,
+          "prompt_tokens_details": {
+            "cached_tokens": 1092
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "stop"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "6a3fd551f4fe91488c2a94ad649fc34e8d59390dd4e2f676f6849d3234802e2f",
+        "selected": "4dform",
+        "final": "{\n\"primary\": \"4dform\"\n}",
+        "usage": {
+          "completion_tokens": 13,
+          "prompt_tokens": 1151,
+          "total_tokens": 1164,
+          "prompt_tokens_details": {
+            "cached_tokens": 1105
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -549,6 +561,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -589,6 +602,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -629,6 +643,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -669,6 +684,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -709,6 +725,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -749,6 +766,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -789,6 +807,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -829,6 +848,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -869,6 +889,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -909,6 +930,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -949,6 +971,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -989,6 +1012,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1029,6 +1053,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1069,6 +1094,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1109,6 +1135,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1149,6 +1176,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1189,6 +1217,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1229,6 +1258,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1269,6 +1299,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1309,6 +1340,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1349,6 +1381,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1389,6 +1422,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1429,6 +1463,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1469,6 +1504,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1509,6 +1545,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1549,6 +1586,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1589,6 +1627,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1629,6 +1668,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1669,6 +1709,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1709,6 +1750,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1749,6 +1791,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1789,6 +1832,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -1829,6 +1873,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     }
   ]

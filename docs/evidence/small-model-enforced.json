@@ -1,9 +1,9 @@
 {
-  "profile_manifest_sha256": "e5461e0c1c6b52a0f126eb41434dc8232e49c930517fecf0aeee7b056deba590",
-  "source_revision": "7db183fbf2d2e0c84d6a5ffc8a81ffd51eb4199e",
+  "profile_manifest_sha256": "9762aba04e9462e0f3dc1c5645a90eb4c04e735b0ff8857f94c7313ddd1e95f7",
+  "source_revision": "df5d3de2a17a9fd1baaf3f47dadd008c29248ebd",
   "router_sha256": "69fc30effc2d9667727331b1f84bd1e4f71a28346b8d4bf60a47c929aef1402e",
   "fixture_sha256": "ad7baad80f457b996768cfbc772fdce16326bf56594dc69b82539b1119d51cf7",
-  "harness_sha256": "d27f5c903ae866916d47b4b868afdbd4cc6ef2ebbf8464e6c2db448c72985528",
+  "harness_sha256": "f1146cbff9466d5b5b159624beec5ea83ede7226d66c43f6dfd54ce90b4ef318",
   "model_sha256": "49008e7cc7edadf154c8748904a89ee86eb6905d220aac568f6b7b92ca6aa0c6",
   "model_file": "gemma-4-E4B-it-Q8_0.gguf",
   "server_model_meta": {
@@ -75,7 +75,7 @@
           "prompt_tokens": 958,
           "total_tokens": 975,
           "prompt_tokens_details": {
-            "cached_tokens": 936
+            "cached_tokens": 0
           }
         },
         {
@@ -99,7 +99,7 @@
           "prompt_tokens": 1729,
           "total_tokens": 1744,
           "prompt_tokens_details": {
-            "cached_tokens": 882
+            "cached_tokens": 441
           }
         }
       ],
@@ -117,7 +117,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "e220e69240b8ab9051d04017cf84963ab2ed84d1ae7974e444167f454b864c33",
+        "checkpoint_sha256": "2672d35e0a4622aef25e4068c280d74dcc13273b416a7771e091d35039c7347f",
         "selected": "4dproject",
         "final": "{\"primary\":\"4dproject\"}",
         "usage": {
@@ -130,6 +130,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -176,7 +177,7 @@
           "prompt_tokens": 958,
           "total_tokens": 975,
           "prompt_tokens_details": {
-            "cached_tokens": 882
+            "cached_tokens": 441
           }
         },
         {
@@ -218,7 +219,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "7966d324f092c8ffc6320fe0f5328625f37c53c193414457a1212363e9668754",
+        "checkpoint_sha256": "c6debaac9fab339ec3885dcc41dbf3225256dec03ac789215c8b1d712c7b36e8",
         "selected": "4dproject",
         "final": "{\"primary\":\"4dproject\"}",
         "usage": {
@@ -231,6 +232,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -277,7 +279,7 @@
           "prompt_tokens": 958,
           "total_tokens": 975,
           "prompt_tokens_details": {
-            "cached_tokens": 882
+            "cached_tokens": 441
           }
         },
         {
@@ -301,7 +303,7 @@
           "prompt_tokens": 1666,
           "total_tokens": 1681,
           "prompt_tokens_details": {
-            "cached_tokens": 881
+            "cached_tokens": 441
           }
         }
       ],
@@ -319,7 +321,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "9b3aa0be03edfb5b13f728cc30220ffe1120b93510a29e1fe0b91c53a1b6b22f",
+        "checkpoint_sha256": "e0ab8c9cdf9c67dd20223e249529c9cbe432b23bff999d6dddc28a51323b74f1",
         "selected": "4dproject",
         "final": "{\"primary\":\"4dproject\"}",
         "usage": {
@@ -332,6 +334,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -377,7 +380,7 @@
           "prompt_tokens": 957,
           "total_tokens": 974,
           "prompt_tokens_details": {
-            "cached_tokens": 881
+            "cached_tokens": 441
           }
         },
         {
@@ -419,7 +422,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "23dde56cdb3a8647b91aaa8b86f3036d8b550d4f679034e2fdb086ac238c04cd",
+        "checkpoint_sha256": "cbc6f5d8c9f07e006b5f47a691a6bc49ca2fdf799d1c3f7f74e7ed384bc42923",
         "selected": "4dcatalog",
         "final": "{\"primary\":\"4dcatalog\"}",
         "usage": {
@@ -432,6 +435,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -520,7 +524,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "ae73e3a909ff8651c4f2cb9a40b5501d2063ef1e468c5b7d734690edac25fd05",
+        "checkpoint_sha256": "44e3710cf92c0db72089f0e7ece9d59258df3182d860cf2b78a46e6758a89643",
         "selected": "4dcatalog",
         "final": "{\"primary\":\"4dcatalog\"}",
         "usage": {
@@ -533,6 +537,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -620,7 +625,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "0c6f9cb466eb626dc1790680939a1511eee79138c638dda67e437bda3d61231e",
+        "checkpoint_sha256": "594e2e2f3bffa6167549baa68a9681c614dd641ae84ee75a7bebec8197902a17",
         "selected": "4dcatalog",
         "final": "{\"primary\":\"4dcatalog\"}",
         "usage": {
@@ -633,6 +638,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -665,7 +671,17 @@
           "name": "retrieve",
           "arguments": "{\"path\":\"canonical/skills/4dorda/SKILL.md\",\"section\":\"query() syntax, placeholders, null handling, formulas, vector similarity -- `references/queries.md`\"}",
           "ok": false,
-          "error": "section must match exactly one heading; list headings first"
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n14: # 4D ORDA\n16: ## Scope\n28: ### Not in this skill\n39: ## Route Table\n56: ## Basics\n134: ## Null Safety\n226: ## Saving and Dropping\n345: ### Save only on confirmation\n355: ## Bulk Import -- `fromCollection()`\n363: ## Entity Classes and Computed Attributes\n395: ## Checklist\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dorda/SKILL.md",
+            "section": "Basics"
+          },
+          "ok": true,
+          "output_bytes": 1733,
+          "output_sha256": "1b41888f36701397bd2633698885bd4b287f31a5bb8349f62f6515a0c9ca292b"
         }
       ],
       "usage_per_request": [
@@ -694,15 +710,24 @@
           }
         },
         {
-          "completion_tokens": 15,
-          "prompt_tokens": 1325,
-          "total_tokens": 1340,
+          "completion_tokens": 31,
+          "prompt_tokens": 1520,
+          "total_tokens": 1551,
           "prompt_tokens_details": {
-            "cached_tokens": 888
+            "cached_tokens": 1395
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2010,
+          "total_tokens": 2025,
+          "prompt_tokens_details": {
+            "cached_tokens": 887
           }
         }
       ],
       "system_fingerprints": [
+        "b12977-1579b0254",
         "b12977-1579b0254",
         "b12977-1579b0254",
         "b12977-1579b0254",
@@ -712,23 +737,25 @@
         "tool_calls",
         "tool_calls",
         "tool_calls",
+        "tool_calls",
         "tool_calls"
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "13c5906ef5b449f59665dcd9adec6e4b3f06c3a424d26eb64665c89093250bc0",
+        "checkpoint_sha256": "642c666a3c6d625b95ea9b9f372491812c305240cec916c860050073e77ba9f5",
         "selected": "4dorda",
         "final": "{\"primary\":\"4dorda\"}",
         "usage": {
           "completion_tokens": 15,
-          "prompt_tokens": 1398,
-          "total_tokens": 1413,
+          "prompt_tokens": 2083,
+          "total_tokens": 2098,
           "prompt_tokens_details": {
-            "cached_tokens": 1339
+            "cached_tokens": 2024
           }
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": false
     },
     {
@@ -761,7 +788,17 @@
           "name": "retrieve",
           "arguments": "{\"path\":\"canonical/skills/4dorda/SKILL.md\",\"section\":\"query() syntax, placeholders, null handling, formulas, vector similarity -- `references/queries.md`\"}",
           "ok": false,
-          "error": "section must match exactly one heading; list headings first"
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n14: # 4D ORDA\n16: ## Scope\n28: ### Not in this skill\n39: ## Route Table\n56: ## Basics\n134: ## Null Safety\n226: ## Saving and Dropping\n345: ### Save only on confirmation\n355: ## Bulk Import -- `fromCollection()`\n363: ## Entity Classes and Computed Attributes\n395: ## Checklist\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dorda/SKILL.md",
+            "section": "Basics"
+          },
+          "ok": true,
+          "output_bytes": 1733,
+          "output_sha256": "1b41888f36701397bd2633698885bd4b287f31a5bb8349f62f6515a0c9ca292b"
         }
       ],
       "usage_per_request": [
@@ -790,15 +827,24 @@
           }
         },
         {
-          "completion_tokens": 15,
-          "prompt_tokens": 1325,
-          "total_tokens": 1340,
+          "completion_tokens": 31,
+          "prompt_tokens": 1520,
+          "total_tokens": 1551,
           "prompt_tokens_details": {
-            "cached_tokens": 888
+            "cached_tokens": 1395
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2010,
+          "total_tokens": 2025,
+          "prompt_tokens_details": {
+            "cached_tokens": 2005
           }
         }
       ],
       "system_fingerprints": [
+        "b12977-1579b0254",
         "b12977-1579b0254",
         "b12977-1579b0254",
         "b12977-1579b0254",
@@ -808,23 +854,25 @@
         "tool_calls",
         "tool_calls",
         "tool_calls",
+        "tool_calls",
         "tool_calls"
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "8d0bee69b63b4450e516affbcce4d231c0a0a07f3087e2bfffcb9a01e4f66851",
+        "checkpoint_sha256": "cd4bd7c5210539e162767c8bc2e21f47765be0c2cc2674b492f6c8f7d3daf6d1",
         "selected": "4dorda",
         "final": "{\"primary\":\"4dorda\"}",
         "usage": {
           "completion_tokens": 15,
-          "prompt_tokens": 1398,
-          "total_tokens": 1413,
+          "prompt_tokens": 2083,
+          "total_tokens": 2098,
           "prompt_tokens_details": {
-            "cached_tokens": 1339
+            "cached_tokens": 2024
           }
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": false
     },
     {
@@ -857,7 +905,17 @@
           "name": "retrieve",
           "arguments": "{\"path\":\"canonical/skills/4dorda/SKILL.md\",\"section\":\"query() syntax, placeholders, null handling, formulas, vector similarity -- `references/queries.md`\"}",
           "ok": false,
-          "error": "section must match exactly one heading; list headings first"
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n14: # 4D ORDA\n16: ## Scope\n28: ### Not in this skill\n39: ## Route Table\n56: ## Basics\n134: ## Null Safety\n226: ## Saving and Dropping\n345: ### Save only on confirmation\n355: ## Bulk Import -- `fromCollection()`\n363: ## Entity Classes and Computed Attributes\n395: ## Checklist\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dorda/SKILL.md",
+            "section": "Basics"
+          },
+          "ok": true,
+          "output_bytes": 1733,
+          "output_sha256": "1b41888f36701397bd2633698885bd4b287f31a5bb8349f62f6515a0c9ca292b"
         }
       ],
       "usage_per_request": [
@@ -886,15 +944,24 @@
           }
         },
         {
-          "completion_tokens": 15,
-          "prompt_tokens": 1325,
-          "total_tokens": 1340,
+          "completion_tokens": 31,
+          "prompt_tokens": 1520,
+          "total_tokens": 1551,
           "prompt_tokens_details": {
-            "cached_tokens": 888
+            "cached_tokens": 1395
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2010,
+          "total_tokens": 2025,
+          "prompt_tokens_details": {
+            "cached_tokens": 2005
           }
         }
       ],
       "system_fingerprints": [
+        "b12977-1579b0254",
         "b12977-1579b0254",
         "b12977-1579b0254",
         "b12977-1579b0254",
@@ -904,23 +971,25 @@
         "tool_calls",
         "tool_calls",
         "tool_calls",
+        "tool_calls",
         "tool_calls"
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "1ef78469d9622e103273f8cb6ffd98e19a481a422c79986aabc162e1586d86e7",
+        "checkpoint_sha256": "8fdd4ceb565729e629271d03d3ea578576a47ffdb7c7a53d48078004491adaa4",
         "selected": "4dorda",
         "final": "{\"primary\":\"4dorda\"}",
         "usage": {
           "completion_tokens": 15,
-          "prompt_tokens": 1398,
-          "total_tokens": 1413,
+          "prompt_tokens": 2083,
+          "total_tokens": 2098,
           "prompt_tokens_details": {
-            "cached_tokens": 1339
+            "cached_tokens": 2024
           }
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": false
     },
     {
@@ -1008,7 +1077,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "5b742ecc32dedbd6d69bf2cc13cc926013afce978e7fb713e84728fe262ed4bb",
+        "checkpoint_sha256": "101e1ea3ceaa1e557a750ef35d207ec144a1a8425add83ba1e9e956c6e9bedbd",
         "selected": "4dform",
         "final": "{\"primary\":\"4dform\"}",
         "usage": {
@@ -1021,6 +1090,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -1108,7 +1178,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "f0a295852521b1d3c36058e44bfa8f572cc2df17c65e70ef0fec414abad7221d",
+        "checkpoint_sha256": "a66f02881c089595355c1e8a148486fbed9db0f1e391470885acafccd5ebcd9e",
         "selected": "4dform",
         "final": "{\"primary\":\"4dform\"}",
         "usage": {
@@ -1121,6 +1191,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -1208,7 +1279,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "18e4177b069e94af87119c4dd4ff9b166af28428c16064d7fdf36c12987b0502",
+        "checkpoint_sha256": "3a276a81461e202ce480d5d1f59f33a90fcda73e9feeceacf6e7ee8c5bb75483",
         "selected": "4dform",
         "final": "{\"primary\":\"4dform\"}",
         "usage": {
@@ -1221,6 +1292,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -1309,7 +1381,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "d187fa4c0c20acbce78ea165933ba77406039d002a43dae8c8008def57e08bc7",
+        "checkpoint_sha256": "60393a5f527d7d2c64d28438dbe743db7ad9f82dc40622db6bcbd680be2f79d9",
         "selected": "4dlang",
         "final": "{\"primary\":\"4dlang\"}",
         "usage": {
@@ -1322,6 +1394,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -1410,7 +1483,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "e43b7fc465ff872f065dc2f13c41a0682cf9b9c2497049d322a664bbe303cfaa",
+        "checkpoint_sha256": "7307703cba03cbc53ed01071e5c584d24a54294d7c9c2f156726ba7350c78144",
         "selected": "4dlang",
         "final": "{\"primary\":\"4dlang\"}",
         "usage": {
@@ -1423,6 +1496,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -1511,7 +1585,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "16f8bb58a1d31d7d761e6cae752f12b776ad39ad835f5628336334ea5eed9a4b",
+        "checkpoint_sha256": "2a767ba419a10bc18da60a6a984879bda379e3c9f301717ad1a856ab9193bc13",
         "selected": "4dlang",
         "final": "{\"primary\":\"4dlang\"}",
         "usage": {
@@ -1524,6 +1598,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -1594,7 +1669,7 @@
           "prompt_tokens": 1873,
           "total_tokens": 1888,
           "prompt_tokens_details": {
-            "cached_tokens": 1868
+            "cached_tokens": 887
           }
         }
       ],
@@ -1612,7 +1687,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "787f54d388bdc5da26df9827dad0928e8f8f5dab814ffc345bd245d9fe6c4eee",
+        "checkpoint_sha256": "6023144c3e2875a2ea0de6e4cc8cf5eef3c5b837732823958065c24df734f989",
         "selected": "4dlsp",
         "final": "{\"primary\":\"4dlsp\"}",
         "usage": {
@@ -1625,6 +1700,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -1713,7 +1789,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "bc8bbcf550864eda5a63db40b141165fb6081f5b30ee89e1417c33b3e48c78a2",
+        "checkpoint_sha256": "63272bc0c9ee17dea2d7e23c596747a01659f43d55eafc9cff68bce03cd029e5",
         "selected": "4dlsp",
         "final": "{\"primary\":\"4dlsp\"}",
         "usage": {
@@ -1726,6 +1802,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -1814,7 +1891,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "d2ca70019ff31f32c90c34c61e407c9ed02b9bb5881e9fb6582abb8ff505159c",
+        "checkpoint_sha256": "8b75ee74266dde9af3b6cf7255b3b030721644cf1056e6fba652f4d5cf8acda6",
         "selected": "4dlsp",
         "final": "{\"primary\":\"4dlsp\"}",
         "usage": {
@@ -1827,6 +1904,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -1897,7 +1975,7 @@
           "prompt_tokens": 1989,
           "total_tokens": 2004,
           "prompt_tokens_details": {
-            "cached_tokens": 1471
+            "cached_tokens": 927
           }
         }
       ],
@@ -1915,7 +1993,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "e022996e90e255ac42d153a332ba9fab3ee7bdf34c0ebf6e12882d31ca70cfa5",
+        "checkpoint_sha256": "adfc41ecb59db257b49a13d162e9e77b9d7a5a7aded306ab5a2515a206512596",
         "selected": "4dcli",
         "final": "{\"primary\":\"4dcli\"}",
         "usage": {
@@ -1928,6 +2006,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -2016,7 +2095,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "915bc07403ecda6caaa6fd78ac220e75a126effbc5c9c4632c57a6a8802382d5",
+        "checkpoint_sha256": "88f5d74b39ab71add872f0a436b96a4f5aa6ad13dd615e6a407a61635a1bdf6c",
         "selected": "4dcli",
         "final": "{\"primary\":\"4dcli\"}",
         "usage": {
@@ -2029,6 +2108,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -2117,7 +2197,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "15e48099550d4117d7a68e382bd4776a11dfb7c49b1dd378af7212c9c54753a0",
+        "checkpoint_sha256": "d31e1966f5883da3a808fa2fae24a1ef6b52b323d82d368d2351f583cfb9dd9b",
         "selected": "4dcli",
         "final": "{\"primary\":\"4dcli\"}",
         "usage": {
@@ -2130,6 +2210,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -2199,7 +2280,7 @@
           "prompt_tokens": 1777,
           "total_tokens": 1794,
           "prompt_tokens_details": {
-            "cached_tokens": 1278
+            "cached_tokens": 886
           }
         }
       ],
@@ -2217,7 +2298,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "6dbaa4f3f87478da21f780992dbf270232ede043fb960f27c4056551ba25aeb4",
+        "checkpoint_sha256": "1532cbb22a82e970b62df8b8ca9df31da7cdbe681e12fafee2e23e40c4ff45a2",
         "selected": "4dcompile-errors",
         "final": "{\"primary\":\"4dcompile-errors\"}",
         "usage": {
@@ -2230,6 +2311,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -2300,7 +2382,7 @@
           "prompt_tokens": 1795,
           "total_tokens": 1812,
           "prompt_tokens_details": {
-            "cached_tokens": 1277
+            "cached_tokens": 1260
           }
         }
       ],
@@ -2318,7 +2400,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "27480f3d3858a0a70b7c917b339d95f0f02012827c3147ade3d7c47d3aed68b4",
+        "checkpoint_sha256": "169b37c7e19cab4e03ff26e97a651a7cb6b012916aff175aab07d66b971e39e2",
         "selected": "4dcompile-errors",
         "final": "{\"primary\":\"4dcompile-errors\"}",
         "usage": {
@@ -2331,6 +2413,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -2419,7 +2502,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "c836a078fc4f7d38febbfa686d7c57c8465cd5673d979c65d8ed8800c0e07bf9",
+        "checkpoint_sha256": "672a961998cd86a3ec58b8edfcb498c5445c9e47aad5023b2ae4a1b55c800f15",
         "selected": "4dcompile-errors",
         "final": "{\"primary\":\"4dcompile-errors\"}",
         "usage": {
@@ -2432,6 +2515,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -2519,7 +2603,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "fc9f34ffe8cbc4c0342a56b1c364e142e5fadbabe58badf89400bd9325b2efe7",
+        "checkpoint_sha256": "322533797052f210fb670b5788a1c0088a3174d221fb11215d778b44038d9bd9",
         "selected": "4dmodernise",
         "final": "{\"primary\":\"4dmodernise\"}",
         "usage": {
@@ -2532,6 +2616,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -2619,7 +2704,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "5027fac77fa20a2f6f10ac3ea1375380339d75562d5599672ea0d080010bf813",
+        "checkpoint_sha256": "7fdcf584a1f5fd362348659d02548130b45f18f5382819a9a1ebe5e0ad499b2c",
         "selected": "4dmodernise",
         "final": "{\"primary\":\"4dmodernise\"}",
         "usage": {
@@ -2632,6 +2717,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -2719,7 +2805,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "fe8b87a64375923eb5175032c433c1e6a8a2d526840eb193a14e3f992d9d55dc",
+        "checkpoint_sha256": "ff628f5273e42c6baf848d648cba1cdec8c96140228ae542808bed9cd254a40d",
         "selected": "4dmodernise",
         "final": "{\"primary\":\"4dmodernise\"}",
         "usage": {
@@ -2732,6 +2818,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -2819,7 +2906,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "b647fc5956ebf512972ad342172a36cd000f3e7217d3cfebdf1d16eb85b0de1a",
+        "checkpoint_sha256": "cf02b77944d0169ea3d2d032f5051305c7ab951b0ff729d78912a0ea25a682f0",
         "selected": "4dcss",
         "final": "{\"primary\":\"4dcss\"}",
         "usage": {
@@ -2832,14 +2919,15 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
       "case": "fallback-css",
       "seed": 42,
       "expected": "canonical-router",
-      "selected": "canonical-router",
-      "final": "{\"primary\":\"canonical-router\"}",
+      "selected": null,
+      "final": "",
       "tool_events": [
         {
           "name": "read_card",
@@ -2864,7 +2952,7 @@
           "name": "retrieve",
           "arguments": "{\"lines\":15,\"path\":\"canonical/AGENTS.md\",\"section\":\"Stylesheets, dark mode, Liquid Glass / Fluent UI form themes (4dcss)\"}",
           "ok": false,
-          "error": "section must match exactly one heading; list headings first"
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n1: # 4D Development Agent Instructions\n3: ## Purpose\n20: ## 4D Source Artifacts\n35: ## 4D Tooling\n73: ## Skill Selection\n99: ### Cross-skill task routes\n125: ### Application challenges\n131: ### 4D artifacts and tooling\n153: ### 4D development topics\n172: ### UI polish\n181: ### Demo repositories\n197: ### Technote-localisation repositories only\n246: ## Validation\n267: ### .4dm source code validation and code intelligence\n294: ## Tool Usage\n\n[More available: use --start 16; total 20]\n"
         }
       ],
       "usage_per_request": [
@@ -2893,11 +2981,11 @@
           }
         },
         {
-          "completion_tokens": 15,
-          "prompt_tokens": 1610,
-          "total_tokens": 1625,
+          "completion_tokens": 256,
+          "prompt_tokens": 1848,
+          "total_tokens": 2104,
           "prompt_tokens_details": {
-            "cached_tokens": 887
+            "cached_tokens": 1680
           }
         }
       ],
@@ -2911,23 +2999,24 @@
         "tool_calls",
         "tool_calls",
         "tool_calls",
-        "tool_calls"
+        "length"
       ],
       "replay": {
-        "status": "pass",
-        "checkpoint_sha256": "4ce4937aaaf66e397181e88572bfa8d0b4e878637e1b67d020b1dbb9b798f0b9",
+        "status": "fail",
+        "checkpoint_sha256": "70ecacdeb589d17badbb981bda315faaa2a55e7b613269bdbe9fe694972022fc",
         "selected": "canonical-router",
         "final": "{\"primary\":\"canonical-router\"}",
         "usage": {
           "completion_tokens": 15,
-          "prompt_tokens": 1683,
-          "total_tokens": 1698,
+          "prompt_tokens": 1801,
+          "total_tokens": 1816,
           "prompt_tokens_details": {
-            "cached_tokens": 1624
+            "cached_tokens": 927
           }
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -2997,7 +3086,7 @@
           "prompt_tokens": 1665,
           "total_tokens": 1680,
           "prompt_tokens_details": {
-            "cached_tokens": 887
+            "cached_tokens": 1284
           }
         }
       ],
@@ -3015,7 +3104,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "2189f118f5f60c563eaaea5c9ffb6470b3baad018bdb7febdc13cdc8f4cb9c67",
+        "checkpoint_sha256": "48480f8901ae37c5e4313a28b3b1f44e46b445639bd6b4066c3f0e4365c922a1",
         "selected": "canonical-router",
         "final": "{\"primary\":\"canonical-router\"}",
         "usage": {
@@ -3028,6 +3117,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -3116,7 +3206,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "6599f37fa84ec2c869e0262d8406bb488c0b7ee33ed0b62ba11bce1a00d0777f",
+        "checkpoint_sha256": "80694c84de031c604590b2d8d6de45d26747b1860c8bc5af6d52c031a5066815",
         "selected": "4dcomponents",
         "final": "{\"primary\":\"4dcomponents\"}",
         "usage": {
@@ -3129,6 +3219,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -3160,13 +3251,12 @@
         {
           "name": "retrieve",
           "arguments": {
-            "lines": 15,
             "path": "canonical/skills/4dcomponents/SKILL.md",
             "section": "When and why"
           },
           "ok": true,
-          "output_bytes": 858,
-          "output_sha256": "e824cd9e7ac6a8b830d317227c0bb1fb82923cd332a07dd6dc8540b9dfc85633"
+          "output_bytes": 1212,
+          "output_sha256": "91ee2f9960d5cbba62af776f85d30d9002329a2d3b53ec2681a5d519aac9c2b3"
         }
       ],
       "usage_per_request": [
@@ -3187,17 +3277,17 @@
           }
         },
         {
-          "completion_tokens": 37,
+          "completion_tokens": 32,
           "prompt_tokens": 1347,
-          "total_tokens": 1384,
+          "total_tokens": 1379,
           "prompt_tokens_details": {
             "cached_tokens": 1308
           }
         },
         {
           "completion_tokens": 15,
-          "prompt_tokens": 1515,
-          "total_tokens": 1530,
+          "prompt_tokens": 1569,
+          "total_tokens": 1584,
           "prompt_tokens_details": {
             "cached_tokens": 888
           }
@@ -3217,19 +3307,20 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "0b15ea8fb936bdc0b13d90a9da7b19e96505a4d4804f2d90b9215db051184c33",
+        "checkpoint_sha256": "ed92a3cb2d8534ca9b456f1319f9d0b1571a03f8dc9aaf66a23b7c530077ff12",
         "selected": "4dcomponents",
         "final": "{\"primary\":\"4dcomponents\"}",
         "usage": {
           "completion_tokens": 15,
-          "prompt_tokens": 1588,
-          "total_tokens": 1603,
+          "prompt_tokens": 1642,
+          "total_tokens": 1657,
           "prompt_tokens_details": {
-            "cached_tokens": 1529
+            "cached_tokens": 1583
           }
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -3317,7 +3408,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "7df3b75fb809ccabb1be84fffb1c498794a8967268ce492e676449bdbc623872",
+        "checkpoint_sha256": "1e5cf62ab74b78b21f2e653af8e3709105fb966073e5ae822f8f9d9827b13104",
         "selected": "4dcomponents",
         "final": "{\"primary\":\"4dcomponents\"}",
         "usage": {
@@ -3330,6 +3421,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -3399,7 +3491,7 @@
           "prompt_tokens": 1663,
           "total_tokens": 1848,
           "prompt_tokens_details": {
-            "cached_tokens": 1658
+            "cached_tokens": 887
           }
         }
       ],
@@ -3417,7 +3509,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "246a95e4d039e8d00c03a650eb72835eec73aef6044ab24e4a34490a3542d3a6",
+        "checkpoint_sha256": "b036f56b26fdd35c2549d7b229361ebb7aecd195918db11797283aa0b980ad58",
         "selected": "4dplugin",
         "final": "{\"primary\":\"4dplugin\"}",
         "usage": {
@@ -3430,6 +3522,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -3517,7 +3610,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "17bec4a919e50fd174a3ef46c2f3c0f9c2c0b6e3e06d15adc337e08f29bea057",
+        "checkpoint_sha256": "10ae28cc580697496f76b1a31b301d244e7bb3b05315ff28fa458b85c83b7d63",
         "selected": "4dplugin",
         "final": "{\"primary\":\"4dplugin\"}",
         "usage": {
@@ -3530,6 +3623,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -3617,7 +3711,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "0132e7c357e489bd243bbe54f396cc6d78844102e533f796c62f0fa65e2c1c4a",
+        "checkpoint_sha256": "b85703a173cecdb16e4a81b743f1e654f0b48214e88cfd09560739fd7818659b",
         "selected": "4dplugin",
         "final": "{\"primary\":\"4dplugin\"}",
         "usage": {
@@ -3630,6 +3724,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -3700,7 +3795,7 @@
           "prompt_tokens": 1845,
           "total_tokens": 1860,
           "prompt_tokens_details": {
-            "cached_tokens": 1840
+            "cached_tokens": 887
           }
         }
       ],
@@ -3718,7 +3813,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "3bec79c94056623d3b1fadde13c84899e2ec963e0fde1a640d9c0eb3e23c1f55",
+        "checkpoint_sha256": "7efaff964690299c74cb7ae6a31fc60b421d3f0f4d0281a7aec07a2ff8838f1a",
         "selected": "4dmethods",
         "final": "{\"primary\":\"4dmethods\"}",
         "usage": {
@@ -3731,6 +3826,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -3819,7 +3915,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "90864d8e17ad12cb9118573bd2522c8e38872226abfb73cabfd811a3aa63667e",
+        "checkpoint_sha256": "82297ed453864164a1cbba37a9f31fe7dbc685d570cad15fa52bc45c00b2e8a8",
         "selected": "4dmethods",
         "final": "{\"primary\":\"4dmethods\"}",
         "usage": {
@@ -3832,6 +3928,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -3920,7 +4017,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "375356490bcde789f9120183fbe97cbecc5cc53403e9ab231691de545bec8145",
+        "checkpoint_sha256": "fe1aed4e02a25caa50ffaa87839a4ec77e68942a34c305cabd375984b7aa7035",
         "selected": "4dmethods",
         "final": "{\"primary\":\"4dmethods\"}",
         "usage": {
@@ -3933,6 +4030,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": true,
       "passed": true
     },
     {
@@ -4003,7 +4101,7 @@
           "prompt_tokens": 1757,
           "total_tokens": 1772,
           "prompt_tokens_details": {
-            "cached_tokens": 1752
+            "cached_tokens": 887
           }
         }
       ],
@@ -4021,7 +4119,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "550f7e3dc85bb934d19641e73cee117e1fb74325cd93709d7c6cdac98693942d",
+        "checkpoint_sha256": "017b70e51b9291a0ef247eaec0b6d7d64d0a3357098fe0f9573ea39bc865182b",
         "selected": "4dlang",
         "final": "{\"primary\":\"4dlang\"}",
         "usage": {
@@ -4034,6 +4132,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -4103,7 +4202,7 @@
           "prompt_tokens": 1920,
           "total_tokens": 1935,
           "prompt_tokens_details": {
-            "cached_tokens": 1915
+            "cached_tokens": 887
           }
         }
       ],
@@ -4121,7 +4220,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "45e62503043fa47807813db1944ba1bc9c2ca3494b5778c9b8600ef61ea5ee2e",
+        "checkpoint_sha256": "a3b2a47e6f7fcbb7e64ca030792a779fcbb3f4c4da7e20bca1806ed3b8010d46",
         "selected": "4dform",
         "final": "{\"primary\":\"4dform\"}",
         "usage": {
@@ -4134,6 +4233,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -4203,7 +4303,7 @@
           "prompt_tokens": 1706,
           "total_tokens": 1721,
           "prompt_tokens_details": {
-            "cached_tokens": 1701
+            "cached_tokens": 886
           }
         }
       ],
@@ -4221,7 +4321,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "3437324640f3064bb2b2ad34f819ef1942ace941f3a9743c6be6f0e40f398882",
+        "checkpoint_sha256": "8a40c8ff5746709027a2714780134886e57977ab6c63cd898fa9f6e830238d86",
         "selected": "4dproject",
         "final": "{\"primary\":\"4dproject\"}",
         "usage": {
@@ -4234,6 +4334,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -4322,7 +4423,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "1da5be9a65e12633321dc42c1df4ead46dff649029733077bfa1c4ea0095d1a2",
+        "checkpoint_sha256": "f18711279726ff2912871eb60bc1117a5029c05345a33d587aa7221058a32e21",
         "selected": "4dproject",
         "final": "{\"primary\":\"4dproject\"}",
         "usage": {
@@ -4335,6 +4436,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -4423,7 +4525,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "b45b7db0eaed520781ac3aa40379936240fc61db6de51a4325aa0d3b83742435",
+        "checkpoint_sha256": "1570c0a50fb90265f55d95a359ba89c21868a59c4cea4cb72733d4a257824dae",
         "selected": "4dproject",
         "final": "{\"primary\":\"4dproject\"}",
         "usage": {
@@ -4436,6 +4538,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     },
     {
@@ -4524,7 +4627,7 @@
       ],
       "replay": {
         "status": "pass",
-        "checkpoint_sha256": "97d90f310776b3198734aa9ac7b555b82930ce0f33cb7ce145ee34ac0c141a85",
+        "checkpoint_sha256": "10d356e3ec7929fc9c578d74e49286485260433dd57e1f0cb9e8bd5d2ee81319",
         "selected": "4dproject",
         "final": "{\"primary\":\"4dproject\"}",
         "usage": {
@@ -4537,6 +4640,7 @@
         },
         "system_fingerprint": "b12977-1579b0254"
       },
+      "recovered_pass": false,
       "passed": false
     }
   ]

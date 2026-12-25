@@ -64,11 +64,11 @@ or a complete prompt.
 ## Local tool-use experiment
 
 The generated router at source commit
-`7db183fbf2d2e0c84d6a5ffc8a81ffd51eb4199e` hashes to
+`df5d3de2a17a9fd1baaf3f47dadd008c29248ebd` hashes to
 `69fc30effc2d9667727331b1f84bd1e4f71a28346b8d4bf60a47c929aef1402e`
 and measured **752 tokens** using the same GGUF tokenizer and settings above.
 The SHA-256 of its manifest is
-`e5461e0c1c6b52a0f126eb41434dc8232e49c930517fecf0aeee7b056deba590`.
+`9762aba04e9462e0f3dc1c5645a90eb4c04e735b0ff8857f94c7313ddd1e95f7`.
 
 The loopback-only harness exercises 15 routing fixtures with seeds 41, 42,
 and 43 against that GGUF using `llama-server` 1.1.1 build 12977, commit
@@ -78,17 +78,20 @@ capped at 8192 bytes. A pass requires the correct owner or fallback, a
 successful card read, a heading listing and a section read from the same
 appropriate canonical file, and a successful follow-up replay.
 
-| Mode | Full passes | Correct final owner/fallback | Replay agrees with prior answer |
-|---|---:|---:|---:|
-| Voluntary tool choice | 0/45 | 36/45 | 39/45 |
-| Host-directed tool choice | 35/45 | 39/45 | 45/45 |
+| Mode | Strict passes | Passes after recovery | Correct final owner/fallback | Replay agrees with prior answer |
+|---|---:|---:|---:|---:|
+| Voluntary tool choice | 0/45 | 0/45 | 36/45 | 39/45 |
+| Host-directed tool choice | 35/45 | 38/45 | 38/45 | 44/45 |
 
-In voluntary mode the model used no tools in any run. In host-directed mode
-four runs failed section retrieval and six selected an incorrect owner for
-localization or settings. Host-directed means the harness requests a specific
-tool per phase and rejects unexpected calls; it does not prove that the server
-always honors `tool_choice`. The longest initial conversation request was
-1,989 prompt tokens and the longest replay request was 2,062, as reported by
+In voluntary mode the model used no tools in any run. In host-directed mode,
+four runs initially failed section retrieval; three recovered after receiving
+candidate headings, while one did not finish. Six selected an incorrect owner
+for localization or settings. Strict passes exclude any tool error even if a
+later retry succeeds; recovery is bounded to eight model turns. Host-directed
+means the harness requests a specific tool per phase and rejects unexpected
+calls; it does not prove that the server always honors `tool_choice`. The
+longest initial conversation request was 2,010 prompt tokens and the longest
+replay request was 2,083, as reported by
 the server with its actual chat template and tool schemas; output tokens are
 recorded separately. These are maximum individual request sizes, not sums of
 successive requests, and are not a full application-task context budget.
@@ -104,9 +107,9 @@ model and task evaluation before reliability can be claimed.
 
 Per-run evidence is preserved as
 [`small-model-auto.json`](evidence/small-model-auto.json) (SHA-256
-`a4826cdae5c4104b517b16d645b49214b7a1edb170b89f851619f1f04b4202e9`)
+`b11891fa2c23c19c952c405826c49962d4f58adfb0d3fd76fc23c8ba67dd003d`)
 and [`small-model-enforced.json`](evidence/small-model-enforced.json)
-(SHA-256 `26b0107ce760136154cb12d447e10d30df21076b50331bf35437c97a7043859b`).
+(SHA-256 `4230b17460b90a8d1a64d66081aa991bb8134e7bdfa1a6ee6d9412670402a1f3`).
 The reports identify the source, fixture, harness, manifest, model and router
 hashes, each tool event, request token usage and result. The harness verifies
 the local model hash and checks the server's self-reported model path and
