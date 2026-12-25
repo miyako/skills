@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 116 (1,592,535 bytes).
+Skills: 49. Skill reference files: 116 (1,592,608 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ Skills: 49. Skill reference files: 116 (1,592,535 bytes).
 | [4dcomponents](../4d-skills/skills/4dcomponents/SKILL.md) | project and artifact management | 4,249 | 90 | 536 | 0 | 0 |
 | [4dconversion](../4d-skills/skills/4dconversion/SKILL.md) | project and artifact management | 16,557 | 239 | 2,180 | 5 | 32,061 |
 | [4dcss](../4d-skills/skills/4dcss/SKILL.md) | forms and UI | 9,704 | 194 | 1,345 | 2 | 31,327 |
-| [4ddbf](../4d-skills/skills/4ddbf/SKILL.md) | tooling and development | 12,751 | 261 | 1,842 | 1 | 7,290 |
+| [4ddbf](../4d-skills/skills/4ddbf/SKILL.md) | tooling and development | 12,751 | 261 | 1,842 | 1 | 7,363 |
 | [4dembeddings](../4d-skills/skills/4dembeddings/SKILL.md) | tooling and development | 7,410 | 147 | 1,057 | 0 | 0 |
 | [4denablebutton](../4d-skills/skills/4denablebutton/SKILL.md) | tooling and development | 4,945 | 97 | 648 | 0 | 0 |
 | [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 20,264 | 365 | 2,940 | 1 | 7,900 |

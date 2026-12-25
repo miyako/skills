@@ -30,7 +30,7 @@ and affected save paths on isolated copies.
 | `P` | Picture | blob | Picture (`12`) after checking the bytes are a supported image format |
 | `W` | Blob | blob | BLOB (`18`) |
 | `Q` | Varbinary | blob | BLOB (`18`) |
-| `@`, `O`, `+` | dBase 7 Timestamp / Double / Autoincrement | raw bytes / number / number | Date+Time / Real / Longint auto-sequence |
+| `@`, `O`, `+` | dBase 7 Timestamp / Double / Autoincrement | raw bytes / number / number | Decode and verify Timestamp bytes before Date+Time conversion; assess Real / Longint auto-sequence for the others |
 
 Notes:
 
