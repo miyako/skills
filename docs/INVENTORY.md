@@ -51,7 +51,7 @@ Skills: 49. Skill reference files: 109 (1,570,008 bytes).
 | [demo-presentation](../4d-skills/skills/demo-presentation/SKILL.md) | demonstrations | 4,261 | 91 | 693 | 0 | 0 |
 | [demo-sample-data](../4d-skills/skills/demo-sample-data/SKILL.md) | demonstrations | 5,011 | 121 | 712 | 0 | 0 |
 | [demo-shareable-repo](../4d-skills/skills/demo-shareable-repo/SKILL.md) | demonstrations | 8,758 | 145 | 1,271 | 4 | 12,046 |
-| [demo-vector-search](../4d-skills/skills/demo-vector-search/SKILL.md) | demonstrations | 3,498 | 86 | 556 | 0 | 0 |
+| [demo-vector-search](../4d-skills/skills/demo-vector-search/SKILL.md) | demonstrations | 3,766 | 90 | 590 | 0 | 0 |
 | [polish-ui-pass](../4d-skills/skills/polish-ui-pass/SKILL.md) | forms and UI | 5,997 | 97 | 918 | 0 | 0 |
 | [technote-apply-glossary](../4d-skills/skills/technote-apply-glossary/SKILL.md) | technical-note localisation | 2,137 | 39 | 330 | 0 | 0 |
 | [technote-localise-4d-project](../4d-skills/skills/technote-localise-4d-project/SKILL.md) | technical-note localisation | 3,830 | 81 | 560 | 0 | 0 |

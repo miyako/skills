@@ -23,8 +23,9 @@ description: >
 ## Data
 
 * Generate a realistic corpus (tickets, FAQs, products) at the scale the
-  point needs: 100k rows made the index ≈ 18× faster than a scan; at 1k
-  rows there is nothing to see.
+  point needs. In one observation, 100k rows made the index ≈ 18× faster
+  than a scan and 1k rows did not demonstrate the difference; measure the
+  target data and environment rather than assuming either result.
 * Keep a plain `Vector` and an `IndexedVector` field with identical
   values, so the same query can run both ways.
 * Check the catalog: the indexed field must carry a vector index
@@ -65,9 +66,12 @@ scan ≈ 4 s when most rows match).
 
 ## Sanity Check
 
-When results look wrong, separate "index wrong" from "embeddings wrong"
-with the brute-force comparison in [`4dorda` queries](../4dorda/references/queries.md).
-Identical order = the index is fine; look at the model (`4dembeddings`).
+When results look wrong, compare with the brute-force method in
+[`4dorda` queries](../4dorda/references/queries.md) using the same corpus
+and threshold. Matching results are evidence for those queries, not proof
+that the index or model is correct. Investigate differences, ties,
+precision, filtering and index behavior; assess the model separately
+(`4dembeddings`).
 
 ## Present
 
@@ -83,4 +87,4 @@ Identical order = the index is fine; look at the model (`4dembeddings`).
 - [ ] Embedding model passed the `4dembeddings` acceptance test
 - [ ] Indexed field has a real vector index on a live table
 - [ ] Threshold calibrated on the shipped data; values in README
-- [ ] Indexed and scan return the same hits; both timings shown
+- [ ] Indexed and scan results compared and any differences explained; both timings shown

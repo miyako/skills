@@ -32,6 +32,13 @@ Some cross-links have been reviewed in context:
 * `4dform` delegates opening and sequencing windows to `4dstartup`, which
   directs form JSON, object methods and events back to `4dform`. Load the
   additional owner when the task crosses that boundary, not for every form.
+* `demo-vector-search` delegates vector query syntax and brute-force
+  comparison to `4dorda`; the ORDA reference points to the demo for
+  workload-specific threshold calibration. Neither handoff is a mandatory
+  loop for unrelated queries.
+* `demo-localise` owns the end-to-end demo workflow, while `4dlocalise` owns
+  implementation details. The latter's browser reference points back for
+  the demo-specific language-source decision.
 
 The conversion routes now form part of a 25-skill mutually reachable group
 in the lexical graph, which has not been semantically audited as a whole.

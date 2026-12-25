@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4126744,
-    "tracked_markdown_bytes": 1992788,
+    "tracked_bytes": 4128608,
+    "tracked_markdown_bytes": 1993615,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2163,10 +2163,10 @@
       "group": "demonstrations",
       "purpose": "Build and present a 4D vector-search demo: realistic corpus scale, a real vector index (not a B-tree on a vector field), headless data build in batches, per-model threshold calibration on the real corpus, timing indexed vs full-scan queries side by side, a brute-force sanity check, and README numbers. Use when creating, fixing or presenting a demo of 4D.Vector fields, vector indexes or semantic search.",
       "description": "Build and present a 4D vector-search demo: realistic corpus scale, a real vector index (not a B-tree on a vector field), headless data build in batches, per-model threshold calibration on the real corpus, timing indexed vs full-scan queries side by side, a brute-force sanity check, and README numbers. Use when creating, fixing or presenting a demo of 4D.Vector fields, vector indexes or semantic search.",
-      "bytes": 3498,
-      "lines": 86,
-      "words": 556,
-      "sha256": "4e245839f33ac10b82fe1a7c91e1209df64a2380e588c3d4afe890d0f7235c83",
+      "bytes": 3766,
+      "lines": 90,
+      "words": 590,
+      "sha256": "816fe11c7733d521db62fa561edf2831c663e26c96b68e25797a22138916d6f8",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -2635,10 +2635,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "ee4f5a880581072bf08e8a983c91fb02c2a72ecb",
+      "index_object": "6969808582e9e98b19d52e05fe802c49ba962980",
       "kind": "file",
-      "bytes": 31124,
-      "sha256": "3a4fb0d35cdc34f35e0394beea894848331b54f9f6a127d5995649be367754c4",
+      "bytes": 31478,
+      "sha256": "3400e5140517b386f2adbb0b4db5d2be088c790ca9188d232d62344df47f3278",
       "executable": false
     },
     {
@@ -4660,10 +4660,10 @@
     {
       "path": "4d-skills/skills/demo-vector-search/SKILL.md",
       "index_mode": "100644",
-      "index_object": "27ee33f6e084ac82c47dd6e92aacd50484c7351c",
+      "index_object": "fdbc484af4bf0cf10010307f8462b5e7ec7fec5d",
       "kind": "file",
-      "bytes": 3498,
-      "sha256": "4e245839f33ac10b82fe1a7c91e1209df64a2380e588c3d4afe890d0f7235c83",
+      "bytes": 3766,
+      "sha256": "816fe11c7733d521db62fa561edf2831c663e26c96b68e25797a22138916d6f8",
       "executable": false
     },
     {
@@ -4876,10 +4876,10 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "index_mode": "100644",
-      "index_object": "543f001a12e139b022c80cff33d172051d50a0c4",
+      "index_object": "e5fb4c61fbb07ddb2743e5cd4da84a5014ee324f",
       "kind": "file",
-      "bytes": 5273,
-      "sha256": "b898e11a36fab62fcef58ef9302aeafb033dd4e66c3a24d9dfc950f44b59a789",
+      "bytes": 5710,
+      "sha256": "5146b3a9b486a1dc1c75c945a1e09f1e23257f5c60dc3aeb62e12f7decab8f4f",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "71fd9ca64fb128ebbaa9205309670113cc830f97",
+      "index_object": "7dedd5d68dfacdc6ad0be1c3f22f3fe70159284b",
       "kind": "file",
-      "bytes": 33183,
-      "sha256": "fbd3af338726c0befa23682ac178966ab4df06a57a37bed3e7b412e429eb2b83",
+      "bytes": 33305,
+      "sha256": "cfdd24a5247696de9992fc888c341382f65d86ecae75eb1631922d0edf787665",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "da8b6612068e999deb8fab5d1e46315a7bf7bab3",
+      "index_object": "07a1b8282618f3bff1852813b8ff4ecc3e9ed371",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "794609e735c8edd16bc85dd5a45f8c115ea6d9bf278d15dce601866673f2a62d",
+      "sha256": "64eacaed314a5bf8ab2e800c47d9f4c238f41c4fa5cd68e2b94073a5f15885e1",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "5c739d210693f9014832d215c7ced0a4ab3b6803",
+      "index_object": "6fc01407ba6a5f6b9be04698c2ef2e8ff564a21a",
       "kind": "file",
-      "bytes": 106932,
-      "sha256": "ce0f6a6bccb9ff96f3b16ee0e45ac9d5dd9b07bb2c96b287c34cd18e7e69c979",
+      "bytes": 107615,
+      "sha256": "d0d97164dbd7509c48c1a451044a475ebad747400bf5d609cd1dedfa43d74eb9",
       "executable": false
     },
     {

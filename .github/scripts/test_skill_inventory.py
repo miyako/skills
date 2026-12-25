@@ -163,6 +163,12 @@ class InventoryTests(unittest.TestCase):
             self.assertNotIn("the reverse also works", text)
             self.assertIn("older build may be unable to open the project", text)
 
+    def test_vector_demo_does_not_treat_one_match_as_index_proof(self):
+        skill = (inventory_module.SKILLS / "demo-vector-search" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("not proof", skill)
+        self.assertIn("Investigate differences, ties", skill)
+        self.assertNotIn("Identical order = the index is fine", skill)
+
     @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
     def test_glossary_search_treats_term_as_literal(self):
         skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")
