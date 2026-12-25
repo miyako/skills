@@ -18,13 +18,13 @@ Skills: 49. Skill reference files: 109 (1,570,132 bytes).
 | [4dcomponents](../4d-skills/skills/4dcomponents/SKILL.md) | project and artifact management | 4,249 | 90 | 536 | 0 | 0 |
 | [4dconversion](../4d-skills/skills/4dconversion/SKILL.md) | project and artifact management | 16,557 | 239 | 2,180 | 5 | 32,061 |
 | [4dcss](../4d-skills/skills/4dcss/SKILL.md) | forms and UI | 9,704 | 194 | 1,345 | 2 | 31,327 |
-| [4ddbf](../4d-skills/skills/4ddbf/SKILL.md) | tooling and development | 12,186 | 253 | 1,771 | 1 | 7,060 |
+| [4ddbf](../4d-skills/skills/4ddbf/SKILL.md) | tooling and development | 12,227 | 254 | 1,774 | 1 | 7,060 |
 | [4dembeddings](../4d-skills/skills/4dembeddings/SKILL.md) | tooling and development | 6,920 | 138 | 987 | 0 | 0 |
 | [4denablebutton](../4d-skills/skills/4denablebutton/SKILL.md) | tooling and development | 4,945 | 97 | 648 | 0 | 0 |
 | [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 19,532 | 355 | 2,843 | 1 | 7,900 |
 | [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 22,281 | 470 | 3,066 | 38 | 466,137 |
-| [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,478 | 280 | 2,129 | 1 | 6,973 |
-| [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 10,351 | 217 | 1,473 | 1 | 5,354 |
+| [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,519 | 281 | 2,132 | 1 | 6,973 |
+| [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 10,369 | 218 | 1,475 | 1 | 5,354 |
 | [4dlang](../4d-skills/skills/4dlang/SKILL.md) | language and database development | 15,557 | 313 | 2,067 | 2 | 107,921 |
 | [4dlocalise](../4d-skills/skills/4dlocalise/SKILL.md) | tooling and development | 24,000 | 472 | 3,343 | 6 | 16,254 |
 | [4dlsp](../4d-skills/skills/4dlsp/SKILL.md) | tooling and development | 37,699 | 813 | 5,239 | 2 | 7,793 |
@@ -33,15 +33,15 @@ Skills: 49. Skill reference files: 109 (1,570,132 bytes).
 | [4dmissingpicture](../4d-skills/skills/4dmissingpicture/SKILL.md) | tooling and development | 5,805 | 101 | 800 | 0 | 0 |
 | [4dmodernise](../4d-skills/skills/4dmodernise/SKILL.md) | language and database development | 2,544 | 58 | 358 | 2 | 26,218 |
 | [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 20,834 | 404 | 2,901 | 1 | 9,014 |
-| [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,510 | 276 | 2,187 | 1 | 6,656 |
+| [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,551 | 277 | 2,190 | 1 | 6,656 |
 | [4dplugin](../4d-skills/skills/4dplugin/SKILL.md) | plugin development | 9,240 | 155 | 1,246 | 0 | 0 |
 | [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 17,104 | 353 | 2,474 | 5 | 37,303 |
 | [4dscrollablearea](../4d-skills/skills/4dscrollablearea/SKILL.md) | tooling and development | 4,795 | 94 | 639 | 0 | 0 |
 | [4dsettings](../4d-skills/skills/4dsettings/SKILL.md) | project and artifact management | 1,161 | 42 | 172 | 0 | 0 |
-| [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 18,131 | 343 | 2,599 | 1 | 8,529 |
+| [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 18,212 | 344 | 2,610 | 1 | 8,529 |
 | [4dstartup](../4d-skills/skills/4dstartup/SKILL.md) | forms and UI | 3,831 | 101 | 570 | 0 | 0 |
 | [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 24,477 | 531 | 2,998 | 3 | 15,145 |
-| [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,638 | 262 | 1,830 | 1 | 7,714 |
+| [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,679 | 263 | 1,833 | 1 | 7,714 |
 | [create-new-application-from-brief](../4d-skills/skills/create-new-application-from-brief/SKILL.md) | application challenges | 7,082 | 110 | 928 | 9 | 55,528 |
 | [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 4,950 | 118 | 764 | 0 | 0 |
 | [demo-feature-comparison](../4d-skills/skills/demo-feature-comparison/SKILL.md) | demonstrations | 5,214 | 103 | 800 | 0 | 0 |

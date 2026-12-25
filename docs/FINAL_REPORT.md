@@ -309,6 +309,8 @@ Live SQLite and Paradox sources require consistent snapshots rather than an
 assumption that independently copying active files is safe.
 The Jet guide now explicitly treats exports as potentially incomplete or
 lossy, protects original dates, and warns about command-line password exposure.
+All six reader guides now align with the FileMaker rule for approved synthetic
+demo-date shifts in a separate derived dataset.
 
 The tool-provisioning entry point links to preserved per-tool details and
 historical recipes instead of embedding them. It now consistently identifies

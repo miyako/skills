@@ -242,8 +242,9 @@ When porting a Clarion application to 4D:
    selections, not line by line.
 5. Verify: compare row counts and spot-check values per table against
    the port's seeded data, and BLOB checksums against the manifest.
-6. Check the dump's dates against the port's "today-relative" screens
-   and shift seeded dates by one offset where needed, as in `4dfmp12`.
+6. Check dates against "today-relative" screens. Shift only an approved
+   synthetic demo dataset in a separate derived copy, preserving the original
+   extraction, as in `4dfmp12`.
 
 ## Limitations
 

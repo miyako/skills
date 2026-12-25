@@ -193,8 +193,9 @@ When porting an Access application to 4D:
    both schema (types, free text vs. fixed value sets via RowSource
    combos) and content.
 6. Check the dump's dates against the port's "today-relative" screens. If
-   the owner approves shifting sample dates, apply one documented offset
-   to an isolated copy as in `4dfmp12`; retain the original extraction.
+   the owner approves shifting synthetic demo dates, apply one documented
+   offset to a separate derived copy as in `4dfmp12`; retain the original
+   extraction.
 
 ## Limitations
 

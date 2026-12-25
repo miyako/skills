@@ -321,8 +321,9 @@ When porting an application built on SQLite to 4D:
    `json_extract`, `group_concat`, `ifnull`, `||`) and `LIKE` /
    `COLLATE NOCASE` semantics need explicit equivalents.
 6. Verify: compare row counts and spot-check values per table against the
-   port's seeded data; shift seeded dates for "today-relative" screens
-   where needed, as in `4dfmp12`.
+   port's seeded data. For "today-relative" screens, shift only an approved
+   synthetic demo dataset in a separate derived copy, preserving the original
+   extraction, as in `4dfmp12`.
 
 ## Limitations
 
