@@ -328,10 +328,13 @@ references and obtain approval for a coordinated migration.
 
 Keep one table of strings and generate the paired files instead of
 editing languages × files XML by hand. In one demo, 12 files stayed in
-sync through five rounds of string changes:
+sync through five rounds of string changes. From the consumer repository
+root, set `SKILLSET` to the actual skillset root and choose a new output
+directory:
 
 ```sh
-python3 skills/4dlocalise/scripts/xliff_pair.py strings.json Resources/
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dlocalise/scripts/xliff_pair.py" strings.json Resources-staged/
 ```
 
 `strings.json` holds `"_languages": ["en", "ja"]` (first = source) and one
@@ -368,7 +371,8 @@ That observation is not a guarantee for other files. Prove it per file
 before a scripted edit (`4dform`, "Modification"):
 
 ```sh
-python3 skills/4dlocalise/scripts/localise_form_json.py mapping.json Project/Sources/Forms/*/form.4DForm --dry-run
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dlocalise/scripts/localise_form_json.py" mapping.json Project/Sources/Forms/*/form.4DForm --dry-run
 ```
 
 `mapping.json` maps exact literals to IDs. The script skips any file that
@@ -378,11 +382,13 @@ the literals it did not map. A skipped form makes the command fail without
 writing any forms. Dry run is the default. Review the matches and unmatched
 values, obtain approval, and preserve verified independent backups outside
 disposable worktrees. Retain the printed SHA-256 values and, for one form,
-apply the reviewed inputs with:
+set `MAPPING_SHA256` and `FORM_SHA256` to the approved values and apply
+the reviewed inputs with:
 
 ```sh
-python3 skills/4dlocalise/scripts/localise_form_json.py mapping.json path/to/form.4DForm \
-  --apply --expect-mapping-sha256 <mapping-sha256> --expect-sha256 <form-sha256>
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/4dlocalise/scripts/localise_form_json.py" mapping.json path/to/form.4DForm \
+  --apply --expect-mapping-sha256 "$MAPPING_SHA256" --expect-sha256 "$FORM_SHA256"
 ```
 
 For multiple forms, repeat `--expect-sha256` in the same order as the form
@@ -406,7 +412,8 @@ reference shape and safe conversion checks.
   apparently unused IDs, including dynamically constructed references:
 
   ```sh
-  python3 skills/4dlocalise/scripts/xliff_check.py .
+  SKILLSET=".agents"
+  python3 "$SKILLSET/skills/4dlocalise/scripts/xliff_check.py" .
   ```
 
   It reports `MISSING` and `PARTIAL` IDs (exit 1) and `UNUSED` ones.

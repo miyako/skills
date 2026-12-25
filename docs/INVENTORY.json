@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 393,
-    "tracked_bytes": 4263654,
-    "tracked_markdown_bytes": 2035172,
+    "tracked_bytes": 4268531,
+    "tracked_markdown_bytes": 2036446,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -224,8 +224,8 @@
         },
         {
           "path": "4d-skills/skills/4dcli/references/startup-method-patterns.md",
-          "bytes": 10849,
-          "sha256": "a5a5e75771de1cec1185173cc324463251e03d3e5aa4e19dab22429684efed01"
+          "bytes": 11108,
+          "sha256": "21f48296419c7b4d398bf609571baffda934de5e7669b99c8ae2524e8297b06e"
         },
         {
           "path": "4d-skills/skills/4dcli/references/synthetic-clicks.md",
@@ -624,10 +624,10 @@
       "group": "tooling and development",
       "purpose": "Local text embeddings for 4D vector search: running a GGUF model with the llama-cpp component and calling it through 4D AI Kit (no API key, no AIProviders.json), downloading models from Hugging Face, model prefixes, server lifecycle in GUI and headless runs, and the acceptance test every embedding model must pass before data is built (GGUF tokenizer metadata, <unk> pieces from /tokenize, precision@10 on the real corpus). Use when choosing, adding or debugging an embedding model.",
       "description": "Local text embeddings for 4D vector search: running a GGUF model with the llama-cpp component and calling it through 4D AI Kit (no API key, no AIProviders.json), downloading models from Hugging Face, model prefixes, server lifecycle in GUI and headless runs, and the acceptance test every embedding model must pass before data is built (GGUF tokenizer metadata, <unk> pieces from /tokenize, precision@10 on the real corpus). Use when choosing, adding or debugging an embedding model.",
-      "bytes": 7238,
-      "lines": 142,
-      "words": 1035,
-      "sha256": "1a24e8adda513ec4e40cb88f7f0dfe8840069d0131d078e9441fb3e87d052872",
+      "bytes": 7410,
+      "lines": 147,
+      "words": 1057,
+      "sha256": "015084661357c02624ed0fa47be050a3271fdfc6ede2880289fa3fd0d58f309d",
       "tokens": null,
       "references": [],
       "resources": [
@@ -776,8 +776,8 @@
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/button.md",
-          "bytes": 27312,
-          "sha256": "c8a0151c2a2b530bd7e7a76e4fef15b172d220e73120bbe513e8511b9cbb48f7"
+          "bytes": 27411,
+          "sha256": "04309a6aa40783450610397e0075050660817e237fda1636008349c19ef440e3"
         },
         {
           "path": "4d-skills/skills/4dform/references/objects/checkbox.md",
@@ -1153,10 +1153,10 @@
       "group": "tooling and development",
       "purpose": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
       "description": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
-      "bytes": 25124,
-      "lines": 487,
-      "words": 3484,
-      "sha256": "32986526222b67ef164649f2143e99f618852fd74f4cf322f9abaae462002472",
+      "bytes": 25438,
+      "lines": 494,
+      "words": 3515,
+      "sha256": "98da735302ef6ab0489497b2984bcacc3f1861fcd25807246b20c45913eb2314",
       "tokens": null,
       "references": [
         {
@@ -1931,8 +1931,8 @@
         },
         {
           "path": "4d-skills/skills/create-new-application-from-brief/references/validation-harness.md",
-          "bytes": 3615,
-          "sha256": "bee78dca676a36a692919793faa2f3455165c6926844736185dcf98efb8f875e"
+          "bytes": 3733,
+          "sha256": "5681536b7cd7027261ad88a7699322112c2a127a6178a9c676f1eee368342c32"
         },
         {
           "path": "4d-skills/skills/create-new-application-from-brief/references/worked-example.md",
@@ -2600,10 +2600,10 @@
     {
       "path": ".github/scripts/test_form_validation_helpers.py",
       "index_mode": "100644",
-      "index_object": "605f1e507439038c2011e517836ecbcc1aa446a2",
+      "index_object": "ad8970ad59ef1ef50f7d823d3ec0791986fedbf0",
       "kind": "file",
-      "bytes": 3448,
-      "sha256": "3e8d3c9db57ddd25fcae05af9ee5119324a1ca80a89f38a75df690cd095b1438",
+      "bytes": 5227,
+      "sha256": "1d12c35e92d51a338acde054383547a035d3f273395404a92240f47ee31a4d39",
       "executable": false
     },
     {
@@ -3302,10 +3302,10 @@
     {
       "path": "4d-skills/skills/4dcli/references/startup-method-patterns.md",
       "index_mode": "100644",
-      "index_object": "b06b5d9d0de8b6be99f942f87040cd9bfb9d903a",
+      "index_object": "356a280ca566f3255616dbc12ea4f6c17c87bab4",
       "kind": "file",
-      "bytes": 10849,
-      "sha256": "a5a5e75771de1cec1185173cc324463251e03d3e5aa4e19dab22429684efed01",
+      "bytes": 11108,
+      "sha256": "21f48296419c7b4d398bf609571baffda934de5e7669b99c8ae2524e8297b06e",
       "executable": false
     },
     {
@@ -3572,10 +3572,10 @@
     {
       "path": "4d-skills/skills/4dembeddings/SKILL.md",
       "index_mode": "100644",
-      "index_object": "8bf06c8aca730eccc89172b73fb4d0d241e93a5e",
+      "index_object": "42d362b7aa121273b3d350b5358b29cd76a7ec9c",
       "kind": "file",
-      "bytes": 7238,
-      "sha256": "1a24e8adda513ec4e40cb88f7f0dfe8840069d0131d078e9441fb3e87d052872",
+      "bytes": 7410,
+      "sha256": "015084661357c02624ed0fa47be050a3271fdfc6ede2880289fa3fd0d58f309d",
       "executable": false
     },
     {
@@ -3707,10 +3707,10 @@
     {
       "path": "4d-skills/skills/4dform/references/objects/button.md",
       "index_mode": "100644",
-      "index_object": "1a6a66fb5b6fa39003cdbab0328231dccaf20427",
+      "index_object": "f19cbdfeb05535884e9827d3de80d55f13bec697",
       "kind": "file",
-      "bytes": 27312,
-      "sha256": "c8a0151c2a2b530bd7e7a76e4fef15b172d220e73120bbe513e8511b9cbb48f7",
+      "bytes": 27411,
+      "sha256": "04309a6aa40783450610397e0075050660817e237fda1636008349c19ef440e3",
       "executable": false
     },
     {
@@ -4112,10 +4112,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "9162f328b6167c9d27550d21dd8d7262bc05e634",
+      "index_object": "13c896b355eb820b81e90e792b3ac51d367f2df3",
       "kind": "file",
-      "bytes": 25124,
-      "sha256": "32986526222b67ef164649f2143e99f618852fd74f4cf322f9abaae462002472",
+      "bytes": 25438,
+      "sha256": "98da735302ef6ab0489497b2984bcacc3f1861fcd25807246b20c45913eb2314",
       "executable": false
     },
     {
@@ -4661,10 +4661,10 @@
     {
       "path": "4d-skills/skills/create-new-application-from-brief/references/validation-harness.md",
       "index_mode": "100644",
-      "index_object": "1151a90d29070ef4bdbdd44dc904b40aa0e3bd7d",
+      "index_object": "8062b74484c48e7811375631a9f00f4701945185",
       "kind": "file",
-      "bytes": 3615,
-      "sha256": "bee78dca676a36a692919793faa2f3455165c6926844736185dcf98efb8f875e",
+      "bytes": 3733,
+      "sha256": "5681536b7cd7027261ad88a7699322112c2a127a6178a9c676f1eee368342c32",
       "executable": false
     },
     {
@@ -5048,10 +5048,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9dbef6cba1b403ce48f9fd6cfc5f347d99ea483b",
+      "index_object": "69e52393121cc6b6dc2bbac88a2e5edf80f29a67",
       "kind": "file",
-      "bytes": 48506,
-      "sha256": "e4c23fd4ecdc67a30e39c8e36f381108a1839f907c78fc523ac43ac4f92c3f49",
+      "bytes": 48818,
+      "sha256": "994031b144321351be2d39fb70e3af046696f3337a2e2535d611430f8e80fc6f",
       "executable": false
     },
     {
@@ -5062,10 +5062,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "0622cda1be84027a30fd9b6d950a8f40771747ed",
+      "index_object": "1a18ffb6defe14d5d58d2cca19fc694552ff588b",
       "kind": "file",
       "bytes": 6409,
-      "sha256": "026159b9eaff406a509bcdbc2ecc4ce9adc8ea3d33a12c3cbfaf0bcb2aec8139",
+      "sha256": "67b057f87fb733625545a82f60fa4c699a0ee52ae960c54ab549cef2c039a1d8",
       "executable": false
     },
     {
@@ -5080,19 +5080,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "f8e69d2f36565225b930ca47cc131aa2f0877a1f",
+      "index_object": "aba808c598489a5c2358bc9eeae731bf3ac99e6b",
       "kind": "file",
       "bytes": 4340,
-      "sha256": "a775ac9ff81a8444f62449ec0847d3c17e6bad3679a7f8d5e5bee89af5f150af",
+      "sha256": "a895e365a6ebe7716d0fa28c2f4999d2501bf81536a163c0f3f26fa9b7752da3",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "a146e3ee57391cd5fd406ec06b8b4accda63e133",
+      "index_object": "6d0a37c09cd875843d20bb1db1c56069b7114310",
       "kind": "file",
-      "bytes": 181777,
-      "sha256": "ef72b870999ff85626f5a292a756674db75416f25c5c41d43d15506b9622e6eb",
+      "bytes": 183601,
+      "sha256": "8d044d3f833a796f09cf63568cc31fbc0c88de0118e4c2e3374016ebb8408502",
       "executable": false
     },
     {

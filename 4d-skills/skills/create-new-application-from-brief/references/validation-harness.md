@@ -56,10 +56,14 @@ Do not put passwords, tokens or other secret values in the spec or in a command 
 ## Run it
 
 ```sh
-python3 skills/create-new-application-from-brief/scripts/validation_harness.py \
+SKILLSET=".agents"
+python3 "$SKILLSET/skills/create-new-application-from-brief/scripts/validation_harness.py" \
   --spec validation.json \
   --out validation
 ```
+
+Run from the consumer repository root and set `SKILLSET` to the actual
+skillset root.
 
 By default the harness stops at the first failed gate. Use `--keep-going` when a complete failure report is more useful. A gate passes only when its exit code matches and its required output pattern is present.
 

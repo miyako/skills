@@ -238,8 +238,11 @@ appearance is in `skills/4dform/references/screenshot-rendering.md`: a
 dialog can look blank or a title missing. For review and README images,
 prefer the real-window capture ([shared desktop](shared-desktop.md)), which has
 an opaque background. When a `FORM SCREENSHOT` PNG is all you have,
-composite it before reviewing (Pillow):
-`python3 skills/4dcli/scripts/flatten_screenshot.py dark out.png`
+composite a review copy before reviewing (Pillow). The helper rewrites its
+input in place: preserve the original and first create a separate copy at a
+new path. From the consumer repository root, set `SKILLSET` to the actual
+skillset root and `REVIEW_COPY` to that copy, then run
+`python3 "$SKILLSET/skills/4dcli/scripts/flatten_screenshot.py" dark "$REVIEW_COPY"`
 (`dark` = `#1E1E1E`, `light` = `#F6F6F6`). Do not add a form `colorScheme`
 just for captures: it changes the deliverable (pinning one is a
 deliberate design decision, `demo-presentation`, "Appearance").

@@ -73,6 +73,38 @@ class FormValidationHelpersTest(unittest.TestCase):
                                         capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
+    @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
+    def test_other_documented_helper_paths_resolve_from_consumer_root(self):
+        (self.root / ".agents").symlink_to(ROOT / "4d-skills", target_is_directory=True)
+        paths = {
+            "4dlocalise/SKILL.md": {
+                "skills/4dlocalise/scripts/xliff_pair.py",
+                "skills/4dlocalise/scripts/localise_form_json.py",
+                "skills/4dlocalise/scripts/xliff_check.py",
+            },
+            "4dembeddings/SKILL.md": {"skills/4dembeddings/scripts/check_gguf.py"},
+            "create-new-application-from-brief/references/validation-harness.md": {
+                "skills/create-new-application-from-brief/scripts/validation_harness.py",
+            },
+            "4dcli/references/startup-method-patterns.md": {
+                "skills/4dcli/scripts/flatten_screenshot.py",
+            },
+            "4dform/references/objects/button.md": {
+                "skills/4dform/scripts/fake_buttons.py",
+            },
+        }
+        for document, expected in paths.items():
+            text = (ROOT / "4d-skills/skills" / document).read_text(encoding="utf-8")
+            found = set(re.findall(r'python3 "\$SKILLSET/(skills/[^"]+\.py)"', text))
+            self.assertTrue(expected <= found, document)
+            for path in expected:
+                with self.subTest(path=path):
+                    result = subprocess.run(
+                        ["sh", "-c", f'SKILLSET=".agents"; python3 "$SKILLSET/{path}" --help'],
+                        cwd=self.root, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+                        capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

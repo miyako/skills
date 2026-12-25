@@ -88,9 +88,14 @@ the tokenizer request sends its text to the configured server. Do not send
 real corpus text to a remote service without explicit authorization.
 
 ```sh
-python3 skills/4dembeddings/scripts/check_gguf.py ~/.GGUF/<repo>/<file>.gguf \
+SKILLSET=".agents"
+MODEL="$HOME/.GGUF/path/to/model.gguf"
+python3 "$SKILLSET/skills/4dembeddings/scripts/check_gguf.py" "$MODEL" \
   --expect unigram --server http://127.0.0.1:18083 --text "プリンターで印刷できない"
 ```
+
+Run from the consumer repository root; set `SKILLSET` to the actual
+skillset root and `MODEL` to the actual GGUF file.
 
 Observed:
 

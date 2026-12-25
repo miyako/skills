@@ -336,7 +336,8 @@ review each trio's behavior and dependencies before converting it:
   (`skills/4dcss/references/form-themes.md`), and `top` is moved so the
   button stays centred on the old face.
 
-`skills/4dform/scripts/fake_buttons.py form.4DForm` lists candidate matches
+From the consumer repository root, set `SKILLSET` to the actual skillset
+root. `python3 "$SKILLSET/skills/4dform/scripts/fake_buttons.py" form.4DForm` lists candidate matches
 (button bounds within `--tolerance` px of a rectangle, label top-left inside
 the button) and writes nothing. `--dry-run` is an explicit alias. Supply
 `--output review.4DForm` to create a **new** review file; the script never
