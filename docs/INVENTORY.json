@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 375,
-    "tracked_bytes": 4003748,
-    "tracked_markdown_bytes": 1961219,
+    "tracked_regular_files": 376,
+    "tracked_bytes": 4017213,
+    "tracked_markdown_bytes": 1963227,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -62,23 +62,23 @@
       "name": "4dbugreport",
       "path": "4d-skills/skills/4dbugreport/SKILL.md",
       "group": "tooling and development",
-      "purpose": "Prepare a bug report for 4D that 4D can act on: a title, summary, environment (platform, OS version and build, architecture, 4D version and build number), description, steps to reproduce, expected and actual results, notes, workaround and what was not tested, plus a ready-to-test standalone reproduction project. Covers isolating the real trigger with variants and controls, running the repro headless on every installed 4D build with run_repro.py, capturing the environment without personal data, and packaging. Use when 4D (the language, ORDA, SQL, a command, the compiler, a form) behaves differently from its documentation and the user wants to report it.",
-      "description": "Prepare a bug report for 4D that 4D can act on: a title, summary, environment (platform, OS version and build, architecture, 4D version and build number), description, steps to reproduce, expected and actual results, notes, workaround and what was not tested, plus a ready-to-test standalone reproduction project. Covers isolating the real trigger with variants and controls, running the repro headless on every installed 4D build with run_repro.py, capturing the environment without personal data, and packaging. Use when 4D (the language, ORDA, SQL, a command, the compiler, a form) behaves differently from its documentation and the user wants to report it.",
-      "bytes": 9077,
-      "lines": 173,
-      "words": 1402,
-      "sha256": "3eb01755ee1df04f35c958ef0c3c0a3c7ab73b18c30acbe41fdad21c8dd2f5b3",
+      "purpose": "Prepare a bug report for 4D that 4D can act on: a title, summary, environment (platform, OS version and build, architecture, 4D version and build number), description, steps to reproduce, expected and actual results, notes, workaround and what was not tested, plus a ready-to-test standalone reproduction project. Covers isolating the real trigger with variants and controls, running the repro headless on selected installed 4D builds with run_repro.py, capturing environment facts for privacy review, and packaging. Use when 4D (the language, ORDA, SQL, a command, the compiler, a form) behaves differently from its documentation and the user wants to report it.",
+      "description": "Prepare a bug report for 4D that 4D can act on: a title, summary, environment (platform, OS version and build, architecture, 4D version and build number), description, steps to reproduce, expected and actual results, notes, workaround and what was not tested, plus a ready-to-test standalone reproduction project. Covers isolating the real trigger with variants and controls, running the repro headless on selected installed 4D builds with run_repro.py, capturing environment facts for privacy review, and packaging. Use when 4D (the language, ORDA, SQL, a command, the compiler, a form) behaves differently from its documentation and the user wants to report it.",
+      "bytes": 10374,
+      "lines": 193,
+      "words": 1568,
+      "sha256": "48328bc28689b5cb65a06fa0d3024f580a976990370c50497de1a7cee8705d14",
       "tokens": null,
       "references": [
         {
           "path": "4d-skills/skills/4dbugreport/references/example-cluster-index-in-subquery.md",
-          "bytes": 6317,
-          "sha256": "42e68119de84c693e19e743108a554c869943d2378e6a221b9e4ea2242a90390"
+          "bytes": 6464,
+          "sha256": "97a658d778d6c234d6be83eaeb3b7536c096fb778964c4bbe62da75af00f3494"
         },
         {
           "path": "4d-skills/skills/4dbugreport/references/report-template.md",
-          "bytes": 2389,
-          "sha256": "4cc820467a07e63f49d9e9c8fe1a07fbed242e4e310f3d0aa49a34f383ec4ae9"
+          "bytes": 2461,
+          "sha256": "e11844ec01e69547e5c151ed889fae469d864636a06175845d8a1c1ddbd399a7"
         }
       ],
       "resources": [
@@ -114,8 +114,8 @@
         },
         {
           "path": "4d-skills/skills/4dbugreport/scripts/run_repro.py",
-          "bytes": 7799,
-          "sha256": "ead9713fb85b721557f7b2e63d66407bd0b09e2943f7099da9ebdd56d0748a26"
+          "bytes": 11843,
+          "sha256": "f5a908e031f14b0dcd898af6e1c6c64bb90e2a929f25ae8f88ae048482ccd10a"
         }
       ],
       "schemas_mentioned": [],
@@ -2582,6 +2582,15 @@
       "executable": false
     },
     {
+      "path": ".github/scripts/test_run_repro.py",
+      "index_mode": "100644",
+      "index_object": "20db333a41cee12178b35e351ce017c1a7fa4536",
+      "kind": "file",
+      "bytes": 5521,
+      "sha256": "5ae58b9165cbf2b633f149d9e3a86ddb23194a7bdfbbeb77850f6527c1591155",
+      "executable": false
+    },
+    {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
       "index_object": "55c31bf2ad8c0e8c2dd7da9ebaf745af9da0547c",
@@ -2935,10 +2944,10 @@
     {
       "path": "4d-skills/skills/4dbugreport/SKILL.md",
       "index_mode": "100644",
-      "index_object": "a5165b9d9b709988879a8609fb7565fcc22db40a",
+      "index_object": "bc08c1e9ee51f1129d9e9a27584eefbd4d5ecc26",
       "kind": "file",
-      "bytes": 9077,
-      "sha256": "3eb01755ee1df04f35c958ef0c3c0a3c7ab73b18c30acbe41fdad21c8dd2f5b3",
+      "bytes": 10374,
+      "sha256": "48328bc28689b5cb65a06fa0d3024f580a976990370c50497de1a7cee8705d14",
       "executable": false
     },
     {
@@ -2998,28 +3007,28 @@
     {
       "path": "4d-skills/skills/4dbugreport/references/example-cluster-index-in-subquery.md",
       "index_mode": "100644",
-      "index_object": "d22befb27f096ff21f70b11788b318bdf47583cc",
+      "index_object": "053107b53f24da6624ceeb8bc2cf823c8f574490",
       "kind": "file",
-      "bytes": 6317,
-      "sha256": "42e68119de84c693e19e743108a554c869943d2378e6a221b9e4ea2242a90390",
+      "bytes": 6464,
+      "sha256": "97a658d778d6c234d6be83eaeb3b7536c096fb778964c4bbe62da75af00f3494",
       "executable": false
     },
     {
       "path": "4d-skills/skills/4dbugreport/references/report-template.md",
       "index_mode": "100644",
-      "index_object": "e004206cf63811466eef2d8dc571b3e07d8f0f98",
+      "index_object": "cc99d5afc22c412edcf2de521cd69262d966b353",
       "kind": "file",
-      "bytes": 2389,
-      "sha256": "4cc820467a07e63f49d9e9c8fe1a07fbed242e4e310f3d0aa49a34f383ec4ae9",
+      "bytes": 2461,
+      "sha256": "e11844ec01e69547e5c151ed889fae469d864636a06175845d8a1c1ddbd399a7",
       "executable": false
     },
     {
       "path": "4d-skills/skills/4dbugreport/scripts/run_repro.py",
       "index_mode": "100644",
-      "index_object": "03b397f3738f481680d3ae290b6c4f53de272d1e",
+      "index_object": "ca7aa361913c5de17488d2d8ad542d2f200eabd2",
       "kind": "file",
-      "bytes": 7799,
-      "sha256": "ead9713fb85b721557f7b2e63d66407bd0b09e2943f7099da9ebdd56d0748a26",
+      "bytes": 11843,
+      "sha256": "f5a908e031f14b0dcd898af6e1c6c64bb90e2a929f25ae8f88ae048482ccd10a",
       "executable": false
     },
     {
@@ -4834,10 +4843,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "6eb7d72aedf7b6d58622f6c4ab3076de155cb134",
+      "index_object": "2ee9f9ed5136a27ec1315b60ca1033f42da7fded",
       "kind": "file",
-      "bytes": 22699,
-      "sha256": "e5a1c01ece78c0b50d294807efc9ab3c6070fe05def1d7e2b4aa48fe1fa6b15d",
+      "bytes": 23190,
+      "sha256": "0cca5e76ac0666804b9d78a92a7e9a4112ee5ee27ffbe09f0d0806d732471f88",
       "executable": false
     },
     {
@@ -4848,10 +4857,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "6aa0a76a901d611dc010242a873ee08f452433b3",
+      "index_object": "9e2a15ced74ce7525084e9f7427399e280782e73",
       "kind": "file",
-      "bytes": 6394,
-      "sha256": "38f6184b6b91dd4aba6b502a85fd3fc11c882fc00f6ed52a140504aebd74d1f7",
+      "bytes": 6395,
+      "sha256": "c6e2eb3d6fc9b74b895554c9948171e3a261dd8dbe76b4d21743ea24f50d999e",
       "executable": false
     },
     {
@@ -4875,10 +4884,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "2248ac7353575124ae52fc5e9221209404e7e22f",
+      "index_object": "d51a51984c51f412c339a3595c8cf9b5c0d3bcaa",
       "kind": "file",
-      "bytes": 50659,
-      "sha256": "7282adbfc45df28f0a3c399ae0596bab96049ff68091d63b7a9057537fab0768",
+      "bytes": 52551,
+      "sha256": "ab39a00438bd4a8421000b0c9bbff50a4a4a6edea861d3348e2fdd0902b868bf",
       "executable": false
     },
     {

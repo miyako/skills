@@ -99,6 +99,14 @@ also validated the bundled sample catalog against the local DTD.
 The form done-gate also requires inspecting LSP diagnostics rather than
 treating a zero exit status as proof that no errors were reported.
 
+The bug-report runner now executes reviewed reproductions on separate project
+copies and fresh data paths, refuses an existing output directory, preserves
+failure diagnostics locally, and checks result markers and table counts.
+Packaging uses an unmodified filtered snapshot. Copies are not a security
+sandbox and exclusions cannot guarantee sanitization; all artifacts require
+review before sharing. Fake executables exercise these paths; no live 4D
+reproduction was run for this change.
+
 The FileMaker migration guide now preserves original dumps and unresolved
 rows, requires authorization for NULL mapping and derived data changes,
 and treats the historical unknown-code parser patch as an experiment rather
@@ -146,12 +154,12 @@ claimed revision, nor an exhaustive list of tokenizer inputs.
 The ledger is **not** an exhaustive ledger of original substantive rules. No existing
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
-Of 139 baseline Markdown files, 43 have at least one ledger source entry and
-96 have none. A source entry is not proof of inspection or complete rule
+Of 139 baseline Markdown files, 46 have at least one ledger source entry and
+93 have none. A source entry is not proof of inspection or complete rule
 coverage; non-Markdown sources are excluded from this count. The preservation
 tool emits the unmentioned paths as an audit queue.
 Against the original baseline, the file-level preservation check reports
-135 unchanged canonical files, 45 changed files, 27 added files and
+131 unchanged canonical files, 49 changed files, 27 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -192,13 +200,13 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 144 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 151 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
-| `python3 .github/scripts/reference_reachability.py` | 98 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 136 unchanged, 44 changed, 18 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/reference_reachability.py` | 106 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 131 unchanged, 49 changed, 27 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |

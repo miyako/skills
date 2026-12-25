@@ -6,12 +6,12 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 108 (1,556,532 bytes).
+Skills: 49. Skill reference files: 108 (1,556,751 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
 | [4daikit](../4d-skills/skills/4daikit/SKILL.md) | tooling and development | 7,999 | 162 | 1,017 | 1 | 16,779 |
-| [4dbugreport](../4d-skills/skills/4dbugreport/SKILL.md) | tooling and development | 9,077 | 173 | 1,402 | 2 | 8,706 |
+| [4dbugreport](../4d-skills/skills/4dbugreport/SKILL.md) | tooling and development | 10,374 | 193 | 1,568 | 2 | 8,925 |
 | [4dcatalog](../4d-skills/skills/4dcatalog/SKILL.md) | language and database development | 30,372 | 748 | 3,871 | 0 | 0 |
 | [4dcli](../4d-skills/skills/4dcli/SKILL.md) | tooling and development | 58,354 | 1,107 | 8,599 | 6 | 71,961 |
 | [4dcompile-errors](../4d-skills/skills/4dcompile-errors/SKILL.md) | tooling and development | 12,079 | 250 | 1,709 | 11 | 594,973 |
