@@ -34,7 +34,7 @@ PyYAML, already required by the existing skill validator:
 ```sh
 python3 .github/scripts/skill_inventory.py > inventory.json
 python3 .github/scripts/inventory_summary.py inventory.json > inventory.md
-python3 .github/scripts/skill_links.py
+python3 .github/scripts/skill_links.py --check
 python3 .github/scripts/reference_reachability.py
 python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv
 python3 .github/scripts/routing_fixture.py

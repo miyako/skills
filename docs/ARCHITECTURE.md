@@ -30,6 +30,8 @@ handoffs; a task bundle is not necessarily a small context window.
 The inventory and bundle generator use the same explicit skill-path matching
 rule; neither interprets every mention as a mandatory dependency. Missing-skill
 detection in the inventory covers explicit `SKILL.md` paths only.
+`skill_links.py --check` reports these missing targets and exits nonzero when
+any are found; its cycles remain lexical links, not proven dependencies.
 
 `skill_bundle.py` produces a complete canonical ZIP or a task-specific ZIP
 from a committed Git revision. Profiles and their root skills are defined in

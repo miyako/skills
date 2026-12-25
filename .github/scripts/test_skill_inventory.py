@@ -296,13 +296,42 @@ class InventoryTests(unittest.TestCase):
 
     def test_link_cycles_and_missing_targets_are_distinct(self):
         data = {"skills": [
-            {"name": "a", "skills_linked_to": ["b"]},
-            {"name": "b", "skills_linked_to": ["a", "missing"]},
-            {"name": "c", "skills_linked_to": []},
+            {"name": "a", "skills_linked_to": ["b"], "missing_explicit_skill_links": []},
+            {"name": "b", "skills_linked_to": ["a"], "missing_explicit_skill_links": ["missing"]},
+            {"name": "c", "skills_linked_to": [], "missing_explicit_skill_links": []},
         ]}
         result = skill_links.report(data)
         self.assertEqual(result["mutually_reachable_groups"], [["a", "b"]])
         self.assertEqual(result["missing"], {"b": ["missing"]})
+
+    def test_link_check_fails_for_inventory_missing_targets(self):
+        data = {"skills": [
+            {"name": "a", "skills_linked_to": [], "missing_explicit_skill_links": ["absent"]}
+        ]}
+        with mock.patch.object(skill_links, "inventory", return_value=data), \
+                mock.patch.object(sys, "argv", ["skill_links.py", "--check"]), \
+                mock.patch("sys.stdout", new_callable=io.StringIO):
+            self.assertEqual(skill_links.main(), 1)
+
+    def test_inventory_and_link_report_detect_missing_skill(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            skillset = root / "4d-skills"
+            entry = skillset / "skills" / "example" / "SKILL.md"
+            entry.parent.mkdir(parents=True)
+            entry.write_text("---\nname: example\ndescription: Example\n---\n"
+                             "See `skills/absent/SKILL.md`.\n", encoding="utf-8")
+            (skillset / "AGENTS.md").write_text("# Router\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(root), "add", "4d-skills"], check=True)
+            subprocess.run(["git", "-C", str(root), "-c", "user.name=Test",
+                            "-c", "user.email=test@example.invalid", "commit",
+                            "-qm", "fixture"], check=True)
+            with mock.patch.object(inventory_module, "ROOT", root), \
+                    mock.patch.object(inventory_module, "SKILLSET", skillset), \
+                    mock.patch.object(inventory_module, "SKILLS", skillset / "skills"):
+                self.assertEqual(skill_links.report(inventory_module.inventory())["missing"],
+                                 {"example": ["absent"]})
 
     def test_committed_bundle_is_reproducible_and_has_provenance(self):
         first = skill_bundle.build("HEAD")
