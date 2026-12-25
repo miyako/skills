@@ -79,7 +79,10 @@ early instead of translating them by default (demos:
 
 ### Following the OS language
 
-To open in the user's OS language with a fallback, in `On Startup`:
+For an application whose approved choices are Japanese and English, this
+example selects Japanese for a Japanese OS and English otherwise. Do not
+replace an existing startup method or discard other supported languages;
+adapt the fallback to the application's requirements.
 
 ```4d
 var $language:=Get database localization(User system localization)
@@ -119,8 +122,9 @@ SET DATABASE LOCALIZATION(($language="ja@") ? "ja" : "en")
   en/ja); open it with `File($path; fk platform path)`. The command is not
   `Get localized document path` (look commands up with `4dlang`).
 
-XLIFF 1.2, English in `<source>`, translation in `<target>` (identical to
-the source in the English file):
+This XLIFF 1.2 example uses English as the source and Japanese as the
+target (with `<target>` identical to `<source>` in its English file).
+Preserve the actual source language of an existing project:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -140,9 +144,9 @@ the source in the English file):
 language's file** — verified by putting a Japanese `<target>` in the
 English file: every language then displayed Japanese, and
 `SET DATABASE LOCALIZATION("en")` reported `OK` 1 while still showing
-the Japanese text. Keeping `<target>` identical to `<source>` in the
-English file is not a convention only; a translated `<target>` there
-silently overrides the English strings.
+the Japanese text. In that English-source example, keeping `<target>`
+identical to `<source>` in the English file prevents a translated target
+from silently overriding the English strings.
 
 ## Referencing Strings
 
