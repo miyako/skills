@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4172557,
-    "tracked_markdown_bytes": 2005170,
+    "tracked_bytes": 4174199,
+    "tracked_markdown_bytes": 2005832,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1988,10 +1988,10 @@
       "group": "demonstrations",
       "purpose": "Conventions for 4D \"How do I\" (HDI) example repositories: the HDI splash form (options object with title, info, blog, minimum version and license; title-less card window; Demo / Close button and version or license error state; splash XLIFF keys), chaining to the demo form, an optional \"English | 日本語\" switch on the splash, and the HDI README intro and modernisation-branches table. Use when converting, modernising, localising or documenting an HDI repository (topic 4d-hdi, a form named HDI).",
       "description": "Conventions for 4D \"How do I\" (HDI) example repositories: the HDI splash form (options object with title, info, blog, minimum version and license; title-less card window; Demo / Close button and version or license error state; splash XLIFF keys), chaining to the demo form, an optional \"English | 日本語\" switch on the splash, and the HDI README intro and modernisation-branches table. Use when converting, modernising, localising or documenting an HDI repository (topic 4d-hdi, a form named HDI).",
-      "bytes": 8468,
-      "lines": 176,
-      "words": 1257,
-      "sha256": "cff701a7b58e73f6818208dd2052a40e736c2d269390ef335b53189ba5ee8115",
+      "bytes": 8985,
+      "lines": 182,
+      "words": 1333,
+      "sha256": "8cb958d4af5a9ba82ee0791b80edd65125e522246390d11615b633d2ea60597c",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -4564,10 +4564,10 @@
     {
       "path": "4d-skills/skills/demo-hdi/SKILL.md",
       "index_mode": "100644",
-      "index_object": "2cd36ea37fc67592c69af26be27b9c6eb37ef4da",
+      "index_object": "69755d1f926a21c87420718e56185b4489398b46",
       "kind": "file",
-      "bytes": 8468,
-      "sha256": "cff701a7b58e73f6818208dd2052a40e736c2d269390ef335b53189ba5ee8115",
+      "bytes": 8985,
+      "sha256": "8cb958d4af5a9ba82ee0791b80edd65125e522246390d11615b633d2ea60597c",
       "executable": false
     },
     {
@@ -4906,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "270b78f87a94cf02ff2f46f62f44838d0ad35924",
+      "index_object": "9711d80d172f4c7cf18e4b00fee8a8c124d3a03f",
       "kind": "file",
-      "bytes": 37087,
-      "sha256": "87d54f2df865fd1621c1945e4c89ce5fe38de1ee6cf00c2ebc57511ec9d9a60f",
+      "bytes": 37232,
+      "sha256": "56c5ce17a20a7c65baea0e85acb2e070e315e1d49ddbb7bb24bb24db181acb3d",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "b9408419b1a898e18b99b660177c7886664ade1b",
+      "index_object": "154d78aa75a0245db8cb433c225ec09bef1eb6ab",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "8980cb6cb89b6fa45c53b9c99534cf28cb59e88cdc641c5cbf640021218d9bdd",
+      "sha256": "e951016cec538aa7c755d5d5965d3985977598b5d004271413166a08752b6e3e",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "4ae8c41a48ff596e9e608064ffbc852b2c007f05",
+      "index_object": "88a3fb42aea975785d76824f37a8c8c1c8b90d8d",
       "kind": "file",
-      "bytes": 136990,
-      "sha256": "81a48e8c5f76c553f56ba42855ad2acd1e61480e14c1a97554dc17c2ebbb39ea",
+      "bytes": 137970,
+      "sha256": "317ff236ab76a92a3ad569e3b8590ab1d36d13053fd00916d89a9c5b49851ccb",
       "executable": false
     },
     {

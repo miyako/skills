@@ -132,6 +132,8 @@ Demo localization now distinguishes plain form data from an instance of
 the expected form class and validates the agreed target languages.
 The presentation checklist now follows the chosen appearance policy rather
 than requiring every form to pin a color scheme.
+The HDI guide now treats its worker and branch conventions as examples and
+aligns data regeneration with the sample-data owner's approval gates.
 The UI polish router now preserves ambiguous or externally referenced form
 objects and intentional styling, and gates data-changing interaction checks.
 The CSS owner likewise calls for impact review before removing per-object

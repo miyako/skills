@@ -23,7 +23,7 @@ against the current project and its documentation.
 
 | Topic | Skill |
 |---|---|
-| Startup worker, window reuse loop, `DIALOG(*)`, chaining forms, `formClass` forms | `4dstartup` |
+| Documented `DIALOG(*)` behavior, sequencing forms and `formClass` data | `4dstartup` |
 | Attendee-shareable repository, survey, clean-up, `.agents` | `demo-shareable-repo` |
 | README structure and rules | [`demo-shareable-repo` README](../demo-shareable-repo/references/readme.md) |
 | XLIFF, language switch, data text to XLIFF, served pages | `4dlocalise` |
@@ -32,16 +32,19 @@ against the current project and its documentation.
 
 ## Branches
 
-"The demo is the point": change only what the effort needs, one branch
-per effort (convert, modernise, localise, polish, README), each reviewed
-by the owner. The README "Modernisation notes" table lists them.
+"The demo is the point": change only what the effort needs. Separate
+branches for conversion, modernisation, localisation, polish or README work
+are one possible convention; follow the existing workflow and create or
+change branches only when authorized. The README "Modernisation notes"
+table lists actual branches.
 
 ## Splash Form (`HDI`)
 
-The start method runs the `4dstartup` pattern (worker 1, bring an open
-window to the front, `SET MENU BAR`), then passes an options object to
-the splash. Every property is optional; the splash hides the matching
-row when it is absent.
+One HDI start method uses worker 1, brings an open window to the front and
+sets the menu bar before passing an options object to the splash. This is
+an example, not a `4dstartup` requirement. Check the project's worker and
+window ownership before adopting it. Every option is optional; the splash
+hides the matching row when it is absent.
 
 ```4d
 $options:={}
@@ -113,7 +116,8 @@ adding a new one; a key present in only one file still resolves, but the
 split is easy to miss when copying the splash into a new repository.
 Consolidating every `HDI_*` key into the `HDI` pair (so both the form's
 `:xliff:` references and `Localized string()` calls resolve from one
-file) is the cleaner arrangement; a missing key fails silently --
+file) is one possible arrangement; preserve existing mappings unless a
+change is requested and its consumers have been reviewed. A missing key fails silently --
 `Localized string` returns an empty string and the row renders blank.
 
 ### Language switch (optional)
@@ -124,25 +128,27 @@ When the demo is presented in both languages, put an
 `SET DATABASE LOCALIZATION($lang)`, `CANCEL`, then
 `CALL WORKER(1; "<start method>"; {})` (`00_Start` in the template) so the splash reopens and every
 `:xliff:` reference resolves again (`4dlocalise`, "Switching
-Language at Runtime").
+Language at Runtime"). Use worker 1 only when it is appropriate for the
+project; do not assume it is unused or exclusively owned by this flow.
 
 ## Repository
 
-* Commit `Data/` when the demo needs its records (the template ignored
-  it): `4dproject`, `demo-sample-data`.
+* Commit `Data/` only after approval of its contents and inclusion when the
+  demo needs its records (the template ignored it): `4dproject`, `demo-sample-data`.
 * The `.agents` skills submodule is a per-project choice: the template
   had it; a demo handed to attendees may leave it out
   (`demo-shareable-repo`, "Skills submodule").
-* Regenerate shipped data from the current generator and run the
-  available checks against that output before release. This helps ensure
-  that checked-in data matches the current schema and generation logic.
+* If shipping data is approved, regenerate only an authorized disposable
+  copy after preserving verified independent backups, then run available
+  checks against that output. Do not overwrite or commit existing data
+  without approval (`demo-sample-data`).
 
 ## README
 
 Follow `skills/demo-shareable-repo/references/readme.md`, with these
 HDI parts:
 
-* **Intro:** one sentence on the feature, then "Originally published by
+* **Intro:** one sentence on the feature; when verified, use "Originally published by
   4D as a **HDI** (*How Do I*) example for **4D <version>**; converted
   from the binary `.4DB` to the `.4DProject` architecture so it runs on
   current 4D releases." Restored (pre-blog) demos say "restored" and have
@@ -169,7 +175,7 @@ HDI parts:
 ## Checklist
 
 - [ ] Splash: options object; rows hidden when absent; version and license error states tested
-- [ ] Title-less splash window; demo window copies its title; only one untitled window in worker 1
+- [ ] Splash and demo window behavior matches the project's intended ownership and flow
 - [ ] `DIALOG("HDI2"; *)` without `Form` when HDI2 has a `formClass`
 - [ ] Splash XLIFF IDs kept; series brand kept in English unless the owner decides otherwise
 - [ ] Language switch reopens the splash (if added)
