@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4116517,
-    "tracked_markdown_bytes": 1989443,
+    "tracked_bytes": 4118660,
+    "tracked_markdown_bytes": 1990033,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2217,10 +2217,10 @@
       "group": "technical-note localisation",
       "purpose": "Change a term or proper noun consistently across the glossary, the translated text and the figure label files. Use when the user changes terminology or asks to make wording consistent. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
       "description": "Change a term or proper noun consistently across the glossary, the translated text and the figure label files. Use when the user changes terminology or asks to make wording consistent. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
-      "bytes": 1674,
-      "lines": 32,
-      "words": 259,
-      "sha256": "0d4735461d407a4b291f360762e47428c2e8000b3838e59e7e071de51ce891ef",
+      "bytes": 2137,
+      "lines": 39,
+      "words": 330,
+      "sha256": "09b292eda442e06b86cf759e635bfdfff2fb0cc78fa44a236ca5d767f3811afa",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -2635,10 +2635,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "b5328827ca3b0dd9462dd7d7cb978fbd7eecc14e",
+      "index_object": "13f40cb13190996c9cb56916e8c4528af6dc0fed",
       "kind": "file",
-      "bytes": 27810,
-      "sha256": "624d87d605575b0f5be2df9a63caf871dedcfb477efa10952001667e05972211",
+      "bytes": 28969,
+      "sha256": "65e22036c1b2344ef1083b68a931c5207e02aa64cea0511230d669ca93dd34c4",
       "executable": false
     },
     {
@@ -4678,10 +4678,10 @@
     {
       "path": "4d-skills/skills/technote-apply-glossary/SKILL.md",
       "index_mode": "100644",
-      "index_object": "4b0f42f4ef7d7268261dcceca3a42f509ee5b90a",
+      "index_object": "a089f120eeeaee2dbcd705580327a08e90be4acd",
       "kind": "file",
-      "bytes": 1674,
-      "sha256": "0d4735461d407a4b291f360762e47428c2e8000b3838e59e7e071de51ce891ef",
+      "bytes": 2137,
+      "sha256": "09b292eda442e06b86cf759e635bfdfff2fb0cc78fa44a236ca5d767f3811afa",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "3df034b026eb2fc00a281a671e8e15639ac2c3e4",
+      "index_object": "829e8e5c9ef7168700c190f1bc3321abfaa8151e",
       "kind": "file",
-      "bytes": 32437,
-      "sha256": "ae65f59b52a1a42452a01b5d2198cefa0035d992afbf69a9278a1778e9b0af48",
+      "bytes": 32564,
+      "sha256": "a5503efbcd35c7e50b91b9e02b3cca0233097414ec7e4ed3da28d63fc67e841b",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "b55395aeb4b5f496a717f0ba1e1686a5cfb38fff",
+      "index_object": "6e005dde3dcaa75f84c6cc120b1c6650d7e43bea",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "b0808358dc524b1adaeb38f90cf3c6dfeeb8e8986896124a4e4a0b62fc54f0c0",
+      "sha256": "008ed0cd6caa17101e1d867f1bcf064432a48da2719517d01237f6ed89d94a57",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "02d5f9511f4d697ce8d7312756b1160eb20b87bd",
+      "index_object": "8645ddfe665c2401faaa3aefe7858b64a78cfbea",
       "kind": "file",
-      "bytes": 103895,
-      "sha256": "6bcd5c869ae9333c612939ca3620caf65ca088d81b7131a964920fd7ef0641a2",
+      "bytes": 104289,
+      "sha256": "c236cbdc3d9ef45df91e63eb5c5b9698d765bfecb8d43b9c0cd938b21598b549",
       "executable": false
     },
     {

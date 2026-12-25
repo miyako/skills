@@ -156,6 +156,25 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("review the newly visible files", project)
         self.assertIn("obtain approval before\n  deleting work", project)
 
+    @unittest.skipIf(sys.platform == "win32", "the documented example uses a POSIX shell")
+    def test_glossary_search_treats_term_as_literal(self):
+        skill = (inventory_module.SKILLS / "technote-apply-glossary" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("only to commit the existing glossary", skill)
+        self.assertIn("do not edit it or other files", skill)
+        example = skill.split("```sh\n", 1)[1].split("\n", 1)[0].strip()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "src").mkdir()
+            (root / "figures").mkdir()
+            (root / "src/ja.md").write_text("foo.bar\nfooXbar\n")
+            (root / "figures/example.ja.txt").write_text("foo.bar\n")
+            env = dict(os.environ, OLD="foo.bar", TGT="ja")
+            result = subprocess.run(["sh", "-c", example], cwd=root, env=env,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.count("foo.bar"), 2)
+            self.assertNotIn("fooXbar", result.stdout)
+
     def test_form_round_trip_requires_preservation_check(self):
         form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("This is not a\nguarantee for other forms", form)
