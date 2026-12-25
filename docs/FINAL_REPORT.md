@@ -355,7 +355,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 173 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 174 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 158 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 158 Markdown files |

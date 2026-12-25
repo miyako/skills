@@ -12,7 +12,7 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4120569,
+    "tracked_bytes": 4121100,
     "tracked_markdown_bytes": 1990807,
     "skill_count": 49,
     "router": {
@@ -2419,10 +2419,10 @@
     {
       "path": ".github/scripts/reference_reachability.py",
       "index_mode": "100644",
-      "index_object": "7eabfdc6eea5ecadcd15073f4da72c96ddc232d6",
+      "index_object": "27016f041d2e261cd458cfe357c60888de4a8f92",
       "kind": "file",
-      "bytes": 6340,
-      "sha256": "c39a90eae2b3dc4941846248a8da23fecae28bf74c5d77720bf58ab922ba44ca",
+      "bytes": 6456,
+      "sha256": "3a192185d9287894c4512675a085d114f2aecc127f3f9f18c3eb3463efabf1da",
       "executable": false
     },
     {
@@ -2599,10 +2599,10 @@
     {
       "path": ".github/scripts/test_reference_reachability.py",
       "index_mode": "100644",
-      "index_object": "7440a4dba040e9d252260519c468c9065e8007e6",
+      "index_object": "62b657ce273969cb5feebf8c4a93273437cc22a0",
       "kind": "file",
-      "bytes": 6220,
-      "sha256": "09ccb04829adaeea325d1ca2f6d44ced986b4249cb78fb86f2a6f6f4c218165b",
+      "bytes": 6635,
+      "sha256": "0215715b59ce001887563d863790cd5bcbed5e1264770ccd9a0703a0493602b6",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "99fc026677ad154d2af269d8ad3c25186e1f4a4a",
+      "index_object": "6cd10ecb8b08fe4faf041d2912786e66e02291b8",
       "kind": "file",
       "bytes": 32708,
-      "sha256": "4f3892ad1153efd699f008cd9357fecfa8c0aede96a65f2ca844e26fc221762f",
+      "sha256": "04bc41be17dc7f131c801994a25331fd005511b576ea00301ba432b1aa7cf4d0",
       "executable": false
     },
     {

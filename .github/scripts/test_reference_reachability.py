@@ -97,6 +97,18 @@ class ReferenceReachabilityTests(unittest.TestCase):
                 {"source": prefix + "/references/a.md", "target": "references/b.md"},
             ])
 
+    def test_long_fences_do_not_end_on_shorter_nested_fences(self):
+        text = (
+            "````md\n"
+            "```sh\n"
+            "[not a link](references/inside.md)\n"
+            "```\n"
+            "````\n"
+            "[real link](references/outside.md)\n"
+        )
+        self.assertEqual(list(reference_reachability.targets(text)),
+                         [("link", "references/outside.md")])
+
     def test_rejects_invalid_inventory_paths(self):
         inventory = {"skills": [{
             "name": "a", "path": "4d-skills/skills/a/SKILL.md",

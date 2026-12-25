@@ -12,7 +12,7 @@ from skill_inventory import inventory
 ROOT = Path(__file__).resolve().parents[2]
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)")
 CODE_PATH = re.compile(r"`([^`\n]+\.md(?:#[^`\n]*)?)`")
-FENCE = re.compile(r"^\s*(```|~~~)")
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 
 
 def targets(text):
@@ -21,9 +21,11 @@ def targets(text):
     for line in text.splitlines():
         match = FENCE.match(line)
         if match:
+            marker, suffix = match.groups()
             if fence is None:
-                fence = match.group(1)
-            elif fence == match.group(1):
+                fence = marker
+            elif (marker[0] == fence[0] and len(marker) >= len(fence)
+                  and not suffix.strip()):
                 fence = None
         elif fence is None:
             for value in LINK.findall(line):
