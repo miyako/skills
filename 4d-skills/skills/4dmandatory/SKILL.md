@@ -166,6 +166,16 @@ empty value could be updated. This tests that specific field and version,
 not every type, input path, pre-existing data set or legacy form. It does
 not restore the original Mandatory metadata and does not prove equivalence.
 
+Another 21.3 build 100715 test applied the policy to independent project
+copies of all four affected Structure-info fields, starting from the 19.8
+export. Classic saves rejected unassigned or explicit NULL, but accepted
+empty text or zero and populated values; accepted values were verified
+after reopening. With seeded NULL records, unrelated-field updates failed
+for all four fields. The supplied sample data had no rows in those tables.
+Removing the Mandatory attributes changed the sample's metadata reporting.
+These were targeted project edits, not a clean 21.3 re-export or an
+interactive form, ORDA, SQL, REST or compatibility test.
+
 Sources: [field properties and NULL semantics](https://doc.4d.com/4Dv21/4D/21/Field-properties.300-7676763.en.html),
 [GET FIELD ENTRY PROPERTIES](https://developer.4d.com/docs/21/commands/get-field-entry-properties),
 [Is field value Null](https://developer.4d.com/docs/21/commands/is-field-value-null).
