@@ -54,6 +54,10 @@ and verify commands. The modernisation example preserves the unmatched
 platform case and does not equate version availability with behavior.
 Selected cross-skill references now identify their owning paths, and vector
 demo guidance protects existing data with isolated copies and backups. The
+project skill now preserves existing tokenization settings and treats token
+diffs as review candidates rather than proof of invented tokens; prior
+wrong-token observations remain. These changes are static guidance and do not
+validate token mappings at runtime. The
 XLIFF generator rejects differing existing outputs and unsafe output paths,
 and reuses identical files without writing them. Form localization defaults
 to a dry run and requires reviewed input digests before an explicit apply.
@@ -344,7 +348,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 169 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 170 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 158 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 158 Markdown files |

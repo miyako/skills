@@ -85,9 +85,11 @@ Measured on 21.2 LTS (100695).
 
 ### `tokenizedText`
 
-Set to `false` when the project is created or maintained by an agent (not
-the IDE). When `false`, write **plain 4D code without token suffixes** in
-all `.4dm` files. When absent, 4D defaults to the IDE's tokenized form; see
+For a new agent-created project, use `false` unless the project requires
+tokenized source. Preserve the setting of an existing project; changing it
+requires an explicit, reviewed migration, not merely agent maintenance.
+When `false`, write **plain 4D code without token suffixes** in new or
+changed code. When absent, 4D defaults to the IDE's tokenized form; see
 "Token Suffixes" below for what that means for code you write.
 
 ## 4D Version Detection
@@ -168,11 +170,15 @@ other skills link here rather than restating them.
 * **The LSP does not catch a wrong token number.** Both `New collection`
   inventions passed `4dlsp` / `tool4d-lsp-stdio validate` with 0
   diagnostics; only running the code exposed them, so `validate` passing is
-  not evidence that every token is real. A project-wide audit is cheap and
-  catches every invention at once:
+  not evidence that every token is correct. A project-wide comparison can
+  identify newly appearing token numbers for review:
   `git grep -hoE ":C[0-9]+|:K[0-9]+:[0-9]+" <bad-ref> -- Project/Sources`
-  vs the same on the good ref, then `comm -13`. Any token that appears only
-  on the bad side was invented -- remove it or verify it.
+  vs the same on the good ref, then sort unique output from both and use
+  `comm -13` with the good revision first. A new token may be valid; inspect
+  its associated name and verify the mapping rather than assuming it was
+  invented. This comparison
+  also misses an incorrect name paired with a token already in the good
+  revision and does not establish that baseline tokens were correct.
 * **A bare (paren-less) tokenized call can also fail to parse.** Under
   `tokenizedText: false`, `New collection:C1781` raised
   `[59] 4D was expecting an expression` in isolation, while constant tokens
@@ -181,7 +187,8 @@ other skills link here rather than restating them.
 * **Mandatory grep-first check, every time:** before writing any `:CNNN` or
   `:KNN:NN`, grep the project's own source for that exact
   `Name:CNNN` / `Name:KNN:NN` string.
-  * Match found → copy it character for character.
+  * Match found → inspect the source and verify the name and mapping before
+    copying it character for character; an existing occurrence may be wrong.
   * No match → write the plain name with no suffix.
 * Verifying one command's token does not license guessing another in the
   same line or file.
@@ -190,7 +197,8 @@ other skills link here rather than restating them.
 * Preserve tokens already present in code you are not otherwise changing.
   When you rewrite a statement (e.g. `C_LONGINT:Cnnn($x)` → `var $x : Integer`)
   the old token simply goes away.
-* `tokenizedText: false` → write no suffixes at all.
+* `tokenizedText: false` → write no suffixes in new or rewritten code; leave
+  untouched code unchanged.
 * Do not "fix" a deprecated command by changing only its token -- see the
   `4dmodernise` skill.
 
