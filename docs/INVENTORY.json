@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 385,
-    "tracked_bytes": 4196820,
-    "tracked_markdown_bytes": 2013463,
+    "tracked_bytes": 4197543,
+    "tracked_markdown_bytes": 2013783,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -619,10 +619,10 @@
       "group": "tooling and development",
       "purpose": "Local text embeddings for 4D vector search: running a GGUF model with the llama-cpp component and calling it through 4D AI Kit (no API key, no AIProviders.json), downloading models from Hugging Face, model prefixes, server lifecycle in GUI and headless runs, and the acceptance test every embedding model must pass before data is built (GGUF tokenizer metadata, <unk> pieces from /tokenize, precision@10 on the real corpus). Use when choosing, adding or debugging an embedding model.",
       "description": "Local text embeddings for 4D vector search: running a GGUF model with the llama-cpp component and calling it through 4D AI Kit (no API key, no AIProviders.json), downloading models from Hugging Face, model prefixes, server lifecycle in GUI and headless runs, and the acceptance test every embedding model must pass before data is built (GGUF tokenizer metadata, <unk> pieces from /tokenize, precision@10 on the real corpus). Use when choosing, adding or debugging an embedding model.",
-      "bytes": 6920,
-      "lines": 138,
-      "words": 987,
-      "sha256": "4e9eb75bcef2eaa608e7f2fca0c4f7fa2cab1034ba799e5dda98c10310682b6d",
+      "bytes": 7238,
+      "lines": 142,
+      "words": 1035,
+      "sha256": "1a24e8adda513ec4e40cb88f7f0dfe8840069d0131d078e9441fb3e87d052872",
       "tokens": null,
       "references": [],
       "resources": [
@@ -3512,10 +3512,10 @@
     {
       "path": "4d-skills/skills/4dembeddings/SKILL.md",
       "index_mode": "100644",
-      "index_object": "b02a502841f5d5c76342eaa144ede68bf5eb2616",
+      "index_object": "8bf06c8aca730eccc89172b73fb4d0d241e93a5e",
       "kind": "file",
-      "bytes": 6920,
-      "sha256": "4e9eb75bcef2eaa608e7f2fca0c4f7fa2cab1034ba799e5dda98c10310682b6d",
+      "bytes": 7238,
+      "sha256": "1a24e8adda513ec4e40cb88f7f0dfe8840069d0131d078e9441fb3e87d052872",
       "executable": false
     },
     {
@@ -4957,10 +4957,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "d9bb2ac44f8ba642d1a48e1c5c7afb3102ecf5a5",
+      "index_object": "fd267511103f3149d8ff0ea3c2ed6df03dd6a913",
       "kind": "file",
-      "bytes": 6402,
-      "sha256": "d76d5fb49efd040881e2977127220c2db35a9de7d009e34dba08794006619e8b",
+      "bytes": 6404,
+      "sha256": "0785a670eff4d7d8f6e86ae3857c1a51b7d3dc07ca0b3587171c7ccd25e388ab",
       "executable": false
     },
     {
@@ -4984,10 +4984,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "bcadcccca09e2224a24f8d88d9da8d11da290831",
+      "index_object": "dc3a284bf27588977924b36b145cbd78891c9a63",
       "kind": "file",
-      "bytes": 151215,
-      "sha256": "e1a838c7dd47bc1082fae96edfed49c2b705f007206c6162f4a98de50a379a99",
+      "bytes": 151618,
+      "sha256": "8854bee09dc117e80dd6ef650762ff8d085f021c7e4b10dd5e077de6e7d21ad7",
       "executable": false
     },
     {

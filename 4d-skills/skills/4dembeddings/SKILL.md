@@ -83,7 +83,9 @@ data, run all three:
    every query and a high floor mean the embeddings are broken.
 
 Steps 1-2 are scripted (stdlib only; start any llama-server on the model
-first for `--server`):
+first for `--server`). Use only authorized test text and a trusted endpoint:
+the tokenizer request sends its text to the configured server. Do not send
+real corpus text to a remote service without explicit authorization.
 
 ```sh
 python3 skills/4dembeddings/scripts/check_gguf.py ~/.GGUF/<repo>/<file>.gguf \
@@ -107,10 +109,12 @@ provider is OpenAI can be exercised end to end with zero API cost on an
 isolated copy with independently verified backups of any existing
 configuration and data outside disposable worktrees. Point its
 provider `baseURL` in `AIProviders.json` at
-`http://127.0.0.1:<port>/v1/` and the model at the GGUF file stem, run the
-demo's real generate/search code, then **restore the config and the data
-file** — vectors built by the local model must not ship next to an OpenAI
-provider declaration. Verified on a 21 R5 demo: full generation, save-time
+`http://127.0.0.1:<port>/v1/` and the model at the GGUF file stem. Inspect
+the generate/search code for side effects and run it only against authorized
+data and services. Keep the modified configuration and generated vectors
+in the isolated copy; do not overwrite the original with a restored file or
+ship local-model vectors next to an OpenAI provider declaration. Verified
+on a 21 R5 demo: full generation, save-time
 invalidation with partial regeneration, and keyword queries ranking the
 expected record first. Without the model's prefixes (above), a paraphrased
 or cross-lingual query ranking the right record second or third may reflect
