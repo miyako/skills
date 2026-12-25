@@ -169,16 +169,18 @@ class FormValidationHelpersTest(unittest.TestCase):
         command = next(block for block in blocks if "from jsonschema import Draft4Validator" in block)
         sample = ROOT / "Project/Sources/Forms/DropdownExamples/form.4DForm"
         (self.form / "form.4DForm").write_text(sample.read_text(encoding="utf-8"), encoding="utf-8")
-        for case in ("valid", "non-object", "invalid-property"):
+        for case in ("valid", "null-page", "non-object", "invalid-property"):
             with self.subTest(case=case):
-                if case == "non-object":
+                if case == "null-page":
+                    self.write_form({"pages": [None, {"objects": {}}]})
+                elif case == "non-object":
                     self.write_form(None)
                 elif case == "invalid-property":
                     self.write_form({"menuBar": 12})
                 result = subprocess.run(["sh", "-c", command], cwd=self.root,
                                         env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
                                         capture_output=True, text=True)
-                self.assertEqual(result.returncode == 0, case == "valid", result.stderr)
+                self.assertEqual(result.returncode == 0, case in ("valid", "null-page"), result.stderr)
 
 
 if __name__ == "__main__":
