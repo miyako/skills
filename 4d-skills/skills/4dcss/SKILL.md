@@ -104,14 +104,15 @@ From lowest to highest:
 A value left in the form JSON wins over a normal CSS declaration;
 `!important` can override it, as documented by 4D's 21 R5 beta
 [stylesheet reference](https://developer.4d.com/docs/FormEditor/stylesheets#json-vs-style-sheet).
-Verify behavior in the target version. To move a value into CSS:
+Verify behavior in the target version. To move a value into CSS after
+reviewing the affected forms and preserving intended overrides:
 
 1. **remove** the property from the object in `.4DForm`;
 2. **add** a `"class"` to the object;
 3. **define** the value for that class in the right stylesheet.
 
-Do not reach for `!important` to override a JSON value -- remove the JSON
-value instead.
+Prefer a reviewed move over using `!important` to override a JSON value.
+Do not remove an intentional per-object override merely to make a class win.
 
 ## What stays in JSON
 
@@ -129,9 +130,10 @@ drawn or how it behaves** (not just how it looks), keep it in the JSON:
 | `hideFocusRing` | focus ring |
 | `rowHeight`, `headerHeight` | list box geometry |
 
-Visual properties are safe in CSS: `fill`, `stroke`, `alternateFill`,
+Visual properties that can be styled in CSS include `fill`, `stroke`, `alternateFill`,
 `fontSize`, `fontWeight`, `fontStyle`, `borderStyle`, `borderRadius`,
-`textAlign`, `verticalAlign`.
+`textAlign`, `verticalAlign`. Check object support and review the effect on
+every form using a shared rule before moving existing values.
 
 * Use the property names and value formats in 4D's form-object property
   reference. Do not assume that browser CSS properties or units are valid
@@ -148,13 +150,14 @@ Visual properties are safe in CSS: `fill`, `stroke`, `alternateFill`,
 
 ## Fonts
 
-* Leave `fontFamily` unset (or remove it) for UI text: the system font
-  follows the OS, the theme and the UI language.
+* For new UI text, consider leaving `fontFamily` unset so the system font
+  follows the OS, the theme and the UI language. Before removing an existing
+  setting, review its purpose and verify the resulting appearance.
 * Do not use Lucida Grande or other Latin-only fonts for text that may be
   localised: it has no CJK glyphs, so Japanese falls back to a mismatched
   font. Several older demos set it on every object.
-* Size and weight go in classes (`fontSize`, `fontWeight`), not per
-  object.
+* Prefer classes for shared size and weight (`fontSize`, `fontWeight`);
+  retain intentional per-object differences.
 
 ## Limits
 
@@ -176,13 +179,14 @@ References:
 
 ## Verification
 
-* Re-read the edited `.4DForm` files and confirm no JSON value still
-  overrides the class you added.
+* Re-read the edited `.4DForm` files and check whether JSON values override
+  the class you added; preserve overrides that are intentional.
 * Inspect forms that can be affected by a shared rule, including outside the
   requested edit scope; shared appearance rules can have project-wide effects.
   Do not expand edits beyond the authorized scope.
-* Test by toggling the system appearance (light/dark) and, for form themes,
-  on the platform concerned.
+* Test light/dark appearance and form themes on the platform concerned,
+  using an authorized test environment. Do not change a shared desktop's
+  system appearance without approval; record untested configurations.
 * Check the intended platform scope and load order of each stylesheet
   ("Stylesheet Files"); platform-specific files are a useful convention,
   not a requirement for `form-theme` media queries.

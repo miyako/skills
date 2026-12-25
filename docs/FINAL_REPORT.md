@@ -133,6 +133,8 @@ The presentation checklist now follows the chosen appearance policy rather
 than requiring every form to pin a color scheme.
 The UI polish router now preserves ambiguous or externally referenced form
 objects and intentional styling, and gates data-changing interaction checks.
+The CSS owner likewise calls for impact review before removing per-object
+overrides and avoids unapproved shared-desktop appearance changes.
 The method-visibility guide now treats syntax as a review indicator rather
 than automatically overriding an entry point's existing visibility.
 Figure review now protects build outputs and later indexed label mappings
