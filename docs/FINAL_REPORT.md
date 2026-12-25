@@ -130,6 +130,8 @@ selection indices. The glossary workflow now stops after a commit-only
 request, checks the index for unrelated work and searches terms literally.
 Demo localization now distinguishes plain form data from an instance of
 the expected form class and validates the agreed target languages.
+The technote project wrapper now routes both documented dialog modes and
+protects existing files from test-output and ignore-rule changes.
 The presentation checklist now follows the chosen appearance policy rather
 than requiring every form to pin a color scheme.
 The HDI guide now treats its worker and branch conventions as examples and

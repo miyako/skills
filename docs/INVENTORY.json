@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4174199,
-    "tracked_markdown_bytes": 2005832,
+    "tracked_bytes": 4175225,
+    "tracked_markdown_bytes": 2006130,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2243,10 +2243,10 @@
       "group": "technical-note localisation",
       "purpose": "Localise the 4D demo project(s) under demo/ of a technote-localisation repository for the target language: the survey-and-plan checkpoint, which generic 4D skills to apply, headless verification with the repository's tools/tool4d.py, and how to split the commits. Use for any change to demo/**. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
       "description": "Localise the 4D demo project(s) under demo/ of a technote-localisation repository for the target language: the survey-and-plan checkpoint, which generic 4D skills to apply, headless verification with the repository's tools/tool4d.py, and how to split the commits. Use for any change to demo/**. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
-      "bytes": 3830,
-      "lines": 81,
-      "words": 560,
-      "sha256": "ea6921a182cc25733471e2ebb2817bc4a3326dda52340a2fe09d04912157211d",
+      "bytes": 3989,
+      "lines": 83,
+      "words": 587,
+      "sha256": "7edfc0026bd20a34ffac3129db0b2849c7827a2b68d0459a953b0254f1e0a1e4",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -4690,10 +4690,10 @@
     {
       "path": "4d-skills/skills/technote-localise-4d-project/SKILL.md",
       "index_mode": "100644",
-      "index_object": "32de556af2c746184ecb0f4c9a7a78f4088a72fa",
+      "index_object": "2e186e4a6deb7a769ca7b5da20ad526b0bb0ba36",
       "kind": "file",
-      "bytes": 3830,
-      "sha256": "ea6921a182cc25733471e2ebb2817bc4a3326dda52340a2fe09d04912157211d",
+      "bytes": 3989,
+      "sha256": "7edfc0026bd20a34ffac3129db0b2849c7827a2b68d0459a953b0254f1e0a1e4",
       "executable": false
     },
     {
@@ -4906,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9711d80d172f4c7cf18e4b00fee8a8c124d3a03f",
+      "index_object": "56161a805826ef9be5a1bf25d3cff3ef0b4bedf1",
       "kind": "file",
-      "bytes": 37232,
-      "sha256": "56c5ce17a20a7c65baea0e85acb2e070e315e1d49ddbb7bb24bb24db181acb3d",
+      "bytes": 37371,
+      "sha256": "915efdf2018cf69574a32235fa3ce3537a613406caf057e7d302b5515219dc5b",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "154d78aa75a0245db8cb433c225ec09bef1eb6ab",
+      "index_object": "1b3aed1d77744a674cf8c548a8cc968050e780b1",
       "kind": "file",
       "bytes": 6401,
-      "sha256": "e951016cec538aa7c755d5d5965d3985977598b5d004271413166a08752b6e3e",
+      "sha256": "fa951df8a63899b1e79886d3c45817f1451c11657237f5cf5013ebb80a7b5397",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "88a3fb42aea975785d76824f37a8c8c1c8b90d8d",
+      "index_object": "838e4795dfc27739748ec8c384b87e001b062c12",
       "kind": "file",
-      "bytes": 137970,
-      "sha256": "317ff236ab76a92a3ad569e3b8590ab1d36d13053fd00916d89a9c5b49851ccb",
+      "bytes": 138698,
+      "sha256": "48c8fe9e2681bf5556f4b20deb99730cc4efda1bb1817217ea28e24fea46598f",
       "executable": false
     },
     {
