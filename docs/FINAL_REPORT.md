@@ -94,6 +94,8 @@ entry point (25,156 to 24,468 bytes, not measured tokens).
 Method-attribute batch operations likewise moved to a conditional reference,
 retaining review and approval gates (14,765 to 14,214 bytes, not measured
 tokens).
+Per-tool launch-check examples moved to a conditional `4dtools` reference,
+retaining provenance and execution gates (24,743 to 23,484 bytes).
 FileMaker fixed-width guidance no longer treats ambiguous byte patterns as
 encoding detection or silently substitutes unsupported characters. It also
 preserves pre-existing catalog edits when investigating 4D rewrites.
@@ -444,11 +446,11 @@ are tested; its cases have not been evaluated by a model.
 |---|---|
 | `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 186 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
-| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 162 Markdown files |
-| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 162 Markdown files |
+| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 163 Markdown files |
+| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 163 Markdown files |
 | `python3 .github/scripts/skill_links.py --check` | No missing explicit `SKILL.md` targets detected; the larger mutually reachable group still requires semantic review |
-| `python3 .github/scripts/reference_reachability.py --check` | 111 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 64 unchanged, 116 changed, 32 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/reference_reachability.py --check` | 112 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 64 unchanged, 116 changed, 33 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |

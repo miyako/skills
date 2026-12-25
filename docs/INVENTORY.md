@@ -6,7 +6,7 @@ do not establish semantic completeness or ownership.
 
 Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
 
-Skills: 49. Skill reference files: 113 (1,579,123 bytes).
+Skills: 49. Skill reference files: 114 (1,580,817 bytes).
 
 | Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
 |---|---|---:|---:|---:|---:|---:|
@@ -40,7 +40,7 @@ Skills: 49. Skill reference files: 113 (1,579,123 bytes).
 | [4dsettings](../4d-skills/skills/4dsettings/SKILL.md) | project and artifact management | 1,161 | 42 | 172 | 0 | 0 |
 | [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 18,707 | 351 | 2,680 | 1 | 8,529 |
 | [4dstartup](../4d-skills/skills/4dstartup/SKILL.md) | forms and UI | 3,831 | 101 | 570 | 0 | 0 |
-| [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 24,743 | 534 | 3,037 | 3 | 15,145 |
+| [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 23,484 | 494 | 2,937 | 4 | 16,839 |
 | [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,946 | 266 | 1,871 | 1 | 7,714 |
 | [create-new-application-from-brief](../4d-skills/skills/create-new-application-from-brief/SKILL.md) | application challenges | 7,082 | 110 | 928 | 9 | 55,528 |
 | [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 4,950 | 118 | 764 | 0 | 0 |

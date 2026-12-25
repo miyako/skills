@@ -43,6 +43,8 @@ incidents, bulk-import guidance, tooltip migration and batch-attribute
 operations are conditionally loaded references. Subsequent safety edits
 mean these current sizes differ from the immediate before/after figures in
 the implementation report.
+`4dtools` is 23,484 bytes after moving per-tool launch-check examples to a
+conditional reference.
 
 For source revision `6ffdea8`, the ZIP generator and the six profile
 configurations produced the following **byte counts**, not context costs.
