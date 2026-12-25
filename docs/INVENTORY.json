@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 370,
-    "tracked_bytes": 3974421,
-    "tracked_markdown_bytes": 1950732,
+    "tracked_regular_files": 371,
+    "tracked_bytes": 3977517,
+    "tracked_markdown_bytes": 1952496,
     "skill_count": 49,
     "router": {
       "bytes": 26555,
@@ -721,10 +721,10 @@
       "group": "forms and UI",
       "purpose": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
       "description": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
-      "bytes": 27114,
-      "lines": 605,
-      "words": 3838,
-      "sha256": "53a14efb0105a217f89d5d7a32910d9c240c9969860cf0a283a169a3fc40c92d",
+      "bytes": 21719,
+      "lines": 461,
+      "words": 3008,
+      "sha256": "aaf31ca50b98541108547cd9b6b10f0dfa1fd3125d4a3a7a7556ae51e7b7e8be",
       "tokens": null,
       "references": [
         {
@@ -906,6 +906,11 @@
           "path": "4d-skills/skills/4dform/references/screenshot-rendering.md",
           "bytes": 13887,
           "sha256": "c678ab81b63f82f1dfa7fb9b649df45961c226f75c4aebba3e56fe3ea5ffe4a5"
+        },
+        {
+          "path": "4d-skills/skills/4dform/references/starting-skeleton.md",
+          "bytes": 6736,
+          "sha256": "3ca6694bacf9f7a8a64aa6c89c06d8e4988dd505b02daadd5cfb84a0eac8ccd5"
         },
         {
           "path": "4d-skills/skills/4dform/references/visual-assessment.md",
@@ -2554,10 +2559,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "cf4d95b950ccec9511b235c53668fcf8b60520b1",
+      "index_object": "301927c82493406614a8f635ec8ee23a2789fb11",
       "kind": "file",
-      "bytes": 19132,
-      "sha256": "7e3d8de7ec4e04c0865f0ad1edf446a5a94407a09078ae28081b8e99bbf597d4",
+      "bytes": 19774,
+      "sha256": "b51f539f45fe1dc69ddf910fed6dd17f3e8b7e3942633512d3df596134fa37b9",
       "executable": false
     },
     {
@@ -3454,10 +3459,10 @@
     {
       "path": "4d-skills/skills/4dform/SKILL.md",
       "index_mode": "100644",
-      "index_object": "0a783f17f58effb3fbc92aabfe468db96fd8816b",
+      "index_object": "276485889bc104420cce1d9d69a7bbc011390eab",
       "kind": "file",
-      "bytes": 27114,
-      "sha256": "53a14efb0105a217f89d5d7a32910d9c240c9969860cf0a283a169a3fc40c92d",
+      "bytes": 21719,
+      "sha256": "aaf31ca50b98541108547cd9b6b10f0dfa1fd3125d4a3a7a7556ae51e7b7e8be",
       "executable": false
     },
     {
@@ -3782,6 +3787,15 @@
       "kind": "file",
       "bytes": 13887,
       "sha256": "c678ab81b63f82f1dfa7fb9b649df45961c226f75c4aebba3e56fe3ea5ffe4a5",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dform/references/starting-skeleton.md",
+      "index_mode": "100644",
+      "index_object": "d921e22df9b3e107e8ea8251332b45a285dd3880",
+      "kind": "file",
+      "bytes": 6736,
+      "sha256": "3ca6694bacf9f7a8a64aa6c89c06d8e4988dd505b02daadd5cfb84a0eac8ccd5",
       "executable": false
     },
     {
@@ -4768,10 +4782,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "a977906bc5bb683f20295c4ab1a2d5248c4822a3",
+      "index_object": "a9e75af7aaacceb466365bcf76a145f292ec293b",
       "kind": "file",
-      "bytes": 19538,
-      "sha256": "58af414cbc2b018e14eaf188eaf072afdded76b2bfeb0120441af7c6554c7fc9",
+      "bytes": 19824,
+      "sha256": "dd1a937ea0a15ceba7b20e1de01dd822b1cbebe2d5f7205a6631f87d9bfe49a5",
       "executable": false
     },
     {
@@ -4782,10 +4796,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "358ebcd21b98c63d3fc26e50a5dff77f86df68d6",
+      "index_object": "3e57a3d5ff1be4310fbd4709c0356c0dc6787a2c",
       "kind": "file",
       "bytes": 6394,
-      "sha256": "06116ca64f5ac1bf4c799158efd3163a828a3c490fc1d950e5d3ea459d863f01",
+      "sha256": "0feb48207f60fffcbebba6a9f3b44d43b28c358cd90bdb68cda919e89d2f2ba3",
       "executable": false
     },
     {
@@ -4800,19 +4814,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "1784a05cab92f69bfaf86369165270cc6431b9cd",
+      "index_object": "72d75943b1d3418a5e09aa1cfa3985119b2a88ed",
       "kind": "file",
-      "bytes": 2739,
-      "sha256": "9efaab596001001ab37cd697d8478ca5ffd0ba0f53f85898f382036377b7d74f",
+      "bytes": 2876,
+      "sha256": "2754ea890aeb3aa5ce63dd7de911b2a009ca5669f08e1c151aa65fbf8833f5f9",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "f84bb32cdc653b839006677e2f8a8c8e4ff99627",
+      "index_object": "9e99a6afaf5294d1ccd3a0a415d6e47d53e0f5ea",
       "kind": "file",
-      "bytes": 44964,
-      "sha256": "48def347857e9e026e1aeb84d3544f4fd8d12bb3be1c37a2a3b677745940b8b9",
+      "bytes": 45654,
+      "sha256": "36762ee50d7c2fe29d90622f3190b90d8e309d1012cee298d152ed92a0dcd91f",
       "executable": false
     },
     {

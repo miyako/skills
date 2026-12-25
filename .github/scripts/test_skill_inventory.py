@@ -145,6 +145,16 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("five required checks", form)
         self.assertIn("Correct a\nverified schema gap separately", form)
 
+    def test_form_skeleton_retains_bindings_and_authorized_window_checks(self):
+        skill = inventory_module.SKILLS / "4dform"
+        entry = (skill / "SKILL.md").read_text(encoding="utf-8")
+        reference = (skill / "references" / "starting-skeleton.md").read_text(encoding="utf-8")
+        self.assertIn("references/starting-skeleton.md", entry)
+        self.assertIn("Form methods receive no parameters", entry)
+        self.assertIn('"method": "ObjectMethods/myButton.4dm"', reference)
+        self.assertIn("user authorizes a watched live test", reference)
+        self.assertIn("real-window resizing as unverified", reference)
+
     def test_existing_files_and_tool_installation_have_safety_gates(self):
         cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")
         project = (inventory_module.SKILLS / "4dproject" / "SKILL.md").read_text(encoding="utf-8")

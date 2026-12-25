@@ -31,6 +31,10 @@ The language pilot retains essential result-discriminator and construction
 rules in its entry point while routing detailed JSON examples and the class
 taxonomy to a reference. Updating its lookup binaries now follows the
 existing explicit-approval gate for replacements.
+The form pilot likewise routes the starting skeleton and form-method/window
+examples to a reference while retaining method-binding essentials. Sample
+geometry is explicitly contextual, and real-window resizing requires a
+user-authorized watched test; no new GUI behavior was validated.
 The Mandatory skill keeps
 its approval and validation gates in the entry point, with version-scoped
 experimental observations moved unchanged to a linked reference; its entry
@@ -101,7 +105,7 @@ The ledger is **not** an exhaustive ledger of original substantive rules. No exi
 skill, schema or reference was removed. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
 Against the original baseline, the file-level preservation check reports
-136 unchanged canonical files, 44 changed files, 23 added files and
+136 unchanged canonical files, 44 changed files, 24 added files and
 no removals. This comparison checks bytes and executable bits; it does not
 prove that every substantive rule has been identified or reviewed.
 
@@ -112,7 +116,7 @@ its own self-hash; semantic completeness and ownership are not established by
 these detections. The generated [Markdown summary](INVENTORY.md) reports
 per-skill and reference sizes without treating them as token counts.
 The reference reachability scanner finds no unreached Markdown references
-among the 103 tracked Markdown references by its literal-path rules; this
+among the 104 tracked Markdown references by its literal-path rules; this
 does not prove an agent will select them appropriately. It reports no
 unresolved local-path candidates or possible cross-skill-owner references
 under its literal-path rules. This does not establish semantic ownership.
@@ -142,10 +146,10 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 134 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 135 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
-| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 154 Markdown files |
-| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 154 Markdown files |
+| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 155 Markdown files |
+| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 155 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; the larger mutually reachable group still requires semantic review |
 | `python3 .github/scripts/reference_reachability.py` | 98 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
 | `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 136 unchanged, 44 changed, 18 added, none removed; all changed files have ledger entries, not necessarily every rule |
