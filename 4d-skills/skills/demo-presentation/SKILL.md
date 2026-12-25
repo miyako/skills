@@ -23,7 +23,7 @@ description: >
 
 | Pattern | Why |
 |---|---|
-| Sample inputs in a dropdown; index 0 is a localised placeholder ("質問の例…"); choosing an item fills the input **and runs** the action | no typing on stage, no IME mistakes |
+| Sample inputs in a dropdown; index 0 is a localised placeholder ("質問の例…"); choosing an item fills the input and may run the action after its effects are reviewed and authorized | no typing on stage, no IME mistakes |
 | Free input still allowed | the audience asks "what about …?" |
 | Show both sides of a comparison at once (last indexed ms / last scan ms) | the point survives a toggle |
 | Readiness in the form: status line, action disabled until ready | no "is it frozen?" moments |
@@ -36,7 +36,8 @@ downloads and review their source, then open the demo and load the model.
 
 ## Language Decisions (ask early)
 
-1. **UI language**: follows the OS; ship en + ja XLIFF (`4dlocalise`).
+1. **UI language**: choose with the owner; for an en/ja demo, follow the OS
+   and ship en + ja XLIFF (`4dlocalise`).
    Add an in-app switch when the presenter shows both languages or
    attendees run a 4D in another language (`4dlocalise`).
    Localising a whole demo end to end: `demo-localise`.
@@ -83,9 +84,9 @@ Record what was not seen in a real Japanese environment:
 
 ## Checklist
 
-- [ ] Sample inputs in a dropdown that runs on selection
+- [ ] Sample inputs selectable; any action run on selection is reviewed and authorized
 - [ ] Comparison values visible side by side
 - [ ] Demo warmed up before the session; any downloads authorized
 - [ ] UI / data / presentation language decisions recorded
 - [ ] `colorScheme` pinned on every demo form (or both schemes captured)
-- [ ] Verification gaps listed in the PR
+- [ ] Verification gaps recorded with the work or in an existing PR

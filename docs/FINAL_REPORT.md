@@ -97,7 +97,9 @@ impact review, and warmup downloads require authorization. The launcher
 example now states its equal-width assumption and limits worker ownership to
 its demo windows. The comparison guide checks form bindings instead of
 assuming a shared class guarantees identical behavior and scopes a measured
-offset to its observed case; no new GUI behavior was validated.
+offset to its observed case. Presentation guidance reviews automatic sample
+actions and does not assume every audience needs en/ja; no new GUI behavior
+was validated.
 
 Shareable-demo guidance now treats scheduled direct pushes as a separate
 owner choice and protects legitimate close and cleanup behavior. Its

@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4138111,
-    "tracked_markdown_bytes": 1996143,
+    "tracked_bytes": 4139028,
+    "tracked_markdown_bytes": 1996395,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -2065,10 +2065,10 @@
       "group": "demonstrations",
       "purpose": "Make a 4D demo work live in front of an audience, especially in Japan: typo-free sample inputs, visible comparisons, readiness shown in the form, separate UI-language and data-language decisions, Japanese wording, and what must be checked on a Japanese OS (fonts, IME, built-in strings) before the session. Use when preparing a demo for a webinar, seminar or presentation, or when localising a demo for a Japanese audience.",
       "description": "Make a 4D demo work live in front of an audience, especially in Japan: typo-free sample inputs, visible comparisons, readiness shown in the form, separate UI-language and data-language decisions, Japanese wording, and what must be checked on a Japanese OS (fonts, IME, built-in strings) before the session. Use when preparing a demo for a webinar, seminar or presentation, or when localising a demo for a Japanese audience.",
-      "bytes": 4261,
-      "lines": 91,
-      "words": 693,
-      "sha256": "a58e1d5a1efde9cf07b1306d8bc291f9acf179d432c7398486f026746ffafe75",
+      "bytes": 4410,
+      "lines": 92,
+      "words": 718,
+      "sha256": "ff2d1a0d3cef187f294d66257fff4ee44a51a3567f715503fb7f0788db1725c6",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -4597,10 +4597,10 @@
     {
       "path": "4d-skills/skills/demo-presentation/SKILL.md",
       "index_mode": "100644",
-      "index_object": "1854034f9195e96897c5e2a681336fed410e7998",
+      "index_object": "3546846ceeedd8fc0988e34bd9e53037c14c4bc5",
       "kind": "file",
-      "bytes": 4261,
-      "sha256": "a58e1d5a1efde9cf07b1306d8bc291f9acf179d432c7398486f026746ffafe75",
+      "bytes": 4410,
+      "sha256": "ff2d1a0d3cef187f294d66257fff4ee44a51a3567f715503fb7f0788db1725c6",
       "executable": false
     },
     {
@@ -4903,10 +4903,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "9f48bfab8a41d8237111c067d8255b4c463d994a",
+      "index_object": "874f0c2f3af557e801dd7c54125c3f088b539b99",
       "kind": "file",
-      "bytes": 34016,
-      "sha256": "13ed3f58eb0210913c8a09467416d25b75c58888e1004faef8298820c5f23273",
+      "bytes": 34119,
+      "sha256": "f25a3f1287e327a207dcc302d7ae537b3bf3a2228860e514d66f6e2d9add8f50",
       "executable": false
     },
     {
@@ -4917,10 +4917,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "d90e52d4a18013f6bdad6b5a561b20765f6903bd",
+      "index_object": "0afdaff4a233546bdd3dbbdcc1d9daef211a27ea",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "43f379f54630ea7eba348cfa61cb253dacede09f8140d2d74e0a97b53f296f87",
+      "sha256": "107de65ae227f4f78bb5c732ce59e8c527806fc7c24e412067db909600f924fe",
       "executable": false
     },
     {
@@ -4944,10 +4944,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "ad9388a1b31df4fb43cdb737de65f05099c3cd40",
+      "index_object": "b2946d2f86fb9475f9cbff348c4b64b1731416ea",
       "kind": "file",
-      "bytes": 112973,
-      "sha256": "bda2f888cd2e9941fbbd26bacbbf0263c39d8067836a48fc443c4f1ce318c763",
+      "bytes": 113638,
+      "sha256": "28a4eb5fe5519ee4eeded6fbab9f7047eb40528345392bf6463545521d7f469b",
       "executable": false
     },
     {
