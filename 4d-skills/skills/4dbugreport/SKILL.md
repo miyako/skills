@@ -91,9 +91,12 @@ Capture it; do not type it from memory.
 
 ## Reproduction project
 
-* **Standalone.** No components, plugins, external tools, network services or
-  data from the original project. Recreate only the tables, fields, indexes
-  and relations the cases need, in `catalog.4DCatalog`.
+* **Standalone where possible.** Avoid components, plugins, external tools,
+  network services and data from the original project. Recreate only the
+  tables, fields, indexes and relations the cases need, in `catalog.4DCatalog`.
+  If a dependency is essential to reproduce the interaction, identify and
+  minimize it, obtain authorization before using or sharing it, and record
+  any part that cannot be reproduced or packaged safely.
 * **`Project/Sources/dependencies.json` must exist**
   (`{"version":2100,"dependencies":{}}`): without it headless 4D can stop at the
   component import dialog and never run the startup method.
@@ -124,10 +127,12 @@ condition sends 4D to the wrong code. Before writing:
   relation field", test a relation field *without* an index and an indexed
   field *without* a relation. A control that differs in two ways proves
   nothing.
-* **Run each case through every entry point that could share the code**:
+* **Compare relevant entry points where available and authorized**:
   ORDA `query()`, classic `QUERY`, `QUERY BY FORMULA`, `QUERY BY SQL`,
-  `SQL EXECUTE`, the SQL server, REST. Agreement between entry points points
-  at the shared engine; disagreement narrows it.
+  `SQL EXECUTE`, the SQL server, REST. Use isolated test resources and do
+  not enable or contact services without authorization. Agreement between
+  entry points is evidence consistent with shared behavior; disagreement
+  narrows it. Record entry points not tested.
 * **Check the inverse operation** (`NOT IN` for `IN`, `#` for `=`, descending
   for ascending): a mirror-image wrong result is a strong clue.
 * **Run authorized available 4D builds**, LTS and feature release; list
@@ -165,8 +170,8 @@ python3 "$SKILLSET/skills/4dbugreport/scripts/run_repro.py" \
 ```
 
 Without `--app` it runs every 4D found under `/Applications/4D*` (macOS) or
-`%ProgramFiles%\4D\*` (Windows); specify `--app` to limit the authorized
-builds. The default output directory is a new sibling named
+`%ProgramFiles%\4D\*` (Windows); specify `--app` unless every discovered build
+is authorized. The default output directory is a new sibling named
 `<project>-repro-output`. A timeout may indicate a dialog, hang or missing
 `QUIT 4D`; the runner reports failures and saves available diagnostics
 locally, outside the zip. It rejects symlinks in copied project content and
@@ -184,7 +189,7 @@ verified independent location outside disposable worktrees.
 ## Checklist
 
 * [ ] Isolation attempts and any required components, plugins or services recorded
-* [ ] Minimal standalone project with `dependencies.json`, seeded data, one `Repro`
+* [ ] Minimal project with `dependencies.json`, seeded data, one `Repro`, and any essential dependencies documented
 * [ ] Every suspected cause has a control; the trigger is the narrowest supported condition
 * [ ] Relevant entry points and authorized available builds run; omissions recorded
 * [ ] Environment captured: OS version and build, architecture, 4D version and build, mode

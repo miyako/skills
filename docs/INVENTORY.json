@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 382,
-    "tracked_bytes": 4154076,
-    "tracked_markdown_bytes": 2000406,
+    "tracked_bytes": 4155633,
+    "tracked_markdown_bytes": 2000942,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -64,10 +64,10 @@
       "group": "tooling and development",
       "purpose": "Prepare a bug report for 4D that 4D can act on: a title, summary, environment (platform, OS version and build, architecture, 4D version and build number), description, steps to reproduce, expected and actual results, notes, workaround and what was not tested, plus a ready-to-test standalone reproduction project. Covers isolating the real trigger with variants and controls, running the repro headless on selected installed 4D builds with run_repro.py, capturing environment facts for privacy review, and packaging. Use when 4D (the language, ORDA, SQL, a command, the compiler, a form) behaves differently from its documentation and the user wants to report it.",
       "description": "Prepare a bug report for 4D that 4D can act on: a title, summary, environment (platform, OS version and build, architecture, 4D version and build number), description, steps to reproduce, expected and actual results, notes, workaround and what was not tested, plus a ready-to-test standalone reproduction project. Covers isolating the real trigger with variants and controls, running the repro headless on selected installed 4D builds with run_repro.py, capturing environment facts for privacy review, and packaging. Use when 4D (the language, ORDA, SQL, a command, the compiler, a form) behaves differently from its documentation and the user wants to report it.",
-      "bytes": 10374,
-      "lines": 193,
-      "words": 1568,
-      "sha256": "48328bc28689b5cb65a06fa0d3024f580a976990370c50497de1a7cee8705d14",
+      "bytes": 10780,
+      "lines": 198,
+      "words": 1621,
+      "sha256": "2a9c1c56f8c201762eaac92d9d9e74cc99f00a08f6921c94c1594a376761a058",
       "tokens": null,
       "references": [
         {
@@ -2998,10 +2998,10 @@
     {
       "path": "4d-skills/skills/4dbugreport/SKILL.md",
       "index_mode": "100644",
-      "index_object": "bc08c1e9ee51f1129d9e9a27584eefbd4d5ecc26",
+      "index_object": "24856176c0d33383b29e84f1efbd62aa2a9c8940",
       "kind": "file",
-      "bytes": 10374,
-      "sha256": "48328bc28689b5cb65a06fa0d3024f580a976990370c50497de1a7cee8705d14",
+      "bytes": 10780,
+      "sha256": "2a9c1c56f8c201762eaac92d9d9e74cc99f00a08f6921c94c1594a376761a058",
       "executable": false
     },
     {
@@ -4906,10 +4906,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "b0b083d482926bb205ea497200632bc9f0c34a05",
+      "index_object": "03e57c4ac2c67ea6cd93b453f0a7ab24c2b41316",
       "kind": "file",
-      "bytes": 35849,
-      "sha256": "86df625fe948e32ef063430b31b0abcd4bedface270cc56900734a1d605cd24e",
+      "bytes": 35979,
+      "sha256": "73b39ebda5ee3ec6f591e201c6e54943974fae2f8665ef63cb5e02c13fdc64d5",
       "executable": false
     },
     {
@@ -4920,10 +4920,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "4f7289f75681504df491de826015f0ef80604273",
+      "index_object": "2a322efa639f970277a103465526c7b66b2e177e",
       "kind": "file",
       "bytes": 6400,
-      "sha256": "0f78f4095274bfad46cd06e972e80f2496cb61693c157fc90d1ac92434d59d32",
+      "sha256": "97867a25ee2359f9927fe461b4d1f4d8374426c5530eb14c55b470e30eff274c",
       "executable": false
     },
     {
@@ -4947,10 +4947,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "b0186d9e65eb417c2630d0643f6743d2569bee00",
+      "index_object": "3f1027769a0fcea4dd17fb5d0ccae95e7ce1415d",
       "kind": "file",
-      "bytes": 123273,
-      "sha256": "893aa8838d3941bb23703f86c55c6ed5fc34ace0745ad177615330d7cad9d91e",
+      "bytes": 124294,
+      "sha256": "248a0aefd9a86a1c908cd965fb17043ffab7cc7ab8d52c7c449b15dfec494ebf",
       "executable": false
     },
     {

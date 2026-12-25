@@ -233,7 +233,9 @@ copies and fresh data paths, refuses an existing output directory, preserves
 failure diagnostics locally, and checks result markers and table counts.
 Packaging uses an unmodified filtered snapshot. Copies are not a security
 sandbox and exclusions cannot guarantee sanitization; all artifacts require
-review before sharing. Report attachments use a separate archive path even
+review before sharing. Essential reproduction dependencies and authorized
+entry points are documented rather than forcing a misleading standalone
+claim. Report attachments use a separate archive path even
 when the project folder is named `report`. Fake executables exercise these
 paths; no live 4D reproduction was run for this change.
 
