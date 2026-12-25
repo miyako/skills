@@ -33,8 +33,6 @@ def objects(form):
 
 def check(form_dir):
     form_path = os.path.join(form_dir, "form.4DForm")
-    if not os.path.isfile(form_path):
-        return [], []
     with open(form_path, encoding="utf-8-sig") as fh:
         form = json.load(fh)
     problems, warnings = [], []

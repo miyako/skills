@@ -25,8 +25,6 @@ def walk(node, found):
 
 def check(form_dir):
     form = os.path.join(form_dir, "form.4DForm")
-    if not os.path.isfile(form):
-        return []
     with open(form, encoding="utf-8-sig") as fh:
         data = json.load(fh)
     nodes = []

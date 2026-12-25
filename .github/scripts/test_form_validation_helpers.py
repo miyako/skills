@@ -54,6 +54,19 @@ class FormValidationHelpersTest(unittest.TestCase):
                     self.assertEqual(result.returncode, 2, result.stderr)
                     self.assertIn("ERROR:", result.stderr)
 
+    def test_helpers_do_not_ignore_a_disappeared_form(self):
+        for module in ("check_object_methods", "check_documented_rules"):
+            with self.subTest(helper=module):
+                result = subprocess.run(
+                    [sys.executable, "-c",
+                     f"import sys; sys.path.insert(0, sys.argv[1]); "
+                     f"import {module} as helper; helper.check(sys.argv[2])",
+                     str(SCRIPTS), str(self.root / "missing")],
+                    capture_output=True, text=True,
+                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("FileNotFoundError", result.stderr)
+
     def test_form_audit_rejects_missing_inputs(self):
         form_file = self.form / "form.4DForm"
         for args in ((), ("--project",), (str(self.root / "missing"),),

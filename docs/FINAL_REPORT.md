@@ -342,7 +342,8 @@ observations.
 The form done-gate now resolves its bundled helpers from the skillset root.
 The object-method and documented-rule helpers reject missing or empty inputs
 instead of reporting success; the latter also checks an explicitly supplied
-form directory. Synthetic consumer-root subprocess tests cover these paths.
+form directory. Synthetic consumer-root subprocess tests cover these paths
+and check that missing files are not ignored during validation.
 The form layout/property audit also rejects an empty form list or invalid
 project path rather than returning a successful zero-form result. The layout
 calculator rejects missing, negative or malformed selected pages instead of
@@ -489,7 +490,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 197 passed, including mocked release/provisioning and token-budget tests, helper-path and form-helper regressions, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 198 passed, including mocked release/provisioning and token-budget tests, helper-path and form-helper regressions, fake-button safety regressions, macOS packaging fixtures and a Node simulated-DOM fixture |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 165 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 165 Markdown files |
