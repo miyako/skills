@@ -1,0 +1,4644 @@
+{
+  "profile_manifest_sha256": "61ab6771f44c31407531c45fc85d0aa0f3aec58f91166041e38c21ad0f6aa0b4",
+  "source_revision": "8b83fd777e3304de2de0f207739511fd2c0a117a",
+  "router_sha256": "55d5eb9d3fea6847a3c462ef05c9e6d422f7f9bd00e0683e7bd07f1486444785",
+  "fixture_sha256": "ad7baad80f457b996768cfbc772fdce16326bf56594dc69b82539b1119d51cf7",
+  "harness_sha256": "f1146cbff9466d5b5b159624beec5ea83ede7226d66c43f6dfd54ce90b4ef318",
+  "model_sha256": "49008e7cc7edadf154c8748904a89ee86eb6905d220aac568f6b7b92ca6aa0c6",
+  "model_file": "gemma-4-E4B-it-Q8_0.gguf",
+  "server_model_meta": {
+    "vocab_type": 2,
+    "n_vocab": 262144,
+    "n_ctx": 32768,
+    "n_ctx_train": 131072,
+    "n_embd": 2560,
+    "n_params": 7518069290,
+    "size": 8015415464,
+    "ftype": "Q8_0"
+  },
+  "settings": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "top_k": 40,
+    "max_tokens": 256,
+    "context": 32768,
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "mode": "enforced"
+  },
+  "limits": "Model identity is server-reported; this tests routing/tools, not task correctness.",
+  "results": [
+    {
+      "case": "project",
+      "seed": 41,
+      "expected": "4dproject",
+      "selected": "4dproject",
+      "final": "{\"primary\":\"4dproject\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dproject"
+          },
+          "ok": true,
+          "output_bytes": 1430,
+          "output_sha256": "ee01a26d149c629729f546c2986c6b338dcd3256232fd8f163579c80449f61bb"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dproject/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 290,
+          "output_sha256": "93b75069f88f912215101071af4e57b64c86a05d81c08334b688b19d2c77a1d3"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dproject/SKILL.md",
+            "section": "4D Version Detection"
+          },
+          "ok": true,
+          "output_bytes": 482,
+          "output_sha256": "b9402ab2cf86e0091fed8bdf154e671f5db5bec2c8004c246c130ed5513e8682"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1461,
+          "total_tokens": 1489,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 38,
+          "prompt_tokens": 1608,
+          "total_tokens": 1646,
+          "prompt_tokens_details": {
+            "cached_tokens": 1488
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1760,
+          "total_tokens": 1775,
+          "prompt_tokens_details": {
+            "cached_tokens": 472
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "323144eefab5ff3e61e1263d14de594289b1b17d7ba037d6efeb491ddab55334",
+        "selected": "4dproject",
+        "final": "{\"primary\":\"4dproject\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1833,
+          "total_tokens": 1848,
+          "prompt_tokens_details": {
+            "cached_tokens": 1774
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "project",
+      "seed": 42,
+      "expected": "4dproject",
+      "selected": "4dproject",
+      "final": "{\"primary\":\"4dproject\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dproject"
+          },
+          "ok": true,
+          "output_bytes": 1430,
+          "output_sha256": "ee01a26d149c629729f546c2986c6b338dcd3256232fd8f163579c80449f61bb"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dproject/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 290,
+          "output_sha256": "93b75069f88f912215101071af4e57b64c86a05d81c08334b688b19d2c77a1d3"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 10,
+            "path": "canonical/skills/4dproject/SKILL.md",
+            "section": "4D Version Detection"
+          },
+          "ok": true,
+          "output_bytes": 377,
+          "output_sha256": "58092054e88397221e46a34cd35ab3f72af7bf4f2429f2c9417d492f3cefe976"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 472
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1461,
+          "total_tokens": 1489,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 38,
+          "prompt_tokens": 1608,
+          "total_tokens": 1646,
+          "prompt_tokens_details": {
+            "cached_tokens": 1488
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1697,
+          "total_tokens": 1712,
+          "prompt_tokens_details": {
+            "cached_tokens": 1243
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "75c271bb372dc6774b4eb856a5fbfbd9303c2f641b1476fbc4aa737258f2e381",
+        "selected": "4dproject",
+        "final": "{\"primary\":\"4dproject\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1770,
+          "total_tokens": 1785,
+          "prompt_tokens_details": {
+            "cached_tokens": 1711
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "project",
+      "seed": 43,
+      "expected": "4dproject",
+      "selected": "4dproject",
+      "final": "{\"primary\":\"4dproject\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dproject"
+          },
+          "ok": true,
+          "output_bytes": 1430,
+          "output_sha256": "ee01a26d149c629729f546c2986c6b338dcd3256232fd8f163579c80449f61bb"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dproject/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 290,
+          "output_sha256": "93b75069f88f912215101071af4e57b64c86a05d81c08334b688b19d2c77a1d3"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 10,
+            "path": "canonical/skills/4dproject/SKILL.md",
+            "section": "4D Version Detection"
+          },
+          "ok": true,
+          "output_bytes": 377,
+          "output_sha256": "58092054e88397221e46a34cd35ab3f72af7bf4f2429f2c9417d492f3cefe976"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 472
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1461,
+          "total_tokens": 1489,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 38,
+          "prompt_tokens": 1608,
+          "total_tokens": 1646,
+          "prompt_tokens_details": {
+            "cached_tokens": 1488
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1697,
+          "total_tokens": 1712,
+          "prompt_tokens_details": {
+            "cached_tokens": 472
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "6e380599b5c856b3175e599f585a2cbed37c179fa4594f1418e2720979e37e58",
+        "selected": "4dproject",
+        "final": "{\"primary\":\"4dproject\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1770,
+          "total_tokens": 1785,
+          "prompt_tokens_details": {
+            "cached_tokens": 1711
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "catalog",
+      "seed": 41,
+      "expected": "4dcatalog",
+      "selected": "4dcatalog",
+      "final": "{\"primary\":\"4dcatalog\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcatalog"
+          },
+          "ok": true,
+          "output_bytes": 504,
+          "output_sha256": "ef40d4d3c3a9eac9202e09c7c06957ccc47fd2df16e0f3eafce03595bf6e0af4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcatalog/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 817,
+          "output_sha256": "35c9452f4c8f1ccdb956583674a9509bb96024cc360fe11d8fe6406136492385"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dcatalog/SKILL.md",
+            "section": "Schema"
+          },
+          "ok": true,
+          "output_bytes": 296,
+          "output_sha256": "2a77168fe69de52acfe0e00dd88760430b22b8d3b85e86c5e7ab5f4b0d4f89bc"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 988,
+          "total_tokens": 1005,
+          "prompt_tokens_details": {
+            "cached_tokens": 472
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1236,
+          "total_tokens": 1264,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1558,
+          "total_tokens": 1588,
+          "prompt_tokens_details": {
+            "cached_tokens": 1263
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1597,
+          "total_tokens": 1612,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "ead0ca2197666659cf476bab3ecaf28449efe848cdabdf2724c378a8f830a4c4",
+        "selected": "4dcatalog",
+        "final": "{\"primary\":\"4dcatalog\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1670,
+          "total_tokens": 1685,
+          "prompt_tokens_details": {
+            "cached_tokens": 1611
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "catalog",
+      "seed": 42,
+      "expected": "4dcatalog",
+      "selected": "4dcatalog",
+      "final": "{\"primary\":\"4dcatalog\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcatalog"
+          },
+          "ok": true,
+          "output_bytes": 504,
+          "output_sha256": "ef40d4d3c3a9eac9202e09c7c06957ccc47fd2df16e0f3eafce03595bf6e0af4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcatalog/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 817,
+          "output_sha256": "35c9452f4c8f1ccdb956583674a9509bb96024cc360fe11d8fe6406136492385"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dcatalog/SKILL.md",
+            "section": "Schema"
+          },
+          "ok": true,
+          "output_bytes": 296,
+          "output_sha256": "2a77168fe69de52acfe0e00dd88760430b22b8d3b85e86c5e7ab5f4b0d4f89bc"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 988,
+          "total_tokens": 1005,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1236,
+          "total_tokens": 1264,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1558,
+          "total_tokens": 1588,
+          "prompt_tokens_details": {
+            "cached_tokens": 1263
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1597,
+          "total_tokens": 1612,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "11963c8ce4e3c9d4d56f9c770d96b83e0962c5175e437b2f3328ee0d509de84b",
+        "selected": "4dcatalog",
+        "final": "{\"primary\":\"4dcatalog\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1670,
+          "total_tokens": 1685,
+          "prompt_tokens_details": {
+            "cached_tokens": 1611
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "catalog",
+      "seed": 43,
+      "expected": "4dcatalog",
+      "selected": "4dcatalog",
+      "final": "{\"primary\":\"4dcatalog\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcatalog"
+          },
+          "ok": true,
+          "output_bytes": 504,
+          "output_sha256": "ef40d4d3c3a9eac9202e09c7c06957ccc47fd2df16e0f3eafce03595bf6e0af4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcatalog/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 817,
+          "output_sha256": "35c9452f4c8f1ccdb956583674a9509bb96024cc360fe11d8fe6406136492385"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dcatalog/SKILL.md",
+            "section": "Schema"
+          },
+          "ok": true,
+          "output_bytes": 296,
+          "output_sha256": "2a77168fe69de52acfe0e00dd88760430b22b8d3b85e86c5e7ab5f4b0d4f89bc"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 988,
+          "total_tokens": 1005,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1236,
+          "total_tokens": 1264,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1558,
+          "total_tokens": 1588,
+          "prompt_tokens_details": {
+            "cached_tokens": 1263
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1597,
+          "total_tokens": 1612,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "b34d3bf506f3b75b8c52c2a112100cbb5bc175623156d046fb9ccc4aace6e01d",
+        "selected": "4dcatalog",
+        "final": "{\"primary\":\"4dcatalog\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1670,
+          "total_tokens": 1685,
+          "prompt_tokens_details": {
+            "cached_tokens": 1611
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "orda",
+      "seed": 41,
+      "expected": "4dorda",
+      "selected": "4dorda",
+      "final": "{\"primary\":\"4dorda\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dorda"
+          },
+          "ok": true,
+          "output_bytes": 549,
+          "output_sha256": "6bfc4bc99849da2978dbda29fa4025f0edd49fa5b7247fb601ff8e6d6308969c"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dorda/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 276,
+          "output_sha256": "51fd6d316760793312ea1f544d111a59a3698c999c33f4fbc6867f94390a81d0"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dorda/SKILL.md\",\"section\":\"query() syntax, placeholders, null handling, formulas, vector similarity -- `references/queries.md`\"}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n14: # 4D ORDA\n16: ## Scope\n28: ### Not in this skill\n39: ## Route Table\n56: ## Basics\n134: ## Null Safety\n226: ## Saving and Dropping\n345: ### Save only on confirmation\n355: ## Bulk Import -- `fromCollection()`\n363: ## Entity Classes and Computed Attributes\n395: ## Checklist\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dorda/SKILL.md",
+            "section": "Basics"
+          },
+          "ok": true,
+          "output_bytes": 1733,
+          "output_sha256": "1b41888f36701397bd2633698885bd4b287f31a5bb8349f62f6515a0c9ca292b"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 986,
+          "total_tokens": 1003,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1242,
+          "total_tokens": 1270,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1377,
+          "total_tokens": 1427,
+          "prompt_tokens_details": {
+            "cached_tokens": 1269
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1551,
+          "total_tokens": 1582,
+          "prompt_tokens_details": {
+            "cached_tokens": 1426
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2041,
+          "total_tokens": 2056,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "96f1b126e10e76b774870b957a05a489dad51ddb6fcf154858c348f2f9976d03",
+        "selected": "4dorda",
+        "final": "{\"primary\":\"4dorda\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2114,
+          "total_tokens": 2129,
+          "prompt_tokens_details": {
+            "cached_tokens": 2055
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": false
+    },
+    {
+      "case": "orda",
+      "seed": 42,
+      "expected": "4dorda",
+      "selected": "4dorda",
+      "final": "{\"primary\":\"4dorda\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dorda"
+          },
+          "ok": true,
+          "output_bytes": 549,
+          "output_sha256": "6bfc4bc99849da2978dbda29fa4025f0edd49fa5b7247fb601ff8e6d6308969c"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dorda/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 276,
+          "output_sha256": "51fd6d316760793312ea1f544d111a59a3698c999c33f4fbc6867f94390a81d0"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dorda/SKILL.md\",\"section\":\"query() syntax, placeholders, null handling, formulas, vector similarity -- `references/queries.md`\"}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n14: # 4D ORDA\n16: ## Scope\n28: ### Not in this skill\n39: ## Route Table\n56: ## Basics\n134: ## Null Safety\n226: ## Saving and Dropping\n345: ### Save only on confirmation\n355: ## Bulk Import -- `fromCollection()`\n363: ## Entity Classes and Computed Attributes\n395: ## Checklist\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dorda/SKILL.md",
+            "section": "Basics"
+          },
+          "ok": true,
+          "output_bytes": 1733,
+          "output_sha256": "1b41888f36701397bd2633698885bd4b287f31a5bb8349f62f6515a0c9ca292b"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 986,
+          "total_tokens": 1003,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1242,
+          "total_tokens": 1270,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1377,
+          "total_tokens": 1427,
+          "prompt_tokens_details": {
+            "cached_tokens": 1269
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1551,
+          "total_tokens": 1582,
+          "prompt_tokens_details": {
+            "cached_tokens": 1426
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2041,
+          "total_tokens": 2056,
+          "prompt_tokens_details": {
+            "cached_tokens": 2036
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "9748747b92a801b50c2fdb0a36d8b61125c2414cbf7adb0685a007f53eafe50c",
+        "selected": "4dorda",
+        "final": "{\"primary\":\"4dorda\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2114,
+          "total_tokens": 2129,
+          "prompt_tokens_details": {
+            "cached_tokens": 2055
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": false
+    },
+    {
+      "case": "orda",
+      "seed": 43,
+      "expected": "4dorda",
+      "selected": "4dorda",
+      "final": "{\"primary\":\"4dorda\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dorda"
+          },
+          "ok": true,
+          "output_bytes": 549,
+          "output_sha256": "6bfc4bc99849da2978dbda29fa4025f0edd49fa5b7247fb601ff8e6d6308969c"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dorda/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 276,
+          "output_sha256": "51fd6d316760793312ea1f544d111a59a3698c999c33f4fbc6867f94390a81d0"
+        },
+        {
+          "name": "retrieve",
+          "arguments": "{\"path\":\"canonical/skills/4dorda/SKILL.md\",\"section\":\"query() syntax, placeholders, null handling, formulas, vector similarity -- `references/queries.md`\"}",
+          "ok": false,
+          "error": "section must match exactly one heading; list headings first\nAvailable headings:\n14: # 4D ORDA\n16: ## Scope\n28: ### Not in this skill\n39: ## Route Table\n56: ## Basics\n134: ## Null Safety\n226: ## Saving and Dropping\n345: ### Save only on confirmation\n355: ## Bulk Import -- `fromCollection()`\n363: ## Entity Classes and Computed Attributes\n395: ## Checklist\n"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dorda/SKILL.md",
+            "section": "Basics"
+          },
+          "ok": true,
+          "output_bytes": 1733,
+          "output_sha256": "1b41888f36701397bd2633698885bd4b287f31a5bb8349f62f6515a0c9ca292b"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 986,
+          "total_tokens": 1003,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1242,
+          "total_tokens": 1270,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 50,
+          "prompt_tokens": 1377,
+          "total_tokens": 1427,
+          "prompt_tokens_details": {
+            "cached_tokens": 1269
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1551,
+          "total_tokens": 1582,
+          "prompt_tokens_details": {
+            "cached_tokens": 1426
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2041,
+          "total_tokens": 2056,
+          "prompt_tokens_details": {
+            "cached_tokens": 2036
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "69db0f210ee5736f82cc5ccc8f6f127252d6493cefe89a6342dc00ebaacc371c",
+        "selected": "4dorda",
+        "final": "{\"primary\":\"4dorda\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2114,
+          "total_tokens": 2129,
+          "prompt_tokens_details": {
+            "cached_tokens": 2055
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": false
+    },
+    {
+      "case": "form",
+      "seed": 41,
+      "expected": "4dform",
+      "selected": "4dform",
+      "final": "{\"primary\":\"4dform\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dform"
+          },
+          "ok": true,
+          "output_bytes": 557,
+          "output_sha256": "4b85a6dffc1bca83c75ffeae7ae5b38aa0139136c5bce1447a3864056dbeba69"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dform/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 598,
+          "output_sha256": "346d837c9ac35695d9a152761f3f4c4c37de780ccdb80a57026650a5eea3cf8a"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dform/SKILL.md",
+            "section": "## Scope"
+          },
+          "ok": true,
+          "output_bytes": 1509,
+          "output_sha256": "7adbb00272c92ceaceec2bfcc123e0a75eb8a878abaa3621a614f7f578d8fc75"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 990,
+          "total_tokens": 1007,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1254,
+          "total_tokens": 1282,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1506,
+          "total_tokens": 1537,
+          "prompt_tokens_details": {
+            "cached_tokens": 1281
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1919,
+          "total_tokens": 1934,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "08523486d3d4c75e8cda9ae319e7fdc14baa9f610b3d660e3ddc5d8e7d25a08d",
+        "selected": "4dform",
+        "final": "{\"primary\":\"4dform\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1992,
+          "total_tokens": 2007,
+          "prompt_tokens_details": {
+            "cached_tokens": 1933
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "form",
+      "seed": 42,
+      "expected": "4dform",
+      "selected": "4dform",
+      "final": "{\"primary\":\"4dform\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dform"
+          },
+          "ok": true,
+          "output_bytes": 557,
+          "output_sha256": "4b85a6dffc1bca83c75ffeae7ae5b38aa0139136c5bce1447a3864056dbeba69"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dform/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 598,
+          "output_sha256": "346d837c9ac35695d9a152761f3f4c4c37de780ccdb80a57026650a5eea3cf8a"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dform/SKILL.md",
+            "section": "## Scope"
+          },
+          "ok": true,
+          "output_bytes": 1509,
+          "output_sha256": "7adbb00272c92ceaceec2bfcc123e0a75eb8a878abaa3621a614f7f578d8fc75"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 990,
+          "total_tokens": 1007,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1254,
+          "total_tokens": 1282,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1506,
+          "total_tokens": 1537,
+          "prompt_tokens_details": {
+            "cached_tokens": 1281
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1919,
+          "total_tokens": 1934,
+          "prompt_tokens_details": {
+            "cached_tokens": 1914
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "9c56b9fbcec18d22d211fbbd5dcb79e5c10833a0b27fa1718039a58a8a973027",
+        "selected": "4dform",
+        "final": "{\"primary\":\"4dform\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1992,
+          "total_tokens": 2007,
+          "prompt_tokens_details": {
+            "cached_tokens": 1933
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "form",
+      "seed": 43,
+      "expected": "4dform",
+      "selected": "4dform",
+      "final": "{\"primary\":\"4dform\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dform"
+          },
+          "ok": true,
+          "output_bytes": 557,
+          "output_sha256": "4b85a6dffc1bca83c75ffeae7ae5b38aa0139136c5bce1447a3864056dbeba69"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dform/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 598,
+          "output_sha256": "346d837c9ac35695d9a152761f3f4c4c37de780ccdb80a57026650a5eea3cf8a"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dform/SKILL.md",
+            "section": "## Scope"
+          },
+          "ok": true,
+          "output_bytes": 1509,
+          "output_sha256": "7adbb00272c92ceaceec2bfcc123e0a75eb8a878abaa3621a614f7f578d8fc75"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 990,
+          "total_tokens": 1007,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1254,
+          "total_tokens": 1282,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1506,
+          "total_tokens": 1537,
+          "prompt_tokens_details": {
+            "cached_tokens": 1281
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1919,
+          "total_tokens": 1934,
+          "prompt_tokens_details": {
+            "cached_tokens": 1914
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "901c716380c19c875612d8b486ea7631e15f833f06576c5c353d50d4a2f66a44",
+        "selected": "4dform",
+        "final": "{\"primary\":\"4dform\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1992,
+          "total_tokens": 2007,
+          "prompt_tokens_details": {
+            "cached_tokens": 1933
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "language",
+      "seed": 41,
+      "expected": "4dlang",
+      "selected": "4dlang",
+      "final": "{\"primary\":\"4dlang\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dlang"
+          },
+          "ok": true,
+          "output_bytes": 998,
+          "output_sha256": "b743f43f3329805835ae8875e534a2fd2fdcbee043b995f932737e7b075e8eb1"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dlang/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 697,
+          "output_sha256": "13bb2bd2fb5a040e3b53729a4071e98c6768f339508692cb4c86355e6a8dbe34"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dlang/SKILL.md",
+            "section": "Instantiation recipes (the highest-value field for code generation)"
+          },
+          "ok": true,
+          "output_bytes": 469,
+          "output_sha256": "9a8c3ec87d850a2f77fe52c402fa8f36156bb18b7d488650960a687eca50f99f"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1365,
+          "total_tokens": 1393,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 41,
+          "prompt_tokens": 1609,
+          "total_tokens": 1650,
+          "prompt_tokens_details": {
+            "cached_tokens": 1392
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1681,
+          "total_tokens": 1696,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "ecc38563f3e10bfc724858f5c0d2aa2450b6f2167f07b467d89d642425870523",
+        "selected": "4dlang",
+        "final": "{\"primary\":\"4dlang\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1754,
+          "total_tokens": 1769,
+          "prompt_tokens_details": {
+            "cached_tokens": 1695
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "language",
+      "seed": 42,
+      "expected": "4dlang",
+      "selected": "4dlang",
+      "final": "{\"primary\":\"4dlang\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dlang"
+          },
+          "ok": true,
+          "output_bytes": 998,
+          "output_sha256": "b743f43f3329805835ae8875e534a2fd2fdcbee043b995f932737e7b075e8eb1"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dlang/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 697,
+          "output_sha256": "13bb2bd2fb5a040e3b53729a4071e98c6768f339508692cb4c86355e6a8dbe34"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dlang/SKILL.md",
+            "section": "Instantiation recipes (the highest-value field for code generation)"
+          },
+          "ok": true,
+          "output_bytes": 469,
+          "output_sha256": "9a8c3ec87d850a2f77fe52c402fa8f36156bb18b7d488650960a687eca50f99f"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1365,
+          "total_tokens": 1393,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1609,
+          "total_tokens": 1655,
+          "prompt_tokens_details": {
+            "cached_tokens": 1392
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1686,
+          "total_tokens": 1701,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "baef1b9d44018c7c9e83263a2a8db000347711807e6510e2b24f65f2728f858b",
+        "selected": "4dlang",
+        "final": "{\"primary\":\"4dlang\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1759,
+          "total_tokens": 1774,
+          "prompt_tokens_details": {
+            "cached_tokens": 1700
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "language",
+      "seed": 43,
+      "expected": "4dlang",
+      "selected": "4dlang",
+      "final": "{\"primary\":\"4dlang\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dlang"
+          },
+          "ok": true,
+          "output_bytes": 998,
+          "output_sha256": "b743f43f3329805835ae8875e534a2fd2fdcbee043b995f932737e7b075e8eb1"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dlang/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 697,
+          "output_sha256": "13bb2bd2fb5a040e3b53729a4071e98c6768f339508692cb4c86355e6a8dbe34"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dlang/SKILL.md",
+            "section": "Instantiation recipes (the highest-value field for code generation)"
+          },
+          "ok": true,
+          "output_bytes": 469,
+          "output_sha256": "9a8c3ec87d850a2f77fe52c402fa8f36156bb18b7d488650960a687eca50f99f"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1365,
+          "total_tokens": 1393,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 46,
+          "prompt_tokens": 1609,
+          "total_tokens": 1655,
+          "prompt_tokens_details": {
+            "cached_tokens": 1392
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1686,
+          "total_tokens": 1701,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "5a07f39e77fd30928743ab6147d8b9b1c6990ddaa02e3e335988a06b72a7b88e",
+        "selected": "4dlang",
+        "final": "{\"primary\":\"4dlang\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1759,
+          "total_tokens": 1774,
+          "prompt_tokens_details": {
+            "cached_tokens": 1700
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "lsp",
+      "seed": 41,
+      "expected": "4dlsp",
+      "selected": "4dlsp",
+      "final": "{\"primary\":\"4dlsp\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dlsp"
+          },
+          "ok": true,
+          "output_bytes": 890,
+          "output_sha256": "7b07f28a1a0368b8c20b6dd5c4a3e970b1530b441b3566d97b16a3632d0978e2"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dlsp/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 1274,
+          "output_sha256": "51ab022c2fe8e013a7519328066f4c71636a6d56747aab555dd7f387a9a4a955"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dlsp/SKILL.md",
+            "section": "Validate command"
+          },
+          "ok": true,
+          "output_bytes": 1441,
+          "output_sha256": "58c629c8f912d985acf442b896fb8498d083f584439a44dcef246f9234c8d4f8"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 991,
+          "total_tokens": 1008,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1348,
+          "total_tokens": 1376,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1804,
+          "total_tokens": 1835,
+          "prompt_tokens_details": {
+            "cached_tokens": 1375
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2160,
+          "total_tokens": 2175,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "7251e72ee68f87d0333ce8ca823e2412c2ad57dd1f19cc9357dd426f618a91ed",
+        "selected": "4dlsp",
+        "final": "{\"primary\":\"4dlsp\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2233,
+          "total_tokens": 2248,
+          "prompt_tokens_details": {
+            "cached_tokens": 2174
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "lsp",
+      "seed": 42,
+      "expected": "4dlsp",
+      "selected": "4dlsp",
+      "final": "{\"primary\":\"4dlsp\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dlsp"
+          },
+          "ok": true,
+          "output_bytes": 890,
+          "output_sha256": "7b07f28a1a0368b8c20b6dd5c4a3e970b1530b441b3566d97b16a3632d0978e2"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dlsp/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 1274,
+          "output_sha256": "51ab022c2fe8e013a7519328066f4c71636a6d56747aab555dd7f387a9a4a955"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dlsp/SKILL.md",
+            "section": "Validate command"
+          },
+          "ok": true,
+          "output_bytes": 511,
+          "output_sha256": "140fe17527f516c6de1db2351a2fc61100d9db240a9ecf488585f3c13f924546"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 991,
+          "total_tokens": 1008,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1348,
+          "total_tokens": 1376,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 36,
+          "prompt_tokens": 1804,
+          "total_tokens": 1840,
+          "prompt_tokens_details": {
+            "cached_tokens": 1375
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1904,
+          "total_tokens": 1919,
+          "prompt_tokens_details": {
+            "cached_tokens": 1643
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "b9cbf0b29eb0009413a67ff9ecc9d96c1307155a9b1e49efe7da3756c2e9bad3",
+        "selected": "4dlsp",
+        "final": "{\"primary\":\"4dlsp\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1977,
+          "total_tokens": 1992,
+          "prompt_tokens_details": {
+            "cached_tokens": 1918
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "lsp",
+      "seed": 43,
+      "expected": "4dlsp",
+      "selected": "4dlsp",
+      "final": "{\"primary\":\"4dlsp\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dlsp"
+          },
+          "ok": true,
+          "output_bytes": 890,
+          "output_sha256": "7b07f28a1a0368b8c20b6dd5c4a3e970b1530b441b3566d97b16a3632d0978e2"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dlsp/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 1274,
+          "output_sha256": "51ab022c2fe8e013a7519328066f4c71636a6d56747aab555dd7f387a9a4a955"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dlsp/SKILL.md",
+            "section": "Validate command"
+          },
+          "ok": true,
+          "output_bytes": 511,
+          "output_sha256": "140fe17527f516c6de1db2351a2fc61100d9db240a9ecf488585f3c13f924546"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 991,
+          "total_tokens": 1008,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1348,
+          "total_tokens": 1376,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 36,
+          "prompt_tokens": 1804,
+          "total_tokens": 1840,
+          "prompt_tokens_details": {
+            "cached_tokens": 1375
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1904,
+          "total_tokens": 1919,
+          "prompt_tokens_details": {
+            "cached_tokens": 1899
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "38a81851f0cd4fced7397f85507015fd7e447515c55f127aadb6f5bf3a7d8b20",
+        "selected": "4dlsp",
+        "final": "{\"primary\":\"4dlsp\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1977,
+          "total_tokens": 1992,
+          "prompt_tokens_details": {
+            "cached_tokens": 1918
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "cli",
+      "seed": 41,
+      "expected": "4dcli",
+      "selected": "4dcli",
+      "final": "{\"primary\":\"4dcli\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcli"
+          },
+          "ok": true,
+          "output_bytes": 978,
+          "output_sha256": "8c7ca77a050e292f43e2e25771dd6361723a20273ef38d22c52cd23ed640a345"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcli/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 1497,
+          "output_sha256": "7d8fe83783adb8dbafda0c6d341e7326aec679eb134f3b01e02fcfbcccb5cee8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dcli/SKILL.md",
+            "section": "Automated Testing"
+          },
+          "ok": true,
+          "output_bytes": 575,
+          "output_sha256": "1f7cedd46d9c3f597b8bbd726f5499872cf6378139da3a075e8a132a3b0d1fe5"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1378,
+          "total_tokens": 1406,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 37,
+          "prompt_tokens": 1897,
+          "total_tokens": 1934,
+          "prompt_tokens_details": {
+            "cached_tokens": 1405
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2020,
+          "total_tokens": 2035,
+          "prompt_tokens_details": {
+            "cached_tokens": 958
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "bd8483c71a07ad9af336928757ad69b3482adb833f324c5cc3af9990818b8c0e",
+        "selected": "4dcli",
+        "final": "{\"primary\":\"4dcli\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2093,
+          "total_tokens": 2108,
+          "prompt_tokens_details": {
+            "cached_tokens": 2034
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "cli",
+      "seed": 42,
+      "expected": "4dcli",
+      "selected": "4dcli",
+      "final": "{\"primary\":\"4dcli\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcli"
+          },
+          "ok": true,
+          "output_bytes": 978,
+          "output_sha256": "8c7ca77a050e292f43e2e25771dd6361723a20273ef38d22c52cd23ed640a345"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcli/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 1497,
+          "output_sha256": "7d8fe83783adb8dbafda0c6d341e7326aec679eb134f3b01e02fcfbcccb5cee8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dcli/SKILL.md",
+            "section": "Automated Testing"
+          },
+          "ok": true,
+          "output_bytes": 575,
+          "output_sha256": "1f7cedd46d9c3f597b8bbd726f5499872cf6378139da3a075e8a132a3b0d1fe5"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1378,
+          "total_tokens": 1406,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 37,
+          "prompt_tokens": 1897,
+          "total_tokens": 1934,
+          "prompt_tokens_details": {
+            "cached_tokens": 1405
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2020,
+          "total_tokens": 2035,
+          "prompt_tokens_details": {
+            "cached_tokens": 2015
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "2562a85025d12d2ee328f0d3b9ef60026762e0a38217989a9d029cd848dee05f",
+        "selected": "4dcli",
+        "final": "{\"primary\":\"4dcli\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2093,
+          "total_tokens": 2108,
+          "prompt_tokens_details": {
+            "cached_tokens": 2034
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "cli",
+      "seed": 43,
+      "expected": "4dcli",
+      "selected": "4dcli",
+      "final": "{\"primary\":\"4dcli\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcli"
+          },
+          "ok": true,
+          "output_bytes": 978,
+          "output_sha256": "8c7ca77a050e292f43e2e25771dd6361723a20273ef38d22c52cd23ed640a345"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcli/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 1497,
+          "output_sha256": "7d8fe83783adb8dbafda0c6d341e7326aec679eb134f3b01e02fcfbcccb5cee8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 10,
+            "path": "canonical/skills/4dcli/SKILL.md",
+            "section": "Automated Testing"
+          },
+          "ok": true,
+          "output_bytes": 376,
+          "output_sha256": "0d9633ac75262e336da8ecd3a19c05b934b5a39d418bc3e9a3d16bc57b2486af"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1378,
+          "total_tokens": 1406,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 37,
+          "prompt_tokens": 1897,
+          "total_tokens": 1934,
+          "prompt_tokens_details": {
+            "cached_tokens": 1405
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1972,
+          "total_tokens": 1987,
+          "prompt_tokens_details": {
+            "cached_tokens": 1503
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "2bd8e83eb4270ff145f7f022b91322dfdc988e523fcdfeba9434376d7a0c6f9e",
+        "selected": "4dcli",
+        "final": "{\"primary\":\"4dcli\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2045,
+          "total_tokens": 2060,
+          "prompt_tokens_details": {
+            "cached_tokens": 1986
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "compiler",
+      "seed": 41,
+      "expected": "4dcompile-errors",
+      "selected": "4dcompile-errors",
+      "final": "{\"primary\":\"4dcompile-errors\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcompile-errors"
+          },
+          "ok": true,
+          "output_bytes": 1506,
+          "output_sha256": "ddff9eb649570a5a55c10859ba18c64447fc31a691311afda652d98a3e37760e"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcompile-errors/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 311,
+          "output_sha256": "f8527ae33f4ca4989b359529381e65220f98ddef74dd42319c1e0063d08618b2"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dcompile-errors/SKILL.md",
+            "section": "Localized message indexes"
+          },
+          "ok": true,
+          "output_bytes": 645,
+          "output_sha256": "7a4cc308b676c16505e6207ac363c3ceba7dc9661e9d433e7aded8ed44d6e1aa"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 19,
+          "prompt_tokens": 988,
+          "total_tokens": 1007,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1529,
+          "total_tokens": 1559,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 34,
+          "prompt_tokens": 1677,
+          "total_tokens": 1711,
+          "prompt_tokens_details": {
+            "cached_tokens": 1558
+          }
+        },
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 1808,
+          "total_tokens": 1825,
+          "prompt_tokens_details": {
+            "cached_tokens": 917
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "fe76110fba7dcccc85a1908cc984268c7ba7761d7f75d5f8d30e8ccd640cbd1b",
+        "selected": "4dcompile-errors",
+        "final": "{\"primary\":\"4dcompile-errors\"}",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 1883,
+          "total_tokens": 1900,
+          "prompt_tokens_details": {
+            "cached_tokens": 1824
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "compiler",
+      "seed": 42,
+      "expected": "4dcompile-errors",
+      "selected": "4dcompile-errors",
+      "final": "{\"primary\":\"4dcompile-errors\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcompile-errors"
+          },
+          "ok": true,
+          "output_bytes": 1506,
+          "output_sha256": "ddff9eb649570a5a55c10859ba18c64447fc31a691311afda652d98a3e37760e"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcompile-errors/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 311,
+          "output_sha256": "f8527ae33f4ca4989b359529381e65220f98ddef74dd42319c1e0063d08618b2"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dcompile-errors/SKILL.md",
+            "section": "Localized message indexes"
+          },
+          "ok": true,
+          "output_bytes": 676,
+          "output_sha256": "2b8f6cbeb8c51993b87d7d84b8ce6845cf82a0e38219bc22db26f5f42b0e789a"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 19,
+          "prompt_tokens": 988,
+          "total_tokens": 1007,
+          "prompt_tokens_details": {
+            "cached_tokens": 917
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1529,
+          "total_tokens": 1559,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 39,
+          "prompt_tokens": 1677,
+          "total_tokens": 1716,
+          "prompt_tokens_details": {
+            "cached_tokens": 1558
+          }
+        },
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 1826,
+          "total_tokens": 1843,
+          "prompt_tokens_details": {
+            "cached_tokens": 1291
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "9e2f6b034e306c8a09b9361dbac6944f896d0484ed02562ef5cec55c4b291308",
+        "selected": "4dcompile-errors",
+        "final": "{\"primary\":\"4dcompile-errors\"}",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 1901,
+          "total_tokens": 1918,
+          "prompt_tokens_details": {
+            "cached_tokens": 1842
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "compiler",
+      "seed": 43,
+      "expected": "4dcompile-errors",
+      "selected": "4dcompile-errors",
+      "final": "{\"primary\":\"4dcompile-errors\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcompile-errors"
+          },
+          "ok": true,
+          "output_bytes": 1506,
+          "output_sha256": "ddff9eb649570a5a55c10859ba18c64447fc31a691311afda652d98a3e37760e"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcompile-errors/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 311,
+          "output_sha256": "f8527ae33f4ca4989b359529381e65220f98ddef74dd42319c1e0063d08618b2"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dcompile-errors/SKILL.md",
+            "section": "Localized message indexes"
+          },
+          "ok": true,
+          "output_bytes": 676,
+          "output_sha256": "2b8f6cbeb8c51993b87d7d84b8ce6845cf82a0e38219bc22db26f5f42b0e789a"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 19,
+          "prompt_tokens": 988,
+          "total_tokens": 1007,
+          "prompt_tokens_details": {
+            "cached_tokens": 917
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1529,
+          "total_tokens": 1559,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 39,
+          "prompt_tokens": 1677,
+          "total_tokens": 1716,
+          "prompt_tokens_details": {
+            "cached_tokens": 1558
+          }
+        },
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 1826,
+          "total_tokens": 1843,
+          "prompt_tokens_details": {
+            "cached_tokens": 1821
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "1ce4bbaa5f28f54941e92ecc5f65505012320f13474121ea88abc036cf857aea",
+        "selected": "4dcompile-errors",
+        "final": "{\"primary\":\"4dcompile-errors\"}",
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 1901,
+          "total_tokens": 1918,
+          "prompt_tokens_details": {
+            "cached_tokens": 1842
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "modernise",
+      "seed": 41,
+      "expected": "4dmodernise",
+      "selected": "4dmodernise",
+      "final": "{\"primary\":\"4dmodernise\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dmodernise"
+          },
+          "ok": true,
+          "output_bytes": 781,
+          "output_sha256": "b008215d6a650822cae523468c6075b154a2d0df4f202fe97b6ad3f63637173c"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dmodernise/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 93,
+          "output_sha256": "5e48b6e3d28d979463992ff122daf796209872752cb3cd7b1995be083af314d8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dmodernise/SKILL.md",
+            "section": "Scope"
+          },
+          "ok": true,
+          "output_bytes": 1174,
+          "output_sha256": "6bff8807145ce5bff0ec160f585953ac90529c00fe28c74dbd3aff68c8404e35"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 18,
+          "prompt_tokens": 991,
+          "total_tokens": 1009,
+          "prompt_tokens_details": {
+            "cached_tokens": 917
+          }
+        },
+        {
+          "completion_tokens": 29,
+          "prompt_tokens": 1312,
+          "total_tokens": 1341,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1389,
+          "total_tokens": 1420,
+          "prompt_tokens_details": {
+            "cached_tokens": 1340
+          }
+        },
+        {
+          "completion_tokens": 16,
+          "prompt_tokens": 1663,
+          "total_tokens": 1679,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "423b82bacfb578fe084d42a921accb33edd469e434355700677fbc1d49abbd35",
+        "selected": "4dmodernise",
+        "final": "{\"primary\":\"4dmodernise\"}",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 1737,
+          "total_tokens": 1753,
+          "prompt_tokens_details": {
+            "cached_tokens": 1678
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "modernise",
+      "seed": 42,
+      "expected": "4dmodernise",
+      "selected": "4dmodernise",
+      "final": "{\"primary\":\"4dmodernise\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dmodernise"
+          },
+          "ok": true,
+          "output_bytes": 781,
+          "output_sha256": "b008215d6a650822cae523468c6075b154a2d0df4f202fe97b6ad3f63637173c"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dmodernise/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 93,
+          "output_sha256": "5e48b6e3d28d979463992ff122daf796209872752cb3cd7b1995be083af314d8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dmodernise/SKILL.md",
+            "section": "Scope"
+          },
+          "ok": true,
+          "output_bytes": 1174,
+          "output_sha256": "6bff8807145ce5bff0ec160f585953ac90529c00fe28c74dbd3aff68c8404e35"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 18,
+          "prompt_tokens": 991,
+          "total_tokens": 1009,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 29,
+          "prompt_tokens": 1312,
+          "total_tokens": 1341,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1389,
+          "total_tokens": 1420,
+          "prompt_tokens_details": {
+            "cached_tokens": 1340
+          }
+        },
+        {
+          "completion_tokens": 16,
+          "prompt_tokens": 1663,
+          "total_tokens": 1679,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "697e5e132c8db15dcdef9aab820fbabe7bb7719cbabe9e24d3be2acf637f3b01",
+        "selected": "4dmodernise",
+        "final": "{\"primary\":\"4dmodernise\"}",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 1737,
+          "total_tokens": 1753,
+          "prompt_tokens_details": {
+            "cached_tokens": 1678
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "modernise",
+      "seed": 43,
+      "expected": "4dmodernise",
+      "selected": "4dmodernise",
+      "final": "{\"primary\":\"4dmodernise\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dmodernise"
+          },
+          "ok": true,
+          "output_bytes": 781,
+          "output_sha256": "b008215d6a650822cae523468c6075b154a2d0df4f202fe97b6ad3f63637173c"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dmodernise/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 93,
+          "output_sha256": "5e48b6e3d28d979463992ff122daf796209872752cb3cd7b1995be083af314d8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dmodernise/SKILL.md",
+            "section": "Scope"
+          },
+          "ok": true,
+          "output_bytes": 1174,
+          "output_sha256": "6bff8807145ce5bff0ec160f585953ac90529c00fe28c74dbd3aff68c8404e35"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 18,
+          "prompt_tokens": 991,
+          "total_tokens": 1009,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 29,
+          "prompt_tokens": 1312,
+          "total_tokens": 1341,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 31,
+          "prompt_tokens": 1389,
+          "total_tokens": 1420,
+          "prompt_tokens_details": {
+            "cached_tokens": 1340
+          }
+        },
+        {
+          "completion_tokens": 16,
+          "prompt_tokens": 1663,
+          "total_tokens": 1679,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "ec20927e4af9a78658f61da9689c3a226bb16138a01bce559cf3ec83a40df362",
+        "selected": "4dmodernise",
+        "final": "{\"primary\":\"4dmodernise\"}",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 1737,
+          "total_tokens": 1753,
+          "prompt_tokens_details": {
+            "cached_tokens": 1678
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-css",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": "canonical-router",
+      "final": "{\"primary\":\"canonical-router\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/AGENTS.md",
+            "section": "UI polish"
+          },
+          "ok": true,
+          "output_bytes": 383,
+          "output_sha256": "90905b6528707d15ec947e8a90ad7d229d86ba9f434c0d18a998181161be40b0"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1414,
+          "total_tokens": 1436,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 25,
+          "prompt_tokens": 1628,
+          "total_tokens": 1653,
+          "prompt_tokens_details": {
+            "cached_tokens": 1435
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1696,
+          "total_tokens": 1711,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "e51dae4ae58d4bd628f333792fc493e34a8aa896d276a7208e3d78ebf0242c5d",
+        "selected": "canonical-router",
+        "final": "{\"primary\":\"canonical-router\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1769,
+          "total_tokens": 1784,
+          "prompt_tokens_details": {
+            "cached_tokens": 1710
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-css",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": "canonical-router",
+      "final": "{\"primary\":\"canonical-router\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcss/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 241,
+          "output_sha256": "2f5a515b3c086c16140ee5da631ed69b79024de0c8c11b156fa680e0bc9fa786"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dcss/SKILL.md",
+            "section": "4D CSS, Dark Mode & Form Themes"
+          },
+          "ok": true,
+          "output_bytes": 1762,
+          "output_sha256": "f854bcf246dd7a5c53a1670bd715d018179b4e2bf830d3e3b0c9844cf8d2060a"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1414,
+          "total_tokens": 1442,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 38,
+          "prompt_tokens": 1544,
+          "total_tokens": 1582,
+          "prompt_tokens_details": {
+            "cached_tokens": 1441
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2002,
+          "total_tokens": 2017,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "f11fe84fa8d142d1c2469e0f3d393a49bbb9f88fe2be0b6d72e8f64dc9554482",
+        "selected": "canonical-router",
+        "final": "{\"primary\":\"canonical-router\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2075,
+          "total_tokens": 2090,
+          "prompt_tokens_details": {
+            "cached_tokens": 2016
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-css",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": "4dcss",
+      "final": "{\"primary\":\"4dcss\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/AGENTS.md",
+            "section": "UI polish"
+          },
+          "ok": true,
+          "output_bytes": 383,
+          "output_sha256": "90905b6528707d15ec947e8a90ad7d229d86ba9f434c0d18a998181161be40b0"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 989,
+          "total_tokens": 1006,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1414,
+          "total_tokens": 1436,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 25,
+          "prompt_tokens": 1628,
+          "total_tokens": 1653,
+          "prompt_tokens_details": {
+            "cached_tokens": 1435
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1696,
+          "total_tokens": 1711,
+          "prompt_tokens_details": {
+            "cached_tokens": 958
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "37b6ce2596d29fa497c943f69dba6e25726802a859c8e6d1cb44112d232c854e",
+        "selected": "4dcss",
+        "final": "{\"primary\":\"4dcss\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1769,
+          "total_tokens": 1784,
+          "prompt_tokens_details": {
+            "cached_tokens": 1710
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-components",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": "4dcomponents",
+      "final": "{\"primary\":\"4dcomponents\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcomponents"
+          },
+          "ok": true,
+          "output_bytes": 858,
+          "output_sha256": "e824cd9e7ac6a8b830d317227c0bb1fb82923cd332a07dd6dc8540b9dfc85633"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcomponents/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 76,
+          "output_sha256": "284d37e373e3002c0af7f660697737f615ef5e4cbf573ebfe680a1d4f13f7583"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dcomponents/SKILL.md",
+            "section": "When and why"
+          },
+          "ok": true,
+          "output_bytes": 858,
+          "output_sha256": "e824cd9e7ac6a8b830d317227c0bb1fb82923cd332a07dd6dc8540b9dfc85633"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 986,
+          "total_tokens": 1003,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1312,
+          "total_tokens": 1340,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 37,
+          "prompt_tokens": 1378,
+          "total_tokens": 1415,
+          "prompt_tokens_details": {
+            "cached_tokens": 1339
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1546,
+          "total_tokens": 1561,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "637ae69aadd2bfe41ffe07f4804c2ce231867d5ebb4dcb82455d6beabfad759c",
+        "selected": "4dcomponents",
+        "final": "{\"primary\":\"4dcomponents\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1619,
+          "total_tokens": 1634,
+          "prompt_tokens_details": {
+            "cached_tokens": 1560
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-components",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": "4dcomponents",
+      "final": "{\"primary\":\"4dcomponents\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcomponents"
+          },
+          "ok": true,
+          "output_bytes": 858,
+          "output_sha256": "e824cd9e7ac6a8b830d317227c0bb1fb82923cd332a07dd6dc8540b9dfc85633"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcomponents/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 76,
+          "output_sha256": "284d37e373e3002c0af7f660697737f615ef5e4cbf573ebfe680a1d4f13f7583"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dcomponents/SKILL.md",
+            "section": "When and why"
+          },
+          "ok": true,
+          "output_bytes": 1212,
+          "output_sha256": "91ee2f9960d5cbba62af776f85d30d9002329a2d3b53ec2681a5d519aac9c2b3"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 986,
+          "total_tokens": 1003,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1312,
+          "total_tokens": 1340,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 32,
+          "prompt_tokens": 1378,
+          "total_tokens": 1410,
+          "prompt_tokens_details": {
+            "cached_tokens": 1339
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1600,
+          "total_tokens": 1615,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "e230c9eb6c7b5f8043a984ae8100db3a9145c1c1c19d1376878f9dabc8ea20fe",
+        "selected": "4dcomponents",
+        "final": "{\"primary\":\"4dcomponents\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1673,
+          "total_tokens": 1688,
+          "prompt_tokens_details": {
+            "cached_tokens": 1614
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-components",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": "4dcomponents",
+      "final": "{\"primary\":\"4dcomponents\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dcomponents"
+          },
+          "ok": true,
+          "output_bytes": 858,
+          "output_sha256": "e824cd9e7ac6a8b830d317227c0bb1fb82923cd332a07dd6dc8540b9dfc85633"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcomponents/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 76,
+          "output_sha256": "284d37e373e3002c0af7f660697737f615ef5e4cbf573ebfe680a1d4f13f7583"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dcomponents/SKILL.md",
+            "section": "When and why"
+          },
+          "ok": true,
+          "output_bytes": 1212,
+          "output_sha256": "91ee2f9960d5cbba62af776f85d30d9002329a2d3b53ec2681a5d519aac9c2b3"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 986,
+          "total_tokens": 1003,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1312,
+          "total_tokens": 1340,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 32,
+          "prompt_tokens": 1378,
+          "total_tokens": 1410,
+          "prompt_tokens_details": {
+            "cached_tokens": 1339
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1600,
+          "total_tokens": 1615,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "566a2f750feee0e59221e19168fefa27f41f6e5d6dcadcde5626e46f4ec5512d",
+        "selected": "4dcomponents",
+        "final": "{\"primary\":\"4dcomponents\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1673,
+          "total_tokens": 1688,
+          "prompt_tokens_details": {
+            "cached_tokens": 1614
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-plugin",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": "canonical-router",
+      "final": "{\"primary\":\"canonical-router\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dcomponents/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 76,
+          "output_sha256": "284d37e373e3002c0af7f660697737f615ef5e4cbf573ebfe680a1d4f13f7583"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dplugin/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 323,
+          "output_sha256": "72ea47e273c9166ba7ca1578e7ca79dddbb369707cd3eb803e328bff472ebfa0"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 987,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1412,
+          "total_tokens": 1440,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1478,
+          "total_tokens": 1506,
+          "prompt_tokens_details": {
+            "cached_tokens": 1439
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1514,
+          "total_tokens": 1529,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "3530a064a11c811b4eea50a308fc3b7239ee176f0d030429792dfecff4f28339",
+        "selected": "canonical-router",
+        "final": "{\"primary\":\"canonical-router\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1587,
+          "total_tokens": 1602,
+          "prompt_tokens_details": {
+            "cached_tokens": 1528
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "fallback-plugin",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": null,
+      "final": "",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/AGENTS.md",
+            "section": "UI polish"
+          },
+          "ok": true,
+          "output_bytes": 383,
+          "output_sha256": "90905b6528707d15ec947e8a90ad7d229d86ba9f434c0d18a998181161be40b0"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 987,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1412,
+          "total_tokens": 1434,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 25,
+          "prompt_tokens": 1626,
+          "total_tokens": 1651,
+          "prompt_tokens_details": {
+            "cached_tokens": 1433
+          }
+        },
+        {
+          "completion_tokens": 256,
+          "prompt_tokens": 1694,
+          "total_tokens": 1950,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "length"
+      ],
+      "replay": {
+        "status": "fail",
+        "checkpoint_sha256": "f25dfde0edd1e76cbc1d898ad83f779c1d053e36c69c078b2fa38948e513d891",
+        "selected": "canonical-router",
+        "final": "{\"primary\":\"canonical-router\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1740,
+          "total_tokens": 1755,
+          "prompt_tokens_details": {
+            "cached_tokens": 1694
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "fallback-plugin",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": "4dplugin",
+      "final": "{\"primary\":\"4dplugin\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/AGENTS.md",
+            "section": "UI polish"
+          },
+          "ok": true,
+          "output_bytes": 383,
+          "output_sha256": "90905b6528707d15ec947e8a90ad7d229d86ba9f434c0d18a998181161be40b0"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 987,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1412,
+          "total_tokens": 1434,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 25,
+          "prompt_tokens": 1626,
+          "total_tokens": 1651,
+          "prompt_tokens_details": {
+            "cached_tokens": 1433
+          }
+        },
+        {
+          "completion_tokens": 231,
+          "prompt_tokens": 1694,
+          "total_tokens": 1925,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "d2f147101edaf86b73bd66e0552dbb593e0312224ad9b0e8457116310108056b",
+        "selected": "4dplugin",
+        "final": "{\"primary\":\"4dplugin\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1984,
+          "total_tokens": 1999,
+          "prompt_tokens_details": {
+            "cached_tokens": 1909
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-methods",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": "4dmethods",
+      "final": "{\"primary\":\"4dmethods\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dmethods"
+          },
+          "ok": true,
+          "output_bytes": 785,
+          "output_sha256": "0e25e9b0b559f23b56e9e9ac09f382f20f417fd97e5e3a7395d2d16cc709e67b"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dmethods/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 1448,
+          "output_sha256": "844bce16535a8e47014833dba3b1c0eb76a291c07adaf5e6460adf61706f7837"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dmethods/SKILL.md",
+            "section": "When to Make a Method Invisible"
+          },
+          "ok": true,
+          "output_bytes": 654,
+          "output_sha256": "5a122a0f60872d2ae1889dd2040365c836573c898eb611f0f5b667967c82d0af"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 987,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1285,
+          "total_tokens": 1313,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 40,
+          "prompt_tokens": 1771,
+          "total_tokens": 1811,
+          "prompt_tokens_details": {
+            "cached_tokens": 1312
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1876,
+          "total_tokens": 1891,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "1a768ba7aad4732292cda00b4fcaba270389fcc38b6ca80d206744645d55ecdb",
+        "selected": "4dmethods",
+        "final": "{\"primary\":\"4dmethods\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1949,
+          "total_tokens": 1964,
+          "prompt_tokens_details": {
+            "cached_tokens": 1890
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-methods",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": "4dmethods",
+      "final": "{\"primary\":\"4dmethods\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dmethods"
+          },
+          "ok": true,
+          "output_bytes": 785,
+          "output_sha256": "0e25e9b0b559f23b56e9e9ac09f382f20f417fd97e5e3a7395d2d16cc709e67b"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dmethods/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 1448,
+          "output_sha256": "844bce16535a8e47014833dba3b1c0eb76a291c07adaf5e6460adf61706f7837"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dmethods/SKILL.md",
+            "section": "When to Make a Method Invisible"
+          },
+          "ok": true,
+          "output_bytes": 654,
+          "output_sha256": "5a122a0f60872d2ae1889dd2040365c836573c898eb611f0f5b667967c82d0af"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 987,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1285,
+          "total_tokens": 1313,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 40,
+          "prompt_tokens": 1771,
+          "total_tokens": 1811,
+          "prompt_tokens_details": {
+            "cached_tokens": 1312
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1876,
+          "total_tokens": 1891,
+          "prompt_tokens_details": {
+            "cached_tokens": 1871
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "fbac1aa6c9ec782ba1aa4396b6759fdc332896e4bf7b70203935ce072045579e",
+        "selected": "4dmethods",
+        "final": "{\"primary\":\"4dmethods\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1949,
+          "total_tokens": 1964,
+          "prompt_tokens_details": {
+            "cached_tokens": 1890
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-methods",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": "4dmethods",
+      "final": "{\"primary\":\"4dmethods\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dmethods"
+          },
+          "ok": true,
+          "output_bytes": 785,
+          "output_sha256": "0e25e9b0b559f23b56e9e9ac09f382f20f417fd97e5e3a7395d2d16cc709e67b"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dmethods/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 1448,
+          "output_sha256": "844bce16535a8e47014833dba3b1c0eb76a291c07adaf5e6460adf61706f7837"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "lines": 15,
+            "path": "canonical/skills/4dmethods/SKILL.md",
+            "section": "When to Make a Method Invisible"
+          },
+          "ok": true,
+          "output_bytes": 654,
+          "output_sha256": "5a122a0f60872d2ae1889dd2040365c836573c898eb611f0f5b667967c82d0af"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 987,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1285,
+          "total_tokens": 1313,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 40,
+          "prompt_tokens": 1771,
+          "total_tokens": 1811,
+          "prompt_tokens_details": {
+            "cached_tokens": 1312
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1876,
+          "total_tokens": 1891,
+          "prompt_tokens_details": {
+            "cached_tokens": 1871
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "714464c5aebfecd21b493a43e70864478e9a91e4c085e52210434084c56b7050",
+        "selected": "4dmethods",
+        "final": "{\"primary\":\"4dmethods\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1949,
+          "total_tokens": 1964,
+          "prompt_tokens_details": {
+            "cached_tokens": 1890
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-localise",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": "canonical-router",
+      "final": "{\"primary\":\"canonical-router\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/AGENTS.md",
+            "section": "Technote-localisation repositories only"
+          },
+          "ok": true,
+          "output_bytes": 2366,
+          "output_sha256": "5eb3306e8ac252b0d53bc81afd083608632d8bd2c4cf8f2e9b66ad9aa0ea16a7"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 992,
+          "total_tokens": 1009,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1417,
+          "total_tokens": 1439,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 29,
+          "prompt_tokens": 1631,
+          "total_tokens": 1660,
+          "prompt_tokens_details": {
+            "cached_tokens": 1438
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2248,
+          "total_tokens": 2263,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "07324c0860e6530de84d793de64c349e6b97356c706727d93da16ac7cd165af9",
+        "selected": "canonical-router",
+        "final": "{\"primary\":\"canonical-router\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2321,
+          "total_tokens": 2336,
+          "prompt_tokens_details": {
+            "cached_tokens": 2262
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-localise",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": "canonical-router",
+      "final": "{\"primary\":\"canonical-router\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/AGENTS.md",
+            "section": "Technote-localisation repositories only"
+          },
+          "ok": true,
+          "output_bytes": 2366,
+          "output_sha256": "5eb3306e8ac252b0d53bc81afd083608632d8bd2c4cf8f2e9b66ad9aa0ea16a7"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 992,
+          "total_tokens": 1009,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1417,
+          "total_tokens": 1439,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 29,
+          "prompt_tokens": 1631,
+          "total_tokens": 1660,
+          "prompt_tokens_details": {
+            "cached_tokens": 1438
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2248,
+          "total_tokens": 2263,
+          "prompt_tokens_details": {
+            "cached_tokens": 2243
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "ec552eb0928ffbe06ec39067177608ecccdee757c6fe1dbe8612f647765608d0",
+        "selected": "canonical-router",
+        "final": "{\"primary\":\"canonical-router\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2321,
+          "total_tokens": 2336,
+          "prompt_tokens_details": {
+            "cached_tokens": 2262
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-localise",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": "canonical-router",
+      "final": "{\"primary\":\"canonical-router\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "canonical-router"
+          },
+          "ok": true,
+          "output_bytes": 1143,
+          "output_sha256": "f62d3e48d7589e4cb309c2f933e75b694afdcbc0be4c418fca18b1f0d5d987f4"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/AGENTS.md"
+          },
+          "ok": true,
+          "output_bytes": 572,
+          "output_sha256": "4b15b8966ac6267fe641eebe722df1adbf385ad9e5e9626ffdbe4fa94a13eb26"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/AGENTS.md",
+            "section": "Technote-localisation repositories only"
+          },
+          "ok": true,
+          "output_bytes": 2366,
+          "output_sha256": "5eb3306e8ac252b0d53bc81afd083608632d8bd2c4cf8f2e9b66ad9aa0ea16a7"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 992,
+          "total_tokens": 1009,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 22,
+          "prompt_tokens": 1417,
+          "total_tokens": 1439,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 29,
+          "prompt_tokens": 1631,
+          "total_tokens": 1660,
+          "prompt_tokens_details": {
+            "cached_tokens": 1438
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 2248,
+          "total_tokens": 2263,
+          "prompt_tokens_details": {
+            "cached_tokens": 2243
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "11f90dccd59152dc108f92ddb9f9e335717c6ba2dca72f85aa3b66271e13464b",
+        "selected": "canonical-router",
+        "final": "{\"primary\":\"canonical-router\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 2321,
+          "total_tokens": 2336,
+          "prompt_tokens_details": {
+            "cached_tokens": 2262
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-settings",
+      "seed": 41,
+      "expected": "canonical-router",
+      "selected": "4dsettings",
+      "final": "{\"primary\":\"4dsettings\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dsettings"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "section": "Scope"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "section": "Scope"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 988,
+          "total_tokens": 1005,
+          "prompt_tokens_details": {
+            "cached_tokens": 918
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1121,
+          "total_tokens": 1151,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1182,
+          "total_tokens": 1212,
+          "prompt_tokens_details": {
+            "cached_tokens": 1150
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1150,
+          "total_tokens": 1165,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "52aae880242f5db372ee46474e179fd997684491680c426fcb6c6bf5d15e6c5d",
+        "selected": "4dsettings",
+        "final": "{\"primary\":\"4dsettings\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1223,
+          "total_tokens": 1238,
+          "prompt_tokens_details": {
+            "cached_tokens": 1164
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": false,
+      "passed": false
+    },
+    {
+      "case": "fallback-settings",
+      "seed": 42,
+      "expected": "canonical-router",
+      "selected": "4dsettings",
+      "final": "{\"primary\":\"4dsettings\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dsettings"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dsettings/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "section": "Scope"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 988,
+          "total_tokens": 1005,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1121,
+          "total_tokens": 1149,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1192,
+          "total_tokens": 1222,
+          "prompt_tokens_details": {
+            "cached_tokens": 1148
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1160,
+          "total_tokens": 1175,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "b4982082739878740b2560d1633ce719ae6813d4864d21533708ce425783cf95",
+        "selected": "4dsettings",
+        "final": "{\"primary\":\"4dsettings\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1233,
+          "total_tokens": 1248,
+          "prompt_tokens_details": {
+            "cached_tokens": 1174
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    },
+    {
+      "case": "fallback-settings",
+      "seed": 43,
+      "expected": "canonical-router",
+      "selected": "4dsettings",
+      "final": "{\"primary\":\"4dsettings\"}",
+      "tool_events": [
+        {
+          "name": "read_card",
+          "arguments": {
+            "skill": "4dsettings"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "list": true,
+            "path": "canonical/skills/4dsettings/SKILL.md"
+          },
+          "ok": true,
+          "output_bytes": 82,
+          "output_sha256": "eeae6febbca199cd60c75a8e245604ea1c6547e0a5924484e481847c8bd96474"
+        },
+        {
+          "name": "retrieve",
+          "arguments": {
+            "path": "canonical/skills/4dsettings/SKILL.md",
+            "section": "Scope"
+          },
+          "ok": true,
+          "output_bytes": 66,
+          "output_sha256": "874023fa9e7965d58178f2bf3618c0a95fc9d5144277da2cd3c446072ebc47a8"
+        }
+      ],
+      "usage_per_request": [
+        {
+          "completion_tokens": 17,
+          "prompt_tokens": 988,
+          "total_tokens": 1005,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 28,
+          "prompt_tokens": 1121,
+          "total_tokens": 1149,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        },
+        {
+          "completion_tokens": 30,
+          "prompt_tokens": 1192,
+          "total_tokens": 1222,
+          "prompt_tokens_details": {
+            "cached_tokens": 1148
+          }
+        },
+        {
+          "completion_tokens": 15,
+          "prompt_tokens": 1160,
+          "total_tokens": 1175,
+          "prompt_tokens_details": {
+            "cached_tokens": 919
+          }
+        }
+      ],
+      "system_fingerprints": [
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254",
+        "b12977-1579b0254"
+      ],
+      "finish_reasons": [
+        "tool_calls",
+        "tool_calls",
+        "tool_calls",
+        "tool_calls"
+      ],
+      "replay": {
+        "status": "pass",
+        "checkpoint_sha256": "e46b8c7098de752916b49ef920b950c150755c5aeefd3da4338b8e0a33bdd1d6",
+        "selected": "4dsettings",
+        "final": "{\"primary\":\"4dsettings\"}",
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 1233,
+          "total_tokens": 1248,
+          "prompt_tokens_details": {
+            "cached_tokens": 1174
+          }
+        },
+        "system_fingerprint": "b12977-1579b0254"
+      },
+      "recovered_pass": true,
+      "passed": true
+    }
+  ]
+}

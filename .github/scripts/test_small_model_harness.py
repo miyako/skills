@@ -155,18 +155,32 @@ class HarnessTests(unittest.TestCase):
                 self.assertLessEqual(len(message["content"].encode()), 8192)
 
     def test_recorded_evidence_provenance_and_output_limits(self):
-        for mode in ("auto", "enforced"):
-            path = harness.ROOT / "docs" / "evidence" / f"small-model-{mode}.json"
+        names = [f"small-model-{mode}" for mode in ("auto", "enforced")]
+        names += [f"small-model-{profile}-{model}-{mode}"
+                  for profile, model in (("candidate", "gemma"), ("baseline", "qwen"),
+                                         ("candidate", "qwen"))
+                  for mode in ("auto", "enforced")]
+        for name in names:
+            path = harness.ROOT / "docs" / "evidence" / f"{name}.json"
             report = json.loads(path.read_bytes())
             revision = report["source_revision"]
             self.assertRegex(revision, r"^[0-9a-f]{40}$")
-            for name, field in ((".github/scripts/small_model_harness.py", "harness_sha256"),
-                                (".github/tests/small-model-routing.json", "fixture_sha256")):
+            for source_path, field in ((".github/scripts/small_model_harness.py", "harness_sha256"),
+                                       (".github/tests/small-model-routing.json", "fixture_sha256")):
                 content = subprocess.check_output(
-                    ["git", "-C", str(harness.ROOT), "show", f"{revision}:{name}"])
+                    ["git", "-C", str(harness.ROOT), "show", f"{revision}:{source_path}"])
                 self.assertEqual(hashlib.sha256(content).hexdigest(), report[field])
-            self.assertEqual(report["settings"]["mode"], mode)
+            self.assertEqual(report["settings"]["mode"], name.rsplit("-", 1)[-1])
             self.assertEqual(report["server_model_meta"]["n_ctx"], 32768)
+            fixtures = json.loads(subprocess.check_output(
+                ["git", "-C", str(harness.ROOT), "show",
+                 f"{revision}:.github/tests/small-model-routing.json"]))
+            self.assertEqual(
+                {(result["case"], result["seed"]) for result in report["results"]},
+                {(case["id"], seed) for case in fixtures
+                 for seed in report["settings"]["seeds"]})
+            self.assertEqual(len(report["results"]),
+                             len(fixtures) * len(report["settings"]["seeds"]))
             for result in report["results"]:
                 for event in result["tool_events"]:
                     if event["ok"]:

@@ -116,6 +116,63 @@ the local model hash and checks the server's self-reported model path and
 context; that report is not an independent attestation of what the server
 actually loaded.
 
+### Router-cue comparison
+
+The candidate at `8b83fd777e3304de2de0f207739511fd2c0a117a` adds
+localization and settings cues extracted from canonical router rows. Its
+router SHA-256 is
+`55d5eb9d3fea6847a3c462ef05c9e6d422f7f9bd00e0683e7bd07f1486444785`;
+its manifest SHA-256 is
+`61ab6771f44c31407531c45fc85d0aa0f3aec58f91166041e38c21ad0f6aa0b4`.
+The original Gemma tokenizer and flags measured the candidate at **783
+tokens**. The baseline and candidate use the same fixtures, harness, server
+flags and sampling parameters. Gemma host-directed trials yielded **39/45**
+strict passes and **42/45** after bounded recovery, versus 35 and 38 for
+the baseline. Voluntary trials yielded **0/45** for both: neither used tools.
+
+The localization fixture improved from 0/3 to 3/3 and settings from 0/3 to
+2/3 strict passes. These cases informed the cues and are **not held out**.
+The remaining settings failure chose the correct owner but read its Scope
+twice without listing headings. Three ORDA runs selected a non-heading
+description before recovering from the exact-heading error. Two plugin runs
+failed: one listed two files without reading a section and one did not
+produce a valid final answer. Passing only checks that a section came from
+the permitted file, not that it was semantically relevant or sufficient.
+The cues are retained for the observed routing improvement, not as evidence
+of general task accuracy.
+
+For comparison, the same server and harness were run with
+`Qwen/Qwen3-4B-GGUF` `Qwen3-4B-Q4_K_M.gguf`, upstream revision
+`bc640142c66e1fdd12af0bd68f40445458f3869b`, SHA-256
+`7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5`.
+The Qwen GGUF tokenizer measured the baseline router at **718 tokens** and
+the candidate at **750 tokens**, using the same offline `llama-tokenize`
+revision and options as above. Counts exclude BOS, special-token parsing,
+and the model-specific chat template. Different model chat templates remain
+an inherent difference in this otherwise identical local setup.
+
+On the baseline, Qwen passed **0/45** in both modes, strictly and after
+recovery; voluntary runs did invoke tools, but none completed the protocol
+and replay. The candidate also passed **0/45** in both modes. Voluntary
+correct-owner and replay counts each rose from 0/45 to 2/45, without any
+complete protocol pass. In host-directed mode,
+correct final owners increased from 28/45 to 32/45, but replay agreement
+fell from 1/45 to 0/45. All three localization trials selected `4dlocalise`
+instead of `4dlang`, but read Scope twice without listing headings; all
+three settings trials selected `4dsettings` for the first card but failed to
+produce a valid final answer. In host-directed mode Qwen often read sections
+without listing headings and repeatedly produced malformed or nonterminating
+replay output.
+Forcing a tool name did not enforce the required tool arguments or sequence.
+These failures do not establish that Qwen cannot work with a different host,
+prompt, template or settings.
+
+The raw, per-seed records for this comparison are under `docs/evidence/`,
+named `small-model-{baseline,candidate}-{gemma,qwen}-{auto,enforced}.json`
+where available; the original Gemma baseline uses the shorter names linked
+above. The offline test verifies their source revisions, harness and fixture
+hashes, full case/seed matrix and recorded tool output caps.
+
 To repeat, use a checkout at the recorded source commit and build/unpack the
 profile as above. Start the server in a separate terminal with the same GGUF:
 
