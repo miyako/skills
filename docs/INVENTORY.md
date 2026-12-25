@@ -12,7 +12,7 @@ Skills: 49. Skill reference files: 108 (1,556,532 bytes).
 |---|---|---:|---:|---:|---:|---:|
 | [4daikit](../4d-skills/skills/4daikit/SKILL.md) | tooling and development | 7,999 | 162 | 1,017 | 1 | 16,779 |
 | [4dbugreport](../4d-skills/skills/4dbugreport/SKILL.md) | tooling and development | 9,077 | 173 | 1,402 | 2 | 8,706 |
-| [4dcatalog](../4d-skills/skills/4dcatalog/SKILL.md) | language and database development | 29,408 | 731 | 3,739 | 0 | 0 |
+| [4dcatalog](../4d-skills/skills/4dcatalog/SKILL.md) | language and database development | 29,680 | 738 | 3,770 | 0 | 0 |
 | [4dcli](../4d-skills/skills/4dcli/SKILL.md) | tooling and development | 58,354 | 1,107 | 8,599 | 6 | 71,961 |
 | [4dcompile-errors](../4d-skills/skills/4dcompile-errors/SKILL.md) | tooling and development | 12,079 | 250 | 1,709 | 11 | 594,973 |
 | [4dcomponents](../4d-skills/skills/4dcomponents/SKILL.md) | project and artifact management | 4,249 | 90 | 536 | 0 | 0 |
@@ -22,7 +22,7 @@ Skills: 49. Skill reference files: 108 (1,556,532 bytes).
 | [4dembeddings](../4d-skills/skills/4dembeddings/SKILL.md) | tooling and development | 6,441 | 134 | 911 | 0 | 0 |
 | [4denablebutton](../4d-skills/skills/4denablebutton/SKILL.md) | tooling and development | 4,945 | 97 | 648 | 0 | 0 |
 | [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 19,532 | 355 | 2,843 | 1 | 7,900 |
-| [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 21,719 | 461 | 3,008 | 38 | 462,162 |
+| [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 22,127 | 468 | 3,049 | 38 | 462,162 |
 | [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,478 | 280 | 2,129 | 1 | 6,733 |
 | [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 9,916 | 211 | 1,405 | 1 | 4,854 |
 | [4dlang](../4d-skills/skills/4dlang/SKILL.md) | language and database development | 15,557 | 313 | 2,067 | 2 | 107,921 |

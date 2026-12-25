@@ -85,6 +85,10 @@ disposable worktrees. Removing a table no
 longer implies deleting foreign-key fields in other tables. Diagram examples
 write to a fresh scratch path rather than potentially overwriting an
 adjacent file; the diagram binary was not run for this documentation change.
+Catalog and form validation examples now resolve schemas from the skillset
+root while invoking tools from the consumer repository. Their path wiring
+was tested in a disposable consumer with mock tools; system `xmllint`
+also validated the bundled sample catalog against the local DTD.
 
 The FileMaker migration guide now preserves original dumps and unresolved
 rows, requires authorization for NULL mapping and derived data changes,
@@ -174,7 +178,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 138 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 140 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 157 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 157 Markdown files |

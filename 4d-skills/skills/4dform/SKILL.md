@@ -207,10 +207,14 @@ confirm relevance; it is not a substitute for reading the selected body.
 A form task is complete when the five required checks below pass. Report
 each explicitly; the sixth is an additional runtime check when available.
 
-1. **Schema validation passes** for every `.4DForm` written or modified:
+1. **Schema validation passes** for every `.4DForm` written or modified.
+   From the consumer repository root, set `SKILLSET` to the actual skillset
+   directory and `FORM` to the form being checked:
 
    ```sh
-   tools/4dform/boon schemas/4dform/formsSchema.json <form.4DForm>
+   SKILLSET=".agents"
+   FORM="Project/Sources/Forms/<FormName>/form.4DForm"
+   tools/4dform/boon "$SKILLSET/schemas/4dform/formsSchema.json" "$FORM"
    ```
 
 2. **`.4dm` validation reports no errors** for every form method and
@@ -361,10 +365,13 @@ A successful JSON parse alone must not be reported as successful 4D Form
 validation.
 
 Use `boon` for JSON Schema validation, via its provisioned path (see Tool
-Dependencies below):
+Dependencies below). From the consumer repository root, set `SKILLSET` to
+the actual skillset directory and `FORM` to the form path:
 
-```
-tools/4dform/boon schemas/4dform/formsSchema.json <file>
+```sh
+SKILLSET=".agents"
+FORM="Project/Sources/Forms/<FormName>/form.4DForm"
+tools/4dform/boon "$SKILLSET/schemas/4dform/formsSchema.json" "$FORM"
 ```
 
 Do not assume that `jq` alone performs JSON Schema validation.

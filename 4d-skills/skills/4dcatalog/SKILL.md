@@ -42,11 +42,18 @@ When instructed to create a new database schema:
 
 ## Validation (read this first)
 
-**Always** validate with this exact command:
+From the consumer repository root, set `SKILLSET` to the actual skillset
+directory (often `.agents`) and validate the catalog with:
 
 ```sh
-tools/4dcatalog/xmllint --noout --nonet --dtdvalid schemas/4dcatalog/base.dtd <file>
+SKILLSET=".agents"
+CATALOG="Project/Sources/catalog.4DCatalog"
+tools/4dcatalog/xmllint --noout --nonet \
+  --dtdvalid "$SKILLSET/schemas/4dcatalog/base.dtd" "$CATALOG"
 ```
+
+For a differently mounted skillset or nested project, replace these paths
+with the actual locations.
 
 Prefer `tools/4dcatalog/xmllint` (or `tools\4dcatalog\xmllint.exe` on Windows) over any
 system-installed xmllint. If `tools/4dcatalog/xmllint` does not exist, provision it

@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 373,
-    "tracked_bytes": 3990042,
-    "tracked_markdown_bytes": 1957831,
+    "tracked_bytes": 3993978,
+    "tracked_markdown_bytes": 1958795,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -137,10 +137,10 @@
       "group": "language and database development",
       "purpose": "Work with 4D Catalog source files (.4DCatalog), including understanding, modifying, and validating their XML structure against the 4D Catalog DTD, and visualizing the schema they describe as a diagram.",
       "description": "Work with 4D Catalog source files (.4DCatalog), including understanding, modifying, and validating their XML structure against the 4D Catalog DTD, and visualizing the schema they describe as a diagram.",
-      "bytes": 29408,
-      "lines": 731,
-      "words": 3739,
-      "sha256": "ce3430953b7f7adc5f47f488a5af1e381068f51881f0187dfa5abfa2bb94b2e3",
+      "bytes": 29680,
+      "lines": 738,
+      "words": 3770,
+      "sha256": "95720acefbd9724db9fe7d246d6f8d93ec88c39a00c57af3a1c9d3e545ad2f60",
       "tokens": null,
       "references": [],
       "resources": [],
@@ -721,10 +721,10 @@
       "group": "forms and UI",
       "purpose": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
       "description": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
-      "bytes": 21719,
-      "lines": 461,
-      "words": 3008,
-      "sha256": "aaf31ca50b98541108547cd9b6b10f0dfa1fd3125d4a3a7a7556ae51e7b7e8be",
+      "bytes": 22127,
+      "lines": 468,
+      "words": 3049,
+      "sha256": "1401de57f68ff4c22cdcd438624bd9400f22bde71c894bef52b1f88e3f006653",
       "tokens": null,
       "references": [
         {
@@ -2569,10 +2569,10 @@
     {
       "path": ".github/scripts/test_skill_inventory.py",
       "index_mode": "100644",
-      "index_object": "99abcd1e75783b37f6e25ab38a0168909571e7ff",
+      "index_object": "8ae57e42ad23f127ff3b89e9179b7419efb5bddd",
       "kind": "file",
-      "bytes": 22161,
-      "sha256": "e1a66cd13aeeb6851b3516c7e76a79a1b858a4c38264acad93619fc15e423a04",
+      "bytes": 24504,
+      "sha256": "76e03b2d06547d4fccb28f32d7d3fcaa8e5e9ad72780f90f807a0c3050e565eb",
       "executable": false
     },
     {
@@ -3010,10 +3010,10 @@
     {
       "path": "4d-skills/skills/4dcatalog/SKILL.md",
       "index_mode": "100644",
-      "index_object": "224e1f1f6c35b8e7d04d829b6dd38db83ecf9641",
+      "index_object": "8d1eef47076f765cee2b5e59b09375ccefc98dd0",
       "kind": "file",
-      "bytes": 29408,
-      "sha256": "ce3430953b7f7adc5f47f488a5af1e381068f51881f0187dfa5abfa2bb94b2e3",
+      "bytes": 29680,
+      "sha256": "95720acefbd9724db9fe7d246d6f8d93ec88c39a00c57af3a1c9d3e545ad2f60",
       "executable": false
     },
     {
@@ -3469,10 +3469,10 @@
     {
       "path": "4d-skills/skills/4dform/SKILL.md",
       "index_mode": "100644",
-      "index_object": "276485889bc104420cce1d9d69a7bbc011390eab",
+      "index_object": "e46f9e43d2e128f3574ee2a6b0f955fd16b0897a",
       "kind": "file",
-      "bytes": 21719,
-      "sha256": "aaf31ca50b98541108547cd9b6b10f0dfa1fd3125d4a3a7a7556ae51e7b7e8be",
+      "bytes": 22127,
+      "sha256": "1401de57f68ff4c22cdcd438624bd9400f22bde71c894bef52b1f88e3f006653",
       "executable": false
     },
     {
@@ -4810,10 +4810,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "4fb40b75d49d404a541531dfd625398279d9d8d9",
+      "index_object": "c4eea1468e2ffb4582e0f86085c56a16ae230913",
       "kind": "file",
-      "bytes": 21443,
-      "sha256": "5ea4d50b1c5a17d164d4037713ec3cb4c55071175fe33b603cce03dc25412f29",
+      "bytes": 21727,
+      "sha256": "24604d97f1419f46de7c3187311ba99ba1bd86005694649f93928a36b987ded0",
       "executable": false
     },
     {
@@ -4824,10 +4824,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "eaee309d56d8c2db611606423ebedf96436c5bce",
+      "index_object": "236356413965e8fc181cbf00a36b0ff8cfc3b3d0",
       "kind": "file",
       "bytes": 6394,
-      "sha256": "9dc0b815a90916ec1f25b85265f8da9031fff08c0c92ad6834f2400f10754d01",
+      "sha256": "224416b2383d02c05ddd0841e421364c956ebfa1036b6f517a3182404089e142",
       "executable": false
     },
     {
@@ -4842,19 +4842,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "d0ccd428337f3335fe17d22efec2db3c6cc89f77",
+      "index_object": "71208decdfc11587cbbb1e30329a60f8773ba259",
       "kind": "file",
       "bytes": 3173,
-      "sha256": "2ca08bac6883a031b37c91d102f9f50bf43b7685e510fd2815e72154c8bf1a82",
+      "sha256": "aef4ec672e664c4b82d03ae832c6ed4a8ece9f92944bf314e6b1f594d3ff667a",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "77b843d60ec2a33743b90ce83da106b15f2b58c8",
+      "index_object": "a5463a40c0d427e5532757dd147a52b52c2d3de0",
       "kind": "file",
-      "bytes": 48798,
-      "sha256": "e73e8df2fbecb21fc384fcb2d8b9994758a8959b202a9f492ee147d5bad53c63",
+      "bytes": 49427,
+      "sha256": "27f1ebb5cb4a3df89c41c8083f7e21bafbb6a2a84e5e5733cee1f7a96a3d59fe",
       "executable": false
     },
     {

@@ -148,6 +148,43 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("five required checks", form)
         self.assertIn("Correct a\nverified schema gap separately", form)
 
+    def test_validation_commands_resolve_schemas_from_skillset(self):
+        catalog = (inventory_module.SKILLS / "4dcatalog" / "SKILL.md").read_text(encoding="utf-8")
+        form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn('"$SKILLSET/schemas/4dcatalog/base.dtd" "$CATALOG"', catalog)
+        self.assertEqual(form.count('"$SKILLSET/schemas/4dform/formsSchema.json" "$FORM"'), 2)
+        self.assertNotIn("tools/4dform/boon schemas/", form)
+
+    @unittest.skipIf(sys.platform == "win32", "the documented examples use a POSIX shell")
+    def test_validation_examples_run_from_consumer_root(self):
+        catalog = (inventory_module.SKILLS / "4dcatalog" / "SKILL.md").read_text(encoding="utf-8")
+        form = (inventory_module.SKILLS / "4dform" / "SKILL.md").read_text(encoding="utf-8")
+        catalog_command = catalog.split("```sh\nSKILLSET=", 1)[1].split("\n```", 1)[0]
+        form_command = form.split("   ```sh\n   SKILLSET=", 1)[1].split("\n   ```", 1)[0]
+        catalog_command = 'SKILLSET=' + catalog_command
+        form_command = ('SKILLSET=' + form_command.replace("\n   ", "\n")
+                        .replace("<FormName>", "Example"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".agents").symlink_to(inventory_module.SKILLSET, target_is_directory=True)
+            for name, script in (
+                ("4dcatalog/xmllint", '#!/bin/sh\ntest -f "$4" && test -f "$5"\n'),
+                ("4dform/boon", '#!/bin/sh\ntest -f "$1" && test -f "$2"\n'),
+            ):
+                tool = root / "tools" / name
+                tool.parent.mkdir(parents=True, exist_ok=True)
+                tool.write_text(script)
+                tool.chmod(0o755)
+            for name in ("Project/Sources/catalog.4DCatalog",
+                         "Project/Sources/Forms/Example/form.4DForm"):
+                artifact = root / name
+                artifact.parent.mkdir(parents=True, exist_ok=True)
+                artifact.touch()
+            for command in (catalog_command, form_command):
+                result = subprocess.run(["sh", "-c", command], cwd=root,
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_form_skeleton_retains_bindings_and_authorized_window_checks(self):
         skill = inventory_module.SKILLS / "4dform"
         entry = (skill / "SKILL.md").read_text(encoding="utf-8")
