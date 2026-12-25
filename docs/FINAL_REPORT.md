@@ -36,7 +36,9 @@ The inventory enumerates tracked repository entries, file sizes and hashes,
 executable bits, symlinks and submodule IDs, as well as lexical links and
 version/tool mentions. It excludes untracked files, submodule contents and
 its own self-hash; semantic completeness and ownership are not established by
-these detections. `skill_links.py` reports explicit link cycles rather than
+these detections. The generated [Markdown summary](INVENTORY.md) reports
+per-skill and reference sizes without treating them as token counts.
+`skill_links.py` reports explicit link cycles rather than
 claiming these are hard dependencies. `skill_bundle.py` packages a committed
 canonical snapshot reproducibly with a manifest. Optional token measurement
 reports unavailable implementations rather than estimating. Six derived
@@ -56,7 +58,7 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 108 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 109 passed, including mocked release/provisioning tests and new tooling regressions |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
 | `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 145 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 145 Markdown files |

@@ -369,8 +369,9 @@ and in `AGENTS.md`, the canonical `.gitignore`, form-example keys against
 locally before pushing. When a review generalises a note taken from one
 project, add that project's name to `DENYLIST` in the integrity script.
 
-Source-repository inventory, explicit skill-link analysis and reproducible
-committed-source bundle commands are documented in
+The [skill inventory summary](docs/INVENTORY.md) lists entry-point and
+reference sizes. Source-repository inventory, explicit skill-link analysis and
+reproducible committed-source bundle commands are documented in
 [`docs/MIGRATION.md`](https://github.com/miyako/skills/blob/main/docs/MIGRATION.md).
 These optional tools do not
 change the published `dist` workflow.

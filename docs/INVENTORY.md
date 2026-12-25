@@ -1,0 +1,61 @@
+# Skill inventory summary
+
+Generated from [INVENTORY.json](INVENTORY.json); regenerate rather than edit.
+Sizes are bytes, not tokens. Reference totals exclude shared schemas and
+do not establish semantic completeness or ownership.
+
+Recorded base revision: `7a890d6b3f1586d1a20276c3953273bffbdcec41`
+
+Skills: 49. Skill reference files: 96 (1,466,314 bytes).
+
+| Skill | Group | Entry bytes | Lines | Words | References | Reference bytes |
+|---|---|---:|---:|---:|---:|---:|
+| [4daikit](../4d-skills/skills/4daikit/SKILL.md) | tooling and development | 7,999 | 162 | 1,017 | 1 | 16,779 |
+| [4dbugreport](../4d-skills/skills/4dbugreport/SKILL.md) | tooling and development | 9,077 | 173 | 1,402 | 2 | 8,706 |
+| [4dcatalog](../4d-skills/skills/4dcatalog/SKILL.md) | language and database development | 28,576 | 719 | 3,641 | 0 | 0 |
+| [4dcli](../4d-skills/skills/4dcli/SKILL.md) | tooling and development | 92,105 | 1,820 | 13,823 | 2 | 32,458 |
+| [4dcompile-errors](../4d-skills/skills/4dcompile-errors/SKILL.md) | tooling and development | 12,079 | 250 | 1,709 | 11 | 594,973 |
+| [4dcomponents](../4d-skills/skills/4dcomponents/SKILL.md) | project and artifact management | 3,978 | 79 | 491 | 0 | 0 |
+| [4dconversion](../4d-skills/skills/4dconversion/SKILL.md) | project and artifact management | 16,451 | 238 | 2,169 | 4 | 28,064 |
+| [4dcss](../4d-skills/skills/4dcss/SKILL.md) | forms and UI | 8,652 | 185 | 1,221 | 2 | 30,329 |
+| [4ddbf](../4d-skills/skills/4ddbf/SKILL.md) | tooling and development | 11,780 | 246 | 1,738 | 1 | 6,717 |
+| [4dembeddings](../4d-skills/skills/4dembeddings/SKILL.md) | tooling and development | 6,177 | 132 | 890 | 0 | 0 |
+| [4denablebutton](../4d-skills/skills/4denablebutton/SKILL.md) | tooling and development | 4,723 | 93 | 625 | 0 | 0 |
+| [4dfmp12](../4d-skills/skills/4dfmp12/SKILL.md) | tooling and development | 17,765 | 334 | 2,607 | 1 | 6,746 |
+| [4dform](../4d-skills/skills/4dform/SKILL.md) | forms and UI | 27,114 | 605 | 3,838 | 37 | 455,426 |
+| [4dixf](../4d-skills/skills/4dixf/SKILL.md) | tooling and development | 14,064 | 274 | 2,096 | 1 | 6,733 |
+| [4djetdb](../4d-skills/skills/4djetdb/SKILL.md) | tooling and development | 9,564 | 205 | 1,384 | 1 | 4,854 |
+| [4dlang](../4d-skills/skills/4dlang/SKILL.md) | language and database development | 25,240 | 519 | 3,378 | 1 | 96,136 |
+| [4dlocalise](../4d-skills/skills/4dlocalise/SKILL.md) | tooling and development | 22,444 | 449 | 3,131 | 6 | 14,972 |
+| [4dlsp](../4d-skills/skills/4dlsp/SKILL.md) | tooling and development | 42,249 | 935 | 5,963 | 1 | 1,058 |
+| [4dmandatory](../4d-skills/skills/4dmandatory/SKILL.md) | tooling and development | 12,641 | 199 | 1,772 | 0 | 0 |
+| [4dmethods](../4d-skills/skills/4dmethods/SKILL.md) | language and database development | 13,818 | 376 | 2,067 | 0 | 0 |
+| [4dmissingpicture](../4d-skills/skills/4dmissingpicture/SKILL.md) | tooling and development | 5,805 | 101 | 800 | 0 | 0 |
+| [4dmodernise](../4d-skills/skills/4dmodernise/SKILL.md) | language and database development | 2,481 | 58 | 353 | 2 | 26,076 |
+| [4dorda](../4d-skills/skills/4dorda/SKILL.md) | language and database development | 18,556 | 378 | 2,584 | 1 | 8,610 |
+| [4dparadox](../4d-skills/skills/4dparadox/SKILL.md) | tooling and development | 14,025 | 269 | 2,145 | 1 | 6,409 |
+| [4dplugin](../4d-skills/skills/4dplugin/SKILL.md) | plugin development | 9,240 | 155 | 1,246 | 0 | 0 |
+| [4dproject](../4d-skills/skills/4dproject/SKILL.md) | project and artifact management | 16,132 | 340 | 2,357 | 5 | 36,511 |
+| [4dscrollablearea](../4d-skills/skills/4dscrollablearea/SKILL.md) | tooling and development | 4,573 | 90 | 616 | 0 | 0 |
+| [4dsettings](../4d-skills/skills/4dsettings/SKILL.md) | project and artifact management | 1,161 | 42 | 172 | 0 | 0 |
+| [4dsqlite](../4d-skills/skills/4dsqlite/SKILL.md) | tooling and development | 17,330 | 331 | 2,518 | 1 | 8,166 |
+| [4dstartup](../4d-skills/skills/4dstartup/SKILL.md) | forms and UI | 3,813 | 101 | 570 | 0 | 0 |
+| [4dtools](../4d-skills/skills/4dtools/SKILL.md) | tooling and development | 33,013 | 738 | 4,186 | 0 | 0 |
+| [4dtps](../4d-skills/skills/4dtps/SKILL.md) | tooling and development | 12,224 | 255 | 1,797 | 1 | 7,479 |
+| [create-new-application-from-brief](../4d-skills/skills/create-new-application-from-brief/SKILL.md) | application challenges | 7,026 | 109 | 917 | 9 | 55,019 |
+| [demo-data-distribution](../4d-skills/skills/demo-data-distribution/SKILL.md) | demonstrations | 3,113 | 83 | 544 | 0 | 0 |
+| [demo-feature-comparison](../4d-skills/skills/demo-feature-comparison/SKILL.md) | demonstrations | 4,904 | 100 | 757 | 0 | 0 |
+| [demo-hdi](../4d-skills/skills/demo-hdi/SKILL.md) | demonstrations | 8,439 | 176 | 1,257 | 0 | 0 |
+| [demo-launcher](../4d-skills/skills/demo-launcher/SKILL.md) | demonstrations | 5,847 | 131 | 905 | 0 | 0 |
+| [demo-localise](../4d-skills/skills/demo-localise/SKILL.md) | demonstrations | 3,618 | 67 | 570 | 1 | 2,729 |
+| [demo-presentation](../4d-skills/skills/demo-presentation/SKILL.md) | demonstrations | 4,138 | 90 | 677 | 0 | 0 |
+| [demo-sample-data](../4d-skills/skills/demo-sample-data/SKILL.md) | demonstrations | 4,945 | 121 | 710 | 0 | 0 |
+| [demo-shareable-repo](../4d-skills/skills/demo-shareable-repo/SKILL.md) | demonstrations | 8,411 | 142 | 1,233 | 4 | 11,364 |
+| [demo-vector-search](../4d-skills/skills/demo-vector-search/SKILL.md) | demonstrations | 3,235 | 82 | 522 | 0 | 0 |
+| [polish-ui-pass](../4d-skills/skills/polish-ui-pass/SKILL.md) | forms and UI | 5,825 | 97 | 912 | 0 | 0 |
+| [technote-apply-glossary](../4d-skills/skills/technote-apply-glossary/SKILL.md) | technical-note localisation | 1,510 | 30 | 236 | 0 | 0 |
+| [technote-localise-4d-project](../4d-skills/skills/technote-localise-4d-project/SKILL.md) | technical-note localisation | 3,599 | 78 | 525 | 0 | 0 |
+| [technote-localise-demo-data](../4d-skills/skills/technote-localise-demo-data/SKILL.md) | technical-note localisation | 4,444 | 80 | 705 | 0 | 0 |
+| [technote-localise-screenshots](../4d-skills/skills/technote-localise-screenshots/SKILL.md) | technical-note localisation | 12,915 | 241 | 1,785 | 0 | 0 |
+| [technote-release](../4d-skills/skills/technote-release/SKILL.md) | technical-note localisation | 3,382 | 58 | 487 | 0 | 0 |
+| [technote-review-figures](../4d-skills/skills/technote-review-figures/SKILL.md) | technical-note localisation | 3,200 | 46 | 437 | 0 | 0 |

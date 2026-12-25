@@ -10,9 +10,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 353,
-    "tracked_bytes": 3866147,
-    "tracked_markdown_bytes": 1905923,
+    "tracked_regular_files": 356,
+    "tracked_bytes": 3875828,
+    "tracked_markdown_bytes": 1912832,
     "skill_count": 49,
     "router": {
       "bytes": 26418,
@@ -2201,6 +2201,15 @@
       "executable": false
     },
     {
+      "path": ".github/scripts/inventory_summary.py",
+      "index_mode": "100644",
+      "index_object": "69004d17655875ce164f3f96d83206b80a7cf544",
+      "kind": "file",
+      "bytes": 1770,
+      "sha256": "4e3a8b6911dcba2b8048c5ab927691576c61764c1feabfc65f6363d96f7d2471",
+      "executable": false
+    },
+    {
       "path": ".github/scripts/knowledge_guard.py",
       "index_mode": "100644",
       "index_object": "687ec3fc2a79f82b8c785d2bfd72aacd54f4aa2e",
@@ -2298,6 +2307,15 @@
       "bytes": 1705,
       "sha256": "a99cf4b66538649b13b29463b81a4a45f4906e129e54772620ead492323d1fba",
       "executable": true
+    },
+    {
+      "path": ".github/scripts/test_inventory_summary.py",
+      "index_mode": "100644",
+      "index_object": "adca6595eeb4abcd05f45a9d72cda68f254f6e60",
+      "kind": "file",
+      "bytes": 1002,
+      "sha256": "b81a71aab0630fe92566c871ca212f3bead5d874215d3713e40c60e3a7d98c0b",
+      "executable": false
     },
     {
       "path": ".github/scripts/test_knowledge_guard.py",
@@ -4426,10 +4444,10 @@
     {
       "path": "README.md",
       "index_mode": "100644",
-      "index_object": "0646fa779f6f82e4407959cec82e7a21a726f10c",
+      "index_object": "64cf0eb2baa8cdb8553db7ba78d11a655712620b",
       "kind": "file",
-      "bytes": 25663,
-      "sha256": "96dd5a8bbed1c100b081f48c1510538796c1c8ae0f8df22b579d34a9c737a38d",
+      "bytes": 25751,
+      "sha256": "09377bea86c6204b20c659751916bf27c2dbf64da37fda4a6eff59ab4587026c",
       "executable": false
     },
     {
@@ -4471,10 +4489,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "cc4e1123cf0e64d1f7f221aa046ab866d7b86afa",
+      "index_object": "175d6e0c97be1a5fb334455ce01a41a8a0714646",
       "kind": "file",
-      "bytes": 13057,
-      "sha256": "3c96a596b85856bd4890a9bef84ce1ea398a396cc42e8604c82cc84e2c58538a",
+      "bytes": 13181,
+      "sha256": "264422d0a31153fd01454a8fdf2c480df1fab7e62ec43c6a09783c45dd3724de",
       "executable": false
     },
     {
@@ -4483,12 +4501,21 @@
       "kind": "generated-inventory"
     },
     {
+      "path": "docs/INVENTORY.md",
+      "index_mode": "100644",
+      "index_object": "2327bd5e90d10bbb2c7cbd73434874b111281c17",
+      "kind": "file",
+      "bytes": 6385,
+      "sha256": "876b5c42e92def161a9f84f3d4bcf5666f11dcc607dd6a4e5c643ba4ff5087bd",
+      "executable": false
+    },
+    {
       "path": "docs/MIGRATION.md",
       "index_mode": "100644",
-      "index_object": "520343f826c58c2ba36dcb9c026f35f5d77964f4",
+      "index_object": "47b3195f7d516370e2d03ef2b867a0535228e4f9",
       "kind": "file",
-      "bytes": 2513,
-      "sha256": "251859c49683b576b6d76c1fb2e08a654545863aaabbf5168f2b40d1f1523e0b",
+      "bytes": 2825,
+      "sha256": "6a8ad3fb116f2a7eaa5d60748882b1e9ed8daa6117a3e31be52bf8ea5a86f332",
       "executable": false
     },
     {

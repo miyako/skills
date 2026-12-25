@@ -20,6 +20,7 @@ PyYAML, already required by the existing skill validator:
 
 ```sh
 python3 .github/scripts/skill_inventory.py > inventory.json
+python3 .github/scripts/inventory_summary.py inventory.json > inventory.md
 python3 .github/scripts/skill_links.py
 python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv
 python3 .github/scripts/routing_fixture.py
@@ -33,6 +34,10 @@ tree and its hashes must be checked against the intended source. Stage new
 tracked files first. The tracked-entry list includes index object IDs, except
 for the inventory's own entry, and distinguishes missing files, symlinks and
 submodules without following them.
+
+`docs/INVENTORY.md` is a generated skill and reference size summary. Stage its
+final version before regenerating `docs/INVENTORY.json`, so the JSON records
+the summary's current hash; rerendering from that JSON must leave it unchanged.
 
 Choose a new bundle output path: the generator refuses to overwrite an
 existing file. The ZIP is built from committed content, not the working
