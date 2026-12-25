@@ -4547,6 +4547,7 @@ jobs:
 
   windows-sign:
     needs: windows-sign-upload
+    if: ${{ always() && !cancelled() && needs.windows-sign-upload.result == 'success' }}
     permissions:
       contents: read
       actions: read
