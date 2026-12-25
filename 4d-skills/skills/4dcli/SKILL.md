@@ -254,17 +254,18 @@ confirmed to have the fix, use a verified build such as the ones above.
 "Obtaining tool4d" below -- the two trains use different `branch` values
 and are not interchangeable.
 
-### 4D Write Pro is unusable headless
+<a id="4d-write-pro-is-unusable-headless"></a>
+### 4D Write Pro crash observed in tool4d
 
 `WP New` — even with no arguments — segfaults `tool4d` (21.2 LTS 100695,
 macOS arm64): `EXC_BAD_ACCESS / SIGSEGV` in
 `WriteImportInternal(runtime4dLink*, bool)` before any document exists,
-verified in the DiagnosticReports `.ips`. Building a report as HTML and
-calling `WP New($html)` kills the whole process, so a headless test that
-passes everywhere else dies silently at the first Write Pro call. Generate
-PDFs with the classic printing engine instead (`SET PRINT OPTION(Destination
+verified in the DiagnosticReports `.ips`. On that build, building a report
+as HTML and calling `WP New($html)` kills the whole process. Verify the
+target runtime before relying on Write Pro headlessly. Where this failure
+occurs, consider the classic printing engine instead (`SET PRINT OPTION(Destination
 option; 3; $path)` before `OPEN PRINTING JOB`, `FORM LOAD` + `PRINT FORM`,
-`CLOSE PRINTING JOB`), which works headless in `tool4d` and in GUI 4D alike.
+`CLOSE PRINTING JOB`), and validate the resulting PDF on the target build.
 
 ### Workaround for Older Builds
 
@@ -396,8 +397,9 @@ cascade of follow-on errors are in `skills/4dlang/references/pitfalls.md`,
 
 ### The temporary folder is Null under `--dataless`
 
-`Folder(fk temporary folder)` returns **Null** in a `tool4d --dataless`
-run. The failure is quiet: `Folder(fk temporary folder).folder("x")` yields
+`Folder(fk temporary folder)` returned **Null** in `tool4d --dataless`
+runs on the tested builds below. The failure is quiet:
+`Folder(fk temporary folder).folder("x")` yields
 Null and the run only dies later, on the first `.file(...)` or write, with a
 message about the consumer rather than the cause. `Get 4D folder(Temporary
 folder; *)` does not help -- it returns an HFS path
