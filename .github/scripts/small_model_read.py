@@ -45,6 +45,9 @@ def select(path, section=None, start=1, count=40, listing=False):
     else:
         if section:
             matches = [(index, level) for index, level, title in entries if title == section]
+            if not matches:
+                plain = re.sub(r"^#{1,6}\s+", "", section)
+                matches = [(index, level) for index, level, title in entries if title == plain]
             if len(matches) != 1:
                 raise ValueError("section must match exactly one heading; list headings first")
             begin, level = matches[0]

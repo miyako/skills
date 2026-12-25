@@ -169,16 +169,16 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
     except json.JSONDecodeError:
         answer = None
     selected = answer.get("primary") if isinstance(answer, dict) else None
-    expected_path = ("AGENTS.md" if case["expected"] == "canonical-router"
-                     else f"skills/{case['expected']}/SKILL.md")
+    expected_paths = ({"AGENTS.md", f"skills/{case['owner']}/SKILL.md"}
+                      if case["expected"] == "canonical-router"
+                      else {f"skills/{case['expected']}/SKILL.md"})
     card_ok = any(e["ok"] and e["name"] == "read_card"
                   and e["arguments"]["skill"] == case["expected"] for e in events)
-    retrieval_ok = any(e["ok"] and e["name"] == "retrieve"
-                       and e["arguments"]["path"].removeprefix("canonical/") == expected_path
-                       and e["arguments"].get("list") is True for e in events)
-    section_ok = any(e["ok"] and e["name"] == "retrieve"
-                     and e["arguments"]["path"].removeprefix("canonical/") == expected_path
-                     and e["arguments"].get("section") for e in events)
+    listed = {e["arguments"]["path"].removeprefix("canonical/") for e in events
+              if e["ok"] and e["name"] == "retrieve" and e["arguments"].get("list") is True}
+    sections = {e["arguments"]["path"].removeprefix("canonical/") for e in events
+                if e["ok"] and e["name"] == "retrieve" and e["arguments"].get("section")}
+    retrieval_ok = bool(listed & sections & expected_paths)
     state_test = {"status": "not_run"}
     if final is not None:
         state = json.dumps(messages, ensure_ascii=False).encode()
@@ -222,7 +222,7 @@ def run_case(base, model, profile, manifest, router, case, seed, mode="auto"):
             "usage_per_request": usages, "system_fingerprints": fingerprints,
             "finish_reasons": finish_reasons,
             "replay": state_test, "passed": (
-                selected == case["expected"] and card_ok and retrieval_ok and section_ok
+                selected == case["expected"] and card_ok and retrieval_ok
                 and [event["name"] for event in events] == ["read_card", "retrieve", "retrieve"]
                 and all(event["ok"] for event in events) and state_test["status"] == "pass")}
 
@@ -255,6 +255,8 @@ def main():
         manifest_bytes = (profile / "MANIFEST.json").read_bytes()
         manifest = json.loads(manifest_bytes)
         router = checked_file(profile, manifest, "AGENTS.md").decode()
+        if checked_file(profile, manifest, "small_model_read.py") != Path(small_model_read.__file__).read_bytes():
+            raise ValueError("profile reader differs from the harness reader")
         small_model_read.ROOT = profile / "canonical"
         models = request(args.server, "/v1/models")["data"]
         matches = [entry for entry in models if entry["id"] == model]

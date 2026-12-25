@@ -8,8 +8,10 @@
   {"id":"cli","prompt":"Run a project test method headlessly using tool4d.","expected":"4dcli"},
   {"id":"compiler","prompt":"Diagnose compiler message 527.5.","expected":"4dcompile-errors"},
   {"id":"modernise","prompt":"Replace legacy C_LONGINT declarations with modern 4D declarations.","expected":"4dmodernise"},
-  {"id":"fallback-css","prompt":"Apply a dark-mode stylesheet to 4D forms.","expected":"canonical-router"},
-  {"id":"fallback-components","prompt":"Stage declared components before starting the project LSP.","expected":"canonical-router"},
-  {"id":"fallback-plugin","prompt":"Review native plugin PA_Unistring ownership.","expected":"canonical-router"},
-  {"id":"fallback-methods","prompt":"Hide a project method from the Run Method dialog.","expected":"canonical-router"}
+  {"id":"fallback-css","prompt":"Apply a dark-mode stylesheet to 4D forms.","expected":"canonical-router","owner":"4dcss"},
+  {"id":"fallback-components","prompt":"Stage declared components before starting the project LSP.","expected":"canonical-router","owner":"4dcomponents"},
+  {"id":"fallback-plugin","prompt":"Review native plugin PA_Unistring ownership.","expected":"canonical-router","owner":"4dplugin"},
+  {"id":"fallback-methods","prompt":"Hide a project method from the Run Method dialog.","expected":"canonical-router","owner":"4dmethods"},
+  {"id":"fallback-localise","prompt":"Add XLIFF strings to a 4D project's interface.","expected":"canonical-router","owner":"4dlocalise"},
+  {"id":"fallback-settings","prompt":"Find the current scope for .4DSettings files.","expected":"canonical-router","owner":"4dsettings"}
 ]

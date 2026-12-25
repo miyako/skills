@@ -80,6 +80,14 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(result["tool_events"], [])
         self.assertEqual(result["replay"]["status"], "pass")
 
+    def test_fixture_owners_are_packaged_and_unique(self):
+        cases = json.loads(harness.FIXTURES.read_bytes())
+        self.assertEqual(len({case["id"] for case in cases}), len(cases))
+        for case in cases:
+            owner = case.get("owner", case["expected"])
+            self.assertIn(case["expected"], harness.SKILLS)
+            self.assertTrue((self.profile / "canonical" / "skills" / owner / "SKILL.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

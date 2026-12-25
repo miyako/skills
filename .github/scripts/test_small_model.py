@@ -65,6 +65,8 @@ class SmallModelTests(unittest.TestCase):
                 self.assertNotIn("fake", listing)
                 self.assertIn("First", listing)
                 self.assertIn("two", small_model_read.select("test.md", "First"))
+                self.assertEqual(small_model_read.select("test.md", "First"),
+                                 small_model_read.select("test.md", "## First"))
                 self.assertNotIn("Second", small_model_read.select("test.md", "First"))
                 self.assertIn("First", small_model_read.select("test.md", start=2, count=1, listing=True))
                 self.assertIn("[More available:", small_model_read.select("test.md", "First", count=1))
