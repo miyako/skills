@@ -31,17 +31,20 @@ def check(form_dir):
         raise ValueError(f"{form}: form root must be a JSON object")
     nodes = []
     walk(data, nodes)
-    refs = {n["method"]: n for n in nodes}
+    refs = {n["method"] for n in nodes}
     problems = []
     om = os.path.join(form_dir, "ObjectMethods")
     files = sorted(os.listdir(om)) if os.path.isdir(om) else []
     for name in files:
         if name.endswith(".4dm") and f"ObjectMethods/{name}" not in refs:
             problems.append(f"{form}: ObjectMethods/{name} is never referenced (orphaned, will not run)")
-    for ref, node in refs.items():
+    for ref in sorted(refs):
         if not os.path.isfile(os.path.join(form_dir, ref)):
             problems.append(f"{form}: \"method\": \"{ref}\" points to a missing file")
-        elif ref.startswith("ObjectMethods/") and not node.get("events"):
+    for node in nodes:
+        ref = node["method"]
+        if (ref.startswith("ObjectMethods/") and not node.get("events")
+                and os.path.isfile(os.path.join(form_dir, ref))):
             problems.append(f"{form}: {ref} has no \"events\" on its object (will not be triggered)")
     return problems
 
