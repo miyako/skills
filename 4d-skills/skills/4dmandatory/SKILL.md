@@ -24,6 +24,8 @@ not a requirement that a value be entered. These are different policies.
 4D's conversion message and [knowledge-base article](https://kb.4d.com/assetid=79642)
 suggest NULL options, but neither establishes that either reproduces the
 legacy rule. Mapping is not recommended by 4D for ORDA developments.
+The ORDA caveat in the cited field-properties documentation concerns
+**mapping**, not a blanket recommendation against **Reject NULL**.
 
 Do not set or clear either NULL option, strip all mandatory attributes, or
 rewrite data just to silence the diagnostic. In particular, retain existing
@@ -58,13 +60,30 @@ or a project opening with it, does not establish supported project behavior.
    centralized save rule can change those paths; use it only if intended.
    Test generated IDs, defaults, required lists and non-enterable or hidden
    objects; do not make a field impossible to satisfy.
-4. **Decide NULL independently.** Preserve the existing policy unless the
-   owner deliberately chooses a different one. If storage-level NULL
-   rejection or NULL mapping is desired, assess pre-existing data, imports,
-   SQL, ORDA, queries and integrations and test that policy on copied data.
-   NULL rejection is not empty-value validation. Mapping can make
-   `Is field value Null` return false and can change query behavior; do not
-   use that command alone as proof of the physical stored value.
+4. **Consider the NULL-preserving engine policy.** When the desired new
+   contract is that a field must have a non-NULL value, including an
+   explicitly assigned empty value, the recommended candidate is to turn
+   **off Map NULL values to blank values** and turn **on Reject NULL value
+   input** for that field. In the catalog these correspond respectively to
+   `never_null="false"` (or omitted) and `not_null="true"`; use the supported
+   Structure editor where possible and validate any catalog edit with
+   [4dcatalog](../4dcatalog/SKILL.md). This is a deliberately different
+   engine-level contract and the closest candidate for a non-NULL
+   interpretation of Mandatory, not a reconstruction of the old UI rule.
+   Defaults, automatic values, assignment and access path may mean an
+   unassigned field is not NULL; test rather than assuming it will be
+   rejected. It allows explicitly assigned empty text and may reject saves
+   from non-UI paths that the legacy rule allowed.
+
+   Applying this candidate to a field already using mapping is an intentional
+   change: first inventory and assess pre-existing NULL and blank values,
+   unique indexes, imports, SQL, ORDA, queries and integrations on copied
+   data. Plan and approve any data remediation separately; never silently
+   replace NULL with blank or another value. Test reading and updating old
+   NULL records. A mapped field can make `Is field value Null` return false,
+   so do not use that command alone as proof of physical stored values.
+   Where a different per-field policy is intended, preserve the existing
+   settings until the owner explicitly chooses and validates the change.
 5. **Resolve the unsupported metadata deliberately.** Prefer changing the
    field in a supported binary Structure editor on a working copy and
    re-exporting when a clean export is needed; preserve the first export
@@ -136,6 +155,16 @@ was not exercised, and the copied data had already been modified by the
 earlier probe. No remediation preserving both metadata and legacy entry
 behavior was validated; for this sample, removing the attributes to silence
 the error is a demonstrated regression, not a solution.
+
+A separate 4D 21.3 build 100715 experiment added a synthetic indexed table
+and text field with no default to an isolated project and copied data.
+With NULL mapping off and Reject NULL enabled, both ORDA and classic new
+records with unassigned or explicitly NULL values failed to save; empty
+and filled text saved. A record created with NULL before enabling rejection
+remained readable as NULL but an update to another field failed; an existing
+empty value could be updated. This tests that specific field and version,
+not every type, input path, pre-existing data set or legacy form. It does
+not restore the original Mandatory metadata and does not prove equivalence.
 
 Sources: [field properties and NULL semantics](https://doc.4d.com/4Dv21/4D/21/Field-properties.300-7676763.en.html),
 [GET FIELD ENTRY PROPERTIES](https://developer.4d.com/docs/21/commands/get-field-entry-properties),
