@@ -45,7 +45,9 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dplugin`](4d-skills/skills/4dplugin/SKILL.md) | Native C/C++ plugin string ownership, text-array lifetimes, callbacks and non-release validation |
 | [`4dmethods`](4d-skills/skills/4dmethods/SKILL.md) | Method attributes and which methods to hide from the Run Method dialog |
 | [`4dmodernise`](4d-skills/skills/4dmodernise/SKILL.md) | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands and their replacements |
-| [`4dconversion`](4d-skills/skills/4dconversion/SKILL.md) | Diagnose binary-to-project conversion logs, compatibility changes and safe remediation |
+| [`4dconversion`](4d-skills/skills/4dconversion/SKILL.md) | Coordinate binary-to-project export, diagnostic sub-skills, compatibility changes and safe verification |
+| [`4dmissingpicture`](4d-skills/skills/4dmissingpicture/SKILL.md) | Investigate missing-picture conversion errors and assess case-specific acceptance without changing the exporter result |
+| [`4dmandatory`](4d-skills/skills/4dmandatory/SKILL.md) | Decide and validate project-mode remediation of unsupported legacy Mandatory fields without conflating entry and NULL rules |
 | [`4dcompile-errors`](4d-skills/skills/4dcompile-errors/SKILL.md) | 4D compiler and Check Syntax diagnostics by exact message/id in all available UI localizations: lookup, safe syntax/type repair, caller/callee conflicts, object syntax and build errors; read-only CLI binaries for macOS, Linux and Windows |
 | [`4dbugreport`](4d-skills/skills/4dbugreport/SKILL.md) | Reporting a bug to 4D: title, summary, environment (OS version and build, architecture, 4D version and build number), steps, expected/actual results, notes; a standalone reproduction project run headless on every installed build with `run_repro.py`, and isolating the real trigger with controls |
 | [`4dlocalise`](4d-skills/skills/4dlocalise/SKILL.md) | XLIFF localisation and generation scripts, `Localized string`, stored enumerations (key stored, label shown), attributes that follow the UI language, following the OS language or an in-app language switch |
