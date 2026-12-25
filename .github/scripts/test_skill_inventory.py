@@ -202,6 +202,8 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("do not delete those fields or their data", deletion)
         self.assertIn("independent recoverable backup outside disposable worktrees", catalog)
         self.assertIn('-o "$DIAGRAM_DIR/catalog.html"', catalog)
+        self.assertIn("This scheme is not globally unique", catalog)
+        self.assertIn("not an exhaustive list", catalog)
 
     def test_existing_files_and_tool_installation_have_safety_gates(self):
         cli = (inventory_module.SKILLS / "4dcli" / "SKILL.md").read_text(encoding="utf-8")

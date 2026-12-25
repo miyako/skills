@@ -171,7 +171,7 @@ every `field_uuid="X"` and `<field_ref uuid="X">` in primary keys,
 indexes, and relations must use the same value. Never change an existing
 UUID.
 
-**Deterministic scheme** (recommended -- avoids tracking state):
+**Deterministic fixture scheme** (for a new isolated catalog):
 
 ```
 {prefix}{table_id 3 digits}{field_id 4 digits}{zero-padded to 32 chars}
@@ -181,6 +181,12 @@ Prefixes: `A` table, `B` base, `C` index, `D` relation, `F` field.
 
 Example: table 1 field 2 = `F0010002000000000000000000000000`,
 its index = `C0010002000000000000000000000000`.
+
+This scheme is not globally unique and does not track previously used IDs.
+Do not use it to merge catalogs or add to an existing one without checking
+all existing and previously used identifiers. Generate new UUIDs for
+existing projects, check for collisions, and never reuse a deleted
+identifier. Preserve existing UUIDs and references.
 
 ## Naming Rules for Tables and Fields
 
@@ -211,7 +217,8 @@ Instead of `type` use `itemType`, `penType`, `inkType`, etc. Instead of
 `date` use `orderDate`, `createdDate`, etc. Instead of `string` use
 `labelText`, etc.
 
-Full list of reserved single-word 4D commands:
+Examples of reserved single-word 4D commands (not an exhaustive list;
+verify against the target version's documentation):
 `Sum`, `Average`, `Max`, `Min`, `Int`, `Dec`, `String`, `Date`, `Time`,
 `Type`, `Length`, `Position`, `Num`, `Abs`, `Exp`, `Log`, `Cos`, `Sin`,
 `Tan`, `Mod`, `Random`, `Round`, `Trunc`, `Char`, `Lowercase`,

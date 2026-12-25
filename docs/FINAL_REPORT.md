@@ -85,6 +85,9 @@ disposable worktrees. Removing a table no
 longer implies deleting foreign-key fields in other tables. Diagram examples
 write to a fresh scratch path rather than potentially overwriting an
 adjacent file; the diagram binary was not run for this documentation change.
+The deterministic catalog UUID example is scoped to isolated fixtures and
+does not claim global uniqueness or historical ID tracking; the reserved-name
+examples are explicitly non-exhaustive.
 Catalog and form validation examples now resolve schemas from the skillset
 root while invoking tools from the consumer repository. Their path wiring
 was tested in a disposable consumer with mock tools; system `xmllint`
