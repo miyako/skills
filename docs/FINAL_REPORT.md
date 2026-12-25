@@ -22,6 +22,10 @@ the safer replacement of pattern-based cleanup and shared-cache deletion.
 It is **not** an exhaustive ledger of original substantive rules. No skill,
 schema or reference was removed or moved. The historical workflow advice
 replaced in the pilot is recoverable from the baseline Git revision.
+Against the original baseline, the file-level preservation check reports
+175 unchanged canonical files, five changed files and no additions or
+removals. This comparison checks bytes and executable bits; it does not
+prove that every substantive rule has been identified or reviewed.
 
 The inventory reports explicit file paths, sizes, hashes, lexical links and
 version/tool mentions; completeness and ownership are not established by
@@ -45,10 +49,11 @@ are tested; its cases have not been evaluated by a model.
 
 | Check | Result |
 |---|---|
-| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 91 passed, including mocked release/provisioning tests and new tooling regressions |
+| `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 93 passed, including mocked release/provisioning tests and new tooling regressions |
 | `python3 .github/scripts/validate_skills.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/check_skill_integrity.py` | Passed: 47 skills, 139 Markdown files |
 | `python3 .github/scripts/skill_links.py` | No missing targets among detected explicit skill links; three mutually reachable groups require semantic review |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 175 unchanged, five changed, none removed or added; all changed files have ledger entries, not necessarily every rule |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |
 | PX and TPS converter suites | Not run |
 | 4D compilation / runtime | Not run |

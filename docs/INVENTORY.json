@@ -9,9 +9,9 @@
     "Status 'not assessed' does not mean complete; orphan and ownership analysis requires review."
   ],
   "totals": {
-    "tracked_regular_files": 337,
-    "tracked_bytes": 3748251,
-    "tracked_markdown_bytes": 1872276,
+    "tracked_regular_files": 339,
+    "tracked_bytes": 3755450,
+    "tracked_markdown_bytes": 1872872,
     "skill_count": 47,
     "router": {
       "bytes": 29220,
@@ -933,7 +933,7 @@
       "bytes": 24992,
       "lines": 516,
       "words": 3346,
-      "sha256": "a03f6115b97fbaf338e2bfd24f4b328c542c61902c4c8e72dd758defa69f6ef4",
+      "sha256": "6c6f5b01f8faa1360c7e8076bfc231c6ed6629d572e231e4ca1434f624d4db9c",
       "tokens": null,
       "references": [
         {

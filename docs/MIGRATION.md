@@ -12,6 +12,7 @@ PyYAML, already required by the existing skill validator:
 ```sh
 python3 .github/scripts/skill_inventory.py > inventory.json
 python3 .github/scripts/skill_links.py
+python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv
 python3 .github/scripts/routing_fixture.py
 python3 .github/scripts/skill_bundle.py --revision HEAD --output /tmp/skills-snapshot.zip
 python3 .github/scripts/skill_bundle.py --revision HEAD --profile language --output /tmp/skills-language.zip
