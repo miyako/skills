@@ -62,7 +62,13 @@ Key points:
 - `SET MENU ITEM PROPERTY($menu; -1; Associated standard action; ak copy)` binds the Copy standard action to the last appended item — no manual pasteboard code needed
 - The object must have `method` pointing to its `.4dm` file, `events: ["onClick"]`, and `contextMenu: "none"`
 
-**However**, when `%password` is active, the `ak copy` standard action is blocked. To allow copying from a password-masked input, use manual pasteboard access with selection awareness:
+**However**, when `%password` is active, the `ak copy` standard action is
+blocked. Manual pasteboard access can provide a different behavior, but it
+deliberately exposes the selected value outside the application. Use it only
+when the product explicitly requires copying and the user invokes it; respect
+the application's credential-handling policy. Clipboard history and other
+applications may retain or access the copied value. Never log the selection or
+automatically clear clipboard content that may belong to another application.
 
 ### Copying Selected Text from a Password-Masked Input
 

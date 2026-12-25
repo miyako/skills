@@ -17,15 +17,19 @@ library only; run it in place from the skillset).
 
 ## Rendering Offsets
 
-Measured on macOS, in logical pixels (screenshot pixels on Retina = x2).
+The following are estimates from observed macOS rendering, in logical
+pixels (screenshot pixels on Retina = x2). The calculator models these
+offsets; it does not prove actual geometry on another 4D version, platform,
+theme or display. Verify the target runtime, including whether a scrollbar
+or focus ring is actually visible.
 
 | Effect | Offset | Sides | When |
 |---|---|---|---|
-| `borderStyle: "solid"` | +1 | all four | always |
-| `borderRadius: r` on `text` (with `fill`) or `input` | +r | left and right only | always -- the arc extends **outward** horizontally (unlike web CSS); top and bottom do not move |
+| `borderStyle: "solid"` | +1 | all four | observed |
+| `borderRadius: r` on `text` (with `fill`) or `input` | +r | left and right only | observed -- the arc extended **outward** horizontally (unlike web CSS); top and bottom did not move |
 | `borderRadius: r` on `rectangle` | 0 | -- | the rounded rectangle stays inside its declared bounds |
 | macOS focus ring | +5 | all four | **running form only**, focusable objects; not drawn in the Form Editor |
-| `scrollbarVertical: "automatic"` | +15 | right only | always |
+| `scrollbarVertical: "automatic"` | +15 | right only | modeled scrollbar allowance; verify actual visibility and width |
 
 ```
 rendered_w = declared_w + 2 x (border + radius + focus_ring) + scrollbar_v
@@ -136,5 +140,11 @@ Reference: https://developer.4d.com/docs/commands/object-set-coordinates
 - [ ] Check every adjacent pair after moving objects, not only the one you moved.
 - [ ] Leave at least 8 px between a text box and the next framed object (input, list box, rectangle): Japanese glyphs are taller and were clipped at 2-4 px gaps.
 - [ ] `borderRadius` on text and input grows the object outward horizontally (not vertically, and not on rectangles): inset it by `r` to line up with a square neighbour.
-- [ ] Check focusable neighbours with `--live`, not `--editor`. Every focusable object gains the 5 px ring on all four sides in the running form and none in the Form Editor, so a row of buttons declared 4-8 px apart is clean in the editor and a 2 px visual overlap in the calculator. Buttons need a **10 px declared gap** to touch and **12 px or more** for clearance; a 600 px card holding a 96 px 保存 and a 96 px 閉じる leaves 20 px and reads the same as 8 px did in the editor.
+- [ ] Check focusable neighbours with `--live`, not `--editor`. The calculator
+  models a 5 px ring on all four sides in the running form and none in the
+  Form Editor, so its modeled buttons need a **10 px declared gap** to touch
+  and **12 px or more** for clearance. Verify actual focus behavior; a ring
+  is not necessarily visible on every focusable object at once. In the
+  observed example a 600 px card holding a 96 px 保存 and a 96 px 閉じる
+  left 20 px and read the same as 8 px did in the editor.
 - [ ] Moving styling to CSS must not move structural properties out of the JSON -- see "What stays in JSON" in `skills/4dcss/SKILL.md`.
