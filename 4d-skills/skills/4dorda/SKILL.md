@@ -41,7 +41,8 @@ Data access through ORDA in `.4dm` code:
 | Task involves | Open |
 |---|---|
 | Query strings, placeholders, null, `#`, `order by`, formulas, collections, vectors | `references/queries.md` |
-| Entities, saving, locking, null safety, `fromCollection`, entity classes | this file |
+| Bulk import with `fromCollection`, keys, relations and partial failures | `references/bulk-import.md` |
+| Entities, saving, locking, null safety, entity classes | this file |
 
 References:
 - ORDA overview: https://developer.4d.com/docs/ORDA/overview
@@ -318,47 +319,10 @@ save explicitly; the first save may already have persisted a record.
 
 ## Bulk Import -- `fromCollection()`
 
-`ds.<Dataclass>.fromCollection($objects)` creates or updates one entity per
-object and returns the entity selection. It does not return a status:
-wrap it in `Try` / `Catch`.
-
-This is a write operation, not a read-only import preview: supplied existing
-keys can update records. Use only the authorized target and data, verify
-independent backups, review the intended keys and changes, and test first on a
-disposable copy. Handle errors and possible partial results explicitly; do
-not assume that catching an error rolls back earlier writes.
-
-* Property names must equal attribute names **exactly** (case included).
-  Unknown properties are ignored; a property whose type does not match the
-  attribute is not filled; a missing property leaves the attribute Null --
-  which then fails on a `not_null` field.
-* Primary key omitted → entity created, key generated. Key given and
-  existing → entity updated. `__NEW: true` forces creation and errors if the
-  key exists.
-* Link a related entity in the same pass with a nested object holding its
-  key: `{lastName: "Smith"; employer: {__KEY: 121}}`. The related entity
-  itself is not created or updated this way.
-* When related keys are not known in advance (auto-generated), import in
-  two passes: create parents and children, then link each child to its
-  parent through a helper property of the source objects (e.g.
-  `departmentName`) and save.
-* Iterate parsed JSON with `Object` variables, not
-  `cs.<Dataclass>Entity`: helper properties do not exist on entities.
-
-The following illustrates the call shape only: an empty table is not
-authorization or a concurrency lock. Replace the catch placeholder with
-explicit error reporting and partial-result handling before use.
-
-```4d
-var $data : Collection:=JSON Parse(File("/RESOURCES/employees.json").getText())
-If (ds.Employee.all().length=0)
-	Try
-		ds.Employee.fromCollection($data)
-	Catch
-		// Report Last errors and reconcile any partial writes.
-	End try
-End if
-```
+`fromCollection()` creates or updates records; it is not a preview.
+Use only authorized data and targets, verify independent backups, test on a
+disposable copy, and handle errors and possible partial writes. Load
+`references/bulk-import.md` for keys, relations and the call shape.
 
 ## Entity Classes and Computed Attributes
 

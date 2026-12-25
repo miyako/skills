@@ -50,6 +50,10 @@ The project skill's historical token incidents and parsing observation now
 live in a conditional reference; its entry point retains token verification
 rules and the LSP blind spot and decreased from 17,279 to 16,483 bytes.
 This is a byte comparison, not a token measurement.
+The ORDA skill's bulk-import mapping, relation and partial-failure details
+also moved to a conditional reference, with write-safety gates retained in
+the entry point. Its entry point decreased from 20,834 to 19,231 bytes;
+this is not a token measurement or runtime test.
 Detailed host MCP setup guidance moved from the
 router into a `4dlsp` reference, with a pointer retained in the router.
 
@@ -424,11 +428,11 @@ are tested; its cases have not been evaluated by a model.
 |---|---|
 | `python3 -m unittest discover -s .github/scripts -p 'test_*.py'` | 186 passed, including mocked release/provisioning tests, fake-button safety regressions and macOS packaging fixtures |
 | PR 246 helper test suites | 16 passed: 4 exporter, 6 button and 6 scrollable-area tests; fake process and isolated fixtures, not a 4D runtime validation |
-| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 159 Markdown files |
-| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 159 Markdown files |
+| `python3 .github/scripts/validate_skills.py` | Passed: 49 skills, 160 Markdown files |
+| `python3 .github/scripts/check_skill_integrity.py` | Passed: 49 skills, 160 Markdown files |
 | `python3 .github/scripts/skill_links.py --check` | No missing explicit `SKILL.md` targets detected; the larger mutually reachable group still requires semantic review |
-| `python3 .github/scripts/reference_reachability.py --check` | 108 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
-| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 64 unchanged, 116 changed, 29 added, none removed; all changed files have ledger entries, not necessarily every rule |
+| `python3 .github/scripts/reference_reachability.py --check` | 109 Markdown references reached; no unresolved local-path or cross-owner candidates; not a semantic or non-Markdown resource audit |
+| `python3 .github/scripts/knowledge_guard.py --base cecb2bb --check-ledger docs/rule-ledger.csv` | 64 unchanged, 116 changed, 30 added, none removed; all changed files have ledger entries, not necessarily every rule |
 | Released fixerupper v0.1.0 on macOS | Verified archive SHA-256 and executable signature; isolated synthetic button and scrollable plans checked read-only planning, confirmation, no approvals, altered/stale rejection and selective application; synthetic Mandatory planning and bulk application also checked. No Windows/Linux or real-project runtime test. |
 | JSON Schema Draft 4 validation with `jsonschema` 4.26.0 | Both tracked `DropdownExamples/form.4DForm` files passed `formsSchema.json`; this was not a `boon` or runtime check |
 | `cargo test --locked` in `vendor/dbf2json`, `vendor/ixf2json`, `vendor/sqlite2json` | Passed; DBF and SQLite first needed dependencies unavailable in the offline cache |

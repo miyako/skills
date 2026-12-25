@@ -11,9 +11,9 @@
     "The generated inventory has no self-hash; submodule contents and untracked files are not inventoried."
   ],
   "totals": {
-    "tracked_regular_files": 384,
-    "tracked_bytes": 4188952,
-    "tracked_markdown_bytes": 2008985,
+    "tracked_regular_files": 385,
+    "tracked_bytes": 4190150,
+    "tracked_markdown_bytes": 2009838,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1423,12 +1423,17 @@
       "group": "language and database development",
       "purpose": "Write 4D ORDA code: ds dataclasses, entities and entity selections, query() strings with indexed and named placeholders, null queries, the # comparator and null values, order by inside the query, formula queries and allowFormulas, linked collection criteria, vector similarity queries, relation traversal, null-safe use of attribute values, save() status, optimistic locking with dk auto merge, lock()/unlock(), bulk import with fromCollection(), and computed attributes in entity classes. Use when writing or reviewing .4dm code that reads or writes data through ds.",
       "description": "Write 4D ORDA code: ds dataclasses, entities and entity selections, query() strings with indexed and named placeholders, null queries, the # comparator and null values, order by inside the query, formula queries and allowFormulas, linked collection criteria, vector similarity queries, relation traversal, null-safe use of attribute values, save() status, optimistic locking with dk auto merge, lock()/unlock(), bulk import with fromCollection(), and computed attributes in entity classes. Use when writing or reviewing .4dm code that reads or writes data through ds.",
-      "bytes": 20834,
-      "lines": 404,
-      "words": 2901,
-      "sha256": "c1f7ce7269d02eb2df1f1364274f5b8829364d05b5d7a85d2af468f0adc2950e",
+      "bytes": 19231,
+      "lines": 368,
+      "words": 2664,
+      "sha256": "d61ef33bbf878ac139fe0e67da925495c619b707929bae8c865a90321080f76a",
       "tokens": null,
       "references": [
+        {
+          "path": "4d-skills/skills/4dorda/references/bulk-import.md",
+          "bytes": 2184,
+          "sha256": "403bff5cce59efb2420bc676aee231693decb430690fa1f18488c2e785a9e6fe"
+        },
         {
           "path": "4d-skills/skills/4dorda/references/queries.md",
           "bytes": 9014,
@@ -4218,10 +4223,19 @@
     {
       "path": "4d-skills/skills/4dorda/SKILL.md",
       "index_mode": "100644",
-      "index_object": "1b302fe508fb463d4bf24894cf2525ecf49dfa24",
+      "index_object": "6098e2de3771e3d9707da4f6f997603905e0dd0f",
       "kind": "file",
-      "bytes": 20834,
-      "sha256": "c1f7ce7269d02eb2df1f1364274f5b8829364d05b5d7a85d2af468f0adc2950e",
+      "bytes": 19231,
+      "sha256": "d61ef33bbf878ac139fe0e67da925495c619b707929bae8c865a90321080f76a",
+      "executable": false
+    },
+    {
+      "path": "4d-skills/skills/4dorda/references/bulk-import.md",
+      "index_mode": "100644",
+      "index_object": "5210150d9164f5a5f958420004fcbd9107f19f5b",
+      "kind": "file",
+      "bytes": 2184,
+      "sha256": "403bff5cce59efb2420bc676aee231693decb430690fa1f18488c2e785a9e6fe",
       "executable": false
     },
     {
@@ -4929,10 +4943,10 @@
     {
       "path": "docs/FINAL_REPORT.md",
       "index_mode": "100644",
-      "index_object": "ba65261b27586686772c328f0409d29768e72560",
+      "index_object": "24d1474ee58fc677b28fd85d4233cb4a7e598433",
       "kind": "file",
-      "bytes": 38053,
-      "sha256": "6cd8c7eb35c168ee11046795b3513814b62c016aee88dfb0deef514fb77ccac9",
+      "bytes": 38324,
+      "sha256": "357713f6d2a48dd0004a5bf5d687679b00a96456a405c57d92070fcd0706cc6f",
       "executable": false
     },
     {
@@ -4943,10 +4957,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "4a993f4e2225f2ac341a33806a17117eed061c94",
+      "index_object": "0e896a7cf5d43a17e94c8eba1708897a2da7d856",
       "kind": "file",
-      "bytes": 6401,
-      "sha256": "8cf3ef0519afce6f96192e3c3fb5ea1d34f0c520bc24e810191ef57960accb8b",
+      "bytes": 6402,
+      "sha256": "d6022e087fc833d04233792146473420648a4ebfac702bee9faa9eb24c74c89b",
       "executable": false
     },
     {
@@ -4970,10 +4984,10 @@
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "8de90f2ac7d5f46c68f873276b58ad97a5cd2f58",
+      "index_object": "eef1d9cbdb9176594c87ca977b47a432e40d6f37",
       "kind": "file",
-      "bytes": 147825,
-      "sha256": "bce2ec81f047a5639e9a87b70048c91b8b40b4d471a885c94fafec94830af4e7",
+      "bytes": 148170,
+      "sha256": "e7f52eceb3fdaf5ccc86586b225abf8d5fda8fab3f81d90f9d2af7c9bea0bfc9",
       "executable": false
     },
     {
