@@ -731,6 +731,9 @@ the mission complete.
 The generic historical `4dtools` download examples lack checksum,
 archive-path and collision protections. They are explicitly gated from
 execution; a safe general-purpose installer has not been implemented.
+The SQLite reader's summary now distinguishes read-only database contents
+from separately written exports and the optional `--in-place` shared-memory
+sidecar, consistent with its detailed guidance.
 The `fourdform` installer now refuses differing companion files during a
 fresh install and reuses identical files. `--replace` remains an explicit
 replacement path and the skill requires the user's approval for it.

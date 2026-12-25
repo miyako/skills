@@ -33,8 +33,9 @@ Files are recognised by their 16-byte header (`SQLite format 3\0`), never
 by extension: a Paradox, dBase or Access `.db`/`.dbf` is reported as "not
 SQLite" (use `4dparadox`, `4ddbf`, `4djetdb`). It does **not** cover 4D's
 own data files (`.4DD`) or 4D artifacts. Encrypted databases (SQLCipher,
-SEE) and SQLite 2 files are detected and refused. Files are only read:
-sqlite2json never writes, repairs, vacuums or checkpoints them.
+SEE) and SQLite 2 files are detected and refused. Database contents are
+read-only; outputs are written separately, and `--in-place` may create a
+`-shm` sidecar.
 
 Application code (SQL strings, ORM models and migrations: Django,
 SQLAlchemy, Core Data `.xcdatamodeld`, Room, Entity Framework, Prisma,
@@ -334,8 +335,9 @@ backups before making changes.
 
 ## Limitations
 
-* Read-only: sqlite2json does not modify, repair, vacuum or checkpoint
-  files.
+* Database contents are read-only: sqlite2json does not repair, vacuum or
+  checkpoint them. Outputs are written separately; `--in-place` may create
+  a `-shm` sidecar.
 * Encrypted databases (SQLCipher, SEE, wxSQLite3, ...) and SQLite 2
   files are detected but not read.
 * Virtual tables need their module: FTS3/4/5 and R*Tree are built in;
