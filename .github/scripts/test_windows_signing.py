@@ -82,6 +82,22 @@ class SigningTests(unittest.TestCase):
         self.assertEqual(plan["build"], {"tool": True, "gui": True})
         self.assertEqual(plan["reused"], {})
 
+    def test_apply_moves_repacked_reused_archive_out_of_plan(self):
+        source = self.downloads / "tool-windows-x64.tar.xz"
+        target = self.downloads / "release-plan" / source.name
+        source.replace(target)
+        signed = self.downloads / "windows-signed-1-1" / "signed"
+        (signed / "tool-windows-x64").mkdir(parents=True)
+        (signed / "gui-windows-arm64").mkdir(parents=True)
+        (signed / "tool-windows-x64/tool.exe").write_bytes(b"signed tool")
+        (signed / "gui-windows-arm64/gui.exe").write_bytes(b"signed gui")
+        signing.apply(self.downloads)
+        moved = self.downloads / "windows-signed-archives" / source.name
+        self.assertFalse(target.exists())
+        self.assertEqual(moved.read_bytes()[:4], b"\xfd7zX")
+        with tarfile.open(moved, "r:xz") as archive:
+            self.assertEqual(archive.extractfile("tool.exe").read(), b"signed tool")
+
 
 if __name__ == "__main__":
     unittest.main()
