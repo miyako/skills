@@ -200,10 +200,13 @@ class InventoryTests(unittest.TestCase):
 
     def test_catalog_changes_and_visualization_preserve_existing_data(self):
         catalog = (inventory_module.SKILLS / "4dcatalog" / "SKILL.md").read_text(encoding="utf-8")
+        visualization = (inventory_module.SKILLS / "4dcatalog" / "references"
+                         / "visualizing.md").read_text(encoding="utf-8")
         deletion = catalog.split("### Deleting a table", 1)[1].split("### Deleting a field", 1)[0]
         self.assertIn("do not delete those fields or their data", deletion)
         self.assertIn("independent recoverable backup outside disposable worktrees", catalog)
-        self.assertIn('-o "$DIAGRAM_DIR/catalog.html"', catalog)
+        self.assertIn("references/visualizing.md", catalog)
+        self.assertIn('-o "$DIAGRAM_DIR/catalog.html"', visualization)
         self.assertIn("This scheme is not globally unique", catalog)
         self.assertIn("not an exhaustive list", catalog)
 
