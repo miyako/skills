@@ -211,10 +211,12 @@ context, and split it in `On Load`:
 Form.tripType:={values: Split string(Localized string("NewTrip_TripTypes"); "|"); index: 0}
 ```
 
-Remove `choiceList` / `saveAs` from the object in the form JSON when the
-data source becomes such an object. The same works for parallel lists
-(a decimals list `2|2|0` next to a currency list). Values that are
-**stored** need a key, not the label (`references/stored-enumerations.md`).
+When an approved conversion changes the data source to such an object,
+review the existing `choiceList` / `saveAs` behavior and references before
+removing those properties; test selection and stored-value semantics on a
+copy. The same pattern works for parallel lists (a decimals list `2|2|0`
+next to a currency list). Values that are **stored** need a key, not the
+label (`references/stored-enumerations.md`).
 
 ## Switching Language at Runtime
 
@@ -233,12 +235,15 @@ data source becomes such an object. The same works for parallel lists
   switch to the current language set `OK` to 1.
 * **Scope.** Without `*` the call applies to the host project **and every
   component**, in all processes; with `*` only to the project that called
-  it. An in-app switch passes no `*` so components follow the UI.
+  it. Passing no `*` makes components follow the UI; choose the scope
+  deliberately after assessing effects on other processes and components.
 * Built-in `Common*` IDs do **not** follow the switch (see "XLIFF Rules").
   4D's own design-mode windows do (the Explorer title turned Japanese);
   only `Common*` lookups from project code stay in the app language.
-* **In-app language switch (verified, 4D 21 R5).** A language drop-down
-  on the start screen calls an invisible `SwitchLanguage($code)`:
+* **In-app language switch (verified, 4D 21 R5).** In one demo, a language
+  drop-down on the start screen called an invisible `SwitchLanguage($code)`.
+  This closes the current dialog: preserve unsaved edits and confirm that
+  reopening is appropriate before adapting the pattern:
 
   ```4d
   If ($code=Get database localization(Current localization))

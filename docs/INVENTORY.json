@@ -12,8 +12,8 @@
   ],
   "totals": {
     "tracked_regular_files": 387,
-    "tracked_bytes": 4206349,
-    "tracked_markdown_bytes": 2018106,
+    "tracked_bytes": 4207105,
+    "tracked_markdown_bytes": 2018453,
     "skill_count": 49,
     "router": {
       "bytes": 24650,
@@ -1142,10 +1142,10 @@
       "group": "tooling and development",
       "purpose": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
       "description": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
-      "bytes": 24777,
-      "lines": 482,
-      "words": 3439,
-      "sha256": "e59c5e61f28240c7b870e6f2a2faf3568a563edd5d592373599d401e97744c42",
+      "bytes": 25124,
+      "lines": 487,
+      "words": 3484,
+      "sha256": "32986526222b67ef164649f2143e99f618852fd74f4cf322f9abaae462002472",
       "tokens": null,
       "references": [
         {
@@ -4055,10 +4055,10 @@
     {
       "path": "4d-skills/skills/4dlocalise/SKILL.md",
       "index_mode": "100644",
-      "index_object": "6a4e56d1ab3696a04ca7985cc655a208f4fe443f",
+      "index_object": "9162f328b6167c9d27550d21dd8d7262bc05e634",
       "kind": "file",
-      "bytes": 24777,
-      "sha256": "e59c5e61f28240c7b870e6f2a2faf3568a563edd5d592373599d401e97744c42",
+      "bytes": 25124,
+      "sha256": "32986526222b67ef164649f2143e99f618852fd74f4cf322f9abaae462002472",
       "executable": false
     },
     {
@@ -4987,10 +4987,10 @@
     {
       "path": "docs/INVENTORY.md",
       "index_mode": "100644",
-      "index_object": "99e821bffb36d28dd50c34fd7582a7d1250f64ab",
+      "index_object": "66872ab504af690f7bd2d8d81b8b9abfe9d964c4",
       "kind": "file",
       "bytes": 6408,
-      "sha256": "586a255d8853e711bea22f6a58df5bf5ede555544d581fe92b30a0941d02e049",
+      "sha256": "7d3eadfbea2445df8570bc1ffba183bef02abf1c47b2a62d90b7df73b4f40994",
       "executable": false
     },
     {
@@ -5005,19 +5005,19 @@
     {
       "path": "docs/TOKEN_REPORT.md",
       "index_mode": "100644",
-      "index_object": "0c86c8b899672d0c974b412abef05fc3e8d7bfda",
+      "index_object": "8bfd757bfbd1d549f4a49df5e17b87c0105d59fe",
       "kind": "file",
       "bytes": 3763,
-      "sha256": "9330cc49e20c602e04c0511521bf7965c8f227edae9c694306b0c25dc676117c",
+      "sha256": "c3b61808444ab3064bd8616371f02eceb45a5649df6c52e0a0f70279ae7894d3",
       "executable": false
     },
     {
       "path": "docs/rule-ledger.csv",
       "index_mode": "100644",
-      "index_object": "490ed1b64c478eb1cd19b204372879d564d0ceff",
+      "index_object": "dd1d0fb75ad9538425084ef6fd482e852a8f1741",
       "kind": "file",
-      "bytes": 156101,
-      "sha256": "a36ec310e9b07bf9518a8ee1221f3c838797a9004f8ad3b04ee68730b9a5312b",
+      "bytes": 156510,
+      "sha256": "d0a1f829924b52fa708e8dda521ed7fcc44eca4b0a36c742c24f24daffc4314b",
       "executable": false
     },
     {
