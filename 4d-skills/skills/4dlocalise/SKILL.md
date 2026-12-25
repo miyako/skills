@@ -308,9 +308,11 @@ Descriptive PascalCase IDs that show purpose and scope:
 | `AlertButton{Name}` | `AlertButtonQuit` | alert / confirm buttons |
 | `{Feature}_{Property}` | `Welcome_Title` | strings assigned in code |
 
-IDs match `^[A-Za-z][A-Za-z0-9_]*$`: no dots or dashes (rename
-`model.ready` to `Model_Ready`). Lint every `id`/`resname` and every
-`:xliff:`/`Localized string` reference against it.
+For new IDs, use `^[A-Za-z][A-Za-z0-9_]*$` (for example,
+`Model_Ready` rather than `model.ready`). Lint `id`/`resname` and
+`:xliff:`/`Localized string` references against the project's convention.
+Do not silently rename existing IDs: review all static and possible dynamic
+references and obtain approval for a coordinated migration.
 
 ## Generating XLIFF
 
@@ -329,8 +331,10 @@ IDs, writes ID-based units directly under `<body>`, and writes line breaks
 as `&#13;`. It reuses identical outputs and refuses differing existing files
 or output symlinks. Generate changes in a new directory, compare them, and
 apply approved replacements with backups; the script does not replace them.
-Keep the table as the only source, outside `Project/` (commit it under a
-`tools/` subfolder the repository owns, or not at all).
+For a new generated workflow, keep the table outside `Project/` (commit it
+under a `tools/` subfolder the repository owns, or not at all). Do not
+replace an existing localization source of truth without an approved
+migration that preserves its strings, translations and consumers.
 
 **Styled text.** A multistyle string is stored as `<span style=...>`
 markup, which must be XML-escaped **once** inside `<source>`/`<target>`.
@@ -384,11 +388,16 @@ take the same path. Validate the result with `4dform`.
 **Converting `tips.json` tooltips.** Older projects localise tooltips through
 `Project/Sources/tips.json`: a form object carries
 `"tooltip": {"$ref": "/SOURCES/tips.json#/<key>"}` and 4D resolves the key at
-runtime. Convert these to plain `":xliff:<ID>"` strings in the form JSON and
-delete `tips.json`. Before converting, audit the file: `$ref` keys that name
-nothing in `tips.json` (or keys in `tips.json` no form references) are silent
-dead weight; map only the refs that resolve, and translate their text into the
-string table. Prefer a JSON-aware edit: a regex that replaces the `$ref`
+runtime. If conversion is requested, replace approved references with plain
+`":xliff:<ID>"` strings in the form JSON and consider retiring `tips.json`
+only if explicitly approved. Before converting,
+audit the file and all consumers, including possible dynamic references:
+`$ref` keys that name nothing in `tips.json` or keys with no known form
+reference need investigation, not automatic deletion. Map resolvable
+references and preserve their translations in the string table. Retain
+`tips.json` until all needed references have been migrated and verified;
+keep an independent backup before an approved removal. Prefer a JSON-aware
+edit: a regex that replaces the `$ref`
 object with a string can consume the preceding `"tooltip":` key and produce
 invalid JSON. Run `jq empty` on every touched form, then validate with
 `4dform`.
