@@ -109,6 +109,17 @@ class Routing(unittest.TestCase):
         self.assertEqual([], self.pick("Help me fill in the tax form and its fields"))
 
 
+class FinalTurn(unittest.TestCase):
+    def test_final_turn_keeps_guidance_and_drops_tool_protocol(self):
+        out = host.without_tools([
+            {"role": "system", "content": "S"}, {"role": "user", "content": "U"},
+            {"role": "assistant", "tool_calls": [{}]}, {"role": "tool", "content": "SECTION TEXT"},
+            {"role": "tool", "content": "ERROR no section"}])
+        self.assertEqual([m["role"] for m in out], ["system", "user"])
+        self.assertIn("SECTION TEXT", out[0]["content"])
+        self.assertNotIn("ERROR no section", out[0]["content"])
+
+
 class Scoring(unittest.TestCase):
     def test_judge(self):
         task = {"required": ["a"], "acceptable": ["b"]}

@@ -143,6 +143,17 @@ def user_message(task, files):
     return (f"Open files: {', '.join(files)}\n\n" if files else "") + task
 
 
+def without_tools(messages):
+    """Final turn once the budget is spent: same guidance, no tool protocol in the prompt.
+
+    Forbidding calls with tool_choice instead made models write them out as answer text.
+    """
+    found = [m["content"] for m in messages if m["role"] == "tool" and not m["content"].startswith("ERROR")]
+    system = messages[0]["content"] + "\n\nGuidance already retrieved:\n\n" + "\n\n".join(found)
+    return [{"role": "system", "content": system + "\n\nNo more lookups are available. Answer the request now."},
+            messages[1]]
+
+
 def run(host, strategy, model, task, files, seed, max_tokens=700):
     started = time.time()
     system, tools, selected, route = host.setup(strategy, model, task, files, seed)
@@ -164,9 +175,7 @@ def run(host, strategy, model, task, files, seed, max_tokens=700):
             rec["status"] = "context_overflow"
             break
         try:
-            spent = len(rec["calls"]) >= MAX_CALLS
-            r = llama.chat(messages, tools, max_tokens=max_tokens, temperature=0.2, seed=seed, **opts,
-                           **({"tool_choice": "none"} if spent and tools else {}))
+            r = llama.chat(messages, tools, max_tokens=max_tokens, temperature=0.2, seed=seed, **opts)
         except RuntimeError as e:
             rec["status"] = "server_error: " + str(e)[:300]
             break
@@ -180,27 +189,27 @@ def run(host, strategy, model, task, files, seed, max_tokens=700):
             rec["answer"] = msg.get("content") or ""
             rec["finish"] = r["choices"][0]["finish_reason"]
             break
-        if len(rec["calls"]) >= MAX_CALLS:
-            rec["status"] = "tool_budget"  # called a tool although told not to
-            break
         messages.append(msg)
         for c in calls:
             try:
                 args = json.loads(c["function"]["arguments"] or "{}")
             except json.JSONDecodeError:
                 args = {}
+                c["function"]["arguments"] = "{}"  # the chat template cannot render malformed JSON
             key = (c["function"]["name"], json.dumps(args, sort_keys=True))
             if any((x["tool"], json.dumps(x["args"], sort_keys=True)) == key for x in rec["calls"]):
                 text, skill = "Already provided above. Answer the request now.", None
             else:
                 text, skill = host.call(c["function"]["name"], args, loaded)
             if len(rec["calls"]) + 1 == MAX_CALLS:
-                text += "\n[tool budget used; answer the request now]"
+                text += "\n[tool budget used]"
             rec["calls"].append({"tool": c["function"]["name"], "args": args, "chars": len(text),
                                  "error": text.startswith("ERROR")})
             if skill and skill not in selected:
                 selected.append(skill)
             messages.append({"role": "tool", "tool_call_id": c.get("id"), "content": text})
+        if len(rec["calls"]) >= MAX_CALLS and tools:
+            messages, tools = without_tools(messages), None
     else:
         rec["status"] = "turn_limit"
     rec["selected"] = selected
