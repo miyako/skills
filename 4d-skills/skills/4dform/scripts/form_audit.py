@@ -106,7 +106,10 @@ def audit_form(path, bar_names):
                 findings.append(
                     f"{where}: column width sum {wsum} exceeds list box width "
                     f"{width} minus {SCROLLBAR_RESERVE}px scroll bar reserve "
-                    f"({budget}) -- permanent horizontal scroll bar"
+                    f"({budget}) -- "
+                    + ("columns are clipped, with the horizontal bar hidden"
+                       if obj.get("scrollbarHorizontal") == "hidden"
+                       else "permanent horizontal scroll bar")
                 )
             if mnsum > budget:
                 findings.append(
@@ -124,7 +127,7 @@ def audit_form(path, bar_names):
                         "set \"scaled\" (or proportional*) explicitly"
                     )
 
-    if bar_names is not None and not form.get("menuBar"):
+    if bar_names is not None and not form.get("menuBar") and "markerBody" not in form:
         findings.append(
             f"{Path(path).parent.name}: form has no associated menu bar "
             f"(\"menuBar\"; project defines: {', '.join(bar_names)}) -- the "

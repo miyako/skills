@@ -45,6 +45,26 @@ class FormValidationHelpersTest(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertIn("input without", result.stdout)
 
+    def test_print_forms_and_picture_inputs_are_not_reported(self):
+        picture = {"type": "input", "dataSourceTypeHint": "picture"}
+        self.write_form({"markerBody": 20, "pages": [{"objects": {"figure": picture}}]})
+        (self.root / "Project/Sources/menus.json").write_text(
+            json.dumps({"bars": [{"name": "Main"}]}), encoding="utf-8")
+        for name in ("check_documented_rules.py", "form_audit.py"):
+            with self.subTest(helper=name):
+                target = self.form / "form.4DForm" if name == "form_audit.py" else self.form
+                result = self.run_helper(name, target)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertNotIn("menu", result.stdout.lower())
+                self.assertNotIn("multiline", result.stdout)
+
+    def test_form_audit_names_clipping_when_the_scroll_bar_is_hidden(self):
+        listbox = {"type": "listbox", "width": 100, "scrollbarHorizontal": "hidden",
+                   "columns": [{"name": "c", "width": 200}]}
+        self.write_form({"menuBar": "Main", "pages": [{"objects": {"list": listbox}}]})
+        result = self.run_helper("form_audit.py", self.form / "form.4DForm")
+        self.assertIn("clipped", result.stdout)
+
     def test_helpers_reject_missing_and_empty_inputs(self):
         empty = self.root / "empty"
         empty.mkdir()

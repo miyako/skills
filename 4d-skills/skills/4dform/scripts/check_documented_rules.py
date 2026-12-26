@@ -42,12 +42,15 @@ def check(form_dir, format_patterns=None):
         format_patterns = load_format_patterns()
     problems, warnings = [], []
     objs = objects(form)
-    if "menuBar" not in form:
+    # Print forms (they declare print markers) never have a frontmost window.
+    if "menuBar" not in form and "markerBody" not in form:
         warnings.append(f"{form_path}: no associated menuBar (edit actions rely on it "
                         "when the window is frontmost -- input.md, Associated menu bar)")
     for name, o in objs:
         t = o.get("type")
-        if t == "input" and "multiline" not in o:
+        # Picture inputs have no text to wrap (form_audit.py skips them too).
+        if (t == "input" and "multiline" not in o
+                and o.get("dataSourceTypeHint") != "picture"):
             problems.append(f"{form_path}: {name}: input without \"multiline\" "
                             "(automatic accepts Return and wraps -- input.md)")
         if t == "listbox":
