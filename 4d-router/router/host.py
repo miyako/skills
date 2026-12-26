@@ -197,7 +197,9 @@ def run(host, strategy, model, task, files, seed, max_tokens=700):
                 args = {}
                 c["function"]["arguments"] = "{}"  # the chat template cannot render malformed JSON
             key = (c["function"]["name"], json.dumps(args, sort_keys=True))
-            if any((x["tool"], json.dumps(x["args"], sort_keys=True)) == key for x in rec["calls"]):
+            if len(rec["calls"]) >= MAX_CALLS:  # models can ask for dozens of calls in a single turn
+                text, skill = "ERROR tool budget used; not executed", None
+            elif any((x["tool"], json.dumps(x["args"], sort_keys=True)) == key for x in rec["calls"]):
                 text, skill = "Already provided above. Answer the request now.", None
             else:
                 text, skill = host.call(c["function"]["name"], args, loaded)
