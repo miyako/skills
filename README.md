@@ -31,7 +31,7 @@ attendee-shared demos, `technote-*` technote localisation only.
 | [`4dcomponents`](4d-skills/skills/4dcomponents/SKILL.md) | Experimental `dependencies-cli` staging and verification of declared components before tool4d or LSP work |
 | [`4dcatalog`](4d-skills/skills/4dcatalog/SKILL.md) | `.4DCatalog` database schema: structure, DTD validation, diagrams |
 | [`4dform`](4d-skills/skills/4dform/SKILL.md) | `.4DForm` JSON: objects, list box defaults, layout geometry and overlap checks, form documentation index, schema validation, quick PNG assessment with `fourdform` (macOS/Windows), then 4D/tool4d captures for a second opinion when needed |
-| [`4dsettings`](4d-skills/skills/4dsettings/SKILL.md) | `.4DSettings` (placeholder) |
+| [`4dsettings`](4d-skills/skills/4dsettings/SKILL.md) | `.4DSettings` handling and cautious, read-only lookup in a caller-supplied reference |
 | [`4dlsp`](4d-skills/skills/4dlsp/SKILL.md) | `.4dm` validation, syntax check and code intelligence with `tool4d-lsp-stdio` |
 | [`4dlang`](4d-skills/skills/4dlang/SKILL.md) | Classic command and OOP class member lookup; documentation and forum search |
 | [`4dcli`](4d-skills/skills/4dcli/SKILL.md) | Running tool4d / 4D from the command line: tests, compile, form rendering; obtaining tool4d and digest-pinning exact builds; non-intrusive GUI capture (per-language, `formClass` and other-process windows) and helper-process cleanup on a shared desktop |
@@ -207,7 +207,7 @@ The `dist` branch carries skills and installers, not the binaries.
 Updating the skillset does not build or replace installed tools.
 `dependencies-cli` is an exception: its assets are published by its own
 upstream release, not by the skills release.
-The optional `4dref` v1.0.0 tool is also published separately. Its pinned
+The optional `4dref` v1.1.0 tool is also published separately. Its pinned
 provisioning steps and snapshot/compatibility limitations are documented in
 [`4dtools`](4d-skills/skills/4dtools/references/tool-provisioning.md#4dref).
 

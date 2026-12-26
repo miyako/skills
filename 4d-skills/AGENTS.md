@@ -136,7 +136,7 @@ and reading budget.
 | `.4DForm` (form design + validation, list box defaults, layout geometry, doc index, standalone PNG preview with `fourdform`) | 4dform | `skills/4dform/SKILL.md` |
 | `.4DProject`, project layout, version detection, token suffixes, `.gitignore`, `menus.json`, component release tags / Dependency manager version rules, hosted CI release-pipeline failure triage | 4dproject | `skills/4dproject/SKILL.md` |
 | Stage `dependencies.json` components for tool4d or LSP | 4dcomponents | `skills/4dcomponents/SKILL.md` |
-| `.4DSettings` (settings) | 4dsettings | `skills/4dsettings/SKILL.md` |
+| `.4DSettings` (settings files and cautious lookup in a caller-supplied reference) | 4dsettings | `skills/4dsettings/SKILL.md` |
 | `.4dm` validation / syntax check / LSP / MCP | 4dlsp | `skills/4dlsp/SKILL.md` |
 | `.fmp12` (and legacy `.fp3`/`.fp5`/`.fp7`) FileMaker source files: dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys | 4dfmp12 | `skills/4dfmp12/SKILL.md` |
 | `.mdb` / `.accdb` (Access 97–2019) database files: schema/DDL, CSV data export, saved queries, VBA, forms/reports, macros and object properties with `jetdb` for ports and surveys | 4djetdb | `skills/4djetdb/SKILL.md` |
