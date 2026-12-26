@@ -8,13 +8,15 @@ task-specific tests.
   the source text compiles (a reference is a Text) and fails, in the GUI as
   well as headless, with `-9926 The referenced element is invalid` /
   `action_description: "The XML command cannot be executed"`, leaving
-  `Picture size` at 0 even for a well-formed document. This was once
-  misdiagnosed as a missing rasterizer in `tool4d`. Parse first:
+  `Picture size` at 0 even for a well-formed document. Parse first:
   `$dom:=DOM Parse XML variable($svg)`, then
-  `SVG EXPORT TO PICTURE($dom; $picture)`, then `DOM CLOSE XML($dom)`; the
-  export then works headless and `Picture size` is greater than 0. An
-  unhandled failure like the one above may also abort later calls in the same
-  startup method with no catchable error; keeping component or `SystemWorker`
+  `SVG EXPORT TO PICTURE($dom; $picture)`, then `DOM CLOSE XML($dom)`.
+  Fixing the argument does not make `tool4d` draw: on 21.3 LTS it returns a
+  non-zero `Picture size` with 0x0 dimensions, so do not use the size as the
+  success check
+  ([SVG under tool4d](../../4dform/references/screenshot-rendering.md#svg-under-tool4d)).
+  An unhandled failure like the one above may also abort later calls in the
+  same startup method with no catchable error; keeping component or `SystemWorker`
   checks in their own `--startup-method` remains cheap insurance.
 * Where `FORM LOAD` stops: an unknown form name raises
   `[81] The form was not found`, which is what makes a load a real assertion
