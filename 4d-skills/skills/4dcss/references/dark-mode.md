@@ -317,18 +317,21 @@ When the theme pass reaches a picture that must also be clickable, the obvious
    was `#FFFFFF` in light appearance and `#1E1E1E` in dark, hiding the picture
    underneath in both. `fill: #FF0000` in the same class proves the selector
    reaches the object; `transparent` simply is not a face a button can have.
-2. **`"events": ["onClick"]` on a picture input.** The form then never opens:
-   the run sits at a modal dialog until it is killed. Inputs take
-   `onDataChange`/`onValidate`; an invented `onClick` key is rejected by the
-   form failing to load, not by an error message.
+2. **`"events": ["onClick"]` on a picture input** (not reproduced elsewhere).
+   One project saw the form never open, the run sitting at a modal dialog.
+   Another, on 21.3 LTS, opens forms whose picture inputs declare `onClick`,
+   which is the route `4dform` `references/objects/picture-input.md`
+   documents for clickable pictures (opening was observed; clicks were not
+   exercised). If a form hangs on open, check this first, but do not rule the
+   approach out.
 3. **A `pictureButton` fed by `OBJECT SET PICTURE`.** A picture button is the
    one object that is both an image and a click target, and
    `{"type": "pictureButton", "rowCount": 1, "columnCount": 1, "events":
    ["onClick"]}` compiles and runs -- but every frame renders empty (the page
    shows through) when the picture is assigned at runtime.
 
-These three approaches did not produce a working clickable picture in those
-observations; they do not prove that no other approach or version can. A
+The first and third approaches did not produce a working clickable picture in
+those observations; they do not prove that no other approach or version can. A
 reference sheet plus a separate control (a dropdown or a button per row) is
 one fallback. If used, say in the README that the tiles are not clickable
 instead of leaving a dead target.
