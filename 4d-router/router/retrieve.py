@@ -37,7 +37,7 @@ class Library:
                 hits = [s for s in canon.sections(text) if s["id"] == canon.slug(frag)]
                 if not hits:
                     return f"ERROR no section '{frag}' in {doc}. Sections: " + ", ".join(s["id"] for s in canon.sections(text))
-                text = hits[0]["text"]
+                text = subtree(text, hits[0]["id"])
         else:
             key = canon.slug(want)
             found = [(p, s) for p, d in docs.items() for s in canon.sections(d)]
@@ -48,7 +48,8 @@ class Library:
             if not hits:
                 return f"ERROR no section '{section}' in {n}. Sections: " + ", ".join(
                     s["id"] for s in canon.sections(docs["SKILL.md"])) + ". Files: " + ", ".join(docs)
-            text = (main or hits)[0][1]["text"]
+            path, sec = (main or hits)[0]
+            text = subtree(docs[path], sec["id"])
         pages = paginate(text)
         try:
             page = int(page or 1)
@@ -58,6 +59,18 @@ class Library:
             return f"ERROR page {page} out of range 1..{len(pages)}"
         more = f"\n[truncated: page {page}/{len(pages)}; call again with page={page + 1}]" if page < len(pages) else ""
         return pages[page - 1] + more
+
+
+def subtree(doc, sid):
+    """A section together with its subsections, so a parent heading is not returned empty."""
+    secs = canon.sections(doc)
+    i = next(i for i, s in enumerate(secs) if s["id"] == sid)
+    out = [secs[i]["text"]]
+    for s in secs[i + 1:]:
+        if secs[i]["id"] == "intro" or s["level"] <= secs[i]["level"]:
+            break
+        out.append(s["text"])
+    return "\n\n".join(out)
 
 
 def paginate(text, limit=PAGE_CHARS):

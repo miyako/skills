@@ -67,7 +67,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--split", default="dev")
     ap.add_argument("--models", nargs="+", default=list(llama.MODELS))
-    ap.add_argument("--strategies", nargs="+", default=["baseline", "cards", "det", "hybrid"])
+    ap.add_argument("--strategies", nargs="+", default=["baseline", "cards", "det", "hybrid", "routed"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[1])
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

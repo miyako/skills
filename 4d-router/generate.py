@@ -64,10 +64,41 @@ def table_rows(sec_list, limit):
     return out
 
 
-def card(name, skill):
+class MissingInclude(Exception):
+    pass
+
+
+def essentials(skill, specs, limit):
+    """Extract sections that rules.json marks as essential: one line per table row or bullet."""
+    out, used = [], 0
+    for spec in specs:
+        doc, _, sid = spec.partition("#")
+        sec = next((s for s in canon.sections(skill["docs"].get(doc, "")) if s["id"] == sid), None)
+        if not sec:
+            raise MissingInclude(spec)
+        for line in sec["text"].splitlines():
+            cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+            if line.startswith("|") and len(cells) >= 2 and not set(cells[0]) <= set("-: ") and cells[0] != "Pitfall":
+                row = f"- {cells[0]}: {first_sentences(cells[1], 110)}"
+            elif re.match(r"[*-] ", line):
+                row = "- " + first_sentences(line[2:], 160)
+            else:
+                continue
+            row = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", row)
+            if used + len(row) > limit:
+                return out
+            out.append(row)
+            used += len(row)
+    return out
+
+
+def card(name, skill, include=()):
     body = skill["docs"]["SKILL.md"]
     secs = canon.sections(body)
     parts = [f"## {name}", first_sentences(skill["description"], 420)]
+    e = essentials(skill, include, 1300)
+    if e:
+        parts += ["Essential facts (extracted):", *e]
     r = rules(body, 900)
     if r:
         parts += ["Rules (extracted):", *r]
@@ -100,9 +131,13 @@ def build(root, out):
     (out / "cards").mkdir(parents=True, exist_ok=True)
     for old in (out / "cards").glob("*.md"):
         old.unlink()
-    index, sources = {}, {}
+    index, sources, missing = {}, {}, []
     for name, sk in skills.items():
-        text = card(name, sk)
+        try:
+            text = card(name, sk, rules_cfg.get("include", {}).get(name, ()))
+        except MissingInclude as err:
+            missing.append(f"{name}: {err}")
+            text = card(name, sk)
         (out / "cards" / f"{name}.md").write_text(text, encoding="utf-8")
         hint = rules_cfg["hints"].get(name) or first_sentences(sk["description"], 110)
         index[name] = {
@@ -131,7 +166,7 @@ def build(root, out):
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     unmapped = sorted(set(skills) - set(rules_cfg["skills"]))
     stale = sorted(set(rules_cfg["skills"]) - set(skills))
-    return unmapped, stale
+    return unmapped, stale, missing
 
 
 def main():
@@ -140,7 +175,9 @@ def main():
     ap.add_argument("--out", default=str(HERE / "dist"))
     ap.add_argument("--check", action="store_true", help="fail on unmapped skills or non-reproducible output")
     a = ap.parse_args()
-    unmapped, stale = build(a.root, Path(a.out))
+    unmapped, stale, missing = build(a.root, Path(a.out))
+    for n in missing:
+        print(f"REVIEW: essential section no longer exists: {n}")
     for n in unmapped:
         print(f"REVIEW: skill '{n}' has no routing entry in rules.json")
     for n in stale:
@@ -152,7 +189,7 @@ def main():
                 if p.is_file() and p.read_bytes() != (Path(a.out) / p.relative_to(t)).read_bytes():
                     print(f"FAIL: non-reproducible {p.relative_to(t)}")
                     return 1
-        return 1 if unmapped or stale else 0
+        return 1 if unmapped or stale or missing else 0
     return 0
 
 

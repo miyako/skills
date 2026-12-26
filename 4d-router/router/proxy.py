@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""OpenAI-compatible pass-through that injects routed guidance in front of llama-server.
+
+    llama-server ... --port 8931
+    LLAMA_PORT=8931 python3 4d-router/router/proxy.py --model gpt-oss-20b --listen 8932
+Point the coding client at http://127.0.0.1:8932/v1. Routing is decided here, per user
+message; the model cannot skip it. Guidance is appended to the system message.
+"""
+import argparse, json, sys, urllib.request, urllib.error
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import host as H, llama, guidance
+
+MAX_CARDS = 3
+
+
+def text_of(content):
+    if isinstance(content, list):
+        return "\n".join(p.get("text", "") for p in content if isinstance(p, dict))
+    return content or ""
+
+
+def inject(h, model, body, cache):
+    """Route every user message (cached, so earlier turns cost nothing), newest first."""
+    messages = list(body.get("messages") or [])
+    picked = []
+    for m in reversed([m for m in messages if m.get("role") == "user"]):
+        text = text_of(m.get("content"))
+        if text not in cache:
+            cache[text] = guidance.select(h, model, text)["skills"]
+        picked += [s for s in cache[text] if s not in picked]
+    picked = picked[:MAX_CARDS]
+    if picked:
+        block = "Guidance selected for this request:\n\n" + "\n".join(h.lib.card(s) for s in picked)
+        if messages and messages[0].get("role") in ("system", "developer"):
+            messages[0] = {**messages[0], "content": text_of(messages[0].get("content")) + "\n\n" + block}
+        else:
+            messages.insert(0, {"role": "system", "content": block})
+    return {**body, "messages": messages}, picked
+
+
+class Handler(BaseHTTPRequestHandler):
+    def forward(self, data):
+        req = urllib.request.Request(llama.url(self.path), data=data, headers={"Content-Type": "application/json"})
+        try:
+            resp = urllib.request.urlopen(req, timeout=900)
+        except urllib.error.HTTPError as e:
+            resp = e
+        self.send_response(resp.status if hasattr(resp, "status") else resp.code)
+        self.send_header("Content-Type", resp.headers.get("Content-Type", "application/json"))
+        if self.picked is not None:
+            self.send_header("X-4D-Skills", ",".join(self.picked))
+        self.end_headers()
+        while chunk := resp.read1(65536):
+            self.wfile.write(chunk)
+            self.wfile.flush()
+
+    def do_GET(self):
+        self.picked = None
+        self.forward(None)
+
+    def do_POST(self):
+        self.picked = None
+        data = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        if self.path.endswith("/chat/completions"):
+            try:
+                body, self.picked = inject(self.server.host, self.server.model, json.loads(data), self.server.cache)
+                data = json.dumps(body).encode()
+                print("routed:", self.picked or "none", file=sys.stderr, flush=True)
+            except Exception as e:  # never block the request because routing failed; say so
+                print(f"ROUTING FAILED, forwarding unchanged: {e}", file=sys.stderr, flush=True)
+        self.forward(data)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model", required=True, choices=list(llama.MODELS))
+    ap.add_argument("--listen", type=int, default=8932)
+    ap.add_argument("--root", default=str(HERE.parent.parent / "4d-skills"))
+    ap.add_argument("--dist", default=str(HERE.parent / "dist"))
+    a = ap.parse_args()
+    srv = ThreadingHTTPServer(("127.0.0.1", a.listen), Handler)
+    srv.host, srv.model, srv.cache = H.Host(a.root, a.dist), a.model, {}
+    print(f"proxy on 127.0.0.1:{a.listen} -> llama-server :{llama.PORT}", file=sys.stderr, flush=True)
+    srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

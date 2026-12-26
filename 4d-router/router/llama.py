@@ -1,5 +1,5 @@
 """Minimal llama-server lifecycle and HTTP client (stdlib only)."""
-import json, os, subprocess, time, urllib.request, urllib.error
+import json, os, subprocess, time, urllib.request, urllib.error, signal, sys, threading
 from pathlib import Path
 
 SERVER = os.environ.get("LLAMA_SERVER", "llama-server")
@@ -44,6 +44,9 @@ class Server:
             pass
         else:
             raise RuntimeError(f"port {PORT} already serves something; refusing to interfere")
+        # A plain kill must still run __exit__, otherwise the server we started is orphaned.
+        if threading.current_thread() is threading.main_thread():
+            signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
         self.log.parent.mkdir(parents=True, exist_ok=True)
         self._fh = open(self.log, "w")
         self.proc = subprocess.Popen(self.args, stdout=self._fh, stderr=subprocess.STDOUT)
@@ -79,7 +82,7 @@ def count_tokens(text):
 
 
 def chat(messages, tools=None, **kw):
-    body = {"messages": messages, "cache_prompt": False, **kw}
+    body = {"messages": messages, "cache_prompt": True, **kw}
     if tools:
         body["tools"] = tools
     return request("/v1/chat/completions", body)
