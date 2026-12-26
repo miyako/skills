@@ -34,11 +34,17 @@ def main():
     a = ap.parse_args()
     tasks = [json.loads(l) for l in (HERE / f"{a.set}.jsonl").read_text().splitlines() if l.strip()]
     h = Host()
-    with open(a.out, "a") as f:
+    out = Path(a.out)
+    done = {(r["model"], r["seed"], r["task"]) for r in map(json.loads, out.read_text().splitlines())} if out.exists() else set()
+    with open(out, "a") as f:
         for model in a.models:
+            if all((model, seed, t["id"]) in done for seed in a.seeds for t in tasks):
+                continue
             with llama.Server(model, HERE / "runs"):
                 for seed in a.seeds:
                     for t in tasks:
+                        if (model, seed, t["id"]) in done:
+                            continue
                         text, files = t.get("prompt", t.get("task")), t.get("files", [])
                         picked, usage, err = h.classify(model, text, files, seed)
                         det = h.router.route(text, files)
