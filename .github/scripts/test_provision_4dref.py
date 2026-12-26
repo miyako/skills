@@ -38,9 +38,9 @@ def fixture_release():
             "binary_sha256": digest(binary),
             "data_snapshot": "2026-12-25",
             "name": "4dref",
-            "source_revision": "a" * 40,
+            "source_revision": "c" * 40,
             "target": "universal-apple-darwin",
-            "version": "1.0.0",
+            "version": "1.1.0",
         }).encode(),
         "signing-evidence.json": json.dumps({
             "architectures": ["arm64", "x86_64"],
@@ -68,9 +68,9 @@ def fixture_release():
     manifest = {
         "schemaVersion": 1,
         "repository": "miyako/4dref",
-        "tag": "v1.0.0",
-        "version": "1.0.0",
-        "sourceRevision": "a" * 40,
+        "tag": "v1.1.0",
+        "version": "1.1.0",
+        "sourceRevision": "c" * 40,
         "dataSnapshot": "2026-12-25",
         "referenceSource": {"commit": "b" * 40},
         "checksumAsset": "SHA256SUMS",
@@ -92,11 +92,11 @@ def fixture_release():
     }
     archive_url = (
         "https://github.com/miyako/4dref/releases/download/"
-        "v1.0.0/4dref-macos-universal.tar.xz"
+        "v1.1.0/4dref-macos-universal.tar.xz"
     )
-    sums_url = "https://github.com/miyako/4dref/releases/download/v1.0.0/SHA256SUMS"
+    sums_url = "https://github.com/miyako/4dref/releases/download/v1.1.0/SHA256SUMS"
     release = {
-        "tag_name": "v1.0.0",
+        "tag_name": "v1.1.0",
         "draft": False,
         "prerelease": False,
         "assets": [
@@ -113,7 +113,7 @@ def fixture_release():
         ],
     }
     return manifest, release, {
-        "https://api.github.com/repos/miyako/4dref/releases/tags/v1.0.0":
+        "https://api.github.com/repos/miyako/4dref/releases/tags/v1.1.0":
             json.dumps(release).encode(),
         archive_url: archive_bytes,
         sums_url: sums,
@@ -135,16 +135,16 @@ class Provision4drefTests(unittest.TestCase):
     def successful_commands(self, arguments):
         if arguments[1:3] == ["version", "--format"]:
             return json.dumps({
-                "name": "4dref", "version": "1.0.0",
+                "name": "4dref", "version": "1.1.0",
                 "dataSnapshot": "2026-12-25", "references": ["form", "catalog"],
             })
         if arguments[1:3] == ["doctor", "--format"]:
             return json.dumps({
-                "ok": True, "version": "1.0.0", "dataSnapshot": "2026-12-25",
+                "ok": True, "version": "1.1.0", "dataSnapshot": "2026-12-25",
                 "checks": [{"required": True, "status": "ok"}],
             })
         if arguments[1] == "--help":
-            return "doctor schema form catalog search compatibility calculate"
+            return "doctor schema form catalog settings search compatibility calculate"
         self.fail(f"unexpected command: {arguments}")
 
     def provision(self, replace=False):
@@ -162,7 +162,7 @@ class Provision4drefTests(unittest.TestCase):
         if os.name != "nt":
             self.assertTrue((destination / "4dref").stat().st_mode & 0o111)
         provenance = json.loads((destination / "release-provenance.json").read_text())
-        self.assertEqual(provenance["tag"], "v1.0.0")
+        self.assertEqual(provenance["tag"], "v1.1.0")
         self.assertEqual(
             provenance["archiveSha256"],
             self.manifest["platforms"]["macos-universal"]["archiveSha256"],
@@ -177,9 +177,7 @@ class Provision4drefTests(unittest.TestCase):
 
     def test_unpublished_release_is_rejected(self):
         self.release["prerelease"] = True
-        release_url = (
-            "https://api.github.com/repos/miyako/4dref/releases/tags/v1.0.0"
-        )
+        release_url = "https://api.github.com/repos/miyako/4dref/releases/tags/v1.1.0"
         self.downloads[release_url] = json.dumps(self.release).encode()
         with self.assertRaisesRegex(provisioner.ProvisionError, "published stable"):
             self.provision()
@@ -187,12 +185,72 @@ class Provision4drefTests(unittest.TestCase):
 
     def test_unsupported_platform_fails_before_download(self):
         with patch.object(provisioner.platform, "system", return_value="Linux"), \
-                patch.object(provisioner.platform, "machine", return_value="x86_64"):
-            with self.assertRaisesRegex(provisioner.ProvisionError, "no Linux release"):
+                patch.object(provisioner.platform, "machine", return_value="riscv64"):
+            with self.assertRaisesRegex(provisioner.ProvisionError, "Unsupported Linux"):
                 provisioner.provision(
                     self.root, self.manifest,
                     fetcher=lambda *_: self.fail("must not download"),
                 )
+
+    def test_linux_x64_selects_the_matching_release(self):
+        self.manifest["platforms"]["linux-x64"] = {
+            "system": "Linux",
+            "architectures": ["x86_64"],
+            "archive": "4dref-linux-x64.tar.xz",
+        }
+        with patch.object(provisioner.platform, "system", return_value="Linux"), \
+                patch.object(provisioner.platform, "machine", return_value="amd64"):
+            selected = provisioner.check_platform(self.manifest)
+        self.assertEqual(selected["platformKey"], "linux-x64")
+
+    def test_linux_arm64_selects_the_matching_release(self):
+        self.manifest["platforms"]["linux-arm64"] = {
+            "system": "Linux",
+            "architectures": ["aarch64"],
+            "archive": "4dref-linux-arm64.tar.xz",
+        }
+        with patch.object(provisioner.platform, "system", return_value="Linux"), \
+                patch.object(provisioner.platform, "machine", return_value="aarch64"):
+            selected = provisioner.check_platform(self.manifest)
+        self.assertEqual(selected["platformKey"], "linux-arm64")
+
+    def test_linux_package_is_verified_without_signing_evidence(self):
+        payload = self.root / "linux-payload"
+        payload.mkdir()
+        binary = b"verified Linux fixture executable"
+        binary_hash = digest(binary)
+        (payload / "4dref").write_bytes(binary)
+        package_manifest = {
+            "binary": "4dref",
+            "binary_sha256": binary_hash,
+            "data_snapshot": "2026-12-25",
+            "name": "4dref",
+            "signing_evidence": None,
+            "source_revision": "c" * 40,
+            "target": "x86_64-unknown-linux-musl",
+            "version": "1.1.0",
+        }
+        manifest_bytes = json.dumps(package_manifest).encode()
+        (payload / "manifest.json").write_bytes(manifest_bytes)
+        selected = {
+            "platformKey": "linux-x64",
+            "version": "1.1.0",
+            "sourceRevision": "c" * 40,
+            "dataSnapshot": "2026-12-25",
+            "platform": {
+                "binary": "4dref",
+                "binarySha256": binary_hash,
+                "target": "x86_64-unknown-linux-musl",
+                "files": {
+                    "4dref": binary_hash,
+                    "manifest.json": digest(manifest_bytes),
+                },
+            },
+        }
+        metadata, evidence = provisioner.verify_release_metadata(payload, selected)
+        provisioner.verify_platform_signature(payload / "4dref", evidence, selected)
+        self.assertEqual(metadata["signing_evidence"], None)
+        self.assertIsNone(evidence)
 
     def test_windows_authenticode_checks_pinned_signer_and_chain(self):
         selected = {

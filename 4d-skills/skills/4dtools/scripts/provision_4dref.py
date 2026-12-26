@@ -30,7 +30,7 @@ def load_manifest(path=MANIFEST):
     try:
         source = json.loads(path.read_text(encoding="utf-8"))
         if (source["schemaVersion"] != 1 or source["repository"] != "miyako/4dref"
-                or source["tag"] != "v1.0.0" or source["version"] != "1.0.0"
+                or source["tag"] != "v1.1.0" or source["version"] != "1.1.0"
                 or source["checksumAsset"] != "SHA256SUMS"):
             raise ProvisionError("Unsupported 4dref release manifest")
         return source
@@ -57,8 +57,15 @@ def check_platform(manifest):
         if machine not in ("amd64", "x86_64"):
             raise ProvisionError(f"Unsupported Windows architecture: {machine}")
         key = "windows-x64"
+    elif system == "Linux":
+        if machine in ("amd64", "x86_64"):
+            key = "linux-x64"
+        elif machine in ("arm64", "aarch64"):
+            key = "linux-arm64"
+        else:
+            raise ProvisionError(f"Unsupported Linux architecture: {machine}")
     else:
-        raise ProvisionError(f"4dref is unavailable on {system}/{machine}; no Linux release.")
+        raise ProvisionError(f"4dref is unavailable on {system}/{machine}.")
     return dict(manifest, platform=manifest["platforms"][key], platformKey=key)
 
 
@@ -93,7 +100,7 @@ def verify_hash(path, expected, label):
 def release_asset(release, manifest, name, expected_digest):
     if (release.get("tag_name") != manifest["tag"] or release.get("draft")
             or release.get("prerelease")):
-        raise ProvisionError("Expected the published stable 4dref v1.0.0 release")
+        raise ProvisionError("Expected the published stable 4dref v1.1.0 release")
     matches = [asset for asset in release.get("assets", [])
                if asset.get("name") == name]
     if len(matches) != 1:
@@ -169,9 +176,11 @@ def verify_release_metadata(payload, selected):
             or metadata.get("binary_sha256") != platform_info["binarySha256"]
             or metadata.get("target") != platform_info["target"]):
         raise ProvisionError("4dref package manifest does not match the pinned release")
-    evidence = json.loads(
-        (payload / "signing-evidence.json").read_text(encoding="utf-8")
-    )
+    if selected["platformKey"].startswith("linux-"):
+        if metadata.get("signing_evidence") is not None:
+            raise ProvisionError("Linux package unexpectedly declares signing evidence")
+        return metadata, None
+    evidence = json.loads((payload / "signing-evidence.json").read_text(encoding="utf-8"))
     if selected["platformKey"] == "macos-universal":
         if (evidence.get("signed") is not True or evidence.get("notarized") is not True
                 or evidence.get("notarySubmission", {}).get("status") != "Accepted"
@@ -203,6 +212,8 @@ def verify_release_metadata(payload, selected):
 
 def verify_platform_signature(binary, evidence, selected):
     platform_info = selected["platform"]
+    if selected["platformKey"].startswith("linux-"):
+        return
     if selected["platformKey"] == "macos-universal":
         run(["codesign", "--verify", "--deep", "--strict", binary])
         details = run(["codesign", "-dv", "--verbose=2", binary])
@@ -246,7 +257,10 @@ def verify_binary(binary, evidence, selected):
             or not {"form", "catalog"} <= set(version.get("references", []))):
         raise ProvisionError(f"Unexpected 4dref version response: {version!r}")
     help_text = run([binary, "--help"])
-    for command in ("doctor", "schema", "form", "catalog", "search", "compatibility", "calculate"):
+    for command in (
+        "doctor", "schema", "form", "catalog", "settings", "search",
+        "compatibility", "calculate",
+    ):
         if command not in help_text:
             raise ProvisionError(f"4dref --help is missing {command}")
     doctor = json.loads(run([binary, "doctor", "--format", "json"]))

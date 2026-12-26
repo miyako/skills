@@ -2,8 +2,8 @@
 
 ## 4dref
 
-`4dref` v1.0.0 is an optional shared CLI from
-[`miyako/4dref`](https://github.com/miyako/4dref/releases/tag/v1.0.0).
+`4dref` v1.1.0 is an optional shared CLI from
+[`miyako/4dref`](https://github.com/miyako/4dref/releases/tag/v1.1.0).
 Its pinned release manifest and offline-testable installer live together
 under `skills/4dtools/scripts/`. Use Python 3.9+ and run the installer
 from the consumer repository root:
@@ -18,19 +18,20 @@ In a skills source checkout, use
 consumer 4D repository as `--repo-root`. PowerShell uses `python` and the
 same arguments (for example, `--repo-root (Get-Location).Path`).
 
-The installer selects only the macOS universal or Windows x64 release,
-checks the exact published `v1.0.0` release, GitHub asset digests when
-provided, the pinned `SHA256SUMS` digest and archive entry, and each
-packaged file against its pinned digest. It rejects unsupported platforms,
-unsafe archive entries and unapproved file collisions. It preserves the
-release license, README, support document, package manifest and signing
-evidence, and writes a local `release-provenance.json`. macOS installation
-also verifies the Developer ID signature and pinned team identity. Windows
-installation uses native PowerShell Authenticode verification and checks
-the pinned signer. Both platforms run `version`, `--help` and required
-`doctor` checks before installation. No source-build, latest-release, or
-Linux fallback is provided. A differing existing installation is retained;
-use `--replace` only after explicitly approving the changed files.
+The installer selects the matching macOS universal, Windows x64, Linux x64
+or Linux arm64 release, checks the exact published `v1.1.0` release, GitHub
+asset digests when provided, the pinned `SHA256SUMS` digest and archive
+entry, and each packaged file against its pinned digest. It rejects
+unsupported platforms, unsafe archive entries and unapproved file
+collisions. It preserves the release license, README, support document,
+package manifest and any signing evidence, and writes a local
+`release-provenance.json`. macOS installation also verifies the Developer
+ID signature and pinned team identity. Windows installation uses native
+PowerShell Authenticode verification and checks the pinned signer. Linux
+archives are unsigned. All platforms run `version`, `--help` and required
+`doctor` checks before installation. No source-build or latest-release
+fallback is provided. A differing existing installation is retained; use
+`--replace` only after explicitly approving the changed files.
 
 The release embeds the Form JSON Schema and Catalog DTD snapshot dated
 `2026-12-25`, sourced from `miyako/skills` commit
@@ -41,8 +42,10 @@ an artifact. It contains no authoritative compatibility registry: absent
 records must remain **UNKNOWN**. Language lookup is optional and requires
 explicitly configured `4DREF_LANGUAGE_CLASSIC` and/or
 `4DREF_LANGUAGE_OOP` backend paths; the release does not bundle or replace
-the canonical language corpora. Windows Authenticode verification is
-performed by the installer but has not been exercised on this macOS host.
+the canonical language corpora. macOS is Developer ID signed and notarized;
+Windows Authenticode verification is performed by the installer but has not
+been exercised on this macOS host. Linux archives are unsigned; provenance
+is checked against the pinned GitHub release digests and package hashes.
 
 ## fourdform
 
