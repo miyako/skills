@@ -6,7 +6,9 @@ everything). Complements form_layout_calc.py, which owns object overlap.
 Checks, each tied to an observed live failure:
 
 1. single-line inputs without an explicit "multiline" -- the "automatic"
-   default lets a short field accept Return and wrap (input.md).
+   default lets a short field accept Return and wrap (input.md). Also the
+   opposite mistake, "wordwrap": "normal" with "multiline": "no", which
+   cuts wrapping text to one line (seen when "no" was applied in bulk).
 2. inputs with no "fill" that sit on a filled rectangle -- an input with no
    fill paints white, so on a dark banner it is white-on-white and invisible
    (property-reference.md, "Background Color").
@@ -75,6 +77,11 @@ def audit_form(path, bar_names):
         if obj.get("type") == "input":
             multiline = obj.get("multiline")
             is_picture = obj.get("dataSourceTypeHint") == "picture"
+            if multiline == "no" and obj.get("wordwrap") == "normal":
+                findings.append(
+                    f"{where}: \"wordwrap\": \"normal\" has no effect with "
+                    f"\"multiline\": \"no\"; the text is cut to one line (objects/input.md)"
+                )
             if multiline is None and not is_picture:
                 findings.append(
                     f"{where}: input has no \"multiline\"; set \"no\" explicitly "

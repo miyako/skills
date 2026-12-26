@@ -45,6 +45,23 @@ class FormValidationHelpersTest(unittest.TestCase):
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertIn("input without", result.stdout)
 
+    def test_picture_inputs_need_no_multiline(self):
+        self.write_form({"menuBar": "Main", "pages": [{"objects": {
+            "chart": {"type": "input", "dataSourceTypeHint": "picture"}}}]})
+        for name, path in (("check_documented_rules.py", self.form),
+                           ("form_audit.py", self.form / "form.4DForm")):
+            with self.subTest(helper=name):
+                result = self.run_helper(name, path)
+                self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_form_audit_flags_wrapping_text_forced_to_one_line(self):
+        for multiline, expected in (("no", 1), ("yes", 0)):
+            with self.subTest(multiline=multiline):
+                self.write_form({"menuBar": "Main", "pages": [{"objects": {
+                    "note": {"type": "input", "multiline": multiline, "wordwrap": "normal"}}}]})
+                result = self.run_helper("form_audit.py", self.form / "form.4DForm")
+                self.assertEqual(result.returncode, expected, result.stdout)
+
     def test_helpers_reject_missing_and_empty_inputs(self):
         empty = self.root / "empty"
         empty.mkdir()

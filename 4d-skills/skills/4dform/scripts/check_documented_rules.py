@@ -47,7 +47,8 @@ def check(form_dir, format_patterns=None):
                         "when the window is frontmost -- input.md, Associated menu bar)")
     for name, o in objs:
         t = o.get("type")
-        if t == "input" and "multiline" not in o:
+        # A picture input shows no text, so "multiline" does not apply to it.
+        if t == "input" and "multiline" not in o and o.get("dataSourceTypeHint") != "picture":
             problems.append(f"{form_path}: {name}: input without \"multiline\" "
                             "(automatic accepts Return and wraps -- input.md)")
         if t == "listbox":
