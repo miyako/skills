@@ -11,7 +11,7 @@ from what an agent used to other languages expects. Look up exact signatures wit
 |---|---|
 | No arithmetic precedence | Expressions are evaluated strictly left to right: `3+4*5` is `35`. Write `3+(4*5)`. |
 | A comparison mixed with arithmetic | `This.selected=$i-1` is `(This.selected=$i)-1`: a Boolean minus a number, which raises error 15 *This operation is not compatible with the two arguments* **at runtime only**. `validate`, `check-syntax` and `Compile project` (`success:true`) all pass. Write `This.selected=($i-1)`. The same applies inside a ternary condition: `(a=$i-1) ? x : y`. Under an `ON ERR CALL` handler the erroring statement is **aborted and the method continues**, so inside a test harness the assertion that carries the bad expression never runs while the suite stays green -- a port of Claris sample app 0117 had `(ds.Loans.all().length=$n+1)` dead in exactly that way; a suite can report PASS with assertions silently skipped. Not every error resumes this way: some abort the method despite the handler (`skills/4dfmp12/SKILL.md`, JSON seed files). |
-| Subscripts obey the same rule | `$names[$i-1]` is `($names[$i])-1`: collection element minus a number, error 15 at runtime, 0 diagnostics from `check-syntax`. Parenthesise the index: `$names[($i-1)]`. Inside an entity-class computed attribute the error surfaces as the *getter* failing and the attribute reading as empty, not as a crash at the line that reads it. Measured on 21.2 LTS (100695). |
+| Subscripts are parsed on their own | `$names[$i-1]` reads element `$i-1`: the brackets delimit the index, which is itself evaluated left to right, so `$names[$i+1*2]` is element `($i+1)*2`. An earlier report that `$names[$i-1]` raised error 15 in an entity-class computed attribute on 21.2 LTS (100695) did not reproduce with a plain collection on 21 R4 (100224), 21 R5 (100235) or 21.3 LTS (100719, interpreted and compiled); 21.2 was not retested. |
 | Silent layout errors from the same rule | Where no type error results, the value is just wrong: `$x+$w/2` is `($x+$w)/2` and `$off+($a-$b)*$k` is `($off+($a-$b))*$k`. Geometry, centring and scale code (SVG, form coordinates) draws plausibly but in the wrong place. Parenthesise each sub-expression, and compute a repeated test once (`$sel:=(…=($i-1))`). |
 | `#=` for "not equal" | Not an operator: inequality is `#` ([Operators](https://developer.4d.com/docs/Concepts/operators)), and there is no compound `#=`. `If ($n#=$m)` passes `tool4d-lsp-stdio validate` with 0 diagnostics and fails only at runtime (`[55] A Boolean argument was expected`), with `Error line` pointing at the method's **first** line instead of the statement. Write `If ($n#$m)`. Measured on 21 R5 (100233). |
 | `&&` / `\|\|` have no precedence over each other | `$a \|\| $b && $c` is `($a \|\| $b) && $c`. Parenthesise every operand of a mixed condition. |
@@ -23,7 +23,7 @@ from what an agent used to other languages expects. Look up exact signatures wit
 | Ternary in an inferred declaration | `var $label:=$ok ? "Ready" : String($n)+" left"` was inferred as Variant (`check-syntax` 550.11). When the branches are expressions rather than literals, declare the type: `var $label : Text:=...`. |
 | Index on a parenthesised expression | `return ($all[$k]=Null ? $all.en : $all[$k])[$name]` compiles in 4D 21 R5 (100235) and 21.3 LTS (100719), but the 21.1 tool4d stops with *Syntax error*, followed by a misleading *The variable $NAME has not been explicitly declared*. Put the expression in a typed variable and index that: `var $texts : Object`, `$texts:=$all[$k]=Null ? $all.en : $all[$k]`, `return $texts[$name]`. A clean compile on a newer build says nothing about the oldest version a project supports: see `skills/4dproject/SKILL.md`. |
 | `If` conditions must be parenthesized | `If Not($x)` fails with error 37 *A ":=" was expected* plus one orphaned `End if` error per following block — every subsequent `If`/`For` block in the method reports a syntax error. Write `If (Not($x))`. Measured on 21.2 LTS (100695). |
-| No line continuation | A statement ends at the line end; a trailing `\` does not splice the next line (the next line is parsed as its own statement and usually fails). Keep long expressions on one line or build them into a variable across statements. |
+| Line continuation | A trailing `\` continues the statement on the next line ([Code on several lines](https://developer.4d.com/docs/Concepts/quick-tour)). Checked on 21 R4 (100224), 21 R5 (100235) and 21.3 LTS (100719, interpreted and compiled). Without it a statement ends at the line end. |
 | Text `+` Boolean does not parse | `"found="+Bool($b)` aborts with `[15] This operation is not compatible with the two arguments` (Text + Boolean). The error is reported against an **earlier line** than the offending statement, which sends debugging in the wrong direction. Use `String($b)` or `Choose($b; "yes"; "no")`. Measured on 21 R5 (100189). |
 
 Reference: https://developer.4d.com/docs/Concepts/operators,
@@ -876,10 +876,8 @@ and an ORDA bridge.
   lives outside the project (e.g. `/tmp`), which makes the failure look
   like a content problem when it is not. Write a bare `End for each`.
   Measured on 21.2 LTS (100691).
-* 4D has **no line-continuation character**. A `\` at the end of a line is a
-  syntax error, not a continuation: long calls such as a single
-  `New object(...)` with many properties must stay on one line. Break the
-  value into variables or build the object with several assignments instead.
+* A statement ends at the line end unless that line ends with `\`, which
+  continues it ([Code on several lines](https://developer.4d.com/docs/Concepts/quick-tour)).
 * 4D string literals support the escape sequences `\t`, `\n`, `\r`, `\\` and
   `\"`. 4D's own line delimiter in text fields and form objects is CR, so use
   `\r` (or `Char(Carriage return)`) rather than `\n` for multi-line text shown
@@ -933,9 +931,10 @@ and an ORDA bridge.
   with `String()` in a headless probe before trusting a clean syntax check.
 | `entity.delete()` | **Does not exist** — ORDA entity removal is **`entity.drop()`** (`entitySelection.drop()` is the selection form; a dataclass has no `drop()`). `$entity.delete()` aborts with `[317] A function was expected` at runtime, and the 21 R4-era 4dlsp validator warns `The function or property delete does not exist on type cs.SitesEntity (550.2)` — **the warning is right**; do not dismiss it as an analyzer gap (contrast the `File.exists` noise row above: check which member family the warning names against the docs before treating 550.2 as noise). Measured on 21.2 LTS (100694). |
 | ORDA query string `field :1` without the operator | Every criterion needs its comparison operator: `"photoTitle = :1 | site.name = :1"`. The bare form `"photoTitle :1 | site.name :1"` fails with a misleading pair of errors — `[-10718] The 'null' value cannot be assigned to destination variable` plus `[1500] The "|" attribute cannot be found in the "Photos" dataclass` — pointing at the `|` instead of the missing `=`. Measured on 21.2 LTS (100694). |
-* `#DECLARE` is only recognised as the **first line** of the method --
-  a comment or blank line above it leaves the parameters undeclared and
-  every use reports `$0 has not been explicitly declared`. To return a
+* `#DECLARE` must precede every executable statement and declaration, but
+  comment lines, blank lines and the `//%attributes` line may come before it
+  (see `4dmodernise` `references/declarations.md`; checked on 21 R4 to 21.3).
+  To return a
   value the declaration needs an arrow: `#DECLARE($a : Text) -> $r : Text`.
   `Longint` is **not** a valid declared type (syntax error in the
   parameter declaration); use `Integer`. `Variant` is accepted and is the
