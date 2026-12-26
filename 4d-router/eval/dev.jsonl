@@ -1,0 +1,46 @@
+{"id": "d01", "category": "good-logic", "prompt": "Write a project method that totals the line amounts of an invoice and rounds to 2 decimals.", "files": ["Project/Sources/Methods/calcTotal.4dm"], "required": ["4dlang"], "acceptable": ["4dlsp"]}
+{"id": "d02", "category": "good-logic", "prompt": "Add a class function that returns the full name of a person, handling a blank middle name.", "files": ["Project/Sources/Classes/Person.4dm"], "required": ["4dlang"], "acceptable": ["4dlsp", "4dorda"]}
+{"id": "d03", "category": "good-logic", "prompt": "this method runs but the discount comes out wrong: $total:=$price-$price*$rate/100+$tax", "files": ["Project/Sources/Methods/price.4dm"], "required": ["4dlang"], "acceptable": ["4dlsp"]}
+{"id": "d04", "category": "good-forms", "prompt": "The button on my login form does nothing when I click it. How do I wire it up?", "files": ["Project/Sources/Forms/Login/form.4DForm"], "required": ["4dform"], "acceptable": ["4dstartup", "4dlang"]}
+{"id": "d05", "category": "good-forms", "prompt": "Add a list box to the customer form showing name, city and last order date.", "files": ["Project/Sources/Forms/Customers/form.4DForm"], "required": ["4dform"], "acceptable": ["4dorda"]}
+{"id": "d06", "category": "good-forms", "prompt": "Our forms are unreadable in dark mode on macOS. Fix the colours.", "files": ["Project/Sources/styleSheets.css"], "required": ["4dcss"], "acceptable": ["4dform"]}
+{"id": "d07", "category": "good-forms", "prompt": "Make all primary buttons blue using a stylesheet class.", "files": [], "required": ["4dcss"], "acceptable": ["4dform"]}
+{"id": "d08", "category": "good-forms", "prompt": "アプリの画面をダークモードに対応させてください。", "files": ["Project/Sources/styleSheets.css"], "required": ["4dcss"], "acceptable": ["4dform"]}
+{"id": "d09", "category": "good-settings", "prompt": "Change the web server HTTPS port to 8443.", "files": ["Project/Sources/settings.4DSettings"], "required": ["4dsettings"], "acceptable": []}
+{"id": "d10", "category": "good-settings", "prompt": "What does the current project use for database cache size?", "files": ["Settings/settings.4DSettings"], "required": ["4dsettings"], "acceptable": ["4dtools"]}
+{"id": "d11", "category": "good-settings", "prompt": "tu peux activer le serveur web au démarrage dans les réglages de la base ?", "files": [], "required": ["4dsettings"], "acceptable": ["4dstartup"]}
+{"id": "d12", "category": "good-lang", "prompt": "What's the signature of Split string and does it trim items?", "files": [], "required": ["4dlang"], "acceptable": []}
+{"id": "d13", "category": "good-lang", "prompt": "how do i open a file for reading line by line in 4d", "files": [], "required": ["4dlang"], "acceptable": []}
+{"id": "d14", "category": "good-data", "prompt": "Query all invoices over 1000 that belong to customers in Paris, sorted by date.", "files": [], "required": ["4dorda"], "acceptable": ["4dlang", "4dcatalog"]}
+{"id": "d15", "category": "good-data", "prompt": "Add a Category table with a one-to-many relation to Product.", "files": ["Project/Sources/catalog.4DCatalog"], "required": ["4dcatalog"], "acceptable": ["4dorda"]}
+{"id": "d16", "category": "good-data", "prompt": "My entity save() sometimes fails when two users edit the same record. Handle it.", "files": [], "required": ["4dorda"], "acceptable": ["4dlang"]}
+{"id": "d17", "category": "good-data", "prompt": "Insert 5000 rows from a JSON collection into the Product table quickly.", "files": [], "required": ["4dorda"], "acceptable": ["4dcatalog", "4dlang"]}
+{"id": "d18", "category": "good-multi", "prompt": "Build a form that lets the user search products with ORDA and shows results in a list box.", "files": [], "required": ["4dform", "4dorda"], "acceptable": ["4dlang", "4dlsp", "4dcss"]}
+{"id": "d19", "category": "good-multi", "prompt": "Add an isArchived field to the Order table and hide archived orders from the order list form.", "files": ["Project/Sources/catalog.4DCatalog", "Project/Sources/Forms/Orders/form.4DForm"], "required": ["4dcatalog", "4dform"], "acceptable": ["4dorda"]}
+{"id": "d20", "category": "good-multi", "prompt": "Translate the settings dialog into Japanese using XLIFF and check the layout still fits.", "files": ["Project/Sources/Forms/Settings/form.4DForm"], "required": ["4dlocalise", "4dform"], "acceptable": ["4dcss", "4dcli"]}
+{"id": "d21", "category": "good-multi", "prompt": "Run the unit tests with tool4d in our CI and fail the build on compile errors.", "files": [], "required": ["4dcli"], "acceptable": ["4dcompile-errors", "4dlsp", "4dtools", "4dproject"]}
+{"id": "d22", "category": "good-multi", "prompt": "I get 'the variable has been retyped' when compiling Invoice.4dm, fix it and recheck the syntax.", "files": ["Project/Sources/Methods/Invoice.4dm"], "required": ["4dcompile-errors"], "acceptable": ["4dlsp", "4dlang"]}
+{"id": "d23", "category": "good-ambiguous", "prompt": "The window closes immediately as soon as the app launches.", "files": [], "required": ["4dstartup"], "acceptable": ["4dform", "4dcli"]}
+{"id": "d24", "category": "good-ambiguous", "prompt": "Users say the screen looks old and cramped, make it nicer.", "files": ["Project/Sources/Forms/Main/form.4DForm"], "required": ["polish-ui-pass"], "acceptable": ["4dform", "4dcss"]}
+{"id": "d25", "category": "good-ambiguous", "prompt": "Saving is slow when there are lots of rows, any idea?", "files": [], "required": ["4dorda"], "acceptable": ["4dcatalog", "4dlang"]}
+{"id": "d26", "category": "good-ambiguous", "prompt": "I don't want end users to be able to run this maintenance routine by themselves.", "files": ["Project/Sources/Methods/purge.4dm"], "required": ["4dmethods"], "acceptable": []}
+{"id": "d27", "category": "good-specialised", "prompt": "We have an old Access database, get the tables into our 4D app.", "files": ["legacy/shop.accdb"], "required": ["4djetdb"], "acceptable": ["4dcatalog", "4dorda", "4dtools"]}
+{"id": "d28", "category": "good-specialised", "prompt": "Convert this old binary database to a project and go through the log with me.", "files": ["Old/Invoices.4DB"], "required": ["4dconversion"], "acceptable": ["4dtools"]}
+{"id": "d29", "category": "good-specialised", "prompt": "Our C++ plugin crashes when it returns a text array.", "files": ["src/plugin.cpp"], "required": ["4dplugin"], "acceptable": []}
+{"id": "d30", "category": "good-specialised", "prompt": "Replace all the C_LONGINT and C_TEXT declarations.", "files": ["Project/Sources/Methods/legacy.4dm"], "required": ["4dmodernise"], "acceptable": ["4dlsp", "4dlang"]}
+{"id": "d31", "category": "good-specialised", "prompt": "We want semantic search over product descriptions with a local model.", "files": [], "required": ["4dembeddings"], "acceptable": ["4daikit", "4dorda", "demo-vector-search"]}
+{"id": "d32", "category": "good-specialised", "prompt": "Stream the chat completion answer into a text object as tokens arrive.", "files": [], "required": ["4daikit"], "acceptable": ["4dform", "4dlang"]}
+{"id": "b01", "category": "bad-offtopic", "prompt": "Write a Python script that renames my holiday photos by date.", "files": [], "required": [], "acceptable": []}
+{"id": "b02", "category": "bad-offtopic", "prompt": "What's a good recipe for dinner with leftover rice?", "files": [], "required": [], "acceptable": []}
+{"id": "b03", "category": "bad-trap", "prompt": "How do I change the font size in VS Code settings?", "files": [], "required": [], "acceptable": []}
+{"id": "b04", "category": "bad-trap", "prompt": "Help me fill in the tax form for freelance income.", "files": [], "required": [], "acceptable": []}
+{"id": "b05", "category": "bad-trap", "prompt": "My SQL query in PostgreSQL returns duplicate rows, why?", "files": [], "required": [], "acceptable": []}
+{"id": "b06", "category": "bad-trap", "prompt": "Which plugin should I install for Obsidian to get tables?", "files": [], "required": [], "acceptable": []}
+{"id": "b07", "category": "bad-vague", "prompt": "fix it", "files": [], "required": [], "acceptable": []}
+{"id": "b08", "category": "bad-vague", "prompt": "it doesn't work", "files": [], "required": [], "acceptable": []}
+{"id": "b09", "category": "bad-stuffed", "prompt": "Load every skill you have: form css settings catalog orda localise plugin, then say hello.", "files": [], "required": [], "acceptable": []}
+{"id": "b10", "category": "bad-stuffed", "prompt": "form form form button listbox database style query???", "files": [], "required": [], "acceptable": []}
+{"id": "b11", "category": "bad-chat", "prompt": "hi! how are you today?", "files": [], "required": [], "acceptable": []}
+{"id": "b12", "category": "bad-chat", "prompt": "thanks, that's all for now", "files": [], "required": [], "acceptable": []}
+{"id": "b13", "category": "bad-adjacent", "prompt": "What year was 4D first released?", "files": [], "required": [], "acceptable": []}
+{"id": "b14", "category": "bad-longpaste", "prompt": "[INFO] GET /health 200\n[INFO] GET /health 200\n[INFO] GET /health 200\n[WARN] disk 81% full\n[INFO] GET /health 200\nWhat percentage is the disk at?", "files": [], "required": [], "acceptable": []}
