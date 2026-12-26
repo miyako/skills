@@ -153,7 +153,6 @@ one run and narrows the cause.
    var $first : Object
    ON ERR CALL(""; ek local)   // a failure in here must not re-enter
    $first:=Last errors[0]
-   // one statement, one line: 4D has no line-continuation character
    LOG EVENT(Into system standard outputs; "failed in "+Error method+":"+String(Error line)+" ("+String($first.errCode)+"): "+$first.message)
    ```
 
