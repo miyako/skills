@@ -40,7 +40,7 @@ not the skills release.
 not the skills release.
 
 `4dref` is an optional shared reference and query tool from
-[`miyako/4dref`](https://github.com/miyako/4dref/releases/tag/v1.0.0),
+[`miyako/4dref`](https://github.com/miyako/4dref/releases/tag/v1.1.0),
 not the skills release. Its pinned installer, platform scope and evidence
 limits are documented in [4dref provisioning](references/tool-provisioning.md#4dref).
 
@@ -76,9 +76,10 @@ Currently the release provides platform-specific builds of:
 * `4dcompile-errors` (4D compiler diagnostic lookup and statement context;
   macOS universal, Linux x64/arm64 and Windows x64 releases published
   separately by `miyako/4d-compile-errors-cli`)
-* `4dref` (versioned 4D Form schema and Catalog DTD queries, deterministic
-  geometry, and optional language-reference adapters; macOS universal and
-  Windows x64, published separately by `miyako/4dref`)
+* `4dref` (versioned 4D Form schema and Catalog DTD queries, read-only
+  non-authoritative `.4DSettings` lookup, deterministic geometry, and
+  optional language-reference adapters; macOS universal, Windows x64 and
+  Linux x64/arm64, published separately by `miyako/4dref`)
 
 `jetdb` is built from the pinned `vendor/jetdb` submodule (upstream
 `dominion525/jetdb`, pure Rust, no C dependencies) with `cargo build
@@ -185,7 +186,7 @@ directory directly under `tools/`, instead of duplicating it per consumer.
 | `sqlite2json` | `tools/4dsqlite/` | `4dsqlite` only; macOS/Linux arm64+x64, Windows x64 |
 | `dependencies-cli` | `tools/4dcomponents/` | `4dcomponents`; macOS/Windows, Linux layout experimental |
 | `4dcompile-errors` | `tools/4dcompile-errors/` | `4dcompile-errors` only; macOS universal, Linux x64/arm64, Windows x64 |
-| `4dref` | `tools/4dref/` | `4dform`, `4dcatalog`, and optionally `4dlang`; macOS universal and Windows x64 |
+| `4dref` | `tools/4dref/` | `4dform`, `4dcatalog`, `4dsettings`, and optionally `4dlang`; macOS universal, Windows x64, Linux x64/arm64 |
 | `fixerupper` | `tools/fixerupper/` | conversion and related migration skills; macOS universal, Linux x64, Windows x64 |
 
 `4d-language-classic` and `4d-language-oop` are natural-language lookup
@@ -470,9 +471,9 @@ report the tool as installed.
 
 Download assets only from the selected skills release, including
 `fourdform`, or from the documented separate releases for
-`dependencies-cli`, `4dcompile-errors` and `fixerupper`. The `fourdform`
-upstream source repository is not an alternative download source for this
-procedure.
+`dependencies-cli`, `4dcompile-errors`, `4dref` and `fixerupper`. The
+`fourdform` upstream source repository is not an alternative download
+source for this procedure.
 
 Do not execute arbitrary files downloaded from other URLs.
 
@@ -498,6 +499,7 @@ The dependency relationships are:
 4dlang    --> 4d-language-oop     --> 4dtools provisions tools/4dlang/4d-language-oop
 4dform    --> 4dref               --> 4dtools provisions tools/4dref/4dref (optional schema queries/geometry)
 4dcatalog --> 4dref               --> 4dtools provisions tools/4dref/4dref (optional DTD queries)
+4dsettings --> 4dref              --> 4dtools provisions tools/4dref/4dref (optional caller-file settings lookup)
 4dlang    --> 4dref               --> 4dtools provisions tools/4dref/4dref (optional configured language adapters)
 4dfmp12   --> fmp2json/fmp2sqlite --> 4dtools provisions tools/4dfmp12/
 4djetdb   --> jetdb               --> 4dtools provisions tools/4djetdb/jetdb
