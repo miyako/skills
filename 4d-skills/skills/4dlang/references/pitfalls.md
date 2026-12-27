@@ -935,7 +935,8 @@ and an ORDA bridge.
   comment lines, blank lines and the `//%attributes` line may come before it
   (see `4dmodernise` `references/declarations.md`; checked on 21 R4 to 21.3).
   To return a
-  value the declaration needs an arrow: `#DECLARE($a : Text) -> $r : Text`.
+  value, declare its type: `#DECLARE($a : Text) : Text`, or name the result
+  with `#DECLARE($a : Text) -> $r : Text`.
   `Longint` is **not** a valid declared type (syntax error in the
   parameter declaration); use `Integer`. `Variant` is accepted and is the
   right choice for a nullable return. Untyped parameters
