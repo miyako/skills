@@ -12,6 +12,40 @@ Router commit frozen before the held-out run: `9b11a5f`. llama-server build `b12
 - LFM2.5-24B is the exception: routing helps only a little (50% to 62% exact).
 - **Routing does not make these models write correct 4D.** Of 480 held-out compile-and-run attempts,
   2 passed, both with the baseline. No strategy is better on this measure.
+  Much of that was missing guidance, not only the models: see
+  [Follow-up: guidance for writing a file](#follow-up-guidance-for-writing-a-file).
+
+## Follow-up: guidance for writing a file
+
+The card for `4dlang` said nothing about how to write a method or class file. A section saying so is
+proposed in [#256](https://github.com/miyako/skills/pull/256). `eval/ab.py` ran the same `routed`
+recipe without it (skills at `e0f2ad7`) and with it, on 16 new tasks (`eval/fresh_tasks.json`,
+written without sight of the section), six models, three seeds: 288 runs per side, 2,500-token replies.
+
+| model | without: compiled / passed (of 48) | with: compiled / passed (of 48) |
+|---|---|---|
+| qwen4-35b | 2 / 0 | 29 / 28 |
+| qwen3-coder-30b | 0 / 0 | 20 / 15 |
+| qwen3.6-35b | 3 / 0 | 13 / 13 |
+| gemma4-26b | 0 / 0 | 11 / 9 |
+| gpt-oss-20b | 0 / 0 | 3 / 3 |
+| lfm2.5-24b | 0 / 0 | 0 / 0 |
+| all (of 288) | 5 / 0 | 76 / 68 |
+
+- `4dlang` was selected in all 576 runs.
+- Complete replies that were bare code, with no code block, were graded as code on both sides
+  (`eval/regrade_bare.py`); raw grades are in `eval/runs/ab-4dlang.jsonl`. The same regrade of the
+  earlier held-out compile runs changes nothing.
+- LFM2.5 used its whole reply limit before answering in about 40 of 48 runs per side, so its row is
+  not evidence about the section.
+- The idea for the section came from failures in the held-out run. The tasks above are new.
+- These are single methods and classes; ORDA, forms and multi-file work are not covered.
+
+The figures elsewhere on this page use the skills as of `3137874`, before #254 corrected one
+bullet of the `4dlang` card.
+
+Known limitation: the cards served by `router/proxy.py` end by naming `read_section`, a tool that a
+client behind the proxy does not have.
 
 ## Method
 

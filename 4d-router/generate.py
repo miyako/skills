@@ -72,9 +72,12 @@ def essentials(skill, specs, limit):
     """Extract sections that rules.json marks as essential: one line per table row or bullet."""
     out, used = [], 0
     for spec in specs:
-        doc, _, sid = spec.partition("#")
+        optional = spec.startswith("?")  # a section that may not exist on this branch yet
+        doc, _, sid = spec.lstrip("?").partition("#")
         sec = next((s for s in canon.sections(skill["docs"].get(doc, "")) if s["id"] == sid), None)
         if not sec:
+            if optional:
+                continue
             raise MissingInclude(spec)
         for line in sec["text"].splitlines():
             cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
@@ -96,10 +99,14 @@ def card(name, skill, include=()):
     body = skill["docs"]["SKILL.md"]
     secs = canon.sections(body)
     parts = [f"## {name}", first_sentences(skill["description"], 420)]
-    e = essentials(skill, include, 1300)
+    # Each included section has its own budget, so adding one cannot push another off the card.
+    groups = [essentials(skill, [spec], 1300) for spec in include]
+    groups = [g for g in groups if g]
+    e = [row for g in groups for row in g]
+    extra = sum(len(row) + 1 for g in groups[1:] for row in g)
     if e:
         parts += ["Essential facts (extracted):", *e]
-    r = rules(body, 900)
+    r = [x for x in rules(body, 900) if x not in e]
     if r:
         parts += ["Rules (extracted):", *r]
     t = table_rows(secs, 600)
@@ -111,7 +118,7 @@ def card(name, skill, include=()):
     if refs:
         tail += ". Reference files: " + ", ".join(refs)
     tail = clip(tail, 650)
-    return clip("\n".join(parts), CARD_CHARS - len(tail)) + "\n" + tail + "\n"
+    return clip("\n".join(parts), CARD_CHARS + extra - len(tail)) + "\n" + tail + "\n"
 
 
 def sha(data):

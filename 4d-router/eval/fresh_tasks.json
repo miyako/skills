@@ -1,0 +1,438 @@
+[
+ {
+  "id": "f01",
+  "split": "fresh",
+  "name": "toFahrenheit",
+  "kind": "method",
+  "prompt": "Write a 4D project method toFahrenheit(celsius : Real) : Real that converts a temperature from degrees Celsius to degrees Fahrenheit.",
+  "checks": [
+   [
+    "toFahrenheit(0)=32",
+    "freezing"
+   ],
+   [
+    "toFahrenheit(100)=212",
+    "boiling"
+   ],
+   [
+    "toFahrenheit(-40)=-40",
+    "minus forty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/toFahrenheit.4dm"
+  ],
+  "reference": "#DECLARE($celsius : Real) : Real\nreturn (($celsius*9)/5)+32\n"
+ },
+ {
+  "id": "f02",
+  "split": "fresh",
+  "name": "isLeapYear",
+  "kind": "method",
+  "prompt": "Write a 4D project method isLeapYear(year : Integer) : Boolean that returns True when the year is a leap year in the Gregorian calendar.",
+  "checks": [
+   [
+    "isLeapYear(2024)",
+    "divisible by 4"
+   ],
+   [
+    "Not(isLeapYear(1900))",
+    "century"
+   ],
+   [
+    "isLeapYear(2000)",
+    "400"
+   ],
+   [
+    "Not(isLeapYear(2023))",
+    "common year"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/isLeapYear.4dm"
+  ],
+  "reference": "#DECLARE($year : Integer) : Boolean\nreturn ((($year%4)=0) & (($year%100)#0)) | (($year%400)=0)\n"
+ },
+ {
+  "id": "f03",
+  "split": "fresh",
+  "name": "sumPositive",
+  "kind": "method",
+  "prompt": "Write a 4D project method sumPositive(numbers : Collection) : Real that returns the sum of the numbers in the collection that are greater than zero. An empty collection gives 0.",
+  "checks": [
+   [
+    "sumPositive([1; -2; 3; -4; 5])=9",
+    "mixed"
+   ],
+   [
+    "sumPositive([])=0",
+    "empty"
+   ],
+   [
+    "sumPositive([-1; -1])=0",
+    "all negative"
+   ],
+   [
+    "sumPositive([1.5; 2.25])=3.75",
+    "decimals"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/sumPositive.4dm"
+  ],
+  "reference": "#DECLARE($numbers : Collection) : Real\nvar $total : Real:=0\nvar $n : Real\nFor each ($n; $numbers)\n\tIf ($n>0)\n\t\t$total+=$n\n\tEnd if\nEnd for each\nreturn $total\n"
+ },
+ {
+  "id": "f04",
+  "split": "fresh",
+  "name": "countVowels",
+  "kind": "method",
+  "prompt": "Write a 4D project method countVowels(input : Text) : Integer that returns how many characters of the text are one of the vowels a, e, i, o or u, counting both lowercase and uppercase.",
+  "checks": [
+   [
+    "countVowels(\"Hello World\")=3",
+    "sentence"
+   ],
+   [
+    "countVowels(\"AEIOU\")=5",
+    "uppercase"
+   ],
+   [
+    "countVowels(\"rhythm\")=0",
+    "none"
+   ],
+   [
+    "countVowels(\"\")=0",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/countVowels.4dm"
+  ],
+  "reference": "#DECLARE($input : Text) : Integer\nvar $count; $i : Integer\nFor ($i; 1; Length($input))\n\tIf (Position(Substring($input; $i; 1); \"aeiou\")>0)\n\t\t$count+=1\n\tEnd if\nEnd for\nreturn $count\n"
+ },
+ {
+  "id": "f05",
+  "split": "fresh",
+  "name": "initials",
+  "kind": "method",
+  "prompt": "Write a 4D project method initials(name : Text) : Text that returns the uppercase first letter of every word in the name, joined with no separator. Words are separated by one or more spaces, and there may be leading or trailing spaces. For example \"ada  king lovelace\" gives \"AKL\". An empty name gives an empty text.",
+  "checks": [
+   [
+    "Compare strings(initials(\"ada  king lovelace\"); \"AKL\"; sk char codes)=0",
+    "three words"
+   ],
+   [
+    "Compare strings(initials(\"  grace hopper \"); \"GH\"; sk char codes)=0",
+    "outer spaces"
+   ],
+   [
+    "Length(initials(\"\"))=0",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/initials.4dm"
+  ],
+  "reference": "#DECLARE($name : Text) : Text\nvar $result; $word : Text\nFor each ($word; Split string($name; \" \"; sk ignore empty strings))\n\t$result+=Uppercase(Substring($word; 1; 1))\nEnd for each\nreturn $result\n"
+ },
+ {
+  "id": "f06",
+  "split": "fresh",
+  "name": "longestWord",
+  "kind": "method",
+  "prompt": "Write a 4D project method longestWord(sentence : Text) : Text that returns the longest word of the sentence, where words are separated by spaces. If several words share the greatest length, return the first of them. An empty sentence gives an empty text.",
+  "checks": [
+   [
+    "longestWord(\"the quick brown fox\")=\"quick\"",
+    "first of ties"
+   ],
+   [
+    "longestWord(\"a bb ccc\")=\"ccc\"",
+    "last word"
+   ],
+   [
+    "Length(longestWord(\"\"))=0",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/longestWord.4dm"
+  ],
+  "reference": "#DECLARE($sentence : Text) : Text\nvar $best; $word : Text\nFor each ($word; Split string($sentence; \" \"; sk ignore empty strings))\n\tIf (Length($word)>Length($best))\n\t\t$best:=$word\n\tEnd if\nEnd for each\nreturn $best\n"
+ },
+ {
+  "id": "f07",
+  "split": "fresh",
+  "name": "formatDuration",
+  "kind": "method",
+  "prompt": "Write a 4D project method formatDuration(totalSeconds : Integer) : Text that formats a non-negative number of seconds as minutes and seconds in the form \"m:ss\". Seconds always have two digits; minutes are not padded and may exceed 59. For example 65 gives \"1:05\".",
+  "checks": [
+   [
+    "formatDuration(65)=\"1:05\"",
+    "pad seconds"
+   ],
+   [
+    "formatDuration(0)=\"0:00\"",
+    "zero"
+   ],
+   [
+    "formatDuration(600)=\"10:00\"",
+    "ten minutes"
+   ],
+   [
+    "formatDuration(3725)=\"62:05\"",
+    "over an hour"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/formatDuration.4dm"
+  ],
+  "reference": "#DECLARE($totalSeconds : Integer) : Text\nreturn String($totalSeconds\\60)+\":\"+String($totalSeconds%60; \"00\")\n"
+ },
+ {
+  "id": "f08",
+  "split": "fresh",
+  "name": "daysUntil",
+  "kind": "method",
+  "prompt": "Write a 4D project method daysUntil(fromDate : Date; toDate : Date) : Integer that returns the number of days from fromDate to toDate. The result is negative when toDate is earlier than fromDate.",
+  "checks": [
+   [
+    "daysUntil(!2024-02-28!; !2024-03-01!)=2",
+    "leap february"
+   ],
+   [
+    "daysUntil(!2025-01-10!; !2025-01-01!)=-9",
+    "negative"
+   ],
+   [
+    "daysUntil(!2025-05-05!; !2025-05-05!)=0",
+    "same day"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/daysUntil.4dm"
+  ],
+  "reference": "#DECLARE($fromDate : Date; $toDate : Date) : Integer\nreturn $toDate-$fromDate\n"
+ },
+ {
+  "id": "f09",
+  "split": "fresh",
+  "name": "nextWorkday",
+  "kind": "method",
+  "prompt": "Write a 4D project method nextWorkday(day : Date) : Date that returns the first date after the given date that is not a Saturday or a Sunday.",
+  "checks": [
+   [
+    "nextWorkday(!2025-01-06!)=!2025-01-07!",
+    "monday"
+   ],
+   [
+    "nextWorkday(!2025-01-03!)=!2025-01-06!",
+    "friday"
+   ],
+   [
+    "nextWorkday(!2025-01-04!)=!2025-01-06!",
+    "saturday"
+   ],
+   [
+    "nextWorkday(!2024-12-31!)=!2025-01-01!",
+    "year end"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/nextWorkday.4dm"
+  ],
+  "reference": "#DECLARE($day : Date) : Date\nvar $next : Date:=$day+1\nWhile ((Day number($next)=Saturday) | (Day number($next)=Sunday))\n\t$next:=$next+1\nEnd while\nreturn $next\n"
+ },
+ {
+  "id": "f10",
+  "split": "fresh",
+  "name": "uniqueSorted",
+  "kind": "method",
+  "prompt": "Write a 4D project method uniqueSorted(values : Collection) : Collection that takes a collection of numbers and returns a new collection containing each distinct number once, in ascending order. The input collection must not be modified.",
+  "checks": [
+   [
+    "uniqueSorted([3; 1; 3; 2; 1]).equal([1; 2; 3])",
+    "dedupe and sort"
+   ],
+   [
+    "uniqueSorted([10; 9; 2]).equal([2; 9; 10])",
+    "numeric order"
+   ],
+   [
+    "uniqueSorted([]).length=0",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/uniqueSorted.4dm"
+  ],
+  "reference": "#DECLARE($values : Collection) : Collection\nvar $result : Collection:=[]\nvar $v : Real\nFor each ($v; $values)\n\tIf ($result.indexOf($v)<0)\n\t\t$result.push($v)\n\tEnd if\nEnd for each\nreturn $result.sort(ck ascending)\n"
+ },
+ {
+  "id": "f11",
+  "split": "fresh",
+  "name": "mergeSettings",
+  "kind": "method",
+  "prompt": "Write a 4D project method mergeSettings(defaults : Object; overrides : Object) : Object that returns a new object holding every property of defaults, with properties from overrides replacing or adding to them. Neither argument may be modified. The merge is shallow.",
+  "checks": [
+   [
+    "mergeSettings({a: 1; b: 2}; {b: 3}).b=3",
+    "override wins"
+   ],
+   [
+    "mergeSettings({a: 1; b: 2}; {b: 3}).a=1",
+    "default kept"
+   ],
+   [
+    "mergeSettings({a: 1}; {c: \"x\"}).c=\"x\"",
+    "added"
+   ],
+   [
+    "OB Is empty(mergeSettings({}; {}))",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/mergeSettings.4dm"
+  ],
+  "reference": "#DECLARE($defaults : Object; $overrides : Object) : Object\nvar $result : Object:=OB Copy($defaults)\nvar $key : Text\nFor each ($key; $overrides)\n\t$result[$key]:=$overrides[$key]\nEnd for each\nreturn $result\n"
+ },
+ {
+  "id": "f12",
+  "split": "fresh",
+  "name": "groupByCity",
+  "kind": "method",
+  "prompt": "Write a 4D project method groupByCity(people : Collection) : Object. Each element of people is an object with the text properties name and city. Return an object with one property per city, whose value is a collection of the names of the people in that city, in their original order. For example [{name: \"Ann\"; city: \"Oslo\"}] gives {Oslo: [\"Ann\"]}.",
+  "checks": [
+   [
+    "groupByCity([{name: \"Ann\"; city: \"Oslo\"}; {name: \"Bo\"; city: \"Rome\"}; {name: \"Cy\"; city: \"Oslo\"}]).Oslo.equal([\"Ann\"; \"Cy\"])",
+    "grouped in order"
+   ],
+   [
+    "groupByCity([{name: \"Ann\"; city: \"Oslo\"}; {name: \"Bo\"; city: \"Rome\"}]).Rome.length=1",
+    "second city"
+   ],
+   [
+    "OB Is empty(groupByCity([]))",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/groupByCity.4dm"
+  ],
+  "reference": "#DECLARE($people : Collection) : Object\nvar $result : Object:={}\nvar $p : Object\nFor each ($p; $people)\n\tIf ($result[$p.city]=Null)\n\t\t$result[$p.city]:=[]\n\tEnd if\n\t$result[$p.city].push($p.name)\nEnd for each\nreturn $result\n"
+ },
+ {
+  "id": "f13",
+  "split": "fresh",
+  "name": "Rectangle",
+  "kind": "class",
+  "prompt": "Write a 4D class Rectangle. The constructor takes (width : Real; height : Real) and stores them in the properties width and height. It has a function area() : Real, a function scale(factor : Real) that multiplies both dimensions by the factor, and a read-only computed property isSquare : Boolean that is True when width equals height.",
+  "checks": [
+   [
+    "cs.Rectangle.new(3; 4).area()=12",
+    "area"
+   ],
+   [
+    "cs.Rectangle.new(5; 5).isSquare",
+    "square"
+   ],
+   [
+    "Not(cs.Rectangle.new(3; 4).isSquare)",
+    "not square"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Classes/Rectangle.4dm"
+  ],
+  "reference": "property width; height : Real\n\nClass constructor($width : Real; $height : Real)\n\tThis.width:=$width\n\tThis.height:=$height\n\nFunction area() : Real\n\treturn This.width*This.height\n\nFunction scale($factor : Real)\n\tThis.width:=This.width*$factor\n\tThis.height:=This.height*$factor\n\nFunction get isSquare() : Boolean\n\treturn This.width=This.height\n"
+ },
+ {
+  "id": "f14",
+  "split": "fresh",
+  "name": "Wallet",
+  "kind": "class",
+  "prompt": "Write a 4D class Wallet. The constructor takes (openingBalance : Real) and stores it in the property balance. The function deposit(amount : Real) adds the amount. The function withdraw(amount : Real) : Boolean subtracts the amount and returns True only if the balance is sufficient; otherwise it leaves the balance unchanged and returns False. The read-only computed property isEmpty : Boolean is True when the balance is zero.",
+  "checks": [
+   [
+    "cs.Wallet.new(50).withdraw(20)",
+    "allowed"
+   ],
+   [
+    "Not(cs.Wallet.new(10).withdraw(20))",
+    "refused"
+   ],
+   [
+    "cs.Wallet.new(0).isEmpty",
+    "empty"
+   ],
+   [
+    "Not(cs.Wallet.new(1).isEmpty)",
+    "not empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Classes/Wallet.4dm"
+  ],
+  "reference": "property balance : Real\n\nClass constructor($openingBalance : Real)\n\tThis.balance:=$openingBalance\n\nFunction deposit($amount : Real)\n\tThis.balance+=$amount\n\nFunction withdraw($amount : Real) : Boolean\n\tIf ($amount>This.balance)\n\t\treturn False\n\tEnd if\n\tThis.balance-=$amount\n\treturn True\n\nFunction get isEmpty() : Boolean\n\treturn This.balance=0\n"
+ },
+ {
+  "id": "f15",
+  "split": "fresh",
+  "name": "Gradebook",
+  "kind": "class",
+  "prompt": "Write a 4D class Gradebook. The constructor takes no arguments and starts with an empty collection in the property scores. The function add(score : Real) : cs.Gradebook appends a score and returns the same instance so calls can be chained. The read-only computed property average : Real is the mean of the scores, or 0 when there are none. The function best() : Real returns the highest score, or 0 when there are none.",
+  "checks": [
+   [
+    "cs.Gradebook.new().add(70).add(90).average=80",
+    "average"
+   ],
+   [
+    "cs.Gradebook.new().average=0",
+    "empty average"
+   ],
+   [
+    "cs.Gradebook.new().add(40).add(95).add(60).best()=95",
+    "best"
+   ],
+   [
+    "cs.Gradebook.new().best()=0",
+    "empty best"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Classes/Gradebook.4dm"
+  ],
+  "reference": "property scores : Collection\n\nClass constructor()\n\tThis.scores:=[]\n\nFunction add($score : Real) : cs.Gradebook\n\tThis.scores.push($score)\n\treturn This\n\nFunction get average() : Real\n\tIf (This.scores.length=0)\n\t\treturn 0\n\tEnd if\n\treturn This.scores.average()\n\nFunction best() : Real\n\tIf (This.scores.length=0)\n\t\treturn 0\n\tEnd if\n\treturn This.scores.max()\n"
+ },
+ {
+  "id": "f16",
+  "split": "fresh",
+  "name": "TodoList",
+  "kind": "class",
+  "prompt": "Write a 4D class TodoList. The constructor takes (title : Text) and stores it in the property title, and starts with an empty collection in the property items. The function add(label : Text) : cs.TodoList appends an object with the properties label (the given text) and done (False), and returns the same instance so calls can be chained. The function complete(label : Text) : Boolean marks the first item with that label as done and returns True, or returns False if there is no such item. The read-only computed property remaining : Integer is the number of items not yet done.",
+  "checks": [
+   [
+    "cs.TodoList.new(\"Home\").title=\"Home\"",
+    "title"
+   ],
+   [
+    "cs.TodoList.new(\"Home\").add(\"a\").add(\"b\").remaining=2",
+    "added items"
+   ],
+   [
+    "cs.TodoList.new(\"Home\").add(\"a\").complete(\"a\")",
+    "complete existing"
+   ],
+   [
+    "Not(cs.TodoList.new(\"Home\").complete(\"x\"))",
+    "missing item"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Classes/TodoList.4dm"
+  ],
+  "reference": "property title : Text\nproperty items : Collection\n\nClass constructor($title : Text)\n\tThis.title:=$title\n\tThis.items:=[]\n\nFunction add($label : Text) : cs.TodoList\n\tThis.items.push({label: $label; done: False})\n\treturn This\n\nFunction complete($label : Text) : Boolean\n\tvar $item : Object\n\tFor each ($item; This.items)\n\t\tIf ($item.label=$label)\n\t\t\t$item.done:=True\n\t\t\treturn True\n\t\tEnd if\n\tEnd for each\n\treturn False\n\nFunction get remaining() : Integer\n\tvar $count : Integer\n\tvar $item : Object\n\tFor each ($item; This.items)\n\t\tIf (Not($item.done))\n\t\t\t$count+=1\n\t\tEnd if\n\tEnd for each\n\treturn $count\n"
+ }
+]

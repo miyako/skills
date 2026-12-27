@@ -1,6 +1,6 @@
 {
  "comment": "Routing configuration (not knowledge). 'hints' are one-line index entries; 'skills' are deterministic signals: ext (file suffix), strong (score 3), weak (score 1, only in a 4D context).",
- "include": {"4dlang": ["references/pitfalls.md#operators"]},
+ "include": {"4dlang": ["?SKILL.md#writing-a-method-or-class-file", "references/pitfalls.md#operators"]},
  "hints": {
   "4daikit": "4D AI Kit: chat, vision, streaming callbacks",
   "4dbugreport": "report a 4D bug to the vendor with a reproduction project",
