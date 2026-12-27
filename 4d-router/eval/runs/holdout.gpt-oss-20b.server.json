@@ -1,0 +1,41 @@
+{
+ "model_file": "6. GPT-OSS-20B-A3B/gpt-oss-20b-MXFP4.gguf",
+ "server_args": [
+  "-m",
+  "~/Desktop/GGUF/6. GPT-OSS-20B-A3B/gpt-oss-20b-MXFP4.gguf",
+  "-c",
+  "32768",
+  "-np",
+  "1",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8931",
+  "--jinja"
+ ],
+ "load_seconds": 5.1,
+ "props": {
+  "build_info": "b12977-1579b0254",
+  "chat_template_caps": {
+   "supports_object_arguments": true,
+   "supports_parallel_tool_calls": false,
+   "supports_preserve_reasoning": false,
+   "supports_reasoning_effort": true,
+   "supports_string_content": true,
+   "supports_system_role": true,
+   "supports_tool_calls": true,
+   "supports_tools": true,
+   "supports_typed_content": false,
+   "reasoning_effort_levels": [
+    "none",
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+   ],
+   "reasoning_effort_rejected": []
+  }
+ }
+}

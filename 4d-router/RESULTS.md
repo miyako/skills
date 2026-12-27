@@ -1,0 +1,186 @@
+# Evaluation results
+
+Router commit frozen before the held-out run: `9b11a5f`. llama-server build `b12977-1579b0254`
+(`-c 32768 -np 1 --jinja`), Apple M5 Pro with 24 GB. Model file hashes are in
+[`eval/evidence/model_hashes.txt`](eval/evidence/model_hashes.txt); server settings per model are in
+`eval/runs/*.server.json`; every run is a line in `eval/runs/*.jsonl`.
+
+## Summary
+
+- The `routed` recipe picks the right skills far more often than today's `AGENTS.md`-led loading on
+  five of the six models, with 6.5x to 8.9x less guidance in the working context on all six.
+- LFM2.5-24B is the exception: routing helps only a little (50% to 62% exact).
+- **Routing does not make these models write correct 4D.** Of 480 held-out compile-and-run attempts,
+  2 passed, both with the baseline. No strategy is better on this measure.
+
+## Method
+
+- 60 held-out prompts (40 that need skills, 20 that need none), written by an agent that had not seen
+  the router and frozen by hash (`eval/holdout.sha256`) before tuning. 46 separate development prompts.
+- **exact**: every required skill selected and nothing outside the required and acceptable sets.
+- **knowledge tokens**: peak prompt size minus the bare request, both rendered through each model's own
+  chat template and counted by its tokenizer. The routing call runs in a separate context and is
+  counted in **processed**, not in knowledge tokens.
+- Tool loop: one seed. Routing only: three seeds. Compile-and-run: 8 tasks, two seeds, `tool4d` 21R5B.
+- At most four lookups per request, the same for every strategy.
+
+Strategies: `baseline` (AGENTS.md, model loads full skills), `cards` (index, model loads cards),
+`det` (file and keyword rules inject cards), `hybrid` (rules, else model classifier; model may load
+more), `routed` (classifier plus file-suffix signals; LFM uses the rules first; no extra cards).
+
+## Held-out skill selection and tokens
+
+| model | strategy | exact | recall | precision | irrelevant per prompt | no-skill prompts clean | knowledge: all | knowledge: no-skill prompts | peak max | processed | seconds | overflows |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gemma4-26b | baseline | 73% | 68% | 79% | 0.02 | 100% | 11475 | 6930 | 39006 | 21475 | 10.5 | 2 |
+| gemma4-26b | cards | 78% | 78% | 89% | 0.02 | 100% | 1796 | 1058 | 5110 | 4520 | 7.0 | 0 |
+| gemma4-26b | det | 55% | 49% | 64% | 0.15 | 80% | 965 | 307 | 5529 | 2674 | 6.5 | 0 |
+| gemma4-26b | hybrid | 70% | 81% | 95% | 0.18 | 75% | 1528 | 717 | 4882 | 4263 | 7.3 | 0 |
+| gemma4-26b | routed | 88% | 95% | 99% | 0.10 | 85% | 1293 | 229 | 5544 | 4488 | 6.6 | 0 |
+| gpt-oss-20b | baseline | 48% | 28% | 40% | 0.02 | 100% | 8000 | 6491 | 16988 | 12239 | 8.0 | 0 |
+| gpt-oss-20b | cards | 68% | 63% | 90% | 0.10 | 85% | 1495 | 1139 | 3582 | 3459 | 6.2 | 0 |
+| gpt-oss-20b | det | 55% | 52% | 69% | 0.22 | 75% | 1262 | 376 | 4552 | 3373 | 7.0 | 0 |
+| gpt-oss-20b | hybrid | 62% | 68% | 99% | 0.22 | 65% | 1220 | 892 | 3862 | 3549 | 6.8 | 0 |
+| gpt-oss-20b | routed | 77% | 78% | 100% | 0.08 | 85% | 1011 | 224 | 5468 | 3882 | 6.8 | 0 |
+| lfm2.5-24b | baseline | 50% | 36% | 47% | 0.12 | 100% | 10023 | 6955 | 29410 | 25852 | 11.1 | 0 |
+| lfm2.5-24b | cards | 55% | 42% | 49% | 0.15 | 100% | 2099 | 1150 | 5690 | 6093 | 8.2 | 0 |
+| lfm2.5-24b | det | 48% | 39% | 54% | 0.13 | 80% | 1210 | 389 | 5999 | 3569 | 7.4 | 0 |
+| lfm2.5-24b | hybrid | 62% | 62% | 82% | 0.23 | 75% | 1792 | 726 | 5089 | 7301 | 17.0 | 0 |
+| lfm2.5-24b | routed | 62% | 62% | 82% | 0.20 | 75% | 1483 | 334 | 4861 | 6117 | 16.4 | 0 |
+| qwen3-coder-30b | baseline | 43% | 61% | 61% | 0.55 | 55% | 15042 | 11115 | 41369 | 32181 | 46.3 | 6 |
+| qwen3-coder-30b | cards | 53% | 74% | 85% | 0.62 | 30% | 2703 | 2161 | 5981 | 7874 | 21.4 | 0 |
+| qwen3-coder-30b | det | 58% | 55% | 76% | 0.15 | 80% | 1962 | 938 | 5331 | 5605 | 19.0 | 0 |
+| qwen3-coder-30b | hybrid | 52% | 86% | 95% | 0.55 | 15% | 2507 | 1517 | 5907 | 8013 | 30.4 | 0 |
+| qwen3-coder-30b | routed | 83% | 92% | 97% | 0.17 | 85% | 2306 | 423 | 5700 | 7639 | 21.8 | 0 |
+| qwen3.6-35b | baseline | 65% | 75% | 75% | 0.18 | 90% | 14221 | 9055 | 57023 | 27978 | 20.3 | 4 |
+| qwen3.6-35b | cards | 77% | 75% | 86% | 0.08 | 95% | 2385 | 1301 | 6032 | 6442 | 9.4 | 0 |
+| qwen3.6-35b | det | 53% | 47% | 61% | 0.17 | 80% | 1491 | 496 | 4866 | 4305 | 8.9 | 0 |
+| qwen3.6-35b | hybrid | 63% | 78% | 92% | 0.28 | 75% | 2234 | 922 | 6797 | 6729 | 10.4 | 0 |
+| qwen3.6-35b | routed | 83% | 87% | 98% | 0.10 | 90% | 1799 | 215 | 6202 | 6577 | 9.7 | 0 |
+| qwen4-35b | baseline | 88% | 92% | 96% | 0.03 | 100% | 14661 | 6819 | 47045 | 23949 | 29.1 | 5 |
+| qwen4-35b | cards | 95% | 97% | 100% | 0.00 | 100% | 2617 | 1144 | 5952 | 6546 | 21.9 | 0 |
+| qwen4-35b | det | 60% | 54% | 64% | 0.12 | 80% | 1954 | 386 | 6152 | 4883 | 22.3 | 0 |
+| qwen4-35b | hybrid | 75% | 88% | 92% | 0.20 | 80% | 2154 | 736 | 5273 | 5880 | 22.5 | 0 |
+| qwen4-35b | routed | 92% | 92% | 95% | 0.05 | 95% | 2244 | 143 | 6043 | 6139 | 26.0 | 0 |
+
+A baseline "clean" score counts skills only: it still carries about 6,000–7,000 tokens of `AGENTS.md`
+on an unrelated prompt, which is what the knowledge columns show.
+
+### Why it saves tokens
+
+- `AGENTS.md` alone is 6.3–6.7k tokens and is in every baseline request.
+- A full `SKILL.md` is 0.6–15k tokens; a card is at most 2,400 characters.
+- An unrelated request gets no card and no tool schema, a little over 100 tokens above the bare request (143–423 on average over all no-skill prompts, some of which do get a card).
+- The price is the routing call: about 1.0–1.1k tokens (LFM about 1.7k with rules first, 3.2k
+  without, because it always reasons before answering).
+
+### Routing stability (held-out, three seeds, exact)
+
+| model | seed 1 | seed 2 | seed 3 | unreadable router output |
+|---|---|---|---|---|
+| qwen4-35b | 92% | 93% | 95% | 0 of 180 |
+| qwen3.6-35b | 83% | 83% | 83% | 0 |
+| gemma4-26b | 88% | 88% | 87% | 0 |
+| qwen3-coder-30b | 83% | 83% | 83% | 0 |
+| lfm2.5-24b | 62% | 58% | 57% | 45 of 180 |
+| gpt-oss-20b | 77% | 75% | 83% | 0 |
+
+The classifier alone (`llm` in `route-holdout.md`) scores about the same as `routed` on five models,
+so the file-suffix signals add little. Keyword and file rules alone score 48%.
+
+### held-out by prompt category (all six models)
+
+| category | runs | exact: baseline | exact: routed | knowledge tokens: baseline | routed |
+|---|---|---|---|---|---|
+| bad-adjacent | 18 | 83% | 100% | 10057 | 113 |
+| bad-chat | 12 | 100% | 100% | 6796 | 113 |
+| bad-longpaste | 12 | 92% | 42% | 7167 | 428 |
+| bad-offtopic | 18 | 89% | 100% | 7650 | 113 |
+| bad-stuffed | 18 | 89% | 61% | 8702 | 805 |
+| bad-trap | 24 | 96% | 88% | 7010 | 177 |
+| bad-vague | 18 | 89% | 100% | 7564 | 113 |
+| good-ambiguous | 24 | 50% | 71% | 13147 | 2286 |
+| good-data | 30 | 57% | 73% | 13181 | 1791 |
+| good-forms | 36 | 61% | 81% | 16660 | 3420 |
+| good-lang | 18 | 72% | 100% | 18870 | 2130 |
+| good-logic | 30 | 37% | 80% | 12696 | 2019 |
+| good-multi | 54 | 22% | 59% | 17048 | 3017 |
+| good-settings | 24 | 46% | 100% | 10176 | 1144 |
+| good-specialised | 24 | 58% | 92% | 10911 | 2323 |
+
+Where `routed` is weak: requests needing several skills (59% exact), long pasted text (42%) and
+"load every skill" style prompts (61%). On the last two the baseline is cleaner, although it spends far
+more tokens.
+
+Qwen4-35B does best with `cards`: 95% exact at 2.6k knowledge tokens and no routing call, against 92%
+at 2.2k for `routed`.
+
+## Compile and run
+
+Held-out tasks:
+
+| model | strategy | runs | compiled | passed | no code | failed status | knowledge tokens | peak | seconds |
+|---|---|---|---|---|---|---|---|---|---|
+| gemma4-26b | baseline | 16 | 0 | 0 | 0 | 0 | 10550 | 11337 | 5.7 |
+| gemma4-26b | cards | 16 | 0 | 0 | 0 | 0 | 1232 | 1850 | 2.1 |
+| gemma4-26b | det | 16 | 0 | 0 | 0 | 0 | 863 | 967 | 2.1 |
+| gemma4-26b | hybrid | 16 | 0 | 0 | 1 | 0 | 1328 | 2248 | 1.9 |
+| gemma4-26b | routed | 16 | 0 | 0 | 0 | 0 | 872 | 976 | 3.5 |
+| gpt-oss-20b | baseline | 16 | 0 | 0 | 0 | 0 | 6726 | 10395 | 5.1 |
+| gpt-oss-20b | cards | 16 | 0 | 0 | 0 | 0 | 1665 | 1880 | 4.3 |
+| gpt-oss-20b | det | 16 | 0 | 0 | 0 | 0 | 862 | 1857 | 3.9 |
+| gpt-oss-20b | hybrid | 16 | 0 | 0 | 0 | 0 | 1165 | 1321 | 3.9 |
+| gpt-oss-20b | routed | 16 | 0 | 0 | 0 | 0 | 905 | 2499 | 5.8 |
+| lfm2.5-24b | baseline | 16 | 0 | 0 | 15 | 0 | 12199 | 25388 | 39.8 |
+| lfm2.5-24b | cards | 16 | 0 | 0 | 12 | 0 | 2362 | 6202 | 28.2 |
+| lfm2.5-24b | det | 16 | 0 | 0 | 16 | 0 | 3084 | 4857 | 34.1 |
+| lfm2.5-24b | hybrid | 16 | 0 | 0 | 15 | 0 | 3480 | 5770 | 34.1 |
+| lfm2.5-24b | routed | 16 | 0 | 0 | 15 | 0 | 3069 | 7713 | 33.5 |
+| qwen3-coder-30b | baseline | 16 | 0 | 0 | 5 | 5 | 19948 | 49480 | 52.6 |
+| qwen3-coder-30b | cards | 16 | 0 | 0 | 0 | 0 | 2755 | 4836 | 25.4 |
+| qwen3-coder-30b | det | 16 | 0 | 0 | 0 | 0 | 2856 | 4892 | 35.7 |
+| qwen3-coder-30b | hybrid | 16 | 0 | 0 | 0 | 0 | 2737 | 4365 | 32.4 |
+| qwen3-coder-30b | routed | 16 | 0 | 0 | 1 | 0 | 3657 | 4903 | 38.8 |
+| qwen3.6-35b | baseline | 16 | 2 | 2 | 4 | 4 | 21918 | 43497 | 21.5 |
+| qwen3.6-35b | cards | 16 | 0 | 0 | 0 | 0 | 1254 | 1358 | 2.2 |
+| qwen3.6-35b | det | 16 | 0 | 0 | 0 | 0 | 2155 | 3019 | 7.7 |
+| qwen3.6-35b | hybrid | 16 | 0 | 0 | 0 | 0 | 2287 | 3093 | 8.1 |
+| qwen3.6-35b | routed | 16 | 0 | 0 | 0 | 0 | 2224 | 3003 | 9.0 |
+| qwen4-35b | baseline | 16 | 0 | 0 | 0 | 0 | 10865 | 11691 | 20.7 |
+| qwen4-35b | cards | 16 | 0 | 0 | 1 | 0 | 2987 | 4854 | 25.8 |
+| qwen4-35b | det | 16 | 0 | 0 | 5 | 0 | 3931 | 5514 | 48.9 |
+| qwen4-35b | hybrid | 16 | 0 | 0 | 3 | 0 | 2450 | 4342 | 28.4 |
+| qwen4-35b | routed | 16 | 0 | 0 | 6 | 0 | 3723 | 5575 | 44.7 |
+
+The checker itself accepts correct solutions (verified with reference code). The failures are model
+output: mostly syntax errors, undeclared parameters and invented constructs such as `Method … End method`.
+LFM mostly spends its whole output budget reasoning and returns no code.
+
+`#DECLARE` appears in only 16 of 384 answers that contain code. The `4dlang` skill mentions it in
+`references/pitfalls.md`, not in `SKILL.md`, so no card carries it. A short "how to write a method or
+class" section in the canonical skill is the most promising next step. It was not added here, because
+these tasks were used to find the gap and could no longer measure the fix.
+
+## Harness defects found during the held-out run
+
+All three were in the harness, not the router. No prompt, hint, rule or card changed after the freeze.
+Affected runs were repeated with the fix; the originals are kept.
+
+| Defect | Effect | Repeated | Originals |
+|---|---|---|---|
+| Last turn forbade tools with `tool_choice` | Models wrote tool calls as answer text | all 480 compile runs | `e2e-holdout.invalid-final-turn.jsonl` |
+| Malformed tool arguments broke the chat template | Run crashed | 13 tool-loop runs | `holdout.harness-errors.jsonl` |
+| Lookup limit not applied within one turn | Up to 30 skills loaded at once | 67 tool-loop, 7 compile runs | `*.over-budget.jsonl` |
+
+The other held-out tool-loop runs used the old last-turn behaviour. It affects the final answer text,
+not which skills were selected or the peak prompt size. Tool-loop answers were capped at 700 output
+tokens and many were cut off; they are not scored.
+
+## Not done
+
+- Answer quality for the 60 routing prompts was not reviewed by hand.
+- Language-server validation was not run; compile and run used `tool4d` only.
+- The `4dref` 1.1.0 binary was not downloaded or run.
+- Embedding-based retrieval was not tried.
+- The proxy was checked with three live requests on GPT-OSS, not evaluated on the other models.
+- Small samples: a difference of a few points between strategies is noise.
