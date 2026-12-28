@@ -189,6 +189,17 @@ the `4dlang` card. Full skill text is in neither: opening `4dlang/SKILL.md` adds
 - Totals are within 1% of the recorded runs for the same task. Some lists include file paths, so
   they move slightly between captures.
 
+## Check of the installable proxy
+
+Before release, Pi ran the 16 tasks through `router/proxy.py` as built for the `dist-local` branch,
+with Qwen4-35B-A3B and one seed. It passed 14 of 16 and compiled all 16, the same as the harness
+proxy (14 and 16), against 10 and 13 for the normal skill install. All 114 routing decisions
+succeeded. Records: `eval/runs/shipped-proxy.jsonl`.
+
+The installable proxy chose a second card more often: it routes on the whole message, which here
+asked to run `./check.sh`, so it added `4dcli` or `4dcompile-errors` to `4dlang`. Token counts in
+those records were taken before the cards were added, so do not compare them with other figures.
+
 ## Follow-up: context length and memory
 
 Every evaluation here used a 32K context. `eval/context_memory.py` checked whether that fits an

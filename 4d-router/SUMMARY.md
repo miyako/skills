@@ -86,7 +86,8 @@ Aider cannot load skills, so the router adds about 1,000 tokens and took it from
 - **One machine, one quantisation per model**, `tool4d` 21R5B, and mostly one seed in the harness test.
 - **The harness test used its own proxy**, which differs from the one you install: it chose from the
   task text only and copied the chosen skills into the project folder.
-- **The installed proxy is lightly tested** and only on macOS.
+- **The installed proxy is lightly tested:** one model and one tool (Pi with Qwen4 passed 14 of 16,
+  like the test proxy), and only on macOS.
 - **The harness test capped each run at 20 model requests.** Many runs hit it, so a higher cap could
   narrow the gap.
 - **The router is weaker** on long pasted text, on requests needing several skills, and on prompts
