@@ -15,6 +15,38 @@ Skill folders are flat so agent hosts discover them; the group is in the
 name: `4d*` general (any 4D project), `polish-*` UI polish, `demo-*`
 attendee-shared demos, `technote-*` technote localisation only.
 
+## Which distribution to use
+
+> **These skills are written for frontier models.** If you run a coding model **locally** (a small
+> model with a limited context), do **not** install them directly: use the **router distribution**.
+
+| Your model | Use |
+|---|---|
+| Frontier model (the default) | [`dist`](https://github.com/miyako/skills/tree/dist) branch: [Using the skills in a 4D repository](#using-the-skills-in-a-4d-repository) |
+| Local model | [`dist-local`](https://github.com/miyako/skills/tree/dist-local) branch: see below |
+
+### Local models
+
+A small proxy sits between your coding tool and `llama-server`, and adds short guidance for only the
+skills each request needs. Do not install the skills in the tool's own skills folder as well.
+
+```sh
+git clone -b dist-local https://github.com/miyako/skills.git ~/4d-skills-local
+```
+
+```sh
+llama-server -m /path/to/model.gguf -c 32768 -np 1 --jinja --port 8931
+```
+
+```sh
+LLAMA_PORT=8931 python3 ~/4d-skills-local/4d-router/router/proxy.py --model qwen4-35b --listen 8932
+```
+
+Point your tool at `http://127.0.0.1:8932/v1`. Full instructions are in the
+[install guide](https://github.com/miyako/skills/blob/main/4d-router/INSTALL.md), and what to expect
+is in the [summary](https://github.com/miyako/skills/blob/main/4d-router/SUMMARY.md). Local models
+still write much wrong 4D code with it.
+
 ## Skills
 
 ### Application challenges
