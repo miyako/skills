@@ -107,5 +107,9 @@ python3 4d-router/eval/e2e.py --split holdout --out 4d-router/eval/runs/e2e-hold
 `harness.py` runs the same comparison inside Aider, Cline, OpenCode, Pi and Qwen Code (macOS only).
 The top of the file says how to install them; `harness_summary.py` prints its tables.
 
+On a 24 GB Apple M5 Pro, Qwen3-Coder does not fit in GPU memory at 32K with llama-server's default
+context cache. Add `-ctk q8_0 -ctv q8_0` (effect on code quality untested; see `RESULTS.md`).
+`context_memory.py` measures memory and speed by context length.
+
 `e2e.py` compiles and runs the generated code with `tool4d`. The harness starts its own server, refuses
 to run if the port is already serving, and stops the server afterwards.

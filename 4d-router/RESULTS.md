@@ -110,6 +110,40 @@ Read these with the following limits.
 - The router arm is the harness proxy, which differs from `router/proxy.py`: it routes on the task
   prompt only and tells the model to read a skill file instead of calling `read_section`.
 
+## Follow-up: context length and memory
+
+Every evaluation here used a 32K context. `eval/context_memory.py` checked whether that fits an
+Apple M5 Pro with 24 GB, whose GPU may use 17.8 GB (18,186 MiB). Figures are for 16K / 32K / 64K.
+
+| Model | GPU memory (GB) | Generation tokens/s after an 8,000-token prompt | Reading a nearly full 32K / 64K context |
+|---|---|---|---|
+| GPT-OSS-20B | 11.2 / 11.6 / 12.5 | 74 / 71 / 71 | 39 s / 110 s |
+| LFM2.5-24B-A2B | 13.9 / 14.3 / 15.0 | 113 / 114 / 115 | 22 s / 58 s |
+| Gemma4-26B-A4B | 14.0 / 14.4 / 15.2 | 72 / 73 / 71 | 37 s / 117 s |
+| Qwen4-35B-A3B | 15.9 / 16.3 / 17.3 | 56 / 57 / 48 | 37 s / 105 s |
+| Qwen3.6-35B-A3B | 16.0 / 16.4 / 17.1 | 71 / 63 / 62 | 38 s / 116 s |
+| Qwen3-Coder-30B-A3B | 16.7 / **18.3** / **21.3** | 51 / **25** / **3** | 211 s / 1,073 s |
+
+**Recommendation: on a machine like this, start Qwen3-Coder at 32K with a compressed context cache,
+`-ctk q8_0 -ctv q8_0`.** The other five fit at 32K without it.
+
+| Qwen3-Coder at 32K | f16 cache (default) | q8_0 cache |
+|---|---|---|
+| GPU memory | 18.3 GB | 16.8 GB |
+| Prompt reading, 8,000 tokens | 169 tokens/s | 1,021 tokens/s |
+| Generation after that prompt | 28 tokens/s | 57 tokens/s |
+| Nearly full context plus a short reply | 206 s | 80 s |
+
+- **Code quality with the q8_0 cache is untested.** The compression changes what the model keeps
+  about earlier text, so output can differ.
+- The Qwen3-Coder runs elsewhere in this report used the default f16 cache at 32K, so their times
+  are slower than they need to be. Whether that changed any pass or fail was not checked.
+- 64K fits the other five, the two larger Qwen models by under 1 GB. Whether it helps the code was
+  not tested.
+- Qwen4's weights total about 27 GB; about 11 GB stays outside the GPU and is read as needed.
+- One run of each, on a laptop partly or wholly on battery. Treat small speed differences as noise.
+  Records: `eval/runs/context.jsonl` and `eval/runs/context-coder-cache.jsonl`.
+
 ## Method
 
 - 60 held-out prompts (40 that need skills, 20 that need none), written by an agent that had not seen
