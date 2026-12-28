@@ -110,43 +110,84 @@ Read these with the following limits.
 - The router arm is the harness proxy, which differs from `router/proxy.py`: it routes on the task
   prompt only and tells the model to read a skill file instead of calling `read_section`.
 
-### What Pi's first request is made of
+### What each harness's first request is made of
 
 Sample task `f01` (Celsius to Fahrenheit), counted with each model's own tokenizer by
-`eval/request_parts.py`. Other harnesses have different sizes.
+`eval/request_parts.py`; records are in `eval/runs/request-parts.jsonl`. Both setups contain the
+harness's instructions, its tools and the task. Without the router the skill list is added; with it,
+the `4dlang` card. Full skill text is in neither: opening `4dlang/SKILL.md` adds about 4,500 to
+4,700 tokens, re-sent with every later request.
 
-**Without the router** (all skills installed)
-
-| Tokens | Qwen4 | Qwen3.6 | Gemma4 | Coder | LFM2.5 | GPT-OSS |
-|---|---|---|---|---|---|---|
-| Harness instructions and tools | 1,442 | 1,540 | 1,337 | 1,578 | 1,346 | 1,095 |
-| Task prompt | 76 | 76 | 78 | 75 | 77 | 75 |
-| List of all 49 skills | 9,217 | 9,217 | 9,691 | 8,917 | 9,238 | 8,760 |
-| Skill cards | 0 | 0 | 0 | 0 | 0 | 0 |
-| Full skill text | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total first request** | **10,735** | **10,833** | **11,106** | **10,570** | **10,661** | **9,930** |
-
-**With the router**
+**Pi**
 
 | Tokens | Qwen4 | Qwen3.6 | Gemma4 | Coder | LFM2.5 | GPT-OSS |
 |---|---|---|---|---|---|---|
-| Harness instructions and tools | 1,444 | 1,541 | 1,338 | 1,579 | 1,346 | 1,096 |
+| Harness instructions and tools | 1,442 | 1,540 | 1,338 | 1,578 | 1,346 | 1,096 |
 | Task prompt | 76 | 76 | 78 | 75 | 77 | 75 |
-| List of all 49 skills | 0 | 0 | 0 | 0 | 0 | 0 |
-| Skill cards (`4dlang`) | 1,006 | 1,006 | 1,051 | 985 | 1,002 | 976 |
-| Full skill text | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Total first request** | **2,526** | **2,623** | **2,467** | **2,639** | **2,425** | **2,147** |
-| Router's separate call (median of recorded runs) | 1,077 | 1,008 | 1,042 | 997 | 3,202 | 1,082 |
-| **Total including that call** | **3,603** | **3,631** | **3,509** | **3,636** | **5,627** | **3,229** |
-| **Saved against no router** | **7,132** | **7,202** | **7,597** | **6,934** | **5,034** | **6,701** |
+| List of all 49 skills (without router) | 9,267 | 9,267 | 9,740 | 8,967 | 9,288 | 8,809 |
+| Skill card (with router) | 1,007 | 1,006 | 1,051 | 985 | 1,002 | 976 |
+| **Total without router** | **10,785** | **10,883** | **11,156** | **10,620** | **10,711** | **9,980** |
+| **Total with router** | **2,525** | **2,622** | **2,467** | **2,638** | **2,425** | **2,147** |
+| Router's separate call | 1,077 | 1,008 | 1,042 | 997 | 3,202 | 1,082 |
+| **Saved, counting that call** | **7,183** | **7,253** | **7,647** | **6,985** | **5,084** | **6,751** |
 
-- "Full skill text" is zero because nothing has been opened yet. If the model then opens
-  `4dlang/SKILL.md`, that adds about 4,500 to 4,700 tokens in either setup, re-sent with every later
-  request.
-- Without the router the skill list is 84% to 88% of the first request.
-- LFM2.5's router call costs about three times the others'.
-- The list includes each skill's file path, so its size moves slightly with the folder's name.
-  Totals here are within 2% of the recorded runs.
+**Cline**
+
+| Tokens | Qwen4 | Qwen3.6 | Gemma4 | Coder | LFM2.5 | GPT-OSS |
+|---|---|---|---|---|---|---|
+| Harness instructions and tools | 3,036 | 3,134 | 2,695 | 3,063 | 2,898 | 2,314 |
+| Task prompt | 76 | 76 | 78 | 75 | 77 | 75 |
+| List of all 49 skills (without router) | 5,222 | 5,222 | 5,309 | 5,186 | 5,457 | 5,090 |
+| Skill card (with router) | 1,007 | 1,006 | 1,051 | 985 | 1,002 | 976 |
+| **Total without router** | **8,334** | **8,432** | **8,082** | **8,324** | **8,432** | **7,479** |
+| **Total with router** | **4,119** | **4,216** | **3,824** | **4,123** | **3,977** | **3,365** |
+| Router's separate call | 1,077 | 1,008 | 1,042 | 997 | 3,202 | 1,082 |
+| **Saved, counting that call** | **3,138** | **3,208** | **3,216** | **3,204** | **1,253** | **3,032** |
+
+**OpenCode**
+
+| Tokens | Qwen4 | Qwen3.6 | Gemma4 | Coder | LFM2.5 | GPT-OSS |
+|---|---|---|---|---|---|---|
+| Harness instructions and tools | 7,352 | 7,450 | 6,788 | 7,214 | 7,253 | 6,087 |
+| Task prompt | 76 | 76 | 78 | 75 | 77 | 75 |
+| List of all 49 skills (without router) | 9,141 | 9,141 | 9,627 | 8,848 | 9,142 | 8,636 |
+| Skill card (with router) | 1,007 | 1,006 | 1,051 | 985 | 1,002 | 976 |
+| **Total without router** | **16,569** | **16,667** | **16,493** | **16,137** | **16,472** | **14,798** |
+| **Total with router** | **8,435** | **8,532** | **7,917** | **8,274** | **8,332** | **7,138** |
+| Router's separate call | 1,077 | 1,008 | 1,042 | 997 | 3,202 | 1,082 |
+| **Saved, counting that call** | **7,057** | **7,127** | **7,534** | **6,866** | **4,938** | **6,578** |
+
+**Qwen Code**
+
+| Tokens | Qwen4 | Qwen3.6 | Gemma4 | Coder | LFM2.5 | GPT-OSS |
+|---|---|---|---|---|---|---|
+| Harness instructions and tools | 8,820 | 8,918 | 8,728 | 8,903 | 8,774 | 7,833 |
+| Task prompt | 76 | 76 | 78 | 75 | 77 | 75 |
+| List of all 49 skills (without router) | 6,716 | 6,716 | 6,907 | 6,276 | 6,573 | 6,311 |
+| Skill card (with router) | 1,007 | 1,006 | 1,051 | 985 | 1,003 | 976 |
+| **Total without router** | **15,612** | **15,710** | **15,713** | **15,254** | **15,424** | **14,219** |
+| **Total with router** | **9,903** | **10,000** | **9,857** | **9,963** | **9,854** | **8,884** |
+| Router's separate call | 1,077 | 1,008 | 1,042 | 997 | 3,202 | 1,082 |
+| **Saved, counting that call** | **4,632** | **4,702** | **4,814** | **4,294** | **2,368** | **4,253** |
+
+**Aider** (no skill support, so "without" means no skills at all)
+
+| Tokens | Qwen4 | Qwen3.6 | Gemma4 | Coder | LFM2.5 | GPT-OSS |
+|---|---|---|---|---|---|---|
+| Harness instructions and tools | 713 | 705 | 703 | 655 | 658 | 713 |
+| Task prompt | 76 | 76 | 78 | 75 | 77 | 75 |
+| Skill card (with router) | 1,007 | 1,006 | 1,051 | 985 | 1,002 | 976 |
+| **Total without router** | **790** | **781** | **781** | **730** | **735** | **788** |
+| **Total with router** | **1,796** | **1,787** | **1,832** | **1,715** | **1,737** | **1,764** |
+| Router's separate call | 1,077 | 1,008 | 1,042 | 997 | 3,202 | 1,082 |
+| **Saved, counting that call** | **−2,083** | **−2,014** | **−2,093** | **−1,982** | **−4,204** | **−2,058** |
+
+- The router's separate call is the median of that harness's recorded runs.
+- "Harness instructions and tools" is measured on the router request. The skill list is what the
+  request without the router has on top of that, so it includes anything else a harness adds when
+  skills are installed.
+- Totals are within 1% of the recorded runs for the same task. Some lists include file paths, so
+  they move slightly between captures.
 
 ## Follow-up: context length and memory
 
