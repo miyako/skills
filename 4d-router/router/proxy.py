@@ -6,7 +6,7 @@
 Point the coding client at http://127.0.0.1:8932/v1. Routing is decided here, per user
 message; the model cannot skip it. Guidance is appended to the system message.
 """
-import argparse, json, sys, urllib.request, urllib.error
+import argparse, json, re, sys, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -23,6 +23,13 @@ def text_of(content):
     return content or ""
 
 
+def card(h, name):
+    """A card ends by naming read_section; a client behind the proxy lacks it, so name the file."""
+    path = (h.root / "skills" / name / "SKILL.md").resolve()
+    return re.sub(r'More: read_section\("[^"]+", id\)\. Sections:', lambda _: f"More: read the file {path}. Sections:",
+                  h.lib.card(name))
+
+
 def inject(h, model, body, cache):
     """Route every user message (cached, so earlier turns cost nothing), newest first."""
     messages = list(body.get("messages") or [])
@@ -34,7 +41,7 @@ def inject(h, model, body, cache):
         picked += [s for s in cache[text] if s not in picked]
     picked = picked[:MAX_CARDS]
     if picked:
-        block = "Guidance selected for this request:\n\n" + "\n".join(h.lib.card(s) for s in picked)
+        block = "Guidance selected for this request:\n\n" + "\n".join(card(h, s) for s in picked)
         if messages and messages[0].get("role") in ("system", "developer"):
             messages[0] = {**messages[0], "content": text_of(messages[0].get("content")) + "\n\n" + block}
         else:
@@ -77,7 +84,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", required=True, choices=list(llama.MODELS))
+    ap.add_argument("--model", required=True,
+                    help=f"sets how routing is asked: one of {', '.join(llama.MODELS)}; another name uses defaults")
     ap.add_argument("--listen", type=int, default=8932)
     ap.add_argument("--root", default=str(HERE.parent.parent / "4d-skills"))
     ap.add_argument("--dist", default=str(HERE.parent / "dist"))

@@ -4,6 +4,8 @@ Makes the skills in [`4d-skills/`](../4d-skills) usable by local coding models w
 The canonical skills stay authoritative: everything here is either routing code or output generated
 from them. Measured results are in [RESULTS.md](RESULTS.md).
 
+To use it, see [INSTALL.md](INSTALL.md). For what was learned, see [SUMMARY.md](SUMMARY.md).
+
 ## How it works
 
 1. **Route (host side, separate context).** For each request the host asks the local model to pick at
@@ -47,7 +49,7 @@ Point any OpenAI-compatible client at `http://127.0.0.1:8932/v1`. `--model` take
 
 - The proxy sets the `X-4D-Skills` response header to what it injected.
 - The proxy adds cards only. It does not add `read_section` or run tool calls, because the client
-  owns the tool loop. A client that wants sections can run the command below.
+  owns the tool loop; each card names the skill's `SKILL.md` on disk instead.
 - The proxy does not see open files, so file-suffix signals come only from paths named in the message.
 - If routing fails, the request is forwarded unchanged and the failure is printed to stderr.
 
@@ -79,8 +81,9 @@ the source commit, generator and rules hashes, and every source and output hash.
 Cards are extracted mechanically. A clean diff does not prove a card still says everything that matters.
 
 CI ([`router.yml`](../.github/workflows/router.yml)) runs the tests, checks reproducibility and
-coverage, and uploads the package as a workflow artifact. It does not push a branch, publish a
-release, run a model, or need an API key.
+coverage, and uploads the package as a workflow artifact. On `main`,
+[`publish-dist.yml`](../.github/workflows/publish-dist.yml) also publishes it as the `dist-local`
+branch. Neither runs a model or needs an API key.
 
 ## Reproducing the evaluation
 

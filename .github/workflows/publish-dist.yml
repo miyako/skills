@@ -3,12 +3,16 @@ name: Publish dist
 # Publishes the `dist` branch: the content of 4d-skills/ at the root, plus
 # README.md and VERSION. Consumer repositories mount it as a submodule:
 #   git submodule add -b dist https://github.com/miyako/skills.git .agents
+# This is the default distribution, for frontier models. A second job publishes
+# `dist-local`, the router distribution for locally run small models.
 
 on:
   push:
     branches: [main]
     paths:
       - "4d-skills/**"
+      - "4d-router/**"
+      - ".github/scripts/build_dist_local.sh"
       - "README.md"
       - "VERSION"
       - ".github/scripts/build_dist.sh"
@@ -71,3 +75,49 @@ jobs:
             -m "Built from ${GITHUB_REPOSITORY}@${GITHUB_SHA} (VERSION ${version})."
           git push origin HEAD:refs/heads/dist
           echo "Published dist $(git rev-parse HEAD) from ${GITHUB_SHA} (v${version})" >> "$GITHUB_STEP_SUMMARY"
+
+  publish-local:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          submodules: false
+
+      - name: Validate the router
+        run: |
+          python3 -m unittest discover -s 4d-router/tests
+          python3 4d-router/generate.py --out "$RUNNER_TEMP/check" --check
+
+      - name: Prepare dist-local worktree
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin dist-local >/dev/null; then
+            git fetch --depth=1 origin dist-local:refs/remotes/origin/dist-local
+            git worktree add -B dist-local "$RUNNER_TEMP/dist-local" origin/dist-local
+          else
+            git worktree add --detach "$RUNNER_TEMP/dist-local"
+            git -C "$RUNNER_TEMP/dist-local" checkout --orphan dist-local
+            git -C "$RUNNER_TEMP/dist-local" rm -rf --quiet .
+          fi
+
+      - name: Build dist-local content
+        run: .github/scripts/build_dist_local.sh "$RUNNER_TEMP/dist-local"
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dist-local"
+          git add -A
+          if git rev-parse --verify --quiet HEAD >/dev/null && git diff --cached --quiet; then
+            echo "dist-local is up to date" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          version=$(cat VERSION)
+          git commit --quiet -m "dist-local: v${version} from ${GITHUB_SHA}" \
+            -m "Built from ${GITHUB_REPOSITORY}@${GITHUB_SHA} (VERSION ${version})."
+          git push origin HEAD:refs/heads/dist-local
+          echo "Published dist-local $(git rev-parse HEAD) from ${GITHUB_SHA} (v${version})" >> "$GITHUB_STEP_SUMMARY"

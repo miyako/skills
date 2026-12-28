@@ -87,6 +87,8 @@ class Generated(unittest.TestCase):
         out, picked = proxy.inject(h, "gpt-oss-20b", body, {})
         self.assertIn("4dcss", picked)
         self.assertIn("## 4dcss", out["messages"][0]["content"])
+        self.assertNotIn("read_section(", out["messages"][0]["content"])
+        self.assertIn(str((SKILLS / "skills/4dcss/SKILL.md").resolve()), out["messages"][0]["content"])
         self.assertEqual("S", body["messages"][0]["content"])
         out, picked = proxy.inject(h, "gpt-oss-20b", {"messages": [{"role": "user", "content": "hello"}]}, {})
         self.assertEqual(([], 1), (picked, len(out["messages"])))
