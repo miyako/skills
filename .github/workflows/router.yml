@@ -1,0 +1,60 @@
+name: Small-model router
+
+# Validates generation and prepares the derived distribution as a workflow artifact.
+# It never pushes a branch or publishes a release, and needs no API key or model.
+
+on:
+  pull_request:
+    paths: ["4d-skills/**", "4d-router/**", ".github/workflows/router.yml"]
+  push:
+    branches: [main]
+    paths: ["4d-skills/**", "4d-router/**", ".github/workflows/router.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+
+      - name: Tests
+        run: python3 -m unittest discover -s 4d-router/tests
+
+      - name: Generate and check reproducibility and coverage
+        run: python3 4d-router/generate.py --out "$RUNNER_TEMP/dist" --check
+
+      - name: Report what needs review
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE"
+          if [ ! -f "$RUNNER_TEMP/base/4d-router/generate.py" ]; then
+            echo "Base has no router yet; nothing to compare." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 "$RUNNER_TEMP/base/4d-router/generate.py" --root "$RUNNER_TEMP/base/4d-skills" --out "$RUNNER_TEMP/base-dist"
+          python3 4d-router/changes.py --base-manifest "$RUNNER_TEMP/base-dist/manifest.json" \
+            --dist "$RUNNER_TEMP/dist" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pkg/4d-router"
+          cp -R 4d-router/router 4d-router/rules.json 4d-router/README.md "$RUNNER_TEMP/pkg/4d-router/"
+          cp -R "$RUNNER_TEMP/dist" "$RUNNER_TEMP/pkg/4d-router/dist"
+          cp -R 4d-skills "$RUNNER_TEMP/pkg/4d-skills"
+          find "$RUNNER_TEMP/pkg" -name __pycache__ -prune -exec rm -rf {} +
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 4d-small-model-distribution
+          path: ${{ runner.temp }}/pkg
+          if-no-files-found: error
