@@ -87,6 +87,7 @@ against the intended runtime, not merely the corpus's R5 compiler.
 | Task involves | Open |
 |---|---|
 | Looking up a command or class member | this file |
+| Writing the source of a method or class file | [Writing a method or class file](#writing-a-method-or-class-file) |
 | File / Folder path types, platform paths, POSIX paths and 4D filesystem roots | [Paths, File and Folder](references/pitfalls.md#paths-file-and-folder) |
 | Operator precedence, text comparison, literals and computed object-key assignments, Object guards for instance checks, inheritance boundaries, `Value type` / `Is number` guards, Null and process-scoped `var`, path conventions (HFS vs POSIX), `Formula` / `This`, `.call()`, `4D.HTTPRequest`, `4D.SystemWorker`, workers and `Signal.wait()` timeouts, stretched timers, mis-guessed command signatures, number formatting (`String` with a format or locale), Text member access (`Length` vs `.length`), `For each` loop-variable typing, `4D.File` / `4D.Folder` behaviour, `var` placement, tool4d's form-method blind spot, `QUERY BY SQL` / SQL server / 4D SQL dialect (tool4d has no SQL, TLS, quirks) | `references/pitfalls.md` |
 
@@ -95,6 +96,48 @@ by whether the path refers to a system location: platform-formatted paths
 (such as `Get 4D folder` or `.platformPath`) require `fk platform path`;
 POSIX paths and 4D filesystem paths such as `/DATA/...` use the default
 `fk posix path`. See `references/pitfalls.md` for examples and boundaries.
+
+## Writing a method or class file
+
+* A method's `.4dm` file is only its body. Do not write a `Method name(...)` header or `End method`.
+* Declare parameters and result first: `#DECLARE($price : Real) : Real`. A comment showing the signature declares nothing.
+* A method or class `Function` that returns a value must declare the result type, then `return` it.
+* Declare every local before use: `var $total : Real` or `var $total : Real:=0`.
+* A class file is not wrapped in `Class ... End class`: write `property`, `Class constructor`, `Function` and `Function get` at the top level.
+* Blocks close with words (`End if`, `End for`, `End for each`), never with `{` `}`.
+* Collections are zero-based: `$c[0]`, `$c.length`. Loop with `For each ($item; $c)` or `For ($i; 0; $c.length-1)`.
+
+`Project/Sources/Methods/addTax.4dm`:
+
+```4d
+#DECLARE($amounts : Collection; $rate : Real) : Real
+
+var $amount : Real
+var $total : Real:=0
+
+For each ($amount; $amounts)
+	$total+=($amount*(1+$rate))
+End for each
+
+return $total
+```
+
+`Project/Sources/Classes/Greeter.4dm`:
+
+```4d
+property name : Text
+
+Class constructor($name : Text)
+	This.name:=$name
+
+Function greet($greeting : Text) : Text
+	return $greeting+" "+This.name
+
+Function get initial() : Text
+	return Substring(This.name; 1; 1)
+```
+
+Checked with `Compile project` on tool4d 21 R4 (100224) and 21 R5 (100227).
 
 ## Why one skill, not two
 
