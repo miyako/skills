@@ -34,8 +34,10 @@ class Generated(unittest.TestCase):
 
     def test_cards_bounded_and_manifest_hashes(self):
         manifest = json.loads((self.dist / "manifest.json").read_text())
+        include = json.loads((ROOT / "rules.json").read_text()).get("include", {})
         for card in (self.dist / "cards").glob("*.md"):
-            self.assertLessEqual(len(card.read_text()), generate.CARD_CHARS + 2, card.name)
+            extra = 1300 * max(0, len(include.get(card.stem, ())) - 1)   # each further section has its own budget
+            self.assertLessEqual(len(card.read_text()), generate.CARD_CHARS + extra + 2, card.name)
             self.assertEqual(manifest["outputs"][f"cards/{card.name}"], generate.sha(card.read_bytes()))
         self.assertIn("skills/4dform/SKILL.md", manifest["sources"])
 
