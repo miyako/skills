@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "families": {
+    "general-syntax": {
+      "label": "Syntax error / unexpected token",
+      "symptoms": [
+        "The compiler reports a bare Syntax error or Object syntax is not valid.",
+        "The reported line looks harmless; often the real mistake is on the previous line."
+      ],
+      "steps": [
+        "Read the whole logical statement, not only the reported line. Use 4dcompile-errors context to see the statement with comments removed and string literals kept.",
+        "Balance parentheses, square brackets and braces, then check for a missing or extra semicolon between statements.",
+        "Check assignment versus comparison: := assigns, = compares, <> means not equal.",
+        "Check string delimiters and comment markers. A quote opened inside a string must be escaped, and a // inside a string is data, not a comment.",
+        "If the line is a continuation, keep the continuation marker/operator intact and make sure the previous line did not already end the statement.",
+        "Fix the first parser error only, then recompile: later errors are frequently cascades."
+      ],
+      "guard": "Do not rewrite or reformat the whole method. Fix the smallest token range and preserve token suffixes such as :C10 and :K12:3.",
+      "example_bad": "MyMethod(\"a\"\n  \"b\")   // missing separator between arguments",
+      "example_good": "MyMethod(\"a\"; \\\n  \"b\")"
+    },
+    "missing-token": {
+      "label": "Required token missing",
+      "symptoms": [
+        "The message names the token the parser expected: ), }, ;, (, a variable, a field, a number or an expression."
+      ],
+      "steps": [
+        "Go to the exact position named by the compiler and inspect the token before and after it.",
+        "Insert only the token the message asks for; do not append it at the end of the file.",
+        "If the missing token is a closing parenthesis or brace, check whether an earlier call is already unbalanced instead of adding a second closer.",
+        "If the missing token is a semicolon, remember that semicolons separate arguments inside calls but statements are normally separated by line breaks (or backslash continuations).",
+        "Recompile and confirm the message moved or disappeared."
+      ],
+      "guard": "Never delete a block keyword to silence a missing-token error. Never add an empty argument; each argument is either required or has a documented default.",
+      "example_bad": "MyMethod(\"a\"; \"b\"   // Closing parenthesis ) expected",
+      "example_good": "MyMethod(\"a\"; \"b\")"
+    },
+    "block-structure": {
+      "label": "Unbalanced block / loop keyword",
+      "symptoms": [
+        "if without end if, case of without end case, Try without End try, Malformed loop.",
+        "break or continue appears outside a loop."
+      ],
+      "steps": [
+        "List the block openers and closers in the method: If/End if, While/End while, Repeat/Until, For/End for, For each/End for each, Case of/End case, Try/End try.",
+        "Add the missing closer or remove the extra opener; keep the block contents unchanged.",
+        "Remember that 4D block keywords are paired by nesting order, so close the innermost block first.",
+        "For break/continue, move the statement inside the intended loop or replace it with a value-based condition."
+      ],
+      "guard": "Do not convert a malformed loop by moving code out of it; preserve the control-flow intent and validate with a real compile.",
+      "example_bad": "If ($ok)\n  DoWork()\n// End if is missing",
+      "example_good": "If ($ok)\n  DoWork()\nEnd if"
+    },
+    "missing-expression": {
+      "label": "Expression missing",
+      "symptoms": [
+        "The parser found an operator, assignment, parameter or condition with nothing usable after it."
+      ],
+      "steps": [
+        "Find the operator or delimiter immediately before the error position.",
+        "Supply the missing operand, or remove the dangling operator/delimiter if it was accidental.",
+        "For a call, give each required parameter an expression; use the real command signature from 4dlang rather than guessing.",
+        "Recompile and check that no later block became malformed."
+      ],
+      "guard": "Do not invent a placeholder such as 0 or \"\" just to make the parser happy; an empty expression usually means the intended value was lost.",
+      "example_bad": "var $total : Integer\n$total :=",
+      "example_good": "var $total : Integer\n$total := 0"
+    },
+    "declaration-position": {
+      "label": "Declaration not at the start of the method",
+      "symptoms": [
+        "A declaration keyword must be the first executable line of the method.",
+        "The usual keyword is #DECLARE; a var line may also be misplaced by an earlier edit."
+      ],
+      "steps": [
+        "Move #DECLARE directly after the method's //%attributes line and any leading comments, before every executable statement.",
+        "Keep exactly one #DECLARE per method; remove any duplicate C_* parameter declarations it replaces.",
+        "If the original ordering mixed declarations with executable code, move only the declarations and leave the executable lines in their original relative order.",
+        "Do not move the //%attributes line below the declaration."
+      ],
+      "guard": "Do not change the signature while moving it. A return declaration must be named: #DECLARE($a : Text) -> $result : Text.",
+      "example_bad": "$result:=0\n#DECLARE($a : Text) -> $result : Text",
+      "example_good": "#DECLARE($a : Text) -> $result : Text\n$result:=0"
+    },
+    "loop-statement": {
+      "label": "Loop control statement misplaced",
+      "symptoms": [
+        "break or continue is reported outside a loop.",
+        "The statement may look inside an If block but no enclosing loop exists."
+      ],
+      "steps": [
+        "Identify the innermost enclosing For, For each, While or Repeat block.",
+        "Move break/continue inside that loop, or replace it with a condition on the loop.",
+        "If the loop was lost during an edit, restore the opener with its matching End for/End while/Until."
+      ],
+      "guard": "Do not turn break into return unless the method's contract allows an early return; return changes the result and the caller's behaviour.",
+      "example_bad": "If ($skip)\n  continue\nEnd if",
+      "example_good": "For each ($item; $items)\n  If ($skip)\n    continue\n  End if\nEnd for each"
+    },
+    "class-usage": {
+      "label": "Class-only syntax outside a class",
+      "symptoms": [
+        "A class statement appears in a project method or a method that is not a class method.",
+        "A class constructor returns a result."
+      ],
+      "steps": [
+        "Move the statement to the class file that owns it (for example, the constructor into Class constructor inside the .4dm class).",
+        "Remove any return value from Class constructor; the constructor produces the instance itself.",
+        "An ordinary class method returns a value only when its declaration has an explicit -> $result : Type."
+      ],
+      "guard": "Do not convert a constructor into a factory method merely to keep the return statement. Change the call sites to the factory method only when that is the intended design.",
+      "example_bad": "// project method\nClass constructor\n  $0:=New object",
+      "example_good": "// MyClass.4dm\nClass constructor\n  This.value:=0"
+    },
+    "expression-type": {
+      "label": "Expression types are not compatible",
+      "symptoms": [
+        "Types of variables used in an expression are not compatible.",
+        "A comparison or operator receives operands of unrelated types."
+      ],
+      "steps": [
+        "Split the expression into its operands and confirm each operand's declared type.",
+        "Convert at the boundary with the documented conversion command (String, Num, Date, Time, etc.) or compare values of the same type.",
+        "For object/collection comparisons, compare identity or a property explicitly; do not compare unrelated object types.",
+        "If one operand is an untyped Variant, give it a concrete type or guard its runtime type before the operation."
+      ],
+      "guard": "A conversion changes semantics; make it explicit at the source of the value, not by retyping a shared variable that is also used elsewhere.",
+      "example_bad": "var $count : Integer\n$text:=\"count: \"+$count",
+      "example_good": "var $count : Integer\n$text:=\"count: \"+String($count)"
+    },
+    "operator-type": {
+      "label": "Operator not valid for this operand type",
+      "symptoms": [
+        "The type of the variable is not compatible with the operator.",
+        "Cannot negate, compare or assign values of these types.",
+        "An If, While, Case, Until or For condition has the wrong type."
+      ],
+      "steps": [
+        "Identify the operator and the required operand type: If/While/Case/Until need Boolean, For needs numeric.",
+        "Rewrite the condition as a comparison that produces Boolean, for example If ($count#0) instead of If ($count).",
+        "For arithmetic or negation, make sure both operands are numeric; use Num() only when the text really represents a number.",
+        "For assignment, assign a value of the variable's declared type or declare a new variable with the correct type.",
+        "Recompile; if the message changes to a retyping warning, resolve that next instead of adding another conversion."
+      ],
+      "guard": "Do not silence a condition error with If (True) or an unrelated conversion. Keep the original truth test.",
+      "example_bad": "var $count : Integer\nIf ($count)\n  DoWork()\nEnd if",
+      "example_good": "var $count : Integer\nIf ($count#0)\n  DoWork()\nEnd if"
+    },
+    "retyping": {
+      "label": "Variable or array retyped",
+      "symptoms": [
+        "Changing the type of the variable, parameter, array dimension or string length.",
+        "Retyping the result of a function.",
+        "Type cannot be inferred, variable will be a Variant."
+      ],
+      "steps": [
+        "Decide the authoritative type from the data and the method contract, then declare that type once.",
+        "If the value arrives in a different type, convert at that boundary and store the converted value in the correctly typed variable.",
+        "For arrays, keep the number of dimensions and either use a fresh variable or resize explicitly with the documented array command.",
+        "For a function result, align the declared return type with every return path (and with the assignment at the caller).",
+        "When a parameter is retyped, change the #DECLARE and every caller together; do not retype only the callee."
+      ],
+      "guard": "A retyping warning is a data-flow problem, not a formatting problem. Do not fix it by changing every variable to Variant; that removes compiler checking.",
+      "example_bad": "var $n : Integer\n$n:=\"12\"",
+      "example_good": "var $n : Integer\n$n:=Num(\"12\")"
+    },
+    "redefinition": {
+      "label": "Same name declared twice",
+      "symptoms": [
+        "Redefinition of variable or parameter, duplicate identifier or duplicate object-literal property.",
+        "The same name is declared in two branches or in both #DECLARE and var."
+      ],
+      "steps": [
+        "Find every declaration of the name in the method and in the class scope.",
+        "Keep one declaration, at the correct scope; merge the types only if both branches genuinely need the same variable and type.",
+        "A #DECLARE parameter or return variable is already declared. Remove the matching var line; do not rename the parameter unless its public name must change.",
+        "For an object literal, remove the repeated key or use a computed key if two values are truly needed.",
+        "Recompile and check all call sites if a public parameter name changed."
+      ],
+      "guard": "Do not rename one declaration and leave the other: 4D is case-insensitive for identifiers, so $total and $TOTAL are the same name.",
+      "example_bad": "var $x : Integer\nvar $x : Text",
+      "example_good": "var $x : Text"
+    },
+    "missing-declaration": {
+      "label": "Variable or parameter not explicitly declared",
+      "symptoms": [
+        "The variable or parameter has not been explicitly declared.",
+        "A protected/private variable is not declared in the typing methods (Compiler...).",
+        "Compiled mode reports an undeclared local in a form or object method."
+      ],
+      "steps": [
+        "Declare every local variable with var at the start of the method; use #DECLARE for parameters and the return variable.",
+        "For a parameter, add it to the method's #DECLARE rather than adding a C_* line.",
+        "For a process/interprocess variable, declare it once in the approved compiler typing method; never declare the same variable in two methods.",
+        "Do not mix C_* declarations with #DECLARE in one method.",
+        "If a method is compiled without parameters, check its callers too: a missing argument can surface as an undeclared parameter."
+      ],
+      "guard": "Do not add a blanket C_* declaration list or change the variable to Variant. Declare the real type at the real scope.",
+      "example_bad": "$total:=$total+1   // $total is not declared",
+      "example_good": "var $total : Integer\n$total:=$total+1"
+    },
+    "unknown-type": {
+      "label": "Unknown or invalid type",
+      "symptoms": [
+        "The type of a variable is unknown or not valid.",
+        "The class is unknown; the table is unknown; the type cannot be inferred."
+      ],
+      "steps": [
+        "Compare the type name with the 4D type names; use Integer, Real, Text, Boolean, Date, Time, Picture, Blob, Object, Collection, Variant or the declared class name.",
+        "In 21.x, Longint is not a valid modern declared type: use Integer (or Real) instead.",
+        "A class name must match a class in the project or an available component; check its namespace and constructor spelling with 4dlang.",
+        "For table and field names, check the .4DCatalog rather than guessing from old source.",
+        "When type inference fails, annotate the variable explicitly instead of leaving it as Variant."
+      ],
+      "guard": "Do not change a real data type to Variant to make an unknown type disappear. A Variant hides the mismatch and moves the failure to runtime.",
+      "example_bad": "var $x : Intger\nvar $s : Longint",
+      "example_good": "var $x : Integer\nvar $s : Integer"
+    },
+    "invalid-constant": {
+      "label": "Invalid or duplicate constant",
+      "symptoms": [
+        "Invalid constant type or a constant is redefined.",
+        "A deprecated constant is used."
+      ],
+      "steps": [
+        "Check the constant's documented type with 4dlang; a constant is a fixed, literal-like value, not a mutable object or collection.",
+        "Use a variable when the value must be created, edited or assigned later.",
+        "For a redefined name, keep one definition and rename the other consistently at all references.",
+        "Replace a deprecated constant with the current constant or value from 4dlang; do not keep the old spelling just because it still parses."
+      ],
+      "guard": "Do not replace a constant with a hard-coded literal across the project. Use the named current constant so intent stays visible.",
+      "example_bad": "Constant redefined: the same name is defined twice",
+      "example_good": "Keep one definition and reference its name everywhere"
+    },
+    "field-use": {
+      "label": "Field, table or subtable used where not allowed",
+      "symptoms": [
+        "Did not expect a field, table or subtable.",
+        "Unknown table or field; incorrect usage of a field.",
+        "A command parameter receives a field or table reference that it cannot accept."
+      ],
+      "steps": [
+        "Verify the table and field names against the catalog and the record context; remember 4D field syntax is [Table]Field.",
+        "Check the command signature: many commands require a variable, array or expression, not a field reference.",
+        "Read the field into a correctly typed variable/array first, pass that to the command, then write it back if needed.",
+        "Remove old subtable syntax: subtables are not part of the modern data model.",
+        "For an untyped receiver, disambiguate with an explicit type or a local record variable instead of relying on context."
+      ],
+      "guard": "Do not rewrite a field reference into a pointer-based legacy expression that happens to parse. Preserve the record context and make the conversion explicit.",
+      "example_bad": "SomeCommand([Orders]Status)   // a command that requires an expression",
+      "example_good": "var $status : Text\n$status:=[Orders]Status\nSomeCommand($status)"
+    },
+    "array": {
+      "label": "Array misuse or dimension mismatch",
+      "symptoms": [
+        "The variable is not an array; the array index is not numeric.",
+        "Wrong number of dimensions; array used where an element is expected.",
+        "Some legacy commands require a global (process) array."
+      ],
+      "steps": [
+        "Declare the variable as an array with the intended element type and number of dimensions.",
+        "Use a numeric index for array elements; use a variable when the index is computed.",
+        "Pass the array itself to commands that expect an array, and an element to commands that expect a scalar.",
+        "If a legacy command requires an array with external scope, move the declaration to the appropriate process/interprocess variable and check the command's current signature.",
+        "A Blob is not an array of Blob in 4D: pass it as a Blob or use the documented buffer command."
+      ],
+      "guard": "Do not add an extra dimension or index to silence the message. Dimension count changes data layout and must match every consumer.",
+      "example_bad": "var $items : Text\n$items[1]:=\"a\"",
+      "example_good": "var $items : Text[10]\n$items[1]:=\"a\""
+    },
+    "pointer": {
+      "label": "Pointer misuse",
+      "symptoms": [
+        "Trying to dereference a variable that is not a Pointer.",
+        "A pointer appears in a command that does not accept pointers.",
+        "Pointer to an incorrect expression; function result is not a pointer."
+      ],
+      "steps": [
+        "Check the variable's declared type. Only a value declared Pointer can use ->.",
+        "If the code wants the pointed-to value, pass the value directly instead of constructing a pointer.",
+        "If a pointer is genuinely needed, declare the target with the right type and use a pointer variable consistently.",
+        "For legacy array commands, use the modern value-based command or an array parameter permitted by the current signature.",
+        "For pointer-related type errors, make the dereferenced target type explicit so the compiler can verify the result."
+      ],
+      "guard": "Do not add -> to every variable or remove pointer declarations blindly. Pointer indirection changes the value being read or written.",
+      "example_bad": "var $p : Text\n$v:=$p->",
+      "example_good": "var $p : Pointer\n// assign a valid pointer, then\n$v:=$p->"
+    },
+    "command-params": {
+      "label": "Wrong command or method parameters",
+      "symptoms": [
+        "Required parameter missing, unexpected extra parameter, or a value cannot be passed to this method/command.",
+        "A command does not accept a parameter; an implicit typing assumption is reported.",
+        "Parameter count or parameter type conflicts with the documented signature."
+      ],
+      "steps": [
+        "Look up the command and its overload with 4dlang before editing; copy the argument order from the signature, not from memory.",
+        "Count the arguments actually passed (4dcompile-errors context splits top-level semicolons for you). Remember optional arguments are positional: to reach parameter 3 you must supply parameters 1 and 2.",
+        "Pass a value of the documented type; use a local variable when a parameter requires a variable.",
+        "If the only problem is an implicit typing assumption warning, declare the argument variable with the exact expected type.",
+        "For plug-in commands, confirm the plug-in is installed and the parameter count matches its prototype."
+      ],
+      "guard": "Do not add dummy parameters or wrap every argument in Variant. Remove the wrong argument, convert the right one, or use the command that actually has the needed signature.",
+      "example_bad": "ALERT()\nALERT(\"a\"; \"b\")",
+      "example_good": "ALERT(\"a\")"
+    },
+    "call-not-found": {
+      "label": "Callee is not a command or method",
+      "symptoms": [
+        "Unknown method or 4D command; invalid call.",
+        "A variable, field or parameter is being called as a function.",
+        "Object syntax is not valid."
+      ],
+      "steps": [
+        "Search the project and components for the method name; confirm it is a project method, component method or 4D command via 4dlang.",
+        "Correct the spelling and argument count; 4D is case-insensitive for identifiers, so a different capitalisation is not a different method.",
+        "If the callee is meant to be a method, create it (or import the component) rather than leaving the call as a guessed name.",
+        "If the callee is a value, remove the call parentheses or index the collection/object member correctly.",
+        "Check token suffixes: a wrong :Cnnnn can resolve to a different real command. Compare with the project's existing tokens; never invent one."
+      ],
+      "guard": "Do not rename a method globally to match the call without checking the caller and callee are the same concept. A typo and a missing component look identical at the call site.",
+      "example_bad": "DateTime($x)   // not a 4D command\nMyMethodt($x)  // typo",
+      "example_good": "Timestamp        // for a UTC timestamp\nMyMethod($x)     // after correcting the name"
+    },
+    "parameter-type": {
+      "label": "Caller and callee disagree about a parameter type",
+      "symptoms": [
+        "The type of parameter ^0 differs between calling and called method.",
+        "A value cannot be passed to a method/command; a parameter type conflict or missing prototype type.",
+        "A generic parameter has a conflicting declaration."
+      ],
+      "steps": [
+        "Identify the callee's authoritative contract: its #DECLARE, its class function declaration, or the Compiler_ typing method.",
+        "Inspect every call site for that method. Use the same logical value everywhere; if callers pass text but the callee declares Integer, decide which side represents the real contract.",
+        "If the callee contract is right, convert at the caller boundary (Num, String, etc.) or fix the caller's variable type. If the contract is wrong, change the callee declaration and every caller together.",
+        "For a compiler typing method conflict, keep one declaration and remove the duplicate; #DECLARE supersedes the old C_* prototype.",
+        "For generic parameters, make the generic declaration match the concrete type at the call.",
+        "Use 4dcompile-errors context to see multi-line calls and remove comments when counting arguments. Token suffixes on commands do not change their types."
+      ],
+      "guard": "Do not blanket-change one side to Variant or add a converted copy at only one call site. Choose the contract, then make the smallest complete change and recompile all callers.",
+      "example_bad": "// caller\nCallee(\"text\")\n// callee\n#DECLARE($in : Integer)",
+      "example_good": "// caller, if Integer is the contract\nCallee(10)\n// callee\n#DECLARE($in : Integer)",
+      "example_alt": "// if Text is the contract, change the declaration and every caller:\n#DECLARE($in : Text)"
+    },
+    "function-result": {
+      "label": "Function result type or usage conflict",
+      "symptoms": [
+        "Function result type conflict; result incompatible with the expression.",
+        "A function result is not a pointer or cannot be used as a parameter.",
+        "A class constructor has a result."
+      ],
+      "steps": [
+        "Read the callee's declared return type; make every return path produce that type.",
+        "If the caller stores the result in a different type, convert at the assignment or change the caller variable, matching the function's real contract.",
+        "If a command returns no value (a procedure), do not assign its result; call it without assignment.",
+        "For a pointer result, only use -> if the function is declared to return a Pointer.",
+        "If the result is used as an argument, match the parameter type at that position."
+      ],
+      "guard": "Do not add a Return value to a procedure or a result to Class constructor. Decide whether the API returns a value; if not, remove the assignment at all callers.",
+      "example_bad": "// callee: #DECLARE -> $out : Integer\nvar $s : Text\n$s:=Callee()",
+      "example_good": "var $n : Integer\n$n:=Callee()"
+    },
+    "implicit-cast": {
+      "label": "Implicit typing assumption",
+      "symptoms": [
+        "Assumes the value is an alphanumeric expression.",
+        "Assumes the string index is numeric or the array index is Real."
+      ],
+      "steps": [
+        "Declare the value with the type the surrounding operation actually expects.",
+        "If the value arrives as Variant, convert it explicitly once and use the converted local variable.",
+        "For an index, compute a numeric index variable rather than depending on automatic conversion.",
+        "Recompile and confirm the warning is gone; do not suppress it by adding a cast that changes the value."
+      ],
+      "guard": "An implicit cast may be accepted by the interpreter but is unsafe in compiled code. Fix the type at the declaration, not at every use.",
+      "example_bad": "var $index : Variant\n$item:=$items[$index]",
+      "example_good": "var $index : Integer\n$item:=$items[$index]"
+    },
+    "name-collision": {
+      "label": "Name collision between method, variable, form or namespace",
+      "symptoms": [
+        "A method and a variable have the same name.",
+        "Two methods have the same name; a function and a form variable share a name; a namespace is not unique."
+      ],
+      "steps": [
+        "Find all declarations and call sites of the shared name, including components and form objects.",
+        "Rename the variable or the method (not both) and update every reference with a compiler-verified search.",
+        "For two methods with the same name, check whether one is in a component or another namespace; resolve the duplicate at the source rather than choosing a call-time winner.",
+        "After renaming, recompile the whole project and check form method bindings."
+      ],
+      "guard": "Do not rename a public method in a large project just to avoid a local variable name. Rename the local variable, which has the smaller blast radius.",
+      "example_bad": "var $Calculate : Integer   // project method Calculate exists",
+      "example_good": "var $calculated : Integer"
+    },
+    "plugin": {
+      "label": "Plug-in command or plug-in definition problem",
+      "symptoms": [
+        "The plug-in command cannot be found or does not seem to be correctly defined.",
+        "The plug-in itself or its localized resource is missing."
+      ],
+      "steps": [
+        "Check that the plug-in is installed, for the correct platform/architecture and 4D version, before changing source code.",
+        "Confirm the command name and parameter count with 4dlang or the plug-in's own documentation.",
+        "If only one target architecture fails, rebuild the component for that target; do not delete the call.",
+        "If the plug-in is not required, replace the call with a supported 4D command rather than keeping a stale dependency."
+      ],
+      "guard": "Never remove a working plug-in call just because one build cannot resolve it. Fix the build/installation and keep the source contract.",
+      "example_bad": "SomePluginCommand()   // plug-in missing for this architecture",
+      "example_good": "Install/provision the plug-in for that target, then recompile"
+    },
+    "thread-safe": {
+      "label": "Thread-safety restriction",
+      "symptoms": [
+        "An interprocess variable, SQL, plug-in or non-thread-safe command/method is used from a method declared thread-safe."
+      ],
+      "steps": [
+        "Read the method's //%attributes threadSafe flag and the specific offending call.",
+        "Prefer removing the thread-safe declaration if the body genuinely needs interprocess state, UI or SQL.",
+        "If the method must stay thread-safe, remove the shared/interprocess state, use process-local data and choose thread-safe commands only.",
+        "For a non-thread-safe helper, either pass data in and keep the helper non-thread-safe, or reimplement the needed operation with a thread-safe command.",
+        "Recompile and test under concurrent execution, not only a single-threaded check."
+      ],
+      "guard": "Do not flip the threadSafe attribute globally. That changes the execution contract and can introduce data races.",
+      "example_bad": "//%attributes = {\"threadSafe\":true}\n<>cache:=New collection()",
+      "example_good": "//%attributes = {\"threadSafe\":true}\nvar $cache : Collection\n$cache:=New collection()"
+    },
+    "component": {
+      "label": "Component compilation / unicode / duplicate method",
+      "symptoms": [
+        "The component must be compiled; host and component use different unicode modes.",
+        "A method overrides or duplicates another component method."
+      ],
+      "steps": [
+        "Compile the component with the matching 4D version; unicode mode must match the host.",
+        "If two components define the same method, remove one duplicate or rename the method in the component you own.",
+        "Verify the component is staged via the project's dependencies workflow before starting tool4d.",
+        "Recompile the host after changing the component."
+      ],
+      "guard": "Do not delete a conflicting method from a third-party component blindly. If you cannot change the component, resolve the call site or component selection.",
+      "example_bad": "A project and a component both define GetSettings",
+      "example_good": "Keep one implementation and call the intended one explicitly"
+    },
+    "form": {
+      "label": "Form-related compiler diagnostic",
+      "symptoms": [
+        "The form is damaged; form variables/functions conflict; an automatic action button has no name."
+      ],
+      "steps": [
+        "Open the form in 4D and let the editor repair/save it; use the 4dform skill for its JSON structure rather than hand-editing blindly.",
+        "Check the form's object names and the variable types exposed by its objects.",
+        "Rename the conflicting form variable or function and update the form method/object methods.",
+        "For an automatic action button, give the button a stable name and re-run the compiler."
+      ],
+      "guard": "Do not delete a form object merely to clear a compiler message. Preserve bindings and user-visible behaviour.",
+      "example_bad": "Automatic action button without a name",
+      "example_good": "Name the button and keep its action binding"
+    },
+    "method-size": {
+      "label": "Method, local variable or expression is too large/complex",
+      "symptoms": [
+        "32 Kb limit for methods, local/process/interprocess variables, or method size.",
+        "Expression is too complex; method is too complex."
+      ],
+      "steps": [
+        "Split the method into small helpers with #DECLARE contracts; move related branches into called methods.",
+        "For a large expression, assign subexpressions to local variables so the parser sees a shorter expression.",
+        "Reduce the number/size of local variables or move per-process data out of the method.",
+        "Remove dead code and duplicate branches only after confirming they are unreachable.",
+        "Recompile and check that helpers are private/invisible as appropriate."
+      ],
+      "guard": "Do not replace a split with a single huge Collection/Object to bypass the limit; that preserves the complexity and removes type checking.",
+      "example_bad": "A 40 Kb method with one long deeply nested expression",
+      "example_good": "Extract cohesive helpers and intermediate variables"
+    },
+    "internal": {
+      "label": "Internal compiler error or damaged method",
+      "symptoms": [
+        "Internal error #N; the method could not be compiled because it contains an error; the original method is damaged."
+      ],
+      "steps": [
+        "Fix any earlier ordinary syntax/type error first; internal error often follows a parser state that was already broken.",
+        "Re-save/re-tokenize the method in the 4D editor (open the method and retokenize) and recompile.",
+        "Check the exact tool4d/4D build; an obsolete build may report false internal errors on newer syntax.",
+        "If it persists, reduce to a minimal reproduction and compare with another build (use the 4dbugreport skill for a report)."
+      ],
+      "guard": "Do not keep rewriting correct code around an internal error. Capture the message, build and minimal repro first.",
+      "example_bad": "Internal error #36 on a valid line after an earlier malformed block",
+      "example_good": "Fix the earlier block/structure error, then retokenize and recompile"
+    },
+    "object-syntax": {
+      "label": "Object syntax checker diagnostic",
+      "symptoms": [
+        "Unknown class, unknown member/property, unexpected member, duplicate identifier/property, undeclared property, invalid cast or invalid member declaration.",
+        "Keyword or declaration used in the wrong place."
+      ],
+      "steps": [
+        "Determine the receiver's declared type (for example var $x : 4D.File or $entity : cs.Customer); an untyped Object hides member errors, so type the receiver when possible.",
+        "Look up the member and its exact spelling/casing with 4dlang. Do not guess properties from memory.",
+        "For a method/property that does not exist, check whether it belongs to another class or whether the receiver is a different type at runtime.",
+        "Fix the declaration syntax first: #DECLARE parameters, a named return, and no duplicate declarations at a deeper level.",
+        "For an object literal, remove duplicate keys and use a computed key only when the key really varies.",
+        "After the declaration is valid, recompile and address any remaining member errors one at a time."
+      ],
+      "guard": "Do not change the receiver to Object/Variant to suppress member checking. That turns a compile-time error into a runtime failure.",
+      "example_bad": "var $file : 4D.File\n$file.relativPath:=\"x\"   // typo / unknown property",
+      "example_good": "var $file : 4D.File\n$file.relativePath:=\"x\""
+    },
+    "deprecated": {
+      "label": "Deprecated syntax or command",
+      "symptoms": [
+        "A command, typing directive, parameter directive or constant is deprecated."
+      ],
+      "steps": [
+        "Identify the replacement from the deprecation message and 4dlang, then migrate the call as a deliberate code change.",
+        "For typing directives, use var or #DECLARE per the 4dmodernise skill.",
+        "For a deprecated command, replace it with the documented current command and recompile; do not merely change its token suffix.",
+        "If migration changes behaviour, keep a test and compare before/after."
+      ],
+      "guard": "A deprecation warning does not mean the code is wrong today. Do not batch-migrate unrelated calls while fixing one compile error.",
+      "example_bad": "C_TEXT($name)   // deprecated typing directive",
+      "example_good": "var $name : Text"
+    },
+    "protected-method": {
+      "label": "Method is password-protected",
+      "symptoms": [
+        "This method is protected by a password."
+      ],
+      "steps": [
+        "Ask the project owner for the Designer password or use an unprotected copy authorized for the task.",
+        "Once open, make the smallest fix and re-save; do not strip protection as a workaround."
+      ],
+      "guard": "Do not remove the password protection to make the compiler proceed; that is a project-security change.",
+      "example_bad": "",
+      "example_good": ""
+    },
+    "string-length": {
+      "label": "String length or maximum length problem",
+      "symptoms": [
+        "The length of a string cannot exceed 255 characters; changing the maximum length of a string."
+      ],
+      "steps": [
+        "Decide whether the value should be Text (unlimited) or a fixed-length legacy string; use Text when the content can grow.",
+        "If the declared length is wrong, change it once at the declaration and update the data flow that produced the longer value.",
+        "Do not truncate user data merely to satisfy the compiler; check whether the source field or concatenation is producing too much."
+      ],
+      "guard": "Do not silently cut strings with Substring to make the message disappear; that changes stored data.",
+      "example_bad": "A C_STRING(10; ...) variable assigned a longer value",
+      "example_good": "Use a Text variable, or raise the declared fixed length deliberately"
+    },
+    "selector": {
+      "label": "DISTINCT VALUES selector/result type",
+      "symptoms": [
+        "DISTINCT VALUES requires an indexed alphanumeric field.",
+        "The destination array must be String or Text."
+      ],
+      "steps": [
+        "Use an indexed alphanumeric field for DISTINCT VALUES, or replace the call with a query/selection that returns the needed values.",
+        "Declare the destination as an array of String or Text.",
+        "Check that the field's index type still matches the query requirement."
+      ],
+      "guard": "Do not add an index just to satisfy the compiler without checking the data model; indexing is a schema change.",
+      "example_bad": "var $tags : Integer[10]\nDISTINCT VALUES([Items]Tags; $tags)",
+      "example_good": "var $tags : Text[10]\nDISTINCT VALUES([Items]Tags; $tags)"
+    },
+    "invalid-value": {
+      "label": "Value out of range or not representable",
+      "symptoms": [
+        "Bit number in a bitwise operator must be between 0 and 31.",
+        "This Real value does not fit as an Integer."
+      ],
+      "steps": [
+        "Check the value at the source; use the correct operator/type for the required range.",
+        "For a bitwise operation, pass a bit index in 0..31 (or use the documented 64-bit command).",
+        "For a Real-to-Integer conversion, round or truncate explicitly only if that is the intended numeric behaviour.",
+        "If the value is data-driven, guard the range before the conversion."
+      ],
+      "guard": "Do not widen the type blindly or mask the value; validate it first so the program semantics stay correct.",
+      "example_bad": "BitShift(1; -1)",
+      "example_good": "Validate the shift count before BitShift"
+    },
+    "declaration-scope": {
+      "label": "Variable used across method/form scope",
+      "symptoms": [
+        "This variable is used in the method ^0; a form function name collides with a variable."
+      ],
+      "steps": [
+        "Identify the shared variable's owner and every method that reads or writes it.",
+        "If it is method-local, declare it locally; if it must be shared, declare it once as a process/interprocess variable in the approved place.",
+        "Do not declare the same shared variable separately in multiple methods; remove duplicates.",
+        "If a form variable is shadowing a function name, rename one and update bindings."
+      ],
+      "guard": "Do not convert a local variable to interprocess just to avoid declaring it. Shared mutable state is a behavioural change.",
+      "example_bad": "The same shared variable declared in two methods",
+      "example_good": "One declaration in the compiler typing method; methods only use it"
+    },
+    "build-environment": {
+      "label": "Compiler build/environment or packaging error",
+      "symptoms": [
+        "Cannot open/write a file, database damaged, 4D Volume Desktop missing or too old, license/architecture failures.",
+        "Source files are valid but compilation environment or packaging cannot proceed."
+      ],
+      "steps": [
+        "Read the companion remedy message (517/541/603) for the suggested action.",
+        "Check the actual paths and permissions of the project, error file, symbol table and typing file; close files held open by another process.",
+        "Verify the 4D version/build, 64-bit/unicode mode, target architecture and the 4D Volume Desktop version.",
+        "Discard only derived build outputs (error/symbol files) before retrying; keep source and version control intact.",
+        "If the project itself is damaged, compare with the last good commit and verify form/method files individually."
+      ],
+      "guard": "Do not delete project source to clear a build-environment error. Fix the output path, permissions or tool version instead.",
+      "example_bad": "Cannot write into the destination file",
+      "example_good": "Close the file, fix permissions/disk space, and recompile"
+    }
+  }
+}
+
