@@ -14,6 +14,9 @@ Router commit frozen before the held-out run: `9b11a5f`. llama-server build `b12
   2 passed, both with the baseline. No strategy is better on this measure.
   Much of that was missing guidance, not only the models: see
   [Follow-up: guidance for writing a file](#follow-up-guidance-for-writing-a-file).
+- Inside real coding harnesses, with that guidance added, the router passed 34% of runs against 13%
+  for the harness's own skill install, with a smaller first prompt. See
+  [Follow-up: the router inside real coding harnesses](#follow-up-the-router-inside-real-coding-harnesses).
 
 ## Follow-up: guidance for writing a file
 
@@ -46,6 +49,66 @@ bullet of the `4dlang` card.
 
 Known limitation: the cards served by `router/proxy.py` end by naming `read_section`, a tool that a
 client behind the proxy does not have.
+
+## Follow-up: the router inside real coding harnesses
+
+The figures elsewhere in this report use a tool loop written for this evaluation. This test runs
+the same question through harnesses people use: Aider 0.86.2, Cline CLI 3.0.77, OpenCode 1.19.6,
+Pi 1.12.0 and Qwen Code 0.32.0. `eval/harness.py`, the 16 tasks of `eval/fresh_tasks.json`,
+6 models, 960 runs, one seed. Records are in `eval/runs/harness.jsonl`;
+`eval/harness_summary.py` prints the figures below.
+
+- **native**: the whole `4d-skills` set installed in the harness's own skill folder. Aider has no
+  skill support, so its arm is **bare** (no skills at all).
+- **router**: no skills installed. A proxy routes on the task prompt, adds the picked cards to the
+  system message and copies only those skills into the workspace.
+
+Skills are those of commit `ea8d303`, which includes "Writing a method or class file" (PR #256,
+not merged when this ran). Passed means the file compiles and passes the task's checks.
+
+| Harness | native passed | router passed | first prompt tokens | total prompt tokens per task | prompt tokens per pass |
+|---|---|---|---|---|---|
+| Cline | 4/96 | 40/96 | 8,356 → 4,097 | 268,837 → 174,941 | 6,467,658 → 416,952 |
+| OpenCode | 12/96 | 30/96 | 16,515 → 8,335 | 364,680 → 191,700 | 2,683,238 → 598,421 |
+| Pi | 21/96 | 35/96 | 10,754 → 2,531 | 255,623 → 88,904 | 1,082,209 → 272,891 |
+| Qwen Code | 12/96 | 27/96 | 15,552 → 9,911 | 371,350 → 251,660 | 2,726,935 → 861,651 |
+| Total | 49/384 (13%) | 132/384 (34%) | | | |
+| Aider (bare → router) | 0/96 | 21/96 | 797 → 1,802 | 2,148 → 1,862 | none passed → 21,686 |
+
+Token columns are medians, except "per pass", which is all prompt tokens spent divided by passes.
+"Total" counts history again each time it is re-sent. The router's own skill-picking call (median
+1,015 tokens in, 25 out) is not included.
+
+| Model | bare (Aider) | native (4 harnesses) | router (5 harnesses) |
+|---|---|---|---|
+| Qwen4-35B-A3B | 0/16 | 29/64 | 59/80 |
+| Qwen3.6-35B-A3B | 0/16 | 12/64 | 37/80 |
+| Gemma4-26B-A4B | 0/16 | 7/64 | 30/80 |
+| Qwen3-Coder-30B-A3B | 0/16 | 1/64 | 14/80 |
+| LFM2.5-24B-A2B | 0/16 | 0/64 | 7/80 |
+| GPT-OSS-20B | 0/16 | 0/64 | 6/80 |
+
+Skill choice, counting `4dlang` as the skill every task needs (all 16 ask for a `.4dm` method or
+class; this label is a judgment, the task file has none):
+
+| | runs with `4dlang` | share of skills that were `4dlang` | passed with / without it |
+|---|---|---|---|
+| native: skills the model opened | 166/384 (43%) | 166/283 (59%) | 45/166, 4/218 |
+| router: skills selected | 474/480 (99%) | 474/479 (99%) | 153/474, 0/6 |
+
+Read these with the following limits.
+
+- One obvious right skill makes this an easy routing test. The held-out set above measures route
+  accuracy better.
+- The link between opening `4dlang` and passing is not proof of cause: stronger models may also be
+  the ones that open it. "Opened" is detected from tool calls naming a skill or its files.
+- The limit of 20 model requests per run is this test's own. It was hit in 252/384 native and
+  179/480 router runs, so a higher limit could change the pass counts and narrow the gap.
+- The router arm overflowed the 32K context in 17/480 runs (15 of them in OpenCode), against
+  7/384 native. Two native runs hit the 600 s timeout.
+- Harnesses ran with their default prompts and tools. Settings tuned per harness might do better.
+- The router arm is the harness proxy, which differs from `router/proxy.py`: it routes on the task
+  prompt only and tells the model to read a skill file instead of calling `read_section`.
 
 ## Method
 

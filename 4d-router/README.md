@@ -104,5 +104,8 @@ python3 4d-router/eval/score.py 4d-router/eval/runs/holdout.jsonl --set holdout
 python3 4d-router/eval/e2e.py --split holdout --out 4d-router/eval/runs/e2e-holdout.jsonl
 ```
 
+`harness.py` runs the same comparison inside Aider, Cline, OpenCode, Pi and Qwen Code (macOS only).
+The top of the file says how to install them; `harness_summary.py` prints its tables.
+
 `e2e.py` compiles and runs the generated code with `tool4d`. The harness starts its own server, refuses
 to run if the port is already serving, and stops the server afterwards.
