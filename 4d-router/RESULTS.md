@@ -110,6 +110,44 @@ Read these with the following limits.
 - The router arm is the harness proxy, which differs from `router/proxy.py`: it routes on the task
   prompt only and tells the model to read a skill file instead of calling `read_section`.
 
+### What Pi's first request is made of
+
+Sample task `f01` (Celsius to Fahrenheit), counted with each model's own tokenizer by
+`eval/request_parts.py`. Other harnesses have different sizes.
+
+**Without the router** (all skills installed)
+
+| Tokens | Qwen4 | Qwen3.6 | Gemma4 | Coder | LFM2.5 | GPT-OSS |
+|---|---|---|---|---|---|---|
+| Harness instructions and tools | 1,442 | 1,540 | 1,337 | 1,578 | 1,346 | 1,095 |
+| Task prompt | 76 | 76 | 78 | 75 | 77 | 75 |
+| List of all 49 skills | 9,217 | 9,217 | 9,691 | 8,917 | 9,238 | 8,760 |
+| Skill cards | 0 | 0 | 0 | 0 | 0 | 0 |
+| Full skill text | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Total first request** | **10,735** | **10,833** | **11,106** | **10,570** | **10,661** | **9,930** |
+
+**With the router**
+
+| Tokens | Qwen4 | Qwen3.6 | Gemma4 | Coder | LFM2.5 | GPT-OSS |
+|---|---|---|---|---|---|---|
+| Harness instructions and tools | 1,444 | 1,541 | 1,338 | 1,579 | 1,346 | 1,096 |
+| Task prompt | 76 | 76 | 78 | 75 | 77 | 75 |
+| List of all 49 skills | 0 | 0 | 0 | 0 | 0 | 0 |
+| Skill cards (`4dlang`) | 1,006 | 1,006 | 1,051 | 985 | 1,002 | 976 |
+| Full skill text | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Total first request** | **2,526** | **2,623** | **2,467** | **2,639** | **2,425** | **2,147** |
+| Router's separate call (median of recorded runs) | 1,077 | 1,008 | 1,042 | 997 | 3,202 | 1,082 |
+| **Total including that call** | **3,603** | **3,631** | **3,509** | **3,636** | **5,627** | **3,229** |
+| **Saved against no router** | **7,132** | **7,202** | **7,597** | **6,934** | **5,034** | **6,701** |
+
+- "Full skill text" is zero because nothing has been opened yet. If the model then opens
+  `4dlang/SKILL.md`, that adds about 4,500 to 4,700 tokens in either setup, re-sent with every later
+  request.
+- Without the router the skill list is 84% to 88% of the first request.
+- LFM2.5's router call costs about three times the others'.
+- The list includes each skill's file path, so its size moves slightly with the folder's name.
+  Totals here are within 2% of the recorded runs.
+
 ## Follow-up: context length and memory
 
 Every evaluation here used a 32K context. `eval/context_memory.py` checked whether that fits an
