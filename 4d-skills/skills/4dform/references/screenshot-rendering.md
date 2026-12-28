@@ -70,7 +70,7 @@ evidence for a demo or polish change about those properties. Project `:xliff:` I
 resolve with `--language ja` (from `Resources/ja.lproj`), a quick check for
 literals left in a form.
 
-### SVG under tool4d 21.2 LTS
+### SVG under tool4d
 
 tool4d 21.2 LTS (100695) draws **no SVG** in `FORM SCREENSHOT`: a static
 `picture` object and a button `icon` pointing at an `.svg` both render
@@ -78,7 +78,21 @@ blank -- no "Picture not found", just nothing -- and
 `CONVERT PICTURE($svg; ".png")` writes a **0-byte** PNG without raising an
 error. Ship icons that must be verified headlessly as PNG (with an `@2x`
 variant) rather than SVG on 21.2 projects, or verify them in a GUI capture.
-This is a version-specific runtime observation, not a 4D specification;
+
+tool4d 21.3 LTS (100719, macOS) still does not rasterise SVG built in code,
+by either route, with no error raised:
+
+| Route (same valid 200x100 SVG) | tool4d: size / dimensions / PNG | `4D --headless` |
+|---|---|---|
+| `BLOB TO PICTURE(blob; pic; ".svg")` | 168 / 0x0 / 0 bytes | 168 / 200x100 / 701 bytes |
+| `DOM Parse XML variable` + `SVG EXPORT TO PICTURE` | 16 / 0x0 / 0 bytes | 185 / 200x100 / 701 bytes |
+
+`Picture size` is therefore **not** proof that anything was drawn: assert the
+width from `PICTURE PROPERTIES`, or the size of the converted PNG. Code that
+prints or exports SVG (charts in a `Print form` PDF, for instance) produces
+blank areas under tool4d; run it with full 4D, `--headless` included.
+
+These are version-specific runtime observations, not a 4D specification;
 verify SVG behavior in the target runtime.
 
 ## Deterministic Output

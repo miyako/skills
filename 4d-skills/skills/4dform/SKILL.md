@@ -274,7 +274,9 @@ anyway because nothing fails at write time. `form_audit.py` reads the form
 JSON only (stdlib; exit `1` on a finding, `2` for invalid input) and reports:
 
 * single-line inputs without an explicit `"multiline": "no"` (the
-  `"automatic"` default accepts Return and wraps -- `objects/input.md`);
+  `"automatic"` default accepts Return and wraps -- `objects/input.md`), and
+  wrapping inputs (`"wordwrap": "normal"`) that were also given
+  `"multiline": "no"`, which cuts the text to one line;
 * inputs with no `"fill"` sitting on a filled rectangle (an input with no
   fill paints white: white-on-white on a dark banner --
   `property-reference.md`, "Background Color");

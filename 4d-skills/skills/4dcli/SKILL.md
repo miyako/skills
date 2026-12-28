@@ -527,6 +527,12 @@ failure and easy to mistake for "the tests failed".
 
 Consequences for a test harness:
 
+* **`QUIT 4D(n)` does not set the process exit status.** The parameter is a
+  delay in seconds that only 4D Server honours
+  ([QUIT 4D](https://developer.4d.com/docs/commands/quit-4d)). Under tool4d
+  21.3 LTS, `QUIT 4D(2)` exits `0`, so `set -e` or `$?` cannot carry a test
+  result out of 4D: gate on the report. Delete the previous report before
+  each run, or a run that dies early leaves the old passing one in place.
 * Check the expected exit status **and** a final completion marker or report.
   Print `PASS`/`FAIL` lines and/or write a report file the wrapper parses;
   verify every required case, not just the presence of a `PASS` substring.
