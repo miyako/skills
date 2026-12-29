@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE / "router"))
 import canon
 
 CARD_CHARS = 2400
+SECTION_CHARS, CODE_SECTION_CHARS = 1300, 2700  # rows per included section; "+code" sections carry the syntax itself
 RULE = re.compile(r"\b(never|do not|don't|must|always)\b", re.I)
 
 
@@ -54,7 +55,7 @@ def table_rows(sec_list, limit):
             continue
         for line in s["text"].splitlines():
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if not line.startswith("|") or len(cells) < 2 or set(cells[0]) <= set("-: ") or cells[0].lower() in ("task", "need"):
+            if not line.startswith("|") or len(cells) < 2 or set(cells[0]) <= set("-: ") or cells[0].lower() in ("task", "need", "task involves"):
                 continue
             row = "- " + re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", f"{cells[0]} -> {cells[1]}")
             if used + len(row) > limit:
@@ -73,7 +74,8 @@ def essentials(skill, specs, limit):
     out, used = [], 0
     for spec in specs:
         optional = spec.startswith("?")  # a section that may not exist on this branch yet
-        doc, _, sid = spec.lstrip("?").partition("#")
+        with_code = spec.endswith("+code")  # also copy the section's 4d examples, outside the row budget
+        doc, _, sid = spec.lstrip("?").removesuffix("+code").partition("#")
         sec = next((s for s in canon.sections(skill["docs"].get(doc, "")) if s["id"] == sid), None)
         if not sec:
             if optional:
@@ -92,24 +94,27 @@ def essentials(skill, specs, limit):
                 continue
             row = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", row)
             if used + len(row) > limit:
-                return out
+                break
             out.append(row)
             used += len(row)
+        if with_code:
+            out += re.findall(r"^```4d\n.*?^```", sec["text"], re.S | re.M)
     return out
 
 
-def card(name, skill, include=()):
+def card(name, skill, include=(), prose_rules=True):
     body = skill["docs"]["SKILL.md"]
     secs = canon.sections(body)
     parts = [f"## {name}", first_sentences(skill["description"], 420)]
     # Each included section has its own budget, so adding one cannot push another off the card.
-    groups = [essentials(skill, [spec], 1300) for spec in include]
+    groups = [essentials(skill, [spec], CODE_SECTION_CHARS if spec.endswith("+code") else SECTION_CHARS) for spec in include]
     groups = [g for g in groups if g]
     e = [row for g in groups for row in g]
-    extra = sum(len(row) + 1 for g in groups[1:] for row in g)
+    size = [sum(len(row) + 1 for row in g) for g in groups] or [0]
+    extra = max(0, size[0] - SECTION_CHARS) + sum(size[1:])
     if e:
         parts += ["Essential facts (extracted):", *e]
-    r = [x for x in rules(body, 900) if x not in e]
+    r = [x for x in rules(body, 900) if x not in e] if prose_rules else []
     if r:
         parts += ["Rules (extracted):", *r]
     t = table_rows(secs, 600)
@@ -138,16 +143,17 @@ def git(*a, cwd):
 def build(root, out):
     skills = canon.load(root)
     rules_cfg = json.loads((HERE / "rules.json").read_text())
+    no_rules = rules_cfg.get("omit_rules", ())  # skills whose own prose rules are not about writing code
     (out / "cards").mkdir(parents=True, exist_ok=True)
     for old in (out / "cards").glob("*.md"):
         old.unlink()
     index, sources, missing = {}, {}, []
     for name, sk in skills.items():
         try:
-            text = card(name, sk, rules_cfg.get("include", {}).get(name, ()))
+            text = card(name, sk, rules_cfg.get("include", {}).get(name, ()), name not in no_rules)
         except MissingInclude as err:
             missing.append(f"{name}: {err}")
-            text = card(name, sk)
+            text = card(name, sk, prose_rules=name not in no_rules)
         (out / "cards" / f"{name}.md").write_text(text, encoding="utf-8")
         hint = rules_cfg["hints"].get(name) or first_sentences(sk["description"], 110)
         index[name] = {

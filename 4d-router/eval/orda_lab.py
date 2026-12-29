@@ -121,7 +121,9 @@ def run(build,probes,classes=None,methods=None,auto=False,files=None,compiled=Fa
         note=(r.stdout+r.stderr)[-1500:]
     except subprocess.TimeoutExpired: note="TIMEOUT"
     f=root/"out.json"
-    res=json.loads(f.read_text()) if f.exists() else {}
+    text=f.read_text() if f.exists() else "{}"
+    try: res=json.loads(text)
+    except ValueError: res={"unparsable":text}  # e.g. a function reference, which JSON Stringify writes as <<Native Function: ... >>
     logs={p.name:p.read_text(errors="replace")[:1500] for p in root.glob("Logs/Roles*")}
     shutil.rmtree(tmp,ignore_errors=True) if not keep else None
     return res,note,logs,str(root)

@@ -426,3 +426,41 @@ on basic 4D syntax before its ORDA part matters: `End function`, `self` for
 `This`, `<>` for `#`, `Employee` for `cs.EmployeeEntity`. The new card also did
 not stop some invented members, such as `$sel.plan()` and `intersect()`.
 Reference answers pass all twelve tasks. Data: `eval/runs/orda-ab.jsonl`.
+
+## 4dlang syntax card, before and after
+
+Counting the mistakes in the 144 answers of the ORDA test above showed what the
+`4dlang` card left out. Its section "Writing a method or class file" was
+rewritten around those mistakes, and the card now carries that whole section
+with its two examples, in place of notes about the lookup tools. The card grew
+from 3,690 to 5,149 characters, about 530 tokens more per request.
+
+Tasks were fixed before the text they test was changed, and graded by running
+the answer (`eval/syntax_tasks.py`, `eval/syntax_ab.py`). Two seeds, one
+answer each, no compile-and-retry loop.
+
+| Model | Round 1, old | Round 1, new | Round 2, old | Round 2, new |
+|---|---|---|---|---|
+| Qwen4-35B | 18/28 | 18/28 | 10/20 | 14/20 |
+| Qwen3.6-35B | 6/28 | 11/28 | 4/20 | 4/20 |
+| Gemma4-26B | 5/28 | 13/28 | 0/20 | 7/20 |
+| Qwen3-Coder-30B | 4/28 | 13/28 | 2/20 | 8/20 |
+| GPT-OSS-20B | 2/28 | 6/28 | 1/20 | 6/20 |
+| LFM2.5-24B | 0/28 | 0/28 | not run | not run |
+| **Total** | **35/168** | **61/168** | **17/100** | **39/100** |
+
+Round 1 used a first version of the text. Its failures led to further rules
+(`+=1`, `Function get`, null tests, dynamic properties, text commands), so
+round 2 tests the final text on ten new tasks. Paired by model, seed and task,
+round 2 gained 27 answers and lost 5; resampling the ten tasks puts the gain
+between 6 and 42.
+
+- Most answers are still wrong, usually with a syntax error.
+- Methods improved most (6 to 23 of 50 in round 2), then classes (1 to 5 of
+  20). ORDA tasks did not clearly change (10 to 11 of 30).
+- Round 1 made one ORDA task worse (7 to 2 of 12), mainly through `$n++`. With
+  the rule added, a similar task went from 7 to 6 of 10 in round 2.
+- LFM2.5 ran out of its 3,000 answer tokens without code in nearly every
+  round 1 run with either card, so it was left out of round 2.
+
+Data: `eval/runs/syntax-ab.jsonl`, `eval/runs/syntax-ab-fresh.jsonl`.

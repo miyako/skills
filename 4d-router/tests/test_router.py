@@ -36,7 +36,9 @@ class Generated(unittest.TestCase):
         manifest = json.loads((self.dist / "manifest.json").read_text())
         include = json.loads((ROOT / "rules.json").read_text()).get("include", {})
         for card in (self.dist / "cards").glob("*.md"):
-            extra = 1300 * max(0, len(include.get(card.stem, ())) - 1)   # each further section has its own budget
+            specs = include.get(card.stem, ())
+            extra = 1300 * max(0, len(specs) - 1)   # each further section has its own budget
+            extra += 2300 * sum(s.endswith("+code") for s in specs)   # more rows, plus the examples
             self.assertLessEqual(len(card.read_text()), generate.CARD_CHARS + extra + 2, card.name)
             self.assertEqual(manifest["outputs"][f"cards/{card.name}"], generate.sha(card.read_bytes()))
         self.assertIn("skills/4dform/SKILL.md", manifest["sources"])
@@ -46,6 +48,15 @@ class Generated(unittest.TestCase):
         self.assertIn("- `QUERY SELECTION`:", card)
         self.assertNotIn("- Classic: ORDA", card)
         self.assertNotIn("- Need: Write", card)
+
+    def test_language_card_carries_whole_syntax_section(self):
+        card = (self.dist / "cards/4dlang.md").read_text()
+        section = (SKILLS / "skills/4dlang/SKILL.md").read_text().split("## Writing a method or class file")[1].split("\n## ")[0]
+        for line in section.splitlines():
+            if line.startswith("* "):
+                self.assertIn(line[2:], card)
+        self.assertEqual(section.count("```4d\n"), card.count("```4d\n"))
+        self.assertNotIn("Rules (extracted)", card)
 
     def test_pagination_is_lossless(self):
         text = self.lib.skills["4dlang"]["docs"]["references/pitfalls.md"]
