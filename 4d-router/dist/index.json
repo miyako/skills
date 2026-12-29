@@ -6928,7 +6928,7 @@
   "hint": "import from Microsoft Access .mdb / .accdb files"
  },
  "4dlang": {
-  "card_chars": 3668,
+  "card_chars": 3686,
   "docs": {
    "SKILL.md": [
     {
@@ -7071,7 +7071,7 @@
      "title": "4D Language Pitfalls"
     },
     {
-     "chars": 5158,
+     "chars": 5188,
      "id": "operators",
      "title": "Operators"
     },

@@ -19,7 +19,7 @@
   "cards/4dform.md": "bf0c81e6a122685662fa4d89c516b683fcd1ff679354f2846713b3ab9ed50d22",
   "cards/4dixf.md": "70b7c60fce76d4a650d29d99df34ddece3e9f8fcd3eb4e88c20feaa17e2380da",
   "cards/4djetdb.md": "14189efcf6644f67099a026440873b121ef3cd6d5d4e976233e46b49c5a1b51d",
-  "cards/4dlang.md": "52d76e0cc79927ed127cb13fc64a6454432def85c9216befd63cb40f86b4156b",
+  "cards/4dlang.md": "a168859dfb684f78d761cdeba8f4d949d8b8305a08355074a8c910c0c88f01f6",
   "cards/4dlocalise.md": "928bf113273dca05333ea7e45a7abb9a547cf9eba2997bd7298b02f2b5078fdb",
   "cards/4dlsp.md": "e600daeaf6124e639fee33b16c60f698e0a35cf8e2fef2127110d39cc0c753cf",
   "cards/4dmandatory.md": "6a2c20b2e8bd14e40aeec67ab56b040a5986d1e37385543bc8e1a13bea8211ef",
@@ -53,11 +53,11 @@
   "cards/technote-localise-screenshots.md": "2a358d62fbfbfc577e4a386dbe2ae2fa850db89984cf8a9e9eebea5c0faca1f8",
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
-  "index.json": "7d78fac9b3dd67298bdfbb0a0c243b9363a960b37bae5356a67e4d83a2dce169"
+  "index.json": "b53721230b155a68f9bf69af419857a7ecf659794a8f2a1c40d512389aa2add4"
  },
  "profile": "small-model-32k",
  "rules_sha256": "2e9c4c6704300f979afe0d99d46ccecbee188a165fcaa20a4c77839268aa2999",
- "source_commit": "c646da6baf52f7d81504267595a044b05888a8e0",
+ "source_commit": "edda60f2ab336b038d7709983772df01b0a62de9",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
@@ -146,7 +146,7 @@
   "skills/4djetdb/references/access-to-4d.md": "9c955be508830309169d45f2b3b4eb00baff89946d581a6df6d287da056c9dfb",
   "skills/4dlang/SKILL.md": "496c7d7a341f79614f19155d63593c32d6e3732ced29ca67b62e3d282fa3aacd",
   "skills/4dlang/references/lookup-result-details.md": "b8f9fc21cafe178be0bce438990d8c7d7cada86bc18920d8eb4152247805ed68",
-  "skills/4dlang/references/pitfalls.md": "c9f7a59557424195681bd0190d7a0a87507cea38837cb4b2acf1213fba5ed7fb",
+  "skills/4dlang/references/pitfalls.md": "862afb79188a539dc83f2c2697e44988d217cd577edd72b147c0113042f0a37f",
   "skills/4dlocalise/SKILL.md": "98da735302ef6ab0489497b2984bcacc3f1861fcd25807246b20c45913eb2314",
   "skills/4dlocalise/references/data-text-migration.md": "7ea6af41ced65a54c436ab25c7ef660f0d340a8156bbed2aab241c93d98d9511",
   "skills/4dlocalise/references/japanese.md": "7430f405359f70f01c0399b6f864e44c2161a8a7029ec20cc78082098a9e8ea7",
