@@ -61,7 +61,10 @@ rm -f "$TMP_FILE"
 
 For example, the asset variables for `boon` are `TOOL=boon` and
 `DEST_DIR=tools/4dform`; the destination for `tool4d-lsp-stdio` is
-`DEST_DIR=tools/4dlsp`, and for `4d-language-classic` or
+`DEST_DIR=tools/4dlsp` (its assets are published by
+`miyako/tool4d-lsp-stdio`, not the skills release -- see
+[tool4d-lsp-stdio provisioning](tool-provisioning.md#tool4d-lsp-stdio)),
+and for `4d-language-classic` or
 `4d-language-oop` it is
 `DEST_DIR=tools/4dlang`. `4d-catalog-diagram` shares `4dcatalog`'s
 directory with `xmllint`, so it uses `DEST_DIR=tools/4dcatalog` as
@@ -100,7 +103,8 @@ Remove-Item $tmp
 ```
 
 As above, set `$destDir = "tools/4dform"` for `boon`,
-`$destDir = "tools/4dlsp"` for `tool4d-lsp-stdio`,
+`$destDir = "tools/4dlsp"` for `tool4d-lsp-stdio` (published by
+`miyako/tool4d-lsp-stdio`, not the skills release),
 `$destDir = "tools/4dcatalog"` for `4d-catalog-diagram`,
 `$destDir = "tools/4dlang"` for `4d-language-classic`/`4d-language-oop`,
 or `$destDir = "tools/4dfmp12"` for `fmp2json`/`fmp2sqlite`,

@@ -221,3 +221,48 @@ release. Do not silently use it as a substitute for a signed distribution.
 The upstream project currently describes the CLI as experimental and warns
 against production use. Follow [4dcomponents](../../4dcomponents/SKILL.md)
 for staging, platform limits, and verification.
+
+## tool4d-lsp-stdio
+
+This tool is published separately from the skills releases by
+[`miyako/tool4d-lsp-stdio`](https://github.com/miyako/tool4d-lsp-stdio).
+First reuse a compatible `tools/4dlsp/tool4d-lsp-stdio` (or `.exe`) if it
+runs. Otherwise inspect the latest release with
+`gh release view -R miyako/tool4d-lsp-stdio`, select its exact tag,
+and download `SHA256SUMS` plus exactly one archive into a new temporary
+directory:
+
+```sh
+gh release download -R miyako/tool4d-lsp-stdio <tag> \
+  -p SHA256SUMS -p <archive> -D <temp-dir>
+```
+
+The release assets are:
+
+| Platform | Archive | Binary inside |
+|---|---|---|
+| macOS arm64 or x64 | `tool4d-lsp-stdio-macos-arm64.tar.xz` or `tool4d-lsp-stdio-macos-x64.tar.xz` | `tool4d-lsp-stdio` (Developer ID signed and notarized) |
+| Linux arm64 or x64 | `tool4d-lsp-stdio-linux-arm64.tar.xz` or `tool4d-lsp-stdio-linux-x64.tar.xz` | `tool4d-lsp-stdio` (unsigned) |
+| Windows arm64 or x64 | `tool4d-lsp-stdio-windows-arm64.tar.xz` or `tool4d-lsp-stdio-windows-x64.tar.xz` | `tool4d-lsp-stdio.exe` (Authenticode signed) |
+
+Verify the archive against the matching line in `SHA256SUMS` **before**
+extracting (for example `shasum -a 256 <archive>` on macOS, `sha256sum
+<archive>` on Linux, or `Get-FileHash <archive> -Algorithm SHA256` on
+Windows). Compare the complete digest and exact filename, not just a
+prefix. Extract only the executable into `tools/4dlsp/`, preserve
+executable permissions on Unix, and verify `--version` and `--help`
+before use. On macOS do not strip, alter, or bypass the signature; on
+Windows do not replace the signed executable with a local build. Do not
+use the arm64 Windows archive on x64 Windows or the x64 archive on ARM64
+Windows. Do not build the bridge automatically; if no suitable release
+asset exists, report the missing asset and stop.
+
+If there is no suitable release asset, follow the normal failure policy:
+report the missing asset and stop; never build automatically. If the user
+explicitly requests or approves a source build, clone
+`miyako/tool4d-lsp-stdio` to a temporary directory, check out a specific
+reviewed commit, and run `cargo build --release --locked` there. Copy the
+resulting `target/release/tool4d-lsp-stdio` (or `.exe`) to the ignored
+destination and verify it as above. A local macOS build is not the
+notarized upstream release. Do not silently use it as a substitute for a
+signed distribution.
