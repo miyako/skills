@@ -62,7 +62,6 @@ class KeyTests(unittest.TestCase):
             ("vendor/dbf2json", {"dbf2json"}),
             ("vendor/libxml2", {"xml"}),
             ("vendor/yajl", {"fmptools"}),
-            ("vendor/language-4dm-nova", {"tool4d-lsp-stdio"}),
         ):
             with self.subTest(source=source):
                 with patch.object(reuse, "git_object", side_effect=lambda root, path:

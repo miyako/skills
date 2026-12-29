@@ -39,6 +39,10 @@ not the skills release.
 [`miyako/4d-compile-errors-cli`](https://github.com/miyako/4d-compile-errors-cli/releases),
 not the skills release.
 
+`tool4d-lsp-stdio` is also an exception: obtain its release assets from
+[`miyako/tool4d-lsp-stdio`](https://github.com/miyako/tool4d-lsp-stdio/releases),
+not the skills release.
+
 `4dref` is an optional shared reference and query tool from
 [`miyako/4dref`](https://github.com/miyako/4dref/releases/tag/v1.1.0),
 not the skills release. Its pinned installer, platform scope and evidence
@@ -54,7 +58,6 @@ Currently the release provides platform-specific builds of:
 
 * `xmllint`
 * `boon` (JSON Schema validator)
-* `tool4d-lsp-stdio` (4D LSP bridge for code validation)
 * `4d-language-classic` (natural-language lookup service for 4D classic-language commands)
 * `4d-language-oop` (natural-language lookup service for the 4D object (OOP) language class reference)
 * `4d-catalog-diagram` (renders a 4D catalog as an interactive HTML diagram, SVG, or PNG)
@@ -354,6 +357,10 @@ Follow [4dcompile-errors provisioning](references/tool-provisioning.md#4dcompile
 
 Follow [dependencies-cli provisioning](references/tool-provisioning.md#dependencies-cli) for its separately published assets and experimental-use constraints.
 
+### tool4d-lsp-stdio provisioning
+
+Follow [tool4d-lsp-stdio provisioning](references/tool-provisioning.md#tool4d-lsp-stdio) for its separately published assets and verification.
+
 ### macOS and Linux
 
 The [historical Unix recipe](references/historical-recipes.md#macos-and-linux) illustrates asset naming only and must not be executed as written.
@@ -471,7 +478,8 @@ report the tool as installed.
 
 Download assets only from the selected skills release, including
 `fourdform`, or from the documented separate releases for
-`dependencies-cli`, `4dcompile-errors`, `4dref` and `fixerupper`. The
+`dependencies-cli`, `4dcompile-errors`, `4dref`, `fixerupper` and
+`tool4d-lsp-stdio`. The
 `fourdform` upstream source repository is not an alternative download
 source for this procedure.
 

@@ -23,7 +23,6 @@ SOURCES = {
     "boon": ["vendor/boon"],
     "4d-language-classic": ["vendor/4d-language-classic"],
     "4d-language-oop": ["vendor/4d-language-oop"],
-    "tool4d-lsp-stdio": ["vendor/language-4dm-nova"],
     "catalog-diagram": ["vendor/4d-catalog-diagram"],
     "fourdform": ["vendor/4d-form"],
     "fmptools": ["vendor/fmptools", "vendor/yajl"],

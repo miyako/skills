@@ -25,8 +25,6 @@ ARCHIVE_EXES = {
     "4d-language-classic-windows-arm64.tar.xz": ("4d-language-classic.exe",),
     "4d-language-oop-windows-x64.tar.xz": ("4d-language-oop.exe",),
     "4d-language-oop-windows-arm64.tar.xz": ("4d-language-oop.exe",),
-    "tool4d-lsp-stdio-windows-x64.tar.xz": ("tool4d-lsp-stdio.exe",),
-    "tool4d-lsp-stdio-windows-arm64.tar.xz": ("tool4d-lsp-stdio.exe",),
     "4d-catalog-diagram-windows-x64.tar.xz": ("4d-catalog-diagram.exe",),
     "4d-catalog-diagram-windows-arm64.tar.xz": ("4d-catalog-diagram.exe",),
     "fourdform-windows-x64.zip": ("fourdform.exe",),
