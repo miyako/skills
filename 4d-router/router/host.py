@@ -101,6 +101,8 @@ class Host:
             # Classifier picks, plus skills that an open or named file's suffix identifies outright.
             by_file = [s for s in det["skills"] if any(w.startswith("file ") for w in det["why"][s])]
             picked = list(dict.fromkeys(picked + by_file))[:3]
+        picked = self.router.pair(picked, task, files)  # code-writing skills bring the language card along
+        if strategy == "routed":
             # Nothing selected: no guidance and no tools, so an unrelated request costs almost nothing.
             tools = [fn("read_section", "Read one section of a selected skill (bounded; paginated).",
                         {"skill": {"type": "string", "enum": picked}, "section": S, "page": I},

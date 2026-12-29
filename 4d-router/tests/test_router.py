@@ -126,6 +126,21 @@ class Routing(unittest.TestCase):
         got = self.pick("Add a field to catalog.4DCatalog and show it in the list box of Orders.4DForm")
         self.assertTrue({"4dcatalog", "4dform"} <= set(got), got)
 
+    def test_language_card_accompanies_code_writing_skills(self):
+        pair = self.router.pair
+        self.assertEqual(["4dorda", "4dlang"], pair(["4dorda"], "find open invoices"))
+        self.assertEqual(["4dform", "4dlang"], pair(["4dform"], "write the form method"))
+        self.assertEqual(["4dform", "4dlang"], pair(["4dform"], "fill the list", ["Forms/A/method.4dm"]))
+        self.assertEqual(["4dform"], pair(["4dform"], "align the buttons", ["Forms/A/form.4DForm"]))
+        self.assertEqual(["4dmethods"], pair(["4dmethods"], "hide it", ["Methods/a.4dm"]))
+        self.assertEqual([], pair([], "write a method"))
+        self.assertEqual(["4dlang", "4dorda"], pair(["4dlang", "4dorda"], "x"))
+        self.assertEqual(4, len(pair(["4dform", "4dorda", "4dcss"], "x")))   # never displaces a topic
+
+    def test_paired_skills_exist(self):
+        c = self.router.companion
+        self.assertLessEqual({c["skill"], *c["always"], *c["if_code"]}, set(self.router.rules))
+
     def test_generic_words_need_4d_context(self):
         self.assertEqual([], self.pick("Help me fill in the tax form and its fields"))
 

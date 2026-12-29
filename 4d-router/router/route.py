@@ -16,6 +16,21 @@ class Router:
                 "weak": [re.compile(p, re.I) for p in r.get("weak", [])]}
             for n, r in cfg["skills"].items()
         }
+        self.companion = cfg.get("companion") or {"skill": None, "always": [], "if_code": [], "code": []}
+        self.code = [re.compile(p, re.I) for p in self.companion["code"]]
+
+    def pair(self, picked, task, files=()):
+        """Selected skills plus the language card when they mean writing 4D code. Never selects anything on its own.
+
+        The companion may be a fourth skill: it supports the topics chosen and must not displace one."""
+        c = self.companion
+        if not picked or not c["skill"] or c["skill"] in picked:
+            return picked
+        text = " ".join([task, *files])
+        if any(s in c["always"] for s in picked) or (
+                any(s in c["if_code"] for s in picked) and any(p.search(text) for p in self.code)):
+            return picked + [c["skill"]]
+        return picked
 
     def route(self, task, files=()):
         """{'skills': [...], 'confident': bool, 'context4d': bool, 'why': {skill: [signals]}}"""
