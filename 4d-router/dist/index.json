@@ -311,7 +311,7 @@
      "title": "Field Attributes"
     },
     {
-     "chars": 785,
+     "chars": 937,
      "id": "primary-keys",
      "title": "Primary Keys"
     },
@@ -7923,7 +7923,7 @@
      "title": "Scope"
     },
     {
-     "chars": 531,
+     "chars": 650,
      "id": "not-in-this-skill",
      "title": "Not in this skill"
     },
@@ -8161,7 +8161,7 @@
   "hint": "replace C_LONGINT etc. and _o_ commands with modern syntax"
  },
  "4dorda": {
-  "card_chars": 1617,
+  "card_chars": 3897,
   "docs": {
    "SKILL.md": [
     {
@@ -8170,7 +8170,7 @@
      "title": "4D ORDA"
     },
     {
-     "chars": 413,
+     "chars": 554,
      "id": "scope",
      "title": "Scope"
     },
@@ -8180,12 +8180,17 @@
      "title": "Not in this skill"
     },
     {
-     "chars": 770,
+     "chars": 929,
+     "id": "essentials",
+     "title": "Essentials"
+    },
+    {
+     "chars": 1098,
      "id": "route-table",
      "title": "Route Table"
     },
     {
-     "chars": 4195,
+     "chars": 4278,
      "id": "basics",
      "title": "Basics"
     },
@@ -8210,12 +8215,12 @@
      "title": "Bulk Import -- `fromCollection()`"
     },
     {
-     "chars": 1468,
+     "chars": 1808,
      "id": "entity-classes-and-computed-attributes",
      "title": "Entity Classes and Computed Attributes"
     },
     {
-     "chars": 539,
+     "chars": 578,
      "id": "checklist",
      "title": "Checklist"
     }
@@ -8225,6 +8230,147 @@
      "chars": 2798,
      "id": "orda-bulk-import",
      "title": "ORDA bulk import"
+    }
+   ],
+   "references/classic-to-orda.md": [
+    {
+     "chars": 434,
+     "id": "from-classic-query-to-orda",
+     "title": "From Classic QUERY to ORDA"
+    },
+    {
+     "chars": 814,
+     "id": "equivalents",
+     "title": "Equivalents"
+    },
+    {
+     "chars": 1329,
+     "id": "more-equivalents",
+     "title": "More Equivalents"
+    },
+    {
+     "chars": 1204,
+     "id": "multi-line-query-to-one-string",
+     "title": "Multi-line QUERY to One String"
+    },
+    {
+     "chars": 2316,
+     "id": "relation-names-and-joins",
+     "title": "Relation Names and Joins"
+    },
+    {
+     "chars": 1586,
+     "id": "tables-missing-from-ds",
+     "title": "Tables Missing from ds"
+    },
+    {
+     "chars": 1491,
+     "id": "differences-that-bite",
+     "title": "Differences That Bite"
+    },
+    {
+     "chars": 984,
+     "id": "moving-step-by-step",
+     "title": "Moving Step by Step"
+    }
+   ],
+   "references/client-server-and-debugging.md": [
+    {
+     "chars": 367,
+     "id": "client-server-performance-debugging-parameters",
+     "title": "Client/Server, Performance, Debugging, Parameters"
+    },
+    {
+     "chars": 449,
+     "id": "which-tool-for-which-symptom",
+     "title": "Which Tool for Which Symptom"
+    },
+    {
+     "chars": 925,
+     "id": "inspecting-a-query",
+     "title": "Inspecting a Query"
+    },
+    {
+     "chars": 847,
+     "id": "small-evaluation-helpers",
+     "title": "Small Evaluation Helpers"
+    },
+    {
+     "chars": 674,
+     "id": "seeing-the-requests",
+     "title": "Seeing the Requests"
+    },
+    {
+     "chars": 1244,
+     "id": "optimization-contexts",
+     "title": "Optimization Contexts"
+    },
+    {
+     "chars": 780,
+     "id": "fewer-requests",
+     "title": "Fewer Requests"
+    },
+    {
+     "chars": 637,
+     "id": "cache-and-freshness",
+     "title": "Cache and Freshness"
+    },
+    {
+     "chars": 621,
+     "id": "selections-between-processes",
+     "title": "Selections Between Processes"
+    },
+    {
+     "chars": 1239,
+     "id": "parameters-you-can-change",
+     "title": "Parameters You Can Change"
+    },
+    {
+     "chars": 466,
+     "id": "remote-datastores",
+     "title": "Remote Datastores"
+    },
+    {
+     "chars": 786,
+     "id": "incremental-synchronisation",
+     "title": "Incremental Synchronisation"
+    }
+   ],
+   "references/data-model-classes.md": [
+    {
+     "chars": 385,
+     "id": "data-model-classes-events-access-rules",
+     "title": "Data Model Classes, Events, Access Rules"
+    },
+    {
+     "chars": 1306,
+     "id": "where-the-code-goes",
+     "title": "Where the Code Goes"
+    },
+    {
+     "chars": 1713,
+     "id": "entity-class-attributes-and-constructor",
+     "title": "Entity Class: Attributes and Constructor"
+    },
+    {
+     "chars": 2317,
+     "id": "events",
+     "title": "Events"
+    },
+    {
+     "chars": 1010,
+     "id": "filtering-rows-per-user",
+     "title": "Filtering Rows per User"
+    },
+    {
+     "chars": 2547,
+     "id": "roles-and-privileges",
+     "title": "Roles and Privileges"
+    },
+    {
+     "chars": 859,
+     "id": "sharing-logic-singletons",
+     "title": "Sharing Logic: Singletons"
     }
    ],
    "references/queries.md": [
@@ -8280,7 +8426,7 @@
     }
    ]
   },
-  "hint": "reading or changing records and data: ds, dataclasses, entity selections, query, sort, aggregate, save, locking, data-model classes"
+  "hint": "reading or changing records and data: ds, dataclasses, entity selections, query, sort, aggregate, save, locking; converting classic QUERY/RELATE to ORDA; data-model classes, events, roles and privileges; slow or client/server data access"
  },
  "4dparadox": {
   "card_chars": 1280,
@@ -8618,7 +8764,7 @@
      "title": "menus.json"
     },
     {
-     "chars": 589,
+     "chars": 755,
      "id": "roles-json",
      "title": "roles.json"
     },

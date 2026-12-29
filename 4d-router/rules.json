@@ -1,6 +1,7 @@
 {
  "comment": "Routing configuration (not knowledge). 'hints' are one-line index entries; 'skills' are deterministic signals: ext (file suffix), strong (score 3), weak (score 1, only in a 4D context).",
- "include": {"4dlang": ["?SKILL.md#writing-a-method-or-class-file", "references/pitfalls.md#operators"]},
+ "include": {"4dlang": ["?SKILL.md#writing-a-method-or-class-file", "references/pitfalls.md#operators"],
+              "4dorda": ["SKILL.md#essentials", "references/classic-to-orda.md#equivalents", "references/data-model-classes.md#where-the-code-goes"]},
  "hints": {
   "4daikit": "4D AI Kit: chat, vision, streaming callbacks",
   "4dbugreport": "report a 4D bug to the vendor with a reproduction project",
@@ -24,7 +25,7 @@
   "4dmethods": "only a project method's attributes (shared, visible, invisible, execution mode), not its code",
   "4dmissingpicture": "missing-picture errors after conversion",
   "4dmodernise": "replace C_LONGINT etc. and _o_ commands with modern syntax",
-  "4dorda": "reading or changing records and data: ds, dataclasses, entity selections, query, sort, aggregate, save, locking, data-model classes",
+  "4dorda": "reading or changing records and data: ds, dataclasses, entity selections, query, sort, aggregate, save, locking; converting classic QUERY/RELATE to ORDA; data-model classes, events, roles and privileges; slow or client/server data access",
   "4dparadox": "import from Paradox .DB tables",
   "4dplugin": "write native C/C++ plugins",
   "4dproject": "project layout, .4DProject, versions, .gitignore, menus, releases",
@@ -75,7 +76,7 @@
   "4dmethods": {"strong": ["run method dialog", "method (attributes|properties|visibility)", "\\binvisible\\b.{0,30}method", "hide .{0,20}method"], "weak": []},
   "4dmissingpicture": {"strong": ["missing[- ]picture"], "weak": []},
   "4dmodernise": {"strong": ["C_(LONGINT|TEXT|OBJECT|BOOLEAN|REAL|DATE|COLLECTION|POINTER)", "moderni[sz]e", "deprecated command", "_o_[A-Z]", "#DECLARE"], "weak": ["old syntax", "deprecated", "refactor"]},
-  "4dorda": {"strong": ["\\bORDA\\b", "entity ?selection", "\\bentit(y|ies)\\b", "\\bds\\.\\w+", "dataClass", "fromCollection", "optimistic lock"], "weak": ["\\bquery\\b", "\\bsave\\b", "records?", "検索"]},
+  "4dorda": {"strong": ["\\bORDA\\b", "(visible|missing|appear|found) (in|from) `?ds\\b", "entity ?selection", "\\bentit(y|ies)\\b", "\\bds\\.\\w+", "dataClass", "fromCollection", "optimistic lock", "\\bQUERY (SELECTION|BY FORMULA|WITH ARRAY)\\b", "\\bRELATE (ONE|MANY)\\b", "roles\\.json", "(computed|alias) attribute", "queryP(lan|ath)", "(remote|optimi[sz]ation) context", "\\b(validate|after)(Save|Drop)\\b"], "weak": ["\\bquery\\b", "\\bsave\\b", "records?", "検索"]},
   "4dparadox": {"ext": [".px", ".mb"], "strong": ["paradox", "\\bBDE\\b"], "weak": []},
   "4dplugin": {"ext": [".cpp", ".h", ".mm"], "strong": ["plug-?in"], "weak": ["C\\+\\+", "native code"]},
   "4dproject": {"ext": [".4dproject"], "strong": ["\\.4DProject\\b", "\\.gitignore", "menus\\.json", "compatibilityVersion", "project (layout|structure)", "release tag", "tokenizedText"], "weak": ["\\bmenus?\\b", "new project"]},

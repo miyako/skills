@@ -1,14 +1,16 @@
 ---
 name: 4dorda
 description: >
-  Write 4D ORDA code: ds dataclasses, entities and entity selections,
-  query() strings with indexed and named placeholders, null queries, the #
-  comparator and null values, order by inside the query, formula queries
-  and allowFormulas, linked collection criteria, vector similarity queries,
-  relation traversal, null-safe use of attribute values, save() status,
-  optimistic locking with dk auto merge, lock()/unlock(), bulk import with
-  fromCollection(), and computed attributes in entity classes. Use when
-  writing or reviewing .4dm code that reads or writes data through ds.
+  Write 4D ORDA code: queries, entities, relations and joins, saving and
+  locking; convert classic QUERY, RELATE and selections to ORDA, including
+  tables without a single-field primary key; design data model classes,
+  computed and alias attributes, entity events, restrict filters, roles and
+  privileges; tune client/server access with contexts, cache, query plans and
+  request logs. Also covers null values, order by, formula queries and
+  allowFormulas, collection criteria, vector similarity queries, save()
+  status, optimistic locking with dk auto merge, lock()/unlock() and bulk
+  import with fromCollection(). Use when writing, reviewing, converting or
+  debugging .4dm code that reads or writes data through ds.
 ---
 
 # 4D ORDA
@@ -23,7 +25,9 @@ Data access through ORDA in `.4dm` code:
   similarity -- `references/queries.md`
 * creating, saving, dropping and locking entities
 * bulk import with `fromCollection()`
-* computed attributes in `<Dataclass>Entity.4dm` classes
+* converting classic `QUERY`, `RELATE` and selection code
+* data model classes, attributes, events, filters, roles and privileges
+* client/server optimisation, query plans, request logs, parameters
 
 ### Not in this skill
 
@@ -36,11 +40,26 @@ Data access through ORDA in `.4dm` code:
 | Binding entity selections to list boxes | [`4dform` list boxes](../4dform/references/objects/listbox.md) |
 | Validating `.4dm` | `4dlsp` |
 
+## Essentials
+
+* Query with placeholders: `ds.Employee.query("lastName = :1 and salary > :2"; $name; $min)`; never concatenate values.
+* Join by relation names, not field names: `query("employer.name = :1"; "Acme")`; list the names with `OB Keys(ds.Employee)`.
+* Search null with the literal: `query("manager = null")`; `# :1` skips null rows, so add `or status = null`.
+* `=` ignores case and treats `@` as a wildcard; "contains" is `"@"+$text+"@"`.
+* Put parentheses around mixed `and` / `or`: 4D reads them left to right.
+* `ds.Employee` is the DataClass: write `.all()` before `.first()` or `.orderBy()`; order before taking `.first()`.
+* `$status:=$e.save()`, then test `$status.success`: a conflict or refused save raises no error.
+* Copy `$sel[$i]` to a variable before changing it; assign an entity, not a key, to a relation.
+* A table missing from `ds` has no primary key or a composite one: add a single-field UUID key.
+
 ## Route Table
 
 | Task involves | Open |
 |---|---|
 | Query strings, placeholders, null, `#`, `order by`, formulas, collections, vectors | `references/queries.md` |
+| Converting `QUERY`, `RELATE`, sets; joins; missing or composite keys | `references/classic-to-orda.md` |
+| Classes, computed and alias attributes, events, `restrict`, roles | `references/data-model-classes.md` |
+| Slow code, contexts, cache, query plan, request log, parameters | `references/client-server-and-debugging.md` |
 | Bulk import with `fromCollection`, keys, relations and partial failures | `references/bulk-import.md` |
 | Entities, saving, locking, null safety, entity classes | this file |
 
@@ -67,7 +86,8 @@ var $status : Object:=$new.save()
 * Dataclass, attribute and relation names come from the catalog and are
   case-sensitive in code (`ds.Employee.lastName`).
 * A table is visible to ORDA only if it has a single-field primary key
-  (`skills/4dcatalog/SKILL.md`).
+  (`skills/4dcatalog/SKILL.md`); for legacy tables see
+  `references/classic-to-orda.md`, "Tables Missing from ds".
 * Navigate relations instead of querying foreign keys:
   `$employee.employer` (N→1, an entity or Null) and `$company.employees`
   (1→N, an entity selection) rather than
@@ -371,8 +391,11 @@ Function get fullName() : Text
 	return String(This.firstName)+" "+String(This.lastName)
 ```
 
-* `Class extends Entity` (or `EntitySelection`, `DataClass`, `DataStore`)
-  must match the parent class name exactly (case-sensitive).
+* `Class extends Entity` (or `EntitySelection`, `DataClass`,
+  `DataStoreImplementation`) must match the parent class name exactly
+  (case-sensitive). `DataStore.4dm` extends `DataStoreImplementation`:
+  `Class extends DataStore` compiles with *Recursive class inheritance*
+  (21 R4 100224, 21 R5 100227, 21.3 LTS 100719).
 * **Forgetting the `Class extends Entity` first line fails at runtime, per
   dataclass, and the failure hides itself.** Every entity member call on
   that dataclass (`$e.save()`, `$e.drop()`, computed getters read from a
@@ -391,11 +414,14 @@ Function get fullName() : Text
   `Function orderBy fullName($event : Object)` mapped to stored, indexed
   attributes.
 * Make getters Null-safe: they run for every displayed row.
+* Selection and dataclass functions, constructors, alias attributes, events
+  (4D 21+), row filters and privileges: `references/data-model-classes.md`.
 
 ## Checklist
 
 - [ ] Query values passed through placeholders, never concatenated (`references/queries.md`)
 - [ ] Null searched with the literal `null`, not a placeholder
+- [ ] Mixed `and` / `or` parenthesised
 - [ ] `save()` / `drop()` / `lock()` status checked
 - [ ] New entities saved on confirmation, not before the edit dialog
 - [ ] Attribute values tested `#Null` before string or arithmetic use
