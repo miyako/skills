@@ -7,7 +7,6 @@ Rules (extracted):
 - Collections built with `Localized string` for drop-downs and tabs must be rebuilt after the switch; keep the selected `index` and restore it.
 - ID-based vs object-name-based -- never mix them in one `<group>`.**
 Routes (extracted):
-- Task involves -> Open
 - Finding the strings to replace in `menus.json`, forms, `.4dm` -> `references/what-to-localise.md`
 - Names/labels stored per language in the data -> `references/language-attributes.md`
 - Status/category values stored as text and shown in lists, drop-downs, searches -> `references/stored-enumerations.md`

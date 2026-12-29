@@ -7,7 +7,6 @@ Rules (extracted):
 - Do not use Lucida Grande or other Latin-only fonts for text that may be localised: it has no CJK glyphs, so Japanese falls back to a mismatched font. Several older demos set it on every object.
 - Inspect forms that can be affected by a shared rule, including outside the requested edit scope; shared appearance rules can have project-wide effects. Do not expand edits beyond the authorized scope.
 Routes (extracted):
-- Task involves -> Open
 - Dark mode, hardcoded colours, `automatic`, listbox row colours, meta-source colours -> `references/dark-mode.md`
 - Liquid Glass, Fluent UI, button/dropdown heights, `form-theme`, `FORM theme` -> `references/form-themes.md`
 - Where to put a rule, specificity, syntax, what CSS cannot do -> this file

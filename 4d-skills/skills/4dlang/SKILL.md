@@ -99,24 +99,46 @@ POSIX paths and 4D filesystem paths such as `/DATA/...` use the default
 
 ## Writing a method or class file
 
-* A method's `.4dm` file is only its body. Do not write a `Method name(...)` header or `End method`.
-* Declare parameters and result first: `#DECLARE($price : Real) : Real`. A comment showing the signature declares nothing.
-* A method or class `Function` that returns a value must declare the result type, then `return` it.
-* Declare every local before use: `var $total : Real` or `var $total : Real:=0`.
-* A class file is not wrapped in `Class ... End class`: write `property`, `Class constructor`, `Function` and `Function get` at the top level.
-* Blocks close with words (`End if`, `End for`, `End for each`), never with `{` `}`.
-* Collections are zero-based: `$c[0]`, `$c.length`. Loop with `For each ($item; $c)` or `For ($i; 0; $c.length-1)`.
+* A method's `.4dm` file is only its body: no `Function name(...)` or `Method name(...)` line, and no `End function`.
+* A method starts with one `#DECLARE` for all parameters and the result: `#DECLARE($price : Real; $name : Text) : Real`.
+* A class file has no `#DECLARE`: parameters go in the `Function` line. A function ends where the next one starts, without `End function`.
+* In a class, put `property` lines first, then one `Class constructor`.
+* A computed property or attribute is `Function get size() : Integer`; a plain `Function size()` is a method.
+* Declare every local, loop variables too: `var $total : Real:=0`. A function that returns a value declares its type, then uses `return`.
+* Types are `Text`, `Real`, `Integer`, `Boolean`, `Date`, `Object`, `Collection`, `Variant`; there is no `String`, `Number`, `Array` or `Any`.
+* A project or table class needs `cs.`: `cs.EmployeeSelection`, `cs.EmployeeEntity`, `cs.Basket.new()`.
+* Close a block with its own words: `End if`, `End for`, `End for each`, `End while`, `End case`. No `Then`, no `{ }`.
+* There is no `Else if` or `ElseIf`, even for two conditions: use `Case of`, with one `: (condition)` line per case, then `Else` and `End case`.
+* Conditions: `If (($a=1) & ($b#2))`. Equal is `=`, different is `#`, then `&`, `|`, `Not($x)`; not `!=`, `<>`, `and`, `or`, `!`.
+* Assign with `:=`; `$x = 2` only compares, without an error. Count with `$n+=1`; there is no `$n++` or `$n--`.
+* Test the property itself for null: `If ($o.phone=Null)`. A `Text` or `Real` variable is never null, and there is no `isNull()`.
+* Objects: start with `var $o : Object:={}`. A name held in a variable goes in brackets: `$o[$key]:=1`.
+* Text functions are commands, not methods: `Split string($t; " ")`, `Uppercase($t)`, `Length($t)`, `Substring($t; 1; 1)` (the first character is 1).
+* The current object is `This`, not `$this` or `self`: those compile in a class but do not refer to the object.
+* Separate arguments with `;`, not `,`. No `;` at the end of a line. Continue a long line with `\`. Comments start with `//`.
+* Collections: `var $c : Collection:=[]`, `$c.push($x)`, `$c.length`, first element `$c[0]`. Loops: `For each ($item; $c)`, `For ($i; 0; $c.length-1)`.
 
 `Project/Sources/Methods/addTax.4dm`:
 
 ```4d
-#DECLARE($amounts : Collection; $rate : Real) : Real
+#DECLARE($amounts : Collection; $region : Text) : Real
 
-var $amount : Real
+var $amount; $rate : Real
 var $total : Real:=0
 
+Case of
+	: ($region="EU")
+		$rate:=0.2
+	: ($region="JP")
+		$rate:=0.1
+	Else
+		$rate:=0
+End case
+
 For each ($amount; $amounts)
-	$total+=($amount*(1+$rate))
+	If (($amount>0) & ($region#"none"))
+		$total+=($amount*(1+$rate))
+	End if
 End for each
 
 return $total
@@ -137,7 +159,8 @@ Function get initial() : Text
 	return Substring(This.name; 1; 1)
 ```
 
-Checked with `Compile project` on tool4d 21 R4 (100224) and 21 R5 (100227).
+Both examples and the rejected forms were compiled, and the examples run, on tool4d
+21 R4 (100224), 21 R5 (100227) and 21.3 LTS (100719).
 
 ## Why one skill, not two
 

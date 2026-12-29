@@ -8,7 +8,6 @@ Rules (extracted):
 - Do not modify the schema to make an invalid Form pass validation.
 - Do not arbitrarily reorder properties.
 Routes (extracted):
-- Task involves -> Open
 - Form structure: pages, events, window sizing, entry order, form class, data sources, fonts -> `references/form-concepts.md`
 - Optional semantic Form-schema queries or deterministic geometry calculations -> 4dref provisioning; does not replace `boon` schema validation or a 4D runtime check
 - Icons, icon states, picture paths and appearance variants -> `references/form-icons.md`

@@ -1,6 +1,6 @@
 {
  "4daikit": {
-  "card_chars": 805,
+  "card_chars": 781,
   "docs": {
    "SKILL.md": [
     {
@@ -2696,7 +2696,7 @@
   "hint": "convert a binary .4DB to a project; conversion log"
  },
  "4dcss": {
-  "card_chars": 1704,
+  "card_chars": 1680,
   "docs": {
    "SKILL.md": [
     {
@@ -3254,7 +3254,7 @@
   "hint": "import from FileMaker .fmp12 / .fp7 files"
  },
  "4dform": {
-  "card_chars": 2090,
+  "card_chars": 2066,
   "docs": {
    "SKILL.md": [
     {
@@ -6928,7 +6928,7 @@
   "hint": "import from Microsoft Access .mdb / .accdb files"
  },
  "4dlang": {
-  "card_chars": 3686,
+  "card_chars": 5145,
   "docs": {
    "SKILL.md": [
     {
@@ -6957,7 +6957,7 @@
      "title": "Route Table"
     },
     {
-     "chars": 1353,
+     "chars": 3043,
      "id": "writing-a-method-or-class-file",
      "title": "Writing a method or class file"
     },
@@ -7165,7 +7165,7 @@
   "hint": "writing, fixing or explaining 4D code (.4dm): expressions, strings, numbers, collections, objects, functions, commands, SQL"
  },
  "4dlocalise": {
-  "card_chars": 2109,
+  "card_chars": 2085,
   "docs": {
    "SKILL.md": [
     {
@@ -7909,7 +7909,7 @@
   "hint": "missing-picture errors after conversion"
  },
  "4dmodernise": {
-  "card_chars": 1158,
+  "card_chars": 1134,
   "docs": {
    "SKILL.md": [
     {
@@ -8557,7 +8557,7 @@
   "hint": "write native C/C++ plugins"
  },
  "4dproject": {
-  "card_chars": 2104,
+  "card_chars": 2080,
   "docs": {
    "SKILL.md": [
     {

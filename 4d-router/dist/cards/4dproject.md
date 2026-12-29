@@ -9,7 +9,6 @@ Rules (extracted):
 - Do not remove unknown properties or fields.
 - Do not assume that valid JSON implies a valid 4DProject.
 Routes (extracted):
-- Task involves -> Open
 - Creating a project, the folder tree, `folders.json`, `roles.json`, `catalog_editor.json`, default `menus.json` -> `references/layout.md`
 - Adding/changing menu items, replacing `m_Quit`-style wrappers with `"action"` -> `references/menus.md`
 - Component release/version/tag, Dependency manager compatibility, GitHub preview/prerelease -> `references/component-releases.md`
