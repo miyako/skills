@@ -57,7 +57,7 @@
  },
  "profile": "small-model-32k",
  "rules_sha256": "63ddfeb834af2dd4bee98d6d8901aae807ad796fca43563a7ad5f88b461a5c95",
- "source_commit": "1a0cb208f3c625310e7ed05addd90bfa880e40ec",
+ "source_commit": "0dc604e084ad114649f4b4730905dd3f0d7da569",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
