@@ -4,7 +4,9 @@ Tools covered by the `4dtools` provisioning guidance include:
 
 - `xmllint`
 - `boon` (JSON Schema validator)
-- `tool4d-lsp-stdio` (4D LSP bridge for validation and code intelligence)
+- `tool4d-lsp-stdio` (4D LSP bridge for validation and code intelligence;
+  macOS arm64/x64 signed and notarized, Windows arm64/x64 signed, Linux
+  arm64/x64 unsigned, published separately by `miyako/tool4d-lsp-stdio`)
 - `dependencies-cli` (experimental component staging for tool4d; its
   releases are published separately in `miyako/dependencies-cli`)
 - `4d-language-classic` (natural-language lookup service for 4D
