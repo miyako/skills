@@ -166,6 +166,8 @@ see `menus.md` before adding or changing menu items.
 This minimal example disables forced login and is not a production security
 baseline. Preserve an existing project's access controls; require explicit
 authorization and review before changing authentication or permissions.
+For a closed-by-default configuration and the login function, see
+[4dorda, Roles and Privileges](../../4dorda/references/data-model-classes.md#roles-and-privileges).
 
 ```json
 {

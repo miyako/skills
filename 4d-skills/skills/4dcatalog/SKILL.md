@@ -323,8 +323,9 @@ Common attributes on `<field>`:
 
 A single-field primary key is required for ORDA access (tables without one
 are invisible to ORDA) and for a table included in journaling, not for every
-table unconditionally. Prefer explicit primary keys when representative
-database behavior matters; see [Journaling and Disposable Probes](#journaling-and-disposable-probes)
+table unconditionally. For legacy tables with no key or a composite key, see
+[4dorda, Tables Missing from ds](../4dorda/references/classic-to-orda.md#tables-missing-from-ds).
+Prefer explicit primary keys when representative database behavior matters; see [Journaling and Disposable Probes](#journaling-and-disposable-probes)
 for disposable fixtures.
 
 **Longint auto-increment PK (recommended):**
