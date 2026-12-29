@@ -405,3 +405,24 @@ tokens and many were cut off; they are not scored.
 - Embedding-based retrieval was not tried.
 - The proxy was checked with three live requests on GPT-OSS, not evaluated on the other models.
 - Small samples: a difference of a few points between strategies is noise.
+
+## ORDA card, before and after
+
+The `4dorda` card grew from 1,619 to about 3,900 characters (about 660 tokens
+more per request) to cover classic `QUERY` conversion and data model classes.
+Twelve tasks, four per area, were fixed before any model ran and graded by
+running the answer against a small database (`eval/orda_tasks.py`,
+`eval/orda_lab.py`). One seed, no compile-and-retry loop.
+
+| Model | Old card | New card |
+|---|---|---|
+| Qwen3-Coder-30B | 0/12 | 0/12 |
+| GPT-OSS-20B | 0/12 | 1/12 |
+| Gemma4-26B | 0/12 | 1/12 |
+
+Both arms also had the `4dlang` card. With the ORDA card alone the totals were
+0/36 and 1/36. **This does not show an improvement.** Nearly every answer fails
+on basic 4D syntax before its ORDA part matters: `End function`, `self` for
+`This`, `<>` for `#`, `Employee` for `cs.EmployeeEntity`. The new card also did
+not stop some invented members, such as `$sel.plan()` and `intersect()`.
+Reference answers pass all twelve tasks. Data: `eval/runs/orda-ab.jsonl`.
