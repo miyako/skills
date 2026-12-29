@@ -53,11 +53,11 @@
   "cards/technote-localise-screenshots.md": "2a358d62fbfbfc577e4a386dbe2ae2fa850db89984cf8a9e9eebea5c0faca1f8",
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
-  "index.json": "5a93677f1eba76b6940d2fc98e26ae9a5c7ae252a525f734fd71076219088f60"
+  "index.json": "de0e902f5df2a8ec588bf2d72fb665caa7b74d4a0f9b5bb2b6f2dcdd7b9df538"
  },
  "profile": "small-model-32k",
  "rules_sha256": "63ddfeb834af2dd4bee98d6d8901aae807ad796fca43563a7ad5f88b461a5c95",
- "source_commit": "173ed81a4114630cd22c1dd278e5b4aee3c39351",
+ "source_commit": "1a0cb208f3c625310e7ed05addd90bfa880e40ec",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
@@ -188,10 +188,10 @@
   "skills/4dsqlite/SKILL.md": "bb9112586b2dea9069485cbd9cfce0d384d5829863759f8c5d54261315b14fd0",
   "skills/4dsqlite/references/sqlite-to-4d.md": "0f27a4f7d114d49f77c7b21b68623657a32bcec62cf79539ae7b029ff02ac179",
   "skills/4dstartup/SKILL.md": "6eee371ef6936dea3cffb428aada75e85f2b25fcbabf04ee892e71867e0b32ff",
-  "skills/4dtools/SKILL.md": "90a175030ad803ee71dd927b2ea243965013640d949d800856b2b3701bac1ffe",
-  "skills/4dtools/references/historical-recipes.md": "33d928c3ed3f9f206f65a8dc83ae3076fbe3646a1c8ef6967f0bba14e6c1a425",
-  "skills/4dtools/references/tool-catalog.md": "e1517e48b765f8ad6c224530d1c09e4b0d1e09f7a70ffdae5778e8a03e119f1b",
-  "skills/4dtools/references/tool-provisioning.md": "dc3ef41210a2a31e8f2ecdf3a0c4bfeef10c4f031e20e6a7942bd3aef07c15a0",
+  "skills/4dtools/SKILL.md": "c35740e6ac226539a3e83955f1f8f8aca46b2f0f58371cfd10c345d296ba8cd9",
+  "skills/4dtools/references/historical-recipes.md": "0297a0dba3f4d15ef8932da06ef68fec5400acf74410ec4b23e02b6ee367e238",
+  "skills/4dtools/references/tool-catalog.md": "e2613e493c35d22e52e15339584e1109f4dc81714c5b2b30008857d164e07b94",
+  "skills/4dtools/references/tool-provisioning.md": "742ae90e2c346fd92a18ceaade1ac5d579c5868d3663f0917768c032112a89f7",
   "skills/4dtools/references/tool-verification.md": "aae1394e130e1d4428901ccb84bb225f0718d892e9b5d3e3a454d0f59491d832",
   "skills/4dtps/SKILL.md": "28ea0474a9dffbd6e0b758bc450202819414f6ed1f37452b4d7e383d281bfb53",
   "skills/4dtps/references/clarion-to-4d.md": "fa9e3c25a03c4fde8e65fddd2349f3391ba1e1d853f76d0dd54ed8972e636733",

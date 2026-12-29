@@ -9040,7 +9040,7 @@
      "title": "4D Tools"
     },
     {
-     "chars": 7403,
+     "chars": 7525,
      "id": "purpose",
      "title": "Purpose"
     },
@@ -9085,6 +9085,11 @@
      "title": "dependencies-cli provisioning"
     },
     {
+     "chars": 177,
+     "id": "tool4d-lsp-stdio-provisioning",
+     "title": "tool4d-lsp-stdio provisioning"
+    },
+    {
      "chars": 166,
      "id": "macos-and-linux",
      "title": "macOS and Linux"
@@ -9115,7 +9120,7 @@
      "title": "Failure Handling"
     },
     {
-     "chars": 539,
+     "chars": 559,
      "id": "security",
      "title": "Security"
     },
@@ -9132,19 +9137,19 @@
      "title": "Historical Generic Recipes"
     },
     {
-     "chars": 2128,
+     "chars": 2286,
      "id": "macos-and-linux",
      "title": "macOS and Linux"
     },
     {
-     "chars": 1500,
+     "chars": 1565,
      "id": "windows-powershell",
      "title": "Windows (PowerShell)"
     }
    ],
    "references/tool-catalog.md": [
     {
-     "chars": 2517,
+     "chars": 2662,
      "id": "tool-catalog",
      "title": "Tool Catalog"
     }
@@ -9174,6 +9179,11 @@
      "chars": 2518,
      "id": "dependencies-cli",
      "title": "dependencies-cli"
+    },
+    {
+     "chars": 2397,
+     "id": "tool4d-lsp-stdio",
+     "title": "tool4d-lsp-stdio"
     }
    ],
    "references/tool-verification.md": [
