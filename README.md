@@ -94,7 +94,7 @@ still write much wrong 4D code with it.
 | [`4dstartup`](4d-skills/skills/4dstartup/SKILL.md) | The non-blocking startup window pattern and chaining forms |
 | [`4daikit`](4d-skills/skills/4daikit/SKILL.md) | 4D AI Kit: chat, vision, async callbacks and streaming |
 | [`4dembeddings`](4d-skills/skills/4dembeddings/SKILL.md) | Local embedding models with the llama.cpp component and AI Kit, GGUF download, embedding-model acceptance test (`check_gguf.py`) |
-| [`4dorda`](4d-skills/skills/4dorda/SKILL.md) | ORDA queries and placeholders, null handling, saving and locking, `fromCollection`, vector similarity |
+| [`4dorda`](4d-skills/skills/4dorda/SKILL.md) | ORDA queries, converting classic `QUERY`, saving and locking, data model classes, events and privileges, client/server tuning, `fromCollection`, vector similarity |
 
 ### UI polish
 

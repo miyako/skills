@@ -79,9 +79,12 @@ def essentials(skill, specs, limit):
             if optional:
                 continue
             raise MissingInclude(spec)
-        for line in sec["text"].splitlines():
+        lines = sec["text"].splitlines()
+        for line, following in zip(lines, lines[1:] + [""]):
+            if re.match(r"\|[\s:|-]+$", following):  # a table's header row states no fact
+                continue
             cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
-            if line.startswith("|") and len(cells) >= 2 and not set(cells[0]) <= set("-: ") and cells[0] != "Pitfall":
+            if line.startswith("|") and len(cells) >= 2 and not set(cells[0]) <= set("-: "):
                 row = f"- {cells[0]}: {first_sentences(cells[1], 110)}"
             elif re.match(r"[*-] ", line):
                 row = "- " + first_sentences(line[2:], 160)

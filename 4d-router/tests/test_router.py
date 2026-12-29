@@ -41,6 +41,12 @@ class Generated(unittest.TestCase):
             self.assertEqual(manifest["outputs"][f"cards/{card.name}"], generate.sha(card.read_bytes()))
         self.assertIn("skills/4dform/SKILL.md", manifest["sources"])
 
+    def test_included_tables_give_rows_without_headers(self):
+        card = (self.dist / "cards/4dorda.md").read_text()
+        self.assertIn("- `QUERY SELECTION`:", card)
+        self.assertNotIn("- Classic: ORDA", card)
+        self.assertNotIn("- Need: Write", card)
+
     def test_pagination_is_lossless(self):
         text = self.lib.skills["4dlang"]["docs"]["references/pitfalls.md"]
         pages = retrieve.paginate(text)
