@@ -31,6 +31,7 @@ section lists the feature gates).
 | Topic | Skill |
 |---|---|
 | Version detection, token suffix rules | `4dproject` |
+| `QUERY`, `RELATE`, sets, record loops → ORDA | [`4dorda` classic to ORDA](../4dorda/references/classic-to-orda.md) |
 | `Get localized string` → `Localized string`, XLIFF | `4dlocalise` |
 | `New process` + blocking `DIALOG` startup patterns | `4dstartup` |
 | Method wrappers in `menus.json` → standard actions | [`4dproject` menus](../4dproject/references/menus.md) |

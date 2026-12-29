@@ -167,7 +167,7 @@ and reading budget.
 | Startup / first window, chaining forms, `DIALOG(...; *)` | 4dstartup | `skills/4dstartup/SKILL.md` |
 | 4D AI Kit, async callbacks and streaming | 4daikit | `skills/4daikit/SKILL.md` |
 | Local embedding models (llama.cpp component + AI Kit), Hugging Face GGUF download, embedding-model acceptance test | 4dembeddings | `skills/4dembeddings/SKILL.md` |
-| ORDA: queries, entity selections, null handling, saving and locking, `fromCollection`, vector queries | 4dorda | `skills/4dorda/SKILL.md` |
+| ORDA: queries, converting classic `QUERY`, null handling, saving and locking, data model classes, events, privileges, client/server tuning, `fromCollection`, vector queries | 4dorda | `skills/4dorda/SKILL.md` |
 
 ### UI polish
 
