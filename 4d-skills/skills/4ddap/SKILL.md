@@ -1,5 +1,5 @@
 ---
-name: 4d-debugger
+name: 4ddap
 description: >
   Drive a live 4D debugging session through the 4d-debugger command
   (DAP over TCP): launch or attach to 4D Server, set breakpoints, wait

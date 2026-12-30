@@ -598,7 +598,7 @@ compiler's intercepted progress dialog (see "Compiling headless with
 repositories ship their own wrapper script for that; use it for running
 tests there, and still use this skill for syntax checks. If code compiles
 and runs but the result is wrong and unexplained, see
-[4d-debugger](../4d-debugger/SKILL.md#before-you-debug).
+[4ddap](../4ddap/SKILL.md#before-you-debug).
 
 **Match the LSP's 4D version to the project's.** The language server is
 backed by whichever `tool4d` this skill resolves (check "Prerequisites"),

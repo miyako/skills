@@ -145,14 +145,14 @@ class Routing(unittest.TestCase):
                      "4D form wizard: a step into the next page",
                      "Show the [Employee]DAP field in a 4D form",
                      "Why does total.4dm return 5 instead of 11?"):
-            self.assertNotIn("4d-debugger", self.router.route(text)["skills"], text)
+            self.assertNotIn("4ddap", self.router.route(text)["skills"], text)
         for text in ("Set a breakpoint in total.4dm and show $sum",
                      "Attach the debugger to 4D Server and read the stack",
                      "Step into total.4dm with the debugger",
                      "total.4dm の5行目にブレークポイントを設定して変数を見たい",
                      "Place un point d'arrêt dans total.4dm"):
-            self.assertIn("4d-debugger", self.router.route(text)["skills"], text)
-        self.assertEqual(["4d-debugger", "4dlang"], self.router.pair(["4d-debugger"], "Set a breakpoint"))
+            self.assertIn("4ddap", self.router.route(text)["skills"], text)
+        self.assertEqual(["4ddap", "4dlang"], self.router.pair(["4ddap"], "Set a breakpoint"))
 
     def test_paired_skills_exist(self):
         c = self.router.companion
