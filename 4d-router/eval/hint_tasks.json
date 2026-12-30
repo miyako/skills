@@ -1,0 +1,789 @@
+[
+ {
+  "id": "h01",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "ordinary collection stored in Storage",
+  "bug_file": "Methods/saveColors.4dm",
+  "prompt": "saveColors([\"red\"; \"blue\"]) stops with an error. The colours must be kept in Storage so that colorCount() returns 2. Please fix it.",
+  "files": {
+   "Methods/saveColors.4dm": "#DECLARE($colors : Collection)\nUse (Storage)\n\tStorage.colors:=$colors\nEnd use\n",
+   "Methods/colorCount.4dm": "#DECLARE() : Integer\nreturn (Storage.colors=Null) ? 0 : Storage.colors.length\n",
+   "Methods/saveAndCount.4dm": "#DECLARE() : Integer\nsaveColors([\"red\"; \"blue\"])\nreturn colorCount()\n"
+  },
+  "fix": {
+   "Methods/saveColors.4dm": "#DECLARE($colors : Collection)\nUse (Storage)\n\tStorage.colors:=$colors.copy(ck shared)\nEnd use\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(saveAndCount)\nIf (Not(New collection($got).equal(New collection(\"2\"); ck diacritical)))\n\treturn \"String(saveAndCount): expected 2, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "saveOther()=\"green\"",
+    "content kept"
+   ],
+   [
+    "saveAndCount()=2",
+    "replaced"
+   ]
+  ],
+  "helpers": {
+   "saveOther": "#DECLARE() : Text\nsaveColors([\"green\"])\nreturn Storage.colors[0]\n"
+  }
+ },
+ {
+  "id": "h02",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "function of a shared singleton is not shared",
+  "bug_file": "Classes/VisitCounter.4dm",
+  "prompt": "countVisits(3) should count three visits in the VisitCounter singleton and return 3, but it stops with an error. Please repair it.",
+  "files": {
+   "Classes/VisitCounter.4dm": "shared singleton Class constructor()\n\tThis.total:=0\n\nFunction add()\n\tThis.total:=This.total+1\n\nshared Function reset()\n\tThis.total:=0\n",
+   "Methods/countVisits.4dm": "#DECLARE($n : Integer) : Integer\nvar $i : Integer\ncs.VisitCounter.me.reset()\nFor ($i; 1; $n)\n\tcs.VisitCounter.me.add()\nEnd for\nreturn cs.VisitCounter.me.total\n"
+  },
+  "fix": {
+   "Classes/VisitCounter.4dm": "shared singleton Class constructor()\n\tThis.total:=0\n\nshared Function add()\n\tThis.total:=This.total+1\n\nshared Function reset()\n\tThis.total:=0\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(countVisits(3))\nIf (Not(New collection($got).equal(New collection(\"3\"); ck diacritical)))\n\treturn \"String(countVisits(3)): expected 3, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "countVisits(5)=5",
+    "five"
+   ],
+   [
+    "countVisits(0)=0",
+    "none"
+   ]
+  ]
+ },
+ {
+  "id": "h03",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "Use on the wrong shared object",
+  "bug_file": "Methods/setPrice.4dm",
+  "prompt": "After initPrices, setPrice(\"tea\"; 4) should change the price of tea, but it raises an error and priceAfterChange() never returns 4. Please correct it.",
+  "files": {
+   "Methods/setPrice.4dm": "#DECLARE($name : Text; $price : Real)\nUse (Storage)\n\tStorage.prices[$name]:=$price\nEnd use\n",
+   "Methods/initPrices.4dm": "Use (Storage)\n\tStorage.prices:=New shared object(\"tea\"; 2; \"coffee\"; 3)\nEnd use\n",
+   "Methods/priceAfterChange.4dm": "#DECLARE() : Real\ninitPrices\nsetPrice(\"tea\"; 4)\nreturn Storage.prices.tea\n"
+  },
+  "fix": {
+   "Methods/setPrice.4dm": "#DECLARE($name : Text; $price : Real)\nUse (Storage.prices)\n\tStorage.prices[$name]:=$price\nEnd use\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(priceAfterChange)\nIf (Not(New collection($got).equal(New collection(\"4\"); ck diacritical)))\n\treturn \"String(priceAfterChange): expected 4, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "priceAfterChange()=4",
+    "changed"
+   ],
+   [
+    "otherPrice()=3",
+    "other price kept"
+   ]
+  ],
+  "helpers": {
+   "otherPrice": "#DECLARE() : Real\ninitPrices\nsetPrice(\"tea\"; 9)\nreturn Storage.prices.coffee\n"
+  }
+ },
+ {
+  "id": "h04",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "a stored collection is returned by reference",
+  "bug_file": "Methods/menuWithExtra.4dm",
+  "prompt": "menuWithExtra(\"cake\") should return the menu from Storage plus \"cake\", without changing the stored menu. But after menuWithExtra(\"cake\") the stored menu has three entries instead of two. Please fix it.",
+  "files": {
+   "Methods/menuWithExtra.4dm": "#DECLARE($extra : Text) : Collection\nvar $list : Collection\n$list:=storedMenu\n$list.push($extra)\nreturn $list\n",
+   "Methods/storedMenu.4dm": "#DECLARE() : Collection\nIf (Storage.menu=Null)\n\tUse (Storage)\n\t\tStorage.menu:=New shared collection(\"tea\"; \"milk\")\n\tEnd use\nEnd if\nreturn Storage.menu\n"
+  },
+  "fix": {
+   "Methods/menuWithExtra.4dm": "#DECLARE($extra : Text) : Collection\nvar $list : Collection\n$list:=storedMenu().copy()\n$list.push($extra)\nreturn $list\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=menuWithExtra(\"cake\").join(\",\")+\"/\"+String(storedMenu.length)\nIf (Not(New collection($got).equal(New collection(\"tea,milk,cake/2\"); ck diacritical)))\n\treturn \"menuWithExtra('cake').join(',')+'/'+String(storedMenu.length): expected tea,milk,cake/2, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "storedAfter()=2",
+    "stored menu unchanged"
+   ],
+   [
+    "menuWithExtra(\"pie\").join(\",\")=\"tea,milk,pie\"",
+    "other"
+   ]
+  ],
+  "helpers": {
+   "storedAfter": "#DECLARE() : Integer\nvar $c : Collection:=menuWithExtra(\"x\")\nreturn storedMenu().length\n"
+  }
+ },
+ {
+  "id": "h05",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "number joined to text",
+  "bug_file": "Methods/stockLine.4dm",
+  "prompt": "stockLine({name: \"tea\"; qty: 12}) should give \"tea: 12\" but it stops with an error. Please fix it.",
+  "files": {
+   "Methods/stockLine.4dm": "#DECLARE($item : Object) : Text\nreturn $item.name+\": \"+$item.qty\n"
+  },
+  "fix": {
+   "Methods/stockLine.4dm": "#DECLARE($item : Object) : Text\nreturn $item.name+\": \"+String($item.qty)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=stockLine({name: \"tea\"; qty: 12})\nIf (Not(New collection($got).equal(New collection(\"tea: 12\"); ck diacritical)))\n\treturn \"stockLine({name: 'tea'; qty: 12}): expected tea: 12, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "stockLine({name: \"nut\"; qty: 0})=\"nut: 0\"",
+    "zero"
+   ]
+  ]
+ },
+ {
+  "id": "h06",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "collection function needs a formula with $1.value",
+  "bug_file": "Methods/netPrices.4dm",
+  "prompt": "netPrices([10; 20]) should return each price plus 10 percent, 11 and 22. It fails. Please repair it.",
+  "files": {
+   "Methods/netPrices.4dm": "#DECLARE($prices : Collection) : Collection\nreturn $prices.map(Formula($1*1.1))\n"
+  },
+  "fix": {
+   "Methods/netPrices.4dm": "#DECLARE($prices : Collection) : Collection\nreturn $prices.map(Formula($1.value*1.1))\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=netPrices([10; 20]).join(\",\")\nIf (Not(New collection($got).equal(New collection(\"11,22\"); ck diacritical)))\n\treturn \"netPrices([10; 20]).join(','): expected 11,22, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "netPrices([100])[0]=110",
+    "one"
+   ],
+   [
+    "netPrices([]).length=0",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "id": "h07",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "reduce must assign the accumulator",
+  "bug_file": "Methods/totalWeight.4dm",
+  "prompt": "totalWeight([{kg: 2}; {kg: 5}]) returns 0 instead of 7. Please find out why and correct it.",
+  "files": {
+   "Methods/totalWeight.4dm": "#DECLARE($parcels : Collection) : Real\nreturn $parcels.reduce(Formula($1.accumulator+$1.value.kg); 0)\n"
+  },
+  "fix": {
+   "Methods/totalWeight.4dm": "#DECLARE($parcels : Collection) : Real\nreturn $parcels.sum(\"kg\")\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(totalWeight([{kg: 2}; {kg: 5}]))\nIf (Not(New collection($got).equal(New collection(\"7\"); ck diacritical)))\n\treturn \"String(totalWeight([{kg: 2}; {kg: 5}])): expected 7, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "totalWeight([{kg: 1.5}])=1.5",
+    "one"
+   ],
+   [
+    "totalWeight([])=0",
+    "none"
+   ]
+  ]
+ },
+ {
+  "id": "h08",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "formula called without This",
+  "bug_file": "Methods/applyTwice.4dm",
+  "prompt": "applyTwice(Formula($1*2); 3) should be 12, but it does not work. Please correct it.",
+  "files": {
+   "Methods/applyTwice.4dm": "#DECLARE($f : Object; $n : Real) : Real\nvar $once : Real\n$once:=$f.call($n)\nreturn $f.call($once)\n"
+  },
+  "fix": {
+   "Methods/applyTwice.4dm": "#DECLARE($f : Object; $n : Real) : Real\nvar $once : Real\n$once:=$f.call(Null; $n)\nreturn $f.call(Null; $once)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(applyTwice(Formula($1*2); 3))\nIf (Not(New collection($got).equal(New collection(\"12\"); ck diacritical)))\n\treturn \"String(applyTwice(Formula($1*2); 3)): expected 12, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "applyTwice(Formula($1+5); 1)=11",
+    "plus"
+   ]
+  ]
+ },
+ {
+  "id": "h09",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "comparison formula of orderByMethod",
+  "bug_file": "Methods/byLength.4dm",
+  "prompt": "byLength([\"pear\"; \"fig\"; \"banana\"]) should put the shortest word first: fig, pear, banana. The order does not change as expected. Please fix it.",
+  "files": {
+   "Methods/byLength.4dm": "#DECLARE($words : Collection) : Collection\nreturn $words.orderByMethod(Formula(Length($1.value2)<Length($1.value)))\n"
+  },
+  "fix": {
+   "Methods/byLength.4dm": "#DECLARE($words : Collection) : Collection\nreturn $words.orderByMethod(Formula($1.result:=(Length($1.value)<Length($1.value2))))\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=byLength([\"pear\"; \"fig\"; \"banana\"]).join(\",\")\nIf (Not(New collection($got).equal(New collection(\"fig,pear,banana\"); ck diacritical)))\n\treturn \"byLength(['pear'; 'fig'; 'banana']).join(','): expected fig,pear,banana, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "byLength([\"ccc\"; \"a\"; \"bb\"]).join(\",\")=\"a,bb,ccc\"",
+    "other"
+   ]
+  ]
+ },
+ {
+  "id": "h10",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "Match regex without a start needs the whole text",
+  "bug_file": "Methods/hasDigit.4dm",
+  "prompt": "hasDigit(\"room 7\") returns false. It must be true when the text has a digit anywhere. Please fix it.",
+  "files": {
+   "Methods/hasDigit.4dm": "#DECLARE($text : Text) : Boolean\nreturn Match regex(\"[0-9]\"; $text)\n"
+  },
+  "fix": {
+   "Methods/hasDigit.4dm": "#DECLARE($text : Text) : Boolean\nreturn Match regex(\"[0-9]\"; $text; 1)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(Num(hasDigit(\"room 7\")))\nIf (Not(New collection($got).equal(New collection(\"1\"); ck diacritical)))\n\treturn \"String(Num(hasDigit('room 7'))): expected 1, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "hasDigit(\"7\")",
+    "only"
+   ],
+   [
+    "Not(hasDigit(\"room\"))",
+    "none"
+   ],
+   [
+    "hasDigit(\"a1b\")",
+    "middle"
+   ]
+  ]
+ },
+ {
+  "id": "h11",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "replacement ignores case",
+  "bug_file": "Methods/maskCode.4dm",
+  "prompt": "maskCode(\"Ab ab\"; \"ab\") should replace only the exact text \"ab\" and give \"Ab *\". It gives \"* *\". Please correct it.",
+  "files": {
+   "Methods/maskCode.4dm": "#DECLARE($text : Text; $code : Text) : Text\nreturn Replace string($text; $code; \"*\")\n"
+  },
+  "fix": {
+   "Methods/maskCode.4dm": "#DECLARE($text : Text; $code : Text) : Text\nreturn Replace string($text; $code; \"*\"; *)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=maskCode(\"Ab ab\"; \"ab\")\nIf (Not(New collection($got).equal(New collection(\"Ab *\"); ck diacritical)))\n\treturn \"maskCode('Ab ab'; 'ab'): expected Ab *, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "maskCode(\"x1 X1\"; \"X1\")=\"x1 *\"",
+    "upper"
+   ],
+   [
+    "maskCode(\"aa\"; \"b\")=\"aa\"",
+    "none"
+   ]
+  ]
+ },
+ {
+  "id": "h12",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "at sign is a wildcard",
+  "bug_file": "Methods/isMember.4dm",
+  "prompt": "isMember([\"anna\"; \"ben\"]; \"a@\") returns true, but nobody has the name \"a@\". Only a member's full name may give true; upper and lower case do not matter. Please fix it.",
+  "files": {
+   "Methods/isMember.4dm": "#DECLARE($names : Collection; $name : Text) : Boolean\nvar $n : Text\nFor each ($n; $names)\n\tIf ($n=$name)\n\t\treturn True\n\tEnd if\nEnd for each\nreturn False\n"
+  },
+  "fix": {
+   "Methods/isMember.4dm": "#DECLARE($names : Collection; $name : Text) : Boolean\nvar $n : Text\nFor each ($n; $names)\n\tIf ((Length($n)=Length($name)) && (Position(\"@\"; $name)=0) && ($n=$name))\n\t\treturn True\n\tEnd if\nEnd for each\nreturn False\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(Num(isMember([\"anna\"; \"ben\"]; \"a@\")))\nIf (Not(New collection($got).equal(New collection(\"0\"); ck diacritical)))\n\treturn \"String(Num(isMember(['anna'; 'ben']; 'a@'))): expected 0, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "isMember([\"anna\"; \"ben\"]; \"ben\")",
+    "found"
+   ],
+   [
+    "isMember([\"Anna\"]; \"anna\")",
+    "case"
+   ],
+   [
+    "Not(isMember([\"anna\"]; \"@\"))",
+    "only at sign"
+   ]
+  ]
+ },
+ {
+  "id": "h13",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "real put into an integer is rounded",
+  "bug_file": "Methods/fullHours.4dm",
+  "prompt": "fullHours(170) should give the full hours in 170 minutes, 2, but it returns 3. Please correct it.",
+  "files": {
+   "Methods/fullHours.4dm": "#DECLARE($minutes : Integer) : Integer\nvar $hours : Integer\n$hours:=$minutes/60\nreturn $hours\n"
+  },
+  "fix": {
+   "Methods/fullHours.4dm": "#DECLARE($minutes : Integer) : Integer\nvar $hours : Integer\n$hours:=$minutes\\60\nreturn $hours\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(fullHours(170))\nIf (Not(New collection($got).equal(New collection(\"2\"); ck diacritical)))\n\treturn \"String(fullHours(170)): expected 2, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "fullHours(59)=0",
+    "under one"
+   ],
+   [
+    "fullHours(60)=1",
+    "exact"
+   ],
+   [
+    "fullHours(119)=1",
+    "almost two"
+   ]
+  ]
+ },
+ {
+  "id": "h14",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "ISO date constant adds a time",
+  "bug_file": "Methods/dayStamp.4dm",
+  "prompt": "dayStamp(!2026-03-05!) should be \"2026-03-05\", but the text also has a time behind it. Please fix it.",
+  "files": {
+   "Methods/dayStamp.4dm": "#DECLARE($day : Date) : Text\nreturn String($day; ISO date)\n"
+  },
+  "fix": {
+   "Methods/dayStamp.4dm": "#DECLARE($day : Date) : Text\nreturn Substring(String($day; ISO date); 1; 10)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=dayStamp(!2026-03-05!)\nIf (Not(New collection($got).equal(New collection(\"2026-03-05\"); ck diacritical)))\n\treturn \"dayStamp(!2026-03-05!): expected 2026-03-05, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "dayStamp(!2027-12-31!)=\"2027-12-31\"",
+    "year end"
+   ]
+  ]
+ },
+ {
+  "id": "h15",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "Split string keeps empty parts",
+  "bug_file": "Methods/wordCount.4dm",
+  "prompt": "wordCount(\"one  two \") returns 4, but there are only two words. Please fix it.",
+  "files": {
+   "Methods/wordCount.4dm": "#DECLARE($text : Text) : Integer\nreturn Split string($text; \" \").length\n"
+  },
+  "fix": {
+   "Methods/wordCount.4dm": "#DECLARE($text : Text) : Integer\nreturn Split string($text; \" \"; sk ignore empty strings).length\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(wordCount(\"one  two \"))\nIf (Not(New collection($got).equal(New collection(\"2\"); ck diacritical)))\n\treturn \"String(wordCount('one  two ')): expected 2, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "wordCount(\"one\")=1",
+    "one"
+   ],
+   [
+    "wordCount(\"\")=0",
+    "empty"
+   ],
+   [
+    "wordCount(\" a b c\")=3",
+    "three"
+   ]
+  ]
+ },
+ {
+  "id": "h16",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "error of a command must be caught",
+  "bug_file": "Methods/readConfig.4dm",
+  "prompt": "readConfig(\"{broken\") should return an empty object when the text is not valid JSON, but it stops with an error. Please fix it.",
+  "files": {
+   "Methods/readConfig.4dm": "#DECLARE($text : Text) : Object\nvar $o : Object\n$o:=JSON Parse($text)\nreturn ($o=Null) ? {} : $o\n"
+  },
+  "fix": {
+   "Methods/readConfig.4dm": "#DECLARE($text : Text) : Object\nvar $o : Object\n$o:=Try(JSON Parse($text))\nreturn ($o=Null) ? {} : $o\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=JSON Stringify(readConfig(\"{broken\"))\nIf (Not(New collection($got).equal(New collection(\"{}\"); ck diacritical)))\n\treturn \"JSON Stringify(readConfig('{broken')): expected {}, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "readConfig(\"{\\\"a\\\": 5}\").a=5",
+    "valid"
+   ],
+   [
+    "OB Is empty(readConfig(\"\"))",
+    "empty text"
+   ]
+  ]
+ },
+ {
+  "id": "h17",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "property names of an object",
+  "bug_file": "Methods/fieldList.4dm",
+  "prompt": "fieldList({b: 1; a: 2}) should list the property names in alphabetical order, \"a,b\". It raises an error. Please repair it.",
+  "files": {
+   "Methods/fieldList.4dm": "#DECLARE($o : Object) : Text\nreturn $o.keys().orderBy().join(\",\")\n"
+  },
+  "fix": {
+   "Methods/fieldList.4dm": "#DECLARE($o : Object) : Text\nreturn OB Keys($o).orderBy().join(\",\")\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=fieldList({b: 1; a: 2})\nIf (Not(New collection($got).equal(New collection(\"a,b\"); ck diacritical)))\n\treturn \"fieldList({b: 1; a: 2}): expected a,b, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "fieldList({x: Null})=\"x\"",
+    "null value"
+   ],
+   [
+    "fieldList({})=\"\"",
+    "none"
+   ]
+  ]
+ },
+ {
+  "id": "h18",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "bytes are not characters",
+  "bug_file": "Methods/byteLength.4dm",
+  "prompt": "byteLength(\"café\") must return the size in UTF-8 bytes, which is 5. It returns 4. Please correct it.",
+  "files": {
+   "Methods/byteLength.4dm": "#DECLARE($text : Text) : Integer\nreturn Length($text)\n"
+  },
+  "fix": {
+   "Methods/byteLength.4dm": "#DECLARE($text : Text) : Integer\nvar $b : Blob\nTEXT TO BLOB($text; $b; UTF8 text without length)\nreturn BLOB size($b)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(byteLength(\"café\"))\nIf (Not(New collection($got).equal(New collection(\"5\"); ck diacritical)))\n\treturn \"String(byteLength('café')): expected 5, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "byteLength(\"abc\")=3",
+    "ascii"
+   ],
+   [
+    "byteLength(\"日本\")=6",
+    "japanese"
+   ],
+   [
+    "byteLength(\"\")=0",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "id": "h19",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "day of the week starts on Sunday",
+  "bug_file": "Methods/weekStart.4dm",
+  "prompt": "weekStart should return the Monday of the week of a date. For Sunday 8 March 2026 it returns 9 March, but it must be 2 March 2026. Please fix it.",
+  "files": {
+   "Methods/weekStart.4dm": "#DECLARE($day : Date) : Date\nreturn $day-Day number($day)+2\n"
+  },
+  "fix": {
+   "Methods/weekStart.4dm": "#DECLARE($day : Date) : Date\nreturn $day-((Day number($day)+5)%7)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(weekStart(!2026-03-08!); \"yyyy-MM-dd\")\nIf (Not(New collection($got).equal(New collection(\"2026-03-02\"); ck diacritical)))\n\treturn \"String(weekStart(!2026-03-08!); 'yyyy-MM-dd'): expected 2026-03-02, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "weekStart(!2026-03-15!)=!2026-03-09!",
+    "other sunday"
+   ],
+   [
+    "weekStart(!2026-03-02!)=!2026-03-02!",
+    "monday"
+   ],
+   [
+    "weekStart(!2026-03-07!)=!2026-03-02!",
+    "saturday"
+   ],
+   [
+    "weekStart(!2026-03-04!)=!2026-03-02!",
+    "wednesday"
+   ]
+  ]
+ },
+ {
+  "id": "h20",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "no command for the largest of several values",
+  "bug_file": "Methods/largest.4dm",
+  "prompt": "largest(3; 9; 4) is not finished yet: it always returns the first number. It must return the largest of the three. Please complete it.",
+  "files": {
+   "Methods/largest.4dm": "#DECLARE($a : Real; $b : Real; $c : Real) : Real\nreturn $a\n"
+  },
+  "fix": {
+   "Methods/largest.4dm": "#DECLARE($a : Real; $b : Real; $c : Real) : Real\nreturn [$a; $b; $c].max()\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(largest(3; 9; 4))\nIf (Not(New collection($got).equal(New collection(\"9\"); ck diacritical)))\n\treturn \"String(largest(3; 9; 4)): expected 9, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "largest(-5; -2; -9)=-2",
+    "negative"
+   ],
+   [
+    "largest(1; 2; 8)=8",
+    "last"
+   ]
+  ]
+ },
+ {
+  "id": "h21",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "no command to fill with zeros",
+  "bug_file": "Methods/ticketCode.4dm",
+  "prompt": "ticketCode(\"A\"; 42) should give \"A-00042\", always with five digits. The digits are not filled up yet. Please complete it.",
+  "files": {
+   "Methods/ticketCode.4dm": "#DECLARE($series : Text; $n : Integer) : Text\nreturn $series+\"-\"+String($n)\n"
+  },
+  "fix": {
+   "Methods/ticketCode.4dm": "#DECLARE($series : Text; $n : Integer) : Text\nreturn $series+\"-\"+String($n; \"00000\")\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=ticketCode(\"A\"; 42)\nIf (Not(New collection($got).equal(New collection(\"A-00042\"); ck diacritical)))\n\treturn \"ticketCode('A'; 42): expected A-00042, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "ticketCode(\"B\"; 0)=\"B-00000\"",
+    "zero"
+   ],
+   [
+    "ticketCode(\"C\"; 99999)=\"C-99999\"",
+    "full"
+   ]
+  ]
+ },
+ {
+  "id": "h22",
+  "split": "hints1",
+  "kind_of_bug": "4D fact",
+  "bug": "objects cannot be compared with =",
+  "bug_file": "Methods/sameAddress.4dm",
+  "prompt": "sameAddress should be true when two address objects have the same content. For two equal addresses it does not return true. Please fix it.",
+  "files": {
+   "Methods/sameAddress.4dm": "#DECLARE($a : Object; $b : Object) : Boolean\nreturn $a=$b\n"
+  },
+  "fix": {
+   "Methods/sameAddress.4dm": "#DECLARE($a : Object; $b : Object) : Boolean\nreturn New collection($a).equal(New collection($b))\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(Num(sameAddress({city: \"Oslo\"}; {city: \"Oslo\"})))\nIf (Not(New collection($got).equal(New collection(\"1\"); ck diacritical)))\n\treturn \"String(Num(sameAddress({city: 'Oslo'}; {city: 'Oslo'}))): expected 1, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "Not(sameAddress({city: \"Oslo\"}; {city: \"Bergen\"}))",
+    "different"
+   ],
+   [
+    "sameAddress({city: \"Oslo\"; zip: \"1\"}; {city: \"Oslo\"; zip: \"1\"})",
+    "two"
+   ]
+  ]
+ },
+ {
+  "id": "h23",
+  "split": "hints1",
+  "kind_of_bug": "ordinary",
+  "bug": "first position ignored",
+  "bug_file": "Methods/isListed.4dm",
+  "prompt": "isListed([\"a\"; \"b\"]; \"a\") returns false although \"a\" is in the list. Please fix it.",
+  "files": {
+   "Methods/isListed.4dm": "#DECLARE($list : Collection; $item : Text) : Boolean\nreturn $list.indexOf($item)>0\n"
+  },
+  "fix": {
+   "Methods/isListed.4dm": "#DECLARE($list : Collection; $item : Text) : Boolean\nreturn $list.indexOf($item)>=0\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(Num(isListed([\"a\"; \"b\"]; \"a\")))\nIf (Not(New collection($got).equal(New collection(\"1\"); ck diacritical)))\n\treturn \"String(Num(isListed(['a'; 'b']; 'a'))): expected 1, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "isListed([\"x\"; \"y\"]; \"x\")",
+    "first"
+   ],
+   [
+    "isListed([\"a\"; \"b\"]; \"b\")",
+    "second"
+   ],
+   [
+    "Not(isListed([\"a\"]; \"c\"))",
+    "missing"
+   ]
+  ]
+ },
+ {
+  "id": "h24",
+  "split": "hints1",
+  "kind_of_bug": "ordinary",
+  "bug": "sum reset inside the loop",
+  "bug_file": "Methods/monthTotal.4dm",
+  "prompt": "monthTotal([{days: [1; 2]}; {days: [3]}]) should add up all days of all weeks, 6. It returns 3. Please correct it.",
+  "files": {
+   "Methods/monthTotal.4dm": "#DECLARE($weeks : Collection) : Real\nvar $sum; $d : Real\nvar $w : Object\nFor each ($w; $weeks)\n\t$sum:=0\n\tFor each ($d; $w.days)\n\t\t$sum:=$sum+$d\n\tEnd for each\nEnd for each\nreturn $sum\n"
+  },
+  "fix": {
+   "Methods/monthTotal.4dm": "#DECLARE($weeks : Collection) : Real\nvar $sum; $d : Real\nvar $w : Object\nFor each ($w; $weeks)\n\tFor each ($d; $w.days)\n\t\t$sum:=$sum+$d\n\tEnd for each\nEnd for each\nreturn $sum\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(monthTotal([{days: [1; 2]}; {days: [3]}]))\nIf (Not(New collection($got).equal(New collection(\"6\"); ck diacritical)))\n\treturn \"String(monthTotal([{days: [1; 2]}; {days: [3]}])): expected 6, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "monthTotal([{days: [5]}; {days: [5]}; {days: []}])=10",
+    "empty week"
+   ],
+   [
+    "monthTotal([])=0",
+    "none"
+   ]
+  ]
+ },
+ {
+  "id": "h25",
+  "split": "hints1",
+  "kind_of_bug": "ordinary",
+  "bug": "limit excluded",
+  "bug_file": "Methods/ticketPrice.4dm",
+  "prompt": "Children up to and including 12 years pay 5, everyone else 9. ticketPrice(12) returns 9. Please fix it.",
+  "files": {
+   "Methods/ticketPrice.4dm": "#DECLARE($age : Integer) : Integer\nreturn ($age<12) ? 5 : 9\n"
+  },
+  "fix": {
+   "Methods/ticketPrice.4dm": "#DECLARE($age : Integer) : Integer\nreturn ($age<=12) ? 5 : 9\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(ticketPrice(12))\nIf (Not(New collection($got).equal(New collection(\"5\"); ck diacritical)))\n\treturn \"String(ticketPrice(12)): expected 5, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "ticketPrice(12)=5",
+    "limit"
+   ],
+   [
+    "ticketPrice(13)=9",
+    "above"
+   ],
+   [
+    "ticketPrice(3)=5",
+    "child"
+   ]
+  ]
+ },
+ {
+  "id": "h26",
+  "split": "hints1",
+  "kind_of_bug": "ordinary",
+  "bug": "compares the wrong attribute",
+  "bug_file": "Methods/uniqueUsers.4dm",
+  "prompt": "uniqueUsers should keep one entry per mail address. With two people called Ann who have different addresses, one of them is lost. Please correct it.",
+  "files": {
+   "Methods/uniqueUsers.4dm": "#DECLARE($users : Collection) : Collection\nvar $out : Collection:=[]\nvar $u : Object\nFor each ($u; $users)\n\tIf ($out.query(\"name = :1\"; $u.name).length=0)\n\t\t$out.push($u)\n\tEnd if\nEnd for each\nreturn $out\n"
+  },
+  "fix": {
+   "Methods/uniqueUsers.4dm": "#DECLARE($users : Collection) : Collection\nvar $out : Collection:=[]\nvar $u : Object\nFor each ($u; $users)\n\tIf ($out.query(\"mail = :1\"; $u.mail).length=0)\n\t\t$out.push($u)\n\tEnd if\nEnd for each\nreturn $out\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(uniqueUsers([{name: \"Ann\"; mail: \"a1\"}; {name: \"Ann\"; mail: \"a2\"}]).length)\nIf (Not(New collection($got).equal(New collection(\"2\"); ck diacritical)))\n\treturn \"String(uniqueUsers([{name: 'Ann'; mail: 'a1'}; {name: 'Ann'; mail: 'a2'}]).length): expected 2, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "uniqueUsers([{name: \"Ann\"; mail: \"a1\"}; {name: \"Bo\"; mail: \"a1\"}]).length=1",
+    "same mail"
+   ]
+  ]
+ },
+ {
+  "id": "h27",
+  "split": "hints1",
+  "kind_of_bug": "ordinary",
+  "bug": "page starts one row too late",
+  "bug_file": "Methods/pageRows.4dm",
+  "prompt": "pageRows(rows; 2; 3) should return rows 4 to 6 of the list. It returns rows 5 to 7. Please fix it.",
+  "files": {
+   "Methods/pageRows.4dm": "#DECLARE($rows : Collection; $page : Integer; $size : Integer) : Collection\nvar $start : Integer\n$start:=(($page-1)*$size)+1\nreturn $rows.slice($start; $start+$size)\n"
+  },
+  "fix": {
+   "Methods/pageRows.4dm": "#DECLARE($rows : Collection; $page : Integer; $size : Integer) : Collection\nvar $start : Integer\n$start:=($page-1)*$size\nreturn $rows.slice($start; $start+$size)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=pageRows([1; 2; 3; 4; 5; 6; 7]; 2; 3).join(\",\")\nIf (Not(New collection($got).equal(New collection(\"4,5,6\"); ck diacritical)))\n\treturn \"pageRows([1; 2; 3; 4; 5; 6; 7]; 2; 3).join(','): expected 4,5,6, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "pageRows([1; 2; 3]; 1; 2).join(\",\")=\"1,2\"",
+    "first page"
+   ],
+   [
+    "pageRows([1; 2; 3]; 2; 2).join(\",\")=\"3\"",
+    "last page"
+   ]
+  ]
+ },
+ {
+  "id": "h28",
+  "split": "hints1",
+  "kind_of_bug": "ordinary",
+  "bug": "wrong sign in the called method",
+  "bug_file": "Methods/feeFor.4dm",
+  "prompt": "netPay(100) should be the amount less a fee of 3 percent, 97. It returns 103. netPay itself is right; please find the cause and fix it.",
+  "files": {
+   "Methods/feeFor.4dm": "#DECLARE($amount : Real) : Real\nreturn 0-($amount*0.03)\n",
+   "Methods/netPay.4dm": "#DECLARE($amount : Real) : Real\nreturn $amount-feeFor($amount)\n"
+  },
+  "fix": {
+   "Methods/feeFor.4dm": "#DECLARE($amount : Real) : Real\nreturn $amount*0.03\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=String(netPay(100))\nIf (Not(New collection($got).equal(New collection(\"97\"); ck diacritical)))\n\treturn \"String(netPay(100)): expected 97, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "netPay(200)=194",
+    "other"
+   ],
+   [
+    "feeFor(100)=3",
+    "fee"
+   ]
+  ]
+ },
+ {
+  "id": "h29",
+  "split": "hints1",
+  "kind_of_bug": "ordinary",
+  "bug": "state not checked before change",
+  "bug_file": "Classes/Stock.4dm",
+  "prompt": "A stock of 5 allows taking 8 and becomes negative. take must refuse more than there is, return false and leave the stock as it is. Please fix it.",
+  "files": {
+   "Classes/Stock.4dm": "Class constructor($n : Integer)\n\tThis.n:=$n\n\nFunction take($qty : Integer) : Boolean\n\tThis.n:=This.n-$qty\n\treturn This.n>=0\n",
+   "Methods/stockAfter.4dm": "#DECLARE($n : Integer; $qty : Integer) : Text\nvar $s : cs.Stock:=cs.Stock.new($n)\nvar $ok : Boolean:=$s.take($qty)\nreturn ($ok ? \"true \" : \"false \")+String($s.n)\n"
+  },
+  "fix": {
+   "Classes/Stock.4dm": "Class constructor($n : Integer)\n\tThis.n:=$n\n\nFunction take($qty : Integer) : Boolean\n\tIf ($qty>This.n)\n\t\treturn False\n\tEnd if\n\tThis.n:=This.n-$qty\n\treturn True\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=stockAfter(5; 8)\nIf (Not(New collection($got).equal(New collection(\"false 5\"); ck diacritical)))\n\treturn \"stockAfter(5; 8): expected false 5, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "stockAfter(1; 2)=\"false 1\"",
+    "refused"
+   ],
+   [
+    "stockAfter(5; 5)=\"true 0\"",
+    "all"
+   ],
+   [
+    "stockAfter(5; 2)=\"true 3\"",
+    "some"
+   ]
+  ]
+ },
+ {
+  "id": "h30",
+  "split": "hints1",
+  "kind_of_bug": "ordinary",
+  "bug": "two results swapped",
+  "bug_file": "Methods/rangeText.4dm",
+  "prompt": "rangeText([4; 1; 9]) should be \"1 to 9\" but it is \"9 to 1\". Please correct it.",
+  "files": {
+   "Methods/rangeText.4dm": "#DECLARE($n : Collection) : Text\nreturn String($n.max())+\" to \"+String($n.min())\n"
+  },
+  "fix": {
+   "Methods/rangeText.4dm": "#DECLARE($n : Collection) : Text\nreturn String($n.min())+\" to \"+String($n.max())\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text:=rangeText([4; 1; 9])\nIf (Not(New collection($got).equal(New collection(\"1 to 9\"); ck diacritical)))\n\treturn \"rangeText([4; 1; 9]): expected 1 to 9, got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "rangeText([5])=\"5 to 5\"",
+    "one"
+   ],
+   [
+    "rangeText([-1; 2])=\"-1 to 2\"",
+    "negative"
+   ]
+  ]
+ }
+]

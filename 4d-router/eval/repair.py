@@ -16,13 +16,13 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "router")]
 import compile_check, e2e
 
-TASKS = HERE / "repair_tasks.json"
+TASKS = HERE / os.environ.get("TASKS", "repair_tasks.json")   # hint_tasks.json has the same format
 
 
 def load():
     data = TASKS.read_bytes()
-    if hashlib.sha256(data).hexdigest() != (HERE / "repair_tasks.sha256").read_text().split()[0]:
-        raise SystemExit("repair_tasks.json differs from the frozen version")
+    if hashlib.sha256(data).hexdigest() != TASKS.with_suffix(".sha256").read_text().split()[0]:
+        raise SystemExit(f"{TASKS.name} differs from the frozen version")
     return json.loads(data)
 
 
