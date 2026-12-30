@@ -1,11 +1,12 @@
 {
  "comment": "Routing configuration (not knowledge). 'hints' are one-line index entries; 'skills' are deterministic signals: ext (file suffix), strong (score 3), weak (score 1, only in a 4D context).",
- "include": {"4dlang": ["?SKILL.md#writing-a-method-or-class-file+code", "references/pitfalls.md#operators"],
+ "include": {"4d-debugger": ["SKILL.md#session-steps", "SKILL.md#known-problems-in-0-2-0"],
+              "4dlang": ["?SKILL.md#writing-a-method-or-class-file+code", "references/pitfalls.md#operators"],
               "4dorda": ["SKILL.md#essentials", "references/classic-to-orda.md#equivalents", "references/data-model-classes.md#where-the-code-goes"]},
  "omit_rules": ["4dlang"],
  "companion": {"comment": "Add this skill's card when the selected skills mean writing 4D code: always, or if the request or a file name says so.",
                "skill": "4dlang",
-               "always": ["4dorda", "4dmodernise", "4dstartup", "4daikit", "4dembeddings", "4dcompile-errors"],
+               "always": ["4dorda", "4dmodernise", "4dstartup", "4daikit", "4dembeddings", "4dcompile-errors", "4d-debugger"],
                "if_code": ["4dform", "4dlocalise", "4dcatalog", "4dsqlite", "4djetdb", "4ddbf", "4dparadox", "4dixf", "4dfmp12", "4denablebutton", "4dscrollablearea"],
                "code": ["\\.4dm\\b", "\\b(method|function|code|class|script)s?\\b", "\\b(m[ée]thode|fonction|classe)s?\\b", "メソッド", "関数", "クラス", "コード"]},
  "hints": {
@@ -69,7 +70,7 @@
   "4dcomponents": {"ext": ["dependencies.json"], "strong": ["dependencies\\.json", "component.{0,30}(missing|stage|resolve)"], "weak": ["\\bcomponents?\\b"]},
   "4dconversion": {"ext": [".4db", ".4dc"], "strong": ["\\.4DB\\b", "binary (database|project)", "conversion (log|report)", "convert.{0,30}to (project|a project) mode"], "weak": ["\\bconver(t|sion)\\b.{0,30}database", "legacy database"]},
   "4dcss": {"ext": [".css"], "strong": ["dark ?mode", "style ?sheets?", "liquid glass", "fluent", "styleSheets?\\.css"], "weak": ["\\bstyles?\\b", "\\bthemes?\\b", "colou?rs?\\b", "\\bfonts?\\b", "\\bCSS\\b", "ダークモード"]},
-  "4d-debugger": {"strong": ["\\bDAP\\b", "debug (session|adapter|target)", "breakpoints?", "step[- ]?(over|into|out)", "4d-debugger"], "weak": ["debugg(er|ing)", "stack ?trace", "evaluate expression", "watchpoint"]},
+  "4d-debugger": {"strong": ["4d-debugger", "debug (session|adapter|target)", "\\b(attach|connect|launch|start|use|run|open|with)\\b.{0,15}\\bdebugger\\b", "\\bbreakpoints?\\b.{0,60}(\\b(debug\\w*|method|function|variable|stack|line \\d+)\\b|\\.4dm|\\$\\w)", "(\\b(debug\\w*|method|function|variable|stack)\\b|\\.4dm).{0,60}\\bbreakpoints?\\b", "\\bdebug\\w*\\b.{0,60}\\bstep[- ]?(over|into|out)\\b", "\\bstep[- ]?(over|into|out)\\b.{0,60}(\\bdebug\\w*\\b|\\.4dm)", "デバッガ", "ブレークポイント.{0,30}(メソッド|\\.4dm|行|変数)", "(メソッド|\\.4dm|行目).{0,30}ブレークポイント", "ステップ(実行|オーバー|イン|アウト)", "points? d['’]arr[êe]t"], "weak": ["\\bDAP\\b", "\\bbreakpoints?\\b", "debugg(er|ing)", "(stack ?trace|call ?stack)", "watchpoint", "ブレークポイント", "デバッグ", "d[ée]bogu(eur|age|er)"]},
   "4ddbf": {"ext": [".dbf", ".fpt", ".dbt", ".dbc"], "strong": ["\\bdbase\\b", "foxpro", "clipper", "\\.dbf\\b"], "weak": []},
   "4dembeddings": {"ext": [".gguf"], "strong": ["embedding model", "gguf"], "weak": ["embeddings?", "semantic search"]},
   "4denablebutton": {"strong": ["(ENABLE|DISABLE) BUTTON"], "weak": []},

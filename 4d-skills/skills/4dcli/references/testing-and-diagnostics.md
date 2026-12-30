@@ -213,6 +213,13 @@ With a handler installed, execution also **continues past** the statement
 that raised, so read the log as interleaved rather than sequential: the
 first error is the real one, and the ones after it are its consequences.
 
+### When the output does not explain a wrong result
+
+If the code runs, the error message and step markers above do not show the
+cause, and 4D Server is available, use
+[4d-debugger](../../4d-debugger/SKILL.md#before-you-debug) to read variables at
+a breakpoint. Bring one expression that fails and its expected value.
+
 ### File-sandbox chokepoint: SIGSEGV at open
 
 Under a write-restricted file sandbox (a workspace-write policy that denies
