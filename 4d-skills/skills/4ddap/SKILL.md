@@ -1,5 +1,5 @@
 ---
-name: 4d-debugger
+name: 4ddap
 description: >
   Drive a live 4D debugging session through the 4d-debugger bridge
   (DAP over TCP). Launch or attach to a 4D Server / 4D executable with

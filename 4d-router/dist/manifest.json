@@ -4,7 +4,6 @@
   "card_chars": 2400
  },
  "outputs": {
-  "cards/4d-debugger.md": "44b18a11937635d1663781c1bcd832cc2f8cc0ccf7c4868100078a7852c2bcfa",
   "cards/4daikit.md": "c00f1de6e70bbb78095515f38109c714fe02935cf80512b78f64c3ac8c008ac0",
   "cards/4dbugreport.md": "db0ad137352ea4511541dd25157b8ac29926d4fe170808c37604c87fe07e8cbf",
   "cards/4dcatalog.md": "aff86128081fe0967a4c40f800bb2d5f2ff3aff9a946d2f75d497fd4ff0273e8",
@@ -13,6 +12,7 @@
   "cards/4dcomponents.md": "8cc700d695f4a4d0ebb507ce6d0f478e3d3ff170c4916eecc2826a473acc334a",
   "cards/4dconversion.md": "24c958da30c36227f97306afa7445bb0a4587fa6a2b03d68d840930edf3dd082",
   "cards/4dcss.md": "b65d9870c3c0a22030cf7206da7cad6a7c605be529f091850d2b982d1699fd95",
+  "cards/4ddap.md": "1db2498a8b9af4f835c00f62982c17b6ef3d17308320d7f746590969bd64da70",
   "cards/4ddbf.md": "fe9b19bdc56309b704dee66b4d033ea4673205f03afa2537cc0cd3b55e5e952e",
   "cards/4dembeddings.md": "aa092cb9921cb077cd70fcc9e1b676c92eedf4a303a87e186fed7e12638a871f",
   "cards/4denablebutton.md": "c00272094c809928b0994db086789f6ad8ea8c8c67394820fb18348379f8c255",
@@ -54,14 +54,13 @@
   "cards/technote-localise-screenshots.md": "2a358d62fbfbfc577e4a386dbe2ae2fa850db89984cf8a9e9eebea5c0faca1f8",
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
-  "index.json": "ba93705ca14c652406d9e6a45c0fbe0ad0815087b38419c1b65639a7acfeb3df"
+  "index.json": "b75bbb226c7881622373ff44bbc148abd0dc069364afd555d3aaf7286d694ea6"
  },
  "profile": "small-model-32k",
- "rules_sha256": "b4620fb9e73be302d7da1cc53e9cb137dab974a5426437963176be3742cde325",
- "source_commit": "ea00036cddf495070189e8e33304913d193cc5da",
+ "rules_sha256": "2c4eb0f62fd5b472cf1df59d09e4c6dc70d22d75dbba271db99ae9c43f747f76",
+ "source_commit": "df4c3115e17d750a5608ed120065ef138f14225e",
  "source_dirty": false,
  "sources": {
-  "skills/4d-debugger/SKILL.md": "4ee644f9cf7c541bea1525a82e8b8d6bcb7accbb02f2aee5c22c051faf893272",
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
   "skills/4daikit/references/async-streaming.md": "4d60dea114a90e906b7e97f1b341f0aa010eaf13b8fd24ccff79bd21349412a0",
   "skills/4dbugreport/SKILL.md": "2a9c1c56f8c201762eaac92d9d9e74cc99f00a08f6921c94c1594a376761a058",
@@ -97,6 +96,7 @@
   "skills/4dcss/SKILL.md": "f7f2f311726e3c28c767408c1d42335dc5e17fe7db6d5ba7dc495d697944c5d2",
   "skills/4dcss/references/dark-mode.md": "b659f2f1a096eba866cfbf2b3ad2c84a5ca64221c90fe4474a795f4f3d7ac120",
   "skills/4dcss/references/form-themes.md": "e4af76ec539671dbb51b51502b7a8561a38e7ee38c66af36cf9d307eee624894",
+  "skills/4ddap/SKILL.md": "10295750f5a5ba2b7f7047e11fc90e3ea0c2a974621dbb284f7793761e04b5e2",
   "skills/4ddbf/SKILL.md": "8c9cc0c7875bc4d254dfa9b1d3c3ec72da2ca1ad0d5d3c5d0cab3ffdec3a2b0e",
   "skills/4ddbf/references/dbase-to-4d.md": "bd2ed9790b7f23639e9587c23e38e5f7ebc4a595ed0d14c52df13e24b8bc9b69",
   "skills/4dembeddings/SKILL.md": "015084661357c02624ed0fa47be050a3271fdfc6ede2880289fa3fd0d58f309d",
