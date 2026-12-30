@@ -83,6 +83,10 @@ Currently the release provides platform-specific builds of:
   non-authoritative `.4DSettings` lookup, deterministic geometry, and
   optional language-reference adapters; macOS universal, Windows x64 and
   Linux x64/arm64, published separately by `miyako/4dref`)
+* `4d-debugger` (DAP bridge to the 4D debugger: launch/attach,
+  breakpoints, stop inspection, evaluate, stepping; macOS universal,
+  Linux x64/arm64 and Windows x64, published separately by
+  `miyako/tool4d-dap-stdio`)
 
 `jetdb` is built from the pinned `vendor/jetdb` submodule (upstream
 `dominion525/jetdb`, pure Rust, no C dependencies) with `cargo build
@@ -352,6 +356,10 @@ Follow [fourdform provisioning](references/tool-provisioning.md#fourdform) for i
 ### 4dcompile-errors provisioning
 
 Follow [4dcompile-errors provisioning](references/tool-provisioning.md#4dcompile-errors) for its separately published assets and verification.
+
+### 4d-debugger provisioning
+
+Follow [4d-debugger provisioning](references/tool-provisioning.md#4d-debugger) for its separately published assets and verification.
 
 ### dependencies-cli provisioning
 
