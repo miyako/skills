@@ -1,0 +1,264 @@
+[
+ {
+  "id": "k01",
+  "split": "compile2",
+  "name": "reverseWords",
+  "kind": "method",
+  "prompt": "Write a 4D project method reverseWords(sentence : Text) : Text that returns the words of the sentence in reverse order, separated by single spaces.",
+  "checks": [
+   [
+    "reverseWords(\"one two three\")=\"three two one\"",
+    "three"
+   ],
+   [
+    "reverseWords(\"solo\")=\"solo\"",
+    "one"
+   ],
+   [
+    "reverseWords(\"\")=\"\"",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/reverseWords.4dm"
+  ],
+  "reference": "#DECLARE($sentence : Text) : Text\nreturn Split string($sentence; \" \"; sk ignore empty strings).reverse().join(\" \")\n"
+ },
+ {
+  "id": "k02",
+  "split": "compile2",
+  "name": "movingAverage",
+  "kind": "method",
+  "prompt": "Write a 4D project method movingAverage(values : Collection; size : Integer) : Collection that returns the average of each group of size neighbouring numbers, in order. Return an empty collection when there are fewer than size values.",
+  "checks": [
+   [
+    "movingAverage([1; 2; 3; 4]; 2).equal([1.5; 2.5; 3.5])",
+    "pairs"
+   ],
+   [
+    "movingAverage([1; 2]; 3).length=0",
+    "short"
+   ],
+   [
+    "movingAverage([4]; 1).equal([4])",
+    "one"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/movingAverage.4dm"
+  ],
+  "reference": "#DECLARE($values : Collection; $size : Integer) : Collection\nvar $r : Collection:=[]\nvar $i : Integer\nFor ($i; 0; $values.length-$size)\n\t$r.push($values.slice($i; $i+$size).average())\nEnd for\nreturn $r\n"
+ },
+ {
+  "id": "k03",
+  "split": "compile2",
+  "name": "isPrime",
+  "kind": "method",
+  "prompt": "Write a 4D project method isPrime(n : Integer) : Boolean that returns True when n is a prime number.",
+  "checks": [
+   [
+    "isPrime(2)",
+    "two"
+   ],
+   [
+    "Not(isPrime(1))",
+    "one"
+   ],
+   [
+    "Not(isPrime(49))",
+    "square"
+   ],
+   [
+    "isPrime(97)",
+    "ninety-seven"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/isPrime.4dm"
+  ],
+  "reference": "#DECLARE($n : Integer) : Boolean\nvar $i : Integer\nIf ($n<2)\n\treturn False\nEnd if\n$i:=2\nWhile (($i*$i)<=$n)\n\tIf (($n%$i)=0)\n\t\treturn False\n\tEnd if\n\t$i+=1\nEnd while\nreturn True\n"
+ },
+ {
+  "id": "k04",
+  "split": "compile2",
+  "name": "invertMap",
+  "kind": "method",
+  "prompt": "Write a 4D project method invertMap(source : Object) : Object. All values of source are texts. Return a new object whose property names are those values and whose values are the original property names.",
+  "checks": [
+   [
+    "invertMap({a: \"x\"; b: \"y\"}).x=\"a\"",
+    "first"
+   ],
+   [
+    "invertMap({a: \"x\"; b: \"y\"}).y=\"b\"",
+    "second"
+   ],
+   [
+    "OB Is empty(invertMap({}))",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/invertMap.4dm"
+  ],
+  "reference": "#DECLARE($source : Object) : Object\nvar $r : Object:={}\nvar $k : Text\nFor each ($k; $source)\n\t$r[$source[$k]]:=$k\nEnd for each\nreturn $r\n"
+ },
+ {
+  "id": "k05",
+  "split": "compile2",
+  "name": "maskCard",
+  "kind": "method",
+  "prompt": "Write a 4D project method maskCard(number : Text) : Text that replaces every character except the last four by an asterisk. Texts of four characters or fewer are returned unchanged.",
+  "checks": [
+   [
+    "maskCard(\"12345678\")=\"****5678\"",
+    "eight"
+   ],
+   [
+    "maskCard(\"1234\")=\"1234\"",
+    "four"
+   ],
+   [
+    "maskCard(\"\")=\"\"",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/maskCard.4dm"
+  ],
+  "reference": "#DECLARE($number : Text) : Text\nvar $n : Integer:=Length($number)-4\nIf ($n<=0)\n\treturn $number\nEnd if\nreturn (\"*\"*$n)+Substring($number; $n+1)\n"
+ },
+ {
+  "id": "k06",
+  "split": "compile2",
+  "name": "quarterOf",
+  "kind": "method",
+  "prompt": "Write a 4D project method quarterOf(day : Date) : Text that returns the quarter and year of the date, for example \"Q3 2026\".",
+  "checks": [
+   [
+    "quarterOf(!2026-07-01!)=\"Q3 2026\"",
+    "july"
+   ],
+   [
+    "quarterOf(!2025-12-31!)=\"Q4 2025\"",
+    "december"
+   ],
+   [
+    "quarterOf(!2024-03-31!)=\"Q1 2024\"",
+    "march"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/quarterOf.4dm"
+  ],
+  "reference": "#DECLARE($day : Date) : Text\nreturn \"Q\"+String(((Month of($day)-1)\\3)+1)+\" \"+String(Year of($day))\n"
+ },
+ {
+  "id": "k07",
+  "split": "compile2",
+  "name": "Tally",
+  "kind": "class",
+  "prompt": "Write a 4D class Tally. Function vote(name : Text) counts one vote for that name. Function votesFor(name : Text) : Integer returns its votes, 0 when unknown. The computed property leader returns the name with the most votes, or an empty text without votes.",
+  "checks": [
+   [
+    "cs.Tally.new().leader=\"\"",
+    "empty"
+   ],
+   [
+    "tallyDemo().votesFor(\"bo\")=2",
+    "count"
+   ],
+   [
+    "tallyDemo().votesFor(\"zz\")=0",
+    "unknown"
+   ],
+   [
+    "tallyDemo().leader=\"bo\"",
+    "leader"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Classes/Tally.4dm"
+  ],
+  "reference": "property votes : Object\n\nClass constructor()\n\tThis.votes:={}\n\nFunction vote($name : Text)\n\tThis.votes[$name]:=This.votesFor($name)+1\n\nFunction votesFor($name : Text) : Integer\n\tIf (This.votes[$name]=Null)\n\t\treturn 0\n\tEnd if\n\treturn This.votes[$name]\n\nFunction get leader() : Text\n\tvar $r; $k : Text\n\tvar $m : Integer:=0\n\tFor each ($k; This.votes)\n\t\tIf (This.votes[$k]>$m)\n\t\t\t$m:=This.votes[$k]\n\t\t\t$r:=$k\n\t\tEnd if\n\tEnd for each\n\treturn $r\n"
+ },
+ {
+  "id": "k08",
+  "split": "compile2",
+  "name": "Rectangle",
+  "kind": "class",
+  "prompt": "Write a 4D class Rectangle. The constructor takes width : Real and height : Real. The computed properties area and isSquare return the area and whether both sides are equal. Function scaled(factor : Real) : cs.Rectangle returns a new rectangle with both sides multiplied by factor.",
+  "checks": [
+   [
+    "cs.Rectangle.new(2; 3).area=6",
+    "area"
+   ],
+   [
+    "cs.Rectangle.new(2; 2).isSquare",
+    "square"
+   ],
+   [
+    "Not(cs.Rectangle.new(2; 3).isSquare)",
+    "not square"
+   ],
+   [
+    "cs.Rectangle.new(2; 3).scaled(2).area=24",
+    "scaled"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Classes/Rectangle.4dm"
+  ],
+  "reference": "property width; height : Real\n\nClass constructor($width : Real; $height : Real)\n\tThis.width:=$width\n\tThis.height:=$height\n\nFunction get area() : Real\n\treturn This.width*This.height\n\nFunction get isSquare() : Boolean\n\treturn This.width=This.height\n\nFunction scaled($factor : Real) : cs.Rectangle\n\treturn cs.Rectangle.new(This.width*$factor; This.height*$factor)\n"
+ },
+ {
+  "id": "k09",
+  "split": "compile2",
+  "name": "stockAlerts",
+  "kind": "method",
+  "prompt": "Write a 4D project method stockAlerts(items : Collection) : Collection. Each item is an object with name (text), stock (number) and minimum (number, may be missing and then counts as 5). Return the names of the items whose stock is below their minimum, in alphabetical order.",
+  "checks": [
+   [
+    "stockAlerts([{name: \"pen\"; stock: 1; minimum: 3}; {name: \"ink\"; stock: 4}; {name: \"cap\"; stock: 9; minimum: 2}]).join(\",\")=\"ink,pen\"",
+    "two"
+   ],
+   [
+    "stockAlerts([]).length=0",
+    "empty"
+   ],
+   [
+    "stockAlerts([{name: \"a\"; stock: 5}]).length=0",
+    "equal"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/stockAlerts.4dm"
+  ],
+  "reference": "#DECLARE($items : Collection) : Collection\nvar $r : Collection:=[]\nvar $i : Object\nvar $m : Real\nFor each ($i; $items)\n\t$m:=5\n\tIf ($i.minimum#Null)\n\t\t$m:=$i.minimum\n\tEnd if\n\tIf ($i.stock<$m)\n\t\t$r.push($i.name)\n\tEnd if\nEnd for each\nreturn $r.orderBy()\n"
+ },
+ {
+  "id": "k10",
+  "split": "compile2",
+  "name": "formatDuration",
+  "kind": "method",
+  "prompt": "Write a 4D project method formatDuration(seconds : Integer) : Text that returns hours, minutes and seconds as h:mm:ss, for example 3725 gives \"1:02:05\".",
+  "checks": [
+   [
+    "formatDuration(3725)=\"1:02:05\"",
+    "hour"
+   ],
+   [
+    "formatDuration(0)=\"0:00:00\"",
+    "zero"
+   ],
+   [
+    "formatDuration(36000)=\"10:00:00\"",
+    "ten hours"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/formatDuration.4dm"
+  ],
+  "reference": "#DECLARE($seconds : Integer) : Text\nreturn String($seconds\\3600)+\":\"+String(($seconds\\60)%60; \"00\")+\":\"+String($seconds%60; \"00\")\n"
+ }
+]

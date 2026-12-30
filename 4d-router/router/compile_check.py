@@ -1,6 +1,6 @@
 """Compile a 4D project whenever its source files change, and tell the model what is wrong.
 
-The proxy calls Watcher.attach() on each request. When a tool has just run and a .4dm file is
+The proxy calls Watcher.apply() on each request. When a tool has just run and a .4dm file is
 different, a copy of the project is compiled with tool4d and the first errors are appended to
 that tool's result. The model neither has to ask for the check nor can skip it. Only the newest
 report stays in the conversation, so repeated attempts do not fill the context.
@@ -12,6 +12,10 @@ import hashlib, json, re, shutil, subprocess, sys, tempfile, threading, unicoded
 from pathlib import Path
 
 MAX_ERRORS, MAX_LINE, TIMEOUT = 5, 160, 60
+INSTRUCTION = ("Write code into the project's files with your tools, not in the chat. After each change to a .4dm file "
+               "the 4D project is compiled automatically and the result is added to that tool's output. If it lists "
+               "errors, fix the file and look at the next result. You are finished only when it reports no errors.")
+UNDECLARED = re.compile(r"^The variable ([^$].*) has not been explicitly declared\.?$")
 DRIVER = '''var $r : Object:=Compile project(File("/PACKAGE/copy/Project/%s"); {targets: []})
 var $out : Collection:=[]
 var $e : Object
@@ -76,6 +80,13 @@ def compile_copy(project, tool4d):
         return out
 
 
+def explain(message, source):
+    """4D takes an unknown command for a variable. Say so when the source calls it like a command."""
+    m = UNDECLARED.match(message)
+    call = m and re.search(r"(?<![\w$.])" + re.escape(m[1]) + r"(?=\s*\()", source, re.I)
+    return f"`{call[0]}` is not a 4D command or a method of this project" if call else message
+
+
 def describe(errors, changed, before, read):
     """Text for the model: errors in changed files, then errors elsewhere that were not there before."""
     mine = [e for e in errors if e["file"] in changed]
@@ -83,9 +94,10 @@ def describe(errors, changed, before, read):
     lines_hit = {}  # one row per source line, with at most two messages; more only repeat the cause
     for e in sorted(mine, key=lambda e: (e["file"], e["line"] or 0)) + other:
         said = lines_hit.setdefault((e["file"], e["line"]), [])
-        if e["message"] not in said and len(said) < 2:
-            said.append(e["message"])
-    rows = [{"file": f, "line": n, "message": "; ".join(said)} for (f, n), said in lines_hit.items()]
+        text = explain(e["message"], read(e["file"], e["line"]))
+        if text not in said:
+            said.append(text)
+    rows = [{"file": f, "line": n, "message": "; ".join(sorted(said, key=lambda t: "is not a 4D command" not in t)[:2])} for (f, n), said in lines_hit.items()]
     names = ", ".join(sorted(changed))
     if not rows:
         return f"[4D compiler, run automatically after this change] No errors in {names}."
@@ -140,6 +152,16 @@ class Watcher:
         self.seen = now
         self.runs += 1
         return describe(errors, changed, self.before, self.source) if changed else ""
+
+    def apply(self, body):
+        """The request with the instruction (only if the client offers tools) and the newest report."""
+        messages = self.attach(body.get("messages") or [])
+        if body.get("tools"):
+            if messages and messages[0].get("role") in ("system", "developer"):
+                messages = [append(messages[0], INSTRUCTION), *messages[1:]]
+            else:
+                messages = [{"role": "system", "content": INSTRUCTION}, *messages]
+        return {**body, "messages": messages}
 
     def attach(self, messages):
         """The messages, with the newest report appended to the tool result it belongs to."""

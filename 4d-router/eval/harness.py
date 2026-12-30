@@ -177,7 +177,8 @@ class Proxy(BaseHTTPRequestHandler):
                     messages.insert(0, {"role": "system", "content": block})
         if STATE["watcher"]:
             try:
-                messages = body["messages"] = STATE["watcher"].attach(messages)
+                body = STATE["watcher"].apply({**body, "messages": messages})
+                messages = body["messages"]
             except auto.CheckFailed as e:
                 STATE["errors"].append(f"compile check: {e}"[:200])
         body["model"] = "local"

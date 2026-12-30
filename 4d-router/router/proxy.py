@@ -74,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
             return body
         runs = watcher.runs
         try:
-            body = {**body, "messages": watcher.attach(body["messages"])}
+            body = watcher.apply(body)
         except Exception as e:  # never block the request because the check failed; say so
             print(f"COMPILE CHECK FAILED, nothing added: {e}", file=sys.stderr, flush=True)
         if watcher.runs != runs:

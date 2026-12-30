@@ -202,6 +202,24 @@ class CompileCheck(unittest.TestCase):
         self.errors.append({"file": "Sources/Methods/old.4dm", "line": 1, "message": "Wrong argument type"})
         self.assertIn("Wrong argument type", self.watcher.attach(self.messages)[-1]["content"])
 
+    def test_invented_command_is_named(self):
+        self.write("$t:=Format($n)\n", (1, "Syntax error"), (1, "The variable FORMAT has not been explicitly declared."))
+        self.assertIn("-> `Format` is not a 4D command or a method of this project; Syntax error",
+                      self.watcher.attach(self.messages)[-1]["content"])
+        real = "The variable TOTAL has not been explicitly declared."
+        self.assertEqual(real, compile_check.explain(real, "total:=Round($a; 2)"))
+        local = "The variable $X has not been explicitly declared."
+        self.assertEqual(local, compile_check.explain(local, "For each ($x; $a)"))
+
+    def test_instruction_only_when_the_client_has_tools(self):
+        plain = {"messages": self.messages}
+        self.assertEqual(plain, self.watcher.apply(plain))
+        body = {"messages": [{"role": "system", "content": "S"}, *self.messages], "tools": [{}]}
+        got = self.watcher.apply(body)
+        self.assertTrue(got["messages"][0]["content"].startswith("S\n\nWrite code into"))
+        self.assertEqual(got, self.watcher.apply(body))
+        self.assertEqual("system", self.watcher.apply({**plain, "tools": [{}]})["messages"][0]["role"])
+
     def test_undoing_the_change_withdraws_the_report(self):
         self.write("x\n", (1, "Bad"))
         self.watcher.attach(self.messages)

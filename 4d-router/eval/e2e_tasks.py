@@ -59,3 +59,4 @@ HELPERS = {
 
 # for compile_tasks.json: a filled playlist, since a check is a single expression
 HELPERS["playlistDemo"] = ('#DECLARE() : cs.Playlist\nvar $p : cs.Playlist:=cs.Playlist.new()\n$p.add("a"; 100)\n$p.add("b"; 145)\nreturn $p\n')
+HELPERS["tallyDemo"] = ('#DECLARE() : cs.Tally\nvar $t : cs.Tally:=cs.Tally.new()\n$t.vote("al")\n$t.vote("bo")\n$t.vote("bo")\nreturn $t\n')
