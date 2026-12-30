@@ -8,6 +8,8 @@ counts tokens with the model's own template. In both, the prompt tells the model
 ./check.sh, which compiles the project. Two more arms (--arms) leave that out: "router-nocheck"
 has no compiler at all, as for a user without a check script, and in "router-auto" the proxy
 compiles after each change and adds the errors to the tool result (router/compile_check.py).
+"router-run" also runs the project's `check` method once it compiles (router/run_check.py). It is for the
+bug-repair tasks: --tasks repair_tasks.json, whose prompts state the symptom and never the file.
 The harness runs under sandbox-exec: network
 to localhost only, no reads of the user's home folder, writes only inside the run folder.
 
@@ -42,7 +44,7 @@ ROOT = Path(os.environ.get("HARNESS_HOME") or "~/.cache/4d-harness-eval").expand
 SKILLS = Path(os.environ.get("SKILLS_DIR") or PACKAGE.parent / "4d-skills").resolve()
 DIST = Path(os.environ.get("DIST_DIR") or PACKAGE / "dist").resolve()
 sys.path[:0] = [str(HERE), str(PACKAGE / "router")]
-import compile_check as auto, host as H, llama, guidance, e2e
+import compile_check as auto, run_check, host as H, llama, guidance, e2e, repair
 from e2e_tasks import HELPERS
 
 TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "600"))
@@ -176,6 +178,9 @@ class Proxy(BaseHTTPRequestHandler):
                 else:
                     messages.insert(0, {"role": "system", "content": block})
         if STATE["watcher"]:
+            if STATE["first_edit"] is None:   # which files did the first change touch?
+                now, start = STATE["watcher"].snapshot(), STATE["watcher"].start
+                STATE["first_edit"] = sorted(f for f in {*now, *start} if now.get(f) != start.get(f)) or None
             try:
                 body = STATE["watcher"].apply({**body, "messages": messages})
                 messages = body["messages"]
@@ -399,6 +404,9 @@ def run_one(harness, arm, model, task, proxy_port, check_port, host, mock, logs)
     ws, home = run / "ws", run / "home"
     for d in (ws / "Project/Sources/Methods", ws / "Project/Sources/Classes", home, run / "tmp"):
         d.mkdir(parents=True)
+    fixing = "bug_file" in task
+    if fixing:
+        repair.workspace(ws, task, name="E2E")
     (ws / "Project/E2E.4DProject").write_text('{"compatibilityVersion":2100}')
     for name, src in HELPERS.items():
         if any(name + "(" in c for c, _ in task["checks"]):
@@ -414,11 +422,17 @@ def run_one(harness, arm, model, task, proxy_port, check_port, host, mock, logs)
     rel = target(ws, task).relative_to(ws).as_posix()
     prompt = (f"{task['prompt']}\n\nThis is a 4D project. Write the code in the file {rel}."
               + " Then run ./check.sh, which compiles the project, and fix any errors until it prints OK." * self_check)
+    if fixing:
+        prompt = f"{task['prompt']}\n\nThis is a 4D project. Its source files are in Project/Sources."
+    watcher = None
+    if arm in ("router-auto", "router-run"):
+        runner = run_check.Runner(auto.find_project(ws), e2e.TOOL4D, "check") if arm == "router-run" else None
+        watcher = auto.Watcher(ws, e2e.TOOL4D, runner=runner)
     STATE.clear()
     STATE.update(ws=ws, task=task, arm=arm, model=model, host=host, mock=mock, checks=0, last_check=None,
                  requests=0, errors=[], other_paths=set(), prompt_sizes=[], prompt_total=0, completion_total=0,
                  tool_calls=0, loaded=set(), block=None, selected=[], route_usage=None, dump=[] if mock else None,
-                 watcher=auto.Watcher(ws, e2e.TOOL4D) if arm == "router-auto" else None)
+                 watcher=watcher, first_edit=None)
     base = f"http://127.0.0.1:{proxy_port}/v1"
     argv, extra = command(harness, arm, ws, home, base, task, prompt)
     setup = extra.pop("_SETUP", None)
@@ -439,6 +453,18 @@ def run_one(harness, arm, model, task, proxy_port, check_port, host, mock, logs)
     text = out.read_text(errors="replace") if out.is_file() else ""
     if mock:
         result = {"compiled": None, "passed": None, "detail": "mock"}
+    elif fixing:
+        sources = ws / "Project/Sources"
+        files = {p.relative_to(sources).as_posix(): p.read_text(errors="replace") for d in ("Methods", "Classes")
+                 for p in (sources / d).glob("*.4dm") if p.stem != "check"}
+        changed = sorted(f for f in files if files[f] != task["files"].get(f))
+        try:
+            result = repair.grade(task, files, e2e.TOOL4D)
+        except auto.CheckFailed as e:
+            result = {"compiled": None, "visible": None, "passed": None, "detail": str(e)}
+        first = STATE["first_edit"] or [f"Sources/{f}" for f in changed]
+        result.update(changed=changed, first_edit=first, first_edit_right=first == [f"Sources/{task['bug_file']}"],
+                      last_report=(watcher.note or ("", None))[1] if watcher else None)
     elif text.strip():
         result = e2e.verify(task, f"```4d\n{text}\n```")
     else:
@@ -470,6 +496,10 @@ def main():
     arms_of = (lambda h: a.arms) if a.arms else arms
     tasks = json.loads(Path(a.tasks).read_text())
     tasks = tasks["tasks"] if isinstance(tasks, dict) else tasks
+    for t in tasks:
+        if "bug_file" in t:
+            folder, file = t["bug_file"].split("/")
+            t.update(kind="class" if folder == "Classes" else "method", name=file[:-4])
     out = Path(a.out)
     logs = out.parent / ("mock-logs" if a.mock else "logs")
     logs.mkdir(parents=True, exist_ok=True)
