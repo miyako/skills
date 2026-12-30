@@ -4,6 +4,7 @@
   "card_chars": 2400
  },
  "outputs": {
+  "cards/4d-debugger.md": "44b18a11937635d1663781c1bcd832cc2f8cc0ccf7c4868100078a7852c2bcfa",
   "cards/4daikit.md": "c00f1de6e70bbb78095515f38109c714fe02935cf80512b78f64c3ac8c008ac0",
   "cards/4dbugreport.md": "db0ad137352ea4511541dd25157b8ac29926d4fe170808c37604c87fe07e8cbf",
   "cards/4dcatalog.md": "aff86128081fe0967a4c40f800bb2d5f2ff3aff9a946d2f75d497fd4ff0273e8",
@@ -53,13 +54,14 @@
   "cards/technote-localise-screenshots.md": "2a358d62fbfbfc577e4a386dbe2ae2fa850db89984cf8a9e9eebea5c0faca1f8",
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
-  "index.json": "a0b65d24ce7b6d2f183442e945fde82a1ffef892fe66d8a40684757d7ec16a62"
+  "index.json": "ba93705ca14c652406d9e6a45c0fbe0ad0815087b38419c1b65639a7acfeb3df"
  },
  "profile": "small-model-32k",
- "rules_sha256": "de778addee8b7bcf3327b1b9659a36639b01a9668ca53366f3e64e702868f070",
- "source_commit": "1303d97b94713ad0a599c913ab712b32ef3cf419",
+ "rules_sha256": "b4620fb9e73be302d7da1cc53e9cb137dab974a5426437963176be3742cde325",
+ "source_commit": "ea00036cddf495070189e8e33304913d193cc5da",
  "source_dirty": false,
  "sources": {
+  "skills/4d-debugger/SKILL.md": "4ee644f9cf7c541bea1525a82e8b8d6bcb7accbb02f2aee5c22c051faf893272",
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
   "skills/4daikit/references/async-streaming.md": "4d60dea114a90e906b7e97f1b341f0aa010eaf13b8fd24ccff79bd21349412a0",
   "skills/4dbugreport/SKILL.md": "2a9c1c56f8c201762eaac92d9d9e74cc99f00a08f6921c94c1594a376761a058",
@@ -188,10 +190,10 @@
   "skills/4dsqlite/SKILL.md": "bb9112586b2dea9069485cbd9cfce0d384d5829863759f8c5d54261315b14fd0",
   "skills/4dsqlite/references/sqlite-to-4d.md": "0f27a4f7d114d49f77c7b21b68623657a32bcec62cf79539ae7b029ff02ac179",
   "skills/4dstartup/SKILL.md": "6eee371ef6936dea3cffb428aada75e85f2b25fcbabf04ee892e71867e0b32ff",
-  "skills/4dtools/SKILL.md": "c35740e6ac226539a3e83955f1f8f8aca46b2f0f58371cfd10c345d296ba8cd9",
+  "skills/4dtools/SKILL.md": "4544e9d612555a56db820c91661bc6652fd4229d0aab710a1509aaeb0cb93732",
   "skills/4dtools/references/historical-recipes.md": "0297a0dba3f4d15ef8932da06ef68fec5400acf74410ec4b23e02b6ee367e238",
-  "skills/4dtools/references/tool-catalog.md": "e2613e493c35d22e52e15339584e1109f4dc81714c5b2b30008857d164e07b94",
-  "skills/4dtools/references/tool-provisioning.md": "742ae90e2c346fd92a18ceaade1ac5d579c5868d3663f0917768c032112a89f7",
+  "skills/4dtools/references/tool-catalog.md": "f347530b9d9ed94745605179b5f5f52ce2a8fe947588cfad8714d281702d500d",
+  "skills/4dtools/references/tool-provisioning.md": "4b19e4a3e825172f9763da9589be0302418c89b36693371283527bf00328a90c",
   "skills/4dtools/references/tool-verification.md": "aae1394e130e1d4428901ccb84bb225f0718d892e9b5d3e3a454d0f59491d832",
   "skills/4dtps/SKILL.md": "28ea0474a9dffbd6e0b758bc450202819414f6ed1f37452b4d7e383d281bfb53",
   "skills/4dtps/references/clarion-to-4d.md": "fa9e3c25a03c4fde8e65fddd2349f3391ba1e1d853f76d0dd54ed8972e636733",
