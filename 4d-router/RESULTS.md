@@ -464,3 +464,33 @@ between 6 and 42.
   round 1 run with either card, so it was left out of round 2.
 
 Data: `eval/runs/syntax-ab.jsonl`, `eval/runs/syntax-ab-fresh.jsonl`.
+
+## Pairing the 4dlang card with code-writing skills
+
+The router now adds `4dlang` when the picked skills mean writing 4D code
+(`companion` in `rules.json`). Eight coding tasks on ORDA and on modernising
+old code went through the real routing and tool loop with pairing off and on
+(`eval/pair_tasks.py`, `eval/pair_ab.py`): five models, two seeds, graded by
+running the answer. The tasks were fixed before the rule was written; their
+wording was changed once, before any model saw them, because naming a `.4dm`
+file already selected `4dlang`.
+
+| | Pairing off | Pairing on |
+|---|---|---|
+| All runs | 32/80 | 40/80 |
+| Runs where pairing changed the prompt | 2/13 | 10/13 |
+
+In 67 of the 80 runs pairing changed nothing: the model had picked `4dlang`
+itself (63) or no skill at all (4). Those runs count once for both columns.
+Of the 13 others, 8 answers were gained and none lost. Ten of the 13 are the
+two modernising tasks, so evidence for ORDA rests on three runs. Where the card
+was added, the peak context grew from about 1,800 to 3,300 tokens.
+
+Routing, replayed over 1,356 recorded model choices: no required skill was
+lost, nothing was added to requests that had no guidance, and 195 choices
+gained the card. In 36 of those the labels did not call for it, for example
+"The window closes immediately as soon as the app launches". Forms, SQLite,
+AI Kit and the other paired skills were checked for routing only, not for
+answer quality. LFM2.5 was not run.
+
+Data: `eval/runs/pair-ab.jsonl`.

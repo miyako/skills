@@ -11,6 +11,8 @@ To use it, see [INSTALL.md](INSTALL.md). For what was learned, see [SUMMARY.md](
 1. **Route (host side, separate context).** For each request the host asks the local model to pick at
    most three skills from a one-line index, with output constrained by a JSON schema. Skills that an
    open file's suffix identifies are added. The model cannot skip this step.
+   If the picked skills mean writing 4D code, the `4dlang` card is added too, as a fourth card if needed
+   (`companion` in `rules.json`). It is never added when nothing was picked.
 2. **Inject.** The compact cards of the picked skills are appended to the system message.
 3. **Retrieve.** The model may call `read_section` for bounded, paginated canonical sections of the
    picked skills. If nothing was picked, it gets no guidance and no tools.
