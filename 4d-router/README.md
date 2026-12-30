@@ -16,6 +16,9 @@ To use it, see [INSTALL.md](INSTALL.md). For what was learned, see [SUMMARY.md](
 2. **Inject.** The compact cards of the picked skills are appended to the system message.
 3. **Retrieve.** The model may call `read_section` for bounded, paginated canonical sections of the
    picked skills. If nothing was picked, it gets no guidance and no tools.
+4. **Compile (optional).** With `--project` and `--tool4d`, the proxy compiles a copy of the project after
+   each change to a `.4dm` file and appends the first errors to that tool's result
+   ([`router/compile_check.py`](router/compile_check.py)). Only the newest report stays in the context.
 
 ## What costs tokens
 

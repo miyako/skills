@@ -4,7 +4,11 @@
 Arms: "native" (the harness with the skills installed in its own skill folder; Aider has
 no skill support, so its arm is "bare") and "router" (no skills installed; a proxy adds the
 routed cards to the system message). Every model request goes through that proxy, which
-counts tokens with the model's own template. The harness runs under sandbox-exec: network
+counts tokens with the model's own template. In both, the prompt tells the model to run
+./check.sh, which compiles the project. Two more arms (--arms) leave that out: "router-nocheck"
+has no compiler at all, as for a user without a check script, and in "router-auto" the proxy
+compiles after each change and adds the errors to the tool result (router/compile_check.py).
+The harness runs under sandbox-exec: network
 to localhost only, no reads of the user's home folder, writes only inside the run folder.
 
     harness.py --mock      # dry run, no model needed
@@ -38,7 +42,7 @@ ROOT = Path(os.environ.get("HARNESS_HOME") or "~/.cache/4d-harness-eval").expand
 SKILLS = Path(os.environ.get("SKILLS_DIR") or PACKAGE.parent / "4d-skills").resolve()
 DIST = Path(os.environ.get("DIST_DIR") or PACKAGE / "dist").resolve()
 sys.path[:0] = [str(HERE), str(PACKAGE / "router")]
-import host as H, llama, guidance, e2e
+import compile_check as auto, host as H, llama, guidance, e2e
 from e2e_tasks import HELPERS
 
 TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "600"))
@@ -164,13 +168,19 @@ class Proxy(BaseHTTPRequestHandler):
             return self.reply(400, b'{"error":{"message":"request limit for this run reached"}}')
         messages = body.get("messages") or []
         note_loaded(messages)
-        if STATE["arm"] == "router":
+        if STATE["arm"].startswith("router"):
             block = cards_block()
             if block:
                 if messages and messages[0].get("role") in ("system", "developer"):
                     messages[0] = {**messages[0], "content": text_of(messages[0].get("content")) + "\n\n" + block}
                 else:
                     messages.insert(0, {"role": "system", "content": block})
+        if STATE["watcher"]:
+            try:
+                body = STATE["watcher"].apply({**body, "messages": messages})
+                messages = body["messages"]
+            except auto.CheckFailed as e:
+                STATE["errors"].append(f"compile check: {e}"[:200])
         body["model"] = "local"
         for k in ("max_tokens", "max_completion_tokens"):
             if body.get(k):
@@ -393,18 +403,22 @@ def run_one(harness, arm, model, task, proxy_port, check_port, host, mock, logs)
     for name, src in HELPERS.items():
         if any(name + "(" in c for c, _ in task["checks"]):
             (ws / f"Project/Sources/Methods/{name}.4dm").write_text(src)
+    self_check = arm in ("bare", "native", "router")
     check = ws / "check.sh"
     check.write_text("#!/bin/sh\n# Compiles the 4D project. Prints OK, or the errors and exits 1.\n"
                      f"out=$(curl -s --max-time 120 http://127.0.0.1:{check_port}/check)\n"
                      'echo "$out"\n[ "$out" = "OK" ]\n')
     check.chmod(0o755)
+    if not self_check:
+        check.unlink()
     rel = target(ws, task).relative_to(ws).as_posix()
-    prompt = (f"{task['prompt']}\n\nThis is a 4D project. Write the code in the file {rel}. "
-              "Then run ./check.sh, which compiles the project, and fix any errors until it prints OK.")
+    prompt = (f"{task['prompt']}\n\nThis is a 4D project. Write the code in the file {rel}."
+              + " Then run ./check.sh, which compiles the project, and fix any errors until it prints OK." * self_check)
     STATE.clear()
     STATE.update(ws=ws, task=task, arm=arm, model=model, host=host, mock=mock, checks=0, last_check=None,
                  requests=0, errors=[], other_paths=set(), prompt_sizes=[], prompt_total=0, completion_total=0,
-                 tool_calls=0, loaded=set(), block=None, selected=[], route_usage=None, dump=[] if mock else None)
+                 tool_calls=0, loaded=set(), block=None, selected=[], route_usage=None, dump=[] if mock else None,
+                 watcher=auto.Watcher(ws, e2e.TOOL4D) if arm == "router-auto" else None)
     base = f"http://127.0.0.1:{proxy_port}/v1"
     argv, extra = command(harness, arm, ws, home, base, task, prompt)
     setup = extra.pop("_SETUP", None)
@@ -432,6 +446,7 @@ def run_one(harness, arm, model, task, proxy_port, check_port, host, mock, logs)
     rec = {"harness": harness, "arm": arm, "model": model, "task": task["id"], "seconds": seconds,
            "exit": code, "timed_out": timed_out, "wrote_file": bool(text.strip()), **result,
            "requests": STATE["requests"], "tool_calls": STATE["tool_calls"], "checks": STATE["checks"],
+           "auto_checks": STATE["watcher"].runs if STATE["watcher"] else 0,
            "selected": STATE["selected"], "loaded": sorted(STATE["loaded"]), "route_usage": STATE["route_usage"],
            "first_prompt_tokens": next((s for s in STATE["prompt_sizes"] if s), None),
            "peak_prompt_tokens": max([s for s in STATE["prompt_sizes"] if s], default=None),
@@ -449,8 +464,11 @@ def main():
     ap.add_argument("--models", nargs="+", default=list(llama.MODELS))
     ap.add_argument("--harnesses", nargs="+", default=list(HARNESSES))
     ap.add_argument("--block", type=int, default=4, help="tasks per model load")
+    ap.add_argument("--tasks", default=str(HERE / "fresh_tasks.json"))
+    ap.add_argument("--arms", nargs="+", help="run these arms instead of the harness's two")
     a = ap.parse_args()
-    tasks = json.loads((HERE / "fresh_tasks.json").read_text())
+    arms_of = (lambda h: a.arms) if a.arms else arms
+    tasks = json.loads(Path(a.tasks).read_text())
     tasks = tasks["tasks"] if isinstance(tasks, dict) else tasks
     out = Path(a.out)
     logs = out.parent / ("mock-logs" if a.mock else "logs")
@@ -461,13 +479,14 @@ def main():
 
     if a.mock:
         for h in a.harnesses:
-            for arm in arms(h):
+            for arm in arms_of(h):
                 rec, dump, log = run_one(h, arm, "mock", tasks[0], proxy_port, check_port, host, True, logs)
                 first = dump[0] if dump else {}
                 blob = json.dumps(first)
                 print(json.dumps({k: rec[k] for k in ("harness", "arm", "exit", "timed_out", "wrote_file",
-                                                      "requests", "checks", "first_prompt_tokens", "errors")}))
-                print("   last check:", STATE["last_check"])
+                                                      "requests", "checks", "auto_checks", "first_prompt_tokens", "errors")}))
+                print("   last check:", STATE["last_check"], "| auto:", rec["auto_checks"],
+                      (STATE["watcher"].note or ("", None))[1] if STATE["watcher"] else "")
                 print("   tools:", [t["function"]["name"] for t in first.get("tools") or []])
                 print("   skill names in first request:", sum(f"{n}" in blob for n in host.names),
                       "| cards injected:", "Guidance selected for this request" in blob, "| log:", log)
@@ -478,13 +497,14 @@ def main():
         done = {(r["harness"], r["arm"], r["model"], r["task"]) for r in map(json.loads, out.open())}
     for start in range(0, len(tasks), a.block):
         for model in a.models:
-            todo = [(h, arm, t) for t in tasks[start:start + a.block] for h in a.harnesses for arm in arms(h)
+            todo = [(h, arm, t) for t in tasks[start:start + a.block] for h in a.harnesses for arm in arms_of(h)
                     if (h, arm, model, t["id"]) not in done]
             if not todo:
                 continue
             print(f"== {model}: tasks {start + 1}+, {len(todo)} runs", flush=True)
             try:
-                with llama.Server(model, out.parent):
+                extra = ("-ctk", "q8_0", "-ctv", "q8_0") if model == "qwen3-coder-30b" and a.arms else ()  # fits 32K
+                with llama.Server(model, out.parent, extra):
                     for h, arm, t in todo:
                         rec, _, _ = run_one(h, arm, model, t, proxy_port, check_port, host, False, logs)
                         with out.open("a") as f:

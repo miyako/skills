@@ -494,3 +494,48 @@ AI Kit and the other paired skills were checked for routing only, not for
 answer quality. LFM2.5 was not run.
 
 Data: `eval/runs/pair-ab.jsonl`.
+
+## Compiling after every change
+
+The proxy can compile the project after each change to a `.4dm` file and add the errors to the tool result the
+model reads next (`--project`, `--tool4d`). Three setups were compared in Pi with five models, ten tasks and one run
+per combination (50 runs per setup, at most 20 tool calls):
+
+- **No compiler:** the router only.
+- **Model runs the check:** the prompt tells the model to run a check script until it reports no errors.
+- **Automatic:** the proxy compiles; the prompt does not mention it.
+
+Two rounds were run, each on tasks frozen before any model saw them. After round 1 the proxy gained an instruction
+(write to files, compiling is automatic, continue until there are no errors) and a clearer message for commands that
+do not exist in 4D. Round 2 measured that version, which is the one shipped.
+
+| | R1 no compiler | R1 model runs it | R1 automatic | R2 no compiler | R2 model runs it | R2 automatic |
+|---|---|---|---|---|---|---|
+| Passed all checks | 15/50 | 32/50 | 25/50 | 16/50 | 30/50 | 29/50 |
+| Compiled | 18/50 | 41/50 | 31/50 | 17/50 | 39/50 | 38/50 |
+| Requests (median) | 3 | 8 | 5 | 3 | 8 | 5 |
+| Prompt tokens per task (median) | 12,156 | 54,664 | 20,640 | 12,288 | 45,046 | 26,564 |
+| Largest prompt (median) | 4,758 | 7,990 | 6,007 | 4,312 | 7,603 | 6,022 |
+| Prompt tokens per passed task | 72,671 | 110,155 | 88,770 | 77,033 | 129,746 | 88,289 |
+| Seconds per task (median) | 43 | 65 | 70 | 26 | 72 | 51 |
+| No file written | 4 | 3 | 8 | 3 | 2 | 2 |
+| Stopped at the call limit | 0 | 3 | 6 | 0 | 9 | 7 |
+
+Passed in round 2 (no compiler / model runs it / automatic, of 10): qwen4-35b 5/8/6, qwen3.6-35b 4/5/5,
+gemma4-26b 3/6/6, qwen3-coder-30b 4/6/7, gpt-oss-20b 0/5/5.
+
+- **Against no compiler**, automatic gained 16 and lost 3 in round 2 (exact sign test p = 0.004), and gained 11 and
+  lost 1 in round 1 (p = 0.006).
+- **Against the model running the check**, automatic gained 6 and lost 7 in round 2 (p = 1.0; resampling tasks gives
+  -7 to +5 of 50). No difference was found, but a difference of that size is not excluded. In round 1 it gained 4 and
+  lost 11 (p = 0.12).
+- The rounds use different tasks, so they do not prove that the changes after round 1 caused the improvement.
+- About two in five answers were still wrong. In round 2, 9 of the 21 automatic failures compiled but gave a wrong
+  result or a runtime error, and 7 runs stopped at the call limit.
+
+Limits: one run per combination, one harness, small self-contained tasks. OpenCode and Cline were checked only for
+receiving the report, not for coding results. Windows and projects with components were not tested.
+
+Tasks: `eval/compile_tasks.json`, `eval/compile_tasks2.json`. Runs: `eval/runs/compile-ab.jsonl`,
+`eval/runs/compile-ab2.jsonl`. Repeat with
+`harness.py --harnesses pi --arms router-nocheck router router-auto --tasks eval/compile_tasks2.json --out FILE`.
