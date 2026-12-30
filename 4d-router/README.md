@@ -122,7 +122,7 @@ On a 24 GB Apple M5 Pro, Qwen3-Coder does not fit in GPU memory at 32K with llam
 context cache. Add `-ctk q8_0 -ctv q8_0` (effect on code quality untested; see `RESULTS.md`).
 `context_memory.py` measures memory and speed by context length.
 
-`repair_tasks.json` holds 26 frozen tasks that repair existing code; no model has been run on them yet.
+`repair_tasks.json` holds 26 frozen tasks that repair existing code; `repair_summary.py` prints their tables.
 `repair.py` checks that each bug fails and each reference fix passes.
 
 `e2e.py` compiles and runs the generated code with `tool4d`. The harness starts its own server, refuses
