@@ -177,6 +177,47 @@ catalogue updates and release/signing tooling are maintained in
 `miyako/4d-compile-errors-cli`; the skills repository does not build or
 re-sign it.
 
+## 4d-debugger
+
+This tool is published separately from the skills releases by
+[`miyako/tool4d-dap-stdio`](https://github.com/miyako/tool4d-dap-stdio).
+First reuse a compatible `tools/4d-debugger/4d-debugger` (or `.exe`) if
+it runs. Otherwise inspect the latest release with
+`gh release view -R miyako/tool4d-dap-stdio`, select its exact tag, and
+download `SHA256SUMS` plus exactly one archive into a new temporary
+directory:
+
+```sh
+gh release download -R miyako/tool4d-dap-stdio <tag> \
+  -p SHA256SUMS -p <archive> -D <temp-dir>
+```
+
+The release assets are:
+
+| Platform | Archive | Binary inside |
+|---|---|---|
+| macOS (Apple silicon or Intel) | `4d-debugger-macos-universal.tar.xz` | `4d-debugger` (Developer ID signed and notarized) |
+| Linux x64 | `4d-debugger-linux-x64.tar.gz` | `4d-debugger` (unsigned) |
+| Linux arm64 | `4d-debugger-linux-arm64.tar.gz` | `4d-debugger` (unsigned) |
+| Windows x64 | `4d-debugger-windows-x64.zip` | `4d-debugger.exe` (Authenticode signed) |
+
+Verify the archive against the matching line in `SHA256SUMS` **before**
+extracting. Compare the complete digest and exact filename. Extract only
+the executable into `tools/4d-debugger/`, preserve executable
+permissions on macOS and Linux, and verify `version` and `--help`. On
+macOS do not strip, alter, or bypass the signature; on Windows do not
+replace the signed executable with a local build. Do not install the
+Windows x64 asset on Windows arm64, and do not use the x64 Linux archive
+on arm64. Do not build the CLI automatically; if no suitable release
+asset exists, report the missing asset and stop.
+
+`4d-debugger` is a client-side bridge: it attaches to or launches a 4D
+executable that already provides the debugger endpoint (4D Server /
+`4D` / `tool4d` with `--dap`, minimum 4D 20R8). It does not install or
+modify 4D itself. The Rust source, protocol documentation and
+release/signing tooling are maintained in `miyako/tool4d-dap-stdio`;
+the skills repository does not build or re-sign it.
+
 ## dependencies-cli
 
 This tool is published separately from the skills releases. First reuse a

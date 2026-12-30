@@ -45,3 +45,6 @@ Tools covered by the `4dtools` provisioning guidance include:
   non-authoritative `.4DSettings` lookup, deterministic form geometry, and
   optional language-reference adapters; macOS universal, Windows x64 and
   Linux x64/arm64 from the separate `miyako/4dref` repository)
+- `4d-debugger` (DAP bridge to the 4D debugger for live debugging
+  sessions; macOS universal, Linux x64/arm64 and Windows x64 from the
+  separate `miyako/tool4d-dap-stdio` repository)
