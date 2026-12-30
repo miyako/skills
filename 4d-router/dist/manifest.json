@@ -56,8 +56,8 @@
   "index.json": "a0b65d24ce7b6d2f183442e945fde82a1ffef892fe66d8a40684757d7ec16a62"
  },
  "profile": "small-model-32k",
- "rules_sha256": "304b857827183fc15bcce14ca2b5e9b790944a646096395c8e5df77b2bdcca90",
- "source_commit": "9bc433b93b5a46c8ca0886eb43cbc1684e6c3d21",
+ "rules_sha256": "de778addee8b7bcf3327b1b9659a36639b01a9668ca53366f3e64e702868f070",
+ "source_commit": "c51f573b90211b090084f1bafaab054de4e0423b",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
