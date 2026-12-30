@@ -31,7 +31,7 @@
       "steps": [
         "Read the whole logical statement, not only the reported line. Use 4dcompile-errors context to see the statement with comments removed and string literals kept.",
         "Balance parentheses, square brackets and braces, then check for a missing or extra semicolon between statements.",
-        "Check assignment versus comparison: := assigns, = compares, <> means not equal.",
+        "Check assignment versus comparison: := assigns, = compares, # means not equal (<> is not an operator).",
         "Check string delimiters and comment markers. A quote opened inside a string must be escaped, and a // inside a string is data, not a comment.",
         "If the line is a continuation, keep the continuation marker/operator intact and make sure the previous line did not already end the statement.",
         "Fix the first parser error only, then recompile: later errors are frequently cascades."

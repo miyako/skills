@@ -15,7 +15,7 @@ Use the real compiler for validation after every edit (see the `4dlsp` skill), a
 
 1. Read the whole logical statement, not only the reported line. Use 4dcompile-errors context to see the statement with comments removed and string literals kept.
 2. Balance parentheses, square brackets and braces, then check for a missing or extra semicolon between statements.
-3. Check assignment versus comparison: := assigns, = compares, <> means not equal.
+3. Check assignment versus comparison: := assigns, = compares, # means not equal (<> is not an operator).
 4. Check string delimiters and comment markers. A quote opened inside a string must be escaped, and a // inside a string is data, not a comment.
 5. If the line is a continuation, keep the continuation marker/operator intact and make sure the previous line did not already end the statement.
 6. Fix the first parser error only, then recompile: later errors are frequently cascades.

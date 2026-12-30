@@ -109,7 +109,7 @@ def short(text, limit=MAX_TEXT):
     return text if len(text) <= limit else text[:limit] + " ..."
 
 
-def describe(method, result, read):
+def describe(method, result, read, hints=None):
     """(passed, text for the model)"""
     start = f"[Check `{method}`, run automatically] "
     if "timeout" in result:
@@ -121,7 +121,8 @@ def describe(method, result, read):
         file, line = locate(result.get("method") or "", result.get("line") or 0, result.get("formula"), read)
         place = (file or result.get("method") or "an unknown place") + (f" line {line}" if line else "")
         formula = short(result.get("formula") or "", C.MAX_LINE)
-        return False, start + f"Failed with a runtime error in {place}" + (f": `{formula}`" if formula else "") + f" -> {short(said[0])}"
+        return False, start + f"Failed with a runtime error in {place}" + (f": `{formula}`" if formula else "") + f" -> {short(said[0])}" + "".join(
+            "\n" + h for h in (hints.for_error(result) if hints else ()))
     got = result.get("got")
     if got is False or (isinstance(got, (str, list)) and got):
         text = "it returned False" if got is False else got if isinstance(got, str) else json.dumps(got, ensure_ascii=False)
@@ -132,8 +133,9 @@ def describe(method, result, read):
 class Runner:
     """Runs the check as it was when the proxy started, so that a changed check cannot hide a failure."""
 
-    def __init__(self, project, tool4d, method, run=run_copy):
+    def __init__(self, project, tool4d, method, run=run_copy, hints=None):
         self.project, self.tool4d, self.method, self.run = project, tool4d, method, run
+        self.hints = hints
         self.path = find_method(project, method)
         self.source = self.path.read_bytes()
         self.instruction = INSTRUCTION % (method, method)
@@ -146,7 +148,7 @@ class Runner:
             return []
 
     def result(self):
-        return describe(self.method, self.run(self.project, self.tool4d, self.method, self.source), self.read)
+        return describe(self.method, self.run(self.project, self.tool4d, self.method, self.source), self.read, self.hints)
 
     def report(self):
         """Text for the model. A check that could not run is not a failure of the code."""

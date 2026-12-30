@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""repair_summary.py RUNS.jsonl ...: compare "router-auto" with "router-run" on the bug-repair tasks.
+"""repair_summary.py RUNS.jsonl ...: compare the two setups in the files on the bug-repair tasks.
 
 Each file is one repetition. Pairs are the same model, task and repetition."""
 import json, sys
 from math import comb
 from statistics import median
 
-A, B = "router-auto", "router-run"
 rows = [{**json.loads(line), "rep": n} for n, path in enumerate(sys.argv[1:], 1) for line in open(path)]
+A, B = [arm for arm in ("router-auto", "router-run", "router-hints") if any(r["arm"] == arm for r in rows)]
 
 
 def sign_test(x, y):
@@ -59,5 +59,5 @@ more = sum(p[B]["prompt_total"] > p[A]["prompt_total"] for p in pairs.values())
 print(f"prompt tokens: {B} fewer in {fewer}, more in {more}, p = {sign_test(fewer, more):.3f}")
 seen = [r for r in rows if r["arm"] == B and "Failed" in (r["last_report"] or "")]
 print(f"{B}: last report was a failed check in {len(seen)} runs")
-print("tasks failed (auto/run):", {t: (sum(not r["passed"] for r in rows if r["task"] == t and r["arm"] == A),
+print(f"tasks failed ({A}/{B}):", {t: (sum(not r["passed"] for r in rows if r["task"] == t and r["arm"] == A),
       sum(not r["passed"] for r in rows if r["task"] == t and r["arm"] == B)) for t in sorted({r["task"] for r in rows})})
