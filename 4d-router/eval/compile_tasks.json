@@ -1,0 +1,252 @@
+[
+ {
+  "id": "c01",
+  "split": "compile",
+  "name": "runLength",
+  "kind": "method",
+  "prompt": "Write a 4D project method runLength(text : Text) : Text that replaces each run of the same character by the character followed by the run's length, so \"aaab\" gives \"a3b1\". An empty text gives an empty text.",
+  "checks": [
+   [
+    "runLength(\"aaab\")=\"a3b1\"",
+    "runs"
+   ],
+   [
+    "runLength(\"\")=\"\"",
+    "empty"
+   ],
+   [
+    "runLength(\"xyz\")=\"x1y1z1\"",
+    "singles"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/runLength.4dm"
+  ],
+  "reference": "#DECLARE($text : Text) : Text\nvar $r : Text:=\"\"\nvar $i; $n : Integer\n$n:=1\nFor ($i; 1; Length($text))\n\tIf (($i<Length($text)) & (Substring($text; $i; 1)=Substring($text; $i+1; 1)))\n\t\t$n+=1\n\tElse\n\t\t$r+=Substring($text; $i; 1)+String($n)\n\t\t$n:=1\n\tEnd if\nEnd for\nreturn $r\n"
+ },
+ {
+  "id": "c02",
+  "split": "compile",
+  "name": "chunkList",
+  "kind": "method",
+  "prompt": "Write a 4D project method chunkList(items : Collection; size : Integer) : Collection that splits the collection into consecutive collections of at most size elements, keeping the order.",
+  "checks": [
+   [
+    "JSON Stringify(chunkList([1; 2; 3; 4; 5]; 2))=\"[[1,2],[3,4],[5]]\"",
+    "uneven"
+   ],
+   [
+    "chunkList([]; 3).length=0",
+    "empty"
+   ],
+   [
+    "chunkList([1; 2]; 5).length=1",
+    "short"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/chunkList.4dm"
+  ],
+  "reference": "#DECLARE($items : Collection; $size : Integer) : Collection\nvar $r : Collection:=[]\nvar $i : Integer\nFor ($i; 0; $items.length-1; $size)\n\t$r.push($items.slice($i; $i+$size))\nEnd for\nreturn $r\n"
+ },
+ {
+  "id": "c03",
+  "split": "compile",
+  "name": "gcdOf",
+  "kind": "method",
+  "prompt": "Write a 4D project method gcdOf(a : Integer; b : Integer) : Integer that returns the greatest common divisor of two non-negative integers.",
+  "checks": [
+   [
+    "gcdOf(12; 18)=6",
+    "common"
+   ],
+   [
+    "gcdOf(7; 0)=7",
+    "zero"
+   ],
+   [
+    "gcdOf(17; 5)=1",
+    "coprime"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/gcdOf.4dm"
+  ],
+  "reference": "#DECLARE($a : Integer; $b : Integer) : Integer\nvar $t : Integer\nWhile ($b#0)\n\t$t:=$a%$b\n\t$a:=$b\n\t$b:=$t\nEnd while\nreturn $a\n"
+ },
+ {
+  "id": "c04",
+  "split": "compile",
+  "name": "mergeSettings",
+  "kind": "method",
+  "prompt": "Write a 4D project method mergeSettings(defaults : Object; custom : Object) : Object that returns a new object with all properties of defaults, overridden by those of custom. Neither input may be changed.",
+  "checks": [
+   [
+    "mergeSettings({a: 1; b: 2}; {b: 3}).b=3",
+    "override"
+   ],
+   [
+    "mergeSettings({a: 1}; {c: 4}).a=1",
+    "default kept"
+   ],
+   [
+    "mergeSettings({a: 1}; {c: 4}).c=4",
+    "added"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/mergeSettings.4dm"
+  ],
+  "reference": "#DECLARE($defaults : Object; $custom : Object) : Object\nvar $r : Object:=OB Copy($defaults)\nvar $k : Text\nFor each ($k; $custom)\n\t$r[$k]:=$custom[$k]\nEnd for each\nreturn $r\n"
+ },
+ {
+  "id": "c05",
+  "split": "compile",
+  "name": "isPangram",
+  "kind": "method",
+  "prompt": "Write a 4D project method isPangram(sentence : Text) : Boolean that returns True when the sentence contains every letter from a to z at least once, ignoring case.",
+  "checks": [
+   [
+    "isPangram(\"The quick brown fox jumps over the lazy dog\")",
+    "pangram"
+   ],
+   [
+    "Not(isPangram(\"Hello world\"))",
+    "not"
+   ],
+   [
+    "Not(isPangram(\"\"))",
+    "empty"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/isPangram.4dm"
+  ],
+  "reference": "#DECLARE($sentence : Text) : Boolean\nvar $i : Integer\nFor ($i; 97; 122)\n\tIf (Position(Char($i); $sentence)=0)\n\t\treturn False\n\tEnd if\nEnd for\nreturn True\n"
+ },
+ {
+  "id": "c06",
+  "split": "compile",
+  "name": "daysLeft",
+  "kind": "method",
+  "prompt": "Write a 4D project method daysLeft(from : Date; to : Date) : Text that returns \"today\" when both dates are equal, \"overdue\" when to is before from, and otherwise the number of days followed by \" days\", for example \"3 days\".",
+  "checks": [
+   [
+    "daysLeft(!2026-01-01!; !2026-01-04!)=\"3 days\"",
+    "days"
+   ],
+   [
+    "daysLeft(!2026-01-01!; !2026-01-01!)=\"today\"",
+    "today"
+   ],
+   [
+    "daysLeft(!2026-01-02!; !2026-01-01!)=\"overdue\"",
+    "overdue"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/daysLeft.4dm"
+  ],
+  "reference": "#DECLARE($from : Date; $to : Date) : Text\nCase of\n\t: ($from=$to)\n\t\treturn \"today\"\n\t: ($to<$from)\n\t\treturn \"overdue\"\nEnd case\nreturn String($to-$from)+\" days\"\n"
+ },
+ {
+  "id": "c07",
+  "split": "compile",
+  "name": "Playlist",
+  "kind": "class",
+  "prompt": "Write a 4D class Playlist. Function add(title : Text; seconds : Integer) appends a song. The computed property duration returns the total as Text in the form minutes:seconds with two digits for the seconds, for example \"4:05\". Function longest() : Text returns the title of the longest song, or an empty text without songs.",
+  "checks": [
+   [
+    "cs.Playlist.new().longest()=\"\"",
+    "empty"
+   ],
+   [
+    "playlistDemo().duration=\"4:05\"",
+    "duration"
+   ],
+   [
+    "playlistDemo().longest()=\"b\"",
+    "longest"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Classes/Playlist.4dm"
+  ],
+  "reference": "property songs : Collection\n\nClass constructor()\n\tThis.songs:=[]\n\nFunction add($title : Text; $seconds : Integer)\n\tThis.songs.push({title: $title; seconds: $seconds})\n\nFunction get duration() : Text\n\tvar $t : Integer:=0\n\tvar $s : Object\n\tFor each ($s; This.songs)\n\t\t$t+=$s.seconds\n\tEnd for each\n\treturn String($t\\60)+\":\"+String($t%60; \"00\")\n\nFunction longest() : Text\n\tvar $m : Integer:=-1\n\tvar $r : Text:=\"\"\n\tvar $s : Object\n\tFor each ($s; This.songs)\n\t\tIf ($s.seconds>$m)\n\t\t\t$m:=$s.seconds\n\t\t\t$r:=$s.title\n\t\tEnd if\n\tEnd for each\n\treturn $r\n"
+ },
+ {
+  "id": "c08",
+  "split": "compile",
+  "name": "Money",
+  "kind": "class",
+  "prompt": "Write a 4D class Money. The constructor takes amount : Real and currency : Text and stores them in properties of the same names. Function plus(other : cs.Money) : cs.Money returns a new Money with the sum, or Null when the currencies differ. Function label() : Text returns the amount with two decimals, a space and the currency, for example \"3.50 EUR\".",
+  "checks": [
+   [
+    "cs.Money.new(3.5; \"EUR\").label()=\"3.50 EUR\"",
+    "label"
+   ],
+   [
+    "cs.Money.new(1; \"EUR\").plus(cs.Money.new(2; \"EUR\")).amount=3",
+    "plus"
+   ],
+   [
+    "cs.Money.new(1; \"EUR\").plus(cs.Money.new(2; \"USD\"))=Null",
+    "differ"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Classes/Money.4dm"
+  ],
+  "reference": "property amount : Real\nproperty currency : Text\n\nClass constructor($amount : Real; $currency : Text)\n\tThis.amount:=$amount\n\tThis.currency:=$currency\n\nFunction plus($other : cs.Money) : cs.Money\n\tIf (This.currency#$other.currency)\n\t\treturn Null\n\tEnd if\n\treturn cs.Money.new(This.amount+$other.amount; This.currency)\n\nFunction label() : Text\n\treturn String(This.amount; \"####0.00\")+\" \"+This.currency\n"
+ },
+ {
+  "id": "c09",
+  "split": "compile",
+  "name": "topScores",
+  "kind": "method",
+  "prompt": "Write a 4D project method topScores(players : Collection; count : Integer) : Collection. Each player is an object with name (text) and score (number). Return the names of the count players with the highest scores, highest first.",
+  "checks": [
+   [
+    "topScores([{name: \"a\"; score: 1}; {name: \"b\"; score: 9}; {name: \"c\"; score: 5}]; 2).join(\",\")=\"b,c\"",
+    "top two"
+   ],
+   [
+    "topScores([]; 3).length=0",
+    "empty"
+   ],
+   [
+    "topScores([{name: \"a\"; score: 1}]; 3).length=1",
+    "short"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/topScores.4dm"
+  ],
+  "reference": "#DECLARE($players : Collection; $count : Integer) : Collection\nreturn $players.orderBy(\"score desc\").slice(0; $count).extract(\"name\")\n"
+ },
+ {
+  "id": "c10",
+  "split": "compile",
+  "name": "csvLine",
+  "kind": "method",
+  "prompt": "Write a 4D project method csvLine(values : Collection) : Text that joins texts with commas. A value containing a comma or a double quote is put in double quotes, with each double quote inside it doubled.",
+  "checks": [
+   [
+    "csvLine([\"a\"; \"b\"])=\"a,b\"",
+    "plain"
+   ],
+   [
+    "csvLine([\"a,b\"; \"c\"])=(Char(34)+\"a,b\"+Char(34)+\",c\")",
+    "comma"
+   ],
+   [
+    "csvLine([\"x\"+Char(34)+\"y\"])=(Char(34)+\"x\"+Char(34)+Char(34)+\"y\"+Char(34))",
+    "quote"
+   ]
+  ],
+  "files": [
+   "Project/Sources/Methods/csvLine.4dm"
+  ],
+  "reference": "#DECLARE($values : Collection) : Text\nvar $r : Collection:=[]\nvar $q : Text:=Char(34)\nvar $v : Text\nFor each ($v; $values)\n\tIf ((Position(\",\"; $v)>0) | (Position($q; $v)>0))\n\t\t$v:=$q+Replace string($v; $q; $q+$q)+$q\n\tEnd if\n\t$r.push($v)\nEnd for each\nreturn $r.join(\",\")\n"
+ }
+]

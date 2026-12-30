@@ -55,12 +55,36 @@ GPU memory at 32K. The effect on code quality has not been tested.
 The proxy prints `routed: ['4dlang']` (or similar) for each request, and sets the same in the
 `X-4D-Skills` response header. `ROUTING FAILED` means the request went through without guidance.
 
+## Compile after every change
+
+Local models often write 4D code that does not compile. Give the proxy your project and a tool4d, and it
+compiles after each change to a `.4dm` file and shows the model the first errors:
+
+```bash
+LLAMA_PORT=8931 python3 ~/4d-skills-local/4d-router/router/proxy.py --model qwen4-35b --listen 8932 \
+  --project ~/MyApp --tool4d "/Applications/4D 21 R5/tool4d.app/Contents/MacOS/tool4d"
+```
+
+- `--project` is the folder that contains `Project`. Use the tool4d of the 4D version your project targets.
+- A copy of the project is compiled. Your files are not changed and your code is not run.
+- It works with tools that edit files themselves and send the result back to the model, such as Pi,
+  OpenCode and Cline. Aider applies edits without telling the model; use its own `--test-cmd` instead.
+- Errors that were there before the proxy started are not repeated to the model.
+- The proxy prints `compiled:` after each check. `COMPILE CHECK FAILED` means the model got no report.
+- Code that compiles can still be wrong. Test it.
+
+To try the setup without a model, list the project's current errors:
+
+```bash
+python3 ~/4d-skills-local/4d-router/router/compile_check.py ~/MyApp "/Applications/4D 21 R5/tool4d.app/Contents/MacOS/tool4d"
+```
+
 ## Good to know
 
 - The cards name each skill's `SKILL.md` on your disk, so a tool that may read outside the project can
   open the full text.
 - Ask for one thing at a time, and name the file you mean.
-- Compile what the model writes. It is often wrong.
+- Compile and test what the model writes. It is often wrong.
 
 ## Update
 

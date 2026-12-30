@@ -5,6 +5,9 @@
     LLAMA_PORT=8931 python3 4d-router/router/proxy.py --model gpt-oss-20b --listen 8932
 Point the coding client at http://127.0.0.1:8932/v1. Routing is decided here, per user
 message; the model cannot skip it. Guidance is appended to the system message.
+
+With --project and --tool4d, the proxy also compiles a copy of the 4D project after each change to
+a .4dm file and appends the first errors to the tool result (see compile_check.py).
 """
 import argparse, json, re, sys, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -12,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import host as H, llama, guidance
+import compile_check, host as H, llama, guidance
 
 MAX_CARDS = 3
 
@@ -65,6 +68,19 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(chunk)
             self.wfile.flush()
 
+    def checked(self, body):
+        watcher = self.server.watcher
+        if not watcher:
+            return body
+        runs = watcher.runs
+        try:
+            body = {**body, "messages": watcher.attach(body["messages"])}
+        except Exception as e:  # never block the request because the check failed; say so
+            print(f"COMPILE CHECK FAILED, nothing added: {e}", file=sys.stderr, flush=True)
+        if watcher.runs != runs:
+            print("compiled:", (watcher.note or ("", "no report"))[1].splitlines()[0], file=sys.stderr, flush=True)
+        return body
+
     def do_GET(self):
         self.picked = None
         self.forward(None)
@@ -75,7 +91,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.endswith("/chat/completions"):
             try:
                 body, self.picked = inject(self.server.host, self.server.model, json.loads(data), self.server.cache)
-                data = json.dumps(body).encode()
+                data = json.dumps(self.checked(body)).encode()
                 print("routed:", self.picked or "none", file=sys.stderr, flush=True)
             except Exception as e:  # never block the request because routing failed; say so
                 print(f"ROUTING FAILED, forwarding unchanged: {e}", file=sys.stderr, flush=True)
@@ -89,9 +105,21 @@ def main():
     ap.add_argument("--listen", type=int, default=8932)
     ap.add_argument("--root", default=str(HERE.parent.parent / "4d-skills"))
     ap.add_argument("--dist", default=str(HERE.parent / "dist"))
+    ap.add_argument("--project", help="folder of the 4D project to compile after each change (needs --tool4d)")
+    ap.add_argument("--tool4d", help="the tool4d executable of the 4D version the project uses")
     a = ap.parse_args()
+    if bool(a.project) != bool(a.tool4d):
+        ap.error("--project and --tool4d go together")
     srv = ThreadingHTTPServer(("127.0.0.1", a.listen), Handler)
     srv.host, srv.model, srv.cache = H.Host(a.root, a.dist), a.model, {}
+    srv.watcher = None
+    if a.project:
+        try:
+            srv.watcher = compile_check.Watcher(a.project, a.tool4d)
+        except compile_check.CheckFailed as e:
+            ap.error(f"the compile check does not work: {e}")
+        print(f"compiling {srv.watcher.project} after changes; {len(srv.watcher.before)} error(s) before any change",
+              file=sys.stderr, flush=True)
     print(f"proxy on 127.0.0.1:{a.listen} -> llama-server :{llama.PORT}", file=sys.stderr, flush=True)
     srv.serve_forever()
 

@@ -56,3 +56,6 @@ HELPERS = {
     "_basket": "#DECLARE() : cs.Basket\nvar $b : cs.Basket:=cs.Basket.new()\n$b.add(10)\n$b.add(20)\nreturn $b\n",
     "_sample": '#DECLARE() : 4D.File\nvar $f : 4D.File:=File("/PACKAGE/sample.txt")\n$f.setText("one\\n\\ntwo\\n")\nreturn $f\n',
 }
+
+# for compile_tasks.json: a filled playlist, since a check is a single expression
+HELPERS["playlistDemo"] = ('#DECLARE() : cs.Playlist\nvar $p : cs.Playlist:=cs.Playlist.new()\n$p.add("a"; 100)\n$p.add("b"; 145)\nreturn $p\n')

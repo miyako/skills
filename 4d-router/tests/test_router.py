@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "router"), str(ROOT / "eval")]
+import compile_check
 import generate, host, proxy, retrieve
 from route import Router
 from score import judge
@@ -143,6 +144,78 @@ class Routing(unittest.TestCase):
 
     def test_generic_words_need_4d_context(self):
         self.assertEqual([], self.pick("Help me fill in the tax form and its fields"))
+
+
+class CompileCheck(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.methods = self.root / "Project/Sources/Methods"
+        self.methods.mkdir(parents=True)
+        (self.root / "Project/App.4DProject").write_text("{}")
+        (self.methods / "old.4dm").write_text("legacy\n")
+        self.errors = [{"file": "Sources/Methods/old.4dm", "line": 1, "message": "Old problem"}]
+        self.watcher = compile_check.Watcher(self.root, "tool4d", compile=lambda *_: list(self.errors))
+        self.messages = [{"role": "user", "content": "go"}, {"role": "tool", "tool_call_id": "a", "content": "written"}]
+
+    def write(self, text, *errors):
+        (self.methods / "new.4dm").write_text(text)
+        self.errors = self.errors[:1] + [dict(file="Sources/Methods/new.4dm", line=n, message=m) for n, m in errors]
+
+    def test_unchanged_project_is_not_compiled(self):
+        self.assertEqual(self.messages, self.watcher.attach(self.messages))
+        self.assertEqual(0, self.watcher.runs)
+
+    def test_error_names_file_line_and_source_but_not_old_errors(self):
+        self.write("var $n : Integer\n$n++\n", (2, "Syntax error"), (2, "Second"), (2, "Third"))
+        got = self.watcher.attach(self.messages)[-1]["content"]
+        self.assertTrue(got.startswith("written\n"))
+        self.assertIn("Sources/Methods/new.4dm line 2: `$n++` -> Syntax error; Second", got)
+        self.assertNotIn("Third", got)
+        self.assertNotIn("Old problem", got)
+        self.assertEqual("written", self.messages[-1]["content"])   # the client's message is not modified
+
+    def test_only_the_newest_report_stays_and_it_is_stable(self):
+        self.write("x\n", (1, "First try"))
+        self.watcher.attach(self.messages)
+        self.write("y\n")
+        later = self.messages + [{"role": "assistant", "content": ""}, {"role": "tool", "tool_call_id": "b", "content": "ok"}]
+        got = self.watcher.attach(later)
+        self.assertEqual("written", got[1]["content"])
+        self.assertIn("No errors in Sources/Methods/new.4dm", got[3]["content"])
+        more = later + [{"role": "assistant", "content": ""}, {"role": "tool", "tool_call_id": "c", "content": "listing"}]
+        again = self.watcher.attach(more)
+        self.assertEqual(got[3], again[3])
+        self.assertEqual("listing", again[5]["content"])
+        self.assertEqual(2, self.watcher.runs)
+
+    def test_long_reports_are_cut_and_say_so(self):
+        self.write("a\n" * 20, *[(n, f"E{n}") for n in range(1, 13)])
+        got = self.watcher.attach(self.messages)[-1]["content"]
+        self.assertIn("12 line(s) with errors", got)
+        self.assertIn("and 7 more", got)
+        self.assertNotIn("E6", got)
+
+    def test_new_error_in_an_unchanged_file_is_reported(self):
+        self.write("x\n")
+        self.errors.append({"file": "Sources/Methods/old.4dm", "line": 1, "message": "Wrong argument type"})
+        self.assertIn("Wrong argument type", self.watcher.attach(self.messages)[-1]["content"])
+
+    def test_undoing_the_change_withdraws_the_report(self):
+        self.write("x\n", (1, "Bad"))
+        self.watcher.attach(self.messages)
+        (self.methods / "new.4dm").unlink()
+        self.errors = self.errors[:1]
+        self.assertEqual(self.messages, self.watcher.attach(self.messages))
+
+    def test_a_check_that_fails_is_retried_on_the_next_request(self):
+        self.write("x\n", (1, "Bad"))
+        good, self.watcher.compile = self.watcher.compile, lambda *_: (_ for _ in ()).throw(compile_check.CheckFailed("no"))
+        with self.assertRaises(compile_check.CheckFailed):
+            self.watcher.attach(self.messages)
+        self.watcher.compile = good
+        self.assertIn("Bad", self.watcher.attach(self.messages)[-1]["content"])
 
 
 class FinalTurn(unittest.TestCase):
