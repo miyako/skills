@@ -184,6 +184,9 @@ class Proxy(BaseHTTPRequestHandler):
             try:
                 body = STATE["watcher"].apply({**body, "messages": messages})
                 messages = body["messages"]
+                note = STATE["watcher"].note
+                if note and note[1] not in STATE["reports"][-1:]:
+                    STATE["reports"].append(note[1])
             except auto.CheckFailed as e:
                 STATE["errors"].append(f"compile check: {e}"[:200])
         body["model"] = "local"
@@ -432,7 +435,7 @@ def run_one(harness, arm, model, task, proxy_port, check_port, host, mock, logs)
     STATE.update(ws=ws, task=task, arm=arm, model=model, host=host, mock=mock, checks=0, last_check=None,
                  requests=0, errors=[], other_paths=set(), prompt_sizes=[], prompt_total=0, completion_total=0,
                  tool_calls=0, loaded=set(), block=None, selected=[], route_usage=None, dump=[] if mock else None,
-                 watcher=watcher, first_edit=None)
+                 watcher=watcher, first_edit=None, reports=[])
     base = f"http://127.0.0.1:{proxy_port}/v1"
     argv, extra = command(harness, arm, ws, home, base, task, prompt)
     setup = extra.pop("_SETUP", None)
@@ -464,7 +467,7 @@ def run_one(harness, arm, model, task, proxy_port, check_port, host, mock, logs)
             result = {"compiled": None, "visible": None, "passed": None, "detail": str(e)}
         first = STATE["first_edit"] or [f"Sources/{f}" for f in changed]
         result.update(changed=changed, first_edit=first, first_edit_right=first == [f"Sources/{task['bug_file']}"],
-                      last_report=(watcher.note or ("", None))[1] if watcher else None)
+                      last_report=(watcher.note or ("", None))[1] if watcher else None, reports=STATE["reports"])
     elif text.strip():
         result = e2e.verify(task, f"```4d\n{text}\n```")
     else:
