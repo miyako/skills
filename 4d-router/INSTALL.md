@@ -73,7 +73,7 @@ LLAMA_PORT=8931 python3 ~/4d-skills-local/4d-router/router/proxy.py --model qwen
 - The proxy prints `compiled:` after each check. `COMPILE CHECK FAILED` means the model got no report.
 - The proxy also tells the model to write to files and continue until there are no errors.
 - In our test, correct answers rose from 16 to 29 of 50 (five models, small tasks), using about twice the
-  prompt tokens per task. See [RESULTS.md](RESULTS.md#compiling-after-every-change).
+  prompt tokens per task. See [RESULTS.md](https://github.com/miyako/skills/blob/main/4d-router/RESULTS.md#compiling-after-every-change).
 - Code that compiles can still be wrong. Test it.
 
 To try the setup without a model, list the project's current errors:
