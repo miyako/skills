@@ -67,7 +67,7 @@ still write much wrong 4D code with it.
 | [`4dlsp`](skills/4dlsp/SKILL.md) | `.4dm` validation, syntax check and code intelligence with `tool4d-lsp-stdio` |
 | [`4dlang`](skills/4dlang/SKILL.md) | Classic command and OOP class member lookup; documentation and forum search |
 | [`4dcli`](skills/4dcli/SKILL.md) | Running tool4d / 4D from the command line: tests, compile, form rendering; obtaining tool4d and digest-pinning exact builds; non-intrusive GUI capture (per-language, `formClass` and other-process windows) and helper-process cleanup on a shared desktop |
-| [`4d-debugger`](skills/4d-debugger/SKILL.md) | Live 4D debugging over DAP with `tool4d-dap-stdio`: attach/launch, breakpoints, stack/scopes/variables, safe evaluate, stepping, events, disconnect — CLI, daemon, MCP and scenario modes |
+| [`4ddap`](skills/4ddap/SKILL.md) | Live 4D debugging over DAP with `tool4d-dap-stdio`: attach/launch, breakpoints, stack/scopes/variables, safe evaluate, stepping, events, disconnect — CLI, daemon, MCP and scenario modes |
 | [`4dfmp12`](skills/4dfmp12/SKILL.md) | FileMaker source files (`.fmp12`, legacy `.fp3`/`.fp5`/`.fp7`): dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys |
 | [`4djetdb`](skills/4djetdb/SKILL.md) | Microsoft Access database files (`.mdb`/`.accdb`, Access 97–2019): schema/DDL, CSV data export, saved queries, VBA, forms/reports, macros and object properties with `jetdb` for ports and surveys |
 | [`4ddbf`](skills/4ddbf/SKILL.md) | dBase / Clipper / FoxPro / Visual FoxPro tables (`.dbf` with `.dbt`/`.fpt` memos), `.dbc` database containers and index definitions: schema, JSON/CSV/SQL data export, long field names, relations and stored procedures with `dbf2json` for ports and surveys |
