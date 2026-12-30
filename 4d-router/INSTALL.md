@@ -71,6 +71,9 @@ LLAMA_PORT=8931 python3 ~/4d-skills-local/4d-router/router/proxy.py --model qwen
   OpenCode and Cline. Aider applies edits without telling the model; use its own `--test-cmd` instead.
 - Errors that were there before the proxy started are not repeated to the model.
 - The proxy prints `compiled:` after each check. `COMPILE CHECK FAILED` means the model got no report.
+- The proxy also tells the model to write to files and continue until there are no errors.
+- In our test, correct answers rose from 16 to 29 of 50 (five models, small tasks), using about twice the
+  prompt tokens per task. See [RESULTS.md](RESULTS.md#compiling-after-every-change).
 - Code that compiles can still be wrong. Test it.
 
 To try the setup without a model, list the project's current errors:
