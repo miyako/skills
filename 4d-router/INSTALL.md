@@ -82,6 +82,40 @@ To try the setup without a model, list the project's current errors:
 python3 ~/4d-skills-local/4d-router/router/compile_check.py ~/MyApp "/Applications/4D 21 R5/tool4d.app/Contents/MacOS/tool4d"
 ```
 
+## Run a check after every change that compiles
+
+Code can compile and still be wrong. Name one method of your project, and the proxy also runs it after each
+change that compiles, and shows the model the result:
+
+```bash
+LLAMA_PORT=8931 python3 ~/4d-skills-local/4d-router/router/proxy.py --model qwen4-35b --listen 8932 \
+  --project ~/MyApp --tool4d "/Applications/4D 21 R5/tool4d.app/Contents/MacOS/tool4d" --run-check check
+```
+
+**This runs your project's code with your user rights.** It is off unless you name a method. It uses a copy of
+the project, a new empty data file, and no On Startup. But code that writes to a fixed path, calls a server or
+starts a program does so for real. Do not name a method that leads to such code.
+
+Write the method yourself, without parameters. It should return an empty text when all is well, and otherwise
+what is wrong:
+
+```4d
+#DECLARE() : Text
+var $got : Real
+$got:=invoiceTotal([{price: 2; qty: 3}; {price: 5; qty: 1}])
+If ($got#11)
+	return "invoiceTotal: expected 11, got "+String($got)
+End if
+return ""
+```
+
+- Also a failure: a runtime error, a failed `ASSERT`, the result `False`, a collection that is not empty, and a
+  method that does not finish in 30 seconds. A runtime error is shown with its file, line and statement.
+- The method is used as it was when the proxy started. If the model changes it, that change is not used. Restart
+  the proxy after you change it yourself.
+- `Components`, `Plugins` and `Resources` are copied too, so large folders make each check slower.
+- The proxy prints `ran:` with each result. Whether this helps local models has not been measured yet.
+
 ## Good to know
 
 - The cards name each skill's `SKILL.md` on your disk, so a tool that may read outside the project can

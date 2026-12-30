@@ -19,6 +19,9 @@ To use it, see [INSTALL.md](INSTALL.md). For what was learned, see [SUMMARY.md](
 4. **Compile (optional).** With `--project` and `--tool4d`, the proxy compiles a copy of the project after
    each change to a `.4dm` file and appends the first errors to that tool's result
    ([`router/compile_check.py`](router/compile_check.py)). Only the newest report stays in the context.
+5. **Run a check (optional).** With `--run-check METHOD` as well, the proxy also runs that method of the copy once it
+   compiles, and appends whether it passed ([`router/run_check.py`](router/run_check.py)). This executes the
+   project's code; see [INSTALL.md](INSTALL.md#run-a-check-after-every-change-that-compiles).
 
 ## What costs tokens
 
@@ -118,6 +121,9 @@ The top of the file says how to install them; `harness_summary.py` prints its ta
 On a 24 GB Apple M5 Pro, Qwen3-Coder does not fit in GPU memory at 32K with llama-server's default
 context cache. Add `-ctk q8_0 -ctv q8_0` (effect on code quality untested; see `RESULTS.md`).
 `context_memory.py` measures memory and speed by context length.
+
+`repair_tasks.json` holds 26 frozen tasks that repair existing code; no model has been run on them yet.
+`repair.py` checks that each bug fails and each reference fix passes.
 
 `e2e.py` compiles and runs the generated code with `tool4d`. The harness starts its own server, refuses
 to run if the port is already serving, and stops the server afterwards.
