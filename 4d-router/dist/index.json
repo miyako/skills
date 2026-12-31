@@ -1005,7 +1005,7 @@
      "title": "Fix guides by diagnostic family"
     },
     {
-     "chars": 1283,
+     "chars": 1306,
      "id": "syntax-error-unexpected-token-general-syntax",
      "title": "Syntax error / unexpected token (`general-syntax`)"
     },
@@ -7021,7 +7021,7 @@
   "hint": "import from Microsoft Access .mdb / .accdb files"
  },
  "4dlang": {
-  "card_chars": 5145,
+  "card_chars": 5175,
   "docs": {
    "SKILL.md": [
     {
@@ -7045,7 +7045,7 @@
      "title": "Not in this skill"
     },
     {
-     "chars": 1473,
+     "chars": 1644,
      "id": "route-table",
      "title": "Route Table"
     },
@@ -7252,6 +7252,28 @@
      "chars": 7370,
      "id": "syntax",
      "title": "Syntax"
+    }
+   ],
+   "references/runtime-errors.md": [
+    {
+     "chars": 426,
+     "id": "runtime-errors-and-wrong-names-what-to-write-instead",
+     "title": "Runtime errors and wrong names: what to write instead"
+    },
+    {
+     "chars": 3431,
+     "id": "runtime-errors-by-code",
+     "title": "Runtime errors by code"
+    },
+    {
+     "chars": 2051,
+     "id": "names-that-do-not-exist",
+     "title": "Names that do not exist"
+    },
+    {
+     "chars": 1034,
+     "id": "no-error-but-not-the-result-you-expect",
+     "title": "No error, but not the result you expect"
     }
    ]
   },

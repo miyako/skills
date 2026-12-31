@@ -1,5 +1,5 @@
 {
- "generator_sha256": "a7cb93ae8cdb9d33e883fb1c74385fc462d374c3fe6392eb2d7b72e2de141772",
+ "generator_sha256": "9f94b6cae311fa7be44b32bc3bfa3f9c58f95acc526f5577c56a2bbeaf38f427",
  "limits": {
   "card_chars": 2400
  },
@@ -20,7 +20,7 @@
   "cards/4dform.md": "1e3e67ac2e184e35322c7ad38959bc09f4a159de5ff2fba8e3e389ce93267369",
   "cards/4dixf.md": "70b7c60fce76d4a650d29d99df34ddece3e9f8fcd3eb4e88c20feaa17e2380da",
   "cards/4djetdb.md": "14189efcf6644f67099a026440873b121ef3cd6d5d4e976233e46b49c5a1b51d",
-  "cards/4dlang.md": "51d27183b72f5b7fff2d82fe12e0233d894631944e21a184c1717405e518f7fd",
+  "cards/4dlang.md": "829ff55d4d5561ce98bcdcfe2652d798dc257a09870a3b7b745907bf7a243b57",
   "cards/4dlocalise.md": "553b08bbd70fa2423e7d1fd04ccdb9836f895c8969bf8678256fb372359e9318",
   "cards/4dlsp.md": "e600daeaf6124e639fee33b16c60f698e0a35cf8e2fef2127110d39cc0c753cf",
   "cards/4dmandatory.md": "6a2c20b2e8bd14e40aeec67ab56b040a5986d1e37385543bc8e1a13bea8211ef",
@@ -54,11 +54,12 @@
   "cards/technote-localise-screenshots.md": "2a358d62fbfbfc577e4a386dbe2ae2fa850db89984cf8a9e9eebea5c0faca1f8",
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
-  "index.json": "b75bbb226c7881622373ff44bbc148abd0dc069364afd555d3aaf7286d694ea6"
+  "hints.json": "cdd7fa59e8c61ba847f93e1b344b90ed2437eef0d85042125338f977308b35dd",
+  "index.json": "6ff4b867f281b92617f88a0f01e0d437c80285735a78b7a4ab835c8bb4d53d3b"
  },
  "profile": "small-model-32k",
  "rules_sha256": "2c4eb0f62fd5b472cf1df59d09e4c6dc70d22d75dbba271db99ae9c43f747f76",
- "source_commit": "7e84a7df3d40beabb98a9b41b0cf71d77b853522",
+ "source_commit": "15150bc55523136201b15a88be9bccd873146982",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
@@ -77,7 +78,7 @@
   "skills/4dcli/references/synthetic-clicks.md": "0dfbe6052a6e38a51c830b469e3ab3e6c5cf94079773e87e227f09c3ff09efe5",
   "skills/4dcli/references/testing-and-diagnostics.md": "97cf41547e3a8616e08a1af37f65e983b3ce52880966ad3924ef56a9ca1c60f9",
   "skills/4dcompile-errors/SKILL.md": "aa181e59e474b7c83e4b754c983f1921dcc0f184212f2e04661272ecb5cdf618",
-  "skills/4dcompile-errors/references/fix-guides.md": "8e2106441e7f122220788b45b370375bf7c83dc2f76bfbc5e9252f7c2002d5f0",
+  "skills/4dcompile-errors/references/fix-guides.md": "3168368d794877cf51f6f43ea0b537c96ac1cb47e3188c7e712954d38140014d",
   "skills/4dcompile-errors/references/message-index-cs.md": "bbd40fe4d6e3704bfe6bff7eaca8befbad99d88ad1fe0a1399f07f6c7b908f77",
   "skills/4dcompile-errors/references/message-index-de.md": "abfe84507563539074b9daecb7a0ac42d0171f39bdb7086d173fd4a0d84e6a18",
   "skills/4dcompile-errors/references/message-index-es.md": "1fc9355702667dfd784046a408ab33ddd509fb8a58e8abd0801d4a27db9b4e36",
@@ -146,9 +147,10 @@
   "skills/4dixf/references/ixf-to-4d.md": "c1f2e1cba3a547b763372211dc7e3ae935891cd324206e01097c767034b40d58",
   "skills/4djetdb/SKILL.md": "4dbd698ff1022c8a135a18c84e8692b4ce27900e8a179f37ebac5965e53cdaed",
   "skills/4djetdb/references/access-to-4d.md": "9c955be508830309169d45f2b3b4eb00baff89946d581a6df6d287da056c9dfb",
-  "skills/4dlang/SKILL.md": "f5180c7d13b9fbef7c030b7b454f4241fc0ac4270f81928c98c5b7c1e2bb10ca",
+  "skills/4dlang/SKILL.md": "fa562e6584ae80591af3e4d5cc3eae0cac20b5b968adff37ff99428f1917c48b",
   "skills/4dlang/references/lookup-result-details.md": "b8f9fc21cafe178be0bce438990d8c7d7cada86bc18920d8eb4152247805ed68",
   "skills/4dlang/references/pitfalls.md": "862afb79188a539dc83f2c2697e44988d217cd577edd72b147c0113042f0a37f",
+  "skills/4dlang/references/runtime-errors.md": "6a79f5c4cd265afc002904c9e3801d54fa1f6224c43a39b48134b89b70c404d3",
   "skills/4dlocalise/SKILL.md": "98da735302ef6ab0489497b2984bcacc3f1861fcd25807246b20c45913eb2314",
   "skills/4dlocalise/references/data-text-migration.md": "7ea6af41ced65a54c436ab25c7ef660f0d340a8156bbed2aab241c93d98d9511",
   "skills/4dlocalise/references/japanese.md": "7430f405359f70f01c0399b6f864e44c2161a8a7029ec20cc78082098a9e8ea7",

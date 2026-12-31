@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import compile_check, run_check, host as H, llama, guidance
+import compile_check, run_check, hints, host as H, llama, guidance
 
 MAX_CARDS = 3
 
@@ -116,6 +116,7 @@ def main():
     ap.add_argument("--tool4d", help="the tool4d executable of the 4D version the project uses")
     ap.add_argument("--run-check", metavar="METHOD",
                     help="also RUN this project method on a copy after each change that compiles (needs --project)")
+    ap.add_argument("--no-hints", action="store_true", help="show compiler and runtime errors without the advice for them")
     a = ap.parse_args()
     if bool(a.project) != bool(a.tool4d):
         ap.error("--project and --tool4d go together")
@@ -124,10 +125,11 @@ def main():
     srv = ThreadingHTTPServer(("127.0.0.1", a.listen), Handler)
     srv.host, srv.model, srv.cache = H.Host(a.root, a.dist), a.model, {}
     srv.watcher = None
+    advice = None if a.no_hints else hints.load(a.dist)
     if a.project:
-        runner = a.run_check and run_check.Runner(compile_check.find_project(a.project), a.tool4d, a.run_check)
+        runner = a.run_check and run_check.Runner(compile_check.find_project(a.project), a.tool4d, a.run_check, hints=advice)
         try:
-            srv.watcher = compile_check.Watcher(a.project, a.tool4d, runner=runner)
+            srv.watcher = compile_check.Watcher(a.project, a.tool4d, runner=runner, hints=advice)
             now = runner.result()[1] if runner and not srv.watcher.before else None
         except compile_check.CheckFailed as e:
             ap.error(f"the compile check does not work: {e}")
