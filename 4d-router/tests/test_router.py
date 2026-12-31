@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "router"), str(ROOT / "eval")]
-import compile_check, run_check
+import compile_check, hints, run_check
 import generate, host, proxy, retrieve
 from route import Router
 from score import judge
@@ -372,6 +372,52 @@ class RepairTasks(unittest.TestCase):
             self.assertEqual([t["bug_file"]], list(t["fix"]))
             self.assertNotEqual(t["files"][t["bug_file"]], t["fix"][t["bug_file"]])
             self.assertTrue(t["checks"] and t["check"] and t["prompt"])
+
+
+class Hints(unittest.TestCase):
+    """The advice is generated from the skill, so these tests also fail when its tables lose a row they need."""
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as tmp:
+            generate.build(SKILLS, Path(tmp))
+            cls.hints = hints.load(tmp)
+
+    def runtime(self, code, formula=""):
+        result = {"error": code, "errors": [{"errCode": code, "message": "m"}], "method": "a", "line": 1, "formula": formula}
+        return run_check.describe("check", result, lambda f: [], self.hints)[1]
+
+    def test_runtime_error_by_code(self):
+        self.assertIn("Hint: ", self.runtime(-10721))
+        self.assertIn("ck shared", self.runtime(-10721))
+        self.assertNotIn("Hint", self.runtime(-99999))
+
+    def test_a_known_wrong_member_replaces_the_general_advice(self):
+        text = self.runtime(-10729, "$o.keys().join(1)")
+        self.assertIn("OB Keys", text)
+        self.assertEqual(1, text.count("Hint: "))
+        self.assertIn("no such function", self.runtime(-10729, "$o.blub()"))
+        self.assertIn("cs.MyClass.me", self.runtime(317, "cs.Counter.add()"))
+
+    def test_the_inner_error_counts(self):
+        got = {"error": -1, "errors": [{"errCode": 551, "message": "a"}, {"errCode": 550, "message": "b"}]}
+        self.assertEqual(1, len(self.hints.for_error(got)))
+        self.assertIn("Try(JSON Parse", self.hints.for_error(got)[0])
+
+    def test_unknown_command(self):
+        error = {"file": "a", "line": 1, "message": "The variable CEILING has not been explicitly declared."}
+        args = ([error], {"a"}, set(), lambda *_: "$n:=Ceiling($x)")
+        self.assertIn("Hint: instead of `Ceiling`: `-Int(-$x)`", compile_check.describe(*args, self.hints))
+        self.assertNotIn("Hint", compile_check.describe(*args))
+        self.assertNotIn("Hint", compile_check.describe([{**error, "message": "Syntax error"}], *args[1:], self.hints))
+
+    def test_every_hint_is_short(self):
+        for table in (self.hints.codes, self.hints.names, self.hints.members):
+            for key, text in table.items():
+                self.assertLessEqual(len(text), 300, key)
+
+    def test_no_hints_without_the_file(self):
+        self.assertIsNone(hints.load("/nonexistent"))
 
 
 class FinalTurn(unittest.TestCase):

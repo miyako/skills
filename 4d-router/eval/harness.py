@@ -8,6 +8,7 @@ counts tokens with the model's own template. In both, the prompt tells the model
 ./check.sh, which compiles the project. Two more arms (--arms) leave that out: "router-nocheck"
 has no compiler at all, as for a user without a check script, and in "router-auto" the proxy
 compiles after each change and adds the errors to the tool result (router/compile_check.py).
+"router-hints" is "router-run" with advice added to the errors (router/hints.py).
 "router-run" also runs the project's `check` method once it compiles (router/run_check.py). It is for the
 bug-repair tasks: --tasks repair_tasks.json, whose prompts state the symptom and never the file.
 The harness runs under sandbox-exec: network
@@ -44,7 +45,7 @@ ROOT = Path(os.environ.get("HARNESS_HOME") or "~/.cache/4d-harness-eval").expand
 SKILLS = Path(os.environ.get("SKILLS_DIR") or PACKAGE.parent / "4d-skills").resolve()
 DIST = Path(os.environ.get("DIST_DIR") or PACKAGE / "dist").resolve()
 sys.path[:0] = [str(HERE), str(PACKAGE / "router")]
-import compile_check as auto, run_check, host as H, llama, guidance, e2e, repair
+import compile_check as auto, run_check, hints, host as H, llama, guidance, e2e, repair
 from e2e_tasks import HELPERS
 
 TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "600"))
@@ -428,9 +429,10 @@ def run_one(harness, arm, model, task, proxy_port, check_port, host, mock, logs)
     if fixing:
         prompt = f"{task['prompt']}\n\nThis is a 4D project. Its source files are in Project/Sources."
     watcher = None
-    if arm in ("router-auto", "router-run"):
-        runner = run_check.Runner(auto.find_project(ws), e2e.TOOL4D, "check") if arm == "router-run" else None
-        watcher = auto.Watcher(ws, e2e.TOOL4D, runner=runner)
+    if arm in ("router-auto", "router-run", "router-hints"):
+        advice = hints.load(DIST) if arm == "router-hints" else None
+        runner = run_check.Runner(auto.find_project(ws), e2e.TOOL4D, "check", hints=advice) if arm != "router-auto" else None
+        watcher = auto.Watcher(ws, e2e.TOOL4D, runner=runner, hints=advice)
     STATE.clear()
     STATE.update(ws=ws, task=task, arm=arm, model=model, host=host, mock=mock, checks=0, last_check=None,
                  requests=0, errors=[], other_paths=set(), prompt_sizes=[], prompt_total=0, completion_total=0,

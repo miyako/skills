@@ -13,6 +13,7 @@ import canon
 
 CARD_CHARS = 2400
 SECTION_CHARS, CODE_SECTION_CHARS = 1300, 2700  # rows per included section; "+code" sections carry the syntax itself
+HINTS = ("4dlang", "references/runtime-errors.md")  # shown with an error by router/hints.py
 RULE = re.compile(r"\b(never|do not|don't|must|always)\b", re.I)
 
 
@@ -129,6 +130,22 @@ def card(name, skill, include=(), prose_rules=True):
     return clip("\n".join(parts), CARD_CHARS + extra - len(tail)) + "\n" + tail + "\n"
 
 
+def hints(skills):
+    """Error code or unknown name -> what to do, from the tables of one reference file (see HINTS)."""
+    skill, doc = HINTS
+    out = {"codes": {}, "names": {}, "members": {}}
+    for sec in canon.sections(skills[skill]["docs"].get(doc, "") if skill in skills else ""):
+        kind = {"runtime-errors-by-code": "codes", "names-that-do-not-exist": "names"}.get(sec["id"])
+        for line in sec["text"].splitlines() if kind else ():
+            cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+            for key in re.findall(r"`([^`]+)`", cells[0]) if line.startswith("|") else ():
+                if key.startswith("."):
+                    out["members"][key.strip(".()").lower()] = cells[-1]
+                else:
+                    out[kind][key.lower()] = cells[-1]
+    return out
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -166,6 +183,10 @@ def build(root, out):
             f = Path(root, "skills", name, p)
             sources[f"skills/{name}/{p}"] = sha(f.read_bytes())
     (out / "index.json").write_text(json.dumps(index, indent=1, sort_keys=True) + "\n")
+    found = hints(skills)
+    if not found["codes"] or not found["names"]:
+        missing.append(f"hints: no tables in {'/'.join(HINTS)}")
+    (out / "hints.json").write_text(json.dumps(found, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     repo = Path(root).resolve().parent
     outputs = {p.relative_to(out).as_posix(): sha(p.read_bytes())
                for p in sorted(out.rglob("*")) if p.is_file() and p.name != "manifest.json"}

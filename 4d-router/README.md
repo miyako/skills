@@ -123,7 +123,9 @@ context cache. Add `-ctk q8_0 -ctv q8_0` (effect on code quality untested; see `
 `context_memory.py` measures memory and speed by context length.
 
 `repair_tasks.json` holds 26 frozen tasks that repair existing code; `repair_summary.py` prints their tables.
-`repair.py` checks that each bug fails and each reference fix passes.
+`hint_tasks.json` holds 30 more, for errors that depend on 4D knowledge.
+`repair.py` checks that each bug fails and each reference fix passes. Set `TASKS=hint_tasks.json`
+for the second file.
 
 `e2e.py` compiles and runs the generated code with `tool4d`. The harness starts its own server, refuses
 to run if the port is already serving, and stops the server afterwards.

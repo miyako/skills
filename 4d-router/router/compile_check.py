@@ -90,7 +90,7 @@ def explain(message, source):
     return f"`{call[0]}` is not a 4D command or a method of this project" if call else message
 
 
-def describe(errors, changed, before, read):
+def describe(errors, changed, before, read, hints=None):
     """Text for the model: errors in changed files, then errors elsewhere that were not there before."""
     mine = [e for e in errors if e["file"] in changed]
     other = [e for e in errors if e["file"] not in changed and (e["file"], e["message"]) not in before]
@@ -110,14 +110,16 @@ def describe(errors, changed, before, read):
                      (f": `{source[:MAX_LINE]}`" if source else "") + f" -> {e['message']}")
     if len(rows) > MAX_ERRORS:
         lines.append(f"- and {len(rows) - MAX_ERRORS} more; fix these first.")
+    if hints:
+        lines += hints.for_compiler([e["message"] for e in rows[:MAX_ERRORS]], [read(e["file"], e["line"]) for e in rows[:MAX_ERRORS]])
     lines.append("Fix these in the file. It is compiled again after each change.")
     return "\n".join(lines)
 
 
 class Watcher:
-    def __init__(self, folder, tool4d, compile=compile_copy, runner=None):
+    def __init__(self, folder, tool4d, compile=compile_copy, runner=None, hints=None):
         self.project = find_project(folder)
-        self.tool4d, self.compile, self.runner = tool4d, compile, runner
+        self.tool4d, self.compile, self.runner, self.hints = tool4d, compile, runner, hints
         self.lock = threading.Lock()
         self.start = self.seen = self.snapshot()
         self.before = None         # errors that existed before the model changed anything
@@ -155,7 +157,7 @@ class Watcher:
         self.runs += 1
         if not changed:
             return ""
-        report = describe(errors, changed, self.before, self.source)
+        report = describe(errors, changed, self.before, self.source, self.hints)
         return f"{report}\n{self.runner.report()}" if self.runner and report.startswith(CLEAN) else report
 
     def apply(self, body):
