@@ -114,7 +114,9 @@ return ""
 - The method is used as it was when the proxy started. If the model changes it, that change is not used. Restart
   the proxy after you change it yourself.
 - `Components`, `Plugins` and `Resources` are copied too, so large folders make each check slower.
-- The proxy prints `ran:` with each result. Whether this helps local models has not been measured yet.
+- The proxy prints `ran:` with each result. In our test, correct repairs rose from 197
+  to 223 of 260 (five models, small tasks). See
+  [RESULTS.md](https://github.com/miyako/skills/blob/main/4d-router/RESULTS.md#running-a-check-after-a-change-that-compiles).
 
 ## Hints with the errors
 
