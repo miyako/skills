@@ -138,6 +138,22 @@ class Routing(unittest.TestCase):
         self.assertEqual(["4dlang", "4dorda"], pair(["4dlang", "4dorda"], "x"))
         self.assertEqual(4, len(pair(["4dform", "4dorda", "4dcss"], "x")))   # never displaces a topic
 
+    def test_debugger_needs_a_debugging_request(self):
+        for text in ("In my 4D CSS file, change the dark mode breakpoint",
+                     "Write a 4D method that uses a step over 100 in the loop",
+                     "How do I step out of a For each loop in 4D?",
+                     "4D form wizard: a step into the next page",
+                     "Show the [Employee]DAP field in a 4D form",
+                     "Why does total.4dm return 5 instead of 11?"):
+            self.assertNotIn("4ddap", self.router.route(text)["skills"], text)
+        for text in ("Set a breakpoint in total.4dm and show $sum",
+                     "Attach the debugger to 4D Server and read the stack",
+                     "Step into total.4dm with the debugger",
+                     "total.4dm の5行目にブレークポイントを設定して変数を見たい",
+                     "Place un point d'arrêt dans total.4dm"):
+            self.assertIn("4ddap", self.router.route(text)["skills"], text)
+        self.assertEqual(["4ddap", "4dlang"], self.router.pair(["4ddap"], "Set a breakpoint"))
+
     def test_paired_skills_exist(self):
         c = self.router.companion
         self.assertLessEqual({c["skill"], *c["always"], *c["if_code"]}, set(self.router.rules))
