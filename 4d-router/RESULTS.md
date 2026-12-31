@@ -539,3 +539,38 @@ receiving the report, not for coding results. Windows and projects with componen
 Tasks: `eval/compile_tasks.json`, `eval/compile_tasks2.json`. Runs: `eval/runs/compile-ab.jsonl`,
 `eval/runs/compile-ab2.jsonl`. Repeat with
 `harness.py --harnesses pi --arms router-nocheck router router-auto --tasks eval/compile_tasks2.json --out FILE`.
+
+## Hints with the errors
+
+The proxy adds a line from the skills to an error it reports: by 4D's error code for a runtime error, by name for a
+command or function that does not exist (`router/hints.py`). Two setups were compared in Pi: compile and run the check
+(`router-run`), and the same with hints (`router-hints`). Both used the same skills and cards. There were five
+models, 30 new repair tasks and one run per combination, with at most 20 requests. The tasks were frozen before any
+hint was written, and the hints were committed before the first run.
+
+| | Without hints | With hints |
+|---|---|---|
+| Passed all hidden checks | 120/150 | 134/150 |
+| - 22 tasks that depend on a 4D fact | 82/110 | 94/110 |
+| - 8 ordinary bugs (control) | 38/40 | 40/40 |
+| Prompt tokens per task (median) | 36,086 | 33,622 |
+| Prompt tokens per passed task | 72,179 | 49,774 |
+| Stopped at the request limit | 26 | 8 |
+| Did not compile at the end | 10 | 3 |
+
+Passed (without / with hints, of 30): qwen4-35b 29/29, qwen3.6-35b 24/28, gemma4-26b 25/23, qwen3-coder-30b 22/26,
+gpt-oss-20b 20/28.
+
+- Hints gained 20 pairs and lost 6 (exact sign test p = 0.009). By task, 12 did better and 3 did worse (p = 0.035).
+- **Where a hint was shown** (29 of 150 runs), 12 pairs were gained and 2 lost. Where none was shown, 8 were gained
+  and 4 lost; hints cannot have caused those, so part of the total difference is chance.
+- **After a runtime error**, 24 of 26 runs with hints passed in the end, against 12 of 24 without.
+- 12 of the 16 failures with hints never got a hint. Most give a wrong result without an error (h12, h18, h19).
+- One hint misled: for error 317 it spoke of collections when the code called a function on a class instead of an
+  instance. The text and the lookup were corrected **after** this run, so that change is not measured.
+
+Limits: one round, one harness, small projects. The tasks were chosen because 4D knowledge matters in them, by the
+author of the hints, so the gain in everyday work will differ. Every task has a check that shows the bug.
+
+Tasks: `eval/hint_tasks.json`. Runs: `eval/runs/hints-ab.jsonl`. Repeat with
+`harness.py --harnesses pi --arms router-run router-hints --tasks eval/hint_tasks.json --out FILE`.

@@ -116,6 +116,15 @@ return ""
 - `Components`, `Plugins` and `Resources` are copied too, so large folders make each check slower.
 - The proxy prints `ran:` with each result. Whether this helps local models has not been measured yet.
 
+## Hints with the errors
+
+When the compiler does not know a command, or the check stops with a runtime error, the proxy adds a line with
+what to write instead, for example how to store an object in `Storage`. This is on whenever `--project` is used;
+`--no-hints` turns it off. The text comes from `4dlang/references/runtime-errors.md`, so a new row there becomes a
+hint in the next release. In our test, correct repairs rose from 120 to 134 of 150. A hint needs an error: code that
+runs but gives a wrong result gets none. See
+[RESULTS.md](https://github.com/miyako/skills/blob/main/4d-router/RESULTS.md#hints-with-the-errors).
+
 ## Good to know
 
 - The cards name each skill's `SKILL.md` on your disk, so a tool that may read outside the project can

@@ -30,6 +30,8 @@ class Hints:
         return lines(found)
 
     def member(self, statement):
+        if re.search(r"\bcs\.", statement):   # a class of the project; the table is about collections and objects
+            return []
         return [f"`.{m}` does not exist: {self.members[m.lower()]}" for m in MEMBER.findall(statement) if m.lower() in self.members]
 
     def for_compiler(self, messages, sources):

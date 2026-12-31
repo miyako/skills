@@ -397,6 +397,7 @@ class Hints(unittest.TestCase):
         self.assertIn("OB Keys", text)
         self.assertEqual(1, text.count("Hint: "))
         self.assertIn("no such function", self.runtime(-10729, "$o.blub()"))
+        self.assertIn("cs.MyClass.me", self.runtime(317, "cs.Counter.add()"))
 
     def test_the_inner_error_counts(self):
         got = {"error": -1, "errors": [{"errCode": 551, "message": "a"}, {"errCode": 550, "message": "b"}]}

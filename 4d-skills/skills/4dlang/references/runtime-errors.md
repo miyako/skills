@@ -16,7 +16,7 @@ keep each "What to do" complete, general and under 300 characters.
 | `-10763` | An object or null was expected for the 'This' parameter | The first parameter of `.call()` is `This`, the values come after it: `$formula.call(Null; $value)`. |
 | `-10728` | A 4D Method name was expected | This function needs a formula, not a value: `$c.filter(Formula($1.value>1))`. |
 | `-10729` | Unknown member method | This object or collection has no such function. Collections have `length` (no parentheses), `includes()`, `indexOf()`, `push()`, `query()`, `map()`, `sum()`, `join()`. For an object use commands: `OB Keys($o)`, `OB Values($o)`, `OB Is defined($o; "name")`. |
-| `317` | A function was expected | The function does not exist here. To add an item to a collection use `$c.push($item)`. |
+| `317` | A function was expected | The value before the dot has no function with this name. A class is not an object: call its functions on `cs.MyClass.new()`, or on `cs.MyClass.me` if it is a singleton. To add an item to a collection use `$c.push($item)`. |
 | `-10716` | Object or Collection Expected | The value before the dot is Null, or a text or number, which have no functions. For text use commands: `Length($text)`, `Uppercase($text)`. For an object that may be Null, test `If ($o#Null)` first. |
 | `-10701` | Undefined Object | The object variable is Null. Create it before setting a property: `$o:={}`. |
 | `-10708` | Undefined collection | The collection variable is Null. Create it before adding an item: `$c:=[]`. |
