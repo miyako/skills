@@ -1,0 +1,779 @@
+[
+ {
+  "id": "r01",
+  "split": "repair1",
+  "bug": "wrong operator",
+  "bug_file": "Methods/invoiceTotal.4dm",
+  "prompt": "invoiceTotal gives 5 for an invoice with the lines 2 x 3 and 5 x 1. It should give 11. Please fix it.",
+  "files": {
+   "Methods/invoiceTotal.4dm": "#DECLARE($items : Collection) : Real\nvar $sum : Real\nvar $item : Object\nFor each ($item; $items)\n\t$sum:=$item.price*$item.qty\nEnd for each\nreturn $sum\n"
+  },
+  "fix": {
+   "Methods/invoiceTotal.4dm": "#DECLARE($items : Collection) : Real\nvar $sum : Real\nvar $item : Object\nFor each ($item; $items)\n\t$sum:=$sum+($item.price*$item.qty)\nEnd for each\nreturn $sum\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(invoiceTotal([{price: 2; qty: 3}; {price: 5; qty: 1}]))\nIf ($got#\"11\")\n\treturn \"invoiceTotal([{price: 2; qty: 3}; {price: 5; qty: 1}])\"+\": expected \"+\"11\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "invoiceTotal([{price: 4; qty: 2}; {price: 1; qty: 1}; {price: 3; qty: 3}])=18",
+    "three"
+   ],
+   [
+    "invoiceTotal([])=0",
+    "empty"
+   ],
+   [
+    "invoiceTotal([{price: 7; qty: 2}])=14",
+    "one"
+   ]
+  ]
+ },
+ {
+  "id": "r02",
+  "split": "repair1",
+  "bug": "wrong loop bound",
+  "bug_file": "Methods/meanOf.4dm",
+  "prompt": "meanOf([4; 6; 8]) returns about 4.67 instead of 6. Find the mistake and correct it.",
+  "files": {
+   "Methods/meanOf.4dm": "#DECLARE($values : Collection) : Real\nvar $sum : Real\nvar $i : Integer\nIf ($values.length=0)\n\treturn 0\nEnd if\nFor ($i; 1; $values.length-1)\n\t$sum:=$sum+$values[$i]\nEnd for\nreturn $sum/$values.length\n"
+  },
+  "fix": {
+   "Methods/meanOf.4dm": "#DECLARE($values : Collection) : Real\nvar $sum : Real\nvar $i : Integer\nIf ($values.length=0)\n\treturn 0\nEnd if\nFor ($i; 0; $values.length-1)\n\t$sum:=$sum+$values[$i]\nEnd for\nreturn $sum/$values.length\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(meanOf([4; 6; 8]))\nIf ($got#\"6\")\n\treturn \"meanOf([4; 6; 8])\"+\": expected \"+\"6\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "meanOf([10; 20])=15",
+    "two"
+   ],
+   [
+    "meanOf([5])=5",
+    "one"
+   ],
+   [
+    "meanOf([])=0",
+    "empty"
+   ],
+   [
+    "meanOf([1; 2; 3; 4])=2.5",
+    "four"
+   ]
+  ]
+ },
+ {
+  "id": "r03",
+  "split": "repair1",
+  "bug": "operator precedence",
+  "bug_file": "Methods/grossPrice.4dm",
+  "prompt": "grossPrice(100; 20) should add 20 percent to 100 and return 120, but it returns 40. Please repair it.",
+  "files": {
+   "Methods/grossPrice.4dm": "#DECLARE($net : Real; $percent : Real) : Real\nreturn $net+$net*$percent/100\n"
+  },
+  "fix": {
+   "Methods/grossPrice.4dm": "#DECLARE($net : Real; $percent : Real) : Real\nreturn $net+($net*$percent/100)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(grossPrice(100; 20))\nIf ($got#\"120\")\n\treturn \"grossPrice(100; 20)\"+\": expected \"+\"120\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "grossPrice(50; 10)=55",
+    "ten"
+   ],
+   [
+    "grossPrice(80; 0)=80",
+    "zero"
+   ],
+   [
+    "grossPrice(200; 25)=250",
+    "quarter"
+   ]
+  ]
+ },
+ {
+  "id": "r04",
+  "split": "repair1",
+  "bug": "null attribute",
+  "bug_file": "Methods/addressLabel.4dm",
+  "prompt": "Our export stops with an error for customers who have no address. addressLabel should return just the name for them, and \"name, city\" for the others.",
+  "files": {
+   "Methods/addressLabel.4dm": "#DECLARE($customer : Object) : Text\nvar $city : Text\nIf ($customer#Null)\n\t$city:=$customer.address.lines.join(\" \")+\", \"+$customer.address.city\n\treturn $customer.name+\", \"+$customer.address.city\nEnd if\nreturn $customer.name\n"
+  },
+  "fix": {
+   "Methods/addressLabel.4dm": "#DECLARE($customer : Object) : Text\nvar $city : Text\nIf ($customer.address#Null)\n\t$city:=$customer.address.lines.join(\" \")+\", \"+$customer.address.city\n\treturn $customer.name+\", \"+$customer.address.city\nEnd if\nreturn $customer.name\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(addressLabel({name: \"Ann\"; address: {city: \"Lyon\"; lines: [\"1 rue A\"]}}))\nIf ($got#\"\\\"Ann, Lyon\\\"\")\n\treturn \"addressLabel({name: 'Ann'; address: {city: 'Lyon'; lines: ['1 rue A']}})\"+\": expected \"+\"\\\"Ann, Lyon\\\"\"+\", got \"+$got\nEnd if\n$got:=JSON Stringify(addressLabel({name: \"Bob\"}))\nIf ($got#\"\\\"Bob\\\"\")\n\treturn \"addressLabel({name: 'Bob'})\"+\": expected \"+\"\\\"Bob\\\"\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "addressLabel({name: \"Cy\"})=\"Cy\"",
+    "none"
+   ],
+   [
+    "addressLabel({name: \"Di\"; address: {city: \"Rome\"; lines: []}})=\"Di, Rome\"",
+    "with"
+   ],
+   [
+    "addressLabel({name: \"Ed\"; address: Null})=\"Ed\"",
+    "null"
+   ]
+  ]
+ },
+ {
+  "id": "r05",
+  "split": "repair1",
+  "bug": "wrong parameter order",
+  "bug_file": "Methods/orderTotal.4dm",
+  "prompt": "orderTotal should take 10 percent off a 200 order with a 10 percent discount, giving 180. It returns -10. Correct the code.",
+  "files": {
+   "Methods/discounted.4dm": "#DECLARE($price : Real; $percent : Real) : Real\nreturn $price-($price*$percent/100)\n",
+   "Methods/orderTotal.4dm": "#DECLARE($order : Object) : Real\nvar $sum : Real\n$sum:=$order.lines.sum(\"amount\")\nreturn discounted($order.discount; $sum)\n"
+  },
+  "fix": {
+   "Methods/orderTotal.4dm": "#DECLARE($order : Object) : Real\nvar $sum : Real\n$sum:=$order.lines.sum(\"amount\")\nreturn discounted($sum; $order.discount)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(orderTotal({discount: 10; lines: [{amount: 150}; {amount: 50}]}))\nIf ($got#\"180\")\n\treturn \"orderTotal({discount: 10; lines: [{amount: 150}; {amount: 50}]})\"+\": expected \"+\"180\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "orderTotal({discount: 50; lines: [{amount: 80}]})=40",
+    "half"
+   ],
+   [
+    "orderTotal({discount: 0; lines: [{amount: 80}; {amount: 1}]})=81",
+    "none"
+   ],
+   [
+    "discounted(100; 25)=75",
+    "helper unchanged"
+   ]
+  ]
+ },
+ {
+  "id": "r06",
+  "split": "repair1",
+  "bug": "shared object",
+  "bug_file": "Methods/rememberUser.4dm",
+  "prompt": "rememberUser(\"Ann\") raises an error, so lastUser() never returns the name. Make them work. The name must stay in Storage.",
+  "files": {
+   "Methods/rememberUser.4dm": "#DECLARE($name : Text)\nIf (Storage.session=Null)\n\tUse (Storage)\n\t\tStorage.session:=New shared object(\"user\"; \"\")\n\tEnd use\nEnd if\nStorage.session.user:=$name\n",
+   "Methods/lastUser.4dm": "#DECLARE() : Text\nIf (Storage.session=Null)\n\treturn \"\"\nEnd if\nreturn Storage.session.user\n"
+  },
+  "fix": {
+   "Methods/rememberUser.4dm": "#DECLARE($name : Text)\nIf (Storage.session=Null)\n\tUse (Storage)\n\t\tStorage.session:=New shared object(\"user\"; \"\")\n\tEnd use\nEnd if\nUse (Storage.session)\n\tStorage.session.user:=$name\nEnd use\n"
+  },
+  "check": "#DECLARE() : Text\nrememberUser(\"Ann\")\nIf (lastUser()#\"Ann\")\n\treturn \"lastUser(): expected 'Ann', got '\"+lastUser()+\"'\"\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "storeAndRead(\"Bob\")=\"Bob\"",
+    "first"
+   ],
+   [
+    "storeAndRead(\"Cy\")=\"Cy\"",
+    "second"
+   ],
+   [
+    "Storage.session.user=\"Cy\"",
+    "in Storage"
+   ]
+  ],
+  "helpers": {
+   "storeAndRead": "#DECLARE($n : Text) : Text\nrememberUser($n)\nreturn lastUser()\n"
+  }
+ },
+ {
+  "id": "r07",
+  "split": "repair1",
+  "bug": "shared object",
+  "bug_file": "Methods/queueJob.4dm",
+  "prompt": "queueJob({id: 1}) stops with an error instead of adding the job to the queue in Storage. jobCount() should then return 1. Please fix this.",
+  "files": {
+   "Methods/queueJob.4dm": "#DECLARE($job : Object)\nIf (Storage.jobs=Null)\n\tUse (Storage)\n\t\tStorage.jobs:=New shared collection\n\tEnd use\nEnd if\nUse (Storage.jobs)\n\tStorage.jobs.push($job)\nEnd use\n",
+   "Methods/jobCount.4dm": "#DECLARE() : Integer\nIf (Storage.jobs=Null)\n\treturn 0\nEnd if\nreturn Storage.jobs.length\n"
+  },
+  "fix": {
+   "Methods/queueJob.4dm": "#DECLARE($job : Object)\nIf (Storage.jobs=Null)\n\tUse (Storage)\n\t\tStorage.jobs:=New shared collection\n\tEnd use\nEnd if\nUse (Storage.jobs)\n\tStorage.jobs.push(OB Copy($job; ck shared; Storage.jobs))\nEnd use\n"
+  },
+  "check": "#DECLARE() : Text\nqueueJob({id: 1})\nIf (jobCount()#1)\n\treturn \"jobCount(): expected 1, got \"+String(jobCount())\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "queueTwo()=2",
+    "two jobs"
+   ],
+   [
+    "Storage.jobs[1].name=\"b\"",
+    "content kept"
+   ]
+  ],
+  "helpers": {
+   "queueTwo": "#DECLARE() : Integer\nqueueJob({id: 1; name: \"a\"})\nqueueJob({id: 2; name: \"b\"})\nreturn jobCount()\n"
+  }
+ },
+ {
+  "id": "r08",
+  "split": "repair1",
+  "bug": "class state",
+  "bug_file": "Classes/Basket.4dm",
+  "prompt": "After basket.clear() the basket still counts the old articles. count() should be 0. Please correct the class.",
+  "files": {
+   "Classes/Basket.4dm": "property items : Collection\n\nClass constructor()\n\tThis.items:=[]\n\nFunction add($name : Text; $qty : Integer) : cs.Basket\n\tThis.items.push({name: $name; qty: $qty})\n\treturn This\n\nFunction clear() : cs.Basket\n\tvar $items : Collection\n\t$items:=This.items\n\t$items:=[]\n\treturn This\n\nFunction count() : Integer\n\treturn This.items.sum(\"qty\")\n"
+  },
+  "fix": {
+   "Classes/Basket.4dm": "property items : Collection\n\nClass constructor()\n\tThis.items:=[]\n\nFunction add($name : Text; $qty : Integer) : cs.Basket\n\tThis.items.push({name: $name; qty: $qty})\n\treturn This\n\nFunction clear() : cs.Basket\n\tvar $items : Collection\n\t$items:=[]\n\tThis.items:=$items\n\treturn This\n\nFunction count() : Integer\n\treturn This.items.sum(\"qty\")\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(cs.Basket.new().add(\"pen\"; 2).clear().count())\nIf ($got#\"0\")\n\treturn \"cs.Basket.new().add('pen'; 2).clear().count()\"+\": expected \"+\"0\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "cs.Basket.new().add(\"a\"; 2).add(\"b\"; 3).count()=5",
+    "count"
+   ],
+   [
+    "cs.Basket.new().add(\"a\"; 2).clear().add(\"b\"; 4).count()=4",
+    "reuse"
+   ],
+   [
+    "cs.Basket.new().clear().count()=0",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "id": "r09",
+  "split": "repair1",
+  "bug": "two calls away",
+  "bug_file": "Methods/withoutCurrency.4dm",
+  "prompt": "paymentsTotal([\"€12.50\"; \"€7.50\"]) should be 20 but comes out as 3. Track down the cause and fix it.",
+  "files": {
+   "Methods/withoutCurrency.4dm": "#DECLARE($text : Text) : Text\nreturn Substring($text; 3)\n",
+   "Methods/amountOf.4dm": "#DECLARE($text : Text) : Real\nreturn Num(withoutCurrency($text); \".\")\n",
+   "Methods/paymentsTotal.4dm": "#DECLARE($texts : Collection) : Real\nvar $sum : Real\nvar $text : Text\nFor each ($text; $texts)\n\t$sum:=$sum+amountOf($text)\nEnd for each\nreturn $sum\n"
+  },
+  "fix": {
+   "Methods/withoutCurrency.4dm": "#DECLARE($text : Text) : Text\nreturn Substring($text; 2)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(paymentsTotal([\"€12.50\"; \"€7.50\"]))\nIf ($got#\"20\")\n\treturn \"paymentsTotal(['€12.50'; '€7.50'])\"+\": expected \"+\"20\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "paymentsTotal([\"$100.25\"])=100.25",
+    "dollar"
+   ],
+   [
+    "paymentsTotal([\"€1\"; \"€2\"; \"€3\"])=6",
+    "single digits"
+   ],
+   [
+    "paymentsTotal([])=0",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "id": "r10",
+  "split": "repair1",
+  "bug": "wrong value in subclass",
+  "bug_file": "Classes/Square.4dm",
+  "prompt": "A Square of side 3 reports an area of 6, it should be 9. The other shapes are right. Please repair the project.",
+  "files": {
+   "Classes/Shape.4dm": "property label : Text\n\nClass constructor($label : Text)\n\tThis.label:=$label\n\nFunction area() : Real\n\treturn 0\n\nFunction describe() : Text\n\treturn This.label+\" \"+String(This.area())\n",
+   "Classes/Rectangle.4dm": "Class extends Shape\n\nproperty width; height : Real\n\nClass constructor($width : Real; $height : Real; $label : Text)\n\tSuper($label)\n\tThis.width:=$width\n\tThis.height:=$height\n\nFunction area() : Real\n\treturn This.width*This.height\n",
+   "Classes/Square.4dm": "Class extends Rectangle\n\nClass constructor($side : Real)\n\tSuper($side; 2; \"square\")\n"
+  },
+  "fix": {
+   "Classes/Square.4dm": "Class extends Rectangle\n\nClass constructor($side : Real)\n\tSuper($side; $side; \"square\")\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(cs.Square.new(3).area())\nIf ($got#\"9\")\n\treturn \"cs.Square.new(3).area()\"+\": expected \"+\"9\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "cs.Square.new(5).describe()=\"square 25\"",
+    "describe"
+   ],
+   [
+    "cs.Square.new(1).area()=1",
+    "one"
+   ],
+   [
+    "cs.Rectangle.new(2; 4; \"r\").area()=8",
+    "rectangle"
+   ]
+  ]
+ },
+ {
+  "id": "r11",
+  "split": "repair1",
+  "bug": "off by one",
+  "bug_file": "Methods/fileExtension.4dm",
+  "prompt": "fileExtension(\"photo.jpg\") returns \".jpg\". It must return the part after the last dot, so \"jpg\". Please fix.",
+  "files": {
+   "Methods/fileExtension.4dm": "#DECLARE($name : Text) : Text\nvar $i : Integer\nFor ($i; Length($name); 1; -1)\n\tIf ($name[[$i]]=\".\")\n\t\treturn Substring($name; $i)\n\tEnd if\nEnd for\nreturn \"\"\n"
+  },
+  "fix": {
+   "Methods/fileExtension.4dm": "#DECLARE($name : Text) : Text\nvar $i : Integer\nFor ($i; Length($name); 1; -1)\n\tIf ($name[[$i]]=\".\")\n\t\treturn Substring($name; $i+1)\n\tEnd if\nEnd for\nreturn \"\"\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(fileExtension(\"photo.jpg\"))\nIf ($got#\"\\\"jpg\\\"\")\n\treturn \"fileExtension('photo.jpg')\"+\": expected \"+\"\\\"jpg\\\"\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "fileExtension(\"a.tar.gz\")=\"gz\"",
+    "last dot"
+   ],
+   [
+    "fileExtension(\"readme\")=\"\"",
+    "none"
+   ],
+   [
+    "Length(fileExtension(\"x.\"))=0",
+    "trailing"
+   ]
+  ]
+ },
+ {
+  "id": "r12",
+  "split": "repair1",
+  "bug": "wrong sort order",
+  "bug_file": "Methods/bestScores.4dm",
+  "prompt": "bestScores should list the three highest scores, highest first. For 5, 9, 1, 7, 3 it gives 1, 3, 5. Correct it.",
+  "files": {
+   "Methods/bestScores.4dm": "#DECLARE($scores : Collection) : Collection\nreturn $scores.copy().sort(ck ascending).slice(0; 3)\n"
+  },
+  "fix": {
+   "Methods/bestScores.4dm": "#DECLARE($scores : Collection) : Collection\nreturn $scores.copy().sort(ck descending).slice(0; 3)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(bestScores([5; 9; 1; 7; 3]))\nIf ($got#\"[9,7,5]\")\n\treturn \"bestScores([5; 9; 1; 7; 3])\"+\": expected \"+\"[9,7,5]\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "bestScores([1; 2; 3; 4]).equal([4; 3; 2])",
+    "four"
+   ],
+   [
+    "bestScores([2; 8]).equal([8; 2])",
+    "short"
+   ],
+   [
+    "bestScores([]).length=0",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "id": "r13",
+  "split": "repair1",
+  "bug": "changes its argument",
+  "bug_file": "Methods/medianOf.4dm",
+  "prompt": "The result of medianOf is right, but after calling it my own collection is in a different order. That must not happen. Please fix medianOf.",
+  "files": {
+   "Methods/medianOf.4dm": "#DECLARE($values : Collection) : Real\nvar $sorted : Collection\nvar $half : Integer\n$sorted:=$values.sort()\n$half:=$sorted.length\\2\nIf (($sorted.length%2)=1)\n\treturn $sorted[$half]\nEnd if\nreturn ($sorted[$half-1]+$sorted[$half])/2\n"
+  },
+  "fix": {
+   "Methods/medianOf.4dm": "#DECLARE($values : Collection) : Real\nvar $sorted : Collection\nvar $half : Integer\n$sorted:=$values.copy().sort()\n$half:=$sorted.length\\2\nIf (($sorted.length%2)=1)\n\treturn $sorted[$half]\nEnd if\nreturn ($sorted[$half-1]+$sorted[$half])/2\n"
+  },
+  "check": "#DECLARE() : Text\nvar $mine : Collection:=[3; 1; 2]\nvar $median : Real:=medianOf($mine)\nIf ($median#2)\n\treturn \"medianOf([3; 1; 2]): expected 2, got \"+String($median)\nEnd if\nIf (Not($mine.equal([3; 1; 2])))\n\treturn \"my collection: expected [3,1,2], got \"+JSON Stringify($mine)\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "medianOf([9; 1; 5])=5",
+    "odd"
+   ],
+   [
+    "medianOf([4; 1; 3; 2])=2.5",
+    "even"
+   ],
+   [
+    "orderKept()",
+    "argument kept"
+   ]
+  ],
+  "helpers": {
+   "orderKept": "#DECLARE() : Boolean\nvar $c : Collection:=[8; 2; 5; 1]\nvar $m : Real:=medianOf($c)\nreturn $c.equal([8; 2; 5; 1])\n"
+  }
+ },
+ {
+  "id": "r14",
+  "split": "repair1",
+  "bug": "text comparison",
+  "bug_file": "Methods/sameCode.4dm",
+  "prompt": "sameCode(\"abC1\"; \"ABc1\") returns true. Codes must match exactly, including upper and lower case. Please correct it.",
+  "files": {
+   "Methods/sameCode.4dm": "#DECLARE($a : Text; $b : Text) : Boolean\nIf (Length($a)#Length($b))\n\treturn False\nEnd if\nreturn ($a=\"\") || (Position($a; $b)=1)\n"
+  },
+  "fix": {
+   "Methods/sameCode.4dm": "#DECLARE($a : Text; $b : Text) : Boolean\nIf (Length($a)#Length($b))\n\treturn False\nEnd if\nreturn ($a=\"\") || (Position($a; $b; *)=1)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(sameCode(\"abC1\"; \"ABc1\"))\nIf ($got#\"false\")\n\treturn \"sameCode('abC1'; 'ABc1')\"+\": expected \"+\"false\"+\", got \"+$got\nEnd if\n$got:=JSON Stringify(sameCode(\"abC1\"; \"abC1\"))\nIf ($got#\"true\")\n\treturn \"sameCode('abC1'; 'abC1')\"+\": expected \"+\"true\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "sameCode(\"Key\"; \"Key\")",
+    "equal"
+   ],
+   [
+    "Not(sameCode(\"Key\"; \"KEY\"))",
+    "case"
+   ],
+   [
+    "Not(sameCode(\"Key\"; \"Key2\"))",
+    "longer"
+   ],
+   [
+    "sameCode(\"\"; \"\")",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "id": "r15",
+  "split": "repair1",
+  "bug": "wrong argument order of a command",
+  "bug_file": "Methods/dueDate.4dm",
+  "prompt": "dueDate should add months to a date. For 15 January 2026 and 2 months it returns a date in 2028 instead of 15 March 2026. Please fix it.",
+  "files": {
+   "Methods/dueDate.4dm": "#DECLARE($start : Date; $months : Integer) : Date\nreturn Add to date($start; $months; 0; 0)\n"
+  },
+  "fix": {
+   "Methods/dueDate.4dm": "#DECLARE($start : Date; $months : Integer) : Date\nreturn Add to date($start; 0; $months; 0)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Date:=dueDate(!2026-01-15!; 2)\nIf ($got#!2026-03-15!)\n\treturn \"dueDate(15 January 2026; 2): expected 2026-03-15, got \"+String(Year of($got))+\"-\"+String(Month of($got); \"00\")+\"-\"+String(Day of($got); \"00\")\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "dueDate(!2026-05-01!; 1)=!2026-06-01!",
+    "one"
+   ],
+   [
+    "dueDate(!2025-12-10!; 3)=!2026-03-10!",
+    "year end"
+   ],
+   [
+    "dueDate(!2026-05-01!; 0)=!2026-05-01!",
+    "zero"
+   ]
+  ]
+ },
+ {
+  "id": "r16",
+  "split": "repair1",
+  "bug": "integer division",
+  "bug_file": "Methods/pagesNeeded.4dm",
+  "prompt": "pagesNeeded(21; 10) returns 2, so the last row is never printed. It should be 3. Please correct it.",
+  "files": {
+   "Methods/pagesNeeded.4dm": "#DECLARE($rows : Integer; $perPage : Integer) : Integer\nreturn $rows\\$perPage\n"
+  },
+  "fix": {
+   "Methods/pagesNeeded.4dm": "#DECLARE($rows : Integer; $perPage : Integer) : Integer\nreturn ($rows+$perPage-1)\\$perPage\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(pagesNeeded(21; 10))\nIf ($got#\"3\")\n\treturn \"pagesNeeded(21; 10)\"+\": expected \"+\"3\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "pagesNeeded(20; 10)=2",
+    "exact"
+   ],
+   [
+    "pagesNeeded(1; 10)=1",
+    "one"
+   ],
+   [
+    "pagesNeeded(0; 10)=0",
+    "none"
+   ],
+   [
+    "pagesNeeded(99; 25)=4",
+    "many"
+   ]
+  ]
+ },
+ {
+  "id": "r17",
+  "split": "repair1",
+  "bug": "early return",
+  "bug_file": "Methods/allPaid.4dm",
+  "prompt": "allPaid says true for a list whose second invoice is unpaid. It should be true only if every invoice is paid. Fix it.",
+  "files": {
+   "Methods/allPaid.4dm": "#DECLARE($invoices : Collection) : Boolean\nvar $invoice : Object\nFor each ($invoice; $invoices)\n\treturn $invoice.paid\nEnd for each\nreturn True\n"
+  },
+  "fix": {
+   "Methods/allPaid.4dm": "#DECLARE($invoices : Collection) : Boolean\nvar $invoice : Object\nFor each ($invoice; $invoices)\n\tIf (Not($invoice.paid))\n\t\treturn False\n\tEnd if\nEnd for each\nreturn True\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(allPaid([{paid: True}; {paid: False}]))\nIf ($got#\"false\")\n\treturn \"allPaid([{paid: True}; {paid: False}])\"+\": expected \"+\"false\"+\", got \"+$got\nEnd if\n$got:=JSON Stringify(allPaid([{paid: True}; {paid: True}]))\nIf ($got#\"true\")\n\treturn \"allPaid([{paid: True}; {paid: True}])\"+\": expected \"+\"true\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "Not(allPaid([{paid: True}; {paid: True}; {paid: False}]))",
+    "last"
+   ],
+   [
+    "allPaid([])",
+    "empty"
+   ],
+   [
+    "Not(allPaid([{paid: False}; {paid: True}]))",
+    "first"
+   ],
+   [
+    "allPaid([{paid: True}])",
+    "one"
+   ]
+  ]
+ },
+ {
+  "id": "r18",
+  "split": "repair1",
+  "bug": "recursion",
+  "bug_file": "Methods/folderSize.4dm",
+  "prompt": "folderSize adds up the sizes in a tree of folders, but files in the third level are missing from the total. Please find out why and fix it.",
+  "files": {
+   "Methods/folderSize.4dm": "#DECLARE($folder : Object) : Integer\nvar $size : Integer\nvar $child : Object\n$size:=$folder.size\nIf ($folder.children#Null)\n\tFor each ($child; $folder.children)\n\t\t$size:=$size+Num($child.size)\n\tEnd for each\nEnd if\nreturn $size\n"
+  },
+  "fix": {
+   "Methods/folderSize.4dm": "#DECLARE($folder : Object) : Integer\nvar $size : Integer\nvar $child : Object\n$size:=$folder.size\nIf ($folder.children#Null)\n\tFor each ($child; $folder.children)\n\t\t$size:=$size+folderSize($child)\n\tEnd for each\nEnd if\nreturn $size\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(folderSize({size: 1; children: [{size: 2; children: [{size: 4}]}]}))\nIf ($got#\"7\")\n\treturn \"folderSize({size: 1; children: [{size: 2; children: [{size: 4}]}]})\"+\": expected \"+\"7\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "folderSize({size: 5})=5",
+    "leaf"
+   ],
+   [
+    "folderSize({size: 1; children: [{size: 1}; {size: 1; children: [{size: 1; children: [{size: 6}]}]}]})=10",
+    "deep"
+   ],
+   [
+    "folderSize({size: 0; children: []})=0",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "id": "r19",
+  "split": "repair1",
+  "bug": "same object reused",
+  "bug_file": "Methods/numberedRows.4dm",
+  "prompt": "numberedRows([\"a\"; \"b\"]) should return a row for a and a row for b, but both rows are b. Please correct it.",
+  "files": {
+   "Methods/numberedRows.4dm": "#DECLARE($names : Collection) : Collection\nvar $rows : Collection:=[]\nvar $row : Object\nvar $name : Text\n$row:={}\nFor each ($name; $names)\n\t$row.n:=$rows.length+1\n\t$row.name:=$name\n\t$rows.push($row)\nEnd for each\nreturn $rows\n"
+  },
+  "fix": {
+   "Methods/numberedRows.4dm": "#DECLARE($names : Collection) : Collection\nvar $rows : Collection:=[]\nvar $row : Object\nvar $name : Text\nFor each ($name; $names)\n\t$row:={}\n\t$row.n:=$rows.length+1\n\t$row.name:=$name\n\t$rows.push($row)\nEnd for each\nreturn $rows\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(numberedRows([\"a\"; \"b\"]).extract(\"name\").join(\",\"))\nIf ($got#\"\\\"a,b\\\"\")\n\treturn \"numberedRows(['a'; 'b']).extract('name').join(',')\"+\": expected \"+\"\\\"a,b\\\"\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "numberedRows([\"x\"; \"y\"; \"z\"]).extract(\"n\").equal([1; 2; 3])",
+    "numbers"
+   ],
+   [
+    "numberedRows([\"x\"; \"y\"; \"z\"])[0].name=\"x\"",
+    "first"
+   ],
+   [
+    "numberedRows([]).length=0",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "id": "r20",
+  "split": "repair1",
+  "bug": "inverted condition",
+  "bug_file": "Methods/totalsByCategory.4dm",
+  "prompt": "totalsByCategory loses amounts: with food 5, food 7 and toys 1 it reports food 7 instead of 12. Please repair it.",
+  "files": {
+   "Methods/totalsByCategory.4dm": "#DECLARE($sales : Collection) : Object\nvar $totals : Object:={}\nvar $sale : Object\nFor each ($sale; $sales)\n\tIf ($totals[$sale.category]#Null)\n\t\t$totals[$sale.category]:=0\n\tEnd if\n\t$totals[$sale.category]:=Num($totals[$sale.category])+$sale.amount\nEnd for each\nreturn $totals\n"
+  },
+  "fix": {
+   "Methods/totalsByCategory.4dm": "#DECLARE($sales : Collection) : Object\nvar $totals : Object:={}\nvar $sale : Object\nFor each ($sale; $sales)\n\tIf ($totals[$sale.category]=Null)\n\t\t$totals[$sale.category]:=0\n\tEnd if\n\t$totals[$sale.category]:=Num($totals[$sale.category])+$sale.amount\nEnd for each\nreturn $totals\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(totalsByCategory([{category: \"food\"; amount: 5}; {category: \"food\"; amount: 7}; {category: \"toys\"; amount: 1}]).food)\nIf ($got#\"12\")\n\treturn \"totalsByCategory([{category: 'food'; amount: 5}; {category: 'food'; amount: 7}; {category: 'toys'; amount: 1}]).food\"+\": expected \"+\"12\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "totalsByCategory([{category: \"a\"; amount: 1}; {category: \"b\"; amount: 2}; {category: \"a\"; amount: 3}]).a=4",
+    "a"
+   ],
+   [
+    "totalsByCategory([{category: \"a\"; amount: 1}; {category: \"b\"; amount: 2}]).b=2",
+    "b"
+   ],
+   [
+    "OB Is empty(totalsByCategory([]))",
+    "empty"
+   ]
+  ]
+ },
+ {
+  "id": "r21",
+  "split": "repair1",
+  "bug": "ignored result, two files",
+  "bug_file": "Methods/transfer.4dm",
+  "prompt": "A transfer that is refused because the balance is too low still adds the money to the other account. A refused transfer must change nothing and return False. Please fix the project.",
+  "files": {
+   "Classes/Account.4dm": "property balance : Real\n\nClass constructor($balance : Real)\n\tThis.balance:=$balance\n\nFunction withdraw($amount : Real) : Boolean\n\tIf ($amount>This.balance)\n\t\treturn False\n\tEnd if\n\tThis.balance:=This.balance-$amount\n\treturn True\n\nFunction deposit($amount : Real)\n\tThis.balance:=This.balance+$amount\n",
+   "Methods/transfer.4dm": "#DECLARE($from : cs.Account; $to : cs.Account; $amount : Real) : Boolean\nvar $done : Boolean\n$done:=$from.withdraw($amount)\n$to.deposit($amount)\nreturn $done\n"
+  },
+  "fix": {
+   "Methods/transfer.4dm": "#DECLARE($from : cs.Account; $to : cs.Account; $amount : Real) : Boolean\nvar $done : Boolean\n$done:=$from.withdraw($amount)\nIf ($done)\n\t$to.deposit($amount)\nEnd if\nreturn $done\n"
+  },
+  "check": "#DECLARE() : Text\nvar $a; $b : cs.Account\n$a:=cs.Account.new(10)\n$b:=cs.Account.new(0)\nIf (transfer($a; $b; 50))\n\treturn \"transfer of 50 from 10: expected False, got True\"\nEnd if\nIf ($b.balance#0)\n\treturn \"balance after the refused transfer: expected 0, got \"+String($b.balance)\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "balances(10; 50)=\"10/0\"",
+    "refused"
+   ],
+   [
+    "balances(80; 50)=\"30/50\"",
+    "accepted"
+   ],
+   [
+    "balances(50; 50)=\"0/50\"",
+    "exact"
+   ]
+  ],
+  "helpers": {
+   "balances": "#DECLARE($start : Real; $amount : Real) : Text\nvar $a; $b : cs.Account\nvar $ok : Boolean\n$a:=cs.Account.new($start)\n$b:=cs.Account.new(0)\n$ok:=transfer($a; $b; $amount)\nreturn String($a.balance)+\"/\"+String($b.balance)\n"
+  }
+ },
+ {
+  "id": "r22",
+  "split": "repair1",
+  "bug": "order of cases",
+  "bug_file": "Methods/shippingCost.4dm",
+  "prompt": "A parcel of 12 kg is charged 5 like a small one. Up to 2 kg costs 5, up to 10 kg costs 9, anything heavier costs 20. Correct shippingCost.",
+  "files": {
+   "Methods/shippingCost.4dm": "#DECLARE($weight : Real) : Real\nCase of \n\t: ($weight>0)\n\t\treturn 5\n\t: ($weight>2)\n\t\treturn 9\n\t: ($weight>10)\n\t\treturn 20\nEnd case \nreturn 0\n"
+  },
+  "fix": {
+   "Methods/shippingCost.4dm": "#DECLARE($weight : Real) : Real\nCase of \n\t: ($weight>10)\n\t\treturn 20\n\t: ($weight>2)\n\t\treturn 9\n\t: ($weight>0)\n\t\treturn 5\nEnd case \nreturn 0\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(shippingCost(12))\nIf ($got#\"20\")\n\treturn \"shippingCost(12)\"+\": expected \"+\"20\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "shippingCost(2)=5",
+    "2"
+   ],
+   [
+    "shippingCost(2.5)=9",
+    "2.5"
+   ],
+   [
+    "shippingCost(10)=9",
+    "10"
+   ],
+   [
+    "shippingCost(10.1)=20",
+    "10.1"
+   ],
+   [
+    "shippingCost(0)=0",
+    "0"
+   ]
+  ]
+ },
+ {
+  "id": "r23",
+  "split": "repair1",
+  "bug": "and / or",
+  "bug_file": "Methods/isWorkday.4dm",
+  "prompt": "isWorkday returns true for a Sunday. It should be false on Saturdays and Sundays. Please fix it.",
+  "files": {
+   "Methods/isWorkday.4dm": "#DECLARE($date : Date) : Boolean\nvar $day : Integer\n$day:=Day number($date)\nreturn ($day#Saturday) || ($day#Sunday)\n"
+  },
+  "fix": {
+   "Methods/isWorkday.4dm": "#DECLARE($date : Date) : Boolean\nvar $day : Integer\n$day:=Day number($date)\nreturn ($day#Saturday) && ($day#Sunday)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(isWorkday(!2026-03-01!))\nIf ($got#\"false\")\n\treturn \"isWorkday(!2026-03-01!)\"+\": expected \"+\"false\"+\", got \"+$got\nEnd if\n$got:=JSON Stringify(isWorkday(!2026-03-02!))\nIf ($got#\"true\")\n\treturn \"isWorkday(!2026-03-02!)\"+\": expected \"+\"true\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "Not(isWorkday(!2026-02-28!))",
+    "Saturday"
+   ],
+   [
+    "Not(isWorkday(!2026-03-08!))",
+    "Sunday"
+   ],
+   [
+    "isWorkday(!2026-03-06!)",
+    "Friday"
+   ]
+  ]
+ },
+ {
+  "id": "r24",
+  "split": "repair1",
+  "bug": "lost remainder",
+  "bug_file": "Methods/splitAmount.4dm",
+  "prompt": "splitAmount(100; 3) returns three shares that add up to 99.99. The shares must add up to the amount, with any difference in the last share. Please correct it.",
+  "files": {
+   "Methods/splitAmount.4dm": "#DECLARE($amount : Real; $parts : Integer) : Collection\nvar $shares : Collection:=[]\nvar $share; $rest : Real\nvar $i : Integer\n$share:=Trunc($amount/$parts; 2)\n$rest:=$amount\nFor ($i; 1; $parts-1)\n\t$shares.push($share)\n\t$rest:=Round($rest-$share; 2)\nEnd for\n$shares.push($share)\nreturn $shares\n"
+  },
+  "fix": {
+   "Methods/splitAmount.4dm": "#DECLARE($amount : Real; $parts : Integer) : Collection\nvar $shares : Collection:=[]\nvar $share; $rest : Real\nvar $i : Integer\n$share:=Trunc($amount/$parts; 2)\n$rest:=$amount\nFor ($i; 1; $parts-1)\n\t$shares.push($share)\n\t$rest:=Round($rest-$share; 2)\nEnd for\n$shares.push($rest)\nreturn $shares\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(Round(splitAmount(100; 3).sum(); 2))\nIf ($got#\"100\")\n\treturn \"Round(splitAmount(100; 3).sum(); 2)\"+\": expected \"+\"100\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "splitAmount(10; 4).equal([2.5; 2.5; 2.5; 2.5])",
+    "even"
+   ],
+   [
+    "Round(splitAmount(0.05; 2).sum(); 2)=0.05",
+    "cents"
+   ],
+   [
+    "splitAmount(100; 3)[0]=33.33",
+    "first"
+   ],
+   [
+    "splitAmount(7; 1).equal([7])",
+    "one"
+   ]
+  ]
+ },
+ {
+  "id": "r25",
+  "split": "repair1",
+  "bug": "wrong order two calls away",
+  "bug_file": "Methods/withDefaults.4dm",
+  "prompt": "A user who chose the language \"fr\" still gets \"en\" from settingFor. User choices must win over the defaults. Find the cause and fix it.",
+  "files": {
+   "Methods/mergeObjects.4dm": "#DECLARE($base : Object; $changes : Object) : Object\nvar $out : Object\nvar $key : Text\n$out:=OB Copy($base)\nFor each ($key; $changes)\n\t$out[$key]:=$changes[$key]\nEnd for each\nreturn $out\n",
+   "Methods/withDefaults.4dm": "#DECLARE($user : Object) : Object\nvar $defaults : Object:={language: \"en\"; theme: \"light\"}\nreturn mergeObjects($user; $defaults)\n",
+   "Methods/settingFor.4dm": "#DECLARE($user : Object; $name : Text) : Text\nvar $all : Object\n$all:=withDefaults($user)\nreturn String($all[$name])\n"
+  },
+  "fix": {
+   "Methods/withDefaults.4dm": "#DECLARE($user : Object) : Object\nvar $defaults : Object:={language: \"en\"; theme: \"light\"}\nreturn mergeObjects($defaults; $user)\n"
+  },
+  "check": "#DECLARE() : Text\nvar $got : Text\n$got:=JSON Stringify(settingFor({language: \"fr\"}; \"language\"))\nIf ($got#\"\\\"fr\\\"\")\n\treturn \"settingFor({language: 'fr'}; 'language')\"+\": expected \"+\"\\\"fr\\\"\"+\", got \"+$got\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "settingFor({theme: \"dark\"}; \"theme\")=\"dark\"",
+    "user"
+   ],
+   [
+    "settingFor({theme: \"dark\"}; \"language\")=\"en\"",
+    "default"
+   ],
+   [
+    "settingFor({}; \"theme\")=\"light\"",
+    "empty"
+   ],
+   [
+    "mergeObjects({a: 1}; {a: 2}).a=2",
+    "helper unchanged"
+   ]
+  ]
+ },
+ {
+  "id": "r26",
+  "split": "repair1",
+  "bug": "value not stored",
+  "bug_file": "Methods/nextNumber.4dm",
+  "prompt": "nextNumber() returns 1 every time it is called. It should return 1, then 2, then 3. The counter must stay in Storage. Please repair it.",
+  "files": {
+   "Methods/nextNumber.4dm": "#DECLARE() : Integer\nvar $n : Integer\nIf (Storage.counter=Null)\n\tUse (Storage)\n\t\tStorage.counter:=New shared object(\"value\"; 0)\n\tEnd use\nEnd if\nUse (Storage.counter)\n\t$n:=Storage.counter.value+1\nEnd use\nreturn $n\n"
+  },
+  "fix": {
+   "Methods/nextNumber.4dm": "#DECLARE() : Integer\nvar $n : Integer\nIf (Storage.counter=Null)\n\tUse (Storage)\n\t\tStorage.counter:=New shared object(\"value\"; 0)\n\tEnd use\nEnd if\nUse (Storage.counter)\n\t$n:=Storage.counter.value+1\n\tStorage.counter.value:=$n\nEnd use\nreturn $n\n"
+  },
+  "check": "#DECLARE() : Text\nvar $a; $b : Integer\n$a:=nextNumber()\n$b:=nextNumber()\nIf ($b#($a+1))\n\treturn \"second call: expected \"+String($a+1)+\", got \"+String($b)\nEnd if\nreturn \"\"\n",
+  "checks": [
+   [
+    "threeNumbers()=\"1,2,3\"",
+    "sequence"
+   ],
+   [
+    "Storage.counter.value=3",
+    "in Storage"
+   ]
+  ],
+  "helpers": {
+   "threeNumbers": "#DECLARE() : Text\nvar $a; $b; $c : Integer\n$a:=nextNumber()\n$b:=nextNumber()\n$c:=nextNumber()\nreturn String($a)+\",\"+String($b)+\",\"+String($c)\n"
+  }
+ }
+]
