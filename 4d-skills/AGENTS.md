@@ -117,7 +117,7 @@ and reading budget.
 | Investigate or dismiss a specific missing-picture conversion error | [4dmissingpicture](skills/4dmissingpicture/SKILL.md) for evidence, recovery and case-specific acceptance. |
 | Resolve unsupported legacy Mandatory fields in a project migration | [4dmandatory](skills/4dmandatory/SKILL.md) for per-field decisions, entry and NULL semantics, and parity checks. |
 | Validate code, compilation and runtime behavior | [4dlsp](skills/4dlsp/SKILL.md#validate-command) checks changed `.4dm` files; its [compiled-mode limitations](skills/4dlsp/SKILL.md#compiled-mode-errors-the-lsp-does-not-catch) route to a real compile. Use [4dcli](skills/4dcli/SKILL.md#task-router) for compilation, runtime tests or captures; syntax checks alone do not prove behavior. |
-| Debug a live 4D session (breakpoints, stack/variables, evaluate, stepping) | [4ddap](skills/4ddap/SKILL.md) drives a real DAP session via `4d-debugger`; use [4dcli](skills/4dcli/SKILL.md) to launch the debuggee when it is not already running. |
+| Find out why code that compiles gives a wrong result (breakpoints, stack, variables) | Run it first with [4dcli](skills/4dcli/SKILL.md#task-router); if that does not explain it, [4ddap](skills/4ddap/SKILL.md) launches 4D Server on a copy of the project and inspects it. |
 | Run tool4d or LSP on a project with component dependencies | [4dcomponents](skills/4dcomponents/SKILL.md) stages and verifies dependencies before starting tool4d; then use [4dlsp](skills/4dlsp/SKILL.md) or [4dcli](skills/4dcli/SKILL.md). |
 | Pass or construct file paths | [4dlang's path guidance](skills/4dlang/SKILL.md#route-table) covers `File` / `Folder` modes; [4dcli path arguments](skills/4dcli/SKILL.md#path-arguments) covers shell-to-4D boundaries. |
 | Style or localise a form | [4dform](skills/4dform/SKILL.md#route-table) for objects; [4dcss](skills/4dcss/SKILL.md) for themes and stylesheets, [4dlocalise](skills/4dlocalise/SKILL.md) for XLIFF and language behavior, and [4dcli](skills/4dcli/SKILL.md#task-router) for runtime captures. |
@@ -157,7 +157,7 @@ and reading budget.
 |----------|-------|-----------|
 | Native C/C++ plugin string ownership, text-array lifetimes, callbacks and non-release validation | 4dplugin | `skills/4dplugin/SKILL.md` |
 | Method attributes, `invisible`, Run Method dialog | 4dmethods | `skills/4dmethods/SKILL.md` |
-| Live debugging of a running 4D Server / 4D: attach or launch, breakpoints, wait-for-stop, stack/scopes/variables, safe evaluate, stepping, disconnect without terminating | 4ddap | `skills/4ddap/SKILL.md` |
+| Live debugging with 4D Server: launch or attach, breakpoints, wait for a stop, stack and variables, evaluate, disconnect without terminating | 4ddap | `skills/4ddap/SKILL.md` |
 | `C_*` → `var` / `#DECLARE`, deprecated `_o_` commands | 4dmodernise | `skills/4dmodernise/SKILL.md` |
 | Compiler / Check Syntax diagnostics by exact message or id in any UI language, syntax/type repair, build errors | 4dcompile-errors | `skills/4dcompile-errors/SKILL.md` |
 | Binary-to-project conversion, logs, compatibility changes and remediation | 4dconversion | `skills/4dconversion/SKILL.md` |

@@ -925,6 +925,11 @@
      "title": "When a Startup Method Dies With No Output"
     },
     {
+     "chars": 304,
+     "id": "when-the-output-does-not-explain-a-wrong-result",
+     "title": "When the output does not explain a wrong result"
+    },
+    {
      "chars": 852,
      "id": "file-sandbox-chokepoint-sigsegv-at-open",
      "title": "File-sandbox chokepoint: SIGSEGV at open"
@@ -3018,91 +3023,66 @@
   "hint": "form stylesheets (.css), dark mode, themes, Liquid Glass, Fluent"
  },
  "4ddap": {
-  "card_chars": 1436,
+  "card_chars": 3133,
   "docs": {
    "SKILL.md": [
     {
-     "chars": 13,
+     "chars": 192,
      "id": "4d-debugger",
      "title": "4D Debugger"
     },
     {
-     "chars": 569,
-     "id": "scope",
-     "title": "Scope"
+     "chars": 813,
+     "id": "before-you-debug",
+     "title": "Before you debug"
     },
     {
-     "chars": 1064,
-     "id": "when-to-attach-versus-launch",
-     "title": "When to attach versus launch"
+     "chars": 517,
+     "id": "safety",
+     "title": "Safety"
     },
     {
-     "chars": 872,
+     "chars": 693,
      "id": "prerequisites",
      "title": "Prerequisites"
     },
     {
-     "chars": 1316,
-     "id": "command-surface",
-     "title": "Command surface"
+     "chars": 990,
+     "id": "session-steps",
+     "title": "Session steps"
     },
     {
-     "chars": 11,
-     "id": "workflow",
-     "title": "Workflow"
+     "chars": 1193,
+     "id": "step-details",
+     "title": "Step details"
     },
     {
-     "chars": 535,
-     "id": "1-confirm-capabilities-before-claiming-support",
-     "title": "1. Confirm capabilities before claiming support"
+     "chars": 1451,
+     "id": "known-problems-in-0-2-0",
+     "title": "Known problems in 0.2.0"
     },
     {
-     "chars": 833,
-     "id": "2-set-breakpoints-by-source-path",
-     "title": "2. Set breakpoints by source path"
+     "chars": 848,
+     "id": "other-commands",
+     "title": "Other commands"
     },
     {
-     "chars": 436,
-     "id": "3-wait-for-the-stop-do-not-poll-blindly",
-     "title": "3. Wait for the stop \u2014 do not poll blindly"
+     "chars": 519,
+     "id": "how-4d-behaves",
+     "title": "How 4D behaves"
     },
     {
-     "chars": 653,
-     "id": "4-inspect",
-     "title": "4. Inspect"
+     "chars": 776,
+     "id": "reading-errors",
+     "title": "Reading errors"
     },
     {
-     "chars": 820,
-     "id": "5-evaluate-safely",
-     "title": "5. Evaluate safely"
-    },
-    {
-     "chars": 542,
-     "id": "6-step-and-continue",
-     "title": "6. Step and continue"
-    },
-    {
-     "chars": 390,
-     "id": "7-disconnect-without-terminating",
-     "title": "7. Disconnect without terminating"
-    },
-    {
-     "chars": 1151,
-     "id": "adapter-quirks-verified-on-4d-server-21-2",
-     "title": "Adapter quirks (verified on 4D Server 21.2)"
-    },
-    {
-     "chars": 1109,
-     "id": "interpreting-common-errors",
-     "title": "Interpreting common errors"
-    },
-    {
-     "chars": 517,
+     "chars": 330,
      "id": "what-not-to-claim",
      "title": "What not to claim"
     },
     {
-     "chars": 395,
+     "chars": 183,
      "id": "references",
      "title": "References"
     }
@@ -7626,7 +7606,7 @@
      "title": "When to use code intelligence"
     },
     {
-     "chars": 1528,
+     "chars": 1644,
      "id": "syntax-checking-vs-running-code",
      "title": "Syntax checking vs running code"
     },
@@ -9296,7 +9276,7 @@
      "title": "4dcompile-errors"
     },
     {
-     "chars": 1982,
+     "chars": 2063,
      "id": "4d-debugger",
      "title": "4d-debugger"
     },
