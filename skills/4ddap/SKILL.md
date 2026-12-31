@@ -1,260 +1,173 @@
 ---
 name: 4ddap
 description: >
-  Drive a live 4D debugging session through the 4d-debugger bridge
-  (DAP over TCP). Launch or attach to a 4D Server / 4D executable with
-  debugging enabled, set breakpoints, wait for stops, inspect stack frames
-  and variables, evaluate expressions, step and continue, and disconnect
-  without terminating the debuggee. Use when a task needs runtime state —
-  variable values, call stacks, breakpoint hits — rather than static
-  validation; use 4dlsp for compile-time checks and 4dcli for scripted
-  runs without a debugger.
+  Drive a live 4D debugging session through the 4d-debugger command
+  (DAP over TCP): launch or attach to 4D Server, set breakpoints, wait
+  for a stop, read the stack and variables, evaluate expressions, and
+  release the process. Use when 4D code compiles but gives a wrong result
+  or an unexplained runtime error, and running it is not enough to see
+  why. Use 4dlsp for syntax checks and 4dcli to compile or run code.
 ---
 
 # 4D Debugger
 
-## Scope
+`4d-debugger` connects to the debugger built into 4D and exposes it as a
+CLI, an MCP server and a scenario runner. All of them share one background
+daemon that owns the session.
 
-This skill operates a real 4D debug session through `4d-debugger`, a
-Rust bridge that speaks the Debug Adapter Protocol to 4D's built-in
-debugger and exposes it as a CLI, a daemon with NDJSON IPC, an MCP stdio
-server, and an optional local DAP proxy.
+## Before you debug
 
-Use it when you need **runtime evidence**: why a method took a branch,
-what a variable holds at a stop, which caller reached a line, whether a
-breakpoint actually binds. Do not use it for syntax validation
-([4dlsp](../4dlsp/SKILL.md)) or for compile-and-run scripts
-([4dcli](../4dcli/SKILL.md#task-router)).
+Use the debugger for **runtime evidence**: what a variable holds, which
+branch was taken, who called a method.
 
-## When to attach versus launch
+1. **Make it compile first.** For syntax errors use
+   [4dlsp](../4dlsp/SKILL.md) and
+   [4dcompile-errors](../4dcompile-errors/SKILL.md).
+2. **Run it first.** Reduce the problem to one expression that fails, and
+   write down the expected and the actual value, for example `check()`
+   returns 5, expected 11. Run it with
+   [4dcli](../4dcli/SKILL.md#task-router). If the error message or one
+   `LOG EVENT` explains it, you do not need a debugger.
+3. **Debug only what is still unexplained.** State the suspected cause and
+   the value that would prove it, then set one breakpoint there.
+4. After the fix, run the same expression again and compare it with the
+   expected value.
 
-| Situation | Command |
-|---|---|
-| 4D is already running with debugging on (e.g. started by hand, by the 4D app, or by a previous launch) | `attach --port 19815` |
-| You need a fresh debuggee from a `.4DProject` | `launch --project <path.4DProject> --transport tcp` |
-| A long-running interactive session you will drive repeatedly | `attach`, then keep using the same `--session` id or the daemon's active session |
+## Safety
 
-Launch spawns `<4D Server> --project <path> --dap` and waits for the
-debugger port before attaching. It needs a project path; attach needs a
-host/port (default `127.0.0.1:19815`, which is `publication_port + 2`
-from the project's `settings.4DSettings` — see the project's actual
-setting if attach fails). Minimum supported 4D is 20R8; verified live on
-4D Server 21.2.
-
-**Single client:** the 4D adapter accepts exactly one DAP client. A
-second `initialize` is rejected. The bridge already holds that slot —
-`disconnect` before handing the port to another tool, and never run two
-bridges against the same debuggee.
+- Debug a **copy of the project** with a new, empty data file. Never attach
+  to a server that has production data.
+- `inspect evaluate` runs real code. A method that saves, deletes, sends or
+  calls a server does so for real.
+- `disconnect` leaves 4D running. Stop the server **you launched** by its
+  own process id. Never stop a 4D process or a daemon you did not start.
+- Set `FOURD_DEBUGGER_STATE_DIR` to a folder of your own in every command,
+  so that you do not share a daemon with another session.
 
 ## Prerequisites
 
-Before every session, check the target project's
-`Project/Sources/dependencies.json` (relative to that project's root)
-and follow [4dcomponents](../4dcomponents/SKILL.md) if dependencies need
-staging — the debuggee must resolve them at startup.
+- **The program:** prefer `tools/4d-debugger/4d-debugger` (or `.exe`) over a
+  system copy. If it is missing, follow
+  [4dtools](../4dtools/SKILL.md#4d-debugger-provisioning). Check it with
+  `4d-debugger --version`.
+- **The target:** 4D Server, 20 R8 or later. Verified on 4D Server 21.2 on
+  macOS. The full 4D application is untested.
+- **Not `tool4d`:** its help lists `--dap`, but 21.3, 21 R4 and 21 R5 opened
+  no debugger port.
+- **Components:** if `Project/Sources/dependencies.json` declares any, follow
+  [4dcomponents](../4dcomponents/SKILL.md) before launching.
+- **One client:** 4D accepts one debugger at a time. An open VS Code debug
+  session blocks this one.
 
-The bridge binary is `4d-debugger`. Prefer
-`tools/4d-debugger/4d-debugger` (or `.exe`) over a system copy; if it
-does not exist, provision it via
-[4dtools](../4dtools/SKILL.md#4d-debugger-provisioning). Verify with
-`4d-debugger --version`.
+## Session steps
 
-The 4D side must be a **resident** process for attach: `4D Server.app`
-(headless service) or `4D`/`tool4d` started so it stays alive. Ephemeral
-runners that exit after `On Startup` close the debug port before you can
-attach — launch with `--startup-method=<method>` and
-`--opening-mode=interpreted` when you control startup, or use a project
-whose startup path idles.
+Run these in order. The table leaves out the `4d-debugger -f json` in front of
+each command. Replace `<...>` with real values, and use full paths.
 
-## Command surface
+| Step | Command |
+|---|---|
+| Form of every command | `4d-debugger -f json <command>`, for example `4d-debugger -f json status` |
+| 1. Launch | `launch --executable "<4D Server>" --project "<copy>.4DProject" --arg=--headless --arg=--create-data` |
+| 2. Break | `breakpoints set --file "<full path>/total.4dm" --line 5` |
+| 3. Last event | `events` (note the highest `event_id`) |
+| 4. Trigger | `inspect evaluate --context repl --expression "check()"` |
+| 5. Wait | `wait --event stopped --after <event_id> --timeout 30s` (gives `threadId`) |
+| 6. Stack | `inspect stack` (gives the line and the frame `id`) |
+| 7. Read a value | `inspect evaluate --frame <id> --expression '$sum'` |
+| 8. Resume | `execution continue --thread <threadId>` |
+| 9. Release | `disconnect`, then stop the server you launched by its process id |
 
-All commands take `-f json` for machine-readable envelopes
-(`schemaVersion`/`ok`/`command`/`sessionId`/`data`/`error`). Exit codes:
-`0` ok, `1` runtime failure, `2` usage/config, `3` not found,
-`4` timeout, `5` unsupported capability, `6` permission denied. When
-several sessions could apply, pass `--session <id>` or set it once via
-the returned `sessionId`.
+## Step details
 
-```
-4d-debugger doctor                     # find 4D installs, daemon status
-debug-launch / attach                  # see table above
-debug-breakpoints set|list|remove|clear
-debug-execution pause|continue|next|step-in|step-out|terminate
-debug-inspect stack|scopes|variables|evaluate
-debug-events [--follow]
-debug-wait --event stopped [--timeout 30s]
-debug-snapshot                        # stack+scopes+variables composite
-debug-disconnect                      # release debuggee, keep it running
-debug-status / debug-capabilities
-debug-daemon start|status|stop        # persistent session owner
-debug-mcp                              # MCP stdio server (22 tools)
-debug-serve --http 127.0.0.1:PORT     # HTTP+SSE front end
-debug-proxy --listen 127.0.0.1:19816  # standard-DAP endpoint for editors
-```
+- **1. Launch.** On macOS the executable is
+  `<4D Server>.app/Contents/MacOS/4D Server`. Pass every option meant for 4D
+  as `--arg=--option`; `--arg --option` is rejected. If methods may run
+  compiled, add `--arg=--opening-mode=interpreted`. Then find the process id,
+  for example `pgrep -f "<copy>.4DProject"` on macOS and Linux.
+- **2. Break.** Repeat `--line` for more lines. `set` replaces the
+  breakpoints of that file. `verified: true` does not prove that the line is
+  right: see step 6.
+- **4. Trigger.** The call returns at once with an empty result while the
+  method runs. That is not the method's result.
+- **6. Stack.** Compare `line` with the line you asked for before drawing a
+  conclusion. The newest frame comes first.
+- **7. Read values.** For everything in scope, use
+  `inspect scopes --frame <id>`, then
+  `inspect variables --reference <variablesReference>` for `Local` or
+  `Argument`. An empty `evaluate` result can also mean that the expression
+  is invalid, even with `ok: true`.
 
-MCP and HTTP/SSE front ends delegate to the same daemon RPC dispatch —
-behavior is identical; prefer the CLI for one-shot agent use.
+If a 4D process with debugging is already running and you may use it, replace
+step 1 by `attach --port 19815`. The port is the project's
+`publication_port` plus 2.
 
-## Workflow
+## Known problems in 0.2.0
 
-### 1. Confirm capabilities before claiming support
+Check the linked issue first. When it is closed and your release has the fix,
+ignore the entry.
 
-```
-4d-debugger -f json capabilities
-```
-
-The negotiated capability set is recorded per session. The real 4D
-adapter's surface is narrower than a generic DAP adapter — do not assume
-`stepIn` granularity, conditional breakpoints, or exception filters work
-just because DAP defines them. If a command returns exit `5`
-(`CAPABILITY_UNSUPPORTED`), report that; do not retry variants or claim
-the feature. Check `docs/DAP-COMPATIBILITY.md` in the tool repository
-for the verified matrix.
-
-### 2. Set breakpoints by source path
-
-```
-4d-debugger -f json breakpoints set \
-  --source /abs/path/Project/Sources/Methods/Foo.4dm \
-  --lines 12,18 --conditions '12: $x > 0'
-```
-
-- Paths are **project-absolute or absolute**; on remote/mapped setups
-  configure `[[source_mappings]]` so local paths translate (see
-  `docs/CONFIGURATION.md`).
-- The adapter returns bare `{"verified": true}` entries — the bridge
-  merges your requested line/condition back into stored state, so
-  `breakpoints list` shows real metadata.
-- A breakpoint on a **call-assignment line** (e.g. `$x := Foo()`) may
-  not bind; put it on the first statement inside the callee or the next
-  line. Verify with `breakpoints list` → `verified`, then confirm with a
-  real stop.
-- `breakpoints remove --lines ...` and `clear --source ...` work per
-  source file.
-
-### 3. Wait for the stop — do not poll blindly
-
-```
-4d-debugger -f json wait --event stopped --timeout 60s
-```
-
-`wait` returns the `stopped` event payload (reason, threadId,
-`stop_generation`). Every stop bumps `stop_generation`; treat stack
-frames and `variablesReference`s as valid **only for the current
-generation** — after any resume, re-fetch `stack`/`scopes`/`variables`.
-Stale references make the adapter hang rather than error.
-
-### 4. Inspect
-
-```
-4d-debugger -f json inspect stack --thread 4
-4d-debugger -f json inspect scopes --frame <frameId>
-4d-debugger -f json inspect variables --ref <variablesReference>
-```
-
-- `stack` returns frames newest-first with `name`, `source.path`,
-  `line`, and a numeric `id` used as `--frame`.
-- `scopes` on a frame returns `Argument`/`Local`/`Process`/
-  `Interprocess` containers — pass each scope's `variablesReference` to
-  `variables` to expand.
-- The **stopped thread may not appear in `threads`** (observed: stopped
-  threadId `4`, while `threads` lists `3` AdminWorker). Use the
-  `threadId` from the `stopped` event, not from `threads`.
-
-### 5. Evaluate safely
-
-```
-4d-debugger -f json inspect evaluate --expression '$x + 1' --thread 4
-```
-
-- The adapter accepts `evaluate` **while running** — that is how the
-  official extension's "Attach and Run" works. Still prefer evaluating
-  at a stop for meaningful values.
-- Evaluate is an expression context: it can read variables and call
-  side-effect-free expressions, but treat anything with side effects
-  (writes, `ALERT`, method calls that mutate) as a debug action, not a
-  query. There is no dry-run flag; the `[permissions]` profile can deny
-  `allow_evaluate` entirely (`PERMISSION_DENIED`, exit `6`).
-- Empty evaluate results are possible on the real adapter — an empty
-  `result` is not proof the expression was invalid; check `verified`/
-  error fields and prefer `variables` for authoritative state.
-
-### 6. Step and continue
-
-```
-4d-debugger -f json execution next --thread 4
-4d-debugger -f json execution step-in --thread 4
-4d-debugger -f json execution step-out --thread 4
-4d-debugger -f json execution continue --thread 4
-```
-
-`next`, `stepIn`, `stepOut` and `continue` are all verified live on
-4D Server 21.2, including stepping **across method boundaries**
-(`stepIn` into a called project method, `stepOut` back to the caller's
-call line). After each command, `wait --event stopped` (or `continued`
-for continue) before inspecting again.
-
-### 7. Disconnect without terminating
-
-```
-4d-debugger -f json disconnect
-```
-
-`disconnect` detaches the DAP client and **leaves the 4D process
-running** — the debuggee continues to completion. This is the correct
-end state for "debug, inspect, release". `execution terminate` exists
-but is gated by permissions and kills the debuggee; do not use it
-unless termination is the explicit goal.
-
-## Adapter quirks (verified on 4D Server 21.2)
-
-These are real behaviors, not bugs in the bridge — design around them:
-
-- **`DELAY PROCESS` freezes the in-process debugger.** The duration unit
-  is *ticks* (1/60 s), not milliseconds — `DELAY PROCESS(300)` sleeps
-  ~5 s, `DELAY PROCESS(3600)` ~60 s. While a delay elapses the debug
-  adapter cannot answer DAP requests: `continue` into a long delay
-  appears to time out client-side even though it succeeded. Keep test
-  delays short (e.g. `DELAY PROCESS(60)` = 1 s) or avoid them.
-- **Second client rejected.** The adapter allows one DAP client;
-  `initialize` from a second connection fails with a localized
-  "debugger is already…" error.
-- **Stopped thread invisible in `threads`.** The stopped threadId
-  (observed `4`) does not appear in `threads` responses; `AdminWorker`
-  (id `3`) does. Trust the `stopped` event's threadId.
-- **Per-generation references.** `variablesReference`, stack frame ids
-  and scopes belong to one stop. After `continue`/`next`, re-inspect
-  from scratch; reusing an old ref hangs the adapter.
-- **Breakpoint hit on call-assignment lines is unreliable** — see step 2.
-
-## Interpreting common errors
-
-| Symptom | Likely cause | Action |
+| Problem | What to do | Issue |
 |---|---|---|
-| Attach/launch timeout, port never opens | Project exits early (`tool4d`-style runner), missing data file, `--dap` unsupported on that build | `doctor`; check `settings.4DSettings` `publication_port`; pass `--create-data`; use `4D Server` |
-| `PERMISSION_DENIED` (exit 6) | `[permissions]` profile or `--profile` restricts the operation | Check effective profile; do not bypass |
-| `CAPABILITY_UNSUPPORTED` (exit 5) | Adapter lacks the capability (e.g. exception breakpoints) | Report the gap; see `docs/DAP-COMPATIBILITY.md` |
-| `NOT_FOUND` (exit 3) | No session, or session ended | `status`; re-attach/launch |
-| `TIMEOUT` (exit 4) | Debuggee busy in frozen code (long `DELAY PROCESS`), or stale `variablesReference` | Shorten delays; re-fetch references after resume |
-| Second `initialize` rejected | Another client holds the single debug slot | `disconnect` the holder first |
-| `verified: false` or no stop | Breakpoint didn't bind (call-assignment line, wrong path mapping) | Fix line/path; check `[[source_mappings]]` |
+| `continue` without `--thread` disables all later breakpoints | Always pass `--thread <threadId>`. | [10](https://github.com/miyako/tool4d-dap-stdio/issues/10) |
+| `wait` without `--after` misses a stop that has already happened | Always pass `--after <event_id>`. | [11](https://github.com/miyako/tool4d-dap-stdio/issues/11) |
+| After a step, or `continue` to a nearby breakpoint, `inspect` fails with `SESSION_NOT_STOPPED` | Do not step. Read values at the first stop, then resume, move the breakpoint and trigger again. | [8](https://github.com/miyako/tool4d-dap-stdio/issues/8) |
+| The stop is one line early if `#DECLARE` is in line 1 or 2 | Ask for the next line, and check the line in the stack. | [9](https://github.com/miyako/tool4d-dap-stdio/issues/9) |
+| A failed `launch` can leave the server running | Find it by the path of your project copy. If the port was missed, pass `--port`. | [12](https://github.com/miyako/tool4d-dap-stdio/issues/12) |
+| `scenario run` says `ok: true` even if a step failed | Read the result of each step. | [13](https://github.com/miyako/tool4d-dap-stdio/issues/13) |
+| Breakpoints in class files stay after `set` or `clear` | Restart the server you launched to remove them. | [14](https://github.com/miyako/tool4d-dap-stdio/issues/14) |
+
+## Other commands
+
+| Need | Command |
+|---|---|
+| Check the installation | `doctor` |
+| Session state, supported features | `status`, `capabilities` |
+| List or remove breakpoints | `breakpoints list`, `breakpoints remove --file F --line N`, `breakpoints clear [--file F]` |
+| Conditional breakpoint | `breakpoints set --file F --line N --condition '$x > 0'` (not tested with 4D) |
+| Step | `execution step-over`, `step-into`, `step-out`, each with `--thread N` |
+| Stack, status and recent events together | `snapshot` (no variables) |
+| Repeatable session from a file | `scenario validate F`, `scenario run F` |
+| MCP server for a harness | `mcp` (23 `debug_*` tools, about 1,700 tokens in every request) |
+| Stop your own daemon | `daemon stop`, with your `FOURD_DEBUGGER_STATE_DIR` |
+
+`4d-debugger <command> --help` is the authority on options.
+
+## How 4D behaves
+
+- Frame ids and `variablesReference` values belong to one stop. Fetch them
+  again after every resume; an old reference makes 4D hang until the timeout.
+- The stopped thread is not in `inspect threads`. Take `threadId` from the
+  `stopped` event.
+- 4D sends no `continued` event, so do not wait for one.
+- `DELAY PROCESS` also freezes the debugger until the delay ends. Its unit is
+  ticks (1/60 s).
+- Type names and some messages come in the system language. Do not compare
+  them with English text.
+
+## Reading errors
+
+Use `ok` and `error.code` in the JSON output, not the exit code.
+
+| Code | Meaning | Action |
+|---|---|---|
+| `SESSION_NOT_FOUND` | No session, or the daemon restarted | Launch or attach again |
+| `SESSION_NOT_STOPPED` | The code is running, or the step problem above | Wait for a stop with `--after`; do not step |
+| `DAP_REQUEST_TIMEOUT` | No stop happened, 4D is in a delay, or an old reference was used | Check the line, the `--after` value and the trigger |
+| `CONNECTION_REFUSED`, `CONNECTION_TIMEOUT` | No debugger port | Check that the target is 4D Server and check the port |
+| `CAPABILITY_UNSUPPORTED` | 4D does not offer it | Report it; do not try variants |
+| `PERMISSION_DENIED` | A permission profile forbids it | Report it; do not bypass it |
 
 ## What not to claim
 
-- Do not claim exception breakpoints, conditional/​logpoint hits, or
-  instruction-level stepping work — the adapter's verified surface is
-  breakpoints, stack/scopes/variables/evaluate, next/stepIn/stepOut,
-  continue, pause (advertised, thin live coverage).
-- Do not claim multi-client or remote-attach beyond loopback/`--host`
-  TCP — WebSocket and TLS transports are implemented but unverified
-  against a real 4D build.
-- Do not claim the bridge terminates 4D on `disconnect` — it does not.
+- Do not say that a breakpoint works because it is `verified`. Only a stop on
+  the right line proves it.
+- Exception breakpoints, `pause`, conditional breakpoints, log points and
+  remote hosts have not been verified with 4D.
+- Do not report a cause without the value you read and the line you read it
+  on.
 
 ## References
 
-- Tool docs (authoritative): `docs/4D-DAP-TRANSPORT.md`,
-  `docs/DAP-COMPATIBILITY.md`, `docs/CLI.md`, `docs/MCP.md`,
-  `docs/TROUBLESHOOTING.md` in `miyako/tool4d-dap-stdio`.
-- Provisioning: [4dtools](../4dtools/SKILL.md#4d-debugger-provisioning).
-- Static checks stay with [4dlsp](../4dlsp/SKILL.md); scripted
-  compile-and-run stays with [4dcli](../4dcli/SKILL.md#task-router).
+- `docs/CLI.md`, `docs/MCP.md`, `docs/4D-DAP-TRANSPORT.md` and
+  `docs/DAP-COMPATIBILITY.md` in
+  [miyako/tool4d-dap-stdio](https://github.com/miyako/tool4d-dap-stdio).

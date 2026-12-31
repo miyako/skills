@@ -212,8 +212,9 @@ on arm64. Do not build the CLI automatically; if no suitable release
 asset exists, report the missing asset and stop.
 
 `4d-debugger` is a client-side bridge: it attaches to or launches a 4D
-executable that already provides the debugger endpoint (4D Server /
-`4D` / `tool4d` with `--dap`, minimum 4D 20R8). It does not install or
+executable that already provides the debugger endpoint: 4D Server with
+`--dap`, minimum 4D 20 R8. `tool4d` opened no debugger port on 21.3, 21 R4
+or 21 R5, and the full 4D application is untested. It does not install or
 modify 4D itself. The Rust source, protocol documentation and
 release/signing tooling are maintained in `miyako/tool4d-dap-stdio`;
 the skills repository does not build or re-sign it.
