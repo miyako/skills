@@ -88,6 +88,7 @@ against the intended runtime, not merely the corpus's R5 compiler.
 |---|---|
 | Looking up a command or class member | this file |
 | Writing the source of a method or class file | [Writing a method or class file](#writing-a-method-or-class-file) |
+| A runtime error by its code, a command name that 4D does not know, or a wrong result without an error | [Runtime errors and wrong names](references/runtime-errors.md) |
 | File / Folder path types, platform paths, POSIX paths and 4D filesystem roots | [Paths, File and Folder](references/pitfalls.md#paths-file-and-folder) |
 | Operator precedence, text comparison, literals and computed object-key assignments, Object guards for instance checks, inheritance boundaries, `Value type` / `Is number` guards, Null and process-scoped `var`, path conventions (HFS vs POSIX), `Formula` / `This`, `.call()`, `4D.HTTPRequest`, `4D.SystemWorker`, workers and `Signal.wait()` timeouts, stretched timers, mis-guessed command signatures, number formatting (`String` with a format or locale), Text member access (`Length` vs `.length`), `For each` loop-variable typing, `4D.File` / `4D.Folder` behaviour, `var` placement, tool4d's form-method blind spot, `QUERY BY SQL` / SQL server / 4D SQL dialect (tool4d has no SQL, TLS, quirks) | `references/pitfalls.md` |
 

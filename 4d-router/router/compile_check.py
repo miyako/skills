@@ -6,15 +6,18 @@ that tool's result. The model neither has to ask for the check nor can skip it. 
 report stays in the conversation, so repeated attempts do not fill the context.
 
 The project's own code is compiled, never executed: a separate, empty project calls
-`Compile project` on the copy.
+`Compile project` on the copy. Only with a runner (see run_check.py, off by default) is a method
+of the project also run, when nothing is left to correct for the compiler.
 """
 import hashlib, json, re, shutil, subprocess, sys, tempfile, threading, unicodedata
 from pathlib import Path
 
 MAX_ERRORS, MAX_LINE, TIMEOUT = 5, 160, 60
+DONE = "You are finished only when it reports no errors."
 INSTRUCTION = ("Write code into the project's files with your tools, not in the chat. After each change to a .4dm file "
                "the 4D project is compiled automatically and the result is added to that tool's output. If it lists "
-               "errors, fix the file and look at the next result. You are finished only when it reports no errors.")
+               "errors, fix the file and look at the next result. " + DONE)
+CLEAN = "[4D compiler, run automatically after this change] No errors in "
 UNDECLARED = re.compile(r"^The variable ([^$].*) has not been explicitly declared\.?$")
 DRIVER = '''var $r : Object:=Compile project(File("/PACKAGE/copy/Project/%s"); {targets: []})
 var $out : Collection:=[]
@@ -87,7 +90,7 @@ def explain(message, source):
     return f"`{call[0]}` is not a 4D command or a method of this project" if call else message
 
 
-def describe(errors, changed, before, read):
+def describe(errors, changed, before, read, hints=None):
     """Text for the model: errors in changed files, then errors elsewhere that were not there before."""
     mine = [e for e in errors if e["file"] in changed]
     other = [e for e in errors if e["file"] not in changed and (e["file"], e["message"]) not in before]
@@ -98,9 +101,8 @@ def describe(errors, changed, before, read):
         if text not in said:
             said.append(text)
     rows = [{"file": f, "line": n, "message": "; ".join(sorted(said, key=lambda t: "is not a 4D command" not in t)[:2])} for (f, n), said in lines_hit.items()]
-    names = ", ".join(sorted(changed))
     if not rows:
-        return f"[4D compiler, run automatically after this change] No errors in {names}."
+        return CLEAN + f"{', '.join(sorted(changed))}."
     lines = [f"[4D compiler, run automatically after this change] {len(rows)} line(s) with errors:"]
     for e in rows[:MAX_ERRORS]:
         source = read(e["file"], e["line"])
@@ -108,14 +110,16 @@ def describe(errors, changed, before, read):
                      (f": `{source[:MAX_LINE]}`" if source else "") + f" -> {e['message']}")
     if len(rows) > MAX_ERRORS:
         lines.append(f"- and {len(rows) - MAX_ERRORS} more; fix these first.")
+    if hints:
+        lines += hints.for_compiler([e["message"] for e in rows[:MAX_ERRORS]], [read(e["file"], e["line"]) for e in rows[:MAX_ERRORS]])
     lines.append("Fix these in the file. It is compiled again after each change.")
     return "\n".join(lines)
 
 
 class Watcher:
-    def __init__(self, folder, tool4d, compile=compile_copy):
+    def __init__(self, folder, tool4d, compile=compile_copy, runner=None, hints=None):
         self.project = find_project(folder)
-        self.tool4d, self.compile = tool4d, compile
+        self.tool4d, self.compile, self.runner, self.hints = tool4d, compile, runner, hints
         self.lock = threading.Lock()
         self.start = self.seen = self.snapshot()
         self.before = None         # errors that existed before the model changed anything
@@ -151,16 +155,20 @@ class Watcher:
         errors = self.compile(self.project, self.tool4d)
         self.seen = now
         self.runs += 1
-        return describe(errors, changed, self.before, self.source) if changed else ""
+        if not changed:
+            return ""
+        report = describe(errors, changed, self.before, self.source, self.hints)
+        return f"{report}\n{self.runner.report()}" if self.runner and report.startswith(CLEAN) else report
 
     def apply(self, body):
         """The request with the instruction (only if the client offers tools) and the newest report."""
         messages = self.attach(body.get("messages") or [])
         if body.get("tools"):
+            instruction = INSTRUCTION.removesuffix(DONE) + self.runner.instruction if self.runner else INSTRUCTION
             if messages and messages[0].get("role") in ("system", "developer"):
-                messages = [append(messages[0], INSTRUCTION), *messages[1:]]
+                messages = [append(messages[0], instruction), *messages[1:]]
             else:
-                messages = [{"role": "system", "content": INSTRUCTION}, *messages]
+                messages = [{"role": "system", "content": instruction}, *messages]
         return {**body, "messages": messages}
 
     def attach(self, messages):

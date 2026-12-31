@@ -539,3 +539,80 @@ receiving the report, not for coding results. Windows and projects with componen
 Tasks: `eval/compile_tasks.json`, `eval/compile_tasks2.json`. Runs: `eval/runs/compile-ab.jsonl`,
 `eval/runs/compile-ab2.jsonl`. Repeat with
 `harness.py --harnesses pi --arms router-nocheck router router-auto --tasks eval/compile_tasks2.json --out FILE`.
+
+## Running a check after a change that compiles
+
+With `--run-check`, the proxy also runs one method named by the user once the project compiles, and shows the model
+the result. This was compared with the compile check alone on 26 repairs of existing code (`eval/repair_tasks.json`,
+frozen before any model saw them). The prompt states the symptom and never the file. Pi, five models, two runs per
+combination. Both setups had the same project, prompt and visible `check` method; hidden checks decided the result.
+
+| | Compile check | Compile, then run |
+|---|---|---|
+| Passed, round 1 | 100/130 | 112/130 |
+| Passed, round 2 | 97/130 | 111/130 |
+| **Passed, both** | **197/260 (76%)** | **223/260 (86%)** |
+| Runtime error or wrong result | 46 | 25 |
+| Does not compile | 6 | 4 |
+| Nothing changed | 11 | 8 |
+| First edit in the right file only | 236 | 244 |
+| Requests (median) | 7 | 6 |
+| Prompt tokens per task (median) | 29,435 | 22,860 |
+| Prompt tokens per passed task | 56,920 | 44,656 |
+| Seconds per task (median) | 30 | 27 |
+| Stopped at the request limit | 14 | 21 |
+
+Passed of 52 (compile check / with run): qwen4-35b 45/50, qwen3.6-35b 39/48, gemma4-26b 42/43, qwen3-coder-30b 38/40,
+gpt-oss-20b 33/42.
+
+- **Running the check helped.** It gained 15 and lost 3 in round 1 (exact sign test p = 0.008), and gained 21 and lost 7
+  in round 2 (p = 0.013). Resampling the tasks gives +14 to +38 of 260.
+- **The gain differs by model.** Three models gained 5 to 9 of 52; Gemma4 and Qwen3-Coder gained 1 and 2, which is noise.
+- **Why it helps is only partly known.** Round 2 recorded every report. Only 23 of 130 runs ever saw a failed check, and
+  15 of them then passed. Of the 21 gains, 9 came after a failed check and 12 without one. The rest may come from the
+  added instruction (continue until the check passes) or from chance. The instruction alone was not tested.
+- **A visible check is not proof.** With the run, 13 answers passed the visible check and failed the hidden ones.
+- **What still fails** (37 of 260): 9 are one shared-object task (r07) that passed once in 20 runs. Missing knowledge of
+  4D is a likelier cause than missing run-time information, but this was not tested.
+
+Limits: one harness, one machine, tool4d 21 R5, small projects of one to three files. The user must have a check that
+shows the bug; every task supplied one. Some hidden checks are stricter than the prompt: r22 expects 0 for a weight of 0,
+and r24 and r25 are arguable. Without these three it is 29 gained and 8 lost.
+
+Runs: `eval/runs/repair-ab.jsonl`, `eval/runs/repair-ab-2.jsonl`. Tables: `eval/repair_summary.py`. Repeat with
+`harness.py --harnesses pi --arms router-auto router-run --tasks eval/repair_tasks.json --out FILE`.
+
+## Hints with the errors
+
+The proxy adds a line from the skills to an error it reports: by 4D's error code for a runtime error, by name for a
+command or function that does not exist (`router/hints.py`). Two setups were compared in Pi: compile and run the check
+(`router-run`), and the same with hints (`router-hints`). Both used the same skills and cards. There were five
+models, 30 new repair tasks and one run per combination, with at most 20 requests. The tasks were frozen before any
+hint was written, and the hints were committed before the first run.
+
+| | Without hints | With hints |
+|---|---|---|
+| Passed all hidden checks | 120/150 | 134/150 |
+| - 22 tasks that depend on a 4D fact | 82/110 | 94/110 |
+| - 8 ordinary bugs (control) | 38/40 | 40/40 |
+| Prompt tokens per task (median) | 36,086 | 33,622 |
+| Prompt tokens per passed task | 72,179 | 49,774 |
+| Stopped at the request limit | 26 | 8 |
+| Did not compile at the end | 10 | 3 |
+
+Passed (without / with hints, of 30): qwen4-35b 29/29, qwen3.6-35b 24/28, gemma4-26b 25/23, qwen3-coder-30b 22/26,
+gpt-oss-20b 20/28.
+
+- Hints gained 20 pairs and lost 6 (exact sign test p = 0.009). By task, 12 did better and 3 did worse (p = 0.035).
+- **Where a hint was shown** (29 of 150 runs), 12 pairs were gained and 2 lost. Where none was shown, 8 were gained
+  and 4 lost; hints cannot have caused those, so part of the total difference is chance.
+- **After a runtime error**, 24 of 26 runs with hints passed in the end, against 12 of 24 without.
+- 12 of the 16 failures with hints never got a hint. Most give a wrong result without an error (h12, h18, h19).
+- One hint misled: for error 317 it spoke of collections when the code called a function on a class instead of an
+  instance. The text and the lookup were corrected **after** this run, so that change is not measured.
+
+Limits: one round, one harness, small projects. The tasks were chosen because 4D knowledge matters in them, by the
+author of the hints, so the gain in everyday work will differ. Every task has a check that shows the bug.
+
+Tasks: `eval/hint_tasks.json`. Runs: `eval/runs/hints-ab.jsonl`. Repeat with
+`harness.py --harnesses pi --arms router-run router-hints --tasks eval/hint_tasks.json --out FILE`.

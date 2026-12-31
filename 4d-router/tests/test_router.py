@@ -1,9 +1,9 @@
-import json, shutil, sys, tempfile, unittest
+import json, shutil, sys, tempfile, unittest, unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "router"), str(ROOT / "eval")]
-import compile_check
+import compile_check, hints, run_check
 import generate, host, proxy, retrieve
 from route import Router
 from score import judge
@@ -250,6 +250,190 @@ class CompileCheck(unittest.TestCase):
             self.watcher.attach(self.messages)
         self.watcher.compile = good
         self.assertIn("Bad", self.watcher.attach(self.messages)[-1]["content"])
+
+
+class RunCheck(unittest.TestCase):
+    """tool4d is not started here; `self.outcome` stands for what it reported."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.sources = self.root / "Project/Sources"
+        (self.sources / "Methods").mkdir(parents=True)
+        (self.sources / "Classes").mkdir()
+        (self.root / "Project/App.4DProject").write_text("{}")
+        self.check = self.sources / "Methods/check.4dm"
+        self.check.write_text("return \"\"\n")
+        self.errors, self.outcome, self.ran = [], {"got": ""}, []
+        self.runner = run_check.Runner(compile_check.find_project(self.root), "tool4d", "check", run=self.run_method)
+        self.watcher = compile_check.Watcher(self.root, "tool4d", compile=lambda *_: list(self.errors), runner=self.runner)
+        self.messages = [{"role": "user", "content": "go"}, {"role": "tool", "tool_call_id": "a", "content": "written"}]
+
+    def run_method(self, project, tool4d, method, source):
+        self.ran.append(source)
+        if isinstance(self.outcome, Exception):
+            raise self.outcome
+        return self.outcome
+
+    def report(self, text, path="Methods/new.4dm"):
+        (self.sources / path).write_text(text)
+        return self.watcher.attach(self.messages)[-1]["content"]
+
+    def test_runs_only_after_a_change_that_compiles(self):
+        self.watcher.attach(self.messages)
+        self.errors = [{"file": "Sources/Methods/new.4dm", "line": 1, "message": "Bad"}]
+        self.assertNotIn("Check `check`", self.report("x\n"))
+        self.assertEqual([], self.ran)
+        self.errors = []
+        self.assertIn("[Check `check`, run automatically] Passed.", self.report("y\n"))
+        self.watcher.attach(self.messages)
+        self.assertEqual(1, len(self.ran))
+
+    def test_what_counts_as_failure(self):
+        for got in ("", None, True, [], 0, {}):
+            self.assertTrue(run_check.describe("check", {"got": got}, None)[0], got)
+        for got, said in (("expected 11, got 5", "Failed: expected 11, got 5"), (False, "it returned False"), (["a"], '["a"]')):
+            passed, text = run_check.describe("check", {"got": got}, None)
+            self.assertFalse(passed)
+            self.assertIn(said, text)
+        self.assertIn("did not finish in 30 s", run_check.describe("check", {"timeout": 30}, None)[1])
+        self.assertIn("4D ended", run_check.describe("check", {"ended": True}, None)[1])
+        self.assertLess(len(run_check.describe("check", {"got": "x" * 5000}, None)[1]), 400)
+
+    def test_runtime_error_names_the_line_of_the_file(self):
+        def place(where, line, formula, text, path):
+            self.outcome = {"error": 1, "method": where, "line": line, "formula": formula, "errors": [{"message": "Null"}]}
+            return self.report(text, path)
+        self.assertIn("new.4dm line 3: `$a:=$o.b` -> Null", place("new", 3, "$a:=$o.b", "#DECLARE()\nvar $a\n$a := $o.b\n", "Methods/new.4dm"))
+        # 4D does not count the attributes line
+        self.assertIn("new.4dm line 3: ", place("new", 2, "$a:=$o.b", "//%attributes = {}\nvar $a\n$a:=$o.b\n", "Methods/new.4dm"))
+        # in a class it counts from the declaration; the same statement also occurs elsewhere
+        source = "Class constructor()\n\t$a:=$o.b\n\nFunction get size()\n\t$a:=$o.b\n\nshared Function go($n : Integer)\n\n\t$a:=$o.b\n"
+        for where, line, want in (("K:constructor", 1, 2), ("K.size", 1, 5), ("K.go", 2, 9)):
+            self.assertIn(f"Sources/Classes/K.4dm line {want}: ", place(where, line, "$a:=$o.b", source + f"// {where}\n", "Classes/K.4dm"))
+
+    def test_an_uncertain_line_is_left_out(self):
+        self.outcome = {"error": 1, "method": "new", "line": 1, "formula": "$a:=$o.b", "errors": []}
+        got = self.report("var $a\n$a:=$o.b\nvar $c\n$a:=$o.b\n")
+        self.assertIn("in Sources/Methods/new.4dm: `$a:=$o.b` -> error 1", got)
+        self.assertNotIn("line", got.split("[Check")[1].split("\n")[0])
+
+    def test_a_changed_check_is_not_used(self):
+        original = self.check.read_bytes()
+        self.outcome = {"got": "wrong"}
+        got = self.report("return \"\" // fixed\n", "Methods/check.4dm")
+        self.assertEqual([original], self.ran)
+        self.assertIn("Failed: wrong", got)
+        self.assertIn("Your change to `check` was not used.", got)
+
+    def test_a_check_that_could_not_run_blames_nobody(self):
+        self.outcome = compile_check.CheckFailed("tool4d did not start the method")
+        got = self.report("x\n")
+        self.assertIn("No errors in", got)
+        self.assertIn("says nothing about the code", got)
+        self.assertNotIn("Failed", got)
+        self.assertEqual("tool4d did not start the method", self.runner.problem)
+
+    def test_off_by_default(self):
+        plain = compile_check.Watcher(self.root, "tool4d", compile=lambda *_: [])
+        self.assertIsNone(plain.runner)
+        body = {"messages": self.messages, "tools": [{}]}
+        self.assertEqual(compile_check.INSTRUCTION, plain.apply(body)["messages"][0]["content"])
+        told = self.watcher.apply(body)["messages"][0]["content"]
+        self.assertIn("run on a copy", told)
+        self.assertNotIn(compile_check.DONE, told)
+
+    def test_only_a_method_of_the_project_is_accepted(self):
+        for name in ("missing", "../check", 'check"); QUIT 4D', "1check", ""):
+            with self.assertRaises(SystemExit):
+                run_check.find_method(self.runner.project, name)
+
+    def test_the_copy_is_run_and_the_project_is_untouched(self):
+        seen = {}
+
+        def fake(args, **_):
+            project = Path(args[args.index("--project") + 1])
+            root = project.parent.parent
+            seen.update(args=args, check=(root / "Project/Sources/Methods/check.4dm").read_text(), link=(root / "Resources/l.txt").is_symlink())
+            (root / "Resources/l.txt").write_text("changed")
+            (root / "started").write_text("1")
+            (root / "result.json").write_text('{"got": "x"}')
+        outside = self.root / "outside.txt"
+        outside.write_text("mine")
+        (self.root / "Resources").mkdir()
+        (self.root / "Resources/l.txt").symlink_to(outside)
+        with unittest.mock.patch.object(run_check.subprocess, "run", fake):
+            self.assertEqual({"got": "x"}, run_check.run_copy(self.runner.project, "tool4d", "check", b"pinned"))
+        self.assertEqual(("pinned", False, "mine"), (seen["check"], seen["link"], outside.read_text()))
+        self.assertFalse(any(str(self.root) in a for a in seen["args"]))
+        self.assertTrue({"--skip-onstartup", "--create-data"} <= set(seen["args"]))
+        self.assertEqual(["check.4dm"], [p.name for p in (self.sources / "Methods").iterdir()])
+
+    def test_a_start_that_does_nothing_is_retried_once(self):
+        calls = []
+        with unittest.mock.patch.object(run_check.subprocess, "run", lambda *a, **k: calls.append(1)):
+            with self.assertRaises(compile_check.CheckFailed):
+                run_check.run_copy(self.runner.project, "tool4d", "check", b"x")
+        self.assertEqual(2, len(calls))
+
+
+class RepairTasks(unittest.TestCase):
+    def test_tasks_are_frozen_and_complete(self):
+        import repair
+        tasks = repair.load()
+        self.assertGreaterEqual(len(tasks), 20)
+        self.assertEqual(len(tasks), len({t["id"] for t in tasks}))
+        for t in tasks:
+            self.assertEqual([t["bug_file"]], list(t["fix"]))
+            self.assertNotEqual(t["files"][t["bug_file"]], t["fix"][t["bug_file"]])
+            self.assertTrue(t["checks"] and t["check"] and t["prompt"])
+
+
+class Hints(unittest.TestCase):
+    """The advice is generated from the skill, so these tests also fail when its tables lose a row they need."""
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as tmp:
+            generate.build(SKILLS, Path(tmp))
+            cls.hints = hints.load(tmp)
+
+    def runtime(self, code, formula=""):
+        result = {"error": code, "errors": [{"errCode": code, "message": "m"}], "method": "a", "line": 1, "formula": formula}
+        return run_check.describe("check", result, lambda f: [], self.hints)[1]
+
+    def test_runtime_error_by_code(self):
+        self.assertIn("Hint: ", self.runtime(-10721))
+        self.assertIn("ck shared", self.runtime(-10721))
+        self.assertNotIn("Hint", self.runtime(-99999))
+
+    def test_a_known_wrong_member_replaces_the_general_advice(self):
+        text = self.runtime(-10729, "$o.keys().join(1)")
+        self.assertIn("OB Keys", text)
+        self.assertEqual(1, text.count("Hint: "))
+        self.assertIn("no such function", self.runtime(-10729, "$o.blub()"))
+        self.assertIn("cs.MyClass.me", self.runtime(317, "cs.Counter.add()"))
+
+    def test_the_inner_error_counts(self):
+        got = {"error": -1, "errors": [{"errCode": 551, "message": "a"}, {"errCode": 550, "message": "b"}]}
+        self.assertEqual(1, len(self.hints.for_error(got)))
+        self.assertIn("Try(JSON Parse", self.hints.for_error(got)[0])
+
+    def test_unknown_command(self):
+        error = {"file": "a", "line": 1, "message": "The variable CEILING has not been explicitly declared."}
+        args = ([error], {"a"}, set(), lambda *_: "$n:=Ceiling($x)")
+        self.assertIn("Hint: instead of `Ceiling`: `-Int(-$x)`", compile_check.describe(*args, self.hints))
+        self.assertNotIn("Hint", compile_check.describe(*args))
+        self.assertNotIn("Hint", compile_check.describe([{**error, "message": "Syntax error"}], *args[1:], self.hints))
+
+    def test_every_hint_is_short(self):
+        for table in (self.hints.codes, self.hints.names, self.hints.members):
+            for key, text in table.items():
+                self.assertLessEqual(len(text), 300, key)
+
+    def test_no_hints_without_the_file(self):
+        self.assertIsNone(hints.load("/nonexistent"))
 
 
 class FinalTurn(unittest.TestCase):
