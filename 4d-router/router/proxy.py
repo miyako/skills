@@ -7,7 +7,8 @@ Point the coding client at http://127.0.0.1:8932/v1. Routing is decided here, pe
 message; the model cannot skip it. Guidance is appended to the system message.
 
 With --project and --tool4d, the proxy also compiles a copy of the 4D project after each change to
-a .4dm file and appends the first errors to the tool result (see compile_check.py).
+a .4dm file and appends the first errors to the tool result (see compile_check.py). With --run-check
+METHOD it also runs that method of the copy when it compiles, and appends the result (see run_check.py).
 """
 import argparse, json, re, sys, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import compile_check, host as H, llama, guidance
+import compile_check, run_check, host as H, llama, guidance
 
 MAX_CARDS = 3
 
@@ -78,7 +79,13 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:  # never block the request because the check failed; say so
             print(f"COMPILE CHECK FAILED, nothing added: {e}", file=sys.stderr, flush=True)
         if watcher.runs != runs:
-            print("compiled:", (watcher.note or ("", "no report"))[1].splitlines()[0], file=sys.stderr, flush=True)
+            lines = (watcher.note or ("", "no report"))[1].splitlines()
+            print("compiled:", lines[0], file=sys.stderr, flush=True)
+            for line in lines:
+                if line.startswith("[Check "):
+                    print("ran:", line, file=sys.stderr, flush=True)
+            if watcher.runner and watcher.runner.problem:
+                print(f"RUN CHECK FAILED TO RUN: {watcher.runner.problem}", file=sys.stderr, flush=True)
         return body
 
     def do_GET(self):
@@ -107,19 +114,28 @@ def main():
     ap.add_argument("--dist", default=str(HERE.parent / "dist"))
     ap.add_argument("--project", help="folder of the 4D project to compile after each change (needs --tool4d)")
     ap.add_argument("--tool4d", help="the tool4d executable of the 4D version the project uses")
+    ap.add_argument("--run-check", metavar="METHOD",
+                    help="also RUN this project method on a copy after each change that compiles (needs --project)")
     a = ap.parse_args()
     if bool(a.project) != bool(a.tool4d):
         ap.error("--project and --tool4d go together")
+    if a.run_check and not a.project:
+        ap.error("--run-check needs --project and --tool4d")
     srv = ThreadingHTTPServer(("127.0.0.1", a.listen), Handler)
     srv.host, srv.model, srv.cache = H.Host(a.root, a.dist), a.model, {}
     srv.watcher = None
     if a.project:
+        runner = a.run_check and run_check.Runner(compile_check.find_project(a.project), a.tool4d, a.run_check)
         try:
-            srv.watcher = compile_check.Watcher(a.project, a.tool4d)
+            srv.watcher = compile_check.Watcher(a.project, a.tool4d, runner=runner)
+            now = runner.result()[1] if runner and not srv.watcher.before else None
         except compile_check.CheckFailed as e:
             ap.error(f"the compile check does not work: {e}")
         print(f"compiling {srv.watcher.project} after changes; {len(srv.watcher.before)} error(s) before any change",
               file=sys.stderr, flush=True)
+        if runner:
+            print(f"RUNNING {a.run_check} of a copy of the project after changes that compile. Now: "
+                  f"{now or 'not run, the project has errors'}", file=sys.stderr, flush=True)
     print(f"proxy on 127.0.0.1:{a.listen} -> llama-server :{llama.PORT}", file=sys.stderr, flush=True)
     srv.serve_forever()
 
