@@ -2750,7 +2750,7 @@
      "title": "Fonts"
     },
     {
-     "chars": 2040,
+     "chars": 2881,
      "id": "limits",
      "title": "Limits"
     },
@@ -2772,7 +2772,7 @@
      "title": "`prefers-color-scheme`"
     },
     {
-     "chars": 1507,
+     "chars": 1773,
      "id": "css-is-evaluated-once-when-the-form-loads",
      "title": "CSS Is Evaluated Once, When the Form Loads"
     },
@@ -7164,7 +7164,7 @@
      "title": "Objects and Literals"
     },
     {
-     "chars": 7587,
+     "chars": 7860,
      "id": "value-types-null-and-guards",
      "title": "Value Types, Null and Guards"
     },
@@ -7229,7 +7229,7 @@
      "title": "SQL: `QUERY BY SQL`, the SQL server and 4D's SQL dialect"
     },
     {
-     "chars": 7370,
+     "chars": 7738,
      "id": "syntax",
      "title": "Syntax"
     }
@@ -8701,7 +8701,7 @@
      "title": "Token Suffixes"
     },
     {
-     "chars": 3925,
+     "chars": 4489,
      "id": "gitignore",
      "title": ".gitignore"
     },
