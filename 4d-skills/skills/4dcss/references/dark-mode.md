@@ -2,6 +2,7 @@
 
 References:
 - Color scheme setting: https://developer.4d.com/docs/settings/interface#color-scheme
+- `SET APPLICATION COLOR SCHEME`: https://developer.4d.com/docs/commands/set-application-color-scheme
 - `Get application color scheme`: https://developer.4d.com/docs/commands/get-application-color-scheme
 - `FORM Get color scheme`: https://developer.4d.com/docs/commands/form-get-color-scheme
 - CSS in 4D: https://developer.4d.com/docs/FormEditor/stylesheets
@@ -342,6 +343,33 @@ one fallback. If used, say in the README that the tiles are not clickable
 instead of leaving a dead target.
 
 
+## In-Process Verification with `SET APPLICATION COLOR SCHEME`
+
+On macOS (`4D 21.3 LTS (100719, macOS)`), calling
+[`SET APPLICATION COLOR SCHEME`](https://developer.4d.com/docs/commands/set-application-color-scheme)
+with `"light"` or `"dark"` switches the 4D process appearance in-process
+without modifying the host macOS appearance. A single unattended `4D.app`
+harness run can therefore verify both schemes on a shared desktop.
+
+Measured rules (`FORM SCREENSHOT` pixels and `OBJECT GET RGB COLORS` inside
+`DIALOG`, `4D 21.3 LTS (100719, macOS)`):
+
+- **Open-window trap:** calling `SET APPLICATION COLOR SCHEME("dark")` while
+  a form window is already open updates `FORM Get color scheme` and
+  `"automatic"` fills immediately (`#FFFFFF` → `#1E1E1E`), **but does not
+  re-evaluate `@media (prefers-color-scheme: ...)` stylesheet rules on that
+  open window** — class-styled objects keep their load-time colours, leaving
+  the window half-light/half-dark. Close the window (`CANCEL` / `ACCEPT` +
+  `CLOSE WINDOW`) and open a fresh `Open form window` + `DIALOG` after each
+  `SET APPLICATION COLOR SCHEME(...)` call so `@media (prefers-color-scheme)`
+  resolves in the new scheme.
+- **Form-level `"colorScheme"` wins:** a form that pins `"colorScheme"` (for
+  example `"colorScheme": "light"`) in `.4DForm` JSON overrides
+  `SET APPLICATION COLOR SCHEME("dark")` for both
+  `@media (prefers-color-scheme)` CSS rules and `"automatic"` fills
+  (`FORM Get color scheme` stays `"light"`).
+
+
 ## Checklist for Dark Mode Migration
 
 Apply this checklist to the authorized migration scope. Inspect other affected
@@ -359,4 +387,4 @@ fixed values is a design change, not a universal requirement for every object.
 8. **Add** hidden reference rectangles for any runtime colour logic (meta expressions, programmatic styling). Do not rely on a `.4DForm`-only scan to find these: `grep -rn "rowFillSource\|rowStrokeSource\|rowStyleSource"` across all forms, then `grep -rn` each referenced array/variable name across all `.4dm` files to find every assignment site (there is often more than one, e.g. load-time init plus a refresh/selection-change handler) and confirm none hardcode theme-specific RGB/hex.
 9. **Create** `styleSheets.css` if it doesn't exist; define both `light` and `dark` media query blocks.
 10. **Verify** no inline `.4DForm` property is overriding your CSS (specificity rule).
-11. **Test** under each appearance by launching the app or reopening every form after toggling the system appearance. CSS and `prefers-color-scheme` are resolved only at form load; an already-open window will not restyle its class-based colours.
+11. **Test** both appearances by calling `SET APPLICATION COLOR SCHEME("light")` and `SET APPLICATION COLOR SCHEME("dark")` before opening (or after closing and reopening) every form, or by launching the app in each OS appearance. CSS and `prefers-color-scheme` are resolved only at form load; an already-open window will not restyle its class-based colours.
