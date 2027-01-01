@@ -76,16 +76,22 @@ form JSON and code, and move only the surrounding chrome to CSS.
    or path: the user may have their own 4D open.
 3. For each intended UI language (for example en and ja): no truncated labels, no clipped
    buttons, no horizontal list-box scroll bar.
-4. Light and dark appearance (only the pinned one when forms pin `colorScheme`).
+4. Light and dark appearance (only the pinned one when forms pin `colorScheme`):
+   on macOS, switch in-process with `SET APPLICATION COLOR SCHEME("light")`
+   and `SET APPLICATION COLOR SCHEME("dark")` without changing the host
+   desktop appearance, closing and reopening each form window after switching
+   so `@media (prefers-color-scheme)` rules re-evaluate
+   ([`4dcss` dark mode](../4dcss/references/dark-mode.md#in-process-verification-with-set-application-color-scheme)).
 5. Exercise at least one interactive path per changed form -- a launcher
    button that opens a browser form, a save, a dropdown pick. A clean
    capture proves layout, not wiring: a button missing `"events"` in its
    form JSON renders identically and only fails on click (see `4dform`,
    "Object Method Wiring"). For actions that change data or trigger external
    effects, use authorized disposable data and obtain approval first.
-6. Write down what you could not verify (Windows / Fluent UI; light mode
-   if the machine is dark; `Common*` strings on a Japanese OS) with the work
-   or in an existing PR.
+6. Write down what you could not verify (Windows / Fluent UI; `Common*`
+   strings on a Japanese OS; or any appearance not exercised via
+   `SET APPLICATION COLOR SCHEME` + window reopen) with the work or in an
+   existing PR.
    Do not claim it.
 
 ## Checklist
