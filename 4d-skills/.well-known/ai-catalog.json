@@ -1,0 +1,605 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4daikit:skill",
+      "displayName": "4daikit",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4daikit/SKILL.md",
+      "description": "Use 4D AI Kit (cs.AIKit.OpenAI) from 4D code: chat completions and vision with OpenAIChatCompletionsParameters, asynchronous callbacks and streaming (formula / onData / onTerminate, stream, extraHeaders), exact parameter names (max_completion_tokens, not max_tokens), vision fromFile() + prompt(), showing streamed tokens in web areas (WA EXECUTE JAVASCRIPT FUNCTION, never WA SET PAGE CONTENT after WA OPEN URL) and text inputs (HIGHLIGHT TEXT). Use when adding AI features or converting blocking AI Kit calls to streaming.",
+      "representativeQueries": [
+        "How do I call OpenAI chat completions and vision from 4D with AI Kit?",
+        "How can I stream AI Kit responses into a 4D web area?",
+        "What are the exact AI Kit parameter names and asynchronous callbacks?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dbugreport:skill",
+      "displayName": "4dbugreport",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dbugreport/SKILL.md",
+      "description": "Prepare a bug report for 4D that 4D can act on: a title, summary, environment (platform, OS version and build, architecture, 4D version and build number), description, steps to reproduce, expected and actual results, notes, workaround and what was not tested, plus a ready-to-test standalone reproduction project. Covers isolating the real trigger with variants and controls, running the repro headless on selected installed 4D builds with run_repro.py, capturing environment facts for privacy review, and packaging. Use when 4D (the language, ORDA, SQL, a command, the compiler, a form) behaves differently from its documentation and the user wants to report it.",
+      "representativeQueries": [
+        "Help me prepare a reproducible 4D bug report with a standalone project.",
+        "How do I isolate a 4D bug and test it across installed builds?",
+        "What environment and reproduction details should I include in a report to 4D?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dcatalog:skill",
+      "displayName": "4dcatalog",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dcatalog/SKILL.md",
+      "description": "Work with 4D Catalog source files (.4DCatalog), including understanding, modifying, and validating their XML structure against the 4D Catalog DTD, and visualizing the schema they describe as a diagram.",
+      "representativeQueries": [
+        "How do I inspect and validate a 4D Catalog .4DCatalog file?",
+        "How do I check a 4D Catalog XML file against its DTD?",
+        "Can I visualize the schema described by a 4D Catalog?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dcli:skill",
+      "displayName": "4dcli",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dcli/SKILL.md",
+      "description": "Run a 4D project from the command line with tool4d or the full 4D application: the invocation protocol to follow, a task router, version requirements, binary paths, flags, startup-method patterns, automated testing, and the DIALOG + CALL FORM render cycle. Ships installable source for eight ready-made startup methods that capture or execute a form. Use when executing 4D code headlessly, capturing form output, or wiring 4D into CI.",
+      "representativeQueries": [
+        "How do I run or compile a 4D project from the command line?",
+        "How can I run 4D tests headlessly in CI?",
+        "How do I capture a 4D form using the command-line startup methods?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dcompile-errors:skill",
+      "displayName": "4dcompile-errors",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dcompile-errors/SKILL.md",
+      "description": "Diagnose and repair 4D compiler and Check Syntax diagnostics from their exact message templates (message ids such as 527.5, 520.14 or 550.2) in every available UI localization. Covers parser and delimiter errors, declarations and retyping, caller/ callee parameter and result conflicts, command argument errors, object syntax, deprecation warnings, method and variable size limits, and build/ environment errors. Includes a read-only message lookup tool, a statement context helper for comments, suffixes and multi-line calls, and complete fix procedures that make the smallest safe change rather than a blanket rewrite.",
+      "representativeQueries": [
+        "How do I diagnose a 4D compiler error from its exact message or ID?",
+        "What does this 4D Check Syntax diagnostic mean and how should I fix it?",
+        "How can I repair a 4D compile error without rewriting unrelated code?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dcomponents:skill",
+      "displayName": "4dcomponents",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dcomponents/SKILL.md",
+      "description": "Resolve and stage 4D project dependencies for tool4d using dependencies-cli. Use before tool4d runtime, compilation or LSP work on a project with dependencies.json, or when diagnosing missing component classes.",
+      "representativeQueries": [
+        "How do I stage 4D project components declared in dependencies.json?",
+        "Why are component classes missing when I run tool4d or the 4D LSP?",
+        "How do I resolve dependencies before compiling a 4D project?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dconversion:skill",
+      "displayName": "4dconversion",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dconversion/SKILL.md",
+      "description": "Convert an interpreted 4D binary database (.4DB) to a project, interpret conversion logs and coordinate focused remediation and verification. Use for safe migration, conversion errors and compatibility warnings.",
+      "representativeQueries": [
+        "How do I convert an interpreted 4D .4DB database into a project?",
+        "How should I interpret 4D database conversion logs and warnings?",
+        "How do I plan focused remediation after converting a 4D binary database?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dcss:skill",
+      "displayName": "4dcss",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dcss/SKILL.md",
+      "description": "4D form stylesheets: styleSheets.css / styleSheets_mac.css / styleSheets_windows.css and the form \"css\" property, 4D CSS syntax and specificity (form JSON normally beats CSS), class assignment, dark mode with prefers-color-scheme and the \"automatic\" / \"automaticAlternate\" colour values, resolving theme colours at runtime with hidden reference objects, and macOS Tahoe Liquid Glass / Fluent UI form themes (form-theme media queries, theme-specific sizing, FORM theme).",
+      "representativeQueries": [
+        "How do I style 4D forms with platform-specific stylesheets and CSS classes?",
+        "How can I support dark mode and automatic colours in 4D form styles?",
+        "How do I configure Liquid Glass or Fluent UI themes for 4D forms?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4ddap:skill",
+      "displayName": "4ddap",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4ddap/SKILL.md",
+      "description": "Drive a live 4D debugging session through the 4d-debugger command (DAP over TCP): launch or attach to 4D Server, set breakpoints, wait for a stop, read the stack and variables, evaluate expressions, and release the process. Use when 4D code compiles but gives a wrong result or an unexplained runtime error, and running it is not enough to see why. Use 4dlsp for syntax checks and 4dcli to compile or run code.",
+      "representativeQueries": [
+        "How do I debug a running 4D Server with breakpoints and inspect variables?",
+        "How can I attach to 4D over DAP and find why code gives the wrong result?",
+        "What is the workflow for launching or attaching to 4D Server with the debugger?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4ddbf:skill",
+      "displayName": "4ddbf",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4ddbf/SKILL.md",
+      "description": "Read dBase, Clipper, FoxBASE, FoxPro and Visual FoxPro tables (.dbf with .dbt/.fpt memo files) with the dbf2json CLI: dump schemas, export rows as JSON, NDJSON, CSV or SQL, read Visual FoxPro database containers (.dbc: long names, captions, primary keys, relations, views, stored procedures) and index key expressions (.cdx/.idx/.ndx/.ntx). Use when porting an xBase application to 4D, surveying an inherited project that ships .dbf files, or verifying that a port's schema and seeded data match the original.",
+      "representativeQueries": [
+        "How do I inspect and export a dBase or FoxPro DBF database?",
+        "Can I read Visual FoxPro DBC metadata and DBF memo files without FoxPro?",
+        "How do I survey DBF data before porting an xBase application to 4D?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dembeddings:skill",
+      "displayName": "4dembeddings",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dembeddings/SKILL.md",
+      "description": "Local text embeddings for 4D vector search: running a GGUF model with the llama-cpp component and calling it through 4D AI Kit (no API key, no AIProviders.json), downloading models from Hugging Face, model prefixes, server lifecycle in GUI and headless runs, and the acceptance test every embedding model must pass before data is built (GGUF tokenizer metadata, <unk> pieces from /tokenize, precision@10 on the real corpus). Use when choosing, adding or debugging an embedding model.",
+      "representativeQueries": [
+        "How do I run local text embeddings in 4D without an API key?",
+        "How do I choose and validate a GGUF embedding model for 4D vector search?",
+        "How do I use a llama.cpp component and AI Kit to create embeddings in 4D?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4denablebutton:skill",
+      "displayName": "4denablebutton",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4denablebutton/SKILL.md",
+      "description": "Review and migrate obsolete 4D ENABLE BUTTON and DISABLE BUTTON calls during project conversion, without assuming current-form behavior matches their legacy all-instances scope.",
+      "representativeQueries": [
+        "How should obsolete 4D ENABLE BUTTON and DISABLE BUTTON calls be migrated?",
+        "How do I preserve legacy button behavior when converting a 4D binary database?",
+        "How can I review the scope of old 4D enable and disable button calls?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dfmp12:skill",
+      "displayName": "4dfmp12",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dfmp12/SKILL.md",
+      "description": "Read FileMaker Pro source files (.fmp12, and legacy .fp3/.fp5/.fp7) with the fmptools CLI: dump every table's columns and records as JSON or SQLite to recover the real schema, sample data and foreign keys of a FileMaker solution. Use when porting a FileMaker project to 4D, surveying an inherited project that ships a FileMaker source file, or verifying that a port's schema and seeded data match the original.",
+      "representativeQueries": [
+        "How do I inspect a FileMaker .fmp12 database and export its schema and records?",
+        "Can I recover FileMaker tables and foreign keys before porting the solution to 4D?",
+        "How do I survey a FileMaker source file using the fmptools CLI?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dform:skill",
+      "displayName": "4dform",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dform/SKILL.md",
+      "description": "Design, modify, and validate 4D Form source files (.4DForm): form and object JSON structure, form methods and object-method wiring, per-object reference material (including list box display defaults), layout geometry (rendered vs declared size, alignment, overlap checks with form_layout_calc.py), an index of the official form documentation pages, the authoring protocol to follow, and schema validation against the 4D Form schema. Render standalone PNG previews from a .4DForm path with fourdform on macOS or Windows for quick visual assessment, then use 4D/tool4d captures for a second opinion when needed.",
+      "representativeQueries": [
+        "How do I design and validate a 4D Form?",
+        "How do I change a form object's properties and method wiring?",
+        "How do I inspect 4D form layout geometry and validate JSON against the schema?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dixf:skill",
+      "displayName": "4dixf",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dixf/SKILL.md",
+      "description": "Read IBM PC/IXF files (.ixf, written by Db2 EXPORT ... OF IXF, Db2 Control Center / Data Studio exports and other IBM tools) with the ixf2json CLI, without Db2: table and column definitions (Db2 types, nullability, primary key, code pages), Db2 index records, rows as JSON, NDJSON, CSV or SQL, external LOB files (lobsinfile) and XML files, and read-only consistency checks. Use when porting a Db2 application or database to 4D from IXF exports, surveying an inherited project that ships .ixf files, or verifying that a port's schema and seeded data match the original.",
+      "representativeQueries": [
+        "How do I inspect Db2 IXF exports without installing Db2?",
+        "How do I export an IBM PC/IXF file to JSON, CSV, or SQL?",
+        "How can I check IXF schema, code pages, LOB files, and rows before a 4D port?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4djetdb:skill",
+      "displayName": "4djetdb",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4djetdb/SKILL.md",
+      "description": "Read Microsoft Access database files (.mdb/.accdb, Access 97 through 2019) with the jetdb CLI: list tables, dump schemas as DDL, export rows as CSV, and extract saved queries, VBA modules, forms, reports, macros and object properties. Use when porting an Access application to 4D, surveying an inherited project that ships an Access database, or verifying that a port's schema and seeded data match the original.",
+      "representativeQueries": [
+        "How do I inspect Microsoft Access MDB or ACCDB tables and data?",
+        "Can I extract Access queries, VBA, forms, reports, and macros with jetdb?",
+        "How do I survey an Access database before migrating it to 4D?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dlang:skill",
+      "displayName": "4dlang",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dlang/SKILL.md",
+      "description": "Look up correct 4D syntax before writing code, across both the classic 4D language and the 4D object (OOP) language, via 4d-language-classic and 4d-language-oop. The two corpora overlap (classic `File` vs OOP `4D.File`), so query both and compare rather than picking one language up front. Also covers language pitfalls that compile but misbehave: left-to-right operator evaluation, case-insensitive text comparison and the @ wildcard, object literal keys and computed-key assignments, Value type / Is number guards and Null, File / Folder path types (platform versus POSIX and 4D filesystem paths), number formatting (`String` with a format pattern or a locale decimal separator), `4D.File` / `4D.Folder` behaviour, `var` inside blocks, Formula and This capture, .call() arguments, 4D.HTTPRequest body types and callbacks, stretched timers in background windows, commonly mis-guessed signatures.",
+      "representativeQueries": [
+        "What is the correct syntax and signature for a 4D command?",
+        "How do I look up 4D object-oriented class members and compare them with classic syntax?",
+        "How can I avoid common 4D language pitfalls involving types, paths, and callbacks?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dlocalise:skill",
+      "displayName": "4dlocalise",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dlocalise/SKILL.md",
+      "description": "Localise a 4D project with XLIFF: Resources/<lang>.lproj/*.xlf files, :xliff: references in menus.json and .4DForm JSON, Localized string in .4dm code (Get localized string before 20 R7), ID-based vs object-name <group> rules, 4D's built-in Common* IDs, placeholders for counts and word order, line breaks, entity attributes that follow the UI language (computed get/orderBy), stored enumerations (key in data, label in UI), an in-app language switch, styled text in XLIFF, moving UI text out of the data file, pages served by the 4D web server, Japanese UI text conventions, and scripts that generate paired XLIFF files, convert form literals and cross-check IDs. Use when adding a language or replacing hardcoded user-visible strings.",
+      "representativeQueries": [
+        "How do I localise a 4D project with XLIFF resources and form strings?",
+        "How should I translate 4D menus, forms, and Localized string values?",
+        "How do I build a language switch and verify translated 4D UI text?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dlsp:skill",
+      "displayName": "4dlsp",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dlsp/SKILL.md",
+      "description": "Validate and explore 4D source code (.4dm files) using tool4d-lsp-stdio. One-shot validation via CLI, or persistent MCP server for completions, hover, goto-definition, and more. Look up correct 4D command and OOP class member syntax via the 4dlang skill before writing code.",
+      "representativeQueries": [
+        "How do I validate 4D source code with tool4d-lsp-stdio?",
+        "How can I run a project-wide 4D syntax check with the language server?",
+        "How do I get completions, hover information, or definitions for 4D code?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dmandatory:skill",
+      "displayName": "4dmandatory",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dmandatory/SKILL.md",
+      "description": "Diagnose unsupported legacy Mandatory field attributes during 4DB-to-project conversion and plan, implement, and validate project-mode remediation without silently changing data-entry or NULL behavior.",
+      "representativeQueries": [
+        "How do I remediate unsupported Mandatory fields during 4D project conversion?",
+        "How can I preserve data-entry and NULL behavior when replacing a legacy Mandatory attribute?",
+        "What should I check when a 4DB-to-project conversion reports Mandatory fields?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dmethods:skill",
+      "displayName": "4dmethods",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dmethods/SKILL.md",
+      "description": "4D project method attributes and visibility: the //%attributes = {...} first line of .4dm method files (invisible, preemptive, shared, publishedWeb/Soap/Wsdl/Sql, executedOnServer), METHOD GET/SET ATTRIBUTES, and when to hide subroutines, Form-dependent and callback methods from the Run Method dialog. Use when creating project methods or auditing which methods should be invisible. For form and object method wiring use 4dform.",
+      "representativeQueries": [
+        "How do I set 4D project method visibility and execution attributes?",
+        "How can I hide helper methods from the Run Method dialog?",
+        "What does the //%attributes line do in a 4D method file?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dmissingpicture:skill",
+      "displayName": "4dmissingpicture",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dmissingpicture/SKILL.md",
+      "description": "Investigate and, when supported by case-specific evidence, dismiss a missing-picture error from 4D binary-to-project conversion. Recover real missing images or retain an explicit unresolved diagnostic instead of silently treating failed exports as successful.",
+      "representativeQueries": [
+        "How do I investigate a missing-picture error from 4D binary conversion?",
+        "How can I recover an image that was not exported from a 4DB project?",
+        "How do I document an unresolved missing-picture diagnostic without dismissing it?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dmodernise:skill",
+      "displayName": "4dmodernise",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dmodernise/SKILL.md",
+      "description": "Modernise legacy 4D code: replace C_* declarations (C_LONGINT, C_TEXT, C_OBJECT...) with var and #DECLARE, clean Compiler_Methods / Compiler_Variables, and replace deprecated or compatibility-layer commands (_o_ / _O_ prefixes, _O_PLATFORM PROPERTIES, OBJECT SET ACTION with _o_Object Accept action) with their modern equivalents. Use when upgrading or auditing an older 4D project.",
+      "representativeQueries": [
+        "How do I modernise legacy 4D code that uses C_* declarations?",
+        "How can I replace deprecated _o_ 4D commands safely?",
+        "What is the migration path from Compiler_Methods and C_* declarations to var and #DECLARE?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dorda:skill",
+      "displayName": "4dorda",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dorda/SKILL.md",
+      "description": "Write 4D ORDA code: queries, entities, relations and joins, saving and locking; convert classic QUERY, RELATE and selections to ORDA, including tables without a single-field primary key; design data model classes, computed and alias attributes, entity events, restrict filters, roles and privileges; tune client/server access with contexts, cache, query plans and request logs. Also covers null values, order by, formula queries and allowFormulas, collection criteria, vector similarity queries, save() status, optimistic locking with dk auto merge, lock()/unlock() and bulk import with fromCollection(). Use when writing, reviewing, converting or debugging .4dm code that reads or writes data through ds.",
+      "representativeQueries": [
+        "How do I implement a 4D ORDA query and work with entities and relations?",
+        "How do I convert classic QUERY and RELATE code to ORDA?",
+        "How should I handle entity saving, locking, data model classes, and privileges in 4D?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dparadox:skill",
+      "displayName": "4dparadox",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dparadox/SKILL.md",
+      "description": "Read Borland Paradox tables (.DB with .MB memo/BLOB files; Paradox 3.0 to 7, Database Desktop, Delphi / C++Builder / BDE applications) with the px2json CLI: header and schema (field types, primary key, code page, encryption), rows as JSON, NDJSON, CSV or SQL, memos and BLOBs (images, OLE, binary), encrypted tables, directory batches and read-only integrity checks. Use when porting a Paradox or Delphi/BDE application to 4D, surveying an inherited project that ships .DB/.PX/.MB files, or verifying that a port's schema and seeded data match the original.",
+      "representativeQueries": [
+        "How do I inspect and export Paradox DB tables with the px2json CLI?",
+        "Can I recover Paradox memo and BLOB files before porting a Delphi application to 4D?",
+        "How do I check Paradox schema, keys, encrypted tables, and data integrity?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dplugin:skill",
+      "displayName": "4dplugin",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dplugin/SKILL.md",
+      "description": "Native 4D plugin string ownership and maintenance: PA_Unistring lifetimes, PA_SetStringInArray transfer, borrowed getters, scalar/callback aliases, ownership regressions, and non-release build validation. Use when developing or auditing C/C++ 4D plugins, investigating text-array crashes, or reviewing PA_* string allocation, assignment and cleanup.",
+      "representativeQueries": [
+        "How do I manage PA_Unistring ownership and lifetimes in a C++ 4D plugin?",
+        "How can I diagnose a 4D plugin crash involving text arrays or callbacks?",
+        "What should I validate when reviewing PA_* string allocation and cleanup?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dproject:skill",
+      "displayName": "4dproject",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dproject/SKILL.md",
+      "description": "Work with a 4D project as a whole: the .4DProject file (compatibilityVersion, tokenizedText), detecting the 4D version a project targets, the rules for command/constant token suffixes (:C123, :K12:34) in .4dm code, the project folder layout and boilerplate files (folders.json, menus.json, roles.json, catalog_editor.json), menus.json standard actions, and the canonical .gitignore for 4D projects, component release version/tag conventions for the Dependency manager, installing and staging a component in a host project, and triage of hosted-CI (GitHub Actions) release-pipeline failures in 4D component repositories.",
+      "representativeQueries": [
+        "How do I inspect a 4D project layout and its .4DProject settings?",
+        "How do I identify the target 4D version and token suffixes in project source?",
+        "How should I stage a component and troubleshoot a 4D project CI release pipeline?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dscrollablearea:skill",
+      "displayName": "4dscrollablearea",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dscrollablearea/SKILL.md",
+      "description": "Review and migrate grouped single-column list boxes created from legacy scrollable areas during 4DB-to-project conversion. Preserve unrelated form content, report ambiguous cases and verify behavior in 4D.",
+      "representativeQueries": [
+        "How do I migrate a grouped legacy 4D scrollable area to a list box?",
+        "What should I preserve when converting a scrollable area in a 4DB project?",
+        "How do I review and verify a single-column grouped list box migration?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dsettings:skill",
+      "displayName": "4dsettings",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dsettings/SKILL.md",
+      "description": "Inspect and carefully edit 4D settings files (.4DSettings), including read-only queries against a user-supplied default.4DSettings reference.",
+      "representativeQueries": [
+        "How do I inspect or edit a 4D .4DSettings file safely?",
+        "How can I compare project settings with a user-supplied default.4DSettings reference?",
+        "How do I make read-only queries against 4D settings reference data?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dsqlite:skill",
+      "displayName": "4dsqlite",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dsqlite/SKILL.md",
+      "description": "Read SQLite 3 database files (.db, .sqlite, .sqlite3, .db3 and application files of any extension, with their -wal and -journal sidecars) with the sqlite2json CLI: header, schema (tables, columns, declared types and affinity, keys, indexes, foreign keys, views, triggers, original SQL), rows as JSON, NDJSON, CSV or SQL, BLOBs, per-column storage profiles for choosing 4D field types, read-only integrity checks, and an independent raw parser for damaged files. Use when porting an application built on SQLite (desktop, mobile, Electron, Python, PHP, embedded) to 4D, surveying an inherited project that ships SQLite files, or verifying that a port's schema and seeded data match the original.",
+      "representativeQueries": [
+        "How do I inspect and export a SQLite database before porting its application to 4D?",
+        "How can I examine SQLite schema, indexes, triggers, and foreign keys?",
+        "How do I check a SQLite database with WAL or journal sidecars for integrity?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dstartup:skill",
+      "displayName": "4dstartup",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dstartup/SKILL.md",
+      "description": "Open and sequence 4D form windows from startup methods, menus, or other forms. Covers the documented blocking and non-blocking DIALOG patterns, form data, window creation, and standard accept/cancel behavior.",
+      "representativeQueries": [
+        "How do I open the first 4D form from a startup method?",
+        "What is the difference between blocking and non-blocking DIALOG patterns in 4D?",
+        "How do I sequence 4D form windows and handle accept or cancel behavior?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dtools:skill",
+      "displayName": "4dtools",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dtools/SKILL.md",
+      "description": "Download and provision the platform-specific command-line tools required by the 4D development skills. Use when a required tool is not available locally, or when the skillset needs to initialize its bundled tools.",
+      "representativeQueries": [
+        "How do I provision the command-line helper tools used by the 4D skills?",
+        "Which platform-specific 4D development helper tool should I install?",
+        "How do I initialize the 4D skillset's bundled tools without changing my PATH?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4dtps:skill",
+      "displayName": "4dtps",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4dtps/SKILL.md",
+      "description": "Read Clarion TopSpeed database files (.tps) with the tps2json CLI: list the tables a file holds, dump field, MEMO/BLOB and key definitions, export rows as JSON, NDJSON, CSV or SQL, extract MEMO text and BLOB files, open OWNER-password files, and verify or recover damaged files. Use when porting a Clarion application to 4D, surveying an inherited project that ships .tps files, or verifying that a port's schema and seeded data match the original.",
+      "representativeQueries": [
+        "How do I read and export Clarion TopSpeed TPS database files?",
+        "Can I inspect TopSpeed field, MEMO, BLOB, and key definitions with tps2json?",
+        "How do I verify or recover a damaged Clarion database before moving it to 4D?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/create-new-application-from-brief:skill",
+      "displayName": "create-new-application-from-brief",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/create-new-application-from-brief/SKILL.md",
+      "description": "Sketch, design and independently develop a creative 4D back-office desktop MVP from a business brief within a supervised four-hour challenge. Routes to the canonical 4D skills for implementation and validation, supplies a reusable agent prompt and diverse briefs, and captures trial evidence and user/developer feedback for generalizable skill improvements.",
+      "representativeQueries": [
+        "How do I turn a business brief into a 4D back-office desktop MVP?",
+        "Can I run a supervised four-hour 4D application challenge from a creative brief?",
+        "How do I collect trial evidence and feedback to improve a 4D application skill workflow?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/demo-data-distribution:skill",
+      "displayName": "demo-data-distribution",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/demo-data-distribution/SKILL.md",
+      "description": "Decide how a 4D demo ships its data: estimate data-file size before generating, choose plain Git, Git LFS or a GitHub release asset, package Data.zip without logs and journals, verify it by extracting and querying headless, publish only when authorized, and keep a backup outside the worktree. Use when a demo needs a large data file, vectors or generated records, or when Git / LFS limits come up.",
+      "representativeQueries": [
+        "How should a 4D demo distribute a large data file to attendees?",
+        "Should demo data use Git, Git LFS, or a GitHub release asset?",
+        "How do I verify a packaged 4D demo Data.zip before sharing it?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/demo-feature-comparison:skill",
+      "displayName": "demo-feature-comparison",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/demo-feature-comparison/SKILL.md",
+      "description": "Build a 4D demo that compares an old technique with a new release's feature (for example rectangles behind borderless inputs vs 21 R5 padding, verticalAlign and borderRadius on the input itself): one shared form class driving two forms so only the technique differs, version gates, keeping compatibilityVersion, honest before/after runtime captures per language for the README, and why static previews cannot show the feature. Use when a webinar, blog or seminar demo shows \"before / after\" or \"R-x vs R-y\" forms.",
+      "representativeQueries": [
+        "How do I build an attendee-facing 4D demo comparing an old and new UI feature?",
+        "How can I show an honest before-and-after comparison across 4D releases?",
+        "How do I capture runtime evidence for a 4D feature comparison demo?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/demo-hdi:skill",
+      "displayName": "demo-hdi",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/demo-hdi/SKILL.md",
+      "description": "Conventions for 4D \"How do I\" (HDI) example repositories: the HDI splash form (options object with title, info, blog, minimum version and license; title-less card window; Demo / Close button and version or license error state; splash XLIFF keys), chaining to the demo form, an optional \"English | 日本語\" switch on the splash, and the HDI README intro and modernisation-branches table. Use when converting, modernising, localising or documenting an HDI repository (topic 4d-hdi, a form named HDI).",
+      "representativeQueries": [
+        "How do I structure a 4D How-do-I demo repository and its splash form?",
+        "What should an attendee-facing HDI splash screen show for version and license errors?",
+        "How do I modernise or localise a 4D HDI example repository?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/demo-launcher:skill",
+      "displayName": "demo-launcher",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/demo-launcher/SKILL.md",
+      "description": "A launcher form for a 4D demo that shows several forms or variants: one button per demo form, a \"side by side\" button that places windows from Screen width, an in-app language toggle that closes and reopens every demo window at the same place in the new language (SET DATABASE LOCALIZATION, SET MENU BAR rebuild), a single launcher window even when the start method runs twice, a pinned colorScheme, and a CALL FORM smoke test. Use when a webinar or seminar demo needs a start screen, a language switch for the presenter, or two forms compared on one screen.",
+      "representativeQueries": [
+        "How do I make a 4D demo launcher with buttons for multiple forms?",
+        "How can an attendee-facing demo compare windows side by side and switch language?",
+        "How do I prevent a 4D demo launcher from opening twice?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/demo-localise:skill",
+      "displayName": "demo-localise",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/demo-localise/SKILL.md",
+      "description": "Ordered route for localising an attendee-shared 4D demo end to end (for example English source plus Japanese): the decisions to ask first, strings out of forms, code and the data file into XLIFF, the language switch, companion browser pages with their own language selection, Japanese review, per-language verification and the bilingual README. Routes each step to the owning skill. Use when asked to localise a demo, webinar or seminar project.",
+      "representativeQueries": [
+        "How do I localise an attendee-facing 4D demo from start to finish?",
+        "How should a webinar demo handle translations, sample data, and language switching?",
+        "How do I verify a bilingual 4D demo and its companion browser pages?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/demo-presentation:skill",
+      "displayName": "demo-presentation",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/demo-presentation/SKILL.md",
+      "description": "Make a 4D demo work live in front of an audience, especially in Japan: typo-free sample inputs, visible comparisons, readiness shown in the form, separate UI-language and data-language decisions, Japanese wording, and what must be checked on a Japanese OS (fonts, IME, built-in strings) before the session. Use when preparing a demo for a webinar, seminar or presentation, or when localising a demo for a Japanese audience.",
+      "representativeQueries": [
+        "How do I prepare a 4D demo for a live webinar or seminar audience?",
+        "What should I check for Japanese wording, fonts, and IME behavior in a 4D presentation?",
+        "How can a demo make before-and-after comparisons clear to attendees?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/demo-sample-data:skill",
+      "displayName": "demo-sample-data",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/demo-sample-data/SKILL.md",
+      "description": "Sample data for a 4D demo that is presented and shared: per-language Resources/<lang>.lproj/sampleData.json loaded with Localized document path, a generator method and a \"regenerate data\" button, realistic names per audience (e.g. Japanese person and project names), stored keys rather than labels, unique values, a sentence separator per language, and whether to commit Data/. Use when a demo's data must match the presentation language or look plausible to a local audience.",
+      "representativeQueries": [
+        "How do I generate plausible per-language sample data for a 4D demo?",
+        "How can demo records match the presentation language without storing translated labels?",
+        "How should a 4D demo let an attendee regenerate its sample data?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/demo-shareable-repo:skill",
+      "displayName": "demo-shareable-repo",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/demo-shareable-repo/SKILL.md",
+      "description": "Turn a 4D demo project into a repository that attendees can clone and run on their own machine: survey for hidden config and leftovers, the optional .agents skills submodule with its weekly update workflow, opening straight into the demo form, first-launch downloads with in-form status, UI language following the OS, version pinning, and the bilingual developer-facing README. Use when preparing, polishing or publishing a demo, webinar or seminar project that will be shared.",
+      "representativeQueries": [
+        "How do I prepare a 4D demo repository that attendees can clone and run?",
+        "What should an attendee-facing demo README and first-launch experience include?",
+        "How can I package optional skills and verify a shareable 4D demo project?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/demo-vector-search:skill",
+      "displayName": "demo-vector-search",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/demo-vector-search/SKILL.md",
+      "description": "Build and present a 4D vector-search demo: realistic corpus scale, a real vector index (not a B-tree on a vector field), headless data build in batches, per-model threshold calibration on the real corpus, timing indexed vs full-scan queries side by side, a brute-force sanity check, and README numbers. Use when creating, fixing or presenting a demo of 4D.Vector fields, vector indexes or semantic search.",
+      "representativeQueries": [
+        "How do I build and present a 4D vector-search demo with a real vector index?",
+        "How should I calibrate embedding thresholds on an attendee-facing demo corpus?",
+        "How do I compare indexed and full-scan 4D vector queries in a demo?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/polish-ui-pass:skill",
+      "displayName": "polish-ui-pass",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/polish-ui-pass/SKILL.md",
+      "description": "Ordered checklist for a visual polish pass on an existing 4D project: stylesheet split per platform, brand header band, typography classes, dark mode, Liquid Glass / Fluent UI control heights, fitted list boxes, callback-driven status lines, label fit in every UI language, and verification captures that do not disturb the user's desktop. Routes each step to the skill that owns it. Use when asked to polish, modernise the look of, or \"make presentable\" a 4D form or demo.",
+      "representativeQueries": [
+        "How do I run a visual polish pass on an existing 4D project?",
+        "How should I coordinate 4D stylesheets, form layout, localisation, and runtime captures?",
+        "What should I check before calling a 4D form UI polish pass complete?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/technote-apply-glossary:skill",
+      "displayName": "technote-apply-glossary",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/technote-apply-glossary/SKILL.md",
+      "description": "Change a term or proper noun consistently across the glossary, the translated text and the figure label files. Use when the user changes terminology or asks to make wording consistent. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
+      "representativeQueries": [
+        "In a technote-localisation repository, how do I apply one glossary term across text and figures?",
+        "In a technote-localisation repository, how can I update a translated term consistently across a 4D project?",
+        "In a technote-localisation repository with technote.json, what is the glossary workflow?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/technote-localise-4d-project:skill",
+      "displayName": "technote-localise-4d-project",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/technote-localise-4d-project/SKILL.md",
+      "description": "Localise the 4D demo project(s) under demo/ of a technote-localisation repository for the target language: the survey-and-plan checkpoint, which generic 4D skills to apply, headless verification with the repository's tools/tool4d.py, and how to split the commits. Use for any change to demo/**. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
+      "representativeQueries": [
+        "In a technote-localisation repository, how do I localise the demo 4D project?",
+        "In a technote-localisation repository, how should I verify and split translation changes for its demo?",
+        "In a technote-localisation repository with technote.json, which 4D skills apply to demo/?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/technote-localise-demo-data:skill",
+      "displayName": "technote-localise-demo-data",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/technote-localise-demo-data/SKILL.md",
+      "description": "Replace a demo's sample data (e.g. foreign cities and landmarks) with equivalents relevant to the target audience, sourced from Wikidata, and recompute every example number in the translated text and figures. Use only after the user agreed to localise the data. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
+      "representativeQueries": [
+        "In a technote-localisation repository, how do I replace demo sample data for a target audience?",
+        "In a technote-localisation repository, how can I update translated examples and recompute every figure value?",
+        "In a technote-localisation repository, what is the approved workflow for localising demo data?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/technote-localise-screenshots:skill",
+      "displayName": "technote-localise-screenshots",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/technote-localise-screenshots/SKILL.md",
+      "description": "Mechanically localise screenshot text using authoritative 4D or demo XLIFF strings and context-correct fonts, preserving nontext pixels. Distinguish 4D UI, demo UI, browser content/chrome and native OS dialogs; use full GUI 4D capture when rendering is uncertain. Use for screenshot figures, not diagram overlays. Only applies in a 4D technote-localisation repository (with `technote.json` at the root); do not use elsewhere.",
+      "representativeQueries": [
+        "In a technote-localisation repository, how do I translate text inside a screenshot?",
+        "In a technote-localisation repository, how can I localise 4D and browser screenshots while preserving non-text pixels?",
+        "In a technote-localisation repository, what fonts and authoritative strings should I use for translated figures?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/technote-release:skill",
+      "displayName": "technote-release",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/technote-release/SKILL.md",
+      "description": "Publish the localised PDF and the zipped 4D demo as a GitHub release. Use when the user asks to release, tag, or publish the localised technical note. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
+      "representativeQueries": [
+        "In a technote-localisation repository, how do I publish the translated PDF and demo ZIP?",
+        "In a technote-localisation repository, how should I release a localised technical note and its 4D demo?",
+        "In a technote-localisation repository, what checks apply before releasing the translated PDF and demo ZIP?"
+      ]
+    },
+    {
+      "identifier": "urn:air:miyako.github.io:4d-skills/technote-review-figures:skill",
+      "displayName": "technote-review-figures",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/technote-review-figures/SKILL.md",
+      "description": "Visually review and fix localised figures using contact sheets and per-label diagram layout overrides; route screenshots to technote-localise-screenshots. Use after translating figures/fig-NN.<tgt>.txt, when the user reports a figure problem, or before release. Only applies in a 4D technote-localisation repository (one with a `technote.json` file at the root); do not use elsewhere.",
+      "representativeQueries": [
+        "In a technote-localisation repository, how do I review translated figures and diagrams?",
+        "In a technote-localisation repository, how can I use contact sheets and label overrides to fix translated artwork?",
+        "In a technote-localisation repository, when should screenshot text use the screenshot-localisation workflow?"
+      ]
+    }
+  ]
+}

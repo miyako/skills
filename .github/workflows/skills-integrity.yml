@@ -38,10 +38,27 @@ jobs:
           fetch-depth: 1
           submodules: false
 
+      - uses: actions/checkout@v4
+        with:
+          repository: ards-project/ard-spec
+          ref: eccc8851c00bb764dee452c013f48d3f420a935a
+          path: ard-spec
+          fetch-depth: 1
+          sparse-checkout: |
+            conformance
+            spec/schemas
+
       - name: Validate skills
         run: |
-          python3 -m pip install --quiet pyyaml
+          python3 -m pip install --quiet pyyaml jsonschema
           python3 .github/scripts/validate_skills.py
 
       - name: Check cross-file integrity
         run: python3 .github/scripts/check_skill_integrity.py
+
+      - name: Generate and validate ARD catalog
+        run: |
+          python3 -m unittest discover -s 4d-skills/scripts -p 'test_discovery_catalog.py' -v
+          python3 4d-skills/scripts/generate_ai_catalog.py --check
+          python3 4d-skills/scripts/validate_ai_catalog.py
+          python3 ard-spec/conformance/bin/conformance-test manifest 4d-skills/.well-known/ai-catalog.json
