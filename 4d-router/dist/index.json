@@ -799,7 +799,7 @@
      "title": "Launching without stealing focus"
     },
     {
-     "chars": 1548,
+     "chars": 2006,
      "id": "capturing-one-window-even-when-occluded",
      "title": "Capturing one window, even when occluded"
     },
@@ -890,7 +890,7 @@
      "title": "Testing and Diagnostics"
     },
     {
-     "chars": 2381,
+     "chars": 2713,
      "id": "native-verification-sequence",
      "title": "Native verification sequence"
     },

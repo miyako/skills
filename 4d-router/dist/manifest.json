@@ -55,11 +55,11 @@
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
   "hints.json": "cdd7fa59e8c61ba847f93e1b344b90ed2437eef0d85042125338f977308b35dd",
-  "index.json": "19a7a9c673071c1cb6a379cd0497b48ef4121d1c4680f8cdbd08c2898831e3de"
+  "index.json": "86e4cd611e38af9313d0fc479fb72e05b24d016179599a1a989d293abc94efa5"
  },
  "profile": "small-model-32k",
  "rules_sha256": "afcba42fb4e8b3546243b3e1847427f2383d04b11ec5e43cf670c390be63c356",
- "source_commit": "4763480d6b5895032de377bed60e9ba8bf9674a5",
+ "source_commit": "a37c1b2d07d899cd097510d65e8883a24ad79b72",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
@@ -73,10 +73,10 @@
   "skills/4dcli/references/bundled-startup-methods.md": "4a7951e3b1c21324d1ae876d4c7cdca0dfc269cc8a0330d8812cdef20237e730",
   "skills/4dcli/references/obtaining-tool4d.md": "4ecb4fdf520c5a2d166655417da7caa4e5ee41b7ad7a53b8b2392ea3aa8d1704",
   "skills/4dcli/references/runtime-failure-cases.md": "06576246da71e3d2e81889e25f901c53e6b93a0574e3705e4d2071f50e9eedd4",
-  "skills/4dcli/references/shared-desktop.md": "55901b6483e9d6bac23f287437030732f261c45b58789c93eaf2156d5f030925",
+  "skills/4dcli/references/shared-desktop.md": "61bc9ce4615709a447be5153c5888fb66cd09ab39022f9245cf507d992758655",
   "skills/4dcli/references/startup-method-patterns.md": "21f48296419c7b4d398bf609571baffda934de5e7669b99c8ae2524e8297b06e",
   "skills/4dcli/references/synthetic-clicks.md": "0dfbe6052a6e38a51c830b469e3ab3e6c5cf94079773e87e227f09c3ff09efe5",
-  "skills/4dcli/references/testing-and-diagnostics.md": "3397903e441e83f35a0b95904bfceb280fb40f38d66d00ebbd8e121c6ee25175",
+  "skills/4dcli/references/testing-and-diagnostics.md": "eb765adc6b0efd1815f351da7237756aa083ebede310d02ce19d23cac2d4bcb4",
   "skills/4dcompile-errors/SKILL.md": "aa181e59e474b7c83e4b754c983f1921dcc0f184212f2e04661272ecb5cdf618",
   "skills/4dcompile-errors/references/fix-guides.md": "3168368d794877cf51f6f43ea0b537c96ac1cb47e3188c7e712954d38140014d",
   "skills/4dcompile-errors/references/message-index-cs.md": "bbd40fe4d6e3704bfe6bff7eaca8befbad99d88ad1fe0a1399f07f6c7b908f77",
