@@ -55,11 +55,11 @@
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
   "hints.json": "cdd7fa59e8c61ba847f93e1b344b90ed2437eef0d85042125338f977308b35dd",
-  "index.json": "86e4cd611e38af9313d0fc479fb72e05b24d016179599a1a989d293abc94efa5"
+  "index.json": "8c8cfbcf209e022c3a399e87b7c6480de7db7016755ddd89a555ca90779f5e8b"
  },
  "profile": "small-model-32k",
  "rules_sha256": "afcba42fb4e8b3546243b3e1847427f2383d04b11ec5e43cf670c390be63c356",
- "source_commit": "a37c1b2d07d899cd097510d65e8883a24ad79b72",
+ "source_commit": "a3dcb7514908123ca8e332ef8ed6a0d8b0306bc3",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
@@ -76,7 +76,7 @@
   "skills/4dcli/references/shared-desktop.md": "61bc9ce4615709a447be5153c5888fb66cd09ab39022f9245cf507d992758655",
   "skills/4dcli/references/startup-method-patterns.md": "21f48296419c7b4d398bf609571baffda934de5e7669b99c8ae2524e8297b06e",
   "skills/4dcli/references/synthetic-clicks.md": "0dfbe6052a6e38a51c830b469e3ab3e6c5cf94079773e87e227f09c3ff09efe5",
-  "skills/4dcli/references/testing-and-diagnostics.md": "eb765adc6b0efd1815f351da7237756aa083ebede310d02ce19d23cac2d4bcb4",
+  "skills/4dcli/references/testing-and-diagnostics.md": "2a6fba1e9ca848f52e63ed5ba6f2097557c861ac841c749f01c99df0faa435c6",
   "skills/4dcompile-errors/SKILL.md": "aa181e59e474b7c83e4b754c983f1921dcc0f184212f2e04661272ecb5cdf618",
   "skills/4dcompile-errors/references/fix-guides.md": "3168368d794877cf51f6f43ea0b537c96ac1cb47e3188c7e712954d38140014d",
   "skills/4dcompile-errors/references/message-index-cs.md": "bbd40fe4d6e3704bfe6bff7eaca8befbad99d88ad1fe0a1399f07f6c7b908f77",
