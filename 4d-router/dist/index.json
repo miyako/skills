@@ -531,7 +531,7 @@
      "title": "Choosing the Right Engine"
     },
     {
-     "chars": 330,
+     "chars": 490,
      "id": "automated-testing",
      "title": "Automated Testing"
     },
@@ -888,6 +888,11 @@
      "chars": 25,
      "id": "testing-and-diagnostics",
      "title": "Testing and Diagnostics"
+    },
+    {
+     "chars": 1556,
+     "id": "native-verification-sequence",
+     "title": "Native verification sequence"
     },
     {
      "chars": 1260,
