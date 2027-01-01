@@ -6,14 +6,17 @@ For a data-backed workflow, use separate `tool4d` invocations and a fresh
 private output directory so no stale report or PDF can satisfy a check.
 
 1. **Compile.** Run the [native compile check](../SKILL.md#compile-check)
-   separately and parse the `Compile project()` JSON. Require a valid report,
-   `success: true`, and no error diagnostics; exit status alone is not a pass.
+   separately with `--opening-mode=interpreted` and parse its fresh JSON.
+   Require `openedCompiledMode: false`, `success: true`, and no error
+   diagnostics; exit status alone is not a pass.
 2. **Exercise the workflow.** Use `--data <absolute-path>.4DD --create-data`
-   to create a disposable data file and run acceptance against it. Require
-   the expected cases in the acceptance report. For a multi-record
-   transaction, force a failure after an earlier write and verify the
-   related ledger entries or balances and lifecycle state are unchanged,
-   not just that the operation returned an error.
+   to create a disposable data file and run acceptance against it, selecting
+   `--opening-mode=interpreted` or `--opening-mode=compiled` as intended.
+   Include `Is compiled mode` in the fresh report and assert the resulting
+   Boolean matches the requested mode as well as requiring the expected
+   cases. For a multi-record transaction, force a failure after an earlier
+   write and verify the related ledger entries or balances and lifecycle
+   state are unchanged, not just that the operation returned an error.
 3. **Reopen and verify.** Start a new process with the exact same `--data`
    path, without `--create-data` or reseeding. Read back the committed values
    and verify that the effects of rolled-back writes are still absent. If
@@ -22,9 +25,10 @@ private output directory so no stale report or PDF can satisfy a check.
    If shipping compiled code, run the same read-back method in separate
    `--opening-mode interpreted` and `--opening-mode compiled` processes
    after a successful compile that produced code for the host architecture.
-   Give each mode its own fresh JSON report and assert the expected named
-   checks passed in both. A passing compile or a zero exit in compiled
-   mode does not prove the compiled project read the saved state correctly.
+   Give each mode its own fresh JSON report; assert `Is compiled mode`
+   reports false for interpreted and true for compiled, and the expected named
+   checks passed in both. A passing compile or a zero exit in compiled mode
+   does not prove the compiled project read the saved state correctly.
 4. **Check documents, if exported.** Run the application's native PDF export
    against the verified data. Give each document a fresh output path. For
    jobless printing, default to a fresh `tool4d` process per destination:
