@@ -106,6 +106,24 @@ as `text/plain; charset=utf-8`, not
 to meet AI Catalog's SHOULD for artifact response types. No redirect, caching,
 or root endpoint behavior is claimed beyond the checks described above.
 
+The existing skills-integrity workflow requests the root site's `deploy.yml`
+workflow on `master` when a push to this repository's `main` changes a skill
+definition, query overrides, or the generator. It compares the full push range,
+including deletions, and requests a refresh conservatively if the previous
+commit is unavailable. The existing integrity workflow runs on every push to
+avoid GitHub's 300-file path-filter limit; its dispatch job is restricted to
+`main`. Pull requests and pushes to other branches do not dispatch. The site
+workflow must be configured to generate and publish the catalog; dispatching it
+alone does not establish publication.
+
+The dispatch requires a repository Actions secret named
+`PUBLISHER_PAGES_DISPATCH_TOKEN` in `miyako/skills`. Use a fine-grained personal
+access token limited to `miyako/miyako.github.io` with repository **Actions:
+read and write** permission; the source repository's `GITHUB_TOKEN` cannot
+dispatch a workflow in another repository. The job fails visibly if the
+secret is missing or the API request is rejected. Configure or rotate the
+secret in GitHub settings without sharing its value in chat.
+
 ## External discovery status
 
 ### Hugging Face Discover
