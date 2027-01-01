@@ -54,7 +54,11 @@ Practical consequences:
   the code explicitly reloads it.
 - For testing, do not just toggle the OS appearance and inspect the open
   window. Launch the app (or reopen the form) under each appearance, or
-  toggle first and then close/reopen every form before capturing.
+  toggle first and then close/reopen every form before capturing. To capture
+  both light and dark screenshots without toggling the macOS system
+  appearance, call
+  [`SET APPLICATION COLOR SCHEME`](https://developer.4d.com/docs/commands/set-application-color-scheme)
+  (`"light"` / `"dark"`) before opening or reloading the forms.
 
 If live switching is a requirement, do not rely on class-based colours for
 the affected window: reload the form after an appearance change, or apply
