@@ -52,6 +52,8 @@ Not all deprecated commands use the `_o_`/`_O_` prefix. Also watch for:
 | `_O_PLATFORM PROPERTIES` | `Is macOS`, `Is Windows` | Returned a platform code via a parameter; branch on the boolean directly. |
 | `OBJECT SET ACTION` with `_o_Object Accept action` / `_o_Object Cancel action` | `"action": "accept"` / `"action": "cancel"` on the object in `form.4DForm` | Declarative standard actions get native enable/disable behaviour. |
 | `Get localized string` | `Localized string` | 20 R7+. See the `4dlocalise` skill. |
+| `Get application info` | `Application info` | No `Get ` prefix; returns an Object directly (e.g. `Application info.headless`). |
+| `FLUSH BUFFERS` | `FLUSH CACHE` | Renamed in modern 4D; `FLUSH BUFFERS` fails compilation in 4D 21.3 LTS. |
 | `C_LONGINT`, `C_TEXT`, ... `C_COLLECTION` | `var` / `#DECLARE` | 20 R7+. See `declarations.md`. |
 | `New process` used only to get an event cycle for a dialog | `CALL WORKER(1; ...)` + `DIALOG(...; *)` | An obsolete pattern rather than a renamed command. See the `4dstartup` skill. |
 | Menu methods that wrap one command (`m_Quit` → `QUIT 4D`) | `"action"` in `menus.json` | See [`4dproject` menus](../../4dproject/references/menus.md). |

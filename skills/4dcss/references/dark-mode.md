@@ -77,6 +77,7 @@ the objects.
 - When a column-level property is the **same** as the listbox-level property and there is only one column, remove the column-level override and define it at the listbox level only. Column-level properties are for overrides, not repetition.
 - Replace hardcoded `#000000` or `#FFFFFF` (or near-equivalents like `#212121`) in `stroke` for text and shape primitives with `"automatic"` **only if** you want them to adapt. If specific branded colours are needed, use CSS instead.
 - Form objects that **omit** `fill` or `stroke` entirely use a 4D-internal default, which is **not** the same as `"automatic"`. To ensure they adapt to dark mode, explicitly set `"fill": "automatic"` and/or `"stroke": "automatic"`. This is especially important for full-form background rectangles that rely on the implicit default fill.
+- On macOS Dark Mode, a form with no explicit background rectangle renders a near-black native window canvas behind dark-hex headings (`#0F172A`, `#1E293B`), making them unreadable at runtime and in `dialog_screenshot` captures. Pair `"fill": "automatic"` + `"stroke": "automatic"` for adaptive forms, or place an explicit Page 0 background rectangle first in `objects` when using a fixed light brand palette.
 
 - Do not assume that native controls and custom form colours respond
   identically to an appearance change. Capture and review the form in each

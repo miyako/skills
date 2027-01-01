@@ -68,7 +68,7 @@ Engine".
 | A headless run exits non-zero with no output, or stops part-way | "When a Startup Method Dies With No Output" | the engine you already chose |
 | Decide where a run may write its output | "Writing Output Files" | none |
 | Decide which version a feature needs | "Version Requirements" | none |
-| Compile the whole project and read the result | "Compile Check" | `tool4d` |
+| Compile the whole project headlessly (`Compile project`, not `--compile`) and read the result | "Compile Check" | `tool4d` |
 | Obtain or install tool4d | "Obtaining tool4d" | none |
 | Make an installed tool4d visible to `4dlsp` | "Pointing `4dlsp` at it" | none |
 | Understand what a capture actually *shows* | `skills/4dform/references/screenshot-rendering.md` | none |
@@ -315,11 +315,17 @@ For explicit tool paths and one-shot LSP use, see
 | `--headless` | Full `4D` only: run without a GUI. Requires a license |
 | `--skip-onstartup` | Do not run the `On Startup` database method (which typically opens windows) before `--startup-method`. Without it, tool4d **and** full 4D run both: a start method called from `On Startup` and from the test method runs twice |
 
-`--create-data` is the missing piece for headless builds that start from an
-empty checkout (the repository ships no `Data/`, or the build drops and
-recreates it): point `--data` at the wanted path and add `--create-data`, and
+`--create-data` is the missing piece for headless builds and persistence /
+restart tests against a scratch data file starting from an empty checkout
+(the repository ships no `Data/`, or the build drops and recreates it):
+point `--data` at the wanted `.4DD` path and add `--create-data`, and
 tool4d creates the data file before running the startup method. Measured on
 21 R5 (100189).
+
+`tool4d` has **no `--compile` CLI flag** (even though wrapper scripts
+sometimes expose one). Headless compilation is done via `--startup-method`
+calling `Compile project({targets: ["arm64_macOS_lib"; "x86_64_generic"]})`
+with `--dataless --skip-onstartup` (see "Compile Check").
 
 The CLI parser rejects macOS app-style flags: passing
 `-AppleInterfaceStyle Light` to the `4D` binary fails with
@@ -567,8 +573,9 @@ See [synthetic clicks](references/synthetic-clicks.md) only for an explicitly re
 
 ## Compile Check
 
-The canonical whole-project compile, for a project without component
-dependencies (with them, read the next section):
+`tool4d` has no `--compile` CLI flag; compile headlessly via `--startup-method`
+calling `Compile project`. The canonical whole-project compile, for a project
+without component dependencies (with them, read the next section):
 
 Run this example only in a fresh private scratch copy of the project, from
 the directory containing its `Project/` folder. Before installing the
@@ -894,6 +901,11 @@ cause is the path syntax, and the write fails without an error:
   gives a path that does not exist.
 * Locations outside the project may also be blocked by macOS sandboxing:
   prefer the project folder (`/PACKAGE`).
+* `4D.File.setText($text)` writes a UTF-8 BOM (`\xef\xbb\xbf`) by default.
+  Shell, Python, Node, and `jq` consumers reading JSON written by `setText`
+  will fail unless they decode with `utf-8-sig` (or strip the leading BOM),
+  or the 4D method writes BOM-free UTF-8 via `CONVERT FROM TEXT` +
+  `setContent`.
 
 The path APIs themselves (`File`, `4D.File`, `Convert path system to POSIX`,
 `Convert path POSIX to system`) are language-level -- look them up via
