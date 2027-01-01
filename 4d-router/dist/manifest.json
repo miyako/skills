@@ -55,11 +55,11 @@
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
   "hints.json": "cdd7fa59e8c61ba847f93e1b344b90ed2437eef0d85042125338f977308b35dd",
-  "index.json": "f85d6dd1413d38ee5c3bfe49fef0beb010b0915716303c68b9b3b55ad1d9faba"
+  "index.json": "30a4d64d8e5f6d37b67c6c6d22297b9b951e08cb2dc9de05a2f5dbeacc9f317f"
  },
  "profile": "small-model-32k",
  "rules_sha256": "afcba42fb4e8b3546243b3e1847427f2383d04b11ec5e43cf670c390be63c356",
- "source_commit": "0fe46b04f7a6d12ec79f14dbf377cbc077d1e946",
+ "source_commit": "6d8402d0f74c432d80681cd7f84c440f46620c14",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
@@ -70,7 +70,7 @@
   "skills/4dcatalog/SKILL.md": "96395edd8c8f4dd76faef0d7b3c23cf670e1c02430ccdcb1136dada92a83a02a",
   "skills/4dcatalog/references/visualizing.md": "8854fef68adc62b183a78470f4fed4168b63e5640114956a48ae44b08795f3e5",
   "skills/4dcli/SKILL.md": "79f6849ea8ca9f15230e8b26b70877c430e77a1844d9192e29bc0cf08a0c8bc8",
-  "skills/4dcli/references/bundled-startup-methods.md": "b0ab1fb5fd673be5123325c8c53790a0ae0399c7027d4e74b48f55bcd3f8a570",
+  "skills/4dcli/references/bundled-startup-methods.md": "2f9325f1bb67b34e0b560d90e510120fc76dc4340f191b10cb828436bdc0e98d",
   "skills/4dcli/references/obtaining-tool4d.md": "4ecb4fdf520c5a2d166655417da7caa4e5ee41b7ad7a53b8b2392ea3aa8d1704",
   "skills/4dcli/references/runtime-failure-cases.md": "06576246da71e3d2e81889e25f901c53e6b93a0574e3705e4d2071f50e9eedd4",
   "skills/4dcli/references/shared-desktop.md": "55901b6483e9d6bac23f287437030732f261c45b58789c93eaf2156d5f030925",
@@ -149,7 +149,7 @@
   "skills/4djetdb/references/access-to-4d.md": "9c955be508830309169d45f2b3b4eb00baff89946d581a6df6d287da056c9dfb",
   "skills/4dlang/SKILL.md": "fa562e6584ae80591af3e4d5cc3eae0cac20b5b968adff37ff99428f1917c48b",
   "skills/4dlang/references/lookup-result-details.md": "b8f9fc21cafe178be0bce438990d8c7d7cada86bc18920d8eb4152247805ed68",
-  "skills/4dlang/references/pitfalls.md": "26154ba22d5960b40f1ae7ede3db6ca95145e5db6e4534a8dee458c545f9535f",
+  "skills/4dlang/references/pitfalls.md": "f0638711367d7ddf10a24e2edc317320252c39878c6ee4667504c9d4e27b3dec",
   "skills/4dlang/references/runtime-errors.md": "6a79f5c4cd265afc002904c9e3801d54fa1f6224c43a39b48134b89b70c404d3",
   "skills/4dlocalise/SKILL.md": "98da735302ef6ab0489497b2984bcacc3f1861fcd25807246b20c45913eb2314",
   "skills/4dlocalise/references/data-text-migration.md": "7ea6af41ced65a54c436ab25c7ef660f0d340a8156bbed2aab241c93d98d9511",
