@@ -98,16 +98,23 @@ ID="<verified-window-id>"
 screencapture -x -o -l"$ID" out.png
 ```
 
-The largest non-Explorer window may be a useful candidate, but size alone
-does not identify the intended window.
+If the PID owns several windows, match the expected dialog title as well
+as `kCGWindowOwnerPID`. Prefer an exact title, or a title prefix unique to
+the form when the rest varies with its state. Wait with a deadline for one
+unambiguous match; do not fall back to the largest window or a desktop
+capture if the dialog never appears.
 
 Window names and captures need the Screen Recording permission for the
-terminal. Without it `kCGWindowName` is empty: match on PID and bounds,
-and check the result (`../SKILL.md`, "Screenshot Sanity Check").
+terminal. If `kCGWindowName` is unavailable, use PID and known bounds only
+if they uniquely identify the intended window; otherwise report that live
+capture could not be verified. Check the result (`../SKILL.md`,
+"Screenshot Sanity Check").
 
 Prefer this real-window capture over `FORM SCREENSHOT` for review images:
 it shows the real window background and text that `FORM SCREENSHOT` drops
-(see `../../4dform/references/screenshot-rendering.md`).
+(see `../../4dform/references/screenshot-rendering.md`). Label a dialog
+opened directly into a prepared state as a live window capture, not as
+evidence of clicks or of the normal startup path.
 
 ## Preparing the window from inside 4D
 
