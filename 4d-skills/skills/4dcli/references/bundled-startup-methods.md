@@ -180,6 +180,14 @@ Further measured print-layer behaviour on the same host:
   the moment `CLOSE PRINTING JOB` returns** (measured on 21.2 LTS, 100695:
   first poll already saw the full 11,661-byte file). Poll from the shell
   only for the job-less style.
+- On tool4d 21.3 LTS (100719), jobless PDF destination changes were
+  process-sticky with a data file open: three sequential
+  `SET PRINT OPTION(Destination option; 3; path)` / `FORM LOAD` /
+  `Print form` / `FORM UNLOAD` operations created only the first PDF,
+  although the later calls returned form height 760; separate processes
+  against the same data produced valid PDFs. Use one `tool4d` process per
+  PDF destination and verify each output after process exit; a nonzero
+  `Print form` height does not prove that the file was written.
 - Killing a GUI-mode `4D` with `SIGTERM` leaves a dirty journal; the next
   **GUI** open then blocks on the integrate-journal prompt with no stdout
   and no startup method running (headless reports the error instead). Also,
