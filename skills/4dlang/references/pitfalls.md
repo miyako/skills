@@ -265,9 +265,13 @@ macOS; the failing write was inside `On Startup`, where the dialog is modal).
 * `String($o.key)` on a property that holds **Null** (for example a JSON
   `null` from a CLI envelope: `{"stage": null}`) returns the text `"null"`,
   not `""`. A guard such as `If (String($e.stage)#"")` is always true and
-  prints `stage: null`. Test `$e.stage#Null` first. Observed on 21 R5.
-  A display picture does not help: `String($n; "###,###,##0")` on a Null
-  attribute also returns `"null"` (21 R5 100227), so guard every
+  prints `stage: null`; unchecked concatenation leaks `"Receipt: null"`,
+  `"null"` in list-box cells, and `"nullOriginal lab result"` into generated
+  PDFs (`4D 21.3 LTS` / `tool4d 21 R5`). Guard with
+  `($val#Null) ? String($val) : ""` (or a small helper); see
+  [4dorda null safety](../../4dorda/SKILL.md#null-safety) for entity
+  attributes. A display picture does not help: `String($n; "###,###,##0")` on
+  a Null attribute also returns `"null"` (21 R5 100227), so guard every
   formatted column fed by a nullable number.
 * `Is number` is **not** a `Value type` constant. The undefined constant
   evaluates to 0 and no type code equals 0, so `Value type($x)#Is number` is
@@ -892,6 +896,11 @@ and an ORDA bridge.
   file full of `<>` produces a wall of parse errors. Rewrite
   `$a != ""` / `$a <> ""` as `$a # ""` and `$e != Null` as `$e # Null`.
   Measured on 21.2 LTS (100695).
+* **Class `property` ordering:** `property` declarations must appear **before**
+  `Class constructor` and all `Function` definitions. Placing them after
+  `Class constructor` fails `Compile project` on `tool4d 21 R5 (21R5.100227)`
+  with `"Class property must be defined before all functions."` (plus cascading
+  `"Syntax error"` diagnostics on the `property` lines).
 * **Shared singletons**: `cs.MyClass` is the *class object*, not the
   instance -- `cs.MyClass.member()` aborts with `[-10729] Unknown member
   method`. Obtain the instance with `cs.MyClass.new()`; for a class

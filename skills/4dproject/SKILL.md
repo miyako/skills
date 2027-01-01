@@ -248,6 +248,14 @@ anchored to the repository root, where the tools are provisioned.
 
 Rules:
 
+* **Anchor `[dD][aA][tT][aA]/` when the repo has nested `data/` source folders.**
+  The unanchored `[dD][aA][tT][aA]/` pattern matches directories named `data/`
+  anywhere in the tree — for example `site/src/data/` in an Astro or companion
+  web site — silently excluding committed source files (in CI, ignoring
+  `site/src/data/site.ts` broke `astro build`). Anchor it to the project data
+  directory (e.g. `/[dD][aA][tT][aA]/`, plus `/demo/<Name>/[dD][aA][tT][aA]/`
+  when nested) or add explicit negations such as `!/site/src/data/` and
+  `!/site/src/data/**`.
 * **Ignore only the provisioned tool directories**, never the
   whole `tools/` folder: some repositories commit their own scripts under
   `tools/` (the technote-localisation template does).
