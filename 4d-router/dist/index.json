@@ -708,7 +708,7 @@
      "title": "Bundled Startup Methods"
     },
     {
-     "chars": 15112,
+     "chars": 15485,
      "id": "contracts",
      "title": "Contracts"
     },
@@ -890,7 +890,7 @@
      "title": "Testing and Diagnostics"
     },
     {
-     "chars": 1556,
+     "chars": 2381,
      "id": "native-verification-sequence",
      "title": "Native verification sequence"
     },
@@ -6549,7 +6549,7 @@
      "title": "Printer Forms"
     },
     {
-     "chars": 4428,
+     "chars": 5234,
      "id": "markers-print-areas",
      "title": "Markers (print areas)"
     }
