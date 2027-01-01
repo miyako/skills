@@ -52,6 +52,13 @@ Run and record all of these against the working project:
 - the useful report or summary;
 - a real desktop screenshot of the default first window and key states.
 
+For a `tool4d` restart test, commit a change to a fresh disposable data file, exit, then open that same file in a second process. Before replaying any actions, assert both the expected seed count and a changed value by record ID. Recreating the seed can reproduce the count while losing the edit.
+
+When the brief depends on history, test what current state alone cannot show:
+
+- **Time windows:** For half-open intervals, exclude arrival at the window end and departure at its start. Include a one-second overlap. Test a gap between visits and, for a distinct-object report, count both visits together only once.
+- **Issued documents:** Save the original content before correction. Re-read it by ID afterward and compare it with the saved copy. Check that the new edition links to the original and contains the correction.
+
 Checkpoint: the evidence contains commands, expected and actual results, and screenshots that are correctly labelled as runtime captures or static previews (`runtime-` and `preview-` prefixes). A successful compile, runtime suite or plan does not replace inspecting the rendered default first window.
 
 ## 5. Hand off with an honest state
