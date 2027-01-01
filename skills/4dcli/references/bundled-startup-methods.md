@@ -188,6 +188,12 @@ Further measured print-layer behaviour on the same host:
   against the same data produced valid PDFs. Use one `tool4d` process per
   PDF destination and verify each output after process exit; a nonzero
   `Print form` height does not prove that the file was written.
+  ApiaryOS independently used this pattern on the same build: three separate
+  `Headless_Documents` processes with `--user-param` values `trace`, `batch`
+  and `inspection` produced three data-bearing, one-page PDFs (commit
+  `231ccabc033cad656a60d86e3fba1de48f5c334c`,
+  `Project/Documentation/Evidence/commands-executed.txt` and
+  `Project/Documentation/Samples/*.pdf`).
 - Killing a GUI-mode `4D` with `SIGTERM` leaves a dirty journal; the next
   **GUI** open then blocks on the integrate-journal prompt with no stdout
   and no startup method running (headless reports the error instead). Also,
