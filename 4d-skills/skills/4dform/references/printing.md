@@ -64,6 +64,19 @@ Size a one-record-per-page printer form to fit inside the printable area,
 not the paper, and count the output pages: unexpected extra pages warrant
 investigation.
 
+That overflow is a measured risk, not a universal rule for every 4D/print
+path. In ApiaryOS on 4D 21.3 LTS (100719), three `detailPrinter` A4 forms
+declared `markerBody: 842` and placed a footer at top 790, yet each exported
+as exactly one 595-by-842-point PDF with the bottom text present. The trial
+used `Print form` in a fresh `tool4d` process for each document (commit
+`231ccabc033cad656a60d86e3fba1de48f5c334c`, forms under
+`Project/Sources/Forms/` and PDFs under
+`Project/Documentation/Samples/`). This counterexample does not remove the
+21.2 LTS spill-page failure above. Keep forms comfortably inside the imageable
+area when possible, and verify the target build with page count, extracted
+text and a rendered-page inspection rather than assuming a full-height form
+always passes or always fails.
+
 **The horizontal margins clip too.** In that observed setup, 18 pt margins
 applied on the left and right: with `PRINT FORM` the whole form was shifted by the margins
 and clipped to the printable window, so a form sized to the full A4 width
