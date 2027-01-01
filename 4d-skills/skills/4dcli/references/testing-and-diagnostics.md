@@ -27,9 +27,10 @@ private output directory so no stale report or PDF can satisfy a check.
    LTS (100719) pattern: its `Headless_Documents` command was invoked
    separately for `trace`, `batch` and `inspection` (commit
    `231ccabc033cad656a60d86e3fba1de48f5c334c`, `README.md` and
-   `Project/Documentation/Evidence/commands-executed.txt`). The evidence does
-   **not** establish that changing PDF destinations multiple times in one
-   process works; test that separately if a product requires it.
+   `Project/Documentation/Evidence/commands-executed.txt`). On that build,
+   jobless PDF destination changes can be process-sticky, so do not use
+   multiple in one `tool4d` process unless a controlled two-destination test
+   proves the target runtime supports it.
 
    Extract text from every PDF using `pdftotext` and compare literal expected
    domain values (such as a quantity or amount), not just file presence or

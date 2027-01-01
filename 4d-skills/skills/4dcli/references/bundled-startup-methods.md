@@ -180,18 +180,20 @@ Further measured print-layer behaviour on the same host:
   the moment `CLOSE PRINTING JOB` returns** (measured on 21.2 LTS, 100695:
   first poll already saw the full 11,661-byte file). Poll from the shell
   only for the job-less style.
-- For a workflow that exports multiple named PDFs, isolate each export in a
-  fresh process and give it a new destination. This is a confirmed pattern,
-  not a claim that same-process destination changes are impossible:
-  ApiaryOS on 21.3 LTS (100719) invoked the same `Headless_Documents` method
-  in three separate processes with `--user-param` values `trace`, `batch`
-  and `inspection`, and produced three data-bearing, one-page PDFs (commit
+- On tool4d 21.3 LTS (100719), jobless PDF destination changes were
+  process-sticky with a data file open: three sequential
+  `SET PRINT OPTION(Destination option; 3; path)` / `FORM LOAD` /
+  `Print form` / `FORM UNLOAD` operations created only the first PDF,
+  although the later calls returned form height 760; separate processes
+  against the same data produced valid PDFs. Use one `tool4d` process per
+  PDF destination and verify each output after process exit; a nonzero
+  `Print form` height does not prove that the file was written.
+  ApiaryOS independently used this pattern on the same build: three separate
+  `Headless_Documents` processes with `--user-param` values `trace`, `batch`
+  and `inspection` produced three data-bearing, one-page PDFs (commit
   `231ccabc033cad656a60d86e3fba1de48f5c334c`,
   `Project/Documentation/Evidence/commands-executed.txt` and
-  `Project/Documentation/Samples/*.pdf`). The trial did not test several
-  destinations in one process. If a caller needs that, prove it with two
-  unique paths and assert each file's literal contents; a successful first
-  export is not evidence for the second destination.
+  `Project/Documentation/Samples/*.pdf`).
 - Killing a GUI-mode `4D` with `SIGTERM` leaves a dirty journal; the next
   **GUI** open then blocks on the integrate-journal prompt with no stdout
   and no startup method running (headless reports the error instead). Also,
