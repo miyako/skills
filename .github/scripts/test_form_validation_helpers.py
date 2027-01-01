@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SKILL = ROOT / "4d-skills/skills/4dform"
 SCRIPTS = SKILL / "scripts"
-HELPERS = ("check_object_methods.py", "check_documented_rules.py")
+HELPERS = ("check_object_methods.py", "check_documented_rules.py", "form_audit.py")
 
 
 class FormValidationHelpersTest(unittest.TestCase):
@@ -33,25 +33,45 @@ class FormValidationHelpersTest(unittest.TestCase):
         return subprocess.run([sys.executable, str(SCRIPTS / name), *map(str, paths)],
                               cwd=self.root, capture_output=True, text=True)
 
-    def test_helpers_accept_form_directory_and_forms_root(self):
+    def test_helpers_accept_forms_root_form_directory_and_form_file(self):
+        form_file = self.form / "form.4DForm"
+        targets = (self.forms, self.form, form_file)
         for name in HELPERS:
-            for path in (self.form, self.forms):
+            for path in targets:
                 with self.subTest(helper=name, path=path):
                     result = self.run_helper(name, path)
                     self.assertEqual(result.returncode, 0, result.stderr)
-        self.write_form({"pages": [{"objects": {"field": {"type": "input"}}}]})
-        for path in (self.form, self.forms):
-            result = self.run_helper("check_documented_rules.py", path)
-            self.assertEqual(result.returncode, 1, result.stderr)
-            self.assertIn("input without", result.stdout)
+        self.write_form({"menuBar": "Main", "pages": [{"objects": {"field": {"type": "input"}}}]})
+        for name in ("check_documented_rules.py", "form_audit.py"):
+            for path in targets:
+                with self.subTest(helper=name, path=path):
+                    result = self.run_helper(name, path)
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertIn("multiline", result.stdout)
+        methods = self.form / "ObjectMethods"
+        methods.mkdir()
+        (methods / "orphan.4dm").write_text("", encoding="utf-8")
+        for path in targets:
+            with self.subTest(helper="check_object_methods.py", path=path):
+                result = self.run_helper("check_object_methods.py", path)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("orphan.4dm", result.stdout)
+
+    def test_form_audit_accepts_arbitrary_4dform_filename(self):
+        standalone = self.root / "custom.4DForm"
+        standalone.write_text(
+            json.dumps({"menuBar": "Main", "pages": [{"objects": {}}]}), encoding="utf-8"
+        )
+        result = self.run_helper("form_audit.py", standalone)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("1 form(s) audited, 0 finding(s)", result.stdout)
 
     def test_picture_inputs_need_no_multiline(self):
         self.write_form({"menuBar": "Main", "pages": [{"objects": {
             "chart": {"type": "input", "dataSourceTypeHint": "picture"}}}]})
-        for name, path in (("check_documented_rules.py", self.form),
-                           ("form_audit.py", self.form / "form.4DForm")):
+        for name in ("check_documented_rules.py", "form_audit.py"):
             with self.subTest(helper=name):
-                result = self.run_helper(name, path)
+                result = self.run_helper(name, self.form)
                 self.assertEqual(result.returncode, 0, result.stdout)
 
     def test_form_audit_flags_wrapping_text_forced_to_one_line(self):
@@ -59,7 +79,7 @@ class FormValidationHelpersTest(unittest.TestCase):
             with self.subTest(multiline=multiline):
                 self.write_form({"menuBar": "Main", "pages": [{"objects": {
                     "note": {"type": "input", "multiline": multiline, "wordwrap": "normal"}}}]})
-                result = self.run_helper("form_audit.py", self.form / "form.4DForm")
+                result = self.run_helper("form_audit.py", self.form)
                 self.assertEqual(result.returncode, expected, result.stdout)
 
     def test_print_forms_and_picture_inputs_are_not_reported(self):
@@ -69,8 +89,7 @@ class FormValidationHelpersTest(unittest.TestCase):
             json.dumps({"bars": [{"name": "Main"}]}), encoding="utf-8")
         for name in ("check_documented_rules.py", "form_audit.py"):
             with self.subTest(helper=name):
-                target = self.form / "form.4DForm" if name == "form_audit.py" else self.form
-                result = self.run_helper(name, target)
+                result = self.run_helper(name, self.form)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertNotIn("menu", result.stdout.lower())
                 self.assertNotIn("multiline", result.stdout)
@@ -79,14 +98,16 @@ class FormValidationHelpersTest(unittest.TestCase):
         listbox = {"type": "listbox", "width": 100, "scrollbarHorizontal": "hidden",
                    "columns": [{"name": "c", "width": 200}]}
         self.write_form({"menuBar": "Main", "pages": [{"objects": {"list": listbox}}]})
-        result = self.run_helper("form_audit.py", self.form / "form.4DForm")
+        result = self.run_helper("form_audit.py", self.form)
         self.assertIn("clipped", result.stdout)
 
     def test_helpers_reject_missing_and_empty_inputs(self):
         empty = self.root / "empty"
         empty.mkdir()
+        note = self.root / "notes.txt"
+        note.write_text("not a form", encoding="utf-8")
         for name in HELPERS:
-            for paths in ((self.root / "missing",), (empty,), (self.form, empty)):
+            for paths in ((self.root / "missing",), (empty,), (note,), (self.form, empty)):
                 with self.subTest(helper=name, paths=paths):
                     result = self.run_helper(name, *paths)
                     self.assertEqual(result.returncode, 2, result.stderr)
@@ -139,11 +160,9 @@ class FormValidationHelpersTest(unittest.TestCase):
             result = self.run_helper("form_layout_calc.py", "--form", form_file,
                                      "--page", page)
             self.assertEqual(result.returncode, 0, result.stderr)
-        for name, path in (("form_audit.py", form_file),
-                           ("check_documented_rules.py", self.form),
-                           ("check_object_methods.py", self.form)):
+        for name in HELPERS:
             with self.subTest(helper=name):
-                result = self.run_helper(name, path)
+                result = self.run_helper(name, self.form)
                 self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_form_audit_and_layout_accept_utf8_bom(self):
@@ -158,9 +177,7 @@ class FormValidationHelpersTest(unittest.TestCase):
     def test_helpers_reject_non_object_form_roots(self):
         self.write_form(None)
         form_file = self.form / "form.4DForm"
-        for name, args in (("check_object_methods.py", (self.form,)),
-                           ("check_documented_rules.py", (self.form,)),
-                           ("form_audit.py", (form_file,)),
+        for name, args in (*((h, (self.form,)) for h in HELPERS),
                            ("form_layout_calc.py", ("--form", form_file))):
             with self.subTest(helper=name):
                 result = self.run_helper(name, *args)
@@ -224,7 +241,7 @@ class FormValidationHelpersTest(unittest.TestCase):
         blocks = []
         for document in documents:
             blocks.extend(re.findall(r"```sh\n(.*?)\n\s*```", document, re.DOTALL))
-        names = (*HELPERS, "form_audit.py", "form_layout_calc.py")
+        names = (*HELPERS, "form_layout_calc.py")
         for name in names:
             with self.subTest(helper=name):
                 matches = [block for block in blocks if f"/{name}" in block]

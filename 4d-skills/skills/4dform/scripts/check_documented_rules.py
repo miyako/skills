@@ -8,7 +8,7 @@ time. This script re-checks them mechanically so the audit does not
 depend on recall. Run it in the Definition of Done, next to
 check_object_methods.py.
 
-Usage: check_documented_rules.py [Project/Sources/Forms | <form dir> ...]
+Usage: check_documented_rules.py [Project/Sources/Forms | <form dir> | <form.4DForm> ...]
 Exit code 0 when clean, 1 for findings, 2 for invalid input.
 Warnings (review flags) exit 0.
 """
@@ -86,7 +86,7 @@ def main():
     roots = sys.argv[1:] or ["Project/Sources/Forms"]
     try:
         dirs = form_directories(roots)
-    except ValueError as error:
+    except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(2)
     problems, warnings = [], []
