@@ -489,6 +489,8 @@ skipped").
 `--dataless` gives the run **no ORDA datastore**: a suite that touches `ds`
 needs `--data <abs path>/<name>.4DD --create-data` on a scratch copy
 instead (see "Flags" and the `--dataless` note under "Tips").
+For workflows that write records or export PDFs, follow the
+[native verification sequence](references/testing-and-diagnostics.md#native-verification-sequence).
 
 ### Driving form handlers without real clicks
 

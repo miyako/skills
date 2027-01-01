@@ -1,5 +1,30 @@
 # Testing and Diagnostics
 
+### Native verification sequence
+
+For a data-backed workflow, use separate `tool4d` invocations and a fresh
+private output directory so no stale report or PDF can satisfy a check.
+
+1. **Compile.** Run the [native compile check](../SKILL.md#compile-check)
+   separately and parse the `Compile project()` JSON. Require a valid report,
+   `success: true`, and no error diagnostics; exit status alone is not a pass.
+2. **Exercise the workflow.** Use `--data <absolute-path>.4DD --create-data`
+   to create a disposable data file and run acceptance against it. Require
+   the expected cases in the acceptance report. For a multi-record
+   transaction, force a failure after an earlier write and verify the
+   related ledger entries or balances and lifecycle state are unchanged,
+   not just that the operation returned an error.
+3. **Reopen and verify.** Start a new process with the exact same `--data`
+   path, without `--create-data` or reseeding. Read back the committed values
+   and verify that the effects of rolled-back writes are still absent. If
+   acceptance retries the failed operation successfully, keep a separate
+   failed case so that retry cannot hide a rollback defect at reopen.
+4. **Check documents, if exported.** Run the application's native PDF export
+   against the verified data. Extract text from each PDF using `pdftotext`
+   and compare literal expected domain values (such as a quantity or
+   amount), not just file presence or byte size. This checks content, not
+   visual layout; inspect the rendered pages separately for layout.
+
 ### Driving form handlers without real clicks
 
 Synthetic events are not a reliable way to exercise button handlers: on a
