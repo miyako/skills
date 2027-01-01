@@ -4,7 +4,7 @@
 An ObjectMethods/*.4dm file that no object references through a "method"
 property is never called: no error, the control just does nothing.
 
-Usage: check_object_methods.py [Project/Sources/Forms | <form dir> ...]
+Usage: check_object_methods.py [Project/Sources/Forms | <form dir> | <form.4DForm> ...]
 Exit code 0 when every form is wired, 1 for findings, 2 for invalid input.
 """
 import json, os, sys
@@ -53,7 +53,7 @@ def main(argv):
     roots = argv or ["Project/Sources/Forms"]
     try:
         dirs = form_directories(roots)
-    except ValueError as error:
+    except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
     try:

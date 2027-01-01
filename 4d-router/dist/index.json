@@ -2762,7 +2762,7 @@
    ],
    "references/dark-mode.md": [
     {
-     "chars": 561,
+     "chars": 663,
      "id": "dark-mode",
      "title": "Dark Mode"
     },
@@ -2867,7 +2867,12 @@
      "title": "Three Controls That Will Not Be Themed"
     },
     {
-     "chars": 2483,
+     "chars": 1484,
+     "id": "in-process-verification-with-set-application-color-scheme",
+     "title": "In-Process Verification with `SET APPLICATION COLOR SCHEME`"
+    },
+    {
+     "chars": 2596,
      "id": "checklist-for-dark-mode-migration",
      "title": "Checklist for Dark Mode Migration"
     }
@@ -3401,7 +3406,7 @@
      "title": "Route Table"
     },
     {
-     "chars": 5496,
+     "chars": 5716,
      "id": "definition-of-done",
      "title": "Definition of Done"
     },
@@ -10270,7 +10275,7 @@
   "hint": "vector-search demo: scale, index, thresholds"
  },
  "polish-ui-pass": {
-  "card_chars": 1227,
+  "card_chars": 1276,
   "docs": {
    "SKILL.md": [
     {
@@ -10299,7 +10304,7 @@
      "title": "Exemption: colours that are the feature"
     },
     {
-     "chars": 1207,
+     "chars": 1659,
      "id": "verify",
      "title": "Verify"
     },

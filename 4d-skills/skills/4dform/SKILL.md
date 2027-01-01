@@ -291,9 +291,14 @@ JSON only (stdlib; exit `1` on a finding, `2` for invalid input) and reports:
 
 ```sh
 SKILLSET=".agents"
-python3 "$SKILLSET/skills/4dform/scripts/form_audit.py" Project/Sources/Forms/*/form.4DForm \
+python3 "$SKILLSET/skills/4dform/scripts/form_audit.py" Project/Sources/Forms \
   --project .
 ```
+
+All three form-check scripts (`check_object_methods.py`,
+`check_documented_rules.py`, and `form_audit.py`) accept any of
+`Project/Sources/Forms`, `Project/Sources/Forms/<FormName>`, or
+`Project/Sources/Forms/<FormName>/form.4DForm`.
 
 Object overlap is *not* duplicated here: run `form_layout_calc.py`
 (`references/layout.md`) for that -- it exits non-zero on visual overlaps,
