@@ -589,24 +589,36 @@ backups of any irreplaceable work outside disposable worktrees.
 ```4d
 // compileTest
 MESSAGES OFF  // the compiler's progress MESSAGE can abort a tool4d run
-var $r : Object:=Compile project({targets: ["arm64_macOS_lib"; "x86_64_generic"]})
+var $r : Object
+var $openedCompiled : Boolean
+$openedCompiled:=Is compiled mode
+$r:=Compile project({targets: ["arm64_macOS_lib"; "x86_64_generic"]})
+$r.openedCompiledMode:=$openedCompiled
 File("/PACKAGE/compile.json").setText(JSON Stringify($r; *))
 QUIT 4D
 ```
 
 ```sh
 "$TOOL4D" --project "$PWD/Project/MyDemo.4DProject" \
-  --startup-method=compileTest --dataless --skip-onstartup
+  --opening-mode=interpreted --startup-method=compileTest --dataless --skip-onstartup
 ```
 
 `/PACKAGE` in the startup method resolves to the **project folder root**
 — the directory that *contains* `Project/` — so `compile.json` lands
 next to `Project/`, not inside it. Measured on 21.2 LTS (100695).
 
-Read `compile.json`: `success` true and an empty `errors`. If tool4d
-aborts the method at the compiler's progress dialog instead (seen on
-21.2 LTS 100695 even with `MESSAGES OFF`), run the same method with the
-full `4D --headless` binary; the details are in
+Read the fresh `compile.json`: `openedCompiledMode` false, `success` true
+and an empty `errors`. Select the mode explicitly: in an isolated project
+on macOS with tool4d 21.3 LTS (21.100719), a separate launch without
+`--opening-mode` after a compiled-mode launch opened compiled. Its
+`Compile project` report returned `success: false` and "Can't compile a
+project opened in compiled mode", although the process exited 0. An
+explicit interpreted launch compiled successfully. Do not infer the
+mechanism or assume this behavior for other builds.
+
+If tool4d aborts the method at the compiler's progress dialog instead
+(seen on 21.2 LTS 100695 even with `MESSAGES OFF`), run the same method
+with the full `4D --headless` binary; the details are in
 `skills/4dlsp/SKILL.md`, "Compiling headless with `Compile project`".
 When refreshing a disposable scratch copy you own with `rsync --delete`,
 confirm the destination first; never use this on a user's project. It also
