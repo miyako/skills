@@ -1,0 +1,252 @@
+{
+  "4daikit": [
+    "How do I call OpenAI chat completions and vision from 4D with AI Kit?",
+    "How can I stream AI Kit responses into a 4D web area?",
+    "What are the exact AI Kit parameter names and asynchronous callbacks?"
+  ],
+  "4dbugreport": [
+    "Help me prepare a reproducible 4D bug report with a standalone project.",
+    "How do I isolate a 4D bug and test it across installed builds?",
+    "What environment and reproduction details should I include in a report to 4D?"
+  ],
+  "4dcatalog": [
+    "How do I inspect and validate a 4D Catalog .4DCatalog file?",
+    "How do I check a 4D Catalog XML file against its DTD?",
+    "Can I visualize the schema described by a 4D Catalog?"
+  ],
+  "4dcli": [
+    "How do I run or compile a 4D project from the command line?",
+    "How can I run 4D tests headlessly in CI?",
+    "How do I capture a 4D form using the command-line startup methods?"
+  ],
+  "4dcompile-errors": [
+    "How do I diagnose a 4D compiler error from its exact message or ID?",
+    "What does this 4D Check Syntax diagnostic mean and how should I fix it?",
+    "How can I repair a 4D compile error without rewriting unrelated code?"
+  ],
+  "4dcomponents": [
+    "How do I stage 4D project components declared in dependencies.json?",
+    "Why are component classes missing when I run tool4d or the 4D LSP?",
+    "How do I resolve dependencies before compiling a 4D project?"
+  ],
+  "4dconversion": [
+    "How do I convert an interpreted 4D .4DB database into a project?",
+    "How should I interpret 4D database conversion logs and warnings?",
+    "How do I plan focused remediation after converting a 4D binary database?"
+  ],
+  "4dcss": [
+    "How do I style 4D forms with platform-specific stylesheets and CSS classes?",
+    "How can I support dark mode and automatic colours in 4D form styles?",
+    "How do I configure Liquid Glass or Fluent UI themes for 4D forms?"
+  ],
+  "4ddap": [
+    "How do I debug a running 4D Server with breakpoints and inspect variables?",
+    "How can I attach to 4D over DAP and find why code gives the wrong result?",
+    "What is the workflow for launching or attaching to 4D Server with the debugger?"
+  ],
+  "4ddbf": [
+    "How do I inspect and export a dBase or FoxPro DBF database?",
+    "Can I read Visual FoxPro DBC metadata and DBF memo files without FoxPro?",
+    "How do I survey DBF data before porting an xBase application to 4D?"
+  ],
+  "4dembeddings": [
+    "How do I run local text embeddings in 4D without an API key?",
+    "How do I choose and validate a GGUF embedding model for 4D vector search?",
+    "How do I use a llama.cpp component and AI Kit to create embeddings in 4D?"
+  ],
+  "4denablebutton": [
+    "How should obsolete 4D ENABLE BUTTON and DISABLE BUTTON calls be migrated?",
+    "How do I preserve legacy button behavior when converting a 4D binary database?",
+    "How can I review the scope of old 4D enable and disable button calls?"
+  ],
+  "4dfmp12": [
+    "How do I inspect a FileMaker .fmp12 database and export its schema and records?",
+    "Can I recover FileMaker tables and foreign keys before porting the solution to 4D?",
+    "How do I survey a FileMaker source file using the fmptools CLI?"
+  ],
+  "4dform": [
+    "How do I design and validate a 4D Form?",
+    "How do I change a form object's properties and method wiring?",
+    "How do I inspect 4D form layout geometry and validate JSON against the schema?"
+  ],
+  "4dixf": [
+    "How do I inspect Db2 IXF exports without installing Db2?",
+    "How do I export an IBM PC/IXF file to JSON, CSV, or SQL?",
+    "How can I check IXF schema, code pages, LOB files, and rows before a 4D port?"
+  ],
+  "4djetdb": [
+    "How do I inspect Microsoft Access MDB or ACCDB tables and data?",
+    "Can I extract Access queries, VBA, forms, reports, and macros with jetdb?",
+    "How do I survey an Access database before migrating it to 4D?"
+  ],
+  "4dlang": [
+    "What is the correct syntax and signature for a 4D command?",
+    "How do I look up 4D object-oriented class members and compare them with classic syntax?",
+    "How can I avoid common 4D language pitfalls involving types, paths, and callbacks?"
+  ],
+  "4dlocalise": [
+    "How do I localise a 4D project with XLIFF resources and form strings?",
+    "How should I translate 4D menus, forms, and Localized string values?",
+    "How do I build a language switch and verify translated 4D UI text?"
+  ],
+  "4dlsp": [
+    "How do I validate 4D source code with tool4d-lsp-stdio?",
+    "How can I run a project-wide 4D syntax check with the language server?",
+    "How do I get completions, hover information, or definitions for 4D code?"
+  ],
+  "4dmandatory": [
+    "How do I remediate unsupported Mandatory fields during 4D project conversion?",
+    "How can I preserve data-entry and NULL behavior when replacing a legacy Mandatory attribute?",
+    "What should I check when a 4DB-to-project conversion reports Mandatory fields?"
+  ],
+  "4dmethods": [
+    "How do I set 4D project method visibility and execution attributes?",
+    "How can I hide helper methods from the Run Method dialog?",
+    "What does the //%attributes line do in a 4D method file?"
+  ],
+  "4dmissingpicture": [
+    "How do I investigate a missing-picture error from 4D binary conversion?",
+    "How can I recover an image that was not exported from a 4DB project?",
+    "How do I document an unresolved missing-picture diagnostic without dismissing it?"
+  ],
+  "4dmodernise": [
+    "How do I modernise legacy 4D code that uses C_* declarations?",
+    "How can I replace deprecated _o_ 4D commands safely?",
+    "What is the migration path from Compiler_Methods and C_* declarations to var and #DECLARE?"
+  ],
+  "4dorda": [
+    "How do I implement a 4D ORDA query and work with entities and relations?",
+    "How do I convert classic QUERY and RELATE code to ORDA?",
+    "How should I handle entity saving, locking, data model classes, and privileges in 4D?"
+  ],
+  "4dparadox": [
+    "How do I inspect and export Paradox DB tables with the px2json CLI?",
+    "Can I recover Paradox memo and BLOB files before porting a Delphi application to 4D?",
+    "How do I check Paradox schema, keys, encrypted tables, and data integrity?"
+  ],
+  "4dplugin": [
+    "How do I manage PA_Unistring ownership and lifetimes in a C++ 4D plugin?",
+    "How can I diagnose a 4D plugin crash involving text arrays or callbacks?",
+    "What should I validate when reviewing PA_* string allocation and cleanup?"
+  ],
+  "4dproject": [
+    "How do I inspect a 4D project layout and its .4DProject settings?",
+    "How do I identify the target 4D version and token suffixes in project source?",
+    "How should I stage a component and troubleshoot a 4D project CI release pipeline?"
+  ],
+  "4dscrollablearea": [
+    "How do I migrate a grouped legacy 4D scrollable area to a list box?",
+    "What should I preserve when converting a scrollable area in a 4DB project?",
+    "How do I review and verify a single-column grouped list box migration?"
+  ],
+  "4dsettings": [
+    "How do I inspect or edit a 4D .4DSettings file safely?",
+    "How can I compare project settings with a user-supplied default.4DSettings reference?",
+    "How do I make read-only queries against 4D settings reference data?"
+  ],
+  "4dsqlite": [
+    "How do I inspect and export a SQLite database before porting its application to 4D?",
+    "How can I examine SQLite schema, indexes, triggers, and foreign keys?",
+    "How do I check a SQLite database with WAL or journal sidecars for integrity?"
+  ],
+  "4dstartup": [
+    "How do I open the first 4D form from a startup method?",
+    "What is the difference between blocking and non-blocking DIALOG patterns in 4D?",
+    "How do I sequence 4D form windows and handle accept or cancel behavior?"
+  ],
+  "4dtools": [
+    "How do I provision the command-line helper tools used by the 4D skills?",
+    "Which platform-specific 4D development helper tool should I install?",
+    "How do I initialize the 4D skillset's bundled tools without changing my PATH?"
+  ],
+  "4dtps": [
+    "How do I read and export Clarion TopSpeed TPS database files?",
+    "Can I inspect TopSpeed field, MEMO, BLOB, and key definitions with tps2json?",
+    "How do I verify or recover a damaged Clarion database before moving it to 4D?"
+  ],
+  "create-new-application-from-brief": [
+    "How do I turn a business brief into a 4D back-office desktop MVP?",
+    "Can I run a supervised four-hour 4D application challenge from a creative brief?",
+    "How do I collect trial evidence and feedback to improve a 4D application skill workflow?"
+  ],
+  "demo-data-distribution": [
+    "How should a 4D demo distribute a large data file to attendees?",
+    "Should demo data use Git, Git LFS, or a GitHub release asset?",
+    "How do I verify a packaged 4D demo Data.zip before sharing it?"
+  ],
+  "demo-feature-comparison": [
+    "How do I build an attendee-facing 4D demo comparing an old and new UI feature?",
+    "How can I show an honest before-and-after comparison across 4D releases?",
+    "How do I capture runtime evidence for a 4D feature comparison demo?"
+  ],
+  "demo-hdi": [
+    "How do I structure a 4D How-do-I demo repository and its splash form?",
+    "What should an attendee-facing HDI splash screen show for version and license errors?",
+    "How do I modernise or localise a 4D HDI example repository?"
+  ],
+  "demo-launcher": [
+    "How do I make a 4D demo launcher with buttons for multiple forms?",
+    "How can an attendee-facing demo compare windows side by side and switch language?",
+    "How do I prevent a 4D demo launcher from opening twice?"
+  ],
+  "demo-localise": [
+    "How do I localise an attendee-facing 4D demo from start to finish?",
+    "How should a webinar demo handle translations, sample data, and language switching?",
+    "How do I verify a bilingual 4D demo and its companion browser pages?"
+  ],
+  "demo-presentation": [
+    "How do I prepare a 4D demo for a live webinar or seminar audience?",
+    "What should I check for Japanese wording, fonts, and IME behavior in a 4D presentation?",
+    "How can a demo make before-and-after comparisons clear to attendees?"
+  ],
+  "demo-sample-data": [
+    "How do I generate plausible per-language sample data for a 4D demo?",
+    "How can demo records match the presentation language without storing translated labels?",
+    "How should a 4D demo let an attendee regenerate its sample data?"
+  ],
+  "demo-shareable-repo": [
+    "How do I prepare a 4D demo repository that attendees can clone and run?",
+    "What should an attendee-facing demo README and first-launch experience include?",
+    "How can I package optional skills and verify a shareable 4D demo project?"
+  ],
+  "demo-vector-search": [
+    "How do I build and present a 4D vector-search demo with a real vector index?",
+    "How should I calibrate embedding thresholds on an attendee-facing demo corpus?",
+    "How do I compare indexed and full-scan 4D vector queries in a demo?"
+  ],
+  "polish-ui-pass": [
+    "How do I run a visual polish pass on an existing 4D project?",
+    "How should I coordinate 4D stylesheets, form layout, localisation, and runtime captures?",
+    "What should I check before calling a 4D form UI polish pass complete?"
+  ],
+  "technote-apply-glossary": [
+    "In a technote-localisation repository, how do I apply one glossary term across text and figures?",
+    "In a technote-localisation repository, how can I update a translated term consistently across a 4D project?",
+    "In a technote-localisation repository with technote.json, what is the glossary workflow?"
+  ],
+  "technote-localise-4d-project": [
+    "In a technote-localisation repository, how do I localise the demo 4D project?",
+    "In a technote-localisation repository, how should I verify and split translation changes for its demo?",
+    "In a technote-localisation repository with technote.json, which 4D skills apply to demo/?"
+  ],
+  "technote-localise-demo-data": [
+    "In a technote-localisation repository, how do I replace demo sample data for a target audience?",
+    "In a technote-localisation repository, how can I update translated examples and recompute every figure value?",
+    "In a technote-localisation repository, what is the approved workflow for localising demo data?"
+  ],
+  "technote-localise-screenshots": [
+    "In a technote-localisation repository, how do I translate text inside a screenshot?",
+    "In a technote-localisation repository, how can I localise 4D and browser screenshots while preserving non-text pixels?",
+    "In a technote-localisation repository, what fonts and authoritative strings should I use for translated figures?"
+  ],
+  "technote-release": [
+    "In a technote-localisation repository, how do I publish the translated PDF and demo ZIP?",
+    "In a technote-localisation repository, how should I release a localised technical note and its 4D demo?",
+    "In a technote-localisation repository, what checks apply before releasing the translated PDF and demo ZIP?"
+  ],
+  "technote-review-figures": [
+    "In a technote-localisation repository, how do I review translated figures and diagrams?",
+    "In a technote-localisation repository, how can I use contact sheets and label overrides to fix translated artwork?",
+    "In a technote-localisation repository, when should screenshot text use the screenshot-localisation workflow?"
+  ]
+}
