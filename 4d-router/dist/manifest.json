@@ -55,11 +55,11 @@
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
   "hints.json": "cdd7fa59e8c61ba847f93e1b344b90ed2437eef0d85042125338f977308b35dd",
-  "index.json": "1a76ff9aaa91cc9d20d994fd6c5264b6bde009289901ed8244b986b3f3f24768"
+  "index.json": "ee535e8dc248b19ca8e77b6e934b0bee356f6a8a2c6844710feb17bbf62edf07"
  },
  "profile": "small-model-32k",
  "rules_sha256": "afcba42fb4e8b3546243b3e1847427f2383d04b11ec5e43cf670c390be63c356",
- "source_commit": "2957df5f99f51325956385eec8aa6818a77f1061",
+ "source_commit": "0f2a008349d74873dc4d06d177d82cb028629227",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
@@ -94,7 +94,7 @@
   "skills/4dconversion/references/fixerupper-cli.md": "09aa60d36c74548d9caf18b124e249e3613aac84948314b2a703b6334ac1a066",
   "skills/4dconversion/references/messages.md": "608e6ce264616841b2cd09437f66d6d69b7d6935fe2bb2576f10635342deefa9",
   "skills/4dconversion/references/unattended-export.md": "92296b1cf365692a241c02c3d4a6250067142bed9b454ad1158d5b94da9ad1d8",
-  "skills/4dcss/SKILL.md": "f7f2f311726e3c28c767408c1d42335dc5e17fe7db6d5ba7dc495d697944c5d2",
+  "skills/4dcss/SKILL.md": "328bf2118d47697f443c08d1abc3406156e2f0620809b6c7b19bad0a257b9a99",
   "skills/4dcss/references/dark-mode.md": "b659f2f1a096eba866cfbf2b3ad2c84a5ca64221c90fe4474a795f4f3d7ac120",
   "skills/4dcss/references/form-themes.md": "e4af76ec539671dbb51b51502b7a8561a38e7ee38c66af36cf9d307eee624894",
   "skills/4ddap/SKILL.md": "b8c85606223314a0a2b5f25872d719eeeaafd044fd265121fd9f6aefd3ffd629",
