@@ -421,7 +421,7 @@
      "title": "Scope"
     },
     {
-     "chars": 3982,
+     "chars": 4030,
      "id": "task-router",
      "title": "Task Router"
     },
@@ -501,7 +501,7 @@
      "title": "Pointing `4dlsp` at it"
     },
     {
-     "chars": 2924,
+     "chars": 3269,
      "id": "flags",
      "title": "Flags"
     },
@@ -586,7 +586,7 @@
      "title": "Driving a GUI Form with Synthetic Clicks"
     },
     {
-     "chars": 3022,
+     "chars": 3129,
      "id": "compile-check",
      "title": "Compile Check"
     },
@@ -671,7 +671,7 @@
      "title": "Where to Place `QUIT 4D`"
     },
     {
-     "chars": 1500,
+     "chars": 1810,
      "id": "writing-output-files",
      "title": "Writing Output Files"
     },
@@ -2782,7 +2782,7 @@
      "title": "Automatic Color Values"
     },
     {
-     "chars": 2062,
+     "chars": 2472,
      "id": "rules",
      "title": "Rules"
     },
@@ -8172,7 +8172,7 @@
      "title": "Other deprecation signals"
     },
     {
-     "chars": 1249,
+     "chars": 1490,
      "id": "known-deprecated-commands-and-replacements",
      "title": "Known Deprecated Commands and Replacements"
     },
