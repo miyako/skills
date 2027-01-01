@@ -20,10 +20,22 @@ private output directory so no stale report or PDF can satisfy a check.
    acceptance retries the failed operation successfully, keep a separate
    failed case so that retry cannot hide a rollback defect at reopen.
 4. **Check documents, if exported.** Run the application's native PDF export
-   against the verified data. Extract text from each PDF using `pdftotext`
-   and compare literal expected domain values (such as a quantity or
-   amount), not just file presence or byte size. This checks content, not
-   visual layout; inspect the rendered pages separately for layout.
+   against the verified data. When the workflow produces several documents,
+   run each document in its own fresh `tool4d` process with a unique, new
+   output path and a document-specific `--user-param`; do not use one existing
+   PDF as evidence for a later run. This was the successful ApiaryOS 21.3
+   LTS (100719) pattern: its `Headless_Documents` command was invoked
+   separately for `trace`, `batch` and `inspection` (commit
+   `231ccabc033cad656a60d86e3fba1de48f5c334c`, `README.md` and
+   `Project/Documentation/Evidence/commands-executed.txt`). The evidence does
+   **not** establish that changing PDF destinations multiple times in one
+   process works; test that separately if a product requires it.
+
+   Extract text from every PDF using `pdftotext` and compare literal expected
+   domain values (such as a quantity or amount), not just file presence or
+   byte size. Count the pages with `pdfinfo` and render each page for visual
+   inspection; text extraction checks content, while rendering checks layout
+   and silently blank or clipped output.
 
 ### Driving form handlers without real clicks
 

@@ -180,6 +180,18 @@ Further measured print-layer behaviour on the same host:
   the moment `CLOSE PRINTING JOB` returns** (measured on 21.2 LTS, 100695:
   first poll already saw the full 11,661-byte file). Poll from the shell
   only for the job-less style.
+- For a workflow that exports multiple named PDFs, isolate each export in a
+  fresh process and give it a new destination. This is a confirmed pattern,
+  not a claim that same-process destination changes are impossible:
+  ApiaryOS on 21.3 LTS (100719) invoked the same `Headless_Documents` method
+  in three separate processes with `--user-param` values `trace`, `batch`
+  and `inspection`, and produced three data-bearing, one-page PDFs (commit
+  `231ccabc033cad656a60d86e3fba1de48f5c334c`,
+  `Project/Documentation/Evidence/commands-executed.txt` and
+  `Project/Documentation/Samples/*.pdf`). The trial did not test several
+  destinations in one process. If a caller needs that, prove it with two
+  unique paths and assert each file's literal contents; a successful first
+  export is not evidence for the second destination.
 - Killing a GUI-mode `4D` with `SIGTERM` leaves a dirty journal; the next
   **GUI** open then blocks on the integrate-journal prompt with no stdout
   and no startup method running (headless reports the error instead). Also,
