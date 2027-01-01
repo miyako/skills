@@ -1,6 +1,6 @@
 name: Skills integrity
 
-# Runs on every pull request and push that touches the skillset:
+# Runs on every pull request that touches the skillset and on every push:
 #   * validate_skills.py      -- each file is well formed; links and paths resolve
 #   * check_skill_integrity.py -- files agree with each other: section references,
 #     anchors, duplicate headings, README/AGENTS skill tables, the canonical
@@ -11,21 +11,14 @@ on:
   pull_request:
     paths:
       - "4d-skills/**"
-      - ".well-known/**"
       - "README.md"
       - ".gitignore"
       - ".github/scripts/validate_skills.py"
       - ".github/scripts/check_skill_integrity.py"
       - ".github/workflows/skills-integrity.yml"
+  # GitHub limits path-filter evaluation to 300 changed files. Inspect the
+  # complete push range in the dispatch job instead of risking a missed refresh.
   push:
-    paths:
-      - "4d-skills/**"
-      - ".well-known/**"
-      - "README.md"
-      - ".gitignore"
-      - ".github/scripts/validate_skills.py"
-      - ".github/scripts/check_skill_integrity.py"
-      - ".github/workflows/skills-integrity.yml"
   workflow_dispatch:
 
 permissions:
@@ -60,7 +53,51 @@ jobs:
 
       - name: Generate and validate ARD catalog
         run: |
-          python3 -m unittest discover -s 4d-skills/scripts -p 'test_discovery_catalog.py' -v
+          python3 -m unittest discover -s 4d-skills/scripts -p 'test_*.py' -v
           python3 4d-skills/scripts/generate_ai_catalog.py --check
           python3 4d-skills/scripts/validate_ai_catalog.py
-          python3 ard-spec/conformance/bin/conformance-test manifest .well-known/ai-catalog.json
+          python3 ard-spec/conformance/bin/conformance-test manifest 4d-skills/.well-known/ai-catalog.json
+
+  refresh-publisher-catalog:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'miyako/skills'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check catalog source changes
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [[ "$BEFORE" =~ ^0+$ ]] || { ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null && ! git fetch --no-tags --depth=1 origin "$BEFORE"; }; then
+            echo "::warning::Previous commit unavailable; requesting a catalog refresh."
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$BEFORE" "$AFTER" -- \
+            ':(glob)4d-skills/skills/*/SKILL.md' \
+            4d-skills/discovery/queries.json \
+            4d-skills/scripts/generate_ai_catalog.py; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            if [ "$status" -ne 1 ]; then
+              exit "$status"
+            fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dispatch publisher Pages workflow
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.PUBLISHER_PAGES_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Set PUBLISHER_PAGES_DISPATCH_TOKEN to a token with Actions write access to miyako/miyako.github.io."
+            exit 1
+          fi
+          gh workflow run deploy.yml --repo miyako/miyako.github.io --ref master

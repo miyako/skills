@@ -7,19 +7,19 @@ import sys
 from pathlib import Path
 
 from generate_ai_catalog import (
+    CATALOG_PATH,
     CatalogError,
     SKILLSET_ROOT,
     _read_overrides,
     _unique_object,
     build_catalog,
-    catalog_path,
     render_catalog,
 )
 
 
 def validate_catalog(root=SKILLSET_ROOT):
     root = Path(root).resolve()
-    path = catalog_path(root)
+    path = root / CATALOG_PATH
     errors = []
     try:
         raw = path.read_bytes()

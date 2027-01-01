@@ -8,7 +8,7 @@ not replace the repository's existing skill routing or the canonical
 
 ## Catalog model
 
-The generated [AI Catalog](../../.well-known/ai-catalog.json) contains one
+The generated [AI Catalog](../.well-known/ai-catalog.json) contains one
 `application/agent-skills+md` entry per `skills/*/SKILL.md`. Each entry copies
 the skill's canonical `name` and `description` from YAML frontmatter, and
 references the raw Markdown file. Skill instructions are not duplicated.
@@ -56,7 +56,7 @@ git -C "$ARD_SPEC_DIR" fetch --depth 1 \
   eccc8851c00bb764dee452c013f48d3f420a935a
 git -C "$ARD_SPEC_DIR" checkout --detach FETCH_HEAD
 python3 "$ARD_SPEC_DIR/conformance/bin/conformance-test" manifest \
-  .well-known/ai-catalog.json
+  4d-skills/.well-known/ai-catalog.json
 ```
 
 The conformance tool and authoritative Draft 2020-12 schema are from
@@ -85,19 +85,16 @@ but a publisher may serve only one of these paths. The endpoint must be at the
 publisher domain root: placing the file at
 `https://miyako.github.io/skills/.well-known/ai-catalog.json` is not equivalent.
 
-The single generated catalog is committed at the repository root as
-[`../../.well-known/ai-catalog.json`](../../.well-known/ai-catalog.json). The
-current GitHub Pages site for this repository is project-scoped at
+The catalog source in this repository is
+[`../.well-known/ai-catalog.json`](../.well-known/ai-catalog.json). The current
+GitHub Pages site for this repository is project-scoped at
 `https://miyako.github.io/skills/`; a check of that project path and the domain
 root well-known path returned HTTP 404. The root `miyako.github.io` site
-repository has its own Pages source on `master` at `/`, while this repository's
-project Pages source is `main` at `/`. The root-domain endpoint still returned
-HTTP 404 when checked after this repository's Pages configuration was inspected.
-This change does not modify the separate root-site repository or any Pages
+repository exists, but this change does not modify it or any GitHub Pages
 settings. A request to the root endpoint over HTTP returned 301 to HTTPS; the
 HTTPS endpoint returned 404. Since no catalog is served there, its MIME type
 and cache behavior cannot yet be verified. **The catalog is therefore
-implemented in this repository but not published at the ARD endpoint.**
+implemented but not published at the ARD endpoint.**
 
 To publish, the site owner must arrange for the generated catalog to be copied
 to the root site's `.well-known/ai-catalog.json` (or use another publisher-
@@ -108,6 +105,24 @@ as `text/plain; charset=utf-8`, not
 `application/agent-skills+md`; a host supporting custom media types is needed
 to meet AI Catalog's SHOULD for artifact response types. No redirect, caching,
 or root endpoint behavior is claimed beyond the checks described above.
+
+The existing skills-integrity workflow requests the root site's `deploy.yml`
+workflow on `master` when a push to this repository's `main` changes a skill
+definition, query overrides, or the generator. It compares the full push range,
+including deletions, and requests a refresh conservatively if the previous
+commit is unavailable. The existing integrity workflow runs on every push to
+avoid GitHub's 300-file path-filter limit; its dispatch job is restricted to
+`main`. Pull requests and pushes to other branches do not dispatch. The site
+workflow must be configured to generate and publish the catalog; dispatching it
+alone does not establish publication.
+
+The dispatch requires a repository Actions secret named
+`PUBLISHER_PAGES_DISPATCH_TOKEN` in `miyako/skills`. Use a fine-grained personal
+access token limited to `miyako/miyako.github.io` with repository **Actions:
+read and write** permission; the source repository's `GITHUB_TOKEN` cannot
+dispatch a workflow in another repository. The job fails visibly if the
+secret is missing or the API request is rejected. Configure or rotate the
+secret in GitHub settings without sharing its value in chat.
 
 ## External discovery status
 
