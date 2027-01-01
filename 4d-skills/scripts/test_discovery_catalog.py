@@ -22,8 +22,8 @@ VALIDATOR_SPEC.loader.exec_module(validator)
 class DiscoveryCatalogTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
-        self.root = Path(self.temporary.name)
-        (self.root / "skills").mkdir()
+        self.root = Path(self.temporary.name) / "repo" / "4d-skills"
+        (self.root / "skills").mkdir(parents=True)
         (self.root / "discovery").mkdir()
         (self.root / "discovery" / "queries.json").write_text("{}\n", encoding="utf-8")
 
@@ -117,9 +117,10 @@ class DiscoveryCatalogTests(unittest.TestCase):
             str(self.root),
         ]
         subprocess.run(command, check=True, capture_output=True, text=True)
-        first = (self.root / ".well-known" / "ai-catalog.json").read_bytes()
+        destination = self.root.parent / ".well-known" / "ai-catalog.json"
+        first = destination.read_bytes()
         subprocess.run(command, check=True, capture_output=True, text=True)
-        second = (self.root / ".well-known" / "ai-catalog.json").read_bytes()
+        second = destination.read_bytes()
         self.assertEqual(first, second)
 
     def test_cli_finds_skillset_from_an_unrelated_working_directory(self):
@@ -160,7 +161,7 @@ class DiscoveryCatalogTests(unittest.TestCase):
 
     def test_validator_rejects_duplicate_json_keys(self):
         self.write_skill("sample", "name: sample\ndescription: Sample skill.")
-        destination = self.root / ".well-known" / "ai-catalog.json"
+        destination = self.root.parent / ".well-known" / "ai-catalog.json"
         destination.parent.mkdir()
         destination.write_text('{"specVersion":"0.9","specVersion":"1.0","entries":[]}\n')
         errors, _ = validator.validate_catalog(self.root)

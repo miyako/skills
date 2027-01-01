@@ -8,7 +8,7 @@ not replace the repository's existing skill routing or the canonical
 
 ## Catalog model
 
-The generated [AI Catalog](../.well-known/ai-catalog.json) contains one
+The generated [AI Catalog](../../.well-known/ai-catalog.json) contains one
 `application/agent-skills+md` entry per `skills/*/SKILL.md`. Each entry copies
 the skill's canonical `name` and `description` from YAML frontmatter, and
 references the raw Markdown file. Skill instructions are not duplicated.
@@ -56,7 +56,7 @@ git -C "$ARD_SPEC_DIR" fetch --depth 1 \
   eccc8851c00bb764dee452c013f48d3f420a935a
 git -C "$ARD_SPEC_DIR" checkout --detach FETCH_HEAD
 python3 "$ARD_SPEC_DIR/conformance/bin/conformance-test" manifest \
-  4d-skills/.well-known/ai-catalog.json
+  .well-known/ai-catalog.json
 ```
 
 The conformance tool and authoritative Draft 2020-12 schema are from
@@ -85,16 +85,19 @@ but a publisher may serve only one of these paths. The endpoint must be at the
 publisher domain root: placing the file at
 `https://miyako.github.io/skills/.well-known/ai-catalog.json` is not equivalent.
 
-The catalog source in this repository is
-[`../.well-known/ai-catalog.json`](../.well-known/ai-catalog.json). The current
-GitHub Pages site for this repository is project-scoped at
+The single generated catalog is committed at the repository root as
+[`../../.well-known/ai-catalog.json`](../../.well-known/ai-catalog.json). The
+current GitHub Pages site for this repository is project-scoped at
 `https://miyako.github.io/skills/`; a check of that project path and the domain
 root well-known path returned HTTP 404. The root `miyako.github.io` site
-repository exists, but this change does not modify it or any GitHub Pages
+repository has its own Pages source on `master` at `/`, while this repository's
+project Pages source is `main` at `/`. The root-domain endpoint still returned
+HTTP 404 when checked after this repository's Pages configuration was inspected.
+This change does not modify the separate root-site repository or any Pages
 settings. A request to the root endpoint over HTTP returned 301 to HTTPS; the
 HTTPS endpoint returned 404. Since no catalog is served there, its MIME type
 and cache behavior cannot yet be verified. **The catalog is therefore
-implemented but not published at the ARD endpoint.**
+implemented in this repository but not published at the ARD endpoint.**
 
 To publish, the site owner must arrange for the generated catalog to be copied
 to the root site's `.well-known/ai-catalog.json` (or use another publisher-

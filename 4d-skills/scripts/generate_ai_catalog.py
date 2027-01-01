@@ -39,6 +39,11 @@ def _relative(path, root):
         return str(path)
 
 
+def catalog_path(root=SKILLSET_ROOT):
+    """Return the single generated catalog path at the repository root."""
+    return Path(root).resolve().parent / CATALOG_PATH
+
+
 def _read_frontmatter(path, root):
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
@@ -179,7 +184,7 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     root = args.root.resolve()
-    destination = root / CATALOG_PATH
+    destination = catalog_path(root)
     try:
         rendered = render_catalog(build_catalog(root))
         if args.check:

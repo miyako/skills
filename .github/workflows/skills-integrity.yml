@@ -11,6 +11,7 @@ on:
   pull_request:
     paths:
       - "4d-skills/**"
+      - ".well-known/**"
       - "README.md"
       - ".gitignore"
       - ".github/scripts/validate_skills.py"
@@ -19,6 +20,7 @@ on:
   push:
     paths:
       - "4d-skills/**"
+      - ".well-known/**"
       - "README.md"
       - ".gitignore"
       - ".github/scripts/validate_skills.py"
@@ -61,4 +63,4 @@ jobs:
           python3 -m unittest discover -s 4d-skills/scripts -p 'test_discovery_catalog.py' -v
           python3 4d-skills/scripts/generate_ai_catalog.py --check
           python3 4d-skills/scripts/validate_ai_catalog.py
-          python3 ard-spec/conformance/bin/conformance-test manifest 4d-skills/.well-known/ai-catalog.json
+          python3 ard-spec/conformance/bin/conformance-test manifest .well-known/ai-catalog.json
