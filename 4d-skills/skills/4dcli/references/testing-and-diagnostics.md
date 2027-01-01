@@ -19,18 +19,22 @@ private output directory so no stale report or PDF can satisfy a check.
    and verify that the effects of rolled-back writes are still absent. If
    acceptance retries the failed operation successfully, keep a separate
    failed case so that retry cannot hide a rollback defect at reopen.
+   If shipping compiled code, run the same read-back method in separate
+   `--opening-mode interpreted` and `--opening-mode compiled` processes
+   after a successful compile that produced code for the host architecture.
+   Give each mode its own fresh JSON report and assert the expected named
+   checks passed in both. A passing compile or a zero exit in compiled
+   mode does not prove the compiled project read the saved state correctly.
 4. **Check documents, if exported.** Run the application's native PDF export
-   against the verified data. When the workflow produces several documents,
-   run each document in its own fresh `tool4d` process with a unique, new
-   output path and a document-specific `--user-param`; do not use one existing
-   PDF as evidence for a later run. This was the successful ApiaryOS 21.3
-   LTS (100719) pattern: its `Headless_Documents` command was invoked
-   separately for `trace`, `batch` and `inspection` (commit
-   `231ccabc033cad656a60d86e3fba1de48f5c334c`, `README.md` and
-   `Project/Documentation/Evidence/commands-executed.txt`). On that build,
-   jobless PDF destination changes can be process-sticky, so do not use
-   multiple in one `tool4d` process unless a controlled two-destination test
-   proves the target runtime supports it.
+   against the verified data. Give each document a fresh output path. For
+   jobless printing, default to a fresh `tool4d` process per destination:
+   [jobless destination changes can be process-sticky](bundled-startup-methods.md#contracts).
+   To batch exports in one process, set each PDF destination before that
+   document's own `OPEN PRINTING JOB` and close it with `CLOSE PRINTING JOB`
+   before setting the next destination. Verify with at least two destinations
+   and different expected content on the target build before relying on
+   batching. This pattern produced four distinct, data-bearing PDFs on
+   macOS with tool4d 21.3 LTS (100719).
 
    Extract text from every PDF using `pdftotext` and compare literal expected
    domain values (such as a quantity or amount), not just file presence or
