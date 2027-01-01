@@ -42,6 +42,22 @@ private output directory so no stale report or PDF can satisfy a check.
    inspection; text extraction checks content, while rendering checks layout
    and silently blank or clipped output.
 
+   For a paginated report, include enough distinct records to cross page
+   boundaries and at least one long outcome containing an unbroken run and,
+   where supported, non-Latin text. Compare the extracted text with
+   independently expected identifiers, values and full outcomes, including
+   their endings and occurrence counts; account for line breaks introduced by
+   the PDF without discarding meaningful characters. Check the first,
+   continuation and final pages visually for clipping, missing text and
+   misplaced or blank pages. If the document reflects changing state, export
+   and compare the relevant states using the persisted data.
+
+   For example, [FleetMinder's 4D 21.3 LTS checks](https://github.com/miyako/4d-demo-fleetminder-ai/blob/e9c11b1436ea851abbaac66754fd08f1339ec66a/README.md#reproduce-the-checks)
+   exercised twelve long outcomes with CJK text in a 15-page work order and
+   inspected extracted text, including parts, labour and a missing-cost
+   warning. Its JSON export-success checks alone do not establish that text
+   survived pagination; the separate content inspection matters.
+
 ### Driving form handlers without real clicks
 
 Synthetic events are not a reliable way to exercise button handlers: on a
