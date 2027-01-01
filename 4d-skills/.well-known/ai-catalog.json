@@ -154,7 +154,7 @@
       "representativeQueries": [
         "How do I inspect a FileMaker .fmp12 database and export its schema and records?",
         "Can I recover FileMaker tables and foreign keys before porting the solution to 4D?",
-        "How do I survey a FileMaker source file using the fmptools CLI?"
+        "How do I preserve and investigate FileMaker private-use characters in exported data?"
       ]
     },
     {
