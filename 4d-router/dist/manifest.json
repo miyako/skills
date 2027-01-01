@@ -55,11 +55,11 @@
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
   "hints.json": "cdd7fa59e8c61ba847f93e1b344b90ed2437eef0d85042125338f977308b35dd",
-  "index.json": "b70c4bc79823d4d8afc561b33bde3a2b00fdf5f0e6f20f2228958fbadf83d686"
+  "index.json": "19a7a9c673071c1cb6a379cd0497b48ef4121d1c4680f8cdbd08c2898831e3de"
  },
  "profile": "small-model-32k",
  "rules_sha256": "afcba42fb4e8b3546243b3e1847427f2383d04b11ec5e43cf670c390be63c356",
- "source_commit": "456471cfc2c94c065cfecc7ae9e0e8453d084973",
+ "source_commit": "4763480d6b5895032de377bed60e9ba8bf9674a5",
  "source_dirty": false,
  "sources": {
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
@@ -204,7 +204,7 @@
   "skills/create-new-application-from-brief/references/business-briefs.md": "ea0daa800d354cb30a680883751ea766d96443ed620fb7b957580deab9b8885a",
   "skills/create-new-application-from-brief/references/command-cookbook.md": "91a71c6d4230aa6f0a33775bfc6084e11b8a219973bc6643e5e10e6a3233cbab",
   "skills/create-new-application-from-brief/references/evidence-naming.md": "c6b7c4e9f38d05921676836c13394daf5c5f41070802704622cb2c1889839fae",
-  "skills/create-new-application-from-brief/references/execution-checklist.md": "c0cd4d50bea78c7e4774a2ee2a44b6e67e3eaf2eb30e4510ba5e0b867942c3aa",
+  "skills/create-new-application-from-brief/references/execution-checklist.md": "57506ed75c8ac784e6b83833a64f10871b111f92f998d4ae068e55a79f90a592",
   "skills/create-new-application-from-brief/references/learning-and-feedback.md": "b126127e3539f4549790e9ef5fff3921a48262277c498285971249419b4497fc",
   "skills/create-new-application-from-brief/references/organizer-playbook.md": "6af39d75b65783f3184f881cf6bdc85f5442ec18ae7b8ecbfe884dc9b4ea9671",
   "skills/create-new-application-from-brief/references/validation-harness.md": "5681536b7cd7027261ad88a7699322112c2a127a6178a9c676f1eee368342c32",
