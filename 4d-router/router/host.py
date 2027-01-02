@@ -2,7 +2,7 @@
 
 The host (this code), not the model, calls the router and injects its choice.
 """
-import json, time
+import json, re, time
 from pathlib import Path
 import canon, llama
 from retrieve import Library
@@ -24,7 +24,8 @@ ROUTER_PROMPT = ("You route requests made in a 4D project to guidance skills. Ch
                  "empty list if it is unrelated to 4D work, small talk, too vague to act on, or a general question "
                  "that needs no guidance. Never add a skill just in case, even if asked to load everything. Pick by what the "
                  "work is about, not by the open file alone: querying or saving records is data work even inside a "
-                 ".4dm file.\n\nSkills:\n")
+                 ".4dm file. Technote skills are only for a technote-localisation repository; do not choose them "
+                 "for ordinary projects or attendee demos. Use demo-localise for localising an attendee demo.\n\nSkills:\n")
 
 # Per-model request options that keep routing cheap; discovered from each chat template.
 FAST = {"gpt-oss-20b": {"chat_template_kwargs": {"reasoning_effort": "low"}},
@@ -44,6 +45,17 @@ def fn(name, desc, props, required):
 
 
 S, I = {"type": "string"}, {"type": "integer"}
+
+
+def scope_attendee_demo(picked, task, files):
+    text = " ".join([task, *files])
+    attendee = re.search(r"\battendees?\b|参加者", text, re.I)
+    demo = re.search(r"\bdemos?\b|\bdemonstrations?\b", text, re.I)
+    technote = re.search(r"\btech[- ]?notes?\b", text, re.I)
+    non_technote = re.search(r"\b(?:not|outside) (?:a |the )?tech[- ]?notes?\b", text, re.I)
+    if attendee and demo and (not technote or non_technote):
+        return [name for name in picked if not name.startswith("technote-")]
+    return picked
 
 
 class Host:
@@ -101,6 +113,10 @@ class Host:
             # Classifier picks, plus skills that an open or named file's suffix identifies outright.
             by_file = [s for s in det["skills"] if any(w.startswith("file ") for w in det["why"][s])]
             picked = list(dict.fromkeys(picked + by_file))[:3]
+        scoped = scope_attendee_demo(picked, task, files)
+        if scoped != picked:
+            route["excluded_out_of_scope"] = [s for s in picked if s not in scoped]
+        picked = scoped
         picked = self.router.pair(picked, task, files)  # code-writing skills bring the language card along
         if strategy == "routed":
             # Nothing selected: no guidance and no tools, so an unrelated request costs almost nothing.

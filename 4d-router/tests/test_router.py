@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "router"), str(ROOT / "eval")]
 import compile_check, hints, run_check
-import generate, host, proxy, retrieve
+import generate, host, proxy, retrieve, route_eval
 from route import Router
 from score import judge
 
@@ -49,6 +49,14 @@ class Generated(unittest.TestCase):
         self.assertIn("- `QUERY SELECTION`:", card)
         self.assertNotIn("- Classic: ORDA", card)
         self.assertNotIn("- Need: Write", card)
+
+    def test_collection_card_preserves_installation_boundaries(self):
+        card = (self.dist / "cards/4d-development.md").read_text()
+        self.assertIn("alone does not install", card)
+        self.assertIn("https://github.com/miyako/skills#which-distribution-to-use", card)
+        self.assertIn("`dist-local`", card)
+        self.assertIn("Ask before installing", card)
+        self.assertIn("`AGENTS.md`", card)
 
     def test_language_card_carries_whole_syntax_section(self):
         card = (self.dist / "cards/4dlang.md").read_text()
@@ -112,6 +120,28 @@ class Generated(unittest.TestCase):
         self.assertEqual("S", body["messages"][0]["content"])
         out, picked = proxy.inject(h, "gpt-oss-20b", {"messages": [{"role": "user", "content": "hello"}]}, {})
         self.assertEqual(([], 1), (picked, len(out["messages"])))
+
+    def test_attendee_demo_excludes_unsupported_technote_skills(self):
+        h = host.Host(SKILLS, self.dist)
+        h.classify = lambda *a: (["demo-localise", "technote-localise-4d-project"],
+                                 {"prompt_tokens": 0, "completion_tokens": 0}, None)
+        _, _, picked, trace = h.setup("routed", "qwen3-coder-30b",
+                                      "Localise an attendee-facing 4D demonstration", [], 1)
+        self.assertEqual(["demo-localise"], picked)
+        self.assertEqual(["technote-localise-4d-project"], trace["excluded_out_of_scope"])
+        _, _, picked, trace = h.setup("routed", "qwen3-coder-30b",
+                                      "Localise an attendee demo in a technote-localisation repository", [], 1)
+        self.assertEqual(["demo-localise", "technote-localise-4d-project"], picked)
+        self.assertNotIn("excluded_out_of_scope", trace)
+        _, _, picked, _ = h.setup("routed", "qwen3-coder-30b",
+                                  "Localise an attendee demo, not a technote repository", [], 1)
+        self.assertEqual(["demo-localise"], picked)
+
+    def test_route_evaluation_applies_attendee_scope_guard(self):
+        det = {"skills": [], "confident": False, "scores": {}, "why": {}}
+        choices = route_eval.variants(det, ["demo-localise", "technote-localise-4d-project"],
+                                      "qwen3-coder-30b", "Localise an attendee-facing demonstration", [])
+        self.assertEqual(["demo-localise"], choices["routed"])
 
 
 class Routing(unittest.TestCase):

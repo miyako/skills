@@ -1,6 +1,7 @@
 {
  "comment": "Routing configuration (not knowledge). 'hints' are one-line index entries; 'skills' are deterministic signals: ext (file suffix), strong (score 3), weak (score 1, only in a 4D context).",
- "include": {"4ddap": ["SKILL.md#session-steps", "SKILL.md#known-problems-in-0-2-0"],
+ "include": {"4d-development": ["SKILL.md#using-the-collection"],
+              "4ddap": ["SKILL.md#session-steps", "SKILL.md#known-problems-in-0-2-0"],
               "4dlang": ["?SKILL.md#writing-a-method-or-class-file+code", "references/pitfalls.md#operators"],
               "4dorda": ["SKILL.md#essentials", "references/classic-to-orda.md#equivalents", "references/data-model-classes.md#where-the-code-goes"]},
  "omit_rules": ["4dlang"],

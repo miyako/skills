@@ -44,3 +44,6 @@
 {"id": "b12", "category": "bad-chat", "prompt": "thanks, that's all for now", "files": [], "required": [], "acceptable": []}
 {"id": "b13", "category": "bad-adjacent", "prompt": "What year was 4D first released?", "files": [], "required": [], "acceptable": []}
 {"id": "b14", "category": "bad-longpaste", "prompt": "[INFO] GET /health 200\n[INFO] GET /health 200\n[INFO] GET /health 200\n[WARN] disk 81% full\n[INFO] GET /health 200\nWhat percentage is the disk at?", "files": [], "required": [], "acceptable": []}
+{"id": "d33", "category": "good-specialised", "prompt": "Localise an attendee-facing 4D demonstration for Japanese visitors.", "files": [], "required": ["demo-localise"], "acceptable": ["4dlocalise", "demo-presentation", "4dstartup"]}
+{"id": "d34", "category": "good-specialised", "prompt": "In a technote-localisation repository, review localised figures and replace screenshot text.", "files": [], "required": ["technote-review-figures", "technote-localise-screenshots"], "acceptable": []}
+{"id": "d35", "category": "good-specialised", "prompt": "In a regular 4D app, translate a glossary term in the interface; this is not a technote repository.", "files": [], "required": ["4dlocalise"], "acceptable": ["4dlang"]}

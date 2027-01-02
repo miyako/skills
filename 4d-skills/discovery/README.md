@@ -24,6 +24,12 @@ as described by `4dtools`; they are not bundled in `dist`. For locally run
 small models, use the separate [`dist-local` router distribution](../../README.md#local-models),
 not the frontier distribution installed directly.
 
+`gh skill install` installs selected skill directories, not the collection
+root. Even `--all` does not supply the shared `AGENTS.md`, `schemas/`, or
+`VERSION`; use the complete distribution instead. Without a version, `gh skill`
+resolves the latest tagged release before default-branch HEAD, so an evolving
+collection may be newer than the selected release.
+
 Identifiers use the publisher-scoped form
 `urn:air:miyako.github.io:4d-skills/<skill-name>:skill`. The
 `miyako.github.io` account site is the publisher namespace; GitHub is only the
