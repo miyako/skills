@@ -49,6 +49,9 @@ still write much wrong 4D code with it.
 
 ## Skills
 
+[`4d-development`](skills/4d-development/SKILL.md) is a collection
+entry point; it does not replace the topic-specific skills or install them.
+
 ### Application challenges
 
 | Skill | Scope |
