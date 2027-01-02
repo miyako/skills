@@ -61,7 +61,7 @@
   ],
   "4dfmp12": [
     "How do I inspect a FileMaker .fmp12 database and export its schema and records?",
-    "Can I recover FileMaker tables and foreign keys before porting the solution to 4D?",
+    "How do I identify candidate foreign-key columns in FileMaker tables before porting to 4D?",
     "How do I preserve and investigate FileMaker private-use characters in exported data?"
   ],
   "4dform": [
@@ -221,7 +221,7 @@
   ],
   "technote-apply-glossary": [
     "In a technote-localisation repository, how do I apply one glossary term across text and figures?",
-    "In a technote-localisation repository, how can I update a translated term consistently across a 4D project?",
+    "In a technote-localisation repository, how can I update a translated term across the text and figure labels?",
     "In a technote-localisation repository with technote.json, what is the glossary workflow?"
   ],
   "technote-localise-4d-project": [
@@ -230,7 +230,7 @@
     "In a technote-localisation repository with technote.json, which 4D skills apply to demo/?"
   ],
   "technote-localise-demo-data": [
-    "In a technote-localisation repository, how do I replace demo sample data for a target audience?",
+    "In a technote-localisation repository, how do I replace demo sample data for a target audience after the user agrees?",
     "In a technote-localisation repository, how can I update translated examples and recompute every figure value?",
     "In a technote-localisation repository, what is the approved workflow for localising demo data?"
   ],

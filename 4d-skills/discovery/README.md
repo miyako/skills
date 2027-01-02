@@ -15,6 +15,15 @@ references the raw Markdown file. Skill instructions are not duplicated.
 The `specVersion` value is `"0.9"` because ARD 1.0 pins AI Catalog v0.9 (the
 release candidate); it is not the ARD version.
 
+**Discovery is not installation.** Each entry describes one skill, but its raw
+`SKILL.md` URL alone is not a complete installation: skills can refer to
+other skills, references, scripts, schemas and the shared routing document.
+For frontier models, install the complete [`dist` skillset](../../README.md#using-the-skills-in-a-4d-repository),
+which supplies these shared files. Helper binaries are provisioned separately
+as described by `4dtools`; they are not bundled in `dist`. For locally run
+small models, use the separate [`dist-local` router distribution](../../README.md#local-models),
+not the frontier distribution installed directly.
+
 Identifiers use the publisher-scoped form
 `urn:air:miyako.github.io:4d-skills/<skill-name>:skill`. The
 `miyako.github.io` account site is the publisher namespace; GitHub is only the
@@ -57,6 +66,7 @@ git -C "$ARD_SPEC_DIR" fetch --depth 1 \
 git -C "$ARD_SPEC_DIR" checkout --detach FETCH_HEAD
 python3 "$ARD_SPEC_DIR/conformance/bin/conformance-test" manifest \
   4d-skills/.well-known/ai-catalog.json
+python3 "$ARD_SPEC_DIR/conformance/bin/conformance-test" publisher miyako.github.io
 ```
 
 The conformance tool and authoritative Draft 2020-12 schema are from
@@ -121,6 +131,10 @@ limitations, not claims that the resources are unavailable.
 
 ## External discovery status
 
+The following checks were run on 2027-01-02. Search results can change; a
+limited or empty result set does not establish whether a registry has indexed
+the catalog. Scores are relevance indicators, not trust or safety ratings.
+
 ### Hugging Face Discover
 
 The Hugging Face announcement describes Discover as a semantic registry and
@@ -133,29 +147,66 @@ uv tool run --from hf-discover hf-discover search \
   "Design and validate a 4D form" --kind skill --json
 ```
 
-The extension installation documented by the project is
-`hf extensions install huggingface/hf-discover`; it changes local CLI
-configuration and is not run by this project. Before the catalog was published,
-the public `/search` endpoint returned HTTP 500 for each of the five tested
-queries (“Develop a 4D application”, “Design and validate a 4D form”, “Find the
-correct syntax for a 4D command”, “Implement a 4D ORDA query”, and “Modernise
-legacy 4D code”). That earlier failure does not establish current indexing
-status. No explicit third-party publisher submission/registration procedure
-has been verified. Indexing has not been independently confirmed; re-test
-Discover against the now-public catalog and ask its maintainers about external
-catalog ingestion if the skills do not appear.
+Test direct publisher navigation and validation with the standalone client:
+
+```bash
+uv tool run --from hf-discover==3.0.0 hf-discover navigate \
+  https://miyako.github.io/ 4dform --kind skill --limit 5 --json
+uv tool run --from hf-discover==3.0.0 hf-discover navigate \
+  https://miyako.github.io/ "How do I design and validate a 4D Form?" \
+  --kind skill --limit 5 --json
+uv tool run --from hf-discover==3.0.0 hf-discover navigate \
+  https://miyako.github.io/ "How do I design and validate a 4D Form?" \
+  --kind skill --limit 50 --max-per-source 50 --json
+uv tool run --from hf-discover==3.0.0 hf-discover validate miyako.github.io --json
+uv tool run --from hf-discover==3.0.0 hf-discover search \
+  "How do I design and validate a 4D Form?" --kind skill --json
+```
+
+Navigation found the live catalog and returned `4dform` first for the exact
+name. For the natural-language query, the default per-source limit of three
+returned other entries; with `--limit 50 --max-per-source 50`, `4dform` was
+14th, tied at score 50 with the earlier results. Navigation directly reads
+the publisher catalog; it is **not** evidence of registry indexing. Domain
+validation accepted all 50 entries, with a warning that `ard.json` returned
+404 and the client fell back to `ai-catalog.json`. The hosted registry search
+returned HTTP 500, so indexing cannot be determined from that search.
+
+### GitHub Agent Finder and Neuronto
+
+These are separate registry searches, not publisher-domain navigation:
+
+```bash
+curl -sS https://agentfinder.github.com/api/v1/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"miyako 4dform","filter":{"type":["application/agent-skills+md"]}},"pageSize":10}'
+curl -sS https://neuronto.com/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"miyako 4dform","filter":{"type":["application/agent-skills+md"]}},"federation":"none","pageSize":5}'
+```
+
+Both returned HTTP 200 and empty results for that exact query. This does not
+prove that either registry has or has not indexed the catalog. A separate
+GitHub Agent Finder search for `4D form` returned three other skills, with no
+`miyako` entry; the endpoint is functional but that query is not proof of
+catalog indexing.
 
 ### Banyan
 
 The ARD 1.0 announcement says Banyan exposes an ARD search service and is
 federated with Hugging Face Discover. Its current documentation and catalog
 focus on Open Knowledge Format (OKF) data resources; OKF records are not
-substitutes for Agent Skills. A direct `POST /search` with
-`type=application/agent-skills+md` returned HTTP 200 and an empty result set
-before this catalog was published; both well-known paths on the Banyan host
-returned HTTP 404 at that time. These earlier responses do not establish
-current indexing status. No successful Banyan indexing or publisher
-registration for this catalog has been verified.
+substitutes for Agent Skills. This typed search returned HTTP 200 and an empty
+result set:
+
+```bash
+curl -sS https://huggingface-banyan-search.hf.space/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"How do I design and validate a 4D Form?","filter":{"type":["application/agent-skills+md"]}},"pageSize":5}'
+```
+
+No successful Banyan indexing or publisher registration for this catalog has
+been verified.
 
 ## Scope and limitations
 
@@ -166,6 +217,8 @@ an MCP server or remote service. Registry indexing, federation, trust
 verification, and invocation remain external concerns.
 
 The ARD 1.0 specification and official schema define the entry contract. This
-catalog's generated JSON and source skill URLs are checked in CI. The live
-endpoint is published, while its ARD-recommended catalog media type and
-third-party registry indexing remain unverified.
+catalog's generated JSON is checked in CI. A separate check on 2027-01-02 found
+all 50 raw skill URLs returned HTTP 200 and matched the source files. The live
+endpoint is published, but currently uses `application/json`, not the
+ARD-recommended catalog media type; third-party registry indexing remains
+unverified.
