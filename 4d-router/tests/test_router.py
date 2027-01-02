@@ -123,6 +123,13 @@ class Routing(unittest.TestCase):
     def test_file_suffix(self):
         self.assertEqual(["4dsettings"], self.pick("change this", ["Project/settings.4DSettings"]))
 
+    def test_collection_entry_is_explicit_and_does_not_replace_topics(self):
+        self.assertIn("4d-development", self.pick("Find the 4D development skill collection"))
+        for task in ("Create a 4D form with a list box",
+                     "Localise the demo for attendees",
+                     "In a technote-localisation repository, review the figures"):
+            self.assertNotIn("4d-development", self.pick(task), task)
+
     def test_multi_skill_is_not_forced_to_one(self):
         got = self.pick("Add a field to catalog.4DCatalog and show it in the list box of Orders.4DForm")
         self.assertTrue({"4dcatalog", "4dform"} <= set(got), got)

@@ -10,6 +10,7 @@
                "if_code": ["4dform", "4dlocalise", "4dcatalog", "4dsqlite", "4djetdb", "4ddbf", "4dparadox", "4dixf", "4dfmp12", "4denablebutton", "4dscrollablearea"],
                "code": ["\\.4dm\\b", "\\b(method|function|code|class|script)s?\\b", "\\b(m[ée]thode|fonction|classe)s?\\b", "メソッド", "関数", "クラス", "コード"]},
  "hints": {
+  "4d-development": "collection entry point and installation guidance, not a substitute for topic-specific skills",
   "4daikit": "4D AI Kit: chat, vision, streaming callbacks",
   "4dbugreport": "report a 4D bug to the vendor with a reproduction project",
   "4dcatalog": "database structure: tables, fields, relations, indexes (catalog.4DCatalog)",
@@ -62,6 +63,7 @@
   "technote-review-figures": "technote repo: review localised figures"
  },
  "skills": {
+  "4d-development": {"strong": ["\\b4d-development\\b", "\\b4D (development )?(skill collection|skills collection|skillset)\\b"], "weak": []},
   "4daikit": {"strong": ["ai ?kit", "cs\\.AIKit", "OpenAI"], "weak": ["chat completion", "streaming", "\\bLLM\\b"]},
   "4dbugreport": {"strong": ["bug report", "report (this|a|the) bug", "repro(duction)? project", "report .{0,20}to 4D"], "weak": ["4D (bug|defect)", "crashes? 4D"]},
   "4dcatalog": {"ext": [".4dcatalog"], "strong": ["\\bcatalog\\.4D", "primary key", "foreign key", "(add|create|delete|rename) .{0,40}\\b(table|field|relation)s?\\b"], "weak": ["\\btables?\\b", "\\bfields?\\b", "\\brelations?\\b", "\\bindex(es)?\\b", "schema", "テーブル", "フィールド"]},
