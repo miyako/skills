@@ -15,6 +15,15 @@ references the raw Markdown file. Skill instructions are not duplicated.
 The `specVersion` value is `"0.9"` because ARD 1.0 pins AI Catalog v0.9 (the
 release candidate); it is not the ARD version.
 
+**Discovery is not installation.** Each entry describes one skill, but its raw
+`SKILL.md` URL alone is not a complete installation: skills can refer to
+other skills, references, scripts, schemas and the shared routing document.
+For frontier models, install the complete [`dist` skillset](../../README.md#using-the-skills-in-a-4d-repository),
+which supplies these shared files. Helper binaries are provisioned separately
+as described by `4dtools`; they are not bundled in `dist`. For locally run
+small models, use the separate [`dist-local` router distribution](../../README.md#local-models),
+not the frontier distribution installed directly.
+
 Identifiers use the publisher-scoped form
 `urn:air:miyako.github.io:4d-skills/<skill-name>:skill`. The
 `miyako.github.io` account site is the publisher namespace; GitHub is only the
@@ -57,6 +66,7 @@ git -C "$ARD_SPEC_DIR" fetch --depth 1 \
 git -C "$ARD_SPEC_DIR" checkout --detach FETCH_HEAD
 python3 "$ARD_SPEC_DIR/conformance/bin/conformance-test" manifest \
   4d-skills/.well-known/ai-catalog.json
+python3 "$ARD_SPEC_DIR/conformance/bin/conformance-test" publisher miyako.github.io
 ```
 
 The conformance tool and authoritative Draft 2020-12 schema are from
@@ -85,81 +95,118 @@ but a publisher may serve only one of these paths. The endpoint must be at the
 publisher domain root: placing the file at
 `https://miyako.github.io/skills/.well-known/ai-catalog.json` is not equivalent.
 
-The catalog source in this repository is
-[`../.well-known/ai-catalog.json`](../.well-known/ai-catalog.json). The current
-GitHub Pages site for this repository is project-scoped at
-`https://miyako.github.io/skills/`; a check of that project path and the domain
-root well-known path returned HTTP 404. The root `miyako.github.io` site
-repository exists, but this change does not modify it or any GitHub Pages
-settings. A request to the root endpoint over HTTP returned 301 to HTTPS; the
-HTTPS endpoint returned 404. Since no catalog is served there, its MIME type
-and cache behavior cannot yet be verified. **The catalog is therefore
-implemented but not published at the ARD endpoint.**
+The generated source is
+[`../.well-known/ai-catalog.json`](../.well-known/ai-catalog.json). The separate
+[publisher site deployment workflow](https://github.com/miyako/miyako.github.io/blob/master/.github/workflows/deploy.yml)
+checks out `miyako/skills` on `main`, generates and validates the catalog,
+syncs it into the site, builds the Pages artifact, and deploys it. This repo's
+existing skills-integrity workflow dispatches that deployment on `master` when
+a push to this repo's `main` changes a skill `SKILL.md`, curated queries, or the
+catalog generator. It compares the full push range, including deletions, and
+requests a refresh if the previous commit is unavailable. The workflow runs on
+every push to avoid the 300-file path-filter limit; only the `main`-branch job
+can dispatch. Pull requests and pushes to other branches do not dispatch.
 
-To publish, the site owner must arrange for the generated catalog to be copied
-to the root site's `.well-known/ai-catalog.json` (or use another publisher-
-controlled HTTPS host with that exact root path), and verify its response.
-Configure the catalog media type as `application/ai-catalog+json` where the
-host permits it. The raw skill URLs currently resolve, but GitHub serves them
-as `text/plain; charset=utf-8`, not
-`application/agent-skills+md`; a host supporting custom media types is needed
-to meet AI Catalog's SHOULD for artifact response types. No redirect, caching,
-or root endpoint behavior is claimed beyond the checks described above.
+The site deployment also has a daily scheduled run at `16:17 UTC` (nominally
+`01:17 JST` the following day), in addition to pushes to the site's `master`
+branch and `workflow_dispatch`. That scheduled run independently re-reads the
+current skills `main` branch, providing a daily recovery path if a source-push
+dispatch is missed. GitHub may delay scheduled workflow starts.
 
-The existing skills-integrity workflow requests the root site's `deploy.yml`
-workflow on `master` when a push to this repository's `main` changes a skill
-definition, query overrides, or the generator. It compares the full push range,
-including deletions, and requests a refresh conservatively if the previous
-commit is unavailable. The existing integrity workflow runs on every push to
-avoid GitHub's 300-file path-filter limit; its dispatch job is restricted to
-`main`. Pull requests and pushes to other branches do not dispatch. The site
-workflow must be configured to generate and publish the catalog; dispatching it
-alone does not establish publication.
+The source dispatch job uses the `PUBLISHER_PAGES_DISPATCH_TOKEN` Actions
+secret to dispatch the site workflow; the source repository's
+`GITHUB_TOKEN` cannot dispatch workflows in another repository. A successful
+dispatch and deployment were verified for the catalog update merged on
+2027-01-02 ([source run](https://github.com/miyako/skills/actions/runs/53172574897),
+[Pages deployment](https://github.com/miyako/miyako.github.io/actions/runs/53172587596)).
 
-The dispatch requires a repository Actions secret named
-`PUBLISHER_PAGES_DISPATCH_TOKEN` in `miyako/skills`. Use a fine-grained personal
-access token limited to `miyako/miyako.github.io` with repository **Actions:
-read and write** permission; the source repository's `GITHUB_TOKEN` cannot
-dispatch a workflow in another repository. The job fails visibly if the
-secret is missing or the API request is rejected. Configure or rotate the
-secret in GitHub settings without sharing its value in chat.
+The public root endpoint was verified on 2027-01-02: HTTPS returned HTTP 200
+with all 50 catalog entries. The observed response headers included
+`Content-Type: application/json; charset=utf-8` and `Cache-Control:
+max-age=600`. The endpoint is live, but its content type is not the
+recommended `application/ai-catalog+json`. The raw skill URLs resolve and
+currently return `text/plain; charset=utf-8`, rather than
+`application/agent-skills+md`; these media-type differences remain hosting
+limitations, not claims that the resources are unavailable.
 
 ## External discovery status
+
+The following checks were run on 2027-01-02. Search results can change; a
+limited or empty result set does not establish whether a registry has indexed
+the catalog. Scores are relevance indicators, not trust or safety ratings.
 
 ### Hugging Face Discover
 
 The Hugging Face announcement describes Discover as a semantic registry and
-describes publisher catalogs as crawlable inputs; it does not establish that
-this repository has been indexed. The documented standalone CLI is the
-`hf-discover` package, or the Hugging Face CLI extension:
+publisher catalogs as crawlable inputs, but neither catalog availability nor
+that announcement confirms this repository has been indexed. The documented
+standalone CLI is the `hf-discover` package, or the Hugging Face CLI extension:
 
 ```bash
 uv tool run --from hf-discover hf-discover search \
   "Design and validate a 4D form" --kind skill --json
 ```
 
-The extension installation documented by the project is
-`hf extensions install huggingface/hf-discover`; it changes local CLI
-configuration and is not run by this project. At implementation time, the
-public `/search` endpoint returned HTTP 500 for each of the five requested
-queries (“Develop a 4D application”, “Design and validate a 4D form”, “Find the
-correct syntax for a 4D command”, “Implement a 4D ORDA query”, and “Modernise
-legacy 4D code”). This is an unavailable test, not evidence that the catalog
-was indexed or that it was not indexed. No explicit third-party publisher
-submission/registration procedure was verified. Re-test after the catalog is
-publicly hosted and ask the Discover maintainers about external catalog
-ingestion if indexing does not occur.
+Test direct publisher navigation and validation with the standalone client:
+
+```bash
+uv tool run --from hf-discover==3.0.0 hf-discover navigate \
+  https://miyako.github.io/ 4dform --kind skill --limit 5 --json
+uv tool run --from hf-discover==3.0.0 hf-discover navigate \
+  https://miyako.github.io/ "How do I design and validate a 4D Form?" \
+  --kind skill --limit 5 --json
+uv tool run --from hf-discover==3.0.0 hf-discover navigate \
+  https://miyako.github.io/ "How do I design and validate a 4D Form?" \
+  --kind skill --limit 50 --max-per-source 50 --json
+uv tool run --from hf-discover==3.0.0 hf-discover validate miyako.github.io --json
+uv tool run --from hf-discover==3.0.0 hf-discover search \
+  "How do I design and validate a 4D Form?" --kind skill --json
+```
+
+Navigation found the live catalog and returned `4dform` first for the exact
+name. For the natural-language query, the default per-source limit of three
+returned other entries; with `--limit 50 --max-per-source 50`, `4dform` was
+14th, tied at score 50 with the earlier results. Navigation directly reads
+the publisher catalog; it is **not** evidence of registry indexing. Domain
+validation accepted all 50 entries, with a warning that `ard.json` returned
+404 and the client fell back to `ai-catalog.json`. The hosted registry search
+returned HTTP 500, so indexing cannot be determined from that search.
+
+### GitHub Agent Finder and Neuronto
+
+These are separate registry searches, not publisher-domain navigation:
+
+```bash
+curl -sS https://agentfinder.github.com/api/v1/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"miyako 4dform","filter":{"type":["application/agent-skills+md"]}},"pageSize":10}'
+curl -sS https://neuronto.com/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"miyako 4dform","filter":{"type":["application/agent-skills+md"]}},"federation":"none","pageSize":5}'
+```
+
+Both returned HTTP 200 and empty results for that exact query. This does not
+prove that either registry has or has not indexed the catalog. A separate
+GitHub Agent Finder search for `4D form` returned three other skills, with no
+`miyako` entry; the endpoint is functional but that query is not proof of
+catalog indexing.
 
 ### Banyan
 
 The ARD 1.0 announcement says Banyan exposes an ARD search service and is
 federated with Hugging Face Discover. Its current documentation and catalog
 focus on Open Knowledge Format (OKF) data resources; OKF records are not
-substitutes for Agent Skills. A direct `POST /search` with
-`type=application/agent-skills+md` returned HTTP 200 and an empty result set.
-Both well-known catalog paths on the Banyan host returned HTTP 404. No evidence
-was found that Banyan currently indexes third-party Agent Skills or accepts a
-publisher registration. This catalog is not registered with Banyan.
+substitutes for Agent Skills. This typed search returned HTTP 200 and an empty
+result set:
+
+```bash
+curl -sS https://huggingface-banyan-search.hf.space/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"How do I design and validate a 4D Form?","filter":{"type":["application/agent-skills+md"]}},"pageSize":5}'
+```
+
+No successful Banyan indexing or publisher registration for this catalog has
+been verified.
 
 ## Scope and limitations
 
@@ -170,6 +217,8 @@ an MCP server or remote service. Registry indexing, federation, trust
 verification, and invocation remain external concerns.
 
 The ARD 1.0 specification and official schema define the entry contract. This
-catalog's raw artifact URLs and generated JSON are checked in CI; the public
-root endpoint, content negotiation, external indexing, and federation require
-separate hosting or registry actions described above.
+catalog's generated JSON is checked in CI. A separate check on 2027-01-02 found
+all 50 raw skill URLs returned HTTP 200 and matched the source files. The live
+endpoint is published, but currently uses `application/json`, not the
+ARD-recommended catalog media type; third-party registry indexing remains
+unverified.

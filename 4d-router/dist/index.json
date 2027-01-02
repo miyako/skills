@@ -3252,7 +3252,7 @@
   "hint": "migrate obsolete ENABLE/DISABLE BUTTON calls"
  },
  "4dfmp12": {
-  "card_chars": 1006,
+  "card_chars": 848,
   "docs": {
    "SKILL.md": [
     {
