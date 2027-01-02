@@ -139,7 +139,7 @@ and reading budget.
 | Stage `dependencies.json` components for tool4d or LSP | 4dcomponents | `skills/4dcomponents/SKILL.md` |
 | `.4DSettings` (settings files and cautious lookup in a caller-supplied reference) | 4dsettings | `skills/4dsettings/SKILL.md` |
 | `.4dm` validation / syntax check / LSP / MCP | 4dlsp | `skills/4dlsp/SKILL.md` |
-| `.fmp12` (and legacy `.fp3`/`.fp5`/`.fp7`) FileMaker source files: dumping tables, columns, records and foreign keys with `fmp2json`/`fmp2sqlite` for ports and surveys | 4dfmp12 | `skills/4dfmp12/SKILL.md` |
+| `.fmp12` (and legacy `.fp3`/`.fp5`/`.fp7`) FileMaker source files: dumping tables, columns and records with `fmp2json`/`fmp2sqlite` and identifying candidate foreign-key columns for ports and surveys | 4dfmp12 | `skills/4dfmp12/SKILL.md` |
 | `.mdb` / `.accdb` (Access 97–2019) database files: schema/DDL, CSV data export, saved queries, VBA, forms/reports, macros and object properties with `jetdb` for ports and surveys | 4djetdb | `skills/4djetdb/SKILL.md` |
 | `.dbf` (dBase III/IV, Clipper, FoxBASE, FoxPro 2.x, Visual FoxPro) tables with `.dbt`/`.fpt` memos, Visual FoxPro `.dbc` database containers and `.cdx`/`.idx`/`.ndx`/`.ntx` index definitions: schema, JSON/CSV/SQL data export, long field names, relations, stored procedures with `dbf2json` for ports and surveys | 4ddbf | `skills/4ddbf/SKILL.md` |
 | `.DB` Paradox tables (Paradox 3–7, Database Desktop, Delphi / C++Builder BDE applications) with `.MB` memo/BLOB files and `.PX`/`.Xnn`/`.VAL` siblings: schema, primary keys, JSON/CSV/SQL data export, images and BLOBs, encrypted tables, integrity checks with `px2json` for ports and surveys | 4dparadox | `skills/4dparadox/SKILL.md` |
