@@ -2,11 +2,11 @@
 name: 4dfmp12
 description: >
   Read FileMaker Pro source files (.fmp12, and legacy .fp3/.fp5/.fp7) with
-  the fmptools CLI: dump every table's columns and records as JSON or SQLite
-  to recover the real schema, sample data and foreign keys of a FileMaker
-  solution. Use when porting a FileMaker project to 4D, surveying an
-  inherited project that ships a FileMaker source file, or verifying that a
-  port's schema and seeded data match the original.
+  the fmptools CLI: dump tables, columns and records as JSON or SQLite to
+  inspect schema and sample data and identify candidate foreign-key columns.
+  Relationships are not extracted. Use when porting a FileMaker project to
+  4D, surveying an inherited project that ships a FileMaker source file, or
+  verifying that a port's schema and seeded data match the original.
 ---
 
 # FileMaker Source Files (fmptools)
