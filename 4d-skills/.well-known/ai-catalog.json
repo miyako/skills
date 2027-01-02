@@ -2,6 +2,18 @@
   "specVersion": "0.9",
   "entries": [
     {
+      "identifier": "urn:air:miyako.github.io:4d-skills/4d-development:skill",
+      "displayName": "4d-development",
+      "type": "application/agent-skills+md",
+      "url": "https://raw.githubusercontent.com/miyako/skills/main/4d-skills/skills/4d-development/SKILL.md",
+      "description": "Find the right guidance for developing, validating, and maintaining 4D projects. Use as the entry point to the 4D Development Agent Skills collection when the specific skill is not yet known.",
+      "representativeQueries": [
+        "Find the right skills for developing a 4D database application.",
+        "Where should I start with the 4D development skill collection?",
+        "How do I choose 4D development guidance and install the complete skillset?"
+      ]
+    },
+    {
       "identifier": "urn:air:miyako.github.io:4d-skills/4daikit:skill",
       "displayName": "4daikit",
       "type": "application/agent-skills+md",

@@ -86,6 +86,10 @@ Demo routes apply to attendee-facing demos; technote routes require the
 technote repository described below. Ordinary projects use the general
 4D routes unless their task calls for a specialised workflow.
 
+For discovering or installing the collection itself, see the
+[4d-development entry point](skills/4d-development/SKILL.md). It does not
+replace a topic-specific skill.
+
 Skill folders are flat (`skills/<name>/`) so agent hosts discover them;
 the group is in the name:
 

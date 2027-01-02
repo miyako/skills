@@ -10,19 +10,20 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "router"), str(HERE)]
 import llama
-from host import Host, SHORT_CIRCUIT
+from host import Host, SHORT_CIRCUIT, scope_attendee_demo
 from score import judge
 
 
-def variants(det, picked, model):
+def variants(det, picked, model, task, task_files):
     """det = deterministic result, picked = classifier result."""
     files = [s for s in det["skills"] if any(w.startswith("file ") for w in det["why"][s])]
     others = [s for s in det["scores"] if s not in files]
     union = list(dict.fromkeys(picked + files))[:3]
-    return {"routed": det["skills"] if det["confident"] and model in SHORT_CIRCUIT else (union if picked else files),
-            "det": det["skills"], "llm": picked, "hybrid": det["skills"] if det["confident"] else picked,
-            "union": union if picked else files,
-            "gate": files if files and not others else (union if picked else files)}
+    selections = {"routed": det["skills"] if det["confident"] and model in SHORT_CIRCUIT else (union if picked else files),
+                  "det": det["skills"], "llm": picked, "hybrid": det["skills"] if det["confident"] else picked,
+                  "union": union if picked else files,
+                  "gate": files if files and not others else (union if picked else files)}
+    return {name: scope_attendee_demo(skills, task, task_files) for name, skills in selections.items()}
 
 
 def main():
@@ -56,8 +57,10 @@ def main():
     print("| model | variant | exact | recall | precision | irrelevant/prompt | bad_clean | router_tokens | errors |\n" + "|---" * 9 + "|")
     for model in dict.fromkeys(r["model"] for r in rows):
         rs = [r for r in rows if r["model"] == model]
-        for v in variants(rs[0]["det"], rs[0]["llm"], model):
-            js = [judge(by[r["task"]], variants(r["det"], r["llm"], model)[v]) for r in rs]
+        for v in ("routed", "det", "llm", "hybrid", "union", "gate"):
+            js = [judge(by[r["task"]], variants(r["det"], r["llm"], model,
+                                                by[r["task"]].get("prompt", by[r["task"]].get("task")),
+                                                by[r["task"]].get("files", []))[v]) for r in rs]
             good, bad = [j for j in js if not j["bad"]], [j for j in js if j["bad"]]
             m = lambda xs, k: sum(x[k] for x in xs) / max(1, len(xs))
             cost = 0 if v == "det" else sum(

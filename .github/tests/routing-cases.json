@@ -1,4 +1,5 @@
 [
+  {"skill":"4d-development","positive":["Find the 4D development skill collection.","How do I install the 4D skillset?"],"negative":["Write a 4D form object method.","4dform"]},
   {"skill":"4daikit","positive":["Use 4D AI Kit to configure a streaming chat callback.","Find the 4D AI Kit vision request parameters."],"negative":["Find the general 4D syntax for reading a text file.","4dlang"]},
   {"skill":"4dbugreport","positive":["Prepare a reproducible report for a 4D vendor bug.","Build a standalone project that isolates a 4D defect."],"negative":["Look up the meaning of a compiler diagnostic by ID.","4dcompile-errors"]},
   {"skill":"4dcatalog","positive":["Design tables and relationships in catalog.4DCatalog.","Validate a 4D catalog against its DTD."],"negative":["Query existing entities using ORDA.","4dorda"]},
@@ -7,6 +8,7 @@
   {"skill":"4dcomponents","positive":["Stage declared components before starting the project LSP.","Resolve a missing component class from dependencies.json for tool4d."],"negative":["Find a project's compatibilityVersion.","4dproject"]},
   {"skill":"4dconversion","positive":["Coordinate a binary 4DB to project conversion and its diagnostics.","Interpret the overall conversion report and plan remediation."],"negative":["Investigate one specific missing-picture conversion error.","4dmissingpicture"]},
   {"skill":"4dcss","positive":["Apply a dark-mode stylesheet to 4D forms.","Set platform-specific form stylesheet classes."],"negative":["Wire a form button to its object method.","4dform"]},
+  {"skill":"4ddap","positive":["Attach the 4D debugger and inspect the call stack.","Set a breakpoint in a 4D method and inspect its variables."],"negative":["Change the responsive breakpoint in a 4D stylesheet.","4dcss"]},
   {"skill":"4ddbf","positive":["Inspect the fields in a Visual FoxPro DBF table.","Export rows from a dBase DBF and its memo file."],"negative":["Inspect a Microsoft Access MDB database.","4djetdb"]},
   {"skill":"4dembeddings","positive":["Configure a local GGUF embedding model for 4D.","Check whether a local model produces usable embeddings."],"negative":["Build an attendee-facing vector-search demonstration.","demo-vector-search"]},
   {"skill":"4denablebutton","positive":["Review converted legacy _O_DISABLE BUTTON calls and their window scope.","Plan approved replacements for legacy ENABLE BUTTON:C192 calls."],"negative":["Look up the general syntax for disabling a form object.","4dlang"]},
