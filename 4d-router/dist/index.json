@@ -1,4 +1,22 @@
 {
+ "4d-development": {
+  "card_chars": 942,
+  "docs": {
+   "SKILL.md": [
+    {
+     "chars": 16,
+     "id": "4d-development",
+     "title": "4D development"
+    },
+    {
+     "chars": 654,
+     "id": "using-the-collection",
+     "title": "Using the collection"
+    }
+   ]
+  },
+  "hint": "collection entry point and installation guidance, not a substitute for topic-specific skills"
+ },
  "4daikit": {
   "card_chars": 781,
   "docs": {

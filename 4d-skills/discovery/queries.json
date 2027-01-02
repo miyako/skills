@@ -1,4 +1,9 @@
 {
+  "4d-development": [
+    "Find the right skills for developing a 4D database application.",
+    "Where should I start with the 4D development skill collection?",
+    "How do I choose 4D development guidance and install the complete skillset?"
+  ],
   "4daikit": [
     "How do I call OpenAI chat completions and vision from 4D with AI Kit?",
     "How can I stream AI Kit responses into a 4D web area?",

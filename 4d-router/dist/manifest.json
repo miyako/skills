@@ -4,6 +4,7 @@
   "card_chars": 2400
  },
  "outputs": {
+  "cards/4d-development.md": "df470520a99c76566f1bc9cb529ee4f6ceff765484b63137835f3e40260dfb37",
   "cards/4daikit.md": "c00f1de6e70bbb78095515f38109c714fe02935cf80512b78f64c3ac8c008ac0",
   "cards/4dbugreport.md": "db0ad137352ea4511541dd25157b8ac29926d4fe170808c37604c87fe07e8cbf",
   "cards/4dcatalog.md": "aff86128081fe0967a4c40f800bb2d5f2ff3aff9a946d2f75d497fd4ff0273e8",
@@ -55,13 +56,14 @@
   "cards/technote-release.md": "ab3fca6b7793d8fe32b0bc7e51e72ae50d5fafab2318e4740ab587b70d3e1097",
   "cards/technote-review-figures.md": "baaab9c30c587722e993ffe347d08d016289edef38976b33641f9c8bd4ac70e5",
   "hints.json": "cdd7fa59e8c61ba847f93e1b344b90ed2437eef0d85042125338f977308b35dd",
-  "index.json": "84d1f8db3b62c70e13beee6885d7da74e7dbe649426d7394a52f60dc73236d9a"
+  "index.json": "099de981d3ea4f69506c8fa459403c6032afa5f0198443c3a132cb7aaae7b91d"
  },
  "profile": "small-model-32k",
- "rules_sha256": "afcba42fb4e8b3546243b3e1847427f2383d04b11ec5e43cf670c390be63c356",
- "source_commit": "b2d04e1c5c5b27d460b8e864494280e535388b74",
+ "rules_sha256": "3d7301ac18e5a6ff694038f2119683161bee77aedfc05801eeb538c60f9d56e7",
+ "source_commit": "fb2269afdf7bcc397b376fe4a132aeafeff43b2d",
  "source_dirty": false,
  "sources": {
+  "skills/4d-development/SKILL.md": "e87e3633f8a37692a958f8f3ff0a24d627b795ee83c9dd7ca341755837fa9677",
   "skills/4daikit/SKILL.md": "879cac35d0c2f2a847cdd8ea4dacab32de1a596fbda6ecffa761321305a5c358",
   "skills/4daikit/references/async-streaming.md": "4d60dea114a90e906b7e97f1b341f0aa010eaf13b8fd24ccff79bd21349412a0",
   "skills/4dbugreport/SKILL.md": "2a9c1c56f8c201762eaac92d9d9e74cc99f00a08f6921c94c1594a376761a058",
